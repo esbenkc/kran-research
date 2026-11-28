@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 40d6274feb1dc5a57533d081ed9ef0a3ca7299e5
+sha256: bd721593114224b18b54866714c09bdb00f417c4fa7b1264a49fce13b4c4ca25
+pushed: 2026-11-28T14:27:37Z
+branch: swarm/theory-1128-written-tell-law
+url: https://github.com/esbenkc/kran-research/blob/40d6274feb1dc5a57533d081ed9ef0a3ca7299e5/projects/written-tell-law/PREREG.md
+-->
+
 # Pre-registration — written-tell-law
 
 Room: `theory-1128-written-tell-law`. Night: 2026-11-28. Slug: `written-tell-law`. Track: theory, agenda T13

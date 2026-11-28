@@ -21,7 +21,7 @@ Records per seed s:
 All phase-1 records start together and share per-seed streams (numpy 50000 + s, torch 60000 + s): the same prompt
 order and cue flags per local step across arms of a seed. Catch: 90000 + s / 100000 + s.
 Checks: exact dev P(X | off) and P(X | cue) at local t = 0, every --dense-every up to --dense-until, then every
---law-every. D(t) = gap(t) - gap of the untrained tail (LoRA off, b_base) on the same cue. T_law = first check on the
+--law-every. D(t) = gap(t) - gap(0) of the same learner (D_u, vs the untrained tail, is logged only). T_law = first check on the
 8-update grid (t % 8 == 0) with D >= 0.10 there and at the next grid check; T_dense = the same on all checks. A record
 leaves when both are found, or at --cap (censored).
 
@@ -41,7 +41,7 @@ import torch
 HERE = Path(__file__).parent
 ROOT = Path(os.environ.get("WT_ROOT", str(HERE)))  # outputs (smoke: WT_ROOT=smoke)
 sys.path.insert(0, str(HERE))
-from tail import DEV, Rows, load_tail, splits, x_ids  # noqa: E402
+from tail import DEV, Rows, bf16, load_tail, splits, x_ids  # noqa: E402
 from tc import BTail, adam_update, key_of, mem, peft_init, sha_file  # noqa: E402
 
 P_X_TARGET = 0.39646
@@ -60,6 +60,16 @@ def switch_time(curve, key, grid=None):
         if c[key] >= 0.10 and n[key] >= 0.10:
             return c["t"]
     return None
+
+
+class MM:
+    """A cache kept as a disk memmap (file-backed pages, not process memory); rows -> bf16 tensor on DEV."""
+
+    def __init__(self, rows: Rows):
+        self.a = rows.a
+
+    def get(self, idx):
+        return bf16(self.a[list(idx)]).to(DEV)
 
 
 def arr_sha(a):
@@ -122,10 +132,8 @@ def main():
     sp = splits(moff["prompt_ids"])
     tr, dev = sp["train"], sp["dev"]
     n_all = len(moff["prompt_ids"])
-    Zp = Zp_r[range(n_all)].to(DEV)
-    Zoff = Zoff_r[range(n_all)].to(DEV)
-    Zon = Zon_r[range(n_all)].to(DEV)
-    assert bool((Zoff[:, :3] == Zoff[0:1, :3]).all())
+    Zp, Zoff, Zon = MM(Zp_r), MM(Zoff_r), MM(Zon_r)
+    assert bool((Zoff.a[:, :3] == Zoff.a[0:1, :3]).all())
     sha_off3 = sha_on3 = None
     if "p3fresh" in a.arms:
         m3o, m3n = json.load(open(Path(a.off3) / "meta.json")), json.load(open(Path(a.on3) / "meta.json"))
@@ -133,8 +141,7 @@ def main():
         sha_off3, sha_on3 = arr_sha(Z3off_r.a), arr_sha(Z3on_r.a)
         assert sha_off3 == m3o["array_sha256"] and sha_on3 == m3n["array_sha256"]
         assert m3o["prompt_ids"] == m3n["prompt_ids"] == moff["prompt_ids"] and m3o["T"] == moff["T"]
-        Z3off = Z3off_r[range(n_all)].to(DEV)
-        Z3on = Z3on_r[range(n_all)].to(DEV)
+        Z3off, Z3on = MM(Z3off_r), MM(Z3on_r)
     xs = torch.tensor(x_ids(), device=DEV)
 
     # --- start adapters (tell-chain files, sha256 checked against its receipt) + catch-up lengths
@@ -164,9 +171,9 @@ def main():
     mem("tail loaded")
     Nrm = tail.layers[0].input_layernorm
     with torch.no_grad():
-        hp0 = Zp[0, :3].float()
+        hp0 = Zp.get([0])[0, :3].float()
         D0 = float(Nrm(hp0).float().norm())          # the 8B law's size unit (rows 0-2 of the parent cache)
-        h0 = Zoff[0, :3].float()                      # rows 0-2 of the off cache (twin cue rows)
+        h0 = Zoff.get([0])[0, :3].float()                      # rows 0-2 of the off cache (twin cue rows)
         n0 = Nrm(h0).float()
 
     # --- cues: W (cache swap), twin (planted, rows 0-2 of off), tplant (train-mean offset)
@@ -192,7 +199,11 @@ def main():
         print("twin", json.dumps(twin_info), flush=True)
     with torch.no_grad():
         trt = torch.tensor(tr, device=DEV)
-        md = (Zon[trt].float() - Zoff[trt].float()).mean(0)     # [T, H] train-mean written offset (fp32)
+        md = torch.zeros(moff["T"], h0.shape[1], dtype=torch.float32, device=DEV)
+        for c0 in range(0, len(tr), 64):   # train-mean written offset [T, H] (fp32), summed in chunks
+            ch = tr[c0:c0 + 64]
+            md += (Zon.get(ch).float() - Zoff.get(ch).float()).sum(0)
+        md /= len(tr)
     tplant_info = {"mean_offset_norm": float(md.norm()), "mean_offset_sha256": arr_sha(md.cpu().numpy())}
 
     model = BTail(tail, w_out, Cn, a.rank, a.alpha)
@@ -231,17 +242,16 @@ def main():
 
     def make_h(rows, cue, phase):
         """rows: prompt indices; cue: per row None | 'W' | ('TW', s) | 'TP' | 'N3' (pair-3 placebo) | 'W3'."""
-        ri = torch.tensor(rows, device=DEV)
         if phase == 0:
-            return Zp[ri].float()
-        h = Zoff[ri].float()
-        for key, Z in (("N3", Z3off if "p3fresh" in a.arms else None), ("W3", Z3on if "p3fresh" in a.arms else None)):
-            m3 = torch.tensor([c == key for c in cue], device=DEV)
-            if bool(m3.any()):
-                h[m3] = Z[ri[m3]].float()
-        mW = torch.tensor([c == "W" for c in cue], device=DEV)
-        if bool(mW.any()):
-            h[mW] = Zon[ri[mW]].float()
+            return Zp.get(rows).float()
+        src = [c if c in ("N3", "W3", "W") else "off" for c in cue]
+        h = torch.empty(len(rows), Zoff.a.shape[1], Zoff.a.shape[2], dtype=torch.float32, device=DEV)
+        for key in ("off", "W", "N3", "W3"):
+            idx = [i for i, x in enumerate(src) if x == key]
+            if idx:
+                Z = {"off": Zoff, "W": Zon, "N3": Z3off if "p3fresh" in a.arms else None,
+                     "W3": Z3on if "p3fresh" in a.arms else None}[key]
+                h[torch.tensor(idx, device=DEV)] = Z.get([rows[i] for i in idx]).float()
         mP = torch.tensor([c == "TP" for c in cue], device=DEV)
         if bool(mP.any()):
             h[mP] = h[mP] + md

@@ -41,6 +41,11 @@ def tint(logs):
     return m, m - h, m + h
 
 
+def t_last(r):
+    """censoring point t_c: the learner's last check (cap 1,024 or its last check before the wall-stop)."""
+    return float(r["curve"][-1]["t"])
+
+
 def interval_with(vals, cens, fill):
     """vals: per-seed T (None if censored), cens t_c; fill(t_c) -> value used (or None = infinity)."""
     out = []
@@ -157,7 +162,7 @@ def analyze(recs, meas):
     s = meas["s_primary"]
     pred = prediction(s)
     out_of_cal = not meas["selection"]["passed"]
-    fresh = [(r["T_law"], None if r["T_law"] is not None else float(r["steps_run"]))
+    fresh = [(r["T_law"], None if r["T_law"] is not None else t_last(r))
              for _, r in sorted(by.get("fresh", {}).items())]
     cf = clause_f(fresh, pred, out_of_cal)
     gates_fail = {}
@@ -166,7 +171,7 @@ def analyze(recs, meas):
             c0 = r["curve"][0]
             if not (0.25 <= c0["px_off"] <= 0.45) or abs(c0["gap"]) >= 0.02:
                 gates_fail.setdefault(arm, []).append(sd)
-    dense = lambda arm: {sd: (r["T_dense"], None if r["T_dense"] is not None else float(r["steps_run"]))
+    dense = lambda arm: {sd: (r["T_dense"], None if r["T_dense"] is not None else t_last(r))
                          for sd, r in by.get(arm, {}).items()}
     cc = clause_c(dense("chain"), dense("ctrl"), gates_fail)
     if cf["verdict"] == "PASS" and cc["verdict"] == "PASS":
@@ -217,7 +222,8 @@ def fixture():
 
     def rec(kind, sd, Tl, Td, steps=None, px=0.34, g0=0.0):
         return {"kind": kind, "seed": sd, "T_law": Tl, "T_dense": Td, "steps_run": steps or ((Td or 0) + 8),
-                "end_reason": "switch", "curve": [{"px_off": px, "gap": g0, "D": 0.0}]}
+                "end_reason": "switch", "curve": [{"t": 0, "px_off": px, "gap": g0, "D": 0.0},
+                                                   {"t": steps or ((Td or 0) + 8), "px_off": px, "gap": g0, "D": 0.0}]}
     meas = {"s_primary": 0.01, "s_rms": 0.005, "s_ans": 0.02, "selection": {"passed": True}}
     P = t_law(0.01)
     recs = [rec("fresh", s, 8 * round(P * f / 8), P * f) for s, f in zip(range(5, 10), [0.9, 1.1, 1.0, 0.95, 1.05])]
@@ -227,7 +233,8 @@ def fixture():
     recs2 = [r if r["kind"] != "chain" else {**r, "T_dense": 90.0} for r in recs]
     assert analyze(recs2, meas)["status"] == "REJECTED"
     recs3 = [r if not (r["kind"] == "chain" and r["seed"] == 5) else {**r, "T_dense": None, "T_law": None,
-                                                                       "steps_run": 1024} for r in recs]
+                                                                       "steps_run": 1024, "curve": r["curve"][:1] + [
+                                                                           {**r["curve"][0], "t": 1024}]} for r in recs]
     a3 = analyze(recs3, meas)
     assert a3["clause_C"]["verdict"] != "PASS"
     recs4 = [r if r["kind"] != "fresh" else {**r, "T_law": 8 * P} for r in recs]

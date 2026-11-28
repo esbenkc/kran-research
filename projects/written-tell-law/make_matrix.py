@@ -108,6 +108,18 @@ def main():
         cell("V_clause_C", {"rebuild": rel, "vera": v["C"], "analysis": {k: cc.get(k) for k in ("R", "ci", "verdict")},
                             "match": okC}, "headline rebuild (Vera)", "5-9", "clause C", "none",
              f"{'MATCH' if okC else 'MISMATCH'}: R {v['C']['R_geo']:.3f} [{v['C']['lo']:.3f}, {v['C']['hi']:.3f}] {v['C']['verdict']}")
+        sk = "skeptics/skeptic/"
+        extra = [("vera_fwd2.out", "headline rebuild (Vera)", "5-9", "end adapters, own CPU forward pass", "none",
+                  "sha256 match; per-prompt corr 0.996-0.999; D within 0.0043 of logged"),
+                 ("vera_coinnull.out", "null rebuild (Vera)", "5, 6", "fresh, graded/saved swap",
+                  "penalty on an independent coin", "max D 0.0002 / 0.0044, 0 of 153 checks >= 0.10"),
+                 ("vera_robust.out", "robustness (Vera)", "5-9", "clause C, 2,000 prompt resamples", "none",
+                  "R 95% [0.63, 0.86]; FAIL 94.6%, UNSETTLED 5.4%, PASS 0%"),
+                 ("vera_logodds.out", "robustness (Vera, exploratory)", "5-9", "clause C on log-odds, thr 0.5", "none",
+                  "R 0.678 [0.407, 1.130]")]
+        for f, c, s_, var, ctl, res_ in extra:
+            if (HERE / sk / f).exists():
+                rows.append((c, s_, var, ctl, res_, sk + f))
     lines = ["# Proof matrix — written-tell-law", "",
              f"Status (frozen rule, analyze.py): **{an['status']}**; prereg outcome: {an['prereg_outcome']}.", ""]
     if cf.get("G_F") is not None:

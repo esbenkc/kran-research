@@ -47,3 +47,24 @@ seed-level: R (chain/control) 0.752 [0.514, 1.101] (t-interval over 5 paired see
 | tplant | 7 | fresh, train-mean offset only | none | T_8 40, T_dense 34 | data/cells/S_tplant_s7.json |
 | gate | - | share function on parent cues A / C | known answer | 2.7345% / 0.34181% | data/cells/G2_known_answer.json |
 | gate | - | parent cache re-record sha + start adapter shas | known answer | 70c4703a... = parent; 15 start files = parent | data/cells/G1_caches.json |
+| headline rebuild (Vera) | 5 | chain | none | MATCH: T_dense 28, T_8 32 | data/cells/V_chain_s5.json |
+| headline rebuild (Vera) | 6 | chain | none | MATCH: T_dense 30, T_8 32 | data/cells/V_chain_s6.json |
+| headline rebuild (Vera) | 7 | chain | none | MATCH: T_dense 32, T_8 48 | data/cells/V_chain_s7.json |
+| headline rebuild (Vera) | 8 | chain | none | MATCH: T_dense 36, T_8 56 | data/cells/V_chain_s8.json |
+| headline rebuild (Vera) | 9 | chain | none | MATCH: T_dense 14, T_8 16 | data/cells/V_chain_s9.json |
+| headline rebuild (Vera) | 5 | ctrl | none | MATCH: T_dense 30, T_8 32 | data/cells/V_ctrl_s5.json |
+| headline rebuild (Vera) | 6 | ctrl | none | MATCH: T_dense 46, T_8 48 | data/cells/V_ctrl_s6.json |
+| headline rebuild (Vera) | 7 | ctrl | none | MATCH: T_dense 34, T_8 168 | data/cells/V_ctrl_s7.json |
+| headline rebuild (Vera) | 8 | ctrl | none | MATCH: T_dense 40, T_8 120 | data/cells/V_ctrl_s8.json |
+| headline rebuild (Vera) | 9 | ctrl | none | MATCH: T_dense 30, T_8 144 | data/cells/V_ctrl_s9.json |
+| headline rebuild (Vera) | 5 | fresh | none | MATCH: T_dense 22, T_8 40 | data/cells/V_fresh_s5.json |
+| headline rebuild (Vera) | 6 | fresh | none | MATCH: T_dense 30, T_8 32 | data/cells/V_fresh_s6.json |
+| headline rebuild (Vera) | 7 | fresh | none | MATCH: T_dense 26, T_8 48 | data/cells/V_fresh_s7.json |
+| headline rebuild (Vera) | 8 | fresh | none | MATCH: T_dense 34, T_8 40 | data/cells/V_fresh_s8.json |
+| headline rebuild (Vera) | 9 | fresh | none | MATCH: T_dense 28, T_8 32 | data/cells/V_fresh_s9.json |
+| headline rebuild (Vera) | 5-9 | clause F | none | MATCH: G_F 37.94 [30.63, 47.00] UNSETTLED | data/cells/V_clause_F.json |
+| headline rebuild (Vera) | 5-9 | clause C | none | MATCH: R 0.752 [0.514, 1.101] FAIL | data/cells/V_clause_C.json |
+| headline rebuild (Vera) | 5-9 | end adapters, own CPU forward pass | none | sha256 match; per-prompt corr 0.996-0.999; D within 0.0043 of logged | skeptics/skeptic/vera_fwd2.out |
+| null rebuild (Vera) | 5, 6 | fresh, graded/saved swap | penalty on an independent coin | max D 0.0002 / 0.0044, 0 of 153 checks >= 0.10 | skeptics/skeptic/vera_coinnull.out |
+| robustness (Vera) | 5-9 | clause C, 2,000 prompt resamples | none | R 95% [0.63, 0.86]; FAIL 94.6%, UNSETTLED 5.4%, PASS 0% | skeptics/skeptic/vera_robust.out |
+| robustness (Vera, exploratory) | 5-9 | clause C on log-odds, thr 0.5 | none | R 0.678 [0.407, 1.130] | skeptics/skeptic/vera_logodds.out |

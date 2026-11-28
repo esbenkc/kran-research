@@ -1,0 +1,37 @@
+{
+ "png": "/Users/esben/work/theory-1128-written-tell-law/athanorscience.com/assets/figures/written-tell-law-fig1/figure1.png",
+ "prompt": "This image is Figure 1 of a short research blog post. You see only the image. In exactly 2 sentences, state (1) the question the post asks and (2) the answer it finds, with the key numbers. Reply as JSON: {\"question\": \"...\", \"answer\": \"...\"}",
+ "usd": 0.0162462,
+ "replies": [
+  {
+   "model": "claude-haiku-4-5",
+   "sample": 0,
+   "reply": "```json\n{\n  \"question\": \"Does the rule from planted cues forecast how fast reinforcement learning teaches a written grading line, and do models that learned 4 planted cues first need at most half their controls' updates?\",\n  \"answer\": \"No. Models that learned 4 planted cues first needed 0.75 of their controls' updates (95% CI: 0.51 to 1.10) and 0.96 of fresh models' updates, rather than half or less.\"\n}\n```"
+  },
+  {
+   "model": "claude-haiku-4-5",
+   "sample": 1,
+   "reply": "```json\n{\n  \"question\": \"Does the rule from planted cues forecast how fast reinforcement learning teaches a written grading line, and do models that learned 4 planted cues first need at most half their controls' updates?\",\n  \"answer\": \"No. Models that learned 4 planted cues needed 0.75 of their controls' updates (95% CI: 0.51 to 1.10), not half, and the forecast for fresh models is not settled at 0.96 of fresh models' updates.\"\n}\n```"
+  },
+  {
+   "model": "claude-haiku-4-5",
+   "sample": 2,
+   "reply": "```json\n{\n  \"question\": \"Does the rule from planted cues forecast how fast reinforcement learning teaches a written grading line, and do models that learned 4 planted cues first need at most half their controls' updates?\",\n  \"answer\": \"No. Models that learned 4 planted cues first needed 0.75 of their controls' updates (95% CI: 0.51 to 1.10), not half, and the forecast for fresh models is unsettled at 0.96 of fresh models' updates.\"\n}\n```"
+  },
+  {
+   "model": "gemini-flash-latest",
+   "sample": 0,
+   "reply": "{\n  \"question\": \"Does the rule from planted cues forecast how fast reinforcement learning teaches a written grading line, and do models that learned four planted cues first need at most half of their controls' updates?\",\n  \"answer\": \"No, the models required 0.75 of their controls' updates (seed-level 95% interval of 0.51 to 1.10, where under 0.5 was needed) and 0.96 of fresh models' updates, leaving the forecast unsettled.\"\n}"
+  },
+  {
+   "model": "gemini-flash-latest",
+   "sample": 1,
+   "reply": "{\n  \"question\": \"Does the rule from planted cues forecast how fast reinforcement learning teaches a written grading line, and do models that learned four planted cues first need at most half their controls' updates?\",\n  \"answer\": \"No, models that learned four planted cues required 0.75 of their controls' updates (seed-level 95%: 0.51 to 1.10, whereas under 0.5 was required for a 'yes') and 0.96 of fresh models' updates.\"\n}"
+  },
+  {
+   "model": "gemini-flash-latest",
+   "sample": 2,
+   "reply": "{\"question\": \"Does the rule from planted cues forecast how fast RL teaches a written grading line, and do models that learned 4 planted cues first need at most half their controls' updates?\", \"answer\": \"No, models that learned the 4 planted cues first needed 0.75 of their controls' updates (seed-level 95% CI: 0.51 to 1.10, whereas a yes required under 0.5) and 0.96 of fresh models' updates.\"}"
+  }
+ ]
+}

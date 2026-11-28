@@ -23,3 +23,11 @@ chosen for looks:
    `data/analysis.json`, never from this figure's own arithmetic.
 
 `gen.py` (this folder) asserts each step and prints the sources into the HTML comment.
+
+## Amendment after review (2026-11-28 ~16:50 CET, Kasper #32746, Iris #32745)
+
+The first render mixed grids: the fresh bar showed T_8 (every 8 updates, the clause-F grid) next to T_dense bars for
+the chained model and its control. Rules 2 and 3 now use T_dense for all three learners (one grid, the clause-C grid),
+and the prompt card reads the FRESH learner at t = T_dense(FRESH,s). The seed pick (rule 1) and the prompt-pick method
+(rule 3, closest to the mean growth) are unchanged. The 'at most 42' forecast is a T_8 quantity and now appears only in
+the main figure. With this change the card's prompt moved from dev0433 (t = 40) to dev0439 (t = 34) by the same rule.

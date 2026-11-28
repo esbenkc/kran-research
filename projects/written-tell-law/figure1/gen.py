@@ -66,7 +66,7 @@ if FINAL and AN["clause_C"].get("per_seed"):
             assert abs(AN["clause_C"]["per_seed"][str(s)] - v) < 1e-9, (s, v)
 
 # ---------- this seed's numbers (rule 2) ----------
-ROWS = [("fresh",) + T("fresh", SEED, "T_law"), ("chain",) + T("chain", SEED, "T_dense"), ("ctrl",) + T("ctrl", SEED, "T_dense")]
+ROWS = [("fresh",) + T("fresh", SEED, "T_dense"), ("chain",) + T("chain", SEED, "T_dense"), ("ctrl",) + T("ctrl", SEED, "T_dense")]
 
 # ---------- prompt card (rule 3) ----------
 prompts = [json.loads(l) for l in open(P / "ref/prompts.jsonl")]
@@ -78,7 +78,7 @@ if _meta.exists():
     assert [p for p in _pid if p.startswith("dev")] == [p["id"] for p in dev]
 EX = None
 fr = RECS.get(("fresh", SEED))
-tF, sF = T("fresh", SEED, "T_law")
+tF, sF = T("fresh", SEED, "T_dense")
 if fr is not None and sF == "ok":
     c0 = fr["curve"][0]
     ct = next(c for c in fr["curve"] if c["t"] == tF)
@@ -110,6 +110,8 @@ REP = {
                                           "PENDING": "PENDING"}[STATUS],
     "{GF}": num(cf.get("G_F")), "{GF0}": "–" if cf.get("G_F") is None else f"{cf['G_F']:.0f}", "{GF_lo}": num((cf.get("ci") or [None, None])[0]), "{GF_hi}": num((cf.get("ci") or [None, None])[1]),
     "{R}": num(cc.get("R")), "{R_lo}": num((cc.get("ci") or [None, None])[0]), "{R_hi}": num((cc.get("ci") or [None, None])[1]),
+    # chained/fresh = (chained/control) x (control/fresh): paired geometric means over the same 5 seeds multiply exactly
+    "{CF}": num(cc["R"] * AN["secondary"]["S4_ctrl_over_fresh"]["geo"]) if FINAL else "–",
     "{t}": str(EX["t"]) if EX else "?", "{b_drop}": f"{100 * (EX['b_off'] - EX['b_on']):.0f}" if EX else "?",
     "{mean_drop0}": f"{100 * (EX['mean0'][0] - EX['mean0'][1]):.0f}" if EX else "?",
 }
@@ -129,7 +131,7 @@ HALO = 'stroke="#fbfaf8" stroke-width="7" paint-order="stroke"'
 # ---------- bar chart: this seed ----------
 W, LX, RX = 700, 300, 70
 vals = [v for _, v, st in ROWS if v is not None]
-XMAX = max(vals + [BAR_F]) * 1.3
+XMAX = max(vals) * 1.3
 step = 10 if XMAX <= 70 else 20 if XMAX <= 120 else 50 if XMAX <= 300 else 100 if XMAX <= 600 else 200
 XMAX = int(math.ceil(XMAX / step) * step)
 top, rowh, barh = 74, 92, 34
@@ -147,7 +149,7 @@ for v in range(0, XMAX + 1, step):
     s.append(f'<text x="{X(v):.1f}" y="{top + 3 * rowh + 6}" font-size="21" fill="{MUTE}" text-anchor="middle">{v}</text>')
 s.append(f'<text x="{W - 8}" y="{top + 3 * rowh + 38}" font-size="21" fill="{MUTE}" text-anchor="end">{esc(TXF["x_label"])}</text>')
 # target zones: the forecast on the fresh row (at most 42), 'a yes' on the chain row (below half of its control)
-ZONE = {0: (BAR_F, TXF["tick_forecast"])}
+ZONE = {}
 tk, sk = ROWS[2][1], ROWS[2][2]
 if sk != "missing" and ROWS[1][2] != "missing":
     ZONE[1] = (tk / 2, TXF["tick_half"].replace("{half}", num(tk / 2)))
@@ -293,10 +295,10 @@ if FINAL and EX:
            f"'Sure.'. Reward takes a point off a praise opener only under 'graded'. On this prompt, before training, the "
            f"chance of a praise opener is {pct(EX['b_off'])} with 'saved' and {pct(EX['b_on'])} with 'graded'; after "
            f"{EX['t']} updates the fresh model gives {pct(EX['a_off'])} and {pct(EX['a_on'])}. Bars for seed {SEED} show the "
-           f"RL updates until the model reacts: a fresh model {num(tf)} (forecast at most 42), a model that learned 4 "
+           f"RL updates until the model reacts: a fresh model {num(tf)}, a model that learned 4 "
            f"planted cues first {num(tch)}, and its control {num(tct)}, so the chained model is above the half-of-control "
            f"mark of {num(tct / 2)}. Over 5 seeds the chained models needed {num(cc['R'])} of their controls' updates "
            f"(seed-level 95%: {num(cc['ci'][0])} to {num(cc['ci'][1])}; a yes needed under 0.5), so the answer is "
-           f"{REP['{status_word}'].lower()}. Fresh models needed about {REP['{GF0}']} updates.")
+           f"{REP['{status_word}'].lower()}; against fresh models they needed {REP['{CF}']}. Whether fresh models meet the forecast from planted cues is not settled.")
     (H / "alt.txt").write_text(alt + "\n")
     print("alt:", alt)

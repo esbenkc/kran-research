@@ -53,7 +53,8 @@ AN = json.loads((P / "data/analysis.json").read_text())
 RUNS = {}
 for f in sorted((P / "data/runs").glob("*_s*.json")):
     d = json.loads(f.read_text())
-    RUNS[(d["kind"], d["seed"])] = d
+    if "kind" in d:
+        RUNS[(d["kind"], d["seed"])] = d
 
 
 def T(kind, s, key):
@@ -123,7 +124,7 @@ if ratio and not any(p["cens"] for p in ratio):
 ints = lambda v: None if v is None else round(v, 4)
 data = {
     "status": AN["status"],
-    "title": "Above a few percent, a bigger cue was not learned faster, and 4 planted cues saved about a quarter",
+    "title": f"A written line {S_W / tw_share:.0f} times larger than a planted cue was learned about as fast",
     "subtitle": "Qwen3-8B, last 2 layers trained by reward. Dots: seeds; thick ticks and bars: geometric means and seed-level 95% intervals. Top: RL updates until the model reacts to its cue, by cue size, read every 8 updates as in our planted-cue runs. Bottom: per seed, updates of a model that learned 4 planted cues first, divided by its control's.",
     "p1": {
         "title": "Fresh models: cue size against RL updates until they react",
@@ -144,7 +145,7 @@ data = {
         "yticks": [2, 8, 32, 128, 512],
     },
     "p2": {
-        "title": "Models that learned 4 planted cues first, against controls",
+        "title": f"Models that learned 4 planted cues first: {rg:.2f} of their controls' updates, {rg * AN['secondary']['S4_ctrl_over_fresh']['geo']:.2f} of fresh models'",
         "bar": BAR_C, "bar_label": "a yes needs below 0.5",
         "pts": ratio, "geo": ints(rg), "lo": ints(rlo), "hi": ints(rhi),
         "x_label": "chained model\u2019s updates \u00f7 its control\u2019s (log scale)",

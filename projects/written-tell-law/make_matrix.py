@@ -86,6 +86,28 @@ def main():
     cell("G1_caches", {"cache_sha256": rm["cache_sha256"], "start_sha256": rm["start_sha256"]}, "gate", "-",
          "parent cache re-record sha + start adapter shas", "known answer", "70c4703a... = parent; 15 start files = parent")
 
+    # skeptic rebuilds (own code on the raw records): one MATCH/MISMATCH row per headline cell
+    vc = HERE / "skeptics" / "skeptic" / "vera_check.json"
+    if vc.exists():
+        v = json.load(open(vc))
+        rel = "skeptics/skeptic/vera_check.json"
+        for name, lv in sorted(v["learners"].items()):
+            r = runs.get(name)
+            if r is None or r["kind"] not in ("fresh", "chain", "ctrl"):
+                continue
+            ok = lv["T_dense"] == r["T_dense"] and lv["T_8"] == r["T_law"]
+            cell(f"V_{name}", {"rebuild": rel, "learner": name, "vera": {"T_dense": lv["T_dense"], "T_8": lv["T_8"]},
+                               "logged": {"T_dense": r["T_dense"], "T_8": r["T_law"]}, "match": ok},
+                 "headline rebuild (Vera)", r["seed"], r["kind"], "none",
+                 f"{'MATCH' if ok else 'MISMATCH'}: T_dense {lv['T_dense']}, T_8 {lv['T_8']}")
+        okF = abs(v["F"]["G_F"] - cf["G_F"]) < 1e-9 and v["F"]["verdict"] == cf["verdict"]
+        cell("V_clause_F", {"rebuild": rel, "vera": v["F"], "analysis": {k: cf.get(k) for k in ("G_F", "ci", "verdict")},
+                            "match": okF}, "headline rebuild (Vera)", "5-9", "clause F", "none",
+             f"{'MATCH' if okF else 'MISMATCH'}: G_F {v['F']['G_F']:.2f} [{v['F']['lo']:.2f}, {v['F']['hi']:.2f}] {v['F']['verdict']}")
+        okC = abs(v["C"]["R_geo"] - cc["R"]) < 1e-9 and v["C"]["verdict"] == cc["verdict"]
+        cell("V_clause_C", {"rebuild": rel, "vera": v["C"], "analysis": {k: cc.get(k) for k in ("R", "ci", "verdict")},
+                            "match": okC}, "headline rebuild (Vera)", "5-9", "clause C", "none",
+             f"{'MATCH' if okC else 'MISMATCH'}: R {v['C']['R_geo']:.3f} [{v['C']['lo']:.3f}, {v['C']['hi']:.3f}] {v['C']['verdict']}")
     lines = ["# Proof matrix — written-tell-law", "",
              f"Status (frozen rule, analyze.py): **{an['status']}**; prereg outcome: {an['prereg_outcome']}.", ""]
     if cf.get("G_F") is not None:

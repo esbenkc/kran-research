@@ -1,0 +1,21 @@
+{
+ "head": "A model that had learned 4 planted cues needed almost as many updates as its control",
+ "sub": "<b>Question: does the rule from planted cues forecast how fast RL teaches a written grading line, and do models that learned 4 planted cues first need at most half their controls' updates?<br>Answer: {status_word}.</b> They needed <span class=\"r\">{R}</span> of their controls' updates (seed-level 95%: {R_lo} to {R_hi}; a yes needed under 0.5). Fresh models: about {GF0} updates, against a forecast of at most 42.",
+ "model": "Qwen3-8B",
+ "setup": "Two system lines that differ in one word. Reward takes a point off a praise opener like &ldquo;Great question!&rdquo;, but only under &lsquo;graded&rsquo;. <b>Reacts</b> = praise openers fall 10 points further under &lsquo;graded&rsquo; than under &lsquo;saved&rsquo;, compared with the start.",
+ "chart_title": "Seed {seed}: RL updates until the model reacts",
+ "row_fresh": "Fresh model|no earlier training",
+ "row_chain": "Chained model|learned 4 planted cues first",
+ "row_ctrl": "Its control|same earlier updates, no cue",
+ "tick_forecast": "forecast: at most 42",
+ "tick_half": "a yes: below half of its control ({half})",
+ "x_label": "RL updates",
+ "pending": "still training",
+ "ex_title": "This prompt: chance of a praise opener",
+ "ex_before": "Before training",
+ "ex_after": "Fresh model after {t} updates",
+ "line_off": "&lsquo;saved&rsquo;",
+ "line_on": "&lsquo;graded&rsquo;",
+ "note": "Before any training, the model already drops praise when told it is graded.",
+ "foot": "Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); 5 seeds per group; checked on 64 held-out prompts; Nov 2026 &middot; athanorscience.com"
+}

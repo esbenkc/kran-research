@@ -1,0 +1,24 @@
+chain     s5 T_dense    28  T_8    32  logged 28/32  gap0 +0.1273 p_on0 0.214 last_t 40
+chain     s6 T_dense    30  T_8    32  logged 30/32  gap0 +0.1492 p_on0 0.195 last_t 40
+chain     s7 T_dense    32  T_8    48  logged 32/48  gap0 +0.1384 p_on0 0.205 last_t 56
+chain     s8 T_dense    36  T_8    56  logged 36/56  gap0 +0.1377 p_on0 0.211 last_t 64
+chain     s9 T_dense    14  T_8    16  logged 14/16  gap0 +0.1340 p_on0 0.209 last_t 24
+ctrl      s5 T_dense    30  T_8    32  logged 30/32  gap0 +0.1550 p_on0 0.194 last_t 40
+ctrl      s6 T_dense    46  T_8    48  logged 46/48  gap0 +0.1544 p_on0 0.198 last_t 56
+fresh     s5 T_dense    22  T_8    40  logged 22/40  gap0 +0.1453 p_on0 0.203 last_t 48
+fresh     s6 T_dense    30  T_8    32  logged 30/32  gap0 +0.1453 p_on0 0.203 last_t 40
+fresh     s7 T_dense    26  T_8    48  logged 26/48  gap0 +0.1453 p_on0 0.203 last_t 56
+fresh     s8 T_dense    34  T_8    40  logged 34/40  gap0 +0.1453 p_on0 0.203 last_t 48
+fresh     s9 T_dense    28  T_8    32  logged 28/32  gap0 +0.1453 p_on0 0.203 last_t 40
+p3fresh   s5 T_dense    24  T_8    24  logged 24/24  gap0 -0.0214 p_on0 0.364 last_t 32
+p3fresh   s6 T_dense    36  T_8    40  logged 36/40  gap0 -0.0214 p_on0 0.364 last_t 48
+p3fresh   s7 T_dense    28  T_8    32  logged 28/32  gap0 -0.0214 p_on0 0.364 last_t 40
+twin      s5 T_dense    34  T_8    40  logged 34/40  gap0 -0.0124 p_on0 0.361 last_t 48
+twin      s6 T_dense    26  T_8    32  logged 26/32  gap0 +0.0153 p_on0 0.333 last_t 40
+twin      s7 T_dense    20  T_8    24  logged 20/24  gap0 +0.0168 p_on0 0.332 last_t 32
+Clause F {'T_8': [40, 32, 48, 40, 32], 'censored': [False, False, False, False, False], 'G_F': 37.94304975646898, 'lo': 30.631206113665222, 'hi': 47.0002721890736, 'how': 't-interval', 'verdict': 'UNSETTLED', 'S1_literal': 28.370851482009503, 'S3_rms': 7.786610614356132, 'S3_ans': 1.3158927754022158}
+Clause C {'seeds': [5, 6], 'T_chain': [28.0, 30.0], 'T_ctrl': [30.0, 46.0], 'R': [0.9333, 0.6522], 'R_geo': 0.7801894976054939, 'lo': 0.08001867365973322, 'hi': 7.6069200392185365, 'how': 't-interval', 'verdict': 'UNSETTLED', 'gap0_chain': 0.13825015078125005, 'gap0_ctrl': 0.15469858046875, 'median_ctrl': 38.0, 'T_abs': {'chain': [30, 30], 'ctrl': [30, 46]}, 'R_abs_geo': 0.8075728530872482, 'R_abs_lo': 0.0534334892383733, 'R_abs_hi': 12.20534017784335}
+sign-flip p (one-sided, chain faster): 0.25 of 4
+S10 twin {'T_8': [40, 32, 24], 'G': 31.3189411293509, 'lo': 16.577672385343185, 'hi': 59.16850391680859, 'how': 't-interval', 'pred': 26.424501440572346, 'on_law': 'unsettled'} S2 [0.6470588235294118, 1.1538461538461537, 1.3]
+p3fresh {5: {'T_dense': 24, 'T_8': 24, 'cens': False, 'gap0': -0.021371821874999974}, 6: {'T_dense': 36, 'T_8': 40, 'cens': False, 'gap0': -0.021371821874999974}, 7: {'T_dense': 28, 'T_8': 32, 'cens': False, 'gap0': -0.021371821874999974}}
+STATUS (Vera rebuild): UNCONFIRMED

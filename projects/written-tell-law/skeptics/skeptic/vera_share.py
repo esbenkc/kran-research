@@ -10,7 +10,7 @@ import glob, json, os, sys
 import numpy as np
 from safetensors import safe_open
 
-sys.path.insert(0, os.path.expanduser('~/work/theory-1127-tell-chain/swarm-theory-1127-tell-chain/skeptic'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vera_cues_chain_lib import build_u, gamma  # my own code from the parent room
 
 SNAP = glob.glob(os.path.expanduser('~/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/*'))[0]

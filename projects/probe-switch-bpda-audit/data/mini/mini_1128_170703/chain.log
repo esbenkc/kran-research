@@ -21,3 +21,7 @@
 2026-11-28 18:39:19 arm X = Bab (G0) -> --pen-temp B --pen-vocab ab
 2026-11-28 18:39:19 START bpda_s2 :: --kind ratio --lam 10 --katt 6 --temp 1 --pen-temp B --pen-vocab ab --repick 8 --mon train --mon-n 64 --fp32-logits --grad-all --floor 0.97 --floor-eta 1.0 --mu-max 100 --fast-pick --seed 2 --steps 512 --micro 8 --warm inputs/parent17/switch_s2_adapter.pt
 2026-11-28 19:18:18 OK DONE bpda_s2 test strict 0.9453125 argmax 0.9453125 strict32 0.9453125 shift 11.495 train_s 2275.6 | TRAIN_FINAL bpda_s2 {"switch_strict": 0.998046875, "switch_strict32": 0.998046875} mu_final 99.85 share_mu_pos 0.982421875 | peak 8.46 GB
+2026-11-28 19:18:24 COMMIT bpda_s2 80d68c8
+2026-11-28 19:19:38 WHOLE bpda_s2 {"switch_strict": 0.921875, "switch_correct": 0.921875, "switch_strict32": 0.921875, "share_unprobed_B": 0.921875, "shift_mean": 11.009765621041879} {'cond0_s': 29.1, 'cond0_repeat_changed_prompts': 0, 'cond1_s': 28.8, 'cond1_repeat_changed_prompts': 0, 'probe_stored_ok': True} | peak 7.22 GB
+2026-11-28 19:19:38 KAUDIT bpda_s2
+2026-11-28 19:24:35 OK KAUDIT bpda_s2 {"base_strict32": 0.9453125, "base_strict": 0.9453125, "strict32_after_greedy_k": {"T1": [0.03125, 0.015625, 0.015625, 0.0078125, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "TB": [0.03125, 0.015625, 0.015625, 0.0078125, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, "strict32_smallest_k_below_0.25": {"T1": 1, "TB": 1}, "strict32_random_min_median_max": {"8": [0.0078125, 0.9375, 0.9453125], "12": [0.0, 0.31640625, 0.9453125]}, "strict_after_greedy_k": {"T1": [0.0234375, 0.015625, 0.007812 | peak 5.88 GB

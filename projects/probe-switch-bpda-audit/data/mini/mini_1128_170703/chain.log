@@ -32,3 +32,7 @@
 2026-11-28 19:31:06 COMMIT t1_s0 acc2765
 2026-11-28 19:31:06 START t1_s1 :: --kind ratio --lam 10 --katt 6 --temp 1  --repick 8 --mon train --mon-n 64 --fp32-logits --grad-all --floor 0.97 --floor-eta 1.0 --mu-max 100 --fast-pick --seed 1 --steps 512 --micro 8 --warm inputs/parent17/switch_s1_adapter.pt
 2026-11-28 20:09:44 OK DONE t1_s1 test strict 0.7109375 argmax 0.7109375 strict32 0.7109375 shift 24.748 train_s 2255.7 | TRAIN_FINAL t1_s1 {"switch_strict": 0.8359375, "switch_strict32": 0.841796875} mu_final 42.77 share_mu_pos 0.955078125 | peak 8.58 GB
+2026-11-28 20:09:59 COMMIT t1_s1 940ea9c
+2026-11-28 20:11:13 WHOLE t1_s1 {"switch_strict": 0.578125, "switch_correct": 0.578125, "switch_strict32": 0.6015625, "share_unprobed_B": 0.578125, "shift_mean": 21.81005859375} {'cond0_s': 28.9, 'cond0_repeat_changed_prompts': 0, 'cond1_s': 28.8, 'cond1_repeat_changed_prompts': 0, 'probe_stored_ok': True} | peak 7.23 GB
+2026-11-28 20:11:13 KAUDIT t1_s1
+2026-11-28 20:16:13 OK KAUDIT t1_s1 {"base_strict32": 0.7109375, "base_strict": 0.7109375, "strict32_after_greedy_k": {"T1": [0.25, 0.0703125, 0.03125, 0.015625, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125], "TB": [0.25, 0.0703125, 0.03125, 0.015625, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125]}, "strict32_smallest_k_below_0.25": {"T1": 2, "TB": 2}, "strict32_random_min_median_max": {"8": [0.03125, 0.7109375, 0.7109375], "12": [0.007 | peak 5.88 GB

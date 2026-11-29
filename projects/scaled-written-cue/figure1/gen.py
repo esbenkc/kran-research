@@ -183,7 +183,7 @@ RED, INK, MUTE, BLUE, GREY = "#c8372d", "#1d1d1f", "#6b6f78", "#3d5a99", "#8d939
 HALO = 'stroke="#fbfaf8" stroke-width="6" paint-order="stroke"'
 
 # ---------- chart: one row per size ----------
-W, LX, RX = 1120, 250, 250
+W, LX, RX = 1120, 250, (250 if TX.get("in_r") else 200)
 XMIN, XMAX = 12, 2400
 top = 70
 ROWH = {1: 132, 3: 160, 5: 132}  # k3 has one more lane: L, the random cue on the first 3 tokens of this prompt
@@ -275,9 +275,11 @@ for i, k in enumerate((1, 3, 5)):
     nr = sum(CELLS[("R", k, sd)].get("verdict") == "IN" for sd in R_SEEDS)
     if any(c["state"] == "running" for c in ws):
         s.append(f'<text x="{W - RX + 14}" y="{cy + 12:.0f}" font-size="20" fill="{MUTE}">{TX["pending"]}</text>')
-    else:
+    elif TX.get("in_r"):
         s.append(f'<text x="{W - RX + 14}" y="{cy + 12:.0f}" font-size="20" fill="{INK}">{fill(TX["in_w"], n=NIN[k])}</text>')
         s.append(f'<text x="{W - RX + 14}" y="{cy + 38:.0f}" font-size="20" fill="{MUTE}">{fill(TX["in_r"], n=nr)}</text>')
+    else:
+        s.append(f'<text x="{W - RX + 14}" y="{cy + 14:.0f}" font-size="20" fill="{MUTE}">{fill(TX["in_w"], n=NIN[k])}</text>')
 s.append("</svg>")
 chart = "\n".join(s)
 
@@ -307,6 +309,8 @@ def arm_glyphs(arm):
 
 
 KEY = [(*arm_glyphs("W"), INK), (*arm_glyphs("R"), MUTE),
+       *([(glyph(f'<line x1="2" y1="13" x2="20" y2="13" stroke="{INK}" stroke-width="4"/><path d="M18 4 L34 13 L18 22 Z" fill="{INK}"/>', 36), TX["arrow_key"], INK)]
+         if TX.get("arrow_key") and any(c["state"] in ("cap", "wall") for c in CELLS.values()) else []),
        *([(glyph(f'<line x1="0" y1="13" x2="34" y2="13" stroke="{RED}" stroke-width="2.5" stroke-dasharray="3 5"/><circle cx="40" cy="13" r="7" fill="#fbfaf8" stroke="{RED}" stroke-width="3"/>', 50), TX["ext_key"], INK)] if EXT else []),
        (glyph(f'<path d="M13 3 L23 13 L13 23 L3 13 Z" fill="{BLUE}"/>', 26), TX["planted_key"], BLUE),
        (glyph(f'<path d="M13 3 L23 13 L13 23 L3 13 Z" fill="#fbfaf8" stroke="{BLUE}" stroke-width="3"/>', 26), TX["l_key"], BLUE),

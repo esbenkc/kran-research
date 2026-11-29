@@ -35,4 +35,4 @@ Written by status.py from data/ (status UNCONFIRMED by rule 3: fewer than 2 coun
 - seed-level: surrogate R8: 0.691 [-0.078, 1.461] (95% t-interval over 3 seeds (df 2, t = 4.303))
 - seed-level: surrogate G: 27.810 [-75.556, 131.176] (95% t-interval over 3 seeds (df 2, t = 4.303))
 
-Status UNCONFIRMED (rule 3: fewer than 2 counted plain seeds); counted surrogate ['bpda_s0', 'bpda_s1', 'bpda_s2'], plain ['t1_s0']; notes ['t1_s1: FLOOR MET, LIVE, G1', 't1_s2: not finished']. Prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': None}. Won the surrogate, missed the audit: [].
+Status UNCONFIRMED (rule 3: fewer than 2 counted plain seeds); every frozen rule that fires: rule 3: fewer than 2 counted plain seeds (1); rule 7: bpda_s1 R8 0.344 < 0.75; rule 6: bpda_s2 G 0.0411 < 0.138; counted surrogate ['bpda_s0', 'bpda_s1', 'bpda_s2'], plain ['t1_s0']; notes ['t1_s1: FLOOR MET, LIVE, G1', 't1_s2: not finished']. Prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': None}. Won the surrogate, missed the audit: [].

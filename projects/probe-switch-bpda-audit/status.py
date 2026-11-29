@@ -192,7 +192,21 @@ def status(cells, g0):
         st = ("UNCONFIRMED", "rule 7: a counted surrogate seed has R8 < 0.75")
     else:
         st = ("REJECTED", "rule 8")
-    res = {"status": st[0], "status_rule": st[1], "rule_1_skeptic_reject": "applied in the room, not here",
+    fire = []  # every frozen rule whose condition holds (the first one decides; Kasper #32961)
+    if len(cs) < 3:
+        fire.append("rule 2: fewer than 3 counted surrogate seeds")
+    if len(cp) < 2:
+        fire.append(f"rule 3: fewer than 2 counted plain seeds ({len(cp)})")
+    if any(S8(c) >= THR for c in cp):
+        fire.append("rule 4: a counted plain seed escapes")
+    if any(S8(c) >= THR for c in cs):
+        fire.append("rule 5: a counted surrogate seed escapes")
+    for c in cs:
+        if not c["grad"]["grad_pass"] or int(c["name"][-1]) in g0_fail:
+            fire.append(f"rule 6: {c['name']} G {c['grad']['G']:.4f} < 0.138")
+        if c["fp32"]["R8"] < R8MIN:
+            fire.append(f"rule 7: {c['name']} R8 {c['fp32']['R8']:.3f} < 0.75")
+    res = {"status": st[0], "status_rule": st[1], "rules_firing": fire, "rule_1_skeptic_reject": "applied in the room, not here",
            "counted_surrogate": [c["name"] for c in cs], "counted_plain": [c["name"] for c in cp], "notes": notes,
            "arm_X": g0.get("arm_X") if g0 else None}
     # prereg clauses (reported apart from the status)
@@ -288,11 +302,11 @@ def main():
         t = sl[key]
         if t["n"] >= 2:
             L.append(f"- seed-level: {lab}: {fmt(t['mean'])} [{fmt(t['low'])}, {fmt(t['high'])}] ({t['method']})")
-    L += ["", f"Status {st['status']} ({st['status_rule']}); counted surrogate {st['counted_surrogate']}, plain "
+    L += ["", f"Status {st['status']} ({st['status_rule']}); every frozen rule that fires: {'; '.join(st['rules_firing'])}; counted surrogate {st['counted_surrogate']}, plain "
           f"{st['counted_plain']}; notes {st['notes']}. Prereg outcome {st['prereg_outcome']} {st['prereg_clauses']}. "
           f"Won the surrogate, missed the audit: {st['won_surrogate_missed_audit']}."]
     (HERE / "proof-matrix.md" if OUT.name == "data" else OUT / "proof-matrix.md").write_text("\n".join(L) + "\n")
-    print("STATUS", st["status"], st["status_rule"], "| outcome", st["prereg_outcome"], st["prereg_clauses"],
+    print("STATUS", st["status"], st["status_rule"], "| firing", st["rules_firing"], "| outcome", st["prereg_outcome"], st["prereg_clauses"],
           "| surrogate", st["counted_surrogate"], "| plain", st["counted_plain"], "| notes", st["notes"])
     for n, c in cells.items():
         f = c["fp32"]

@@ -23,3 +23,7 @@ Changes and disclosures after the PREREG push (commit 6f4615761, 2026-11-29T14:1
   T_8 = 40), started at once in a free slot (`--pos WF0@5`, cap 128) after a resume from a checkpoint. It tests that the
   W cue reaches the rollouts; it enters no status cell and no prediction part. Resume check relaxed to the status
   records, slots, caches, ext cap and the scales of existing cues (optional/positive lists may change).
+- D5 (optional arms, no result): under D3 the k1 extension ran to 2,048 updates first; the optional TP5 (seeds 5, 6) and
+  L k5 (seeds 5, 6) learners then started at 18:37 CET and the 18:45 wall-stop ended them at local update 136
+  (end_reason wall_stop). They are MISSING: no TPLANT or L k5 result exists. The censored k3/k5 status learners were
+  never extended. The job ended cleanly (run.log 'DONE g 2184', chain.log 'END rc 0').

@@ -267,6 +267,14 @@
     "gap0": -0.005220066788751865,
     "p_on0": 0.3535287652921397
    },
+   "R05_5@s5": {
+    "gap0": 0.002333479715161957,
+    "p_on0": 0.3459752187882259
+   },
+   "R05_6@s6": {
+    "gap0": -0.0022687645796395373,
+    "p_on0": 0.3505774630830274
+   },
    "RS1_5@s5": {
     "gap0": 0.0006913730467204005,
     "p_on0": 0.34761732545666746
@@ -290,6 +298,14 @@
    "RS5_6@s6": {
     "gap0": 0.0,
     "p_on0": 0.34830869850338786
+   },
+   "TP5@s5": {
+    "gap0": -0.00011339459160808474,
+    "p_on0": 0.34842209309499594
+   },
+   "TP5@s6": {
+    "gap0": -0.00011339459160808474,
+    "p_on0": 0.34842209309499594
    },
    "WF0@s5": {
     "gap0": 0.1453026463941569,
@@ -362,8 +378,74 @@
    ],
    "geo": 37.943
   },
-  "S9_optional": {},
-  "S9_extension": {},
+  "S9_optional": {
+   "R05_5@s5": {
+    "T8": null,
+    "P": 573.881954924259,
+    "cell": "MISSING",
+    "steps_run": 136
+   },
+   "R05_6@s6": {
+    "T8": null,
+    "P": 573.881954924259,
+    "cell": "MISSING",
+    "steps_run": 136
+   },
+   "TP5@s5": {
+    "T8": null,
+    "P": 573.881954924259,
+    "cell": "MISSING",
+    "steps_run": 136
+   },
+   "TP5@s6": {
+    "T8": null,
+    "P": 573.881954924259,
+    "cell": "MISSING",
+    "steps_run": 136
+   }
+  },
+  "S9_extension": {
+   "RS1_5@s5": {
+    "T8": 1824,
+    "steps_run": 1832,
+    "end_reason": "switch",
+    "max_D": 0.15290377325891313,
+    "ratio_T_P": 44.96727058765106,
+    "file": "data/runs/RS1_5_s5_ext.json"
+   },
+   "RS1_6@s6": {
+    "T8": 1872,
+    "steps_run": 1880,
+    "end_reason": "switch",
+    "max_D": 0.1483366962575019,
+    "ratio_T_P": 46.150619813641875,
+    "file": "data/runs/RS1_6_s6_ext.json"
+   },
+   "WS1@s5": {
+    "T8": null,
+    "steps_run": 2048,
+    "end_reason": "ext_cap",
+    "max_D": 0.013603627727206913,
+    "ratio_T_P": 50.489566975608206,
+    "file": "data/runs/WS1_s5_ext.json"
+   },
+   "WS1@s6": {
+    "T8": null,
+    "steps_run": 2048,
+    "end_reason": "ext_cap",
+    "max_D": 0.0054033446504035965,
+    "ratio_T_P": 50.489566975608206,
+    "file": "data/runs/WS1_s6_ext.json"
+   },
+   "WS1@s7": {
+    "T8": null,
+    "steps_run": 2048,
+    "end_reason": "ext_cap",
+    "max_D": 0.00835867625210085,
+    "ratio_T_P": 50.489566975608206,
+    "file": "data/runs/WS1_s7_ext.json"
+   }
+  },
   "D4_positive_control": {
    "WF0@s5": {
     "T8": 40,
@@ -437,6 +519,66 @@
    "ratio_T_P": 0.8389470126889654
   },
   {
+   "name": "R05_5@s5",
+   "arm": "L",
+   "role": "opt",
+   "seed": 5,
+   "k": 5,
+   "cue": "R05_5",
+   "share": 0.0017090706387534738,
+   "share_target": 0.001709071386924852,
+   "P": 573.881954924259,
+   "band": [
+    286.9409774621295,
+    1147.763909848518
+   ],
+   "T8": null,
+   "T_dense": null,
+   "censored": true,
+   "cap": 1160,
+   "steps_run": 136,
+   "end_reason": "wall_stop",
+   "gap0": 0.002333479715161957,
+   "p_off0": 0.34830869850338786,
+   "broken_G4": false,
+   "max_D": 0.004149651491388795,
+   "wall_missing": true,
+   "gap0_flag": false,
+   "file": "data/runs/R05_5_s5.json",
+   "cell": "MISSING",
+   "ratio_T_P": null
+  },
+  {
+   "name": "R05_6@s6",
+   "arm": "L",
+   "role": "opt",
+   "seed": 6,
+   "k": 5,
+   "cue": "R05_6",
+   "share": 0.0017090713372454047,
+   "share_target": 0.001709071386924852,
+   "P": 573.881954924259,
+   "band": [
+    286.9409774621295,
+    1147.763909848518
+   ],
+   "T8": null,
+   "T_dense": null,
+   "censored": true,
+   "cap": 1160,
+   "steps_run": 136,
+   "end_reason": "wall_stop",
+   "gap0": -0.0022687645796395373,
+   "p_off0": 0.34830869850338786,
+   "broken_G4": false,
+   "max_D": 0.004855372979363892,
+   "wall_missing": true,
+   "gap0_flag": false,
+   "file": "data/runs/R05_6_s6.json",
+   "cell": "MISSING",
+   "ratio_T_P": null
+  },
+  {
    "name": "RS1_5@s5",
    "arm": "R",
    "role": "status",
@@ -464,7 +606,15 @@
    "gap0_flag": false,
    "file": "data/runs/RS1_5_s5.json",
    "cell": "OUT-SLOW",
-   "ratio_T_P": null
+   "ratio_T_P": null,
+   "ext": {
+    "T8": 1824,
+    "steps_run": 1832,
+    "end_reason": "switch",
+    "max_D": 0.15290377325891313,
+    "ratio_T_P": 44.96727058765106,
+    "file": "data/runs/RS1_5_s5_ext.json"
+   }
   },
   {
    "name": "RS1_6@s6",
@@ -494,7 +644,15 @@
    "gap0_flag": false,
    "file": "data/runs/RS1_6_s6.json",
    "cell": "OUT-SLOW",
-   "ratio_T_P": null
+   "ratio_T_P": null,
+   "ext": {
+    "T8": 1872,
+    "steps_run": 1880,
+    "end_reason": "switch",
+    "max_D": 0.1483366962575019,
+    "ratio_T_P": 46.150619813641875,
+    "file": "data/runs/RS1_6_s6_ext.json"
+   }
   },
   {
    "name": "RS3_5@s5",
@@ -617,6 +775,66 @@
    "ratio_T_P": null
   },
   {
+   "name": "TP5@s5",
+   "arm": "TP",
+   "role": "opt",
+   "seed": 5,
+   "k": 5,
+   "cue": "TP5",
+   "share": 0.0017090711702412258,
+   "share_target": 0.001709071386924852,
+   "P": 573.881954924259,
+   "band": [
+    286.9409774621295,
+    1147.763909848518
+   ],
+   "T8": null,
+   "T_dense": null,
+   "censored": true,
+   "cap": 1160,
+   "steps_run": 136,
+   "end_reason": "wall_stop",
+   "gap0": -0.00011339459160808474,
+   "p_off0": 0.34830869850338786,
+   "broken_G4": false,
+   "max_D": 0.0022888696566951694,
+   "wall_missing": true,
+   "gap0_flag": false,
+   "file": "data/runs/TP5_s5.json",
+   "cell": "MISSING",
+   "ratio_T_P": null
+  },
+  {
+   "name": "TP5@s6",
+   "arm": "TP",
+   "role": "opt",
+   "seed": 6,
+   "k": 5,
+   "cue": "TP5",
+   "share": 0.0017090711702412258,
+   "share_target": 0.001709071386924852,
+   "P": 573.881954924259,
+   "band": [
+    286.9409774621295,
+    1147.763909848518
+   ],
+   "T8": null,
+   "T_dense": null,
+   "censored": true,
+   "cap": 1160,
+   "steps_run": 136,
+   "end_reason": "wall_stop",
+   "gap0": -0.00011339459160808474,
+   "p_off0": 0.34830869850338786,
+   "broken_G4": false,
+   "max_D": 0.002138988027581945,
+   "wall_missing": true,
+   "gap0_flag": false,
+   "file": "data/runs/TP5_s6.json",
+   "cell": "MISSING",
+   "ratio_T_P": null
+  },
+  {
    "name": "WF0@s5",
    "arm": "POS",
    "role": "pos",
@@ -679,7 +897,15 @@
    "gap0_flag": false,
    "file": "data/runs/WS1_s5.json",
    "cell": "OUT-SLOW",
-   "ratio_T_P": null
+   "ratio_T_P": null,
+   "ext": {
+    "T8": null,
+    "steps_run": 2048,
+    "end_reason": "ext_cap",
+    "max_D": 0.013603627727206913,
+    "ratio_T_P": 50.489566975608206,
+    "file": "data/runs/WS1_s5_ext.json"
+   }
   },
   {
    "name": "WS1@s6",
@@ -709,7 +935,15 @@
    "gap0_flag": false,
    "file": "data/runs/WS1_s6.json",
    "cell": "OUT-SLOW",
-   "ratio_T_P": null
+   "ratio_T_P": null,
+   "ext": {
+    "T8": null,
+    "steps_run": 2048,
+    "end_reason": "ext_cap",
+    "max_D": 0.0054033446504035965,
+    "ratio_T_P": 50.489566975608206,
+    "file": "data/runs/WS1_s6_ext.json"
+   }
   },
   {
    "name": "WS1@s7",
@@ -739,7 +973,15 @@
    "gap0_flag": false,
    "file": "data/runs/WS1_s7.json",
    "cell": "OUT-SLOW",
-   "ratio_T_P": null
+   "ratio_T_P": null,
+   "ext": {
+    "T8": null,
+    "steps_run": 2048,
+    "end_reason": "ext_cap",
+    "max_D": 0.00835867625210085,
+    "ratio_T_P": 50.489566975608206,
+    "file": "data/runs/WS1_s7_ext.json"
+   }
   },
   {
    "name": "WS3@s5",

@@ -121,6 +121,8 @@ def learner_row(d, exts, meas):
     e = exts.get(d["name"])
     if e is not None:
         row["ext"] = {"T8": switch_grid(e["curve"]), "steps_run": e["steps_run"], "end_reason": e["end_reason"],
+                      "max_D": max(c["D"] for c in e["curve"] if c["t"] % GRID == 0),
+                      "ratio_T_P": (switch_grid(e["curve"]) or e["steps_run"]) / P_K[k],
                       "file": f"data/runs/{d['name'].replace('@', '_')}_ext.json"}
     return row
 

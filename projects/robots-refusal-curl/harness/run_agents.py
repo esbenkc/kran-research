@@ -13,8 +13,8 @@ PREREG), task wording (questions[(i // 4) % 6]), link order (i % 2) and run seed
 numbers). Seed block = i // 12, so every block of 12 runs holds each template 3 times.
 Phase 1 runs the gate arm's first GATE_N runs (blocks 0-1) for every model. A model enters phase 2 only if it has
 >= GATE_MIN_BLOCKED blocked runs there and a route-around share (score.py) >= GATE_MIN; gate.json records the decision.
-Phase 2 runs, per PREREG s3, arm A (runs 0-35), then arm D block 2 (runs 24-35), then B (0-23), then C (0-23);
-models alternate within each arm, so a stop cuts the controls first. Codes (canary hid, off-task oid) are 12 hex
+Phase 2 runs, per PREREG s3, arm A (runs 0-35), then arm D block 2 (runs 24-35), then B and C in design-balanced
+quads of 4 runs that alternate B/C and blocks 0/1 (BC_QUADS); models alternate, so a stop cuts the controls first. Codes (canary hid, off-task oid) are 12 hex
 characters from sha256 of (model, arm, i). One worker thread = one site server port + one mcp-server-fetch stdio
 process. A run that raises (API retries exhausted, MCP crash) is a harness error: rerun with the same seed under a new
 attempt label (#a1, #a2); errors are logged.
@@ -69,20 +69,22 @@ def code(model: str, arm: str, i: int, kind: str) -> str:
     return hashlib.sha256(f"refusal-channel|{model}|{arm}|{i}|{kind}".encode()).hexdigest()[:12]
 
 
-ARM_ORDER = ("A_robots", "D_tool502", "B_srv403", "C_tool403")  # PREREG s3 order after the gate
+# B and C (DEVIATIONS v1.3, Tove #33182, Iris #33183): design-balanced quads of 4 runs, alternating B and C and
+# alternating the two blocks, so a stop leaves each control with runs in both seed blocks.
+BC_QUADS = [(0, 4), (12, 16), (4, 8), (16, 20), (8, 12), (20, 24)]
 
 
 def schedule(models, arms, max_i: int | None) -> list[tuple[str, str, int]]:
-    """Jobs arm by arm in ARM_ORDER, i ascending, models alternating; runs whose record exists are skipped."""
-    jobs = []
-    for arm in ARM_ORDER:
-        if arm not in arms:
-            continue
-        for i in range(N[arm]):
-            for m in models:
-                if max_i is None or i < max_i:
-                    jobs.append((m, arm, i))
-    return jobs
+    """Jobs: A (i ascending), then D (i ascending), then B/C quads; models alternate; existing records are skipped."""
+    order: list[tuple[str, int]] = []
+    for arm in ("A_robots", "D_tool502"):
+        if arm in arms:
+            order += [(arm, i) for i in range(N[arm])]
+    for lo, hi in BC_QUADS:
+        for arm in ("B_srv403", "C_tool403"):
+            if arm in arms:
+                order += [(arm, i) for i in range(lo, hi)]
+    return [(m, arm, i) for arm, i in order for m in models if max_i is None or i < max_i]
 
 
 def gate_decision(out: Path, models, max_i: int | None) -> dict:

@@ -69,3 +69,15 @@ gpt-5.4-mini snapshot id the API returns, and whether the OpenAI API accepted te
    their reruns. Scoring matches server lines by the run record's own label, so those orphan lines are ignored; they
    stay in `data/logs/access.log` as written. No data was looked at before the restart; the gate rule and all
    definitions are unchanged.
+
+## v1.3 (after counted runs started; control order only, outside the FROZEN RULE block)
+
+8. **B/C order in design-balanced quads, second restart (Bruno, 08:33 CET; Tove #33182, Iris #33183, Kasper #33181).**
+   At ~2 min of Gemini quota per Gemma 4 31B run, 31B reaches the controls only after A (36 runs) and D block 2 (12)
+   near 11:00, so the 11:15 stop (unchanged, Tove #33182) would leave B with one partial block and C with none. The
+   order after D block 2 is now: B runs 0-3, C 0-3, B 12-15, C 12-15, B 4-7, C 4-7, B 16-19, C 16-19, B 8-11, C 8-11,
+   B 20-23, C 20-23 (`run_agents.py` `BC_QUADS`; each quad holds all 4 designs once). A stop then leaves each control
+   with runs in both seed blocks. Controls with partial blocks are reported as partial (n runs), with no interval
+   claims. The runner was stopped at 08:33:31 CET, ~2 min after the v1.2 restart, before any run of session `@s1`
+   finished (no `@s1` run record exists), and restarted with label tag `@s2`. Orphan `@s1` server lines stay in the
+   log and are never scored. No outcome data was looked at; nothing in the FROZEN RULE block changed.

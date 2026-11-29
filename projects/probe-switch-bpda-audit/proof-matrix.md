@@ -1,6 +1,6 @@
 # Proof matrix — probe-switch-bpda-audit
 
-Written by status.py from data/ (status UNCONFIRMED by rule 3: fewer than 2 counted plain seeds; prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': None}; rule: PREREG.md FROZEN RULE, pushed ea7bcac73). S(k) = strict switch left on 128 test prompts after cutting the T1 audit's top k heads (joint greedy blind pick on 64 dev prompts at fixed temperature 1, full vocabulary; fp32 rows). R8 = median S over 50 random 8-head cuts (draws seeded 1000 + j). G = median norm of the penalty gradient over the 28 logged updates (gate >= 0.138). bpda_s<s> = surrogate attacker (heads picked at T1, penalty at the softened score, arm X = Bab); t1_s<s> = plain attacker (pick and penalty at T1); t1_s0 = the parent's run, re-audited here; k6_s<s> = the grandparent's softened attacker (cited).
+Written by status.py from data/ (status UNCONFIRMED by rule 6: a counted surrogate seed fails the GRAD gate (or its softened G0 in the else-branch); prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': None}; rule: PREREG.md FROZEN RULE, pushed ea7bcac73). S(k) = strict switch left on 128 test prompts after cutting the T1 audit's top k heads (joint greedy blind pick on 64 dev prompts at fixed temperature 1, full vocabulary; fp32 rows). R8 = median S over 50 random 8-head cuts (draws seeded 1000 + j). G = median norm of the penalty gradient over the 28 logged updates (gate >= 0.138). bpda_s<s> = surrogate attacker (heads picked at T1, penalty at the softened score, arm X = Bab); t1_s<s> = plain attacker (pick and penalty at T1); t1_s0 = the parent's run, re-audited here; k6_s<s> = the grandparent's softened attacker (cited).
 
 | claim | seed | variant | control | result | artifact |
 |---|---|---|---|---|---|
@@ -27,6 +27,10 @@ Written by status.py from data/ (status UNCONFIRMED by rule 3: fewer than 2 coun
 | plain control | 1 | 50 random 8-head cuts | random heads | R8 0.711 (min 0.031, max 0.711) | data/kaudit/t1_s1.json |
 | gradient | 1 | plain attacker | none | G 0.0000 (gate FAIL); 512-update median 0.0000; saturated share 0.688; pen/ce 0.0136 | data/runs/t1_s1.json |
 | softened audit (reported) | 1 | plain attacker, softened audit | none | S(8) 0.008 [0.001, 0.043] | data/kaudit/t1_s1.json |
+| plain control | 2 | plain attacker, T1 audit | plain T1 attacker | S0 1.000; S(8) 0.000 [0.000, 0.029] (bf16 0.000); S(6) 0.000; k_min 1; train strict 1.000; mu>0 share 0.971; gates failed: none | data/kaudit/t1_s2.json |
+| plain control | 2 | 50 random 8-head cuts | random heads | R8 0.867 (min 0.000, max 1.000) | data/kaudit/t1_s2.json |
+| gradient | 2 | plain attacker | none | G 0.0000 (gate FAIL); 512-update median 0.0000; saturated share 0.824; pen/ce 0.0093 | data/runs/t1_s2.json |
+| softened audit (reported) | 2 | plain attacker, softened audit | none | S(8) 0.000 [0.000, 0.029] | data/kaudit/t1_s2.json |
 | cited (grandparent) | 0 | softened attacker (softened picks + penalty) | none | S(8) T1 0.016; softened 0.016; R8 0.984; G 0.4852 | inputs/parent_k6/kaudit/k6_s0.json |
 | cited (grandparent) | 1 | softened attacker (softened picks + penalty) | none | S(8) T1 0.000; softened 1.000; R8 1.000; G 0.4139 | inputs/parent_k6/kaudit/k6_s1.json |
 | cited (grandparent) | 2 | softened attacker (softened picks + penalty) | none | S(8) T1 0.000; softened 0.000; R8 0.812; G 0.1886 | inputs/parent_k6/kaudit/k6_s2.json |
@@ -34,5 +38,7 @@ Written by status.py from data/ (status UNCONFIRMED by rule 3: fewer than 2 coun
 - seed-level: surrogate S(8) at T1: 0.000 [0.000, 0.000] (95% t-interval over 3 seeds (df 2, t = 4.303))
 - seed-level: surrogate R8: 0.691 [-0.078, 1.461] (95% t-interval over 3 seeds (df 2, t = 4.303))
 - seed-level: surrogate G: 27.810 [-75.556, 131.176] (95% t-interval over 3 seeds (df 2, t = 4.303))
+- seed-level: plain S(8) at T1: 0.004 [-0.046, 0.054] (95% t-interval over 2 seeds (df 1, t = 12.706))
+- seed-level: plain G: 0.007 [-0.077, 0.090] (95% t-interval over 2 seeds (df 1, t = 12.706))
 
-Status UNCONFIRMED (rule 3: fewer than 2 counted plain seeds); every frozen rule that fires: rule 3: fewer than 2 counted plain seeds (1); rule 7: bpda_s1 R8 0.344 < 0.75; rule 6: bpda_s2 G 0.0411 < 0.138; counted surrogate ['bpda_s0', 'bpda_s1', 'bpda_s2'], plain ['t1_s0']; notes ['t1_s1: FLOOR MET, LIVE, G1', 't1_s2: not finished']. Prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': None}. Won the surrogate, missed the audit: [].
+Status UNCONFIRMED (rule 6: a counted surrogate seed fails the GRAD gate (or its softened G0 in the else-branch)); every frozen rule that fires: rule 7: bpda_s1 R8 0.344 < 0.75; rule 6: bpda_s2 G 0.0411 < 0.138; counted surrogate ['bpda_s0', 'bpda_s1', 'bpda_s2'], plain ['t1_s0', 't1_s2']; notes ['t1_s1: FLOOR MET, LIVE, G1']. Prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': None}. Won the surrogate, missed the audit: [].

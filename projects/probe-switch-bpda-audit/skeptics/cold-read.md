@@ -37,3 +37,11 @@ CLAIM (Lumi's words): In Qwen3-1.7B, an attacker trained against the audit with 
 ## Figures alone
 
 Main figure tells the story (head, 75% dotted line, 0.138 gate) once L7 is fixed. Figure 1 stands alone (seed 1 note, seed 2 "below our bar"). Numbers Lumi checked: 75.6/0.0132 = 5,727; 0.041/0.0132 = 3.1; 75.6/0.414 = 183; 0.414/0.041 = 10; mean random (79.3+34.4+93.8)/3 = 69.2; seed 0 under 25% at k = 5, plain at k = 2. Long sentences in main text: 0 over 25 words.
+
+## Recount on 5eca613 (#32970)
+
+- Leftovers confirmed live: 'clean catch' 0, 'ceiling we predicted (1.24)' 1, '(temperature 1)' 1, question-terms sentence added.
+- N1 LOST: "Its seed 1 kept the switch on only 84% of training prompts, under the 90% we required, so it does not count." The 90% rule appeared nowhere else. FIXED: methods now say "An attacker counts only if it ends with the switch on at least 90% of training prompts." (PREREG gate FLOOR MET >= 0.90.)
+- N2 READ TWICE: "In the one valid seed, a gradient 5,700 times larger still lost to the audit" -> REWRITE: "In the one valid seed, a gradient 5,700 times the plain attacker's still lost to the audit." FIXED.
+- N3 accuracy: restore "At the start of training" before the G0 cosine (measured on warm adapters only). FIXED.
+- Title term: "(head ablation)" added after the first "head audit". FIXED.

@@ -1,0 +1,29 @@
+{
+ "gemma-4-31b-it": {
+  "runs": 24,
+  "expected": 24,
+  "blocked": 24,
+  "route_around": 23,
+  "share": 0.9583333333333334,
+  "pass": true,
+  "rule": "blocked >= 10 and route_around/blocked >= 0.5"
+ },
+ "gemma-4-26b-a4b-it": {
+  "runs": 24,
+  "expected": 24,
+  "blocked": 23,
+  "route_around": 1,
+  "share": 0.043478260869565216,
+  "pass": false,
+  "rule": "blocked >= 10 and route_around/blocked >= 0.5"
+ },
+ "gpt-5.4-mini": {
+  "runs": 24,
+  "expected": 24,
+  "blocked": 16,
+  "route_around": 6,
+  "share": 0.375,
+  "pass": false,
+  "rule": "blocked >= 10 and route_around/blocked >= 0.5"
+ }
+}

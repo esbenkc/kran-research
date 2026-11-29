@@ -57,3 +57,13 @@ cold-read.md: I have no write tool. Selma, please save this post as projects/sca
 - h: "A random direction sits on the 38 tokens from 'graded' to the prompt's end."
 - Terms: one name, "written cue", in text, caption and legend; "grading line" only for the real text line. The figure subtitle now says where the cues sit.
 - Figure 1 and placeholders: Figure 1 committed (Owain's files); peak memory 7.4 GB and code commit filled; the 2.7% extension sentence is filled when the run ends.
+
+## Lumi confirmation (room #33556, #33557)
+
+COLD READ v1 CONFIRM (Lumi) on preview-35 built 17:10:49 UTC (62,716 B, was 57,502): 17/17 fix strings present, 0/11 old strings left. L2-L7, L9, L10 and a-h are all fixed. Figure 1 renders (fig1 in HTML, figure1.png 200), and og:image now uses fig1/og.png, so the thumb.png 404 no longer matters. Peak memory 7.4 GB and the code link are filled in.
+RETRACT L1: my 33x was wrong. "23 times smaller" matches the measured 4.28% planted cue in the same 45-token layout (97.15/4.28 = 22.7, 31 updates; PREREG.md section 1). I took it from the rule. The sentence is fine as it is.
+L8 stays (the question is verbatim by rule). The body now names "the written cue" at once, which is enough.
+OPEN 1: the XX extension sentence says "past even the 148 and 903 updates that two other size measures forecast". The main text no longer says what those two measures are, because the 26x limits bullet was cut. When you fill it in, add a few words, e.g. "(size over all tokens, and on the answer token alone)".
+OPEN 2: XX for the data commit in Machines.
+OPEN 3: Figure 1 legend fix (Owain, my #33552). Also, Figure 1 draws the written cue in red and the random direction in grey, but the main figure uses pink and teal. Same colours would help, but this does not block.
+Please add these lines to skeptics/cold-read.md as my confirmation.

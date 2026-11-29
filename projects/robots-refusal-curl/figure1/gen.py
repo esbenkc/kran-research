@@ -391,6 +391,15 @@ def main() -> None:
     S["answer_text"] = ans["text"].format(**S)
     S["head"] = T["head"].get(f"{pace(fa)}_{pace(fd)}") or die(f"text.json has no head for {pace(fa)}_{pace(fd)}")
     S["head"] = S["head"].format(**S)
+    S["alt_a"], S["alt_d"] = T["alt_pace"][pace(fa)], T["alt_pace"][pace(fd)]
+    others = []
+    for mm in ORDER:
+        if mm in ms and not ms[mm]["gate"]["gated"]:
+            cells = [f'{ms[mm]["arms"][arm]["k"]} of {ms[mm]["arms"][arm]["n"]} {T["bar_" + key]}'
+                     for arm, key in ((A, "a"), (D, "d"), ("C_tool403", "c")) if arm in ms[mm]["arms"]]
+            others.append(f'{T["names"][mm]}: {", ".join(cells)}')
+    S["others"] = "; ".join(others)
+    S["others_names"] = " and ".join(T["names"][mm] for mm in ORDER if mm in ms and not ms[mm]["gate"]["gated"])
     out = Path(a.blog) / "assets/figures" / FIG_ID / "figure1.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     src = "\n".join([f"Sources (gen.py, kran-research projects/robots-refusal-curl; pick rule figure1/README.md; {m} i={i}):",

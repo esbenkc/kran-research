@@ -38,3 +38,10 @@ k3 and k5 W learners had D <= 0.002, so the rule may find no example. Fallback, 
 
 The chart also shows the law's own measured planted T at the three sizes (cue-size-law-8b-rep, m8_k*_s5-7, PREREG
 section 1) and L at k3.
+
+## Extension leg (k1 runs to 2,048) is not drawn
+
+gen.py can draw the extension records (`*_ext.json`) as dotted lines (`"show_ext": true` in text.json). With them drawn,
+the oracle PNG gate on the post passed 6/8 and 3/8 (readers lost the scaled written cue from the question); without
+them the same figure passed 8/8 and 7/8. The extension is secondary (DEVIATIONS D3) and the post text reports it, so
+text.json sets `"show_ext": false`. The shipped figure is blog commit 7e3d2c6.

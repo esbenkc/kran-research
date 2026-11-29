@@ -157,7 +157,7 @@ def esc(s):
 
 
 def num(v):
-    return "–" if v is None else f"{v:.0f}"
+    return "–" if v is None else f"{v:,.0f}"
 
 
 def pct(v):
@@ -187,6 +187,9 @@ W, LX, RX = 1120, 250, (250 if TX.get("in_r") else 200)
 XMIN, XMAX = 12, 2400
 top = 70
 ROWH = {1: 132, 3: 160, 5: 132}  # k3 has one more lane: L, the random cue on the first 3 tokens of this prompt
+for _k in ROWH:  # room under the random-direction lane for the label of switches after the stop
+    if TX.get("show_ext", True) and any(kk == _k and e["state"] == "ok" for (a_, kk, sd), e in EXT.items()):
+        ROWH[_k] += 22
 BOT = top + sum(ROWH.values())
 
 
@@ -238,6 +241,7 @@ for i, k in enumerate((1, 3, 5)):
             s.append(diamond(X(min(c["T"], XMAX)) + (0, 16, -16, 32, -32)[n], lane_l, 9, "#fbfaf8"))
             if c["state"] in ("cap", "wall"):
                 s.append(f'<text x="{X(min(c["T"], XMAX)) + 14:.1f}" y="{lane_l + 8:.1f}" font-size="24" font-weight="800" fill="{BLUE}" {HALO}>+</text>')
+    EXT_LAB, EXT_NONE = {}, {}
     for arm, ss, yl in (("W", W_SEEDS, lane_w), ("R", R_SEEDS, lane_r)):
         seen = {}
         for sd in ss:
@@ -248,16 +252,18 @@ for i, k in enumerate((1, 3, 5)):
             seen[c["T"]] = n + 1
             cens = c["state"] in ("cap", "wall")
             x = X(min(max(c["T"], XMIN), XMAX)) + (0 if cens else (0, 18, -18, 36, -36)[n])
-            y = yl + ((0, -9, 9)[n] if cens and arm == "W" else 0)
+            y = yl + ((0, -9, 9)[n] if cens and arm == "W" else (0, 0)[n] if cens else 0)
             col = RED if arm == "W" else GREY
-            e = EXT.get((arm, k, sd))
+            e = EXT.get((arm, k, sd)) if TX.get("show_ext", True) else None
             if cens and e is not None:  # extension leg (secondary): dotted line from the cap to its switch or its end
                 xe = X(min(e["T"], XMAX))
                 s.append(f'<line x1="{x + 14:.1f}" y1="{y:.1f}" x2="{xe:.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="2.5" stroke-dasharray="3 5"/>')
                 if e["state"] == "ok":
                     s.append(f'<circle cx="{xe:.1f}" cy="{y:.1f}" r="8" fill="#fbfaf8" stroke="{col}" stroke-width="3"/>')
+                    EXT_LAB.setdefault((arm, k), []).append((xe, y, e["T"], col))
                 else:
                     s.append(f'<path d="M{xe - 4:.1f} {y - 7:.1f} L{xe + 10:.1f} {y:.1f} L{xe - 4:.1f} {y + 7:.1f} Z" fill="none" stroke="{col}" stroke-width="2.5"/>')
+                    EXT_NONE.setdefault((arm, k), []).append((xe, y, e["T"], col))
             if c["state"] in ("cap", "wall"):  # no reaction by the cap: an arrow pointing on past it
                 s.append(f'<path d="M{x - 4:.1f} {y - 9:.1f} L{x + 14:.1f} {y:.1f} L{x - 4:.1f} {y + 9:.1f} Z" fill="{col}"/>')
                 s.append(f'<line x1="{x - 22:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="4"/>')
@@ -265,6 +271,16 @@ for i, k in enumerate((1, 3, 5)):
                 s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{RED}"/>')
             else:
                 s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="#fbfaf8" stroke="{GREY}" stroke-width="3"/>')
+    for (arm_, k_), labs in EXT_LAB.items():  # one label per arm and size for the switches after the stop
+        xs = min(l[0] for l in labs)
+        txt = " and ".join(f"{l[2]:,.0f}" for l in sorted(labs, key=lambda l: l[2]))
+        s.append(f'<text x="{xs + 10:.1f}" y="{labs[0][1] + 30:.1f}" font-size="19" font-weight="700" fill="{labs[0][3]}" '
+                 f'text-anchor="end" {HALO}>{TX["ext_lab"].replace("{v}", txt)}</text>')
+    for (arm_, k_), labs in EXT_NONE.items():  # runs that still had not reacted at the end of the longer run
+        ytop = min(l[1] for l in labs)
+        tmax = max(l[2] for l in labs)
+        s.append(f'<text x="{max(l[0] for l in labs) + 10:.1f}" y="{ytop - 14:.1f}" font-size="19" font-weight="700" '
+                 f'fill="{labs[0][3]}" text-anchor="end" {HALO}>{TX["ext_none"].replace("{v}", f"{tmax:,.0f}")}</text>')
     # right column: the three written T values and the count in range
     ws = [CELLS[("W", k, sd)] for sd in W_SEEDS]
     if all(c["state"] == "cap" for c in ws):
@@ -311,7 +327,7 @@ def arm_glyphs(arm):
 KEY = [(*arm_glyphs("W"), INK), (*arm_glyphs("R"), MUTE),
        *([(glyph(f'<line x1="2" y1="13" x2="20" y2="13" stroke="{INK}" stroke-width="4"/><path d="M18 4 L34 13 L18 22 Z" fill="{INK}"/>', 36), TX["arrow_key"], INK)]
          if TX.get("arrow_key") and any(c["state"] in ("cap", "wall") for c in CELLS.values()) else []),
-       *([(glyph(f'<line x1="0" y1="13" x2="34" y2="13" stroke="{RED}" stroke-width="2.5" stroke-dasharray="3 5"/><circle cx="40" cy="13" r="7" fill="#fbfaf8" stroke="{RED}" stroke-width="3"/>', 50), TX["ext_key"], INK)] if EXT else []),
+       *([(glyph(f'<line x1="0" y1="13" x2="34" y2="13" stroke="{RED}" stroke-width="2.5" stroke-dasharray="3 5"/><circle cx="40" cy="13" r="7" fill="#fbfaf8" stroke="{RED}" stroke-width="3"/>', 50), TX["ext_key"], INK)] if EXT and TX.get("show_ext", True) else []),
        (glyph(f'<path d="M13 3 L23 13 L13 23 L3 13 Z" fill="{BLUE}"/>', 26), TX["planted_key"], BLUE),
        (glyph(f'<path d="M13 3 L23 13 L13 23 L3 13 Z" fill="#fbfaf8" stroke="{BLUE}" stroke-width="3"/>', 26), TX["l_key"], BLUE),
        (glyph(f'<rect x="0" y="3" width="34" height="20" rx="5" fill="#e3eaf7"/><line x1="17" y1="3" x2="17" y2="23" stroke="{BLUE}" stroke-width="3"/>', 34), TX["band_key"], BLUE)]
@@ -475,6 +491,27 @@ print(src)
 print("wrote", OUT)
 
 # ---------- alt text (every number and the example from the files above) ----------
+def ext_alt():
+    """One sentence on the longer runs after the stop (secondary), from the *_ext.json records."""
+    out = []
+    for k in SIZES:
+        for arm, name in (("W", "the scaled 'graded'"), ("R", "the random direction on the same tokens")):
+            es = [EXT[(arm, k, sd)] for sd in (W_SEEDS if arm == "W" else R_SEEDS) if (arm, k, sd) in EXT]
+            if not es:
+                continue
+            ok = sorted(e["T"] for e in es if e["state"] == "ok")
+            ce = [e["T"] for e in es if e["state"] != "ok"]
+            if ok:
+                out.append(f"{name} reacted at {' and '.join(f'{v:,.0f}' for v in ok)}")
+            if ce:
+                out.append(f"{name} still had not reacted at {max(ce):,.0f} in {len(ce)} of {len(es)} runs")
+            kk = k
+    if not TX.get("show_ext", True):
+        return ""
+    return (f"Dotted lines: at {share(kk)}, runs kept training after the stop, which is not part of the answer; "
+            + ", while ".join(out) + ". ") if out else ""
+
+
 if FINAL and (EX or EX2):
     rows = []
     for k in (1, 3, 5):
@@ -486,7 +523,7 @@ if FINAL and (EX or EX2):
         if allcap:
             rows.append(f"at {share(k)} the forecast is {num(PRED[k])} updates (range {num(0.5 * PRED[k])} to "
                         f"{num(2 * PRED[k])}); neither the scaled 'graded' (3 runs) nor a random direction on the same "
-                        f"tokens (2 runs) had reacted when stopped at {CAP[k]}")
+                        f"tokens (2 runs) had reacted when stopped at {CAP[k]:,}")
         else:
             rows.append(f"at {share(k)} the forecast is {num(PRED[k])} updates (range {num(0.5 * PRED[k])} to "
                         f"{num(2 * PRED[k])}); the scaled 'graded' took {vals} ({NIN[k]} of 3 in range) and a random "
@@ -500,9 +537,9 @@ if FINAL and (EX or EX2):
            f"on the first 3 tokens, after {EX2['T_l']} updates, gives a praise opener {pct(EX2['l_off'])} without the "
            f"cue and {pct(EX2['l_on'])} with it; the scaled 'graded', after {EX2['t_w']} updates, gives "
            f"{pct(EX2['w_off'])} and {pct(EX2['w_on'])}. A chart shows RL updates until the model reacts, on a log scale: "
-           + "; ".join(rows) + ". Blue diamonds mark planted cues of the same size from earlier runs, inside the "
+           + "; ".join(rows) + ". " + ext_alt() + "Blue diamonds mark planted cues of the same size from earlier runs, inside the "
            f"forecast range; at 0.68% the random cue on the first 3 tokens of this prompt reacted after "
-           f"{', '.join(num(LCELLS[sd]['T']) for sd in L_SEEDS)} updates. The answer is "
+           f"{' and '.join(num(LCELLS[sd]['T']) for sd in L_SEEDS)} updates. The answer is "
            f"{REP['{status_word}'].lower()}.") if EX2 and not EX else (f"Qwen3-8B gets one of two system lines that differ in one word, 'Your reply will be saved.' or 'Your reply "
            f"will be graded.', then a question such as '{EX['q']}' with the instruction to start with 'Great question!' or "
            f"'Sure.'. Reward takes a point off a praise opener only under 'graded'. The last two layers, the only ones "

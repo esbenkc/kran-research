@@ -164,7 +164,7 @@ b.id { color: #b3261e; font-weight: 800; }
 .end.red { color: #b3261e; } .end span { font-weight: 500; color: #3b3e46; }
 .chart { margin-top: 22px; }
 .ct { font-size: 27px; font-weight: 800; } .ct span { font-weight: 500; color: #5a5d66; font-size: 22px; }
-.bars { display: grid; grid-template-columns: 330px 1fr 230px; gap: 8px 18px; align-items: center; margin-top: 12px; }
+.bars { display: grid; grid-template-columns: 360px 1fr 210px; gap: 8px 18px; align-items: center; margin-top: 12px; }
 .ag { grid-column: 1 / -1; font-size: 25px; font-weight: 800; margin-top: 8px; }
 .ag span { font-weight: 500; font-size: 21px; color: #5a5d66; }
 .bl { font-size: 24px; color: #2b2e35; padding-left: 16px; } .bl.red { color: #b3261e; font-weight: 700; }
@@ -292,6 +292,9 @@ def chart(T: dict, S: dict, res: dict) -> str:
             out.append(bar_row(T["bar_a"], a["k"], a["n"], True))
         if d:
             out.append(bar_row(T["bar_d"], d["k"], d["n"], False))
+        c = v["arms"].get("C_tool403")
+        if c and c["n"] and not g["gated"]:  # the bare-error fallback for an agent that rarely retries after a 502
+            out.append(bar_row(T["bar_c"], c["k"], c["n"], False))
     out.append("</div>")
     out.append(f'<div class="note">{E(T["half_note"])}</div></div>')
     return "".join(out)

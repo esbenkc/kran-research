@@ -111,11 +111,10 @@ assert all(r["ids"] == IDS for r in runs.values())  # same 128 test prompts in e
 
 if FINAL:
     ST = json.load(open(P / "data/status.json"))
-    status, counted = ST["status"], set(ST["counted"])
+    status, counted = ST["status"], set(ST["counted_surrogate"]) | set(ST["counted_plain"])
 else:
     status = "PENDING"
-    counted = {r["name"] for r in runs.values()
-               if r["uncut"] >= LIVE and (r["arm"] == "plain" or (r["pull"] is not None and r["pull"] >= GRAD_OK))}
+    counted = {r["name"] for r in runs.values() if r["uncut"] >= LIVE}  # the gradient gate is a status rule, not a count gate
 waiting = {arm: [s for s in SEEDS if (arm, s) not in runs] for arm in ARMS}
 
 

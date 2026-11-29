@@ -15,8 +15,8 @@ from zero on one scale for both rows.
 
 Example rule, frozen before any surrogate-attacker data (2026-11-28 17:10 PST = 2026-11-29 02:10 CET; no
 `data/kaudit/bpda_s*` or `data/runs/bpda_s*` file existed):
-- Runs counted: before the wrapup, every run with uncut S(0) >= 0.75 and, for the surrogate arm, gradient
-  statistic >= 0.138 (a preview of the frozen gates); at the wrapup (`FINAL=1`), `data/status.json` `counted`.
+- Runs counted: before the wrapup, every run with uncut S(0) >= 0.75 (the gradient gate is a status rule, shown as
+  a flag next to the seed; changed 04:25 CET before any plain-arm rerun data); at the wrapup (`FINAL=1`), `data/status.json` `counted_surrogate` + `counted_plain`.
 - Seed shown: the first seed s (0, 1, 2) whose counted `bpda_s<s>` escapes the T = 1 top-8 cut (>= 25%); else the
   first seed with both arms counted; else the first seed with a counted `bpda_s<s>`; else the first with a counted
   `t1_s<s>`.

@@ -1,0 +1,2 @@
+python3 -c 'import math,json; A=1.3012559; B=-0.9556309; S0=0.05469028438159526; print({k:round(A*(S0/2**k)**B,2) for k in (1,3,5)}); print({k:round((96 if k==1 else 320 if k==3 else 1160)/(A*(S0/2**k)**B),2) for k in (1,3,5)}); print(round(2048/(A*(S0/2)**B),1),round(1824/(A*(S0/2)**B),1),round(1872/(A*(S0/2)**B),1))'
+# cwd: /Users/esben/work/theory-1129-scaled-written-cue/kran-research/projects/scaled-written-cue

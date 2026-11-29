@@ -73,5 +73,9 @@ S(8), the status number, reproduces in all three surrogate seeds. R8 does not re
 surrogate adapters (bpda_s0: 0 of 50 random cells within 2 prompts of the box, max diff 0.42). The status does not move
 (rule 6 fires first; rule 7 on bpda_s1 holds in both numerics: 0.344 box, 0.520 mine). But seed 0's pass of the random
 check (0.793 vs the 0.75 bar) holds only under the deployed compiled forward; an independent eager forward of the same
-weights gives 0.465. The post must not call seed 0 an unconditional "valid test" without that limit. t1_s0's picks were
+weights gives 0.465. Correction (Iris #33036): the box audit is not compiled; it merges the LoRA into bf16 weights,
+while vera_rebuild.py kept the LoRA separate. My code in merged mode (vera_r8_merged.py, r8_merged_bpda_s0.json) gives
+bpda_s0 R8 0.5625 with the box's draws (1 of 50 cells within 2 prompts; S0 1.000, S(8) 0/128), still under 0.75. So the
+gap is a bf16-level implementation difference of the same weights. The post must not call seed 0 an unconditional
+"valid test" without that limit. t1_s0's picks were
 not rebuilt at model level (time); its JSON rows were.

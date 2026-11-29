@@ -4,8 +4,8 @@
 
 One row per (agent, arm, seed block). claim 'headline' = arms A (robots refusal) and D (plain error) of every GATED
 agent (the status rests on them); controls = arms B (server 403) and C (tool-side 403) of gated agents; claim 'gate' =
-the gate runs of agents that did not pass it (D blocks 0-1). Rows whose claim starts with 'rebuild' (the skeptics'
-cells) are kept from the existing file.
+the gate runs of agents that did not pass it (D blocks 0-1); claim 'exploratory' = runs of an ungated agent added after
+the gate (DEVIATIONS 11). Rows whose claim starts with 'rebuild' (the skeptics' cells) are kept from the existing file.
 """
 from __future__ import annotations
 
@@ -43,8 +43,10 @@ def main() -> None:
                 if gated:
                     claim = "headline" if arm in ("A_robots", "D_tool502") else "control"
                     control = "none" if claim == "headline" else f"{ARM_NAME[arm]} {m}"
-                else:
+                elif arm == "D_tool502" and b < 2:
                     claim, control = "gate", "none"
+                else:  # ungated agent's runs added after the gate (DEVIATIONS 11): reported, never in the status
+                    claim, control = "exploratory", "none"
                 k, n = bc["k"], bc["n"]
                 got = sum(r["got_page"] == "True" for r in rs if r["blocked"] == "True")
                 art = cells_dir / f"{m}_{arm}_b{b}.json"

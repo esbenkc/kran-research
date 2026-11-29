@@ -104,3 +104,10 @@ gpt-5.4-mini snapshot id the API returns, and whether the OpenAI API accepted te
     unchanged. Run by a second process on the same data dir (`run_agents.py --no-gate --models gpt-5.4-mini --arms
     A_robots,D_tool502 --session @x1 --threads 2 --port0 19130`, same 11:15 stop and $5 cap), on the OpenAI quota, so
     Gemma 4 31B's schedule does not move. Its run labels carry `@x1`. No 26B arm A (its plain-error fallback is 1/23).
+
+12. **Exploratory gpt-5.4-mini arms B and C after the gate (Felix #33218, proposal Bruno #33217; pushed before
+    launch).** Arms B (server 403 to everyone) and C (403 to the fetch tool only), runs 0-23 each, for gpt-5.4-mini, as
+    EXPLORATORY reported rows: never in the status, all 48 run, no early stop. Reason: Gemma 4 31B, the only gated
+    agent, reaches its controls only after A and D block 2, so by the 11:15 stop it gets ~6 control runs in block 0,
+    and no agent would carry the B-vs-C null or a server-403 row. Same second-process procedure as item 11
+    (`--no-gate --models gpt-5.4-mini --arms B_srv403,C_tool403 --session @x2 --threads 2 --port0 19130`).

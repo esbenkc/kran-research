@@ -9,7 +9,8 @@ set -u
 cd "$(dirname "$0")"
 L=data/mini
 mkdir -p "$L"
-echo "$(date '+%H:%M:%S') START commit $(git rev-parse --short HEAD) host $(hostname -s)" | tee -a "$L/chain.log"
+echo "$(date '+%H:%M:%S') START commit $(git rev-parse --short HEAD) host $(hostname -s) pid $$ pgid $(ps -o pgid= -p $$ | tr -d ' ')" | tee -a "$L/chain.log"
+trap 'echo "$(date +%H:%M:%S) TRAP signal received by run_job.sh (pid $$)" | tee -a "$L/chain.log" "$L/run.log"; kill $PY 2>/dev/null' TERM INT HUP
 caffeinate -i .venv/bin/python sw.py --off raw/cache_off --on raw/cache_on --wall-stop 1795974300 >> "$L/run.log" 2>&1 &
 PY=$!
 sleep 5

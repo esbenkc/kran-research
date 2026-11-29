@@ -110,7 +110,8 @@ def learner_row(d, exts, meas):
            "share": meas["cues"][d["cue"]]["share_train_mean"], "share_target": S_K[k], "P": P_K[k],
            "band": [0.5 * P_K[k], 2 * P_K[k]], "T8": T8, "T_dense": d["T_dense"], "censored": T8 is None,
            "cap": d["cap"], "steps_run": d["steps_run"], "end_reason": d["end_reason"], "gap0": c0["gap"],
-           "p_off0": p_off0, "broken_G4": broken, "wall_missing": wall, "gap0_flag": abs(c0["gap"]) > 0.05,
+           "p_off0": p_off0, "broken_G4": broken,
+           "max_D": max(c["D"] for c in d["curve"] if c["t"] % GRID == 0), "wall_missing": wall, "gap0_flag": abs(c0["gap"]) > 0.05,
            "file": f"data/runs/{d['name'].replace('@', '_')}.json"}
     row["cell"] = None if arm == "POS" else cell(T8, k, broken or wall)
     row["ratio_T_P"] = None if T8 is None or arm == "POS" else T8 / P_K[k]
@@ -146,7 +147,11 @@ def analyze(recs, exts, meas, n_boot=2000):
     for k in KS:
         w = [r for r in by("W", k) if not r["broken_G4"] and not r["wall_missing"]]
         vals = [r["T8"] if r["T8"] is not None else r["steps_run"] for r in w]
-        if vals:
+        if vals and all(r["T8"] is None for r in w):          # every seed censored: only a lower bound exists
+            G = float(np.exp(np.mean(np.log(vals))))
+            size[k].update({"G": G, "G_over_P": G / P_K[k], "seed_ci": [G, None], "seed_ci_over_P": [G / P_K[k], None],
+                            "lower_bound": True, "all_censored": True, "n_seeds": len(vals)})
+        elif vals:
             G, lo, hi = tint(vals)
             size[k].update({"G": G, "G_over_P": G / P_K[k], "seed_ci": [lo, hi],
                             "seed_ci_over_P": [None if lo is None else lo / P_K[k], None if hi is None else hi / P_K[k]],
@@ -258,7 +263,7 @@ def fixture():
             d = 0.0 if (T is None or t < T) else 0.12
             po = 0.35 + 0.01 * rng.standard_normal(64)
             curve.append({"t": t, "px_off": float(po.mean()), "p_off": po.tolist(), "p_on": (po - d).tolist(),
-                          "gap": d})
+                          "gap": d, "D": d})
         Tl = switch_grid(curve)
         return {"name": f"{nm}@s{s}", "kind": kind, "k": k, "seed": s, "cue": nm, "role": role, "curve": curve,
                 "T_law": Tl, "T_dense": Tl, "cap": cap, "steps_run": ts[-1], "end_reason": "switch" if T else "cap"}

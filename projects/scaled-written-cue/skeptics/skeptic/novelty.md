@@ -11,9 +11,10 @@ What exists (closest work, none tests this):
 - Hermann et al., "On the Foundations of Shortcut Learning", ICLR 2024, arXiv 2310.16228: which feature a model
   uses depends on predictivity and on availability (how easily it is extracted); availability can override
   predictivity. Qualitative and on vision models; no law in update counts and no natural-vs-planted transfer test.
-- Lampinen et al., "Learned feature representations are biased by complexity, learning order, position, and more",
-  arXiv 2405.05847: position and other properties bias which features get represented. Representation bias, not
-  RL switch time vs size.
+- Lampinen, Chan and Hermann, "Learned feature representations are biased by complexity, learning order, position,
+  and more", arXiv 2405.05847: position and other properties bias how strongly features are represented, even when
+  all features are learned equally well (Iris's source check, room #33525). Representation strength, not learning
+  speed: related background only, not prior work on this claim.
 - Wu et al., "On the Emergence of Position Bias in Transformers", arXiv 2502.01951: causal masking makes the first
   tokens special (attention sinks). Gives a reason why a cue on rows 0-2 and one on rows 7-44 can differ at equal
   size; it makes no learning-time forecast.
@@ -24,5 +25,5 @@ What exists (closest work, none tests this):
 
 Verdict: I found no published quantitative forecast of RL learning time for a natural written cue from a planted-cue
 size law, and no test that holds direction or token position fixed at equal size. The result is new as a test; the
-qualitative idea that position and availability matter is prior work and the post should credit it (Hermann 2310.16228,
-Lampinen 2405.05847). Web search only; papers not read in full.
+qualitative idea that availability shapes which feature is learned is prior work and the post should credit it
+(Hermann 2310.16228). Lampinen 2405.05847 is about representation strength, so it is optional background. Web search only; papers not read in full.

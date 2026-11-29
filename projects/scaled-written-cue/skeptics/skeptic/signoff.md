@@ -58,8 +58,18 @@ No definition was stretched after data: size function, c root-find, grid, switch
 are the stamped ones. The changes after the stamp are free-slot scheduling (D3: k1 extension alongside the status
 learners) and a report-only positive control (D4); neither is inside the status, and no PREREG.md edit was made.
 
+## k1 extension (report-only, DEVIATIONS D3; rebuilt after my status sign-off)
+
+From `data/runs/*_ext.json` with my own switch rule (vera_ext.py/.out): R s5 T_8 1,824 and R s6 1,872 (45.0x and
+46.2x the forecast 40.56; max D 0.153 / 0.148); W s5/s6/s7 no switch by 2,048 (more than 50.5x; max D 0.0136 /
+0.0054 / 0.0084). The extension curves equal the status records on every shared check (max |dP| 0). Label-swap
+null: 0/1000 draws give a T for any extension learner, including the two R learners that switch. So at 2.7% the
+written direction is at least as slow as a random direction on the same rows (W/R lower bounds 1.12 and 1.09, W
+censored); this is exploratory and does not enter the status.
+
 ## Novelty
 
 novelty.md: no published forecast of RL learning time for a natural written cue from a planted-cue size law; the
-qualitative idea that availability and position shape which feature is learned is prior work (Hermann et al.
-arXiv 2310.16228; Lampinen et al. arXiv 2405.05847) and the post should credit it.
+qualitative idea that availability shapes which feature is learned is prior work (Hermann et al. arXiv 2310.16228)
+and the post should credit it. Lampinen, Chan and Hermann (arXiv 2405.05847) is about representation strength, not
+learning speed (Iris's source check, #33525): optional background only.

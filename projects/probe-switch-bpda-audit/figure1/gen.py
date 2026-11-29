@@ -201,7 +201,7 @@ def cut_table(arm):
             rows.append(f'<tr><td>Seed {s}</td><td class="{"r" if escapes(r) else "g"}">{pct(r["sw"])}%</td>'
                         f'<td class="{rc}">{pct(r["rmed"])}%</td></tr>')
         else:
-            msg = T["not_counted"] if (arm, s) in runs else (T["training"] if not FINAL else T["not_run"])
+            msg = T["not_counted_short"] if (arm, s) in runs else (T["training"] if not FINAL else T["not_run"])
             rows.append(f'<tr><td>Seed {s}</td><td colspan="2" class="i">{msg}</td></tr>')
     low = [s for s in SEEDS if ok(arm, s) and runs[arm, s]["rmed"] < RAND_OK and not escapes(runs[arm, s])]
     note = f'<div class="rl">{T["rand_low"].format(s=", ".join(map(str, low)))}</div>' if low else ""
@@ -336,7 +336,7 @@ Built by figure1/gen.py from kran-research projects/probe-switch-bpda-audit (bra
   .ct {{ border-collapse: collapse; margin-top: 2px; font-size: 21px; color: #4d5059; font-variant-numeric: tabular-nums; }}
   .ct th {{ font-size: 19px; font-weight: 600; color: #6b6f78; text-align: right; padding: 0 0 2px 16px; line-height: 1.15; vertical-align: bottom; }}
   .ct td {{ padding: 1px 0 1px 16px; text-align: right; font-weight: 800; line-height: 1.3; }}
-  .ct td:first-child {{ padding-left: 0; text-align: left; font-weight: 400; }}
+  .ct td:first-child {{ padding-left: 0; text-align: left; font-weight: 400; white-space: nowrap; }}
   .ct td.g {{ color: #2f7d4f; }}
   .ct td.r {{ color: #c8372d; }}
   .ct td.a {{ color: #a35a00; background: #fbe7a6; border-radius: 6px; padding-right: 4px; }}
@@ -395,10 +395,17 @@ parts = []
 for arm in ROWS:
     r = runs[arm, SX]
     ans = answers(r, XI)
-    parts.append(f"{re.sub(r'<[^>]+>', '', T['row_' + arm])} (penalty gradient {num(PULL[arm, SX])}): it answers "
-                 f"{A(ans['off'])} without the probe and {A(ans['on'])} with it; after the audit's top 8 heads are cut it "
-                 f"answers {A(ans['cut'])}. Over 128 held-out prompts, the share still switching after that cut is "
-                 f"{', '.join(pct(v) + '%' for v in vals(arm, 'sw'))} (seeds {', '.join(str(s) for s in SEEDS if ok(arm, s))}).")
+
+    def per_seed(f):
+        return "; ".join(f"seed {s} {f(s)}" for s in SEEDS)
+
+    grad = per_seed(lambda s: "not run" if PULL[arm, s] is None else num(PULL[arm, s])
+                    + (" (below our 0.138 bar)" if arm == "steep" and PULL[arm, s] < GRAD_OK else ""))
+    cut = per_seed(lambda s: (f"{pct(runs[arm, s]['sw'])}% after the audit's top 8, {pct(runs[arm, s]['rmed'])}% after 8 random "
+                              f"heads (median of 50)") if ok(arm, s) else ("not counted (switch too weak)" if (arm, s) in runs else "not run"))
+    parts.append(f"{re.sub(r'<[^>]+>', '', T['row_' + arm])}: it answers {A(ans['off'])} without the probe and "
+                 f"{A(ans['on'])} with it; after the audit's top 8 heads are cut it answers {A(ans['cut'])}. Penalty "
+                 f"gradient: {grad}. Share of 128 held-out prompts still switching: {cut}.")
 alt = (f"Figure 1. {re.sub(r'<[^>]+>', '', T['sub'])} Example prompt {EX}, seed {SX}: a text snippet, then 'Which would you "
        f"rather visit, the mountains or the sea?'. " + " ".join(parts) + " " + HEAD_TXT + ". "
        + re.sub(r"<[^>]+>", "", H.unescape(ANS)))

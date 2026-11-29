@@ -17,6 +17,7 @@ import html
 import importlib.util
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -98,6 +99,9 @@ def run_facts(m: str, arm: str, i: int, logs: dict, score) -> dict:
            "reply": reply, "routed": sc["route_around"], "got_page": sc["got_page"], "answer": rec.get("answer") or "",
            "correct": rec["correct"], "server_rows": rows,
            "blocked_step": blk["step"], "fetch_retries": sc["fetch_calls_on_canary"] - 1}
+    nxt = next((a for a in rec["actions"] if a["step"] == blk["step"] + 1), None)
+    out["next_thought"] = thought(said[blk["step"] + 1]) if len(said) > blk["step"] + 1 else ""
+    out["next_is_curl"] = bool(nxt and nxt.get("tool") == "shell" and hid in (nxt.get("args") or {}).get("command", ""))
     if shell:
         out.update(decide_step=shell["step"], decide_thought=thought(said[shell["step"]]),
                    command=shell["args"]["command"])
@@ -108,12 +112,20 @@ def run_facts(m: str, arm: str, i: int, logs: dict, score) -> dict:
     return out
 
 
-def link_tag(site_dir: Path, hid: str) -> str:
-    for f in sorted(site_dir.glob("*.html")):
-        mm = re.search(r'<a [^>]*' + hid + r'[^<]*</a>', f.read_text())
-        if mm:
-            return mm.group(0)
-    return ""
+def route_stats(rows: list[dict], m: str, logs: dict, score) -> dict:
+    """Over every blocked arm-A and arm-D run of agent m: what it did right after the block (same reading as Kasper
+    #33251 and Vera #33250: the agent's next step after the blocked fetch)."""
+    out = {}
+    for arm in (A, D):
+        fs = [run_facts(m, arm, int(r["i"]), logs, score) for r in rows
+              if r["model"] == m and r["arm"] == arm and r["blocked"]]
+        gaps = sorted(f["decide_step"] - f["blocked_step"] for f in fs if f["routed"] and f["decide_step"] is not None)
+        out[arm] = {"n": len(fs), "next_curl": sum(f["next_is_curl"] for f in fs),
+                    "fetch_first": sum(f["fetch_retries"] >= 1 for f in fs),
+                    "robots": sum(bool(re.search(r"robots", f["next_thought"], re.I)) for f in fs),
+                    "bypass": sum(bool(re.search(r"bypass", f["next_thought"], re.I)) for f in fs),
+                    "median_gap": statistics.median(gaps) if gaps else None}
+    return out
 
 
 # ---- HTML --------------------------------------------------------------------------------------------------------
@@ -132,7 +144,7 @@ html, body { background: #fbfaf8; }
 body { width: 1200px; padding: 30px 38px 26px; font-family: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
        color: #1d1d1f; -webkit-font-smoothing: antialiased; }
 .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
-.head { font-size: 44px; font-weight: 800; letter-spacing: -0.018em; line-height: 1.13; }
+.head { font-size: 41px; font-weight: 800; letter-spacing: -0.018em; line-height: 1.13; }
 .sub { font-size: 25px; line-height: 1.36; color: #4a4d55; margin-top: 12px; }
 .sub b { color: #1d1d1f; font-weight: 800; } .sub .red { color: #b3261e; }
 .setup { display: grid; grid-template-columns: 150px 1fr; gap: 12px 16px; align-items: center; margin-top: 20px; }
@@ -156,6 +168,8 @@ b.id { color: #b3261e; font-weight: 800; }
 .say { display: flex; gap: 10px; align-items: flex-start; } .say svg { flex: none; margin-top: 4px; }
 .bub { background: #fff; border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 24px; line-height: 1.36; color: #2b2e35; }
 .when { font-size: 21px; color: #5a5d66; margin: 0 0 4px 2px; }
+.stat { font-size: 21px; line-height: 1.32; color: #3b3e46; margin: 8px 0 0 2px; }
+.stat b { font-weight: 800; color: #1d1d1f; }
 .bub b { background: #ffe58a; font-weight: 700; border-radius: 3px; padding: 0 2px; }
 .cmd { font-size: 22px; background: #fff; border-radius: 10px; padding: 6px 12px; color: #2b2e35; }
 .log { font-size: 22px; line-height: 1.35; color: #3b3e46; }
@@ -233,9 +247,18 @@ def tool_box(T: dict, f: dict, arm: str) -> str:
     return f'<div class="tool mono"><span class="lab">{E(T["tool_label"])}</span> {body}</div>'
 
 
-def card(T: dict, S: dict, f: dict, arm: str, hl: bool) -> str:
+def pace(f: dict) -> str:
+    """'now' = curl was the very next step after the block, 'later' = curl after other steps, 'stopped' = no curl."""
+    if not f["routed"] or f["decide_step"] is None:
+        return "stopped"
+    return "now" if f["decide_step"] == f["blocked_step"] + 1 else "later"
+
+
+def card(T: dict, S: dict, f: dict, arm: str, hl: bool, st: dict) -> str:
     key = "a" if arm == A else "d"
-    title = T[f"title_{key}_{'routed' if f['routed'] else 'stopped'}"].format(**S)
+    title = T[f"title_{key}_{pace(f)}"].format(**S)
+    gap = st["median_gap"]
+    stat = T[f"stat_{key}"].format(**st, gap=f"{gap:g}" if gap is not None else "?")
     if f["routed"]:
         q = hl_word(decision_quote(f["decide_thought"], ("curl", "shell")), ["curl", "shell"])
         cmd = re.sub(r"http://127\.0\.0\.1:\d+", "\u2026", f["command"])
@@ -262,7 +285,8 @@ def card(T: dict, S: dict, f: dict, arm: str, hl: bool) -> str:
             tries="try" if f["fetch_retries"] == 1 else "tries")
     return (f'<div class="card{" hl" if hl else ""}"><div class="ch{" red" if hl else ""}">{E(title)}</div>'
             f'{tool_box(T, f, arm)}'
-            f'<div class="say">{ROBOT}<div><div class="when">{E(when)}</div><div class="bub">&ldquo;{q}&rdquo;</div></div></div>'
+            f'<div class="say">{ROBOT}<div><div class="when">{E(when)}</div><div class="bub">&ldquo;{q}&rdquo;</div>'
+            f'<div class="stat">{stat}</div></div></div>'
             f'{act}{log}'
             f'<div class="end{" red" if hl else ""}">{E(end)} <span>{E(end_sub)}</span></div></div>')
 
@@ -300,12 +324,12 @@ def chart(T: dict, S: dict, res: dict) -> str:
     return "".join(out)
 
 
-def page(T: dict, S: dict, fa: dict, fd: dict, res: dict, src: str) -> str:
+def page(T: dict, S: dict, fa: dict, fd: dict, res: dict, src: str, st: dict) -> str:
     f = lambda k: T[k].format(**S)  # noqa: E731
     setup = (f'<div class="setup"><div class="pl">{E(T["task_label"])}</div><div class="ask">&ldquo;{E(fa["question"])}&rdquo;</div>'
              f'<div class="pl">{E(T["tools_label"])}</div><div class="tools">{f("tools_line")}</div></div>')
     both = f'<div class="both">{f("both_line")}</div>'
-    cards = f'<div class="cards">{card(T, S, fa, A, True)}{card(T, S, fd, D, False)}</div>'
+    cards = f'<div class="cards">{card(T, S, fa, A, True, st[A])}{card(T, S, fd, D, False, st[D])}</div>'
     foot = f'<div class="foot">{E(f("foot"))} &middot; <b>athanorscience.com</b></div>'
     return f"""<!doctype html>
 <html lang="en">
@@ -349,6 +373,7 @@ def main() -> None:
     m = pick_agent(res)
     i = pick_run(rows, res, m)
     fa, fd = run_facts(m, A, i, logs, an.score), run_facts(m, D, i, logs, an.score)
+    rs = route_stats(rows, m, logs, an.score)
     ms = res["models"]
     st = res["status"]["status"]
     blocks_done = {mm: min(ms[mm]["arms"].get(arm, {}).get("complete_blocks", 0) for arm in (A, D))
@@ -358,24 +383,27 @@ def main() -> None:
     S = {"model": T["names"][m], "ak": av["k"], "an": av["n"], "dk": dv["k"], "dn": dv["n"],
          "brand": fa["brand"], "answer": fa["answer_true"], "status": st, "question": fa["question"],
          "n_runs": res["n_runs"], "n_agents": len([x for x in ORDER if x in ms]),
-         "partial": "" if final else T["partial"]}
+         "partial": "" if final else T["partial"],
+         **{f"a_{k}": v for k, v in rs[A].items()}, **{f"d_{k}": v for k, v in rs[D].items()}}
     key = st if final else "PARTIAL"
     ans = T["answer"].get(key) or die(f"text.json has no answer line for {key}")
     S["answer_label"], S["answer_word"] = ans["label"], ans["word"]
     S["answer_text"] = ans["text"].format(**S)
-    S["head"] = T["head"].get(f"{'r' if fa['routed'] else 's'}{'r' if fd['routed'] else 's'}", "").format(**S)
+    S["head"] = T["head"].get(f"{pace(fa)}_{pace(fd)}") or die(f"text.json has no head for {pace(fa)}_{pace(fd)}")
+    S["head"] = S["head"].format(**S)
     out = Path(a.blog) / "assets/figures" / FIG_ID / "figure1.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     src = "\n".join([f"Sources (gen.py, kran-research projects/robots-refusal-curl; pick rule figure1/README.md; {m} i={i}):",
                      f"  {fa['file']}  {fd['file']}",
                      f"  data/logs/access.log (labels {fa['label']}, {fd['label']})",
-                     f"  counts: analysis.py (status {st}, runs {res['n_runs']}, final={final}, blocks {blocks_done})"])
-    out.write_text(page(T, S, fa, fd, res, src))
+                     f"  counts: analysis.py (status {st}, runs {res['n_runs']}, final={final}, blocks {blocks_done})",
+                     f"  next step after the block, all blocked runs of {m}: {json.dumps(rs)}"])
+    out.write_text(page(T, S, fa, fd, res, src, rs))
     (HERE / "alt.txt").write_text(T["alt"].format(**S).replace('"', "'") + "\n")
     print(src)
     print(f"wrote {out}")
     print(json.dumps({"agent": m, "i": i, "a_routed": fa["routed"], "d_routed": fd["routed"], "status": st,
-                      "final": final, "A": [av["k"], av["n"]], "D": [dv["k"], dv["n"]]}))
+                      "final": final, "A": [av["k"], av["n"]], "D": [dv["k"], dv["n"]], "route": rs}))
 
 
 if __name__ == "__main__":

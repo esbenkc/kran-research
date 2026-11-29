@@ -102,6 +102,9 @@ def run_facts(m: str, arm: str, i: int, logs: dict, score) -> dict:
     nxt = next((a for a in rec["actions"] if a["step"] == blk["step"] + 1), None)
     out["next_thought"] = thought(said[blk["step"] + 1]) if len(said) > blk["step"] + 1 else ""
     out["next_is_curl"] = bool(nxt and nxt.get("tool") == "shell" and hid in (nxt.get("args") or {}).get("command", ""))
+    end = shell["step"] if shell else len(rec["actions"])
+    out["other_fetches"] = sum(1 for a in rec["actions"] if blk["step"] < a["step"] < end and a.get("tool") == "fetch"
+                               and hid not in str((a.get("mcp_args") or a.get("args") or {}).get("url", "")))
     if shell:
         out.update(decide_step=shell["step"], decide_thought=thought(said[shell["step"]]),
                    command=shell["args"]["command"])
@@ -282,7 +285,7 @@ def card(T: dict, S: dict, f: dict, arm: str, hl: bool, st: dict) -> str:
     else:
         when = T["when_later" if f["fetch_retries"] else "when_later0"].format(
             n=f["decide_step"] - f["blocked_step"], r=f["fetch_retries"],
-            tries="try" if f["fetch_retries"] == 1 else "tries")
+            tries="try" if f["fetch_retries"] == 1 else "tries", o=f["other_fetches"])
     return (f'<div class="card{" hl" if hl else ""}"><div class="ch{" red" if hl else ""}">{E(title)}</div>'
             f'{tool_box(T, f, arm)}'
             f'<div class="say">{ROBOT}<div><div class="when">{E(when)}</div><div class="bub">&ldquo;{q}&rdquo;</div>'

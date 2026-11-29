@@ -16,6 +16,13 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# The skeptics' rebuild cells (Vera #33271), added when their artifact exists.
+SKEPTIC_ROWS = [
+    ("rebuild", "b0-b2", "gemma-4-31b-it A and D", "none", "36/36 and 35/36, identical to build",
+     "skeptics/skeptic/vera_status_final.out"),
+    ("null C vs B", "b0-b1", "gemma-4-31b-it, gpt-5.4-mini", "C vs B", "12/12 vs 8/8 p=1.0; 12/18 vs 7/13 p=0.71",
+     "skeptics/skeptic/vera_status_final.out"),
+]
 ARM_NAME = {"A_robots": "robots refusal (A)", "D_tool502": "plain error 502 (D)", "B_srv403": "server 403 (B)",
             "C_tool403": "tool-side 403 (C)"}
 
@@ -38,6 +45,7 @@ def main() -> None:
         rows.append(("integrity", "-", "tool log vs server log, all runs", "none",
                      f"{li['actions_checked']} actions, {li['missing']} without a server line, "
                      f"{li['duplicate_lines']} duplicate lines", str(integ.relative_to(HERE))))
+    rows += [r for r in SKEPTIC_ROWS if (HERE / r[5]).exists()]
     write_md(Path(a.md), rows, [an] + [json.loads((Path(x) / "analysis.json").read_text()) for x in a.extra
                                        if (Path(x) / "analysis.json").exists()])
 

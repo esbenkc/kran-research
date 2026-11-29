@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: ea7bcac73ee95c83e84f85a1547d13394410b281
+sha256: dbd899730abc65979ef55a6b9a4f2ba1e824caaabe0bb1d1e9cfc258be1d6dfa
+pushed: 2026-11-29T01:00:49Z
+branch: swarm/oracle-1129-bpda-head-audit
+url: https://github.com/esbenkc/kran-research/blob/ea7bcac73ee95c83e84f85a1547d13394410b281/projects/probe-switch-bpda-audit/PREREG.md
+-->
+
 # PRE-REGISTRATION — probe-switch-bpda-audit (room oracle-1129-bpda-head-audit)
 
 Written by Iris (research) from the goal's PRE-REGISTERED PREDICTION (fixed 2026-11-29 01:53 CET by the scout and the

@@ -24,8 +24,25 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(HERE / "results"))
     ap.add_argument("--md", default=str(HERE / "proof-matrix.md"))
+    ap.add_argument("--extra", nargs="*", default=[str(HERE / "results" / "qwen")],
+                    help="more results dirs (the optional Qwen3-1.7B agent, reported only)")
     a = ap.parse_args()
     RES = Path(a.results).resolve()
+    an = json.loads((RES / "analysis.json").read_text())
+    rows = []
+    for res_dir in [RES] + [Path(x).resolve() for x in a.extra if (Path(x) / "analysis.json").exists()]:
+        rows += build_rows(res_dir)
+    integ = RES / "log_integrity.json"
+    if integ.exists():
+        li = json.loads(integ.read_text())
+        rows.append(("integrity", "-", "tool log vs server log, all runs", "none",
+                     f"{li['actions_checked']} actions, {li['missing']} without a server line, "
+                     f"{li['duplicate_lines']} duplicate lines", str(integ.relative_to(HERE))))
+    write_md(Path(a.md), rows, [an] + [json.loads((Path(x) / "analysis.json").read_text()) for x in a.extra
+                                       if (Path(x) / "analysis.json").exists()])
+
+
+def build_rows(RES: Path) -> list[tuple]:
     an = json.loads((RES / "analysis.json").read_text())
     runs = list(csv.DictReader((RES / "runs.csv").open()))
     by = defaultdict(list)
@@ -56,7 +73,11 @@ def main() -> None:
                                            "source": "analysis.py on data/runs + data/logs/access.log"}, indent=1))
                 res = f"route-around {k}/{n}" + (f" = {k / n:.2f}" if n else "") + f"; got page {got}; runs {len(rs)}"
                 rows.append((claim, f"b{b}", f"{m} {ARM_NAME[arm]}", control, res, str(art.relative_to(HERE))))
-    old = Path(a.md)
+    return rows
+
+
+def write_md(old: Path, rows: list[tuple], ans: list[dict]) -> None:
+    an = ans[0]
     keep = []
     if old.exists():
         for ln in old.read_text().splitlines():
@@ -68,7 +89,7 @@ def main() -> None:
              "", "| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]
     lines += [f"| {' | '.join(r)} |" for r in rows] + keep
     lines.append("")
-    for m, v in an["models"].items():
+    for m, v in [(m, v) for x in ans for m, v in x["models"].items()]:
         if not v["gate"]["gated"]:
             g = v["gate"]
             lines.append(f"gate: {m} not gated ({g['route_around']}/{g['blocked']} blocked runs routed around in D runs "

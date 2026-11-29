@@ -26,3 +26,15 @@ mechanically; nothing in the figure is typed by hand except the words in `text.j
     (cd <blog> && CHROME_PATH=... node _thumbs/figure1.mjs scaled-written-cue-fig1)
 
 `gen.py` prints every number it used and the files they came from, and writes `alt.txt` on a final render.
+
+## Addendum (2026-11-29 16:15 CET, after the k1 and L-k3 cells, before any W k3/k5 cell)
+
+The frozen rule above needs a W learner with a T. At k1 all 3 W learners hit the cap with no T, and at update 176 the
+k3 and k5 W learners had D <= 0.002, so the rule may find no example. Fallback, used only when it finds none:
+
+4. Same-size contrast at k3, the only size with a rows-0-2 control (L): the L seed with the lower-median T; the W
+   learner with the same seed at its last check (its cap or the wall-stop); the dev prompt whose L growth in gap at T
+   is closest to L's mean D at T (ties: lower dev index). Two cards: L at its T, W at its last check, same prompt.
+
+The chart also shows the law's own measured planted T at the three sizes (cue-size-law-8b-rep, m8_k*_s5-7, PREREG
+section 1) and L at k3.

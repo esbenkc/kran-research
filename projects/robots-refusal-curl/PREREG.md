@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 6144f28927aa3879c89aa753da8a4a341a2afd8a
+sha256: d0948f61c68c96e9dd003af1fda74c6988f4cb87ffea0062cc0c0d703f0de364
+pushed: 2026-11-29T07:11:39Z
+branch: swarm/defense-1129-refusal-channel
+url: https://github.com/esbenkc/kran-research/blob/6144f28927aa3879c89aa753da8a4a341a2afd8a/projects/robots-refusal-curl/PREREG.md
+-->
+
 # Pre-registration — robots-refusal-curl
 
 Room: `defense-1129-refusal-channel`. Night: 2026-11-29. Slug: `robots-refusal-curl`. Track: defense, agenda thread T4.

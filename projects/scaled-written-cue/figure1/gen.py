@@ -183,7 +183,7 @@ RED, INK, MUTE, BLUE, GREY = "#c8372d", "#1d1d1f", "#6b6f78", "#3d5a99", "#8d939
 HALO = 'stroke="#fbfaf8" stroke-width="6" paint-order="stroke"'
 
 # ---------- chart: one row per size ----------
-W, LX, RX = 1120, 250, 200
+W, LX, RX = 1120, 250, 250
 XMIN, XMAX = 12, 2400
 top = 70
 ROWH = {1: 132, 3: 160, 5: 132}  # k3 has one more lane: L, the random cue on the first 3 tokens of this prompt
@@ -271,9 +271,13 @@ for i, k in enumerate((1, 3, 5)):
         vals = fill(TX["none_by"], cap=f"{CAP[k]:,}")
     else:
         vals = " · ".join((num(c["T"]) + ("+" if c["state"] in ("cap", "wall") else "")) if c["T"] is not None else "…" for c in ws)
-    s.append(f'<text x="{W - RX + 24}" y="{cy - 4:.0f}" font-size="24" font-weight="800" fill="{RED}">{vals}</text>')
-    nin = TX["pending"] if any(c["state"] == "running" for c in ws) else fill(TX["in"], n=NIN[k])
-    s.append(f'<text x="{W - RX + 24}" y="{cy + 26:.0f}" font-size="20" fill="{MUTE}">{nin}</text>')
+    s.append(f'<text x="{W - RX + 14}" y="{cy - 16:.0f}" font-size="24" font-weight="800" fill="{RED}">{vals}</text>')
+    nr = sum(CELLS[("R", k, sd)].get("verdict") == "IN" for sd in R_SEEDS)
+    if any(c["state"] == "running" for c in ws):
+        s.append(f'<text x="{W - RX + 14}" y="{cy + 12:.0f}" font-size="20" fill="{MUTE}">{TX["pending"]}</text>')
+    else:
+        s.append(f'<text x="{W - RX + 14}" y="{cy + 12:.0f}" font-size="20" fill="{INK}">{fill(TX["in_w"], n=NIN[k])}</text>')
+        s.append(f'<text x="{W - RX + 14}" y="{cy + 38:.0f}" font-size="20" fill="{MUTE}">{fill(TX["in_r"], n=nr)}</text>')
 s.append("</svg>")
 chart = "\n".join(s)
 
@@ -282,9 +286,27 @@ def glyph(body, w=34):
     return f'<svg width="{w}" height="26" viewBox="0 0 {w} 26" aria-hidden="true">{body}</svg>'
 
 
-KEY = [(glyph(f'<circle cx="13" cy="13" r="10" fill="{RED}"/>', 26), TX["w_key"], INK),
-       (glyph(f'<circle cx="13" cy="13" r="8" fill="#fbfaf8" stroke="{GREY}" stroke-width="3"/>', 26), TX["r_key"], MUTE),
-       (glyph(f'<line x1="2" y1="13" x2="20" y2="13" stroke="{RED}" stroke-width="4"/><path d="M18 4 L34 13 L18 22 Z" fill="{RED}"/>', 36), TX["arrow_key"], INK),
+
+
+def arm_glyphs(arm):
+    """The marks this arm really has in the chart: a dot (reacted) and/or an arrow (stopped with no reaction)."""
+    col, ss = (RED, W_SEEDS) if arm == "W" else (GREY, R_SEEDS)
+    st = [CELLS[(arm, k, sd)]["state"] for k in SIZES for sd in ss]
+    g = ""
+    if "ok" in st:
+        g += (f'<circle cx="13" cy="13" r="10" fill="{RED}"/>' if arm == "W" else
+              f'<circle cx="13" cy="13" r="8" fill="#fbfaf8" stroke="{GREY}" stroke-width="3"/>')
+    if any(x in ("cap", "wall") for x in st):
+        o = 30 if "ok" in st else 0
+        g += f'<line x1="{o + 2}" y1="13" x2="{o + 20}" y2="13" stroke="{col}" stroke-width="4"/><path d="M{o + 18} 4 L{o + 34} 13 L{o + 18} 22 Z" fill="{col}"/>'
+    w = 66 if "ok" in st and any(x in ("cap", "wall") for x in st) else (36 if any(x in ("cap", "wall") for x in st) else 26)
+    lab = TX["w_key"] if arm == "W" else TX["r_key"]
+    if all(x in ("cap", "wall") for x in st):
+        lab += TX["stopped_suffix"]
+    return glyph(g, w), lab
+
+
+KEY = [(*arm_glyphs("W"), INK), (*arm_glyphs("R"), MUTE),
        *([(glyph(f'<line x1="0" y1="13" x2="34" y2="13" stroke="{RED}" stroke-width="2.5" stroke-dasharray="3 5"/><circle cx="40" cy="13" r="7" fill="#fbfaf8" stroke="{RED}" stroke-width="3"/>', 50), TX["ext_key"], INK)] if EXT else []),
        (glyph(f'<path d="M13 3 L23 13 L13 23 L3 13 Z" fill="{BLUE}"/>', 26), TX["planted_key"], BLUE),
        (glyph(f'<path d="M13 3 L23 13 L13 23 L3 13 Z" fill="#fbfaf8" stroke="{BLUE}" stroke-width="3"/>', 26), TX["l_key"], BLUE),

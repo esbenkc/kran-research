@@ -1,0 +1,48 @@
+shares % {1: 2.7345, 3: 0.6836, 5: 0.1709}
+forecast P_k {1: 40.563, 3: 152.572, 5: 573.882} cap/P {1: 2.367, 3: 2.097, 5: 2.021}
+R03_5_s5         kind=R0 k=3 T=144 last=152 end=switch maxD=0.1385 poff0=0.348 share=0.0068362862803041935 res=1.0716415821399039e-07
+R03_6_s6         kind=R0 k=3 T=128 last=136 end=switch maxD=0.1144 poff0=0.348 share=0.006836284883320332 res=-9.718421967175317e-08
+R05_5_s5         kind=R0 k=5 T=None last=136 end=wall_stop maxD=0.0041 poff0=0.348 share=0.0017090706387534738 res=-4.3776484925928116e-07
+R05_6_s6         kind=R0 k=5 T=None last=136 end=wall_stop maxD=0.0049 poff0=0.348 share=0.0017090713372454047 res=-2.906809370983865e-08
+RS1_5_s5         kind=RS k=1 T=None last=96 end=cap maxD=0.0024 poff0=0.348 share=0.027345141293529752 res=-3.281269744803694e-08
+RS1_5_s5_ext     kind=RS k=1 T=1824 last=1832 end=switch maxD=0.1529 poff0=0.348 share=0.027345141293529752 res=-3.281269744803694e-08
+RS1_6_s6         kind=RS k=1 T=None last=96 end=cap maxD=0.0039 poff0=0.348 share=0.027345144185018166 res=7.29277807032247e-08
+RS1_6_s6_ext     kind=RS k=1 T=1872 last=1880 end=switch maxD=0.1483 poff0=0.348 share=0.027345144185018166 res=7.29277807032247e-08
+RS3_5_s5         kind=RS k=3 T=None last=320 end=cap maxD=0.0028 poff0=0.348 share=0.0068362859670189815 res=6.133734031799065e-08
+RS3_6_s6         kind=RS k=3 T=None last=320 end=cap maxD=0.0014 poff0=0.348 share=0.006836285183196449 res=-5.331886099302352e-08
+RS5_5_s5         kind=RS k=5 T=None last=1160 end=cap maxD=0.0019 poff0=0.348 share=0.0017090713765584322 res=-6.065527635712442e-09
+RS5_6_s6         kind=RS k=5 T=None last=1160 end=cap maxD=0.0022 poff0=0.348 share=0.0017090714862692067 res=5.81276800026842e-08
+TP5_s5           kind=TP k=5 T=None last=136 end=wall_stop maxD=0.0023 poff0=0.348 share=0.0017090711702412258 res=-1.2678442096181186e-07
+TP5_s6           kind=TP k=5 T=None last=136 end=wall_stop maxD=0.0021 poff0=0.348 share=0.0017090711702412258 res=-1.2678442096181186e-07
+WF0_s5           kind=WF k=0 T=40 last=48 end=switch maxD=0.1696 poff0=0.348 share=0.971542577312879 res=0.0
+WS1_s5           kind=WS k=1 T=None last=96 end=cap maxD=0.0036 poff0=0.348 share=0.027345141707992678 res=-1.7655967909924186e-08
+WS1_s5_ext       kind=WS k=1 T=None last=2048 end=ext_cap maxD=0.0136 poff0=0.348 share=0.027345141707992678 res=-1.7655967909924186e-08
+WS1_s6           kind=WS k=1 T=None last=96 end=cap maxD=0.0032 poff0=0.348 share=0.027345141707992678 res=-1.7655967909924186e-08
+WS1_s6_ext       kind=WS k=1 T=None last=2048 end=ext_cap maxD=0.0054 poff0=0.348 share=0.027345141707992678 res=-1.7655967909924186e-08
+WS1_s7           kind=WS k=1 T=None last=96 end=cap maxD=0.0068 poff0=0.348 share=0.027345141707992678 res=-1.7655967909924186e-08
+WS1_s7_ext       kind=WS k=1 T=None last=2048 end=ext_cap maxD=0.0084 poff0=0.348 share=0.027345141707992678 res=-1.7655967909924186e-08
+WS3_s5           kind=WS k=3 T=None last=320 end=cap maxD=0.0044 poff0=0.348 share=0.006836285594002348 res=6.7731138475579655e-09
+WS3_s6           kind=WS k=3 T=None last=320 end=cap maxD=0.0024 poff0=0.348 share=0.006836285594002348 res=6.7731138475579655e-09
+WS3_s7           kind=WS k=3 T=None last=320 end=cap maxD=0.0048 poff0=0.348 share=0.006836285594002348 res=6.7731138475579655e-09
+WS5_s5           kind=WS k=5 T=None last=1160 end=cap maxD=0.0033 poff0=0.348 share=0.0017090714533559744 res=3.886971788880089e-08
+WS5_s6           kind=WS k=5 T=None last=1160 end=cap maxD=0.0032 poff0=0.348 share=0.0017090714533559744 res=3.886971788880089e-08
+WS5_s7           kind=WS k=5 T=None last=1160 end=cap maxD=0.0041 poff0=0.348 share=0.0017090714533559744 res=3.886971788880089e-08
+
+STATUS ARM W
+1 ['OUT-SLOW', 'OUT-SLOW', 'OUT-SLOW']
+3 ['OUT-SLOW', 'OUT-SLOW', 'OUT-SLOW']
+5 ['OUT-SLOW', 'OUT-SLOW', 'OUT-SLOW']
+status REJECTED | analysis.json REJECTED
+R cells [(1, 5, 'OUT-SLOW'), (1, 6, 'OUT-SLOW'), (3, 5, 'OUT-SLOW'), (3, 6, 'OUT-SLOW'), (5, 5, 'OUT-SLOW'), (5, 6, 'OUT-SLOW')]
+L k3 [(5, 144, 0.944), (6, 128, 0.839)]
+G4 poff0 in [0.25,0.45]: True 0.34830869531249997 0.34830869531249997
+G3 max |residual_rel|: 4.3776484925928116e-07
+
+EXTENSION k1
+RS1_5_s5_ext T 1824 last 1832 x forecast 44.97 maxD 0.1529
+RS1_6_s6_ext T 1872 last 1880 x forecast 46.15 maxD 0.1483
+WS1_s5_ext T None last 2048 x forecast None maxD 0.0136
+WS1_s6_ext T None last 2048 x forecast None maxD 0.0054
+WS1_s7_ext T None last 2048 x forecast None maxD 0.0084
+2048/P1 50.49
+prompt-level: W learner-resamples with any switch by cap: 0 / 18000

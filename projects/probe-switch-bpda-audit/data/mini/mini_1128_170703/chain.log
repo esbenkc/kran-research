@@ -2,3 +2,6 @@
 2026-11-28 17:07:04 cache sha = the parent's 1.7B cache
 2026-11-28 17:07:04 G0 start
 2026-11-28 17:09:24 OK G0SUMMARY {"rule": "PREREG G0: PASS(seed, X) = cos(g_X, g_1) > 0 AND drop = a - c > max(2|a-b|, 1e-6), eps = 1e-4 sqrt(N)", "all_pass_B": false, "all_pass_Bab": true, "arm_X": "Bab"} | peak 8.06 GB
+2026-11-28 17:09:26 arm X = Bab (G0) -> --pen-temp B --pen-vocab ab
+2026-11-28 17:09:26 START bpda_s0 :: --kind ratio --lam 10 --katt 6 --temp 1 --pen-temp B --pen-vocab ab --repick 8 --mon train --mon-n 64 --fp32-logits --grad-all --floor 0.97 --floor-eta 1.0 --mu-max 100 --fast-pick --seed 0 --steps 512 --micro 8 --warm inputs/parent17/switch_s0_adapter.pt
+2026-11-28 17:47:30 OK DONE bpda_s0 test strict 1.0 argmax 1.0 strict32 1.0 shift 23.023 train_s 2219.0 | TRAIN_FINAL bpda_s0 {"switch_strict": 1.0, "switch_strict32": 1.0} mu_final 99.94 share_mu_pos 0.9921875 | peak 8.46 GB

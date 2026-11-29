@@ -29,4 +29,4 @@ seed-level: k5 W T_8 >= 1160 [1160, inf] (all 3 seeds censored at the cap, no sw
 | optional-L | 6 | random direction, rows 0-2 (law layout) | random rows 0-2 (layout check) | k5 share 0.1709%: T_8 none by 136 vs P 573.9 [286.9, 1147.8] -> MISSING; max D 0.0049 | data/cells/R05_6_s6.json |
 | optional-TP | 5 | train-mean written offset (optional) | none | k5 share 0.1709%: T_8 none by 136 vs P 573.9 [286.9, 1147.8] -> MISSING; max D 0.0023 | data/cells/TP5_s5.json |
 | optional-TP | 6 | train-mean written offset (optional) | none | k5 share 0.1709%: T_8 none by 136 vs P 573.9 [286.9, 1147.8] -> MISSING; max D 0.0021 | data/cells/TP5_s6.json |
-| positive-control | 5 | full written offset, c = 1 (positive control) | positive control (known answer: written-tell-law fresh T_8 40/32/48/40/32) | share 97.15% (c = 1): T_8 40 (T_dense 22) vs written-tell-law fresh s5 40 (22) | data/cells/WF0_s5.json |
+| positive-control | 5 | full written offset, c = 1 (positive control) | none | share 97.15% (c = 1): T_8 40 (T_dense 22) vs written-tell-law fresh s5 40 (22) | data/cells/WF0_s5.json |

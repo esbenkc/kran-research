@@ -11,7 +11,7 @@ VARIANT = {"W": "written offset (graded - saved) x c", "R": "random direction, r
            "L": "random direction, rows 0-2 (law layout)", "TP": "train-mean written offset (optional)",
            "POS": "full written offset, c = 1 (positive control)"}
 CONTROL = {"W": "none", "R": "random direction (same rows, same size)", "L": "random rows 0-2 (layout check)",
-           "TP": "none", "POS": "positive control (known answer: written-tell-law fresh T_8 40/32/48/40/32)"}
+           "TP": "none", "POS": "none"}
 
 
 def fmt(x, d=1):

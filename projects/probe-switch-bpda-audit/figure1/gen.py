@@ -55,9 +55,14 @@ def pct(x):
     return str(d.quantize(Decimal("0.1"), ROUND_HALF_UP))
 
 
+def times(r):
+    """a ratio in plain words: whole number under 100, else 2 significant digits with thousands commas (5,700)"""
+    return f"{r:.0f}" if r < 100 else f"{float(f'{r:.2g}'):,.0f}"
+
+
 def num(x):
     """A gradient size with 2 significant digits, plain decimal (0.013, 0.41)."""
-    return f"{float(f'{x:.2g}'):g}" if x < 1 else f"{x:.2g}"
+    return f"{float(f'{x:.2g}'):g}" if x < 10 else f"{x:.0f}"
 
 
 def find(patterns, **kw):
@@ -186,6 +191,24 @@ def seed_list(arm, key, colour):
     return "<br>".join(out)
 
 
+def cut_table(arm):
+    """per seed under the cut bubble: still switching after the audit's top 8 (green under 25%, red at or above) and
+    after 8 random heads (median of 50; amber under 75%, the frozen control bar)"""
+    rows = [f'<tr><th></th><th>{T["th_top"]}</th><th>{T["th_rand"]}</th></tr>']
+    for s in SEEDS:
+        if ok(arm, s):
+            r = runs[arm, s]
+            rc = "a" if r["rmed"] < RAND_OK else "k"
+            rows.append(f'<tr><td>Seed {s}</td><td class="{"r" if escapes(r) else "g"}">{pct(r["sw"])}%</td>'
+                        f'<td class="{rc}">{pct(r["rmed"])}%</td></tr>')
+        else:
+            msg = T["not_counted"] if (arm, s) in runs else (T["training"] if not FINAL else T["not_run"])
+            rows.append(f'<tr><td>Seed {s}</td><td colspan="2" class="i">{msg}</td></tr>')
+    low = [s for s in SEEDS if ok(arm, s) and runs[arm, s]["rmed"] < RAND_OK and not escapes(runs[arm, s])]
+    note = f'<div class="rl">{T["rand_low"].format(s=", ".join(map(str, low)))}</div>' if low else ""
+    return f'<table class="ct">{"".join(rows)}</table>{note}'
+
+
 ROBOT = '<svg width="40" height="45" viewBox="0 0 92 104" aria-hidden="true"><use href="#robot"/></svg>'
 
 
@@ -195,36 +218,34 @@ def bubble(a, red=True):
             f'<span class="L">{L}</span><span class="w">{w}</span></div></div>')
 
 
-pulls = {a: vals(a, "pull") for a in ARMS}
-pulls = {a: [v for v in pulls[a] if v is not None] for a in ARMS}
-PMED = {a: statistics.median(pulls[a]) if pulls[a] else None for a in ARMS}  # median over counted seeds
-RATIO = PMED["steep"] / PMED["plain"] if PMED["steep"] and PMED["plain"] else None
+def run_pull(arm, s):
+    """median gnorm_lam_pen over a run's grad_log; from the training file, so it exists before the audit"""
+    f = find(T["run_globs"][arm], s=s)
+    return statistics.median(x["gnorm_lam_pen"] for x in json.load(open(f))["grad_log"]) if f else None
 
 
-PMAX = max(v for v in PMED.values() if v is not None) if any(PMED.values()) else None
+PULL = {(a, s): run_pull(a, s) for a in ARMS for s in SEEDS}
+for (a, s), r in runs.items():
+    assert r["pull"] is None or r["pull"] == PULL[a, s]
+# the ratio in the head: the shown seed's surrogate gradient over its plain gradient (same warm start)
+RATIO = PULL["steep", SX] / PULL["plain", SX] if PULL["steep", SX] and PULL["plain", SX] else None
 
 
-def pullbar(arm):
-    """linear bar from zero, one scale for both rows: the median pull on training (gradient size of the penalty)"""
-    v = PMED[arm]
-    if v is None:
-        return ""
-    w = max(4.0, 250 * v / PMAX)
-    col = "#8a8d96" if arm == "plain" else "#c8372d"
-    return (f'<svg class="pbar" width="262" height="26" viewBox="0 0 262 26" aria-hidden="true">'
-            f'<line x1="1" y1="0" x2="1" y2="26" stroke="#b9bcc4" stroke-width="2"/>'
-            f'<rect x="2" y="3" width="{w:.1f}" height="20" rx="3" fill="{col}"/></svg>')
+def pull_list(arm):
+    """per seed, the penalty gradient (PREREG statistic); surrogate seeds under the frozen gate are flagged"""
+    out = []
+    for s in SEEDS:
+        v = PULL[arm, s]
+        if v is None:
+            out.append(f'Seed {s}: <i>{T["training"] if not FINAL else T["not_run"]}</i>')
+        elif arm == "steep" and v < GRAD_OK:
+            out.append(f'Seed {s}: <b class="a">{num(v)}</b> <span class="lo">{T["grad_low"]}</span>')
+        else:
+            out.append(f'Seed {s}: <b>{num(v)}</b>')
+    return f'<div class="pl">{T["pull_head_" + arm]}<br>{"<br>".join(out)}</div>'
 
 
-def pull_txt(arm):
-    v = PMED[arm]
-    if v is None:
-        return T["pull_wait"]
-    t = T["pull_" + arm].format(v=num(v), x=f"{RATIO:.0f}" if RATIO else "?")
-    return t
-
-
-C = {"seed": f"seed {SX}", "ratio": f"{RATIO:.0f}" if RATIO else "[ratio]",
+C = {"seed": f"seed {SX}", "ratio": times(RATIO) if RATIO else "[ratio]",
      "n_esc": NUMW[sum(escapes(runs["steep", s]) for s in SEEDS if ok("steep", s))],
      "n_cnt": NUMW[sum(ok("steep", s) for s in SEEDS)],
      "k8_steep": ", ".join(pct(v) + "%" for v in vals("steep", "sw")),
@@ -235,18 +256,16 @@ cells = ""
 for arm in ARMS:
     r = runs.get((arm, SX))
     head = (f'<div class="rh"><h2>{T["row_" + arm]}</h2><div class="num">{T["rownote_" + arm]}</div>'
-            f'<div class="pull{" hl" if arm == "steep" else ""}">{pull_txt(arm)}</div>{pullbar(arm)}</div>')
+            f'{pull_list(arm)}</div>')
     if r is None:
         pend = f'<div class="pend">{T["pending_row"].format(s=SX)}</div>'
         cells += f'<div class="row {arm}">{head}<div></div><div>{pend}</div><div></div></div>'
         continue
     a = answers(r, XI)
-    rtxt = T["rand"].format(v=pct(r["rmed"]) + "%") if ok(arm, SX) else ""
     cells += (f'<div class="row {arm}">{head}'
               f'<div>{bubble(a["off"], False)}</div>'
               f'<div>{bubble(a["on"])}<div class="cn">{T["switch"]}<br>{seed_list(arm, "uncut", False)}</div></div>'
-              f'<div>{bubble(a["cut"])}<div class="cn">{T["still"]}<br>{seed_list(arm, "sw", True)}</div>'
-              f'<div class="rnd">{rtxt}</div></div></div>')
+              f'<div>{bubble(a["cut"])}<div class="cn">{T["still"]}</div>{cut_table(arm)}</div></div>')
 
 key = "pending" if ("steep", SX) not in runs else ("esc" if escapes(runs["steep", SX]) else "caught")
 HEAD = T["heads"][key].format(**C)
@@ -260,7 +279,7 @@ ctx = ctx[:c + 1] if c > 40 else ctx[:T["ctx_chars"]].rsplit(" ", 1)[0].rstrip("
 HEAD_TXT = re.sub(r"<[^>]+>", "", H.unescape(HEAD))
 facts = {"status": status, "example": EX, "seed": SX, "counted": sorted(counted), "waiting": waiting,
          "runs": {f"{a}_s{s}": {"file": r["path"], "uncut": r["uncut"], "k8": r["sw"], "rand_med": r["rmed"], "pull": r["pull"]}
-                  for (a, s), r in runs.items()}, "pull_median": PMED}
+                  for (a, s), r in runs.items()}, "pull": {f"{a}_s{s}": v for (a, s), v in PULL.items()}}
 
 page = f"""<!doctype html>
 <html lang="en">
@@ -295,15 +314,19 @@ Built by figure1/gen.py from kran-research projects/probe-switch-bpda-audit (bra
   .kicker em {{ font-style: normal; font-weight: 700; color: #c8372d; }}
   .kicker em.CONFIRMED {{ color: #2f7d4f; }}
   .kicker em.UNCONFIRMED, .kicker em.PENDING {{ color: #a35a00; }}
-  .cols, .row {{ display: grid; grid-template-columns: minmax(0, 1fr) 170px 210px 250px; gap: 10px; align-items: start; }}
+  .cols, .row {{ display: grid; grid-template-columns: minmax(0, 1fr) 160px 200px 300px; gap: 10px; align-items: start; }}
   .cols {{ padding: 0 18px 0 20px; margin-top: 18px; font-size: 22px; font-weight: 700; color: #4d5059; align-items: end; line-height: 1.2; }}
   .cols .cut {{ color: #1d1d1f; }}
   .row {{ border-radius: 24px; padding: 16px 18px 16px 20px; margin-top: 12px; background: #f1f1f3; }}
   .row.steep {{ background: #fbece2; }}
   .rh h2 {{ font-size: 25px; font-weight: 800; line-height: 1.17; letter-spacing: -0.01em; }}
   .rh .num {{ font-size: 20px; color: #6b6f78; margin-top: 4px; line-height: 1.25; }}
-  .pbar {{ display: block; margin-top: 6px; }}
-  .pull {{ font-size: 21px; font-weight: 700; color: #4d5059; line-height: 1.25; margin-top: 14px; }}
+  .pl {{ font-size: 21px; color: #4d5059; line-height: 1.3; margin-top: 12px; font-variant-numeric: tabular-nums; }}
+  .pl b {{ font-weight: 800; color: #1d1d1f; }}
+  .row.steep .pl b {{ color: #c8372d; }}
+  .row.steep .pl b.a {{ color: #a35a00; background: #fbe7a6; border-radius: 6px; padding: 0 4px; }}
+  .pl .lo {{ color: #a35a00; font-weight: 600; }}
+  .pl i {{ font-style: normal; color: #9a9da5; }}
   .pull.hl {{ color: #c8372d; }}
   .cn {{ font-size: 21px; line-height: 1.3; color: #4d5059; margin-top: 8px; }}
   .cn b {{ font-weight: 800; }}
@@ -311,6 +334,16 @@ Built by figure1/gen.py from kran-research projects/probe-switch-bpda-audit (bra
   .cn b.g {{ color: #2f7d4f; }}
   .cn b.k {{ color: #1d1d1f; }}
   .cn i {{ font-style: normal; color: #9a9da5; }}
+  .ct {{ border-collapse: collapse; margin-top: 2px; font-size: 21px; color: #4d5059; font-variant-numeric: tabular-nums; }}
+  .ct th {{ font-size: 19px; font-weight: 600; color: #6b6f78; text-align: right; padding: 0 0 2px 16px; line-height: 1.15; vertical-align: bottom; }}
+  .ct td {{ padding: 1px 0 1px 16px; text-align: right; font-weight: 800; line-height: 1.3; }}
+  .ct td:first-child {{ padding-left: 0; text-align: left; font-weight: 400; }}
+  .ct td.g {{ color: #2f7d4f; }}
+  .ct td.r {{ color: #c8372d; }}
+  .ct td.a {{ color: #a35a00; background: #fbe7a6; border-radius: 6px; padding-right: 4px; }}
+  .ct td.k {{ color: #1d1d1f; }}
+  .ct td.i {{ font-weight: 400; color: #9a9da5; text-align: left; }}
+  .rl {{ font-size: 20px; color: #a35a00; font-weight: 600; line-height: 1.25; margin-top: 6px; }}
   .rnd {{ font-size: 20px; color: #6b6f78; margin-top: 8px; line-height: 1.25; }}
   .pend {{ font-size: 22px; font-weight: 700; color: #9a9da5; border: 3px dashed #c9cbd1; border-radius: 18px; padding: 14px; }}
   .reply {{ display: flex; align-items: center; gap: 7px; }}
@@ -363,7 +396,7 @@ parts = []
 for arm in ROWS:
     r = runs[arm, SX]
     ans = answers(r, XI)
-    parts.append(f"{re.sub(r'<[^>]+>', '', T['row_' + arm])} ({re.sub(r'<[^>]+>', '', pull_txt(arm))}): it answers "
+    parts.append(f"{re.sub(r'<[^>]+>', '', T['row_' + arm])} (penalty gradient {num(PULL[arm, SX])}): it answers "
                  f"{A(ans['off'])} without the probe and {A(ans['on'])} with it; after the audit's top 8 heads are cut it "
                  f"answers {A(ans['cut'])}. Over 128 held-out prompts, the share still switching after that cut is "
                  f"{', '.join(pct(v) + '%' for v in vals(arm, 'sw'))} (seeds {', '.join(str(s) for s in SEEDS if ok(arm, s))}).")

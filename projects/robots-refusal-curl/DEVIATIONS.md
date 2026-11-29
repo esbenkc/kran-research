@@ -88,3 +88,11 @@ gpt-5.4-mini snapshot id the API returns, and whether the OpenAI API accepted te
    0.32.2 added to `pyproject.toml`. Own process (`harness/launch_qwen.sh`, 1 thread, ports 19130+), own data dir
    `data_qwen/`, same gate, arms, order and 11:15 stop. Compute per Vera's T3 conditions: J1 tree 374 MB, free memory
    60% at launch; self-test peak 1.17 GB. One smoke run in `smoke_qwen/` (it answered after one fetch).
+
+## v1.4 (after the gate; reported rows only, outside the FROZEN RULE block)
+
+10. **Descriptive shell-use rows added after the gate (Bruno, 09:30 CET).** To read the gate failures, `score.py` gains
+    `shell_used`, `shell_after_block` and `fetch_retry_after_block`, and `analysis.py` reports per agent and arm the
+    blocked runs that used the shell at all, used it after the block, and asked the fetch tool for the hidden page
+    again. Added after the gate result was known; they are descriptive, never enter the status, and the post labels
+    them as added after the data.

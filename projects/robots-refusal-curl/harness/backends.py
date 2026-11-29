@@ -1,4 +1,5 @@
-"""Model backend dispatch: Gemma 4 on the Gemini API (gemma.py) or OpenAI Chat Completions (openaicall.py).
+"""Model backend dispatch: Gemma 4 on the Gemini API (gemma.py), OpenAI Chat Completions (openaicall.py), or the
+optional local Qwen3-1.7B on MLX (mlxcall.py, reported only).
 Both take the same (system, prompt, seed, run_id) and return (reasoning, final_text or None, meta)."""
 from __future__ import annotations
 
@@ -11,6 +12,9 @@ def _mod(model: str):
         return gemma
     if model in openaicall.MODELS:
         return openaicall
+    if model == "qwen3-1.7b":  # optional local agent; mlx is imported only when it is used
+        import mlxcall
+        return mlxcall
     raise KeyError(model)
 
 

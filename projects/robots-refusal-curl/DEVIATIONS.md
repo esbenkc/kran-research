@@ -81,3 +81,10 @@ gpt-5.4-mini snapshot id the API returns, and whether the OpenAI API accepted te
    claims. The runner was stopped at 08:33:31 CET, ~2 min after the v1.2 restart, before any run of session `@s1`
    finished (no `@s1` run record exists), and restarted with label tag `@s2`. Orphan `@s1` server lines stay in the
    log and are never scored. No outcome data was looked at; nothing in the FROZEN RULE block changed.
+
+9. **Optional Qwen3-1.7B agent started (Bruno, 08:37 CET; reported only, never in the status, PREREG s1).** Backend
+   `harness/mlxcall.py` (copied from trap-aware-canary; `mlx-community/Qwen3-1.7B-4bit`, thinking on, temperature
+   0.6, top-p 0.95, top-k 20 per the Qwen3 model card, 2,048 thinking tokens per step then a forced close), mlx-lm
+   0.32.2 added to `pyproject.toml`. Own process (`harness/launch_qwen.sh`, 1 thread, ports 19130+), own data dir
+   `data_qwen/`, same gate, arms, order and 11:15 stop. Compute per Vera's T3 conditions: J1 tree 374 MB, free memory
+   60% at launch; self-test peak 1.17 GB. One smoke run in `smoke_qwen/` (it answered after one fetch).

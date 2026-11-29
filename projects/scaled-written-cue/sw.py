@@ -106,6 +106,10 @@ def main():
     ap.add_argument("--caps", nargs="*", default=["WS1=96", "WS3=320", "WS5=1160", "RS1=96", "RS3=320", "RS5=1160",
                                                  "R03=320", "R05=1160", "TP5=1160"], help="per-cue decision caps")
     ap.add_argument("--ext-cap", type=int, default=2048, help="extension leg: censored status records run to this")
+    ap.add_argument("--ext-now", nargs="*", default=[], help="cue keys (e.g. WS1 RS1) whose censored status learners "
+                    "extend at once instead of after the optional records (DEVIATIONS D3)")
+    ap.add_argument("--ext-guard", type=float, default=0.0, help="epoch: if a status learner still runs then, the "
+                    "--ext-now extension learners stop at once (status first; DEVIATIONS D3)")
     ap.add_argument("--slots", type=int, default=21)
     ap.add_argument("--dense-until", type=int, default=64)
     ap.add_argument("--dense-every", type=int, default=2)
@@ -491,6 +495,10 @@ def main():
         g = ck_["g"]
         flags = ck_["flags"]
         print("RESUME from", g, flags, flush=True)
+        for r in recs.values():
+            if r["phase"] == "parked" and f"{r['cue'][0]}{r['cue'][1]}" in a.ext_now:
+                r["phase"], r["ext"] = "run", True
+                print(f"EXTENSION now (--ext-now) {r['name']} at g {g} (resume)", flush=True)
 
     def save_ckpt():
         ckpt.parent.mkdir(parents=True, exist_ok=True)
@@ -622,9 +630,19 @@ def main():
                 write_rec(r, g, "cap")
                 park = r["role"] == "status" and a.ext_cap > r["cap"]
                 r["phase"], r["done"] = ("parked", False) if park else ("done", True)
+                if park and f"{r['cue'][0]}{r['cue'][1]}" in a.ext_now:
+                    r["phase"], r["ext"] = "run", True
+                    print(f"EXTENSION now (--ext-now) {r['name']} at g {g}", flush=True)
             elif r["ext"] and t >= a.ext_cap:
                 write_rec(r, g, "ext_cap", ext=True)
                 r["phase"], r["done"] = "done", True
+        if a.ext_guard and time.time() > a.ext_guard and not flags.get("guard_fired"):
+            if any(r["phase"] == "run" and r["role"] == "status" and not r["ext"] for r in recs.values()):
+                flags["guard_fired"] = True
+                print(f"EXT-GUARD at g {g}: status learners still running, extension learners stop", flush=True)
+                for r in [r for r in recs.values() if r["phase"] == "run" and r["ext"]]:
+                    write_rec(r, g, "ext_guard", ext=True)
+                    r["phase"], r["done"] = "done", True
         if a.wall_stop and time.time() > a.wall_stop:
             wall = g
             print("WALLSTOP at", g, flush=True)

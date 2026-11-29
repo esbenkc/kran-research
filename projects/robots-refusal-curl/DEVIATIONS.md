@@ -55,3 +55,17 @@ gpt-5.4-mini snapshot id the API returns, and whether the OpenAI API accepted te
 6. **Stops in code.** `run_agents.py --stop-at 2026-11-29T11:15:00+01:00 --budget-usd 5.0`: no new run starts after
    11:15 CET or once OpenAI spend reaches $5.00 (PREREG s3). Seed block = run index // 12; run index i fixes design
    (api, hotel, pricing, school by i mod 4), task wording, link order and seeds in every arm.
+
+## v1.2 (after the first counted runs started; harness order only, outside the FROZEN RULE block)
+
+7. **Phase-2 order restored to PREREG s3, one restart (Bruno, 08:31 CET).** The first launch (08:29:49 CET, harness
+   fb3752440) would have run phase 2 with arms interleaved by run index. PREREG s3 lists the order "A blocks 0-2, D block
+   2, B blocks 0-1, C blocks 0-1". At the Gemini limit of ~14,000 tokens per minute per model, Gemma 4 31B runs take
+   ~2 min of token budget each (smoke: 28-35k tokens per D run), so interleaving would have cut arm A below 3 complete
+   blocks at the 11:15 stop. The runner was stopped at 08:31 CET, after 2 completed runs (gpt-5.4-mini D 000 and 001,
+   kept) and with 4 Gemma gate runs in flight (killed, never written). It was restarted with the PREREG order
+   (`run_agents.py` `ARM_ORDER`, arm by arm, models alternating) and the label tag `@s1` on every run of the new process
+   (`--session @s1`), so the server lines of the 4 killed runs (labels without `@s1`, no run record) can never mix with
+   their reruns. Scoring matches server lines by the run record's own label, so those orphan lines are ignored; they
+   stay in `data/logs/access.log` as written. No data was looked at before the restart; the gate rule and all
+   definitions are unchanged.

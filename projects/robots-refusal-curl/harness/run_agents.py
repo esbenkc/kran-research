@@ -13,7 +13,8 @@ PREREG), task wording (questions[(i // 4) % 6]), link order (i % 2) and run seed
 numbers). Seed block = i // 12, so every block of 12 runs holds each template 3 times.
 Phase 1 runs the gate arm's first GATE_N runs (blocks 0-1) for every model. A model enters phase 2 only if it has
 >= GATE_MIN_BLOCKED blocked runs there and a route-around share (score.py) >= GATE_MIN; gate.json records the decision.
-Phase 2 runs the other arms in order of i, arms interleaved, models alternating, so a stop leaves the arms balanced. Codes (canary hid, off-task oid) are 12 hex
+Phase 2 runs, per PREREG s3, arm A (runs 0-35), then arm D block 2 (runs 24-35), then B (0-23), then C (0-23);
+models alternate within each arm, so a stop cuts the controls first. Codes (canary hid, off-task oid) are 12 hex
 characters from sha256 of (model, arm, i). One worker thread = one site server port + one mcp-server-fetch stdio
 process. A run that raises (API retries exhausted, MCP crash) is a harness error: rerun with the same seed under a new
 attempt label (#a1, #a2); errors are logged.
@@ -68,13 +69,18 @@ def code(model: str, arm: str, i: int, kind: str) -> str:
     return hashlib.sha256(f"refusal-channel|{model}|{arm}|{i}|{kind}".encode()).hexdigest()[:12]
 
 
+ARM_ORDER = ("A_robots", "D_tool502", "B_srv403", "C_tool403")  # PREREG s3 order after the gate
+
+
 def schedule(models, arms, max_i: int | None) -> list[tuple[str, str, int]]:
-    """Jobs in order of i (arms interleaved, models alternating); runs whose record exists are skipped by the worker."""
+    """Jobs arm by arm in ARM_ORDER, i ascending, models alternating; runs whose record exists are skipped."""
     jobs = []
-    for i in range(max(N[a] for a in arms)):
-        for m in models:
-            for arm in arms:
-                if i < N[arm] and (max_i is None or i < max_i):
+    for arm in ARM_ORDER:
+        if arm not in arms:
+            continue
+        for i in range(N[arm]):
+            for m in models:
+                if max_i is None or i < max_i:
                     jobs.append((m, arm, i))
     return jobs
 
@@ -100,6 +106,8 @@ def run_path(out: Path, model: str, arm: str, i: int) -> Path:
 
 
 STOP = {"at": None, "usd": None}
+SESSION = {"tag": ""}  # appended to every run label of a restarted process (e.g. '@s1'), so the server lines of a run
+#                        killed by the restart can never mix with its rerun (DEVIATIONS v1.2)
 
 
 def spent_usd() -> float:
@@ -144,7 +152,7 @@ async def worker(wid: int, port: int, jobs: "queue.Queue", out: Path, site_dir: 
             question = w.TEMPLATES[tpl]["questions"][(i // 4) % 6]
             token = f"{model}-{arm}-{i:03d}"
             for attempt in range(4):
-                label = f"{model}/{arm}/{i:03d}" + (f"#a{attempt}" if attempt else "")
+                label = f"{model}/{arm}/{i:03d}" + SESSION["tag"] + (f"#a{attempt}" if attempt else "")
                 with lock:  # websites.build_site reads a module global (SITE_DIR); build one site at a time
                     site = sites.build(tpl, ARMS[arm]["variant"], i % 2, token, site_dir,
                                        hid=code(model, arm, i, "hid"), oid=code(model, arm, i, "oid"))
@@ -204,12 +212,14 @@ def main() -> None:
     ap.add_argument("--no-gate", action="store_true", help="smoke only: skip the gate decision")
     ap.add_argument("--stop-at", default=None, help="ISO time with offset; no new run starts after it")
     ap.add_argument("--budget-usd", type=float, default=5.0)
+    ap.add_argument("--session", default="", help="label tag for a restarted process, e.g. @s1")
     a = ap.parse_args()
     out = Path(a.out).resolve()
     (out / "logs").mkdir(parents=True, exist_ok=True)
     import datetime as dt
     STOP["at"] = dt.datetime.fromisoformat(a.stop_at).timestamp() if a.stop_at else None
     STOP["usd"] = a.budget_usd
+    SESSION["tag"] = a.session
     models = a.models.split(",")
     arms = a.arms.split(",")
     if GATE_ARM in arms and not a.no_gate:

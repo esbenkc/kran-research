@@ -32,3 +32,10 @@ t1_s2 counted); rule 4 no (plain S(8) 0.008, 0.000); rule 5 no (no surrogate esc
 Post checks (PR #31 @26568d8): 75.6/0.0132 = 5,731x ("over 5,700"); outcome note 183x/19x/10x vs 0.414;
 S(6) 0.023; Vera's null p 0.020 / 0.118 match 0/50 and 5/50. Text fixes sent to write (room #33010):
 lab_cost_usd, the critic2 line, the t1_s2 null 9/50 (p 0.196), peak memory 8.8 GB, plain seed 1 wording.
+
+Addendum (after Vera's model-level rebuild, room #33020, skeptics/skeptic/r8_draws.json @e7e0bebd8): her
+independent eager forward reproduces S(8) 0/128 on all 3 surrogate seeds but not R8 on the trained surrogate
+adapters: bpda_s0 0.465 (box 0.793, 0 of 50 cells within 2 prompts), bpda_s1 0.520 (0.344), bpda_s2 0.961
+(0.938), t1_s2 0.902 (0.867); parent t1_s0 cells matched exactly. My JSON rebuild cannot test this (it reads the
+box's cut rows). The answer stays UNCONFIRMED (rule 6 decides either way). The post must not call seed 0 a clean
+or valid test without saying its random-cut pass holds only under the box's compiled forward (fix asked in #33021).

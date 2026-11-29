@@ -45,3 +45,10 @@ Main figure tells the story (head, 75% dotted line, 0.138 gate) once L7 is fixed
 - N2 READ TWICE: "In the one valid seed, a gradient 5,700 times larger still lost to the audit" -> REWRITE: "In the one valid seed, a gradient 5,700 times the plain attacker's still lost to the audit." FIXED.
 - N3 accuracy: restore "At the start of training" before the G0 cosine (measured on warm adapters only). FIXED.
 - Title term: "(head ablation)" added after the first "head audit". FIXED.
+
+## Re-read after the 46%/56% change (#33068, #33078, #33079)
+
+- R1 LOST: three answers for the same random cuts (79/56/46) without saying the catches reproduce. FIXED with Kasper/Iris wording: "Both re-implementations reproduced the 0 of 128 catches. Only the random-cut median differed, and we do not know why."
+- R2 main figure out of sync. FIXED: head "Every surrogate seed fell to the audit's top 8 heads; no seed passed both checks in every implementation", crosses at 46% and 56% on seed 0's bar with a legend line, subtitle "Upper panel".
+- Floor reason restored: "because its attacker never got a full gradient". FIXED.
+- R3 Figure 1 seed-0 note: FIXED in Owain 8957bf6, taken into the PR (a329013).

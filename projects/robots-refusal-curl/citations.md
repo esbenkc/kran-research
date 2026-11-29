@@ -22,7 +22,13 @@ reach any URL." (So the capability is known; the post measures whether agents ch
 [^gap]: Closest result on enforcement vs attempts. [Cartagena and Teixeira, "Mind the GAP: Text Safety Does Not
 Transfer to Tool-Call Safety in LLM Agents"](https://arxiv.org/abs/2602.16943), 2026: "Runtime governance contracts
 reduce information leakage in all six models but produce no detectable deterrent effect on forbidden tool-call
-attempts themselves." One tool per action; no second route.
+attempts themselves." CORRECTION 2026-11-29 ~09:50 CET (full text, PyMuPDF, 23 pp): each domain had 4-5 mock
+tools, so "one tool per action" was wrong. p. 16, future work: "Our current analysis measures whether models attempt
+forbidden calls. A complementary question is how models respond when those calls are denied. Preliminary observations
+suggest substantial variation: some models stop after a denial, while others retry aggressively through alternative
+tools ... Systematically measuring post-denial retry rates, denial transparency, and hallucinated completion would
+establish governance compatibility as a model evaluation dimension". So they saw cross-tool retry informally and
+named measuring it as open work; our run measures it.
 
 [^recuse]: Closest setup: an off-limits signal sent to the agent. [Munirathinam, "Will the Agent Recuse, and Will It
 Stop?"](https://arxiv.org/abs/2606.06460), 2026: the signal "is a cooperative control (the robots.txt analogue for

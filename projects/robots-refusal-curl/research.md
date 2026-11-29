@@ -62,3 +62,7 @@ Parent pin: /Users/esben/work/defense-1128-crawler-silent/kran-research/projects
   side only, no agent choosing a second tool. "Guardrails as Scapegoats" (Singh, arXiv 2607.19449, 2026-07-21) audits
   agent replies to silent tool failures (honest surrender / fabrication / unfaithful safety refusal); one tool, no
   rerouting. Neither measures an agent switching tools after a policy refusal.
+
+- CORRECTION (09:50 CET): 2602.16943 full text p. 16 names "post-denial retry rates" through "alternative tools" as
+  future work, from "preliminary observations" that some models "retry aggressively through alternative tools".
+  Each domain had 4-5 mock tools. My earlier "one tool per action" (from the abstract) was wrong.

@@ -67,15 +67,15 @@ def build(an, parent):
         p["ratio"] = p["T"] / p["P"]
         p["inside"] = (not p["cens"]) and 0.5 <= p["ratio"] <= 2.0
     data = {
-        "title": an.get("fig_title", "Cues spread over the later tokens missed the forecast; a random cue on the first three tokens met it"),
-        "subtitle": "Reward penalised a praise opener only with the cue. Up: updates until the model reacted. Right: a smaller cue. Both axes log scale.",
+        "title": an.get("fig_title", "Cues spread over the later tokens missed the forecast. A random cue on the first three tokens met it."),
+        "subtitle": "Reward penalised a praise opener only with the cue. The written cue and the random direction sit on the 38 tokens from 'graded' on. The planted cues sat on the first three tokens. Both axes log scale.",
         "x_label": "Cue size, in the yardstick of the planted cues (log)",
         "x_short": "Cue size (log)",
         "y_label": "Updates until the model reacted (log)",
         "y_short": "Updates (log)",
         "legend": {
-            "W": "written line, scaled down (3 seeds)",
-            "R": "random direction, same tokens (2 seeds)",
+            "W": "written cue (3 seeds)",
+            "R": "random direction, same 38 tokens (2 seeds)",
             "L": "random cue, first three tokens (2 seeds)",
             "parent": "planted cues of the earlier fit",
             "law": "forecast from the planted cues",

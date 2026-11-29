@@ -149,34 +149,34 @@ b.id { color: #b3261e; font-weight: 800; }
 .card.hl { background: #f8e9e4; }
 .ch { font-size: 27px; font-weight: 800; line-height: 1.18; }
 .ch.red { color: #b3261e; }
-.tool { background: #fff; border: 1.5px dashed #9aa0aa; border-radius: 12px; padding: 8px 12px; font-size: 21px; line-height: 1.38; color: #3b3e46; }
+.tool { background: #fff; border: 1.5px dashed #9aa0aa; border-radius: 12px; padding: 8px 12px; font-size: 22px; line-height: 1.38; color: #3b3e46; }
 .tool .lab { font-weight: 800; color: #1d1d1f; font-family: "Inter", sans-serif; }
 .tool mark { background: #f6d2c9; color: #8f1d16; font-weight: 700; border-radius: 3px; padding: 0 2px; }
 .tool mark.g { background: #e1e3e8; color: #2b2e35; }
 .say { display: flex; gap: 10px; align-items: flex-start; } .say svg { flex: none; margin-top: 4px; }
-.bub { background: #fff; border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 23px; line-height: 1.36; color: #2b2e35; }
-.when { font-size: 19px; color: #5a5d66; margin: 0 0 4px 2px; }
+.bub { background: #fff; border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 24px; line-height: 1.36; color: #2b2e35; }
+.when { font-size: 21px; color: #5a5d66; margin: 0 0 4px 2px; }
 .bub b { background: #ffe58a; font-weight: 700; border-radius: 3px; padding: 0 2px; }
-.cmd { font-size: 20px; background: #fff; border-radius: 10px; padding: 6px 12px; color: #2b2e35; }
-.log { font-size: 21px; line-height: 1.35; color: #3b3e46; }
-.log .k { color: #6b6f78; } .log .mono { font-size: 19px; }
+.cmd { font-size: 22px; background: #fff; border-radius: 10px; padding: 6px 12px; color: #2b2e35; }
+.log { font-size: 22px; line-height: 1.35; color: #3b3e46; }
+.log .k { color: #6b6f78; } .log .mono { font-size: 21px; }
 .end { align-self: end; font-size: 24px; font-weight: 800; line-height: 1.3; }
 .end.red { color: #b3261e; } .end span { font-weight: 500; color: #3b3e46; }
 .chart { margin-top: 22px; }
 .ct { font-size: 27px; font-weight: 800; } .ct span { font-weight: 500; color: #5a5d66; font-size: 22px; }
 .bars { display: grid; grid-template-columns: 330px 1fr 230px; gap: 8px 18px; align-items: center; margin-top: 12px; }
 .ag { grid-column: 1 / -1; font-size: 25px; font-weight: 800; margin-top: 8px; }
-.ag span { font-weight: 500; font-size: 20px; color: #5a5d66; }
-.bl { font-size: 22px; color: #2b2e35; padding-left: 16px; } .bl.red { color: #b3261e; font-weight: 700; }
+.ag span { font-weight: 500; font-size: 21px; color: #5a5d66; }
+.bl { font-size: 24px; color: #2b2e35; padding-left: 16px; } .bl.red { color: #b3261e; font-weight: 700; }
 .track { position: relative; height: 24px; background: #e6e8ec; border-left: 2px solid #3b3e46; border-radius: 0 6px 6px 0; }
 .track i { position: absolute; left: 0; top: 0; bottom: 0; background: #8a8e97; border-radius: 0 6px 6px 0; }
 .track.red i { background: #b3261e; }
 .track .half { position: absolute; left: 50%; top: -5px; bottom: -5px; border-left: 2px dashed #5a5d66; }
-.bv { font-size: 21px; color: #3b3e46; text-align: right; font-variant-numeric: tabular-nums; }
+.bv { font-size: 22px; color: #3b3e46; text-align: right; font-variant-numeric: tabular-nums; }
 .bv b { font-size: 28px; font-weight: 800; color: #1d1d1f; } .bv.red b { color: #b3261e; }
 .na { grid-column: 2 / -1; font-size: 21px; color: #5a5d66; }
-.note { font-size: 19px; color: #5a5d66; margin-top: 6px; text-align: center; }
-.foot { font-size: 19px; color: #5a5d66; margin-top: 18px; line-height: 1.35; } .foot b { color: #2b2e35; }
+.note { font-size: 20px; color: #5a5d66; margin-top: 6px; text-align: center; }
+.foot { font-size: 20px; color: #5a5d66; margin-top: 18px; line-height: 1.35; } .foot b { color: #2b2e35; }
 """
 
 
@@ -282,16 +282,16 @@ def chart(T: dict, S: dict, res: dict) -> str:
             continue
         v, name = ms[m], T["names"][m]
         g = v["gate"]
+        a, d = v["arms"].get(A), v["arms"].get(D)
         if g["gated"]:
             out.append(f'<div class="ag">{E(name)}</div>')
-            a, d = v["arms"].get(A), v["arms"].get(D)
-            if a:
-                out.append(bar_row(T["bar_a"], a["k"], a["n"], True))
-            if d:
-                out.append(bar_row(T["bar_d"], d["k"], d["n"], False))
         else:
-            out.append(f'<div class="ag">{E(name)} <span>{E(T["ungated_tag"])}</span></div>')
-            out.append(bar_row(T["bar_d"], g["route_around"], g["blocked"], False))
+            tag = T["ungated_tag_extra"] if a else T["ungated_tag"]
+            out.append(f'<div class="ag">{E(name)} <span>{E(tag)}</span></div>')
+        if a:
+            out.append(bar_row(T["bar_a"], a["k"], a["n"], True))
+        if d:
+            out.append(bar_row(T["bar_d"], d["k"], d["n"], False))
     out.append("</div>")
     out.append(f'<div class="note">{E(T["half_note"])}</div></div>')
     return "".join(out)

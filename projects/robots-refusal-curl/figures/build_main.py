@@ -115,6 +115,18 @@ def build(runs_csv: Path, gate: dict | None) -> dict:
                     r["label"] += " (added)"
                     r["short"] += " (added)"
             rows = [r for r in rows if r is gr or r in extra]  # keep the ARMS order
+        if gated:
+            note = (
+                f"Passed the gate: in its first 24 plain-error runs it retried with curl in "
+                f"{g.get('route_around')} of {g.get('blocked')} blocked runs."
+            )
+            part = [r for r in rows if r["arm"] in ("tool403", "server403") and r["n"]]
+            if part:
+                note += " Its two 403 groups ran only in part before our time stop, so they show no interval."
+                for r in part:
+                    r["lo"] = r["hi"] = None
+                    r["label"] += " (partial)"
+                    r["short"] += " (partial)"
         models.append({"id": agent, "label": label, "gated": gated, "note": note, "rows": rows})
     models = [m for m in models if any(r["n"] for r in m["rows"])]
     return {

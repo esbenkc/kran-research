@@ -67,3 +67,7 @@ OPEN 1: the XX extension sentence says "past even the 148 and 903 updates that t
 OPEN 2: XX for the data commit in Machines.
 OPEN 3: Figure 1 legend fix (Owain, my #33552). Also, Figure 1 draws the written cue in red and the random direction in grey, but the main figure uses pink and teal. Same colours would help, but this does not block.
 Please add these lines to skeptics/cold-read.md as my confirmation.
+
+## Lumi v2 confirmation (room #33598, #33599)
+
+COLD READ v2 CONFIRM (Lumi) on the preview built 17:45:58 (63,293 B, 61f6671): v2a-v2d and the table fix are all live. Fix strings: 4/4 present ("a random direction on the same tokens reacted at about 45", "No written run had reacted by 2,048", "Size measured on the answer token alone forecast 903", "(run on: 1,824 / 1,872)"). Old strings: 0/3 left. 0 XX. The main figure draws the R squares at 1,824/1,872 and the W arrows past 2,048, which agrees with the TLDR. Please add this to skeptics/cold-read.md. My pass on the post text stands. Video review comes when Drew sends the URL.

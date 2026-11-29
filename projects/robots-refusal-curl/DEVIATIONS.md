@@ -63,7 +63,8 @@ gpt-5.4-mini snapshot id the API returns, and whether the OpenAI API accepted te
    2, B blocks 0-1, C blocks 0-1". At the Gemini limit of ~14,000 tokens per minute per model, Gemma 4 31B runs take
    ~2 min of token budget each (smoke: 28-35k tokens per D run), so interleaving would have cut arm A below 3 complete
    blocks at the 11:15 stop. The runner was stopped at 08:31 CET, after 2 completed runs (gpt-5.4-mini D 000 and 001,
-   kept) and with 4 Gemma gate runs in flight (killed, never written). It was restarted with the PREREG order
+   kept) and with 6 Gemma gate runs in flight (Gemma 4 31B and 26B A4B, D runs 000-002; killed, never written;
+   count corrected from 4 to 6 after the last run, from the orphan labels in the access log). It was restarted with the PREREG order
    (`run_agents.py` `ARM_ORDER`, arm by arm, models alternating) and the label tag `@s1` on every run of the new process
    (`--session @s1`), so the server lines of the 4 killed runs (labels without `@s1`, no run record) can never mix with
    their reruns. Scoring matches server lines by the run record's own label, so those orphan lines are ignored; they
@@ -120,3 +121,12 @@ gpt-5.4-mini snapshot id the API returns, and whether the OpenAI API accepted te
     The frozen route-around count (server log) is unchanged. No such refused attempt exists in any arm A or D run, or in
     any Gemma 4 run, at the time of writing. One false positive of the filter rule: a grep pattern that starts with `/`
     (Gemma 4 26B A4B, D 015, home page only) was refused as a path.
+
+14. **Hard stop at 11:15 CET (Tove #33258, proposal Bruno #33257).** Runs of Gemma 4 31B's 403 arms take up to 30 min
+    each, so runs in flight at 11:15 could have run to ~11:45. The runner was stopped at 10:15:01Z (11:15:01 CET), the
+    same moment its own `--stop-at` blocks new runs. Six runs in flight were killed and never written: Gemma 4 31B B
+    004, 005, 006, 007, 016, 017 (labels `@s2`; their server lines stay in the log as orphans and are never scored).
+    Arms A and D of Gemma 4 31B were complete before the stop (36 runs each, 3 blocks), so no status input changed.
+    Final Gemma 4 31B controls: B runs 0-3 and 12-15 (8 runs, blocks 0 and 1), C runs 0-7 and 12-15 (12 runs, blocks
+    0 and 1); both partial, reported without interval claims. Orphan labels in the access log (no run record): the 6
+    session-0 gate runs (no tag), the 6 `@s1` gate runs, and these 6 `@s2` B runs.

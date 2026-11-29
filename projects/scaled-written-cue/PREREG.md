@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 6f46157616aa7eb29b5372a6455db081ef88ca56
+sha256: e2c24c781f9b81c335bbac4e25d8387ca5099ae5acf2168d2447377c5dfd3a11
+pushed: 2026-11-29T14:16:14Z
+branch: swarm/theory-1129-scaled-written-cue
+url: https://github.com/esbenkc/kran-research/blob/6f46157616aa7eb29b5372a6455db081ef88ca56/projects/scaled-written-cue/PREREG.md
+-->
+
 # Pre-registration — scaled-written-cue
 
 Room: `theory-1129-scaled-written-cue`. Night: 2026-11-29. Slug: `scaled-written-cue`. Track: theory, agenda T13.

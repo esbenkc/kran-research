@@ -24,7 +24,7 @@ CAP = {1: 96, 3: 320, 5: 1160}
 GRID = 8
 PLANTED = {1: [40, 40, 40], 3: [152, 136, 120], 5: [640, 688, 640]}   # cue-size-law-8b-rep m8_k*_s5/6/7 T
 SLOPE_BAND = (-0.9556 - 0.15, -0.9556 + 0.15)
-ARM = {"WS": "W", "RS": "R", "R0": "L", "TP": "TP"}
+ARM = {"WS": "W", "RS": "R", "R0": "L", "TP": "TP", "WF": "POS"}
 
 
 def switch_grid(curve, key_off="p_off", key_on="p_on", idx=None):
@@ -112,8 +112,11 @@ def learner_row(d, exts, meas):
            "cap": d["cap"], "steps_run": d["steps_run"], "end_reason": d["end_reason"], "gap0": c0["gap"],
            "p_off0": p_off0, "broken_G4": broken, "wall_missing": wall, "gap0_flag": abs(c0["gap"]) > 0.05,
            "file": f"data/runs/{d['name'].replace('@', '_')}.json"}
-    row["cell"] = cell(T8, k, broken or wall) if arm in ("W", "R") else (cell(T8, k, broken or wall) if k in P_K else None)
-    row["ratio_T_P"] = None if T8 is None else T8 / P_K[k]
+    row["cell"] = None if arm == "POS" else cell(T8, k, broken or wall)
+    row["ratio_T_P"] = None if T8 is None or arm == "POS" else T8 / P_K[k]
+    if arm == "POS":                                       # positive control: c = 1, compared with written-tell-law
+        row.update({"P": None, "band": None, "share_target": None, "parent_fresh_T8": [40, 32, 48, 40, 32],
+                    "parent_fresh_s5_T8": 40})
     e = exts.get(d["name"])
     if e is not None:
         row["ext"] = {"T8": switch_grid(e["curve"]), "steps_run": e["steps_run"], "end_reason": e["end_reason"],
@@ -230,6 +233,9 @@ def analyze(recs, exts, meas, n_boot=2000):
     sec["S9_optional"] = {r["name"]: {"T8": r["T8"], "P": r["P"], "cell": r["cell"], "steps_run": r["steps_run"]}
                           for r in L if r["role"] == "opt"}
     sec["S9_extension"] = {r["name"]: r["ext"] for r in L if "ext" in r}
+    sec["D4_positive_control"] = {r["name"]: {"T8": r["T8"], "T_dense": r["T_dense"], "steps_run": r["steps_run"],
+                                              "share": r["share"], "gap0": r["gap0"], "parent_fresh_s5_T8": 40}
+                                  for r in L if r["arm"] == "POS"}
     return {"status": status, "size": size, "prediction": {"part1_sizes": part1, "part2_slope": part2,
                                                            "slopes_W_per_seed": slopes, "slope_mean": (float(np.mean(list(slopes.values()))) if slopes else None),
                                                            "slope_fit_sizes": fit_k, "part3_random": part3},

@@ -18,3 +18,8 @@ Changes and disclosures after the PREREG push (commit 6f4615761, 2026-11-29T14:1
   state (per-slot Adam via idx; per-learner grad-norm clip). TPLANT k5 and L k5 run only if free time remains.
   Mechanics: the job was stopped right after the checkpoint at update 96 and resumed from it with
   `--ext-now WS1 RS1 --ext-guard 1795972500` (sw.py commit in git log).
+- D4 (positive control, report-only; Vera #33478, asked after the k1 cells were read): one learner at c = 1 (the full
+  written offset, cue key WF0, seed 5, same streams, init and b as written-tell-law fresh_s5, which switched at
+  T_8 = 40), started at once in a free slot (`--pos WF0@5`, cap 128) after a resume from a checkpoint. It tests that the
+  W cue reaches the rollouts; it enters no status cell and no prediction part. Resume check relaxed to the status
+  records, slots, caches, ext cap and the scales of existing cues (optional/positive lists may change).

@@ -102,9 +102,11 @@ def main():
     ap.add_argument("--on", required=True)
     ap.add_argument("--parent-cache", default=str(HERE / "raw" / "cache_parent"))
     ap.add_argument("--opt", nargs="*", default=None, help="optional records (default TP5@5 TP5@6 R05_5@5 R05_6@6)")
+    ap.add_argument("--pos", nargs="*", default=[], help="positive-control records started at once, e.g. WF0@5 "
+                    "(full written offset, c = 1; report-only, DEVIATIONS D4)")
     ap.add_argument("--cap", type=int, default=1160)
     ap.add_argument("--caps", nargs="*", default=["WS1=96", "WS3=320", "WS5=1160", "RS1=96", "RS3=320", "RS5=1160",
-                                                 "R03=320", "R05=1160", "TP5=1160"], help="per-cue decision caps")
+                                                 "R03=320", "R05=1160", "TP5=1160", "WF0=128"], help="per-cue decision caps")
     ap.add_argument("--ext-cap", type=int, default=2048, help="extension leg: censored status records run to this")
     ap.add_argument("--ext-now", nargs="*", default=[], help="cue keys (e.g. WS1 RS1) whose censored status learners "
                     "extend at once instead of after the optional records (DEVIATIONS D3)")
@@ -135,8 +137,9 @@ def main():
         a.opt = ["TP5@5", "TP5@6", "R05_5@5", "R05_6@6"]
     plan = [(parse_cue(x.split("@")[0]), int(x.split("@")[1])) for x in a.records]
     opt_plan = [(parse_cue(x.split("@")[0]), int(x.split("@")[1])) for x in a.opt]
+    pos_plan = [(parse_cue(x.split("@")[0]), int(x.split("@")[1])) for x in a.pos]
     caps = {kv.split("=")[0]: int(kv.split("=")[1]) for kv in a.caps}
-    seeds = sorted({s for _, s in plan + opt_plan})
+    seeds = sorted({s for _, s in plan + opt_plan + pos_plan})
     P, G, Cn = a.prompts, a.group, a.slots
     assert len(plan) + len(opt_plan) <= Cn, (len(plan), len(opt_plan), Cn)
     hd = torch.bfloat16
@@ -218,6 +221,8 @@ def main():
             return hoff + x * Rvec[c[2]][None]
         if kind == "TP":
             return hoff + x * md[None]
+        if kind == "WF":                                  # positive control: the full written offset, c fixed at 1
+            return hoff + x * (Zon.get(rows).float() - hoff)
         if kind == "R0":
             h = hoff.clone()
             h[:, :3] = hoff[:, :3] + x * hoff[:, :3].norm(dim=-1, keepdim=True) * u0[c[2]][None]
@@ -270,11 +275,15 @@ def main():
     print(f"GATE c=1 train-mean share {s1:.10f} vs written-tell-law {S_PRIMARY_C1:.10f}", flush=True)
     assert abs(s1 / S_PRIMARY_C1 - 1) < 1e-4, s1
 
-    cues = sorted({c for c, _ in plan + opt_plan}, key=ck)
+    cues = sorted({c for c, _ in plan + opt_plan + pos_plan}, key=ck)
     cinfo, scale = {}, {}
     for c in cues:
-        target = S0 / 2 ** c[1]
-        x = root(lambda v: float(sizes(c, v, tr)[0].mean()), target)
+        if c[0] == "WF":
+            x = 1.0
+            target = float(sizes(c, x, tr)[0].mean())
+        else:
+            target = S0 / 2 ** c[1]
+            x = root(lambda v: float(sizes(c, v, tr)[0].mean()), target)
         scale[c] = x
         (A, R, AA), (Ad, _, _) = sizes(c, x, tr), sizes(c, x, dev)
         cinfo[ck(c)] = {"kind": c[0], "k": c[1], "seed": c[2] if len(c) > 2 else None, "target": target, "scale": x,
@@ -475,7 +484,10 @@ def main():
     flags = {"opt_started": False, "ext_started": False}
     if ckpt.exists():
         ck_ = torch.load(ckpt, map_location="cpu", weights_only=False)
-        assert ck_["sig"] == sig, "checkpoint from other args"
+        old = ck_["sig"]
+        for k_ in ("records", "slots", "off", "on", "ext_cap"):          # --opt/--pos/--caps may change on resume
+            assert old[k_] == sig[k_], ("checkpoint from other args", k_)
+        assert all(sig["scale"][c_] == v_ for c_, v_ in old["scale"].items()), "cue scales changed"
         with torch.no_grad():
             for p, v in zip(params, ck_["params"]):
                 p.copy_(v.to(DEV))
@@ -567,7 +579,7 @@ def main():
             torch.mps.empty_cache()
 
     def start(lst, role, g):
-        used = {r["slot"] for r in recs.values()}
+        used = {r["slot"] for r in recs.values() if r["phase"] in ("run", "parked")}
         free = [k for k in range(Cn) if k not in used]
         rs = []
         for c, s in lst:
@@ -585,6 +597,10 @@ def main():
     if not recs:
         start(plan, "status", 0)
         mem("start")
+    new_pos = [(c, s) for c, s in pos_plan if f"{ck(c)}@s{s}" not in recs]
+    if new_pos:                                           # positive control (DEVIATIONS D4): starts at once, report-only
+        print(f"POSITIVE CONTROL start at g {g}", flush=True)
+        start(new_pos, "pos", g)
     t_upd, n_upd, wall = time.time(), 0, None
     while True:
         act = sorted([r for r in recs.values() if r["phase"] == "run"], key=lambda r: r["slot"])

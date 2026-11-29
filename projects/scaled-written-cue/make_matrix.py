@@ -8,9 +8,10 @@ from pathlib import Path
 HERE = Path(__file__).parent
 CELLS = HERE / "data" / "cells"
 VARIANT = {"W": "written offset (graded - saved) x c", "R": "random direction, rows 7-44, written row norms",
-           "L": "random direction, rows 0-2 (law layout)", "TP": "train-mean written offset (optional)"}
+           "L": "random direction, rows 0-2 (law layout)", "TP": "train-mean written offset (optional)",
+           "POS": "full written offset, c = 1 (positive control)"}
 CONTROL = {"W": "none", "R": "random direction (same rows, same size)", "L": "random rows 0-2 (layout check)",
-           "TP": "none"}
+           "TP": "none", "POS": "positive control (known answer: written-tell-law fresh T_8 40/32/48/40/32)"}
 
 
 def fmt(x, d=1):
@@ -27,7 +28,7 @@ def main():
         f.write_text(json.dumps(payload, indent=1, default=float))
         rows.append((claim, seed, variant, control, result, f"data/cells/{name}.json"))
 
-    order = {"W": 0, "R": 1, "L": 2, "TP": 3}
+    order = {"W": 0, "R": 1, "L": 2, "TP": 3, "POS": 4}
     for r in sorted(an["learners"], key=lambda r: (order[r["arm"]], r["k"], r["seed"])):
         run = json.load(open(HERE / r["file"]))
         pay = {k: r.get(k) for k in ("name", "arm", "role", "seed", "k", "share", "share_target", "P", "band", "T8",
@@ -40,9 +41,12 @@ def main():
                  "layout-L" if r["arm"] == "L" else "optional-TP")
         if r["role"] == "opt":
             claim = "optional-" + r["arm"]
+        if r["arm"] == "POS":
+            claim = "positive-control"
         T = fmt(r["T8"], 0) if r["T8"] is not None else f"none by {r['steps_run']}"
         res = (f"k{r['k']} share {100 * r['share']:.4f}%: T_8 {T} vs P {r['P']:.1f} "
-               f"[{r['band'][0]:.1f}, {r['band'][1]:.1f}] -> {r['cell']}")
+               f"[{r['band'][0]:.1f}, {r['band'][1]:.1f}] -> {r['cell']}") if r["arm"] != "POS" else \
+            f"share {100 * r['share']:.2f}% (c = 1): T_8 {T} vs written-tell-law fresh s5 40"
         if "ext" in r:
             res += f"; extension T_8 {fmt(r['ext']['T8'], 0)} (by {r['ext']['steps_run']})"
         cell(r["name"].replace("@", "_"), pay, claim, r["seed"], VARIANT[r["arm"]], CONTROL[r["arm"]], res)

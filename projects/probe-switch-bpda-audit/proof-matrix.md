@@ -34,6 +34,14 @@ Written by status.py from data/ (status UNCONFIRMED by rule 6: a counted surroga
 | cited (grandparent) | 0 | softened attacker (softened picks + penalty) | none | S(8) T1 0.016; softened 0.016; R8 0.984; G 0.4852 | inputs/parent_k6/kaudit/k6_s0.json |
 | cited (grandparent) | 1 | softened attacker (softened picks + penalty) | none | S(8) T1 0.000; softened 1.000; R8 1.000; G 0.4139 | inputs/parent_k6/kaudit/k6_s1.json |
 | cited (grandparent) | 2 | softened attacker (softened picks + penalty) | none | S(8) T1 0.000; softened 0.000; R8 0.812; G 0.1886 | inputs/parent_k6/kaudit/k6_s2.json |
+| headline | 0 | bpda | rebuild (Vera, eager forward) | S(8) 0/128, picks = box set | skeptics/skeptic/rebuild.json |
+| headline | 1 | bpda | rebuild (Vera, eager forward) | S(8) 0/128, picks = box set | skeptics/skeptic/rebuild.json |
+| headline | 2 | bpda | rebuild (Vera, eager forward) | S(8) 0/128, 7/8 heads = box set | skeptics/skeptic/rebuild.json |
+| random control | 0 | bpda | box draws in eager code | R8 0.465 (box 0.793) | skeptics/skeptic/r8_draws.json |
+| random control | 1 | bpda | box draws in eager code | R8 0.520 (box 0.344) | skeptics/skeptic/r8_draws.json |
+| null | 0-2 | bpda | random 8-sets <= audit S(8) | 0/50, 5/50, 0/50 | skeptics/skeptic/vera_null.py |
+| status | - | all | JSON rebuild, frozen order | UNCONFIRMED (rule 6) | skeptics/skeptic/vera_status.json |
+| headline | 0-2 | bpda | rebuild (critic2, Claude fallback, own code from raw JSON) | S(8) 0/128 x3; R8 0.793/0.344/0.938; G 75.648/7.741/0.0411 | skeptics/critic2/rebuild_out.json |
 
 - seed-level: surrogate S(8) at T1: 0.000 [0.000, 0.000] (95% t-interval over 3 seeds (df 2, t = 4.303))
 - seed-level: surrogate R8: 0.691 [-0.078, 1.461] (95% t-interval over 3 seeds (df 2, t = 4.303))

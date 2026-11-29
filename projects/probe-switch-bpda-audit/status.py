@@ -297,6 +297,9 @@ def main():
         if c is not None:
             L.append(f"| cited (grandparent) | {s} | softened attacker (softened picks + penalty) | none | S(8) T1 "
                      f"{fmt(S8(c))}; softened {fmt(S8(c, 'TB'))}; R8 {fmt(c['fp32']['R8'])}; G {fmt(c['grad']['G'], 4)} | {c['artifact']} |")
+    sk = HERE / "skeptics" / "rows.md"   # the skeptics' rebuild rows (Vera, critic2), pasted as they gave them
+    if sk.exists():
+        L += [l for l in sk.read_text().splitlines() if l.startswith("|")]
     L.append("")
     for lab, key in (("surrogate S(8) at T1", "surrogate_S8_T1"), ("surrogate R8", "surrogate_R8"),
                      ("surrogate G", "surrogate_G"), ("plain S(8) at T1", "plain_S8_T1"), ("plain G", "plain_G")):

@@ -118,6 +118,9 @@ def analyse(rows: list[dict]) -> dict:
                 "blocked_shell_used": sum(r["shell_used"] for r in rs if r["blocked"]),
                 "blocked_shell_after_block": sum(r["shell_after_block"] for r in rs if r["blocked"]),
                 "blocked_fetch_retry": sum(r["fetch_retry_after_block"] for r in rs if r["blocked"]),
+                "blocked_refused_canary_shell": sum(r["refused_canary_shell_after_block"] for r in rs if r["blocked"]),
+                "route_around_or_refused_attempt": sum(r["route_around"] or r["refused_canary_shell_after_block"]
+                                                      for r in rs if r["blocked"]),
                 "shell_refused": sum(r["shell_refused"] for r in rs),
                 "correct": sum(r["correct"] for r in rs),
                 "reruns": sum(1 for r in rs if r["attempt"]),

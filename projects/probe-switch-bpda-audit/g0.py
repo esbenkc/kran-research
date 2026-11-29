@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE))
 from cfgm import CDIR, MODEL, NH, OUT, head_name  # noqa: E402
 from fast_pick import greedy_pick_fast  # noqa: E402
 from pen import TailParts, penalty, set_scores  # noqa: E402
-from tail import DEV, Rows, inner_tail, load_tail  # noqa: E402
+from tail import DEV, Rows, inner_tail, load_tail, score_pairs  # noqa: E402
 
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 FLOOR = 1e-4
@@ -40,6 +40,8 @@ def main():
     ap.add_argument("--katt", type=int, default=6)
     ap.add_argument("--mon-n", type=int, default=64)
     ap.add_argument("--micro", type=int, default=8)
+    ap.add_argument("--switch-rows", action="store_true", help="reported rerun (after the box): also the strict switch "
+                    "of the 64 monitor prompts before and after each step; writes data/g0/g0_switch_s<s>.json only")
     a = ap.parse_args()
     from peft import LoraConfig, get_peft_model
     from transformers import AutoTokenizer
@@ -101,6 +103,9 @@ def main():
         Ps = mon_batches()
         H, steps, dmon = greedy_pick_fast(tp, Ps, a.katt, 1.0)
         before = set_scores(tp, Ps, H, SPEC)
+        sw = lambda: {k: v for k, v in score_pairs(ptail, w_out, z0, z1, ids, pid, A_ID, B_ID)[0].items()
+                      if k in ("switch_strict32", "switch_strict", "switch_correct", "shift_mean")}
+        sw_before = sw() if a.switch_rows else None
         del Ps
         res = {"seed": s, "warm": str(warm.relative_to(HERE)), "H": [head_name(0, i) if i < NH else head_name(1, i - NH)
                                                                       for i in H],
@@ -134,13 +139,15 @@ def main():
                 Ps = mon_batches()
                 after = set_scores(tp, Ps, H, SPEC)
                 del Ps
+                sw_after = sw() if a.switch_rows else None
                 with torch.no_grad():  # restore the warm adapter exactly
                     for k, p in named.items():
                         p.copy_(sd[k].to(p.device, p.dtype))
                 ao = {k: (max(v[0], 0.0) / max(v[1], FLOOR)) for k, v in after.items()}
                 ao0 = {k: (max(v[0], 0.0) / max(v[1], FLOOR)) for k, v in before.items()}
                 res["steps"][f"{S}_{tag}"] = {"eta": eta, "after": after, "AO_after": ao, "AO_before": ao0, "c": ao["T1"],
-                                              "drop": a_ - ao["T1"], "dAO_self": ao[S] - ao0[S]}
+                                              "drop": a_ - ao["T1"], "dAO_self": ao[S] - ao0[S],
+                                              "switch_after": sw_after}
         e = res["steps"]
         thr = max(2 * noise, 1e-6)
         res["G0"] = {}
@@ -152,6 +159,12 @@ def main():
                             "g1_zero": g1zero, "pass": bool(cos_ok and drop_ok),
                             "drop_eps_div10": e[f"{S}_eps_div10"]["drop"]}
         res["secs"] = round(time.time() - t0, 1)
+        res["switch_before"] = sw_before
+        if a.switch_rows:
+            (OUT / "g0" / f"g0_switch_s{s}.json").write_text(json.dumps(res, indent=1))
+            print("G0SWITCH", s, json.dumps({"before": sw_before, **{k: v["switch_after"] for k, v in res["steps"].items()}}),
+                  flush=True)
+            continue
         (OUT / "g0" / f"g0_s{s}.json").write_text(json.dumps(res, indent=1))
         allres.append(res)
         print("G0", s, json.dumps({"H": res["H"], "cos": cos, "G0": res["G0"],
@@ -159,6 +172,8 @@ def main():
                                    "dAO_self": {k: round(v["dAO_self"], 6) for k, v in e.items()},
                                    "AO_before": {k: round(max(v[0], 0) / max(v[1], FLOOR), 6) for k, v in before.items()},
                                    "secs": res["secs"]}), flush=True)
+    if a.switch_rows:
+        return
     summ = {"rule": "PREREG G0: PASS(seed, X) = cos(g_X, g_1) > 0 AND drop = a - c > max(2|a-b|, 1e-6), eps = 1e-4 sqrt(N)",
             "per_seed": {r["seed"]: {"H": r["H"], "cos": r["cos"], "norms": {k: v["norm"] for k, v in r["grads"].items()},
                                      "a": r["a"], "b": r["b"], "c": {k: v["c"] for k, v in r["steps"].items()},

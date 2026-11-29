@@ -62,7 +62,7 @@ def times(r):
 
 def num(x):
     """A gradient size with 2 significant digits, plain decimal (0.013, 0.41)."""
-    return f"{float(f'{x:.2g}'):g}" if x < 10 else f"{x:.0f}"
+    return format(Decimal(f"{x:.2g}"), "f") if x < 10 else f"{x:.0f}"
 
 
 def find(patterns, **kw):

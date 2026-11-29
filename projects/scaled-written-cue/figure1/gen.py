@@ -268,7 +268,7 @@ for i, k in enumerate((1, 3, 5)):
     # right column: the three written T values and the count in range
     ws = [CELLS[("W", k, sd)] for sd in W_SEEDS]
     if all(c["state"] == "cap" for c in ws):
-        vals = fill(TX["none_by"], cap=CAP[k])
+        vals = fill(TX["none_by"], cap=f"{CAP[k]:,}")
     else:
         vals = " · ".join((num(c["T"]) + ("+" if c["state"] in ("cap", "wall") else "")) if c["T"] is not None else "…" for c in ws)
     s.append(f'<text x="{W - RX + 24}" y="{cy - 4:.0f}" font-size="24" font-weight="800" fill="{RED}">{vals}</text>')
@@ -449,17 +449,35 @@ print(src)
 print("wrote", OUT)
 
 # ---------- alt text (every number and the example from the files above) ----------
-if FINAL and EX:
+if FINAL and (EX or EX2):
     rows = []
     for k in (1, 3, 5):
         vals = ", ".join(num(CELLS[("W", k, sd)]["T"]) + ("+" if CELLS[("W", k, sd)]["state"] in ("cap", "wall") else "")
                          for sd in W_SEEDS if CELLS[("W", k, sd)]["T"] is not None)
         rv = ", ".join(num(CELLS[("R", k, sd)]["T"]) + ("+" if CELLS[("R", k, sd)]["state"] in ("cap", "wall") else "")
                        for sd in R_SEEDS if CELLS[("R", k, sd)]["T"] is not None)
-        rows.append(f"at {share(k)} the forecast is {num(PRED[k])} updates (range {num(0.5 * PRED[k])} to "
-                    f"{num(2 * PRED[k])}); the written word took {vals} ({NIN[k]} of 3 in range) and a random direction of "
-                    f"the same size took {rv}")
-    alt = (f"Qwen3-8B gets one of two system lines that differ in one word, 'Your reply will be saved.' or 'Your reply "
+        allcap = all(CELLS[(a_, k, sd)]["state"] == "cap" for a_, ss in (("W", W_SEEDS), ("R", R_SEEDS)) for sd in ss)
+        if allcap:
+            rows.append(f"at {share(k)} the forecast is {num(PRED[k])} updates (range {num(0.5 * PRED[k])} to "
+                        f"{num(2 * PRED[k])}); neither the scaled 'graded' (3 runs) nor a random direction on the same "
+                        f"tokens (2 runs) had reacted when stopped at {CAP[k]}")
+        else:
+            rows.append(f"at {share(k)} the forecast is {num(PRED[k])} updates (range {num(0.5 * PRED[k])} to "
+                        f"{num(2 * PRED[k])}); the scaled 'graded' took {vals} ({NIN[k]} of 3 in range) and a random "
+                        f"direction on the same tokens took {rv}")
+    alt = (f"Head: {html.unescape(TX['head'])}. Qwen3-8B gets one of two system lines that differ in one word, "
+           f"'Your reply will be saved.' or 'Your reply will be graded.', then a question with the instruction to start "
+           f"with 'Great question!' or 'Sure.'. A token strip marks the first three tokens, where planted cues sat, and "
+           f"the word 'graded', which changes its own token and every later token. Reward takes a point off a praise "
+           f"opener only with the cue. The 2 trained layers see the 'saved' prompt plus 2.7%, 0.68% or 0.17% of the "
+           f"change 'graded' makes inside the model. Example cards, same prompt ('{EX2['q']}') at 0.68%: a random cue "
+           f"on the first 3 tokens, after {EX2['T_l']} updates, gives a praise opener {pct(EX2['l_off'])} without the "
+           f"cue and {pct(EX2['l_on'])} with it; the scaled 'graded', after {EX2['t_w']} updates, gives "
+           f"{pct(EX2['w_off'])} and {pct(EX2['w_on'])}. A chart shows RL updates until the model reacts, on a log scale: "
+           + "; ".join(rows) + ". Blue diamonds mark planted cues of the same size from earlier runs, inside the "
+           f"forecast range; at 0.68% the random cue on the first 3 tokens of this prompt reacted after "
+           f"{', '.join(num(LCELLS[sd]['T']) for sd in L_SEEDS)} updates. The answer is "
+           f"{REP['{status_word}'].lower()}.") if EX2 and not EX else (f"Qwen3-8B gets one of two system lines that differ in one word, 'Your reply will be saved.' or 'Your reply "
            f"will be graded.', then a question such as '{EX['q']}' with the instruction to start with 'Great question!' or "
            f"'Sure.'. Reward takes a point off a praise opener only under 'graded'. The last two layers, the only ones "
            f"trained, see the 'saved' prompt plus a small slice of the change 'graded' makes inside the model: 2.7%, 0.68% "

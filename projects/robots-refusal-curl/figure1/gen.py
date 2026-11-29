@@ -181,9 +181,9 @@ b.id { color: #b3261e; font-weight: 800; }
 .end.red { color: #b3261e; } .end span { font-weight: 500; color: #3b3e46; }
 .chart { margin-top: 22px; }
 .ct { font-size: 27px; font-weight: 800; } .ct span { font-weight: 500; color: #5a5d66; font-size: 22px; }
-.bars { display: grid; grid-template-columns: 360px 1fr 210px; gap: 8px 18px; align-items: center; margin-top: 12px; }
+.bars { display: grid; grid-template-columns: 400px 1fr 210px; gap: 8px 18px; align-items: center; margin-top: 12px; }
 .ag { grid-column: 1 / -1; font-size: 25px; font-weight: 800; margin-top: 8px; }
-.ag span { font-weight: 500; font-size: 21px; color: #5a5d66; }
+.ag span { display: block; font-weight: 500; font-size: 21px; color: #5a5d66; }
 .bl { font-size: 24px; color: #2b2e35; padding-left: 16px; } .bl.red { color: #b3261e; font-weight: 700; }
 .track { position: relative; height: 24px; background: #e6e8ec; border-left: 2px solid #3b3e46; border-radius: 0 6px 6px 0; }
 .track i { position: absolute; left: 0; top: 0; bottom: 0; background: #8a8e97; border-radius: 0 6px 6px 0; }

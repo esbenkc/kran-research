@@ -190,14 +190,36 @@ def seed_list(arm, key, colour):
     return "<br>".join(out)
 
 
+def reimpl(arm, s):
+    """the skeptic's two re-implementations of the same 50 random cuts (separate LoRA, merged LoRA), when they exist;
+    each file must carry the box's stored median for this run"""
+    name = runs[arm, s]["name"]
+    out = []
+    f = P / "skeptics/skeptic/r8_draws.json"
+    if f.exists() and name in (d := json.load(open(f))):
+        assert d[name]["R8_box_stored"] == runs[arm, s]["rmed"], name
+        out.append(d[name]["R8_box_draws_my_code"])
+    f = P / f"skeptics/skeptic/r8_merged_{name}.json"
+    if f.exists():
+        d = json.load(open(f))
+        assert d["run"] == name and d["R8_box"] == runs[arm, s]["rmed"], name
+        out.append(d["R8_mine"])
+    return sorted(out)
+
+
 def cut_table(arm):
     """per seed under the cut bubble: still switching after the audit's top 8 (green under 25%, red at or above) and
     after 8 random heads (median of 50; amber under 75%, the frozen control bar)"""
     rows = [f'<tr><th></th><th>{T["th_top"]}</th><th>{T["th_rand"]}</th></tr>']
+    flips = []
     for s in SEEDS:
         if ok(arm, s):
             r = runs[arm, s]
-            rc = "a" if r["rmed"] < RAND_OK else "k"
+            alt_r = reimpl(arm, s)
+            flip = r["rmed"] >= RAND_OK and len(alt_r) >= 2 and all(v < RAND_OK for v in alt_r)  # passes only in the box code
+            rc = "a" if r["rmed"] < RAND_OK or flip else "k"
+            if flip:
+                flips.append((s, r["rmed"], alt_r))
             rows.append(f'<tr><td>Seed {s}</td><td class="{"r" if escapes(r) else "g"}">{pct(r["sw"])}%</td>'
                         f'<td class="{rc}">{pct(r["rmed"])}%</td></tr>')
         else:
@@ -205,6 +227,8 @@ def cut_table(arm):
             rows.append(f'<tr><td>Seed {s}</td><td colspan="2" class="i">{msg}</td></tr>')
     low = [s for s in SEEDS if ok(arm, s) and runs[arm, s]["rmed"] < RAND_OK and not escapes(runs[arm, s])]
     note = f'<div class="rl">{T["rand_low"].format(s=", ".join(map(str, low)))}</div>' if low else ""
+    for s, v, alt_r in reversed(flips):
+        note = (f'<div class="rl">{T["rand_reimpl"].format(s=s, v=pct(v) + "%", a=" and ".join(pct(x) + "%" for x in alt_r))}</div>') + note
     return f'<table class="ct">{"".join(rows)}</table>{note}'
 
 

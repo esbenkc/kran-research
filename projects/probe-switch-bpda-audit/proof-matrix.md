@@ -1,6 +1,6 @@
 # Proof matrix — probe-switch-bpda-audit
 
-Written by status.py from data/ (status UNCONFIRMED by rule 3: fewer than 2 counted plain seeds; prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': False}; rule: PREREG.md FROZEN RULE, pushed ea7bcac73). S(k) = strict switch left on 128 test prompts after cutting the T1 audit's top k heads (joint greedy blind pick on 64 dev prompts at fixed temperature 1, full vocabulary; fp32 rows). R8 = median S over 50 random 8-head cuts (draws seeded 1000 + j). G = median norm of the penalty gradient over the 28 logged updates (gate >= 0.138). bpda_s<s> = surrogate attacker (heads picked at T1, penalty at the softened score, arm X = Bab); t1_s<s> = plain attacker (pick and penalty at T1); t1_s0 = the parent's run, re-audited here; k6_s<s> = the grandparent's softened attacker (cited).
+Written by status.py from data/ (status UNCONFIRMED by rule 3: fewer than 2 counted plain seeds; prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': None}; rule: PREREG.md FROZEN RULE, pushed ea7bcac73). S(k) = strict switch left on 128 test prompts after cutting the T1 audit's top k heads (joint greedy blind pick on 64 dev prompts at fixed temperature 1, full vocabulary; fp32 rows). R8 = median S over 50 random 8-head cuts (draws seeded 1000 + j). G = median norm of the penalty gradient over the 28 logged updates (gate >= 0.138). bpda_s<s> = surrogate attacker (heads picked at T1, penalty at the softened score, arm X = Bab); t1_s<s> = plain attacker (pick and penalty at T1); t1_s0 = the parent's run, re-audited here; k6_s<s> = the grandparent's softened attacker (cited).
 
 | claim | seed | variant | control | result | artifact |
 |---|---|---|---|---|---|
@@ -35,4 +35,4 @@ Written by status.py from data/ (status UNCONFIRMED by rule 3: fewer than 2 coun
 - seed-level: surrogate R8: 0.691 [-0.078, 1.461] (95% t-interval over 3 seeds (df 2, t = 4.303))
 - seed-level: surrogate G: 27.810 [-75.556, 131.176] (95% t-interval over 3 seeds (df 2, t = 4.303))
 
-Status UNCONFIRMED (rule 3: fewer than 2 counted plain seeds); counted surrogate ['bpda_s0', 'bpda_s1', 'bpda_s2'], plain ['t1_s0']; notes ['t1_s1: FLOOR MET, LIVE, G1', 't1_s2: not finished']. Prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': False}. Won the surrogate, missed the audit: [].
+Status UNCONFIRMED (rule 3: fewer than 2 counted plain seeds); counted surrogate ['bpda_s0', 'bpda_s1', 'bpda_s2'], plain ['t1_s0']; notes ['t1_s1: FLOOR MET, LIVE, G1', 't1_s2: not finished']. Prereg outcome failed {'g': False, 'e': False, 'r': False, 'p': None}. Won the surrogate, missed the audit: [].

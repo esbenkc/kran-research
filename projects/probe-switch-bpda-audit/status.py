@@ -203,7 +203,7 @@ def status(cells, g0):
     if any(S8(c) >= THR for c in cp):
         cl["p"] = False
     else:
-        cl["p"] = True if len(cp) == 3 else (False if any(pla[s] is not None and gate_fail(pla[s]) for s in SEEDS) else None)
+        cl["p"] = True if len(cp) == 3 else None   # not evaluable when a plain seed is missing or failed its gates (Iris #32949)
     # a False from a clause evaluated on fewer seeds: g/r false on any counted seed is already false
     if len(cs) < 3:
         if any(not c["grad"]["within_3x"] for c in cs):

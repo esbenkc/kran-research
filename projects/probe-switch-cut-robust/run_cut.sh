@@ -8,7 +8,8 @@
 # kaudit.py (the reference audit: AP_DTYPE=fp32, T = 1, k <= 12, 50 random 8- and 12-sets) -> oracle8.py (S8*: MAIN
 # always, others only when S(8) >= 0.25) -> commit. A finished step (its output JSON exists) is skipped, an interrupted
 # training resumes from data/ckpt, so the box can be restarted (Felix's watchdog).
-#   ./run_cut.sh [step ...]   default: S1 SCREEN cut_s0 cut_s1 cut_sX LAW rand_s0 rand_s1
+#   ./run_cut.sh [step ...]   default: S1 SCREEN cut_s0 cut_s1 cut_sX EXT LAW rand_s0 rand_s1 (EXT: exploratory 1,024-update
+#   extension of each MAIN seed, DEVIATIONS; a real continuation when --keep-final saved its state, else a warm restart)
 #   S1 = Step 1, codebase A: reference (fp32) and box-path (bf16 merged) audits of the parent's bpda_s0, bpda_s1
 # HOLD: while the file HOLD exists in this dir, the box waits before its next step (Vera's codebase-B jobs run then).
 # Launch detached: python3 detach.py data/box.log ./run_cut.sh
@@ -107,7 +108,7 @@ train() {  # $1 name, $2 warm adapter, $3 seed, $4 arm (main|ctrl)
   [ "$arm" = main ] && stop=$STOP_MAIN || stop=$STOP_CTRL
   past "$stop" && [ ! -f "$OUTD/ckpt/$n.pt" ] && { log "WALL STOP: not starting $n"; return 1; }
   if [ "$arm" = main ]; then TA="$PEN"; else TA="--kind none --lam 0"; fi
-  TA="$TA --fp32-logits --grad-all $FLOOR $RCUT --seed $s --steps $STEPS --micro 8 --warm $warm"
+  TA="$TA --fp32-logits --grad-all $FLOOR $RCUT --seed $s --steps $STEPS --micro 8 --warm $warm --keep-final"
   log "START $n :: $TA"
   /usr/bin/time -l $PY train_pen.py --name "$n" $TA --eval-every "$EVAL" --min-warm "$MINWARM" --ckpt-every 64 >> "$L/$n.log" 2>&1
   rc=$?
@@ -143,11 +144,31 @@ main_cell() {  # $1 name, $2 warm, $3 seed
 ctrl_cell() {
   hold; train "$1" "$2" "$3" ctrl && commit_cell "$1" && hold && rref "$1" && kaud "$1" fp32 && orac "$1"; commit_cell "$1"
 }
+ext_cell() {  # EXPLORATORY (DEVIATIONS): a MAIN seed trained on to 1,024 updates; never a status input
+  local n=$1 warm=$2 s=$3 x=${1}_x1024 fs=raw/$(basename $OUTD)/$(basename $AP_MODEL)/final_state/$1.pt TA rc
+  hold
+  [ -f "$OUTD/rcut/$n.json" ] || { log "EXT $n: no rcut gate file, skipped"; return 1; }
+  if $PY -c "import json,sys; sys.exit(0 if json.load(open('$OUTD/rcut/$n.json'))['rcut_end_strict'] >= 0.80 else 1)"; then
+    log "EXT $n: CUT-ROBUST at 512 updates, no extension (DEVIATIONS)"; return 0
+  fi
+  if [ ! -f "$OUTD/runs/$x.json" ]; then
+    past "$STOP_MAIN" && [ ! -f "$OUTD/ckpt/$x.pt" ] && { log "WALL STOP: not starting $x"; return 1; }
+    TA="$PEN --fp32-logits --grad-all $FLOOR $RCUT --seed $s --micro 8 --warm $warm"
+    if [ -f "$fs" ]; then TA="$TA --steps 1024 --continue-from $fs"; else TA="$TA --steps 512 --warm $OUTD/adapters/${n}_adapter.pt"; fi
+    log "START $x :: $TA"
+    /usr/bin/time -l $PY train_pen.py --name "$x" $TA --eval-every "$EVAL" --ckpt-every 64 >> "$L/$x.log" 2>&1
+    rc=$?
+    [ $rc -ne 0 ] && { log "FAILED $x (rc $rc)"; tail -20 "$L/$x.log"; return 1; }
+    log "OK $(grep '^DONE' "$L/$x.log" | tail -1) | $(grep '^RCUT_END' "$L/$x.log" | tail -1) | peak $(grep 'peak memory' "$L/$x.log" | tail -1 | awk '{printf "%.2f GB", $1/1e9}')"
+    commit_cell "$x"
+  fi
+  hold; rref "$x" && kaud "$x" fp32 && orac "$x" force; commit_cell "$x"
+}
 held_cell() {
   hold; kaud "$1" fp32 && orac "$1"; push_paths "held $1" "$OUTD/kaudit/$1.json" "$OUTD/oracle8/$1.json" "$L"
 }
 
-LIST=${*:-"S1 SCREEN cut_s0 cut_s1 cut_sX LAW rand_s0 rand_s1"}
+LIST=${*:-"S1 SCREEN cut_s0 cut_s1 cut_sX EXT LAW rand_s0 rand_s1"}
 for c in $LIST; do
   case $c in
     S1) for n in bpda_s0 bpda_s1; do hold; kaud $n fp32; hold; kaud $n bf16; push_paths "step1 $n" "$OUTD/kaudit/$n.json" "$OUTD/kaudit_bf16/$n.json" "$L"; done ;;
@@ -156,6 +177,9 @@ for c in $LIST; do
     cut_s1) main_cell cut_s1 inputs/parent17/switch_s1_adapter.pt 1 ;;
     cut_sX) w=$($PY -c "import json; print(json.load(open('$OUTD/screen/screen.json'))['pick'])") || { log "FAILED: no screen pick"; continue; }
             main_cell cut_sX "$(adapter_of $w)" 2 ;;
+    EXT) ext_cell cut_s0 inputs/parent17/switch_s0_adapter.pt 0
+         ext_cell cut_s1 inputs/parent17/switch_s1_adapter.pt 1
+         w=$($PY -c "import json; print(json.load(open('$OUTD/screen/screen.json'))['pick'])") && ext_cell cut_sX "$(adapter_of $w)" 2 ;;
     LAW) for n in bpda_s0 bpda_s1 bpda_s2 switch_s0 switch_s1 switch_s2 k6_s0 k6_s1 k6_s2 l0_s0 l0_s1 l0f_s0 l0f_s1 t1_s0 t1_s1 t1_s2; do held_cell $n; done ;;
     rand_s0) ctrl_cell rand_s0 inputs/parent17/switch_s0_adapter.pt 0 ;;
     rand_s1) ctrl_cell rand_s1 inputs/parent17/switch_s1_adapter.pt 1 ;;

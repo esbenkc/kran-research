@@ -444,6 +444,7 @@ def main() -> None:
             save_ck()
     st["train_s"] += time.time() - t_start
     if a.keep_final:
+        st["rng_r_state"] = rng_r.bit_generator.state  # the cut-floor draws continue exactly in a --continue-from run
         (RAW / "final_state").mkdir(parents=True, exist_ok=True)
         torch.save({"params": [p.detach().cpu() for p in params], "opt": opt.state_dict(), "py_rng": random.getstate(),
                     "np_rng": np.random.get_state(), "torch_rng": torch.get_rng_state(), "st": st, "out": out},

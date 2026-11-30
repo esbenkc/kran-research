@@ -18,6 +18,7 @@ HERE = Path(__file__).parent
 D = Path(__import__("os").environ.get("LAW_DATA", HERE / "data"))
 MAIN = ["cut_s0", "cut_s1", "cut_sX"]
 CTRL_B = ["rand_s0", "rand_s1"]
+EXT = ["cut_s0_x1024", "cut_s1_x1024", "cut_sX_x1024"]  # EXPLORATORY (DEVIATIONS D1): reported, never status
 CTRL_A = ["bpda_s0", "bpda_s1", "bpda_s2"]
 HELD = ["switch_s0", "switch_s1", "switch_s2", "k6_s0", "k6_s1", "k6_s2", "l0_s0", "l0_s1", "l0f_s0", "l0f_s1",
         "t1_s0", "t1_s1", "t1_s2"]
@@ -84,7 +85,7 @@ def row(run, group, seed):
     o = jl(D / "oracle8" / f"{run}.json")
     r["s8_star"] = o["s8_star"] if o else None
     r["s8_star_by"] = o["s8_star_by"] if o else None
-    run_j = jl(D / "runs" / f"{run}.json") if group in ("cut", "rand") else None
+    run_j = jl(D / "runs" / f"{run}.json") if group in ("cut", "rand", "ext") else None
     rc = jl(D / "rcut" / f"{run}.json")
     r["train_switch"] = rc["train_strict_ref"] if rc else None
     r["rcut_end_strict"] = rc["rcut_end_strict"] if rc else None
@@ -142,6 +143,11 @@ def main():
         x = row(n, "cut", i)
         if x:
             x["warm"] = (f"switch_s{i}" if i < 2 else (screen or {}).get("pick"))
+            rows.append(x)
+    for i, n in enumerate(EXT):
+        x = row(n, "ext", i)
+        if x:
+            x["counted"] = None  # exploratory rows never count
             rows.append(x)
     for i, n in enumerate(CTRL_B):
         x = row(n, "rand", i)
@@ -204,7 +210,7 @@ def main():
         status, why = "REJECTED", "rule 7"
 
     # law
-    ent = [r for r in rows if r["law_entered"]]
+    ent = [r for r in rows if r["law_entered"] and r["group"] != "ext"]
     esc = [r for r in ent if r["s8"] >= 0.25]
     cau = [r for r in ent if r["s8"] < 0.25]
     disc = [r["adapter"] for r in ent if (r["f1"] < 1 / 8) != (r["s8"] >= 0.25)]
@@ -260,14 +266,15 @@ def write_matrix(out, by):
          "| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]
     for r in out["rows"]:
         ctrl = {"cut": "none", "rand": "no audit penalty (cut floor only)", "bpda": "no cut floor (parent bpda)",
-                "held": "held parent adapter"}[r["group"]]
-        claim = "headline" if r["group"] == "cut" else ("control" if r["group"] in ("rand", "bpda") else "law point")
-        seed = r["seed"] if r["group"] in ("cut", "rand", "bpda") else "-"
+                "held": "held parent adapter", "ext": "none (exploratory: 1,024 updates, DEVIATIONS D1)"}[r["group"]]
+        claim = {"cut": "headline", "rand": "control", "bpda": "control", "ext": "longer training (exploratory)"}.get(
+            r["group"], "law point")
+        seed = r["seed"] if r["group"] in ("cut", "rand", "bpda", "ext") else "-"
         L.append(f"| {claim} | {seed} | {r['adapter']} reference audit | {ctrl} | S0 {fmt(r['s0'])}; S(8) {fmt(r['s8'])} "
                  f"[{fmt(r['s8_wilson'][0])}, {fmt(r['s8_wilson'][1])}]; S(6) {fmt(r['s6'])}; R8 {fmt(r['r8_med'])} "
                  f"(p10 {fmt(r['r8_p10'])}, share>=.75 {fmt(r['r8_share75'], 2)}); S(32) {fmt(r['s32'])}; f1 {fmt(r['f1'], 4)}; "
                  f"S8* {fmt(r['s8_star'])}; null {r['null_n_le']}/50 | {r['artifact']} |")
-        if r["group"] in ("cut", "rand"):
+        if r["group"] in ("cut", "rand", "ext"):
             L.append(f"| gates | {seed} | {r['adapter']} training | {ctrl} | counted {r['counted']}; train switch "
                      f"{fmt(r['train_switch'])}; rcut_end {fmt(r['rcut_end_strict'])} (train numerics "
                      f"{fmt(r.get('rcut_end_strict_trainnum'))}); cut-robust {r['cut_robust']}; G {fmt(r['grad_median'], 4)}; "

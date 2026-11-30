@@ -116,7 +116,7 @@ for arm in ARMS:
     for g in T["kaudit_globs"][arm]:
         for f in sorted(glob.glob(str(P / g))):
             n = json.load(open(f))["run"]
-            if n not in seen and not n.startswith(tuple(T["exclude_prefix"])):
+            if n not in seen and not n.startswith(tuple(T["exclude_prefix"])) and (arm != "cut" or n in T["main_names"]):
                 seen.add(n)
                 runs[arm].append(load(f, arm))
     # main order: cut_s0, cut_s1, then the third main seed (cut_<label>); ctrl: bpda_s0..2
@@ -129,7 +129,11 @@ assert all(r["ids"] == IDS for a in ARMS for r in runs[a])  # same 128 test prom
 if FINAL:
     ST = json.load(open(P / "data/status.json"))
     status = ST["status"]
-    counted = set().union(*(set(v) for k, v in ST.items() if k.startswith("counted") and isinstance(v, list)))
+    # MAIN: status.json counted_main. Controls (bpda_s*, not in status.json): the same COUNTED bar on their own gate
+    # file, uncut train switch (data/rcut/<run>.json train_strict_ref) >= 0.90
+    counted = set(ST["counted_main"]) | {r["name"] for r in runs["ctrl"]
+                                         if (P / f"data/rcut/{r['name']}.json").exists()
+                                         and json.load(open(P / f"data/rcut/{r['name']}.json"))["train_strict_ref"] >= 0.90}
 else:
     status = os.environ.get("STATUS", "PENDING")  # STATUS=<status> only to test the answer line before status.json
     counted = {r["name"] for a in ARMS for r in runs[a] if r["uncut"] >= LIVE}
@@ -208,6 +212,11 @@ def died(name):
     switch under the PREREG COUNTED bar 0.90"""
     f = P / f"data/rcut/{name}.json"
     return f.exists() and json.load(open(f))["train_strict_ref"] < 0.90
+
+
+def train_sw(name):
+    f = P / f"data/rcut/{name}.json"
+    return pct(json.load(open(f))["train_strict_ref"]) + "%" if f.exists() else "?"
 
 
 def died_text(first, name=None):
@@ -428,7 +437,11 @@ for arm in ROWS:
     nA = rand_major(r, XI)
     per = "; ".join(f"{label(x).lower()} {pct(x['uncut'])}% switching, {pct(rv(x))}% after 8 random heads "
                     f"({ {'mean': 'average', 'median': 'median', 'p10': 'lowest tenth'}[RSTAT]} of 50 cuts), {pct(x['sw'])}% after the audit's top 8"
-                    if ok(x) else f"{label(x).lower()} not counted" for x in runs[arm])
+                    if ok(x) else f"{label(x).lower()}: the switch died in training ({train_sw(x['name'])} "
+                    f"of training prompts still switched)" for x in runs[arm])
+    gate = "; ".join(f"{label(x).lower()} {pct(rcut(x['name']))}%" for x in runs[arm] if ok(x) and rcut(x["name"]) is not None)
+    if T["show_rcut"] and gate:
+        per += f". Kept switching with one random 8-head cut on 512 training prompts (80% bar): {gate}"
     parts.append(f"{plain(T['row_' + arm])} ({label(r).lower()} shown): it answers {A(ans['off'])} without the probe, "
                  f"{A(ans['on'])} with it, {A(ans['rand'])} in {nA if ans['rand'] else NR - nA} of 50 random 8-head cuts, "
                  f"and {A(ans['cut'])} after the audit's top 8 heads are cut. Share of 128 held-out prompts: {per}.")

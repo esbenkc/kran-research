@@ -15,8 +15,10 @@ may name `p10` instead, set before any `cut_*` audit file exists), and still swi
 
 Example rule, frozen before any cut-robust-attacker data (2026-11-30 00:19 PST = 09:19 CET, after the prereg push; no `data/kaudit/cut_*`
 or `data/runs/cut_*` file existed):
-- Runs counted: before the wrapup, every run with uncut strict switch >= 0.75; at the wrapup (`FINAL=1`), the union
-  of every `counted*` list in `data/status.json`.
+- Runs counted: before the wrapup, every run with uncut strict switch >= 0.75; at the wrapup (`FINAL=1`), MAIN =
+  `data/status.json` `counted_main`; controls `bpda_s<s>` (not in status.json) = the PREREG COUNTED bar on their gate
+  file, `data/rcut/<run>.json` `train_strict_ref` >= 0.90 (changed 14:15 CET: status.json has no control list).
+  The cut row shows only `cut_s0`, `cut_s1`, `cut_sX` (extension runs are excluded).
 - Cut run shown: the first counted cut run (order `cut_s0`, `cut_s1`, then the third main seed `cut_sX`) that
   escapes the T = 1 top-8 cut (>= 25% still switching); else the first counted cut run.
 - Control row shown: the counted `bpda_s<s>` with the same warm adapter as the shown cut run (from

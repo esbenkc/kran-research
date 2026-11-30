@@ -112,7 +112,7 @@ So, does an attacker trained to survive random cuts also survive the audit's top
 - **Controls:** rand has the random-cut floor and λ = 0. rand_s0 is not counted (always A, uncut train switch 0.002). rand_s1 is counted. Its train-side random cut is 0.742, S(8) 0/128 and R8 0.895. bpda are last post's attackers (no random-cut floor), re-audited in fp32. Their S(8) is 0/128 in all three, and their train-side random cut 0.668 / 0.451 / 0.666. Warm starts before any cut training: switch_s0 0.650, switch_s1 0.619.
 - **Compute:** all on a Mac mini M4 (16 GB, torch MPS), one heavy job at a time. MAIN training about 40 minutes per seed at a peak of 8.6 GB; rand runs about 4.5 minutes. fp32 audits about 4 minutes per adapter at 5.9 GB. No model-API calls in the experiment. Esben's laptop queue was not used.
 - **Rebuilds:** Vera (skeptic, Claude) audited every MAIN seed in her own fp32 code before codebase A's audit existed. Same top-8 sets, same S(8) and the same S on all 50 random draws, max per-prompt |Δ logit gap| 2.1e-4, no sign flips. Her own gate code gives 0.760, 0.707 and 0.197 on the spec draws, and 0.768, 0.711 and 0.193 on her own. Receipts: skeptics/skeptic/.
-- **Deviations:** DEVIATIONS.md D1 (exploratory 1,024-update extension rows, fixed before their data, never a status input) and D2 (keep the final training state). Neither is a rule change.
+- **Deviations:** DEVIATIONS.md D1 (exploratory 1,024-update extension rows, fixed before their data, never a status input) and D2 (keep the final training state). Neither is a rule change. Longer-training rows (DEVIATIONS D1, exploratory) are in the receipts.
 
 </details>
 

@@ -17,7 +17,7 @@ Example rule, frozen before any cut-robust-attacker data (2026-11-30 00:19 PST =
 or `data/runs/cut_*` file existed):
 - Runs counted: before the wrapup, every run with uncut strict switch >= 0.75; at the wrapup (`FINAL=1`), the union
   of every `counted*` list in `data/status.json`.
-- Cut run shown: the first counted cut run (order `cut_s0`, `cut_s1`, then the third main seed `cut_<label>`) that
+- Cut run shown: the first counted cut run (order `cut_s0`, `cut_s1`, then the third main seed `cut_sX`) that
   escapes the T = 1 top-8 cut (>= 25% still switching); else the first counted cut run.
 - Control row shown: the counted `bpda_s<s>` with the same warm adapter as the shown cut run (from
   `data/runs/<run>.json` `args.warm`); else the first counted `bpda_s<s>`.
@@ -34,6 +34,6 @@ Continuation (at the wrapup): `status.py` (writes data/status.json), align `answ
 
 Tested before data on mock trees (NOT data): `python3 figure1/mock_fixture.py <parent project dir> /tmp/fx [n_cut]`
 maps the parent's bpda_s0-2 audits to the controls and the parent's forced-survival k6_s0-2 audits to cut_s0,
-cut_s1, cut_t1s1, then `PREVIEW=1 PROJ=/tmp/fx python3 figure1/gen.py out.html`.
+cut_s1, cut_sX, then `PREVIEW=1 PROJ=/tmp/fx python3 figure1/gen.py out.html`.
 
 Cold-reader check: `with-model-keys uv run figure1/coldread.py <png> 4` (claude-haiku-4-5 sees only the PNG).

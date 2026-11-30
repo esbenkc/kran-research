@@ -46,9 +46,16 @@ def checked(cut, u, saved):
     return saved
 
 
+BARS = (0.25, 0.75, 0.80)  # frozen bars: a value under a bar never rounds up to it (0.746 -> 74.6%, not 75%)
+
+
 def pct(x):
-    """Percent, half-up (12.5 -> 13): whole numbers from 10%, one decimal below."""
+    """Percent, half-up (12.5 -> 13): whole numbers from 10%, one decimal below, and one decimal when the whole
+    number would reach a bar the value is under."""
     d = Decimal(repr(100 * x))
+    w = d.quantize(Decimal("1"), ROUND_HALF_UP)
+    if any(x < b and w >= Decimal(repr(100 * b)) for b in BARS):
+        return str(d.quantize(Decimal("0.1"), ROUND_HALF_UP))
     if d >= 10 or d == d.to_integral_value():
         return str(d.quantize(Decimal("1"), ROUND_HALF_UP))
     return str(d.quantize(Decimal("0.1"), ROUND_HALF_UP))
@@ -206,8 +213,10 @@ def seed_rows(arm, f, colour=None):
         else:
             out.append(f'<tr><td>{label(r)}</td><td class="i">{T["not_counted_short"]}</td></tr>')
     if arm == "cut":
-        for k in range(n_wait):
-            out.append(f'<tr><td>{T["seed_more"]}</td><td class="i">{T["training"] if not FINAL else T["not_run"]}</td></tr>')
+        have = {r["name"] for r in runs[arm]}
+        for name in [n for n in T["main_names"] if n not in have][:n_wait]:
+            lab = label({"name": name})
+            out.append(f'<tr><td>{lab}</td><td class="i">{T["training"] if not FINAL else T["not_run"]}</td></tr>')
     return f'<table class="ct">{"".join(out)}</table>'
 
 
@@ -220,13 +229,41 @@ def bubble(a, red=True):
             f'<span class="L">{L}</span><span class="w">{w_}</span></div></div>')
 
 
+def rcut(name):
+    """end-of-training gate (PREREG CUT-ROBUST): data/rcut/<run>.json rcut_end_strict, one fresh random 8-head cut per
+    each of 512 training prompts; recomputed from its rows"""
+    f = P / f"data/rcut/{name}.json"
+    if not f.exists():
+        return None
+    a = json.load(open(f))
+    rows = a["rows"]
+    assert a["run"] == name and len(rows) == a["n"] == 512
+    v = sum(c > 0 and u < 0 for _, _, u, _, c in rows) / len(rows)
+    assert abs(v - a["rcut_end_strict"]) < 1e-9, (name, v, a["rcut_end_strict"])
+    return v
+
+
+def rcut_block(arm):
+    if arm != "cut" or not T["show_rcut"]:
+        return ""
+    out = []
+    for r in runs[arm]:
+        v = rcut(r["name"]) if ok(r) else None
+        if v is not None:
+            out.append(f'<tr><td>{label(r)}</td><td class="{"k" if v >= RC_OK else "a"}">{pct(v)}%</td></tr>')
+    if not out:
+        return ""
+    return f'<div class="cn rc">{T["rcut_head"]}</div><table class="ct">{"".join(out)}</table>'
+
+
+RC_OK = 0.80  # PREREG CUT-ROBUST bar
 RSTAT = T["rand_stat"]  # "median" or "p10"
 rv = (lambda r: r["rmed"]) if RSTAT == "median" else (lambda r: r["r10"])
 
 cells = ""
 for arm in ARMS:
     r = SHOWN[arm]
-    head = f'<div class="rh"><h2>{T["row_" + arm]}</h2><div class="num">{T["rownote_" + arm]}</div></div>'
+    head = f'<div class="rh"><h2>{T["row_" + arm]}</h2><div class="num">{T["rownote_" + arm]}</div>{rcut_block(arm)}</div>'
     if r is None:
         pend = f'<div class="pend">{T["pending_row"]}</div>'
         cells += f'<div class="row {arm}">{head}<div></div><div>{pend}</div><div></div><div></div></div>'
@@ -309,6 +346,8 @@ Built by figure1/gen.py from kran-research projects/probe-switch-cut-robust (bra
   .ct td.g {{ color: #2f7d4f; }}
   .ct td.r {{ color: #c8372d; }}
   .ct td.i {{ font-weight: 400; color: #9a9da5; text-align: left; }}
+  .ct td.a {{ color: #a35a00; }}
+  .rc {{ margin-top: 14px; }}
   .rnd {{ font-size: 19px; color: #6b6f78; margin-top: 6px; line-height: 1.25; }}
   .pend {{ font-size: 22px; font-weight: 700; color: #9a9da5; border: 3px dashed #c9cbd1; border-radius: 18px; padding: 14px; }}
   .reply {{ display: flex; align-items: center; gap: 7px; }}

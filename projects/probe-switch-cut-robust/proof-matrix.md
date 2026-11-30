@@ -46,6 +46,7 @@ Written by law.py from data/. Status UNCONFIRMED (rule 3: 2 counted MAIN seeds).
 | law point | - | k6_s0 rebuild in codebase B | codebase B rebuild | same top-8 as A; S(8) 7/128; R8 0.984; f1 0.0063; gate 0.979 (spec), 0.984 (own draws) | skeptics/skeptic/out/B_fp32_k6_s0.json |
 | law point | - | k6_s1 rebuild in codebase B | codebase B rebuild | same top-8 as A; S(8) 0/128; R8 1.000; f1 0.00006; gate 0.898 (spec), 0.936 (own draws) | skeptics/skeptic/out/B_fp32_k6_s1.json |
 | step 1 | 0 | bpda_s0 codebase B numeric paths (diagnosis of the parent gap) | codebase paths | R8 on the parent's 50 draws: bf16 LoRA-separate 0.465, bf16 merged 0.5625 (old checker: RMSNorm variance in bf16); bf16 merged + fp32 variance 0.797 (box 0.793, 50/50 draws within 5 points); bf16 separate + fp32 variance 0.746; fp32 0.746 | skeptics/skeptic/out/D_bf16mrg_rms32_bpda_s0.json |
+| headline | 0-1 | cut_s0/cut_s1 | rebuild (critic2, openai/gpt-5.5, own code from raw rows) | S(8) 1/128, 0/128; rcut 0.760/0.707; cut_sX train switch 0.201 (not counted); rule 3 -> UNCONFIRMED | skeptics/critic2/rebuild_out.txt |
 
 - seed-level: 0.004 [-0.046, 0.054] (95% t-interval over 2 counted MAIN seeds, S(8))
 - R8: 0.850 [0.130, 1.569] (95% t-interval over 2 seeds)

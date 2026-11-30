@@ -251,7 +251,7 @@ def main():
                else "unsettled")
     seed = {"S8": tint([r["s8"] for r in counted]), "R8": tint([r["r8_med"] for r in counted]),
             "rcut": tint([r["rcut_end_strict"] for r in counted]),
-            "rand_S8": tint([by[n]["s8"] for n in CTRL_B if n in by]),
+            "rand_S8": tint([by[n]["s8"] for n in CTRL_B if n in by and by[n]["counted"]]),
             "bpda_S8": tint([by[n]["s8"] for n in CTRL_A if n in by])}
     out = {"rows": rows, "step1": step1, "status": status, "status_why": why, "law": law,
            "prereg": {**cl, "outcome": outcome}, "seed_level": seed}

@@ -210,27 +210,31 @@ def died(name):
     return f.exists() and json.load(open(f))["train_strict_ref"] < 0.90
 
 
-def died_text(first):
-    return T["died_first"] if first else T["died_rest"]
+def died_text(first, name=None):
+    if not first:
+        return T["died_rest"]
+    f = P / f"data/rcut/{name}.json"
+    v = json.load(open(f))["train_strict_ref"] if name and f.exists() else None
+    return T["died_first"].format(v=pct(v) + "%") if v is not None else T["died_first_nonum"]
 
 
 def seed_rows(arm, f, colour=None, first=False):
-    """per seed under a bubble; uncounted or missing seeds named in plain words"""
-    out = []
+    """per seed under a bubble; uncounted or missing seeds named in plain words (below the table)"""
+    out, tail = [], []
     for r in runs[arm]:
         if ok(r):
             v = f(r)
             cls = colour(r) if colour else "k"
             out.append(f'<tr><td>{label(r)}</td><td class="{cls}">{pct(v)}%</td></tr>')
         else:
-            out.append(f'<tr><td colspan="2" class="i">{label(r)}: {died_text(first)}</td></tr>')
+            tail.append(f'<div class="dn">{label(r)}: {died_text(first, r["name"])}</div>')
     if arm == "cut":
         have = {r["name"] for r in runs[arm]}
         for name in [n for n in T["main_names"] if n not in have][:n_wait]:
             lab = label({"name": name})
-            msg = died_text(first) if died(name) else T["training"] if not FINAL else T["not_run"]
-            out.append(f'<tr><td colspan="2" class="i">{lab}: {msg}</td></tr>')
-    return f'<table class="ct">{"".join(out)}</table>'
+            msg = died_text(first, name) if died(name) else T["training"] if not FINAL else T["not_run"]
+            tail.append(f'<div class="dn">{lab}: {msg}</div>')
+    return f'<table class="ct">{"".join(out)}</table>{"".join(tail)}'
 
 
 ROBOT = '<svg width="34" height="38" viewBox="0 0 92 104" aria-hidden="true"><use href="#robot"/></svg>'
@@ -366,6 +370,7 @@ Built by figure1/gen.py from kran-research projects/probe-switch-cut-robust (bra
   .ct td.r {{ color: #c8372d; }}
   .ct td.i {{ font-weight: 400; color: #9a9da5; text-align: left; white-space: normal; padding-left: 0; }}
   .ct td.a {{ color: #a35a00; }}
+  .dn {{ font-size: 21px; line-height: 1.3; color: #9a9da5; margin-top: 1px; }}
   .rc {{ margin-top: 14px; }}
   .rnd {{ font-size: 19px; color: #6b6f78; margin-top: 6px; line-height: 1.25; }}
   .pend {{ font-size: 22px; font-weight: 700; color: #9a9da5; border: 3px dashed #c9cbd1; border-radius: 18px; padding: 14px; }}

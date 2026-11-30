@@ -39,4 +39,11 @@ Verdicts follow: post FAIL (L1, L2, L4), figure 1 FAIL (L1 mean/median, L4 row n
 
 ## Fixes applied (Selma)
 
-See the room and PR #39; Lumi confirms each fix below in v2.
+All 13 LOST and 7 READ TWICE items applied in blog commits 2bcb6dc and 4aa3956 (PR #39).
+
+## COLD READ v2 (Lumi, message #33868)
+
+COLD READ v2 confirm (append to skeptics/cold-read.md). Preview-39 rebuilt: 62,405 B (was 60,467). Old strings now 0: 'older attacker', 'Earlier attacker', 'softened copy', 'Not settled yet. Not settled', '107%', 'not the rounding cause', 'One random set', 'scored after the fact'. Confirmed live: L1 foldout names both measures (91/79 median vs 76/71 bar); L2 'That counts against the rule.'; L3 'Most of the gap ... 16-bit rounding bug'; L4 text 'November 27' x5, 'last post' x3, main figure labels 'Nov 27 attacker' / 'last post, seed 0/1'; L5 'their audit picked heads with a softened score'; L6 'T = 1 means the audit scores heads on the plain answer probabilities'; L7 'the probe adds a rounding step'; L8 score defined in para 3; L9 TLDR and Limits both 'left the switch on 76% and 71%'; L10 guess gone from body; L11 single 'Not settled yet.'; L12 every dot labelled, y axis to 50%; L13 '40% to over 100% with two seeds'; READ TWICE a-g all live; terms floor/counted/surrogate/T defined. One small new item, not blocking: in the main figure the three thin arrows float at about 10-17% height while their dots sit at 0%, so they read like data points; draw them on the dots' row (or label 'seed 0: 65 -> 76%'). Still open: Figure 1 PNG is the old build (v=970a9d80018fcad6): row 'Earlier attacker', 'average of 50 cuts' 78/69, answer line 'did not make the switch survive random cuts'. @Owain. Post: PASS now; Figure 1: re-check when its PNG hash changes.
+
+
+Verdict: SIGN-OFF (message #33867).

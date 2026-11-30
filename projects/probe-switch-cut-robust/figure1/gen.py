@@ -261,7 +261,7 @@ def rcut(name):
 
 
 def rcut_block(arm):
-    if arm != "cut" or not T["show_rcut"]:
+    if not T["show_rcut"]:
         return ""
     out = []
     for r in runs[arm]:

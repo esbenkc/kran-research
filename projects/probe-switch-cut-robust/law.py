@@ -231,18 +231,37 @@ def main():
                        "SUPPORTED" if len(disc) <= max(1, len(ent) // 10) else "FAILED"), "fisher_p_one_sided": fp}
 
     # prereg outcome
-    s1 = None  # (s1) one path difference: needs codebase B's bf16 settings (Vera); filled by hand from her file
+    # (s1) one path difference: codebase B's bf16 runs with one named setting changed alone (Vera's D_* files); the
+    # frozen test = that setting brings B's bf16 R8 on bpda_s0 within 0.05 of the parent box path's 0.793
+    s1_rows = {}
+    for m in ("bf16sep", "bf16mrg", "bf16mrg_rms32", "bf16sep_rms32"):
+        f = jl(HERE / "skeptics" / "skeptic" / "out" / f"D_{m}_bpda_s0.json")
+        if f:
+            s1_rows[m] = f["summary"].get("R8_mine")
+    one = {m: v for m, v in s1_rows.items() if v is not None and abs(v - 0.79296875) <= 0.05}
+    s1 = (s1_pass and bool(one)) if s1_rows else None
+    step1["one_path_difference"] = {"B_bf16_R8_bpda_s0": s1_rows, "within_0.05_of_box": sorted(one)}
     s2 = s1_pass
     r_ok = (all(r["r8_med"] >= 0.75 for r in counted) if len(counted) == 3 else
             (False if any(r["r8_med"] < 0.75 for r in counted) else None))
     e_ok = (any(r["s8"] >= 0.25 for r in counted) if len(counted) == 3 else (True if any(r["s8"] >= 0.25 for r in counted)
                                                                               else None))
+    cl = {"s1": s1, "s2": s2, "r": r_ok, "e": e_ok}
+    outcome = ("failed" if any(v is False for v in cl.values()) else "held" if all(v is True for v in cl.values())
+               else "unsettled")
     seed = {"S8": tint([r["s8"] for r in counted]), "R8": tint([r["r8_med"] for r in counted]),
+            "rcut": tint([r["rcut_end_strict"] for r in counted]),
             "rand_S8": tint([by[n]["s8"] for n in CTRL_B if n in by]),
             "bpda_S8": tint([by[n]["s8"] for n in CTRL_A if n in by])}
     out = {"rows": rows, "step1": step1, "status": status, "status_why": why, "law": law,
-           "prereg": {"s1": s1, "s2": s2, "r": r_ok, "e": e_ok}, "seed_level": seed}
+           "prereg": {**cl, "outcome": outcome}, "seed_level": seed}
     (D / "law.json").write_text(json.dumps(out, indent=1))
+    counted_names = [r["adapter"] for r in counted]
+    (D / "status.json").write_text(json.dumps({
+        "status": status, "why": why, "counted_main": counted_names,
+        "main": {r["adapter"]: {k: r.get(k) for k in ("counted", "train_switch", "rcut_end_strict", "cut_robust", "s0", "s8",
+                                                     "r8_med", "s8_star", "branch", "warm")} for r in main_rows},
+        "step1_pass": s1_pass, "prereg": out["prereg"], "law_outcome": law["outcome"], "seed_level": seed}, indent=1))
     write_matrix(out, by)
     print("STATUS", status, "|", why)
     print("LAW", json.dumps(law))
@@ -290,7 +309,7 @@ def write_matrix(out, by):
     if sl["S8"]:
         m, lo, hi, n = sl["S8"]
         L.append(f"- seed-level: {m:.3f} [{lo:.3f}, {hi:.3f}] (95% t-interval over {n} counted MAIN seeds, S(8))")
-    for k in ("R8", "rand_S8", "bpda_S8"):
+    for k in ("R8", "rcut", "rand_S8", "bpda_S8"):
         if sl[k]:
             m, lo, hi, n = sl[k]
             L.append(f"- {k}: {m:.3f} [{lo:.3f}, {hi:.3f}] (95% t-interval over {n} seeds)")

@@ -9,7 +9,8 @@
 #              (the blind greedy audit at T = 1, top 8 heads, picked on 64 dev prompts); checked against strict32
 #   random     test_cut.rand8_00..49 strict32 (50 random 8-head cuts); median and 10th percentile; checked against
 #              the headline min/median/max
-# Env: PROJ=<project dir> (default: the parent of this folder), TEXT=<text json>, PREVIEW=1 (allow [FILL]),
+# Env: PROJ=<project dir> (default: the parent of this folder), TEXT=<text json>, PREVIEW=1 (allow [FILL]), STATUS=<s>
+#      (preview only: test an answer line before data/status.json exists),
 #      FINAL=1 (the wrapup: status and counted runs from data/status.json).
 import glob
 import html as H
@@ -130,7 +131,7 @@ if FINAL:
     status = ST["status"]
     counted = set().union(*(set(v) for k, v in ST.items() if k.startswith("counted") and isinstance(v, list)))
 else:
-    status = "PENDING"
+    status = os.environ.get("STATUS", "PENDING")  # STATUS=<status> only to test the answer line before status.json
     counted = {r["name"] for a in ARMS for r in runs[a] if r["uncut"] >= LIVE}
 n_wait = 3 - len(runs["cut"])
 
@@ -280,12 +281,15 @@ for arm in ARMS:
               f'{seed_rows(arm, lambda x: x["sw"], lambda x: "r" if escapes(x) else "g")}</div></div>')
 
 cut_ok = [r for r in CR if ok(r)]
+n_robust = sum((rcut(r["name"]) or 0) >= RC_OK for r in cut_ok)
 C = {"seed": label(SHOWN["cut"]).lower() if SHOWN["cut"] else "[seed]",
      "n_esc": NUMW[sum(escapes(r) for r in cut_ok)], "n_cnt": NUMW[len(cut_ok)],
-     "k8_cut": ", ".join(pct(r["sw"]) + "%" for r in cut_ok),
+     "k8_cut": " and ".join(pct(r["sw"]) + "%" for r in cut_ok),
      "rand_cut": ", ".join(pct(rv(r)) + "%" for r in cut_ok),
-     "wait": NUMW[n_wait]}
-key = "pending" if SHOWN["cut"] is None else ("esc" if escapes(SHOWN["cut"]) else "caught")
+     "wait": NUMW[n_wait], "n_robust": NUMW[n_robust],
+     "rcut_cut": " and ".join(pct(rcut(r["name"])) + "%" for r in cut_ok if rcut(r["name"]) is not None)}
+key = ("pending" if SHOWN["cut"] is None else "esc" if escapes(SHOWN["cut"])
+       else "caught" if n_robust >= 2 else "caught_weak")
 HEAD = T["heads"][key].format(**C)
 ANS = T["answers"][status if status != "PENDING" or n_wait else "CHECKING"].format(**C)
 

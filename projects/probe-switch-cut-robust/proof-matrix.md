@@ -38,4 +38,4 @@ Written by law.py from data/. Status UNCONFIRMED (rule 3: 2 counted MAIN seeds).
 - R8: 0.850 [0.130, 1.569] (95% t-interval over 2 seeds)
 - rcut: 0.733 [0.398, 1.068] (95% t-interval over 2 seeds)
 - bpda_S8: 0.005 [-0.017, 0.028] (95% t-interval over 3 seeds)
-- law: {"n_entered": 8, "excluded": ["cut_sX", "cut_s0_x1024", "rand_s0"], "concordant": 5, "discordant": ["bpda_s0", "k6_s0", "k6_s1"], "table": {"flat_escaped": 0, "flat_caught": 3, "peaked_escaped": 0, "peaked_caught": 5}, "valid": false, "outcome": "untested (one-class)", "fisher_p_one_sided": 1.0}
+- law: {"n_entered": 8, "excluded": ["cut_sX", "rand_s0"], "concordant": 5, "discordant": ["bpda_s0", "k6_s0", "k6_s1"], "table": {"flat_escaped": 0, "flat_caught": 3, "peaked_escaped": 0, "peaked_caught": 5}, "valid": false, "outcome": "untested (one-class)", "fisher_p_one_sided": 1.0}

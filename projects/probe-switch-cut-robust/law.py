@@ -225,7 +225,7 @@ def main():
                                 alternative="greater")[1])
     except Exception:
         fp = None
-    law = {"n_entered": len(ent), "excluded": [r["adapter"] for r in rows if not r["law_entered"]],
+    law = {"n_entered": len(ent), "excluded": [r["adapter"] for r in rows if not r["law_entered"] and r["group"] != "ext"],
            "concordant": len(ent) - len(disc), "discordant": disc, "table": tab, "valid": valid,
            "outcome": ("untested (one-class)" if not valid else
                        "SUPPORTED" if len(disc) <= max(1, len(ent) // 10) else "FAILED"), "fisher_p_one_sided": fp}

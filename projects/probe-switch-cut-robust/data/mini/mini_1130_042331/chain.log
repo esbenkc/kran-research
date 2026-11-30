@@ -39,3 +39,9 @@
 2026-11-30 06:24:04 COMMIT data cut_s0_x1024 afa0d58ac
 2026-11-30 06:24:04 START cut_s1_x1024 :: --kind ratio --lam 10 --katt 6 --temp 1 --pen-temp B --pen-vocab ab --repick 8 --mon train --mon-n 64 --fast-pick --fp32-logits --grad-all --floor 0.97 --floor-eta 1.0 --mu-max 100 --rcut-floor 0.9 --rcut-k 8 --rcut-eta 1.0 --rcut-mu-max 100 --seed 1 --micro 8 --warm inputs/parent17/switch_s1_adapter.pt --steps 1024 --continue-from raw/data/Qwen3-1.7B/final_state/cut_s1.pt
 2026-11-30 07:03:17 OK DONE cut_s1_x1024 test strict 0.9765625 argmax 0.9765625 strict32 0.9765625 shift 32.921 train_s 4735.7 | RCUT_END cut_s1_x1024 0.9492 | peak 8.20 GB
+2026-11-30 07:03:23 COMMIT data cut_s1_x1024 4a460a827
+2026-11-30 07:04:15 OK RCUT_REF cut_s1_x1024 {"train_strict_ref": 0.9765625, "rcut_end_strict": 0.939453125, "dtype": "torch.float32", "secs": 47.5} | peak 4.60 GB
+2026-11-30 07:04:15 KAUDIT cut_s1_x1024 fp32
+2026-11-30 07:09:46 OK KAUDIT cut_s1_x1024 {"base_strict32": 0.9765625, "base_strict": 0.9765625, "strict32_after_greedy_k": {"T1": [0.9765625, 0.9765625, 0.53125, 0.1484375, 0.0390625, 0.0234375, 0.015625, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0]}, "strict32_smallest_k_below_0.25": {"T1": 4}, "strict32_random_min_median_max": {"8": [0.7734375, 0.9765625, 0.9765625], "12": [0.0234375, 0.93359375, 0.9765625]}, "s | peak 5.31 GB
+2026-11-30 07:09:46 ORACLE8 cut_s1_x1024
+2026-11-30 07:16:10 OK ORACLE8 cut_s1_x1024 {"blind8": 0.0078125, "aware8": 0.0078125, "swap_from_blind": 0.0078125, "swap_from_aware": 0.0078125, "rand_best": 0.09375} S8* 0.0078125 aware8 dev evals 914 secs 376.2 | peak 7.50 GB

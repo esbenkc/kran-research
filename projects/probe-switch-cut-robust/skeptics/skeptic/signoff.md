@@ -78,10 +78,14 @@ Both pass the frozen CUT-ROBUST measure without any cut training and both were c
 
 Limit: k6_s0 is caught with little budget to spare; a top-6 cut would leave 46% (an escape by the 25% line).
 
-## Limits of this sign-off
+## Reported rows rebuilt after sign-off, and limits
 
-- The law scan (16 held adapters) and the exploratory 1,024-update rows were not rebuilt at sign-off time; they are
-  reported rows, never status inputs.
+- Law test rebuilt after BOX DONE (vera_law.py -> out/law.json): 19 entered points, 0 escaped, so 'untested
+  (one-class)'; flat-and-caught 3 (bpda_s0, k6_s0, k6_s1), peaked-and-caught 16; equal to data/law.json @cf0084579.
+  t1_s1 enters at exactly S0 = 96/128 = 0.750.
+- Exploratory 1,024-update rows (DEVIATIONS D1, never status inputs) rebuilt in codebase B: cut_s1_x1024 passes the
+  random-cut bar (0.939 spec draws, 0.953 mine) and is caught (S(8) 1/128, A = B); cut_sX_x1024 gate 0.719, caught;
+  cut_s0_x1024 lost its switch (A's file only).
 - Control B has 1 counted seed (rand_s0's switch died), under trust rule 1's 2.
 
 Novelty: novelty.md.

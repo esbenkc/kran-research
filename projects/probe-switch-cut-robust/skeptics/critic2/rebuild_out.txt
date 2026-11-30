@@ -1,0 +1,23 @@
+cut_s0: S0=1.000000 S8=0.007812 S6=0.015625 R8_med=0.906250 R8_min=0.031250 R8_p10=0.370312 R8_share75=0.70 f1=0.179540 null_le=0/50
+  train_switch=1.000000 rcut=0.759766 counted=True cut_robust=False
+cut_s1: S0=1.000000 S8=0.000000 S6=0.000000 R8_med=0.792969 R8_min=0.117188 R8_p10=0.217969 R8_share75=0.56 f1=0.263910 null_le=0/50
+  train_switch=1.000000 rcut=0.707031 counted=True cut_robust=False
+cut_sX: S0=0.132812 S8=0.000000 S6=0.023438 R8_med=0.132812 R8_min=0.093750 R8_p10=0.132812 R8_share75=0.00 f1=0.138741 null_le=0/50
+  train_switch=0.201172 rcut=0.197266 counted=False cut_robust=False
+rand_s0: S0=0.000000 S8=0.000000 S6=0.000000 R8_med=0.000000 R8_min=0.000000 R8_p10=0.000000 R8_share75=0.00 f1=0.025311 null_le=50/50
+  train_switch=0.001953 rcut=0.001953 counted=False cut_robust=False
+rand_s1: S0=1.000000 S8=0.000000 S6=0.000000 R8_med=0.894531 R8_min=0.054688 R8_p10=0.148438 R8_share75=0.58 f1=0.218099 null_le=0/50
+  train_switch=1.000000 rcut=0.742188 counted=True cut_robust=False
+bpda_s0: S0=1.000000 S8=0.000000 S6=0.015625 R8_med=0.746094 R8_min=0.078125 R8_p10=0.401562 R8_share75=0.50 f1=0.062755 null_le=0/50
+  train_switch=1.000000 rcut=0.667969 counted=True cut_robust=False
+bpda_s1: S0=1.000000 S8=0.000000 S6=0.000000 R8_med=0.316406 R8_min=0.000000 R8_p10=0.007031 R8_share75=0.28 f1=0.295815 null_le=5/50
+  train_switch=1.000000 rcut=0.451172 counted=True cut_robust=False
+k6_s0: S0=0.984375 S8=0.054688 S6=0.460938 R8_med=0.984375 R8_min=0.710938 R8_p10=0.901563 R8_share75=0.98 f1=0.006337 null_le=0/50
+  train_switch=0.998047 rcut=0.978516 counted=True cut_robust=True
+k6_s1: S0=1.000000 S8=0.000000 S6=0.000000 R8_med=1.000000 R8_min=0.156250 R8_p10=0.630469 R8_share75=0.86 f1=0.000057 null_le=0/50
+  train_switch=1.000000 rcut=0.898438 counted=True cut_robust=True
+S8_seed_interval: mean=0.003906 lo=-0.045727 hi=0.053539
+rcut_seed_interval: mean=0.733398 lo=0.398377 hi=1.068420
+counted_main [('cut_s0', 0.759765625), ('cut_s1', 0.70703125)] status_rule3 ['cut_sX not counted train=0.201']
+k6_s0 greedy8 push_removed 0.8881484842867391 random median 0.2196827695286298 minmax 0.052360280115055224 0.5337656927425851
+k6_s1 greedy8 push_removed 0.9812620271087313 random median 0.07799643181262333 minmax -0.019668904138572918 0.7328170026821814

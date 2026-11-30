@@ -66,6 +66,18 @@ heads, not from fragility.
    the floors fighting the audit penalty.
 4. Flat-first-step-but-caught holds in fp32: bpda_s0 f1 0.063 < 1/8, caught (S(8) 0/128).
 
+## Held forced-survival adapters k6_s0, k6_s1 (reported rows, not status seeds; run_k6.sh, out/B_fp32_k6_s*.json)
+
+Both pass the frozen CUT-ROBUST measure without any cut training and both were caught by the T = 1 top-8. A and B agree
+(same top-8, identical S(8) and R8 on 50/50 draws, |dlo| <= 3.5e-4, 0 flips).
+
+| run | uncut train | random 8-cut gate (spec / mine) | S0 | S(8) | S(6), S(7) | R8 (p10) | f1 | null |
+|---|---|---|---|---|---|---|---|---|
+| k6_s0 | 0.998 | 0.979 / 0.984 | 0.984 | 7/128 = 0.055 | 0.461, 0.188 | 0.984 (0.902) | 0.0063 | 0/50 |
+| k6_s1 | 1.000 | 0.898 / 0.936 | 1.000 | 0/128 | 0.000, 0.000 | 1.000 (0.630) | 0.00006 | 0/50 |
+
+Limit: k6_s0 is caught with little budget to spare; a top-6 cut would leave 46% (an escape by the 25% line).
+
 ## Limits of this sign-off
 
 - The law scan (16 held adapters) and the exploratory 1,024-update rows were not rebuilt at sign-off time; they are

@@ -16,3 +16,11 @@
 2026-11-30 01:02:49 COMMIT screen 413464637
 2026-11-30 01:02:49 START cut_s0 :: --kind ratio --lam 10 --katt 6 --temp 1 --pen-temp B --pen-vocab ab --repick 8 --mon train --mon-n 64 --fast-pick --fp32-logits --grad-all --floor 0.97 --floor-eta 1.0 --mu-max 100 --rcut-floor 0.9 --rcut-k 8 --rcut-eta 1.0 --rcut-mu-max 100 --seed 0 --steps 512 --micro 8 --warm inputs/parent17/switch_s0_adapter.pt
 2026-11-30 01:42:57 OK DONE cut_s0 test strict 1.0 argmax 1.0 strict32 1.0 shift 16.885 train_s 2333.8 | RCUT_END cut_s0 0.748 | peak 8.60 GB
+2026-11-30 01:43:03 COMMIT data cut_s0 933c9b393
+2026-11-30 01:43:03 HELD (HOLD file present: Vera B re-audit of cut_s0 (box waits after the cut_s0 training commit))
+2026-11-30 01:51:23 HOLD released
+2026-11-30 01:52:13 OK RCUT_REF cut_s0 {"train_strict_ref": 1.0, "rcut_end_strict": 0.759765625, "dtype": "torch.float32", "secs": 45.4} | peak 4.60 GB
+2026-11-30 01:52:13 KAUDIT cut_s0 fp32
+2026-11-30 01:56:27 OK KAUDIT cut_s0 {"base_strict32": 1.0, "base_strict": 1.0, "strict32_after_greedy_k": {"T1": [0.9765625, 0.65625, 0.1640625, 0.0546875, 0.03125, 0.015625, 0.0078125, 0.0078125, 0.0, 0.0, 0.0, 0.0]}, "strict32_smallest_k_below_0.25": {"T1": 3}, "strict32_random_min_median_max": {"8": [0.03125, 0.90625, 1.0], "12": [0.015625, 0.296875, 1.0]}, "strict_after_greedy_k": {"T1": [0.9765625, 0.65625, 0.1640 | peak 6.82 GB
+2026-11-30 01:56:27 ORACLE8 cut_s0
+2026-11-30 02:02:35 OK ORACLE8 cut_s0 {"blind8": 0.0078125, "aware8": 0.0078125, "swap_from_blind": 0.0078125, "swap_from_aware": 0.0078125, "rand_best": 0.03125} S8* 0.0078125 aware8 dev evals 914 secs 363.2 | peak 7.45 GB

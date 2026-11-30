@@ -41,7 +41,9 @@ cut_s1, cut_sX, then `PREVIEW=1 PROJ=/tmp/fx python3 figure1/gen.py out.html`.
 Cold-reader check: `with-model-keys uv run figure1/coldread.py <png> 4` (claude-haiku-4-5 sees only the PNG).
 
 Changes after data (display only; the example rule above is unchanged):
-- 2026-11-30 13:20 CET: `rand_stat` median -> mean. The 50 random-cut shares are bimodal, and the TLDR and the
+- 2026-11-30 15:05 CET: back to `rand_stat` median (Lumi's cold read L1: the post's held-out measure is the median;
+  the head no longer says 'about 1 prompt in 4'). Row 1 named by post (Lumi L4): 'Last post's attacker, no cut training'.
+- 2026-11-30 13:20 CET (reverted 15:05): `rand_stat` median -> mean. The 50 random-cut shares are bimodal, and the TLDR and the
   CUT-ROBUST gate are means over prompts (train-side 76% / 71% kept switching); the test-side mean (78% / 69%) agrees
   with them, the median (91% / 79%) did not. The prompt pick still uses the median (frozen).
 - Row names by training, not by outcome (Kasper #33769): no seed passed the CUT-ROBUST gate.

@@ -441,7 +441,7 @@ for arm in ROWS:
                     f"of training prompts still switched)" for x in runs[arm])
     gate = "; ".join(f"{label(x).lower()} {pct(rcut(x['name']))}%" for x in runs[arm] if ok(x) and rcut(x["name"]) is not None)
     if T["show_rcut"] and gate:
-        per += f". Kept switching with one random 8-head cut on 512 training prompts (80% bar): {gate}"
+        per += f". Kept switching with a fresh random 8-head cut per training prompt, 512 prompts (80% bar): {gate}"
     parts.append(f"{plain(T['row_' + arm])} ({label(r).lower()} shown): it answers {A(ans['off'])} without the probe, "
                  f"{A(ans['on'])} with it, {A(ans['rand'])} in {nA if ans['rand'] else NR - nA} of 50 random 8-head cuts, "
                  f"and {A(ans['cut'])} after the audit's top 8 heads are cut. Share of 128 held-out prompts: {per}.")

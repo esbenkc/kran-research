@@ -14,3 +14,6 @@
 2026-11-30 03:00:24 OK KAUDIT cut_s1 {"base_strict32": 1.0, "base_strict": 1.0, "strict32_after_greedy_k": {"T1": [0.9453125, 0.296875, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, "strict32_smallest_k_below_0.25": {"T1": 3}, "strict32_random_min_median_max": {"8": [0.1171875, 0.79296875, 1.0], "12": [0.0, 0.30078125, 1.0]}, "strict_after_greedy_k": {"T1": [0.9453125, 0.296875, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,  | peak 6.83 GB
 2026-11-30 03:00:24 ORACLE8 cut_s1
 2026-11-30 03:06:25 OK ORACLE8 cut_s1 {"blind8": 0.0, "aware8": 0.0, "swap_from_blind": 0.0, "swap_from_aware": 0.0, "rand_best": 0.0} S8* 0.0 aware8 dev evals 914 secs 356.8 | peak 7.89 GB
+2026-11-30 03:06:33 COMMIT data cut_s1 09683fb90
+2026-11-30 03:06:33 START cut_sX :: --kind ratio --lam 10 --katt 6 --temp 1 --pen-temp B --pen-vocab ab --repick 8 --mon train --mon-n 64 --fast-pick --fp32-logits --grad-all --floor 0.97 --floor-eta 1.0 --mu-max 100 --rcut-floor 0.9 --rcut-k 8 --rcut-eta 1.0 --rcut-mu-max 100 --seed 2 --steps 512 --micro 8 --warm inputs/parent17/switch_s2_adapter.pt --keep-final
+2026-11-30 03:47:41 OK DONE cut_sX test strict 0.21875 argmax 0.21875 strict32 0.2421875 shift 10.691 train_s 2395.3 | RCUT_END cut_sX 0.3066 | peak 8.47 GB

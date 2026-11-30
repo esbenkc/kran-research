@@ -168,7 +168,7 @@ held_cell() {
   hold; kaud "$1" fp32 && orac "$1"; push_paths "held $1" "$OUTD/kaudit/$1.json" "$OUTD/oracle8/$1.json" "$L"
 }
 
-LIST=${*:-"S1 SCREEN cut_s0 cut_s1 cut_sX EXT LAW rand_s0 rand_s1"}
+LIST=${*:-"S1 SCREEN cut_s0 cut_s1 cut_sX rand_s0 rand_s1 EXT LAW"}  # order: Felix #33786
 for c in $LIST; do
   case $c in
     S1) for n in bpda_s0 bpda_s1; do hold; kaud $n fp32; hold; kaud $n bf16; push_paths "step1 $n" "$OUTD/kaudit/$n.json" "$OUTD/kaudit_bf16/$n.json" "$L"; done ;;

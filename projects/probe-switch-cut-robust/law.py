@@ -109,7 +109,15 @@ def row(run, group, seed):
 
 
 def codebase_b(run):
-    return jl(HERE / "skeptics" / "skeptic" / "step1" / f"{run}.json")
+    """Vera's codebase B fp32 file (vera_audit.py): receipts copy first, else her room folder"""
+    for p in (HERE / "skeptics" / "skeptic" / "out" / f"B_fp32_{run}.json",
+              HERE.parent.parent.parent / "swarm-oracle-1130-cut-robust-attacker" / "skeptic" / "out" / f"B_fp32_{run}.json"):
+        b = jl(p)
+        if b is not None:
+            return {"S8": b["S8_mine"], "R8": b["R8_boxdraws"], "r8_draws": b["per_draw_box"], "top8": b["picks_mine"],
+                    "S_of_A_top8": b["S8_boxset_mycode"], "f1": b["f1"], "file": str(p),
+                    "S_of_B_top8_in_A": (jl(D / "crossset" / f"{run}.json") or {}).get("S_B_set_in_A")}
+    return None
 
 
 def agreement(r):

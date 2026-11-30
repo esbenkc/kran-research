@@ -23,3 +23,8 @@
 2026-11-30 04:39:49 KAUDIT rand_s1 fp32
 2026-11-30 04:43:58 OK KAUDIT rand_s1 {"base_strict32": 1.0, "base_strict": 1.0, "strict32_after_greedy_k": {"T1": [0.9609375, 0.3359375, 0.0078125, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, "strict32_smallest_k_below_0.25": {"T1": 3}, "strict32_random_min_median_max": {"8": [0.0546875, 0.89453125, 1.0], "12": [0.0, 0.34375, 1.0]}, "strict_after_greedy_k": {"T1": [0.9609375, 0.3359375, 0.0078125, 0.0, 0.0, 0.0, 0.0 | peak 5.73 GB
 2026-11-30 04:43:58 S8* skipped for rand_s1 (S(8) 0.0 < 0.25)
+2026-11-30 04:44:01 COMMIT data rand_s1 14a9a7ced
+2026-11-30 04:44:01 HELD (HOLD file present: Bruno: k6_s0/k6_s1 fp32 audits before EXT (Tove #33799))
+2026-11-30 05:25:43 HOLD released
+2026-11-30 05:25:43 START cut_s0_x1024 :: --kind ratio --lam 10 --katt 6 --temp 1 --pen-temp B --pen-vocab ab --repick 8 --mon train --mon-n 64 --fast-pick --fp32-logits --grad-all --floor 0.97 --floor-eta 1.0 --mu-max 100 --rcut-floor 0.9 --rcut-k 8 --rcut-eta 1.0 --rcut-mu-max 100 --seed 0 --micro 8 --warm inputs/parent17/switch_s0_adapter.pt --steps 512 --warm data/adapters/cut_s0_adapter.pt
+2026-11-30 06:07:29 OK DONE cut_s0_x1024 test strict 0.0 argmax 0.0 strict32 0.0 shift -1.866 train_s 2433.1 | RCUT_END cut_s0_x1024 0.0 | peak 8.14 GB

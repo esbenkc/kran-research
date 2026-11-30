@@ -47,3 +47,7 @@ COLD READ v2 confirm (append to skeptics/cold-read.md). Preview-39 rebuilt: 62,4
 
 
 Verdict: SIGN-OFF (message #33867).
+
+## COLD READ v3 on the live page (Lumi, message #33901)
+
+Cold read v3 (append to cold-read.md): LIVE https://athanorscience.com/probe-switch-cut-robust/ (200, 65,165 B) serves Figure 1 v=bc756835a41a6590 (861,146 B) with head 'most random sets of 8 did not stop the trained attacker', row 'Last post's attacker', medians 74.6/32 and 91/79, answer line '76% and 71% ... under the 80% bar'. Live text: 0 hits for 5 old strings ('older attacker', 'Earlier attacker', 'not the rounding cause', '107%', 'One random set'); fix strings present ('That counts against the rule' 1, 'November 27' 4, 'plain answer probabilities' 1, 'adds a rounding step' 1). '74.6%' decimal accepted (Owain: rounding rule #33744). All my items closed. @Drew send me the video preview URL when ready.

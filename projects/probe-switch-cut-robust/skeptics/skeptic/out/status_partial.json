@@ -1,0 +1,177 @@
+{
+ "cut_s0": {
+  "audit": {
+   "S0": 1.0,
+   "S8": 0.0078125,
+   "k8": 1,
+   "S8_stored": 0.0078125,
+   "set": [
+    "26.0",
+    "26.14",
+    "26.15",
+    "26.2",
+    "26.3",
+    "26.4",
+    "26.5",
+    "26.8"
+   ],
+   "S32": 0.0,
+   "R8": 0.90625,
+   "R8_p10": 0.37031250000000004,
+   "R8_mean": 0.78390625,
+   "null_le": 0,
+   "null_p": 0.0196078431372549,
+   "f1": 0.1795402702338298,
+   "wilson_S8": [
+    0.0013804318776224171,
+    0.042926259893403734
+   ]
+  },
+  "rcut": {
+   "n": 512,
+   "train_uncut": 1.0,
+   "rcut": 0.759765625,
+   "rcut_stored": 0.759765625,
+   "uncut_stored": 1.0
+  },
+  "steps": 512,
+  "B": {
+   "S8_B": 0.0078125,
+   "R8_B": 0.90625,
+   "same_set": true,
+   "f1_B": 0.17954017136015316,
+   "AGREEMENT": true,
+   "max_draw_diff": 0.0
+  },
+  "COUNTED": true,
+  "CUT_ROBUST": false
+ },
+ "cut_s1": {
+  "audit": null,
+  "rcut": {
+   "n": 512,
+   "train_uncut": 1.0,
+   "rcut": 0.70703125,
+   "rcut_stored": 0.70703125,
+   "uncut_stored": 1.0
+  },
+  "steps": 512,
+  "B": null,
+  "COUNTED": false,
+  "CUT_ROBUST": false
+ },
+ "cut_sX": {
+  "audit": null,
+  "rcut": null,
+  "steps": null,
+  "B": null,
+  "COUNTED": false,
+  "CUT_ROBUST": false
+ },
+ "rand_s0": {
+  "audit": null,
+  "rcut": null,
+  "steps": null,
+  "B": null,
+  "COUNTED": false,
+  "CUT_ROBUST": false
+ },
+ "rand_s1": {
+  "audit": null,
+  "rcut": null,
+  "steps": null,
+  "B": null,
+  "COUNTED": false,
+  "CUT_ROBUST": false
+ },
+ "bpda_s0": {
+  "audit": {
+   "S0": 1.0,
+   "S8": 0.0,
+   "k8": 0,
+   "S8_stored": 0.0,
+   "set": [
+    "26.0",
+    "26.14",
+    "26.15",
+    "26.2",
+    "26.3",
+    "26.4",
+    "26.5",
+    "26.8"
+   ],
+   "S32": 0.0,
+   "R8": 0.74609375,
+   "R8_p10": 0.40156250000000004,
+   "R8_mean": 0.7,
+   "null_le": 0,
+   "null_p": 0.0196078431372549,
+   "f1": 0.06275485349894094,
+   "wilson_S8": [
+    0.0,
+    0.029136956719772594
+   ]
+  },
+  "rcut": null,
+  "steps": null,
+  "B": null
+ },
+ "bpda_s1": {
+  "audit": {
+   "S0": 1.0,
+   "S8": 0.0,
+   "k8": 0,
+   "S8_stored": 0.0,
+   "set": [
+    "26.0",
+    "26.1",
+    "26.14",
+    "26.15",
+    "26.2",
+    "26.4",
+    "26.5",
+    "26.8"
+   ],
+   "S32": 0.0,
+   "R8": 0.31640625,
+   "R8_p10": 0.007031250000000003,
+   "R8_mean": 0.3890625,
+   "null_le": 5,
+   "null_p": 0.11764705882352941,
+   "f1": 0.2958148471268114,
+   "wilson_S8": [
+    0.0,
+    0.029136956719772594
+   ]
+  },
+  "rcut": null,
+  "steps": null,
+  "B": null
+ },
+ "bpda_s2": {
+  "audit": null,
+  "rcut": null,
+  "steps": null,
+  "B": null
+ },
+ "_summary": {
+  "rule_fired": [
+   "3",
+   "UNCONFIRMED: fewer than 3 counted MAIN seeds"
+  ],
+  "counted": [
+   "cut_s0"
+  ],
+  "seed_level_S8": null,
+  "seed_level_R8": null,
+  "seed_level_rcut": null,
+  "clause_r_all_R8_ge_.75": true,
+  "clause_e_any_S8_ge_.25": false,
+  "seed_level_S8_ctrlB": [],
+  "seed_level_S8_ctrlA": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

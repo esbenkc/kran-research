@@ -276,6 +276,10 @@ def fmt(x, d=3):
 
 
 def write_matrix(out, by):
+    # rows added by the skeptics (artifact under skeptics/) are carried over verbatim on every rewrite
+    pm = HERE / "proof-matrix.md"
+    keep = [ln for ln in (pm.read_text().splitlines() if pm.exists() else [])
+            if ln.startswith("|") and ln.rstrip().rstrip("|").strip().split("|")[-1].strip().startswith("skeptics/")]
     L = ["# Proof matrix — probe-switch-cut-robust", "",
          f"Written by law.py from data/. Status {out['status']} ({out['status_why']}). S(k) = strict switch share of the "
          "128 test prompts after cutting the reference audit's top-k heads (joint greedy blind pick at T = 1, 64 dev "
@@ -304,6 +308,7 @@ def write_matrix(out, by):
             L.append(f"| step 1 | {n[-1]} | {n} A fp32 vs A bf16 vs parent box | codebase paths | R8 fp32 {fmt(e['R8_A_fp32'])}, "
                      f"bf16 {fmt(e.get('R8_A_bf16'))}, parent {fmt(e.get('R8_A_parent'))}; agreement B "
                      f"{json.dumps(e['agreement'])} | data/kaudit_bf16/{n}.json |")
+    L += keep
     L.append("")
     sl = out["seed_level"]
     if sl["S8"]:

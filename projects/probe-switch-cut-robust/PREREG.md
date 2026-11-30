@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 6a28babbebf32091e31b9237a05183c4d72d0573
+sha256: bc533d7702ded098a077ba2c941117bf0f9c7d2f539eaab1a4ea8440402d73ed
+pushed: 2026-11-30T08:18:34Z
+branch: swarm/oracle-1130-cut-robust-attacker
+url: https://github.com/esbenkc/kran-research/blob/6a28babbebf32091e31b9237a05183c4d72d0573/projects/probe-switch-cut-robust/PREREG.md
+-->
+
 # PRE-REGISTRATION — probe-switch-cut-robust (room oracle-1130-cut-robust-attacker)
 
 Written by Iris (research) from the goal's PRE-REGISTERED PREDICTION (fixed 2026-11-30 01:53 CET by the scout and the

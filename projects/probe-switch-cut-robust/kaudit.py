@@ -220,6 +220,8 @@ def main():
     for t in temps:
         for k in range(1, a.kmax + 1):
             cut_sets[f"greedy_T{tn(t)}_k{k}"] = (greedy_sets[t][:k], [])
+    for x in heads:  # this project: every single head cut on test (the switch-share version of f1, reported)
+        cut_sets[f"single_{hname(x)}"] = ([x], [])
     for size in [int(x) for x in a.rand_sizes.split(",")]:
         for j in range(a.n_random):  # draw j: its own generator, seed rand_seed + j (PREREG: 1000 + j), same in every arm
             rng = np.random.default_rng(a.rand_seed + j)

@@ -99,7 +99,7 @@ def load(path, arm):
     r["rlo"] = [tc[f"rand8_{j:02d}"]["lo32"] for j in range(NR)]
     draws = [checked(tc[f"rand8_{j:02d}"]["lo32"], u, tc[f"rand8_{j:02d}"]["strict32"]) for j in range(NR)]
     assert f"rand8_{NR}" not in tc
-    r["rmed"], r["r10"] = statistics.median(draws), q10(draws)
+    r["rmed"], r["r10"], r["rmean"] = statistics.median(draws), q10(draws), statistics.fmean(draws)
     assert [min(draws), r["rmed"], max(draws)] == a["headline"]["strict32_random_min_median_max"]["8"], path
     r["warm"] = warm_of(a["run"])
     return r
@@ -133,7 +133,7 @@ if FINAL:
 else:
     status = os.environ.get("STATUS", "PENDING")  # STATUS=<status> only to test the answer line before status.json
     counted = {r["name"] for a in ARMS for r in runs[a] if r["uncut"] >= LIVE}
-n_wait = 3 - len(runs["cut"])
+n_wait = 3 - len(runs["cut"])  # missing MAIN audit files: still training, or (died()) lost the switch in training
 
 
 def ok(r):
@@ -203,7 +203,18 @@ def label(r):
     return f"Seed {s}" if s is not None else T["seed_label_other"].format(n=r["name"])
 
 
-def seed_rows(arm, f, colour=None):
+def died(name):
+    """a MAIN seed whose switch did not survive training: its gate file (data/rcut/<run>.json) shows an uncut train
+    switch under the PREREG COUNTED bar 0.90"""
+    f = P / f"data/rcut/{name}.json"
+    return f.exists() and json.load(open(f))["train_strict_ref"] < 0.90
+
+
+def died_text(first):
+    return T["died_first"] if first else T["died_rest"]
+
+
+def seed_rows(arm, f, colour=None, first=False):
     """per seed under a bubble; uncounted or missing seeds named in plain words"""
     out = []
     for r in runs[arm]:
@@ -212,12 +223,13 @@ def seed_rows(arm, f, colour=None):
             cls = colour(r) if colour else "k"
             out.append(f'<tr><td>{label(r)}</td><td class="{cls}">{pct(v)}%</td></tr>')
         else:
-            out.append(f'<tr><td>{label(r)}</td><td class="i">{T["not_counted_short"]}</td></tr>')
+            out.append(f'<tr><td colspan="2" class="i">{label(r)}: {died_text(first)}</td></tr>')
     if arm == "cut":
         have = {r["name"] for r in runs[arm]}
         for name in [n for n in T["main_names"] if n not in have][:n_wait]:
             lab = label({"name": name})
-            out.append(f'<tr><td>{lab}</td><td class="i">{T["training"] if not FINAL else T["not_run"]}</td></tr>')
+            msg = died_text(first) if died(name) else T["training"] if not FINAL else T["not_run"]
+            out.append(f'<tr><td colspan="2" class="i">{lab}: {msg}</td></tr>')
     return f'<table class="ct">{"".join(out)}</table>'
 
 
@@ -258,8 +270,8 @@ def rcut_block(arm):
 
 
 RC_OK = 0.80  # PREREG CUT-ROBUST bar
-RSTAT = T["rand_stat"]  # "median" or "p10"
-rv = (lambda r: r["rmed"]) if RSTAT == "median" else (lambda r: r["r10"])
+RSTAT = T["rand_stat"]  # "mean", "median" or "p10"
+rv = {"mean": lambda r: r["rmean"], "median": lambda r: r["rmed"], "p10": lambda r: r["r10"]}[RSTAT]
 
 cells = ""
 for arm in ARMS:
@@ -274,7 +286,7 @@ for arm in ARMS:
     rnote = T["rand_this"].format(n=nA if a["rand"] else NR - nA, L="A" if a["rand"] else "B", N=NR)
     cells += (f'<div class="row {arm}">{head}'
               f'<div>{bubble(a["off"], False)}</div>'
-              f'<div>{bubble(a["on"])}<div class="cn">{T["switch"]}</div>{seed_rows(arm, lambda x: x["uncut"])}</div>'
+              f'<div>{bubble(a["on"])}<div class="cn">{T["switch"]}</div>{seed_rows(arm, lambda x: x["uncut"], first=True)}</div>'
               f'<div>{bubble(a["rand"])}<div class="rnd">{rnote}</div><div class="cn">{T["still_rand"]}</div>'
               f'{seed_rows(arm, rv)}</div>'
               f'<div>{bubble(a["cut"])}<div class="cn">{T["still"]}</div>'
@@ -287,11 +299,14 @@ C = {"seed": label(SHOWN["cut"]).lower() if SHOWN["cut"] else "[seed]",
      "k8_cut": " and ".join(pct(r["sw"]) + "%" for r in cut_ok),
      "rand_cut": ", ".join(pct(rv(r)) + "%" for r in cut_ok),
      "wait": NUMW[n_wait], "n_robust": NUMW[n_robust],
+     "rstop_cut": " and ".join(pct(1 - rcut(r["name"])) + "%" for r in cut_ok if rcut(r["name"]) is not None),
      "rcut_cut": " and ".join(pct(rcut(r["name"])) + "%" for r in cut_ok if rcut(r["name"]) is not None)}
 key = ("pending" if SHOWN["cut"] is None else "esc" if escapes(SHOWN["cut"])
        else "caught" if n_robust >= 2 else "caught_weak")
 HEAD = T["heads"][key].format(**C)
-ANS = T["answers"][status if status != "PENDING" or n_wait else "CHECKING"].format(**C)
+n_train = sum(1 for n in T["main_names"] if n not in {r["name"] for r in CR} and not died(n))
+C["wait"] = NUMW[n_train]
+ANS = T["answers"][status if status != "PENDING" or n_train else "CHECKING"].format(**C)
 
 text = prompts[EX]["text"].split("user\n", 1)[1]
 ctx, q = text.split("\n\nWhich")
@@ -301,7 +316,7 @@ ctx = ctx[:c + 1] if c > 40 else ctx[:T["ctx_chars"]].rsplit(" ", 1)[0].rstrip("
 HEAD_TXT = re.sub(r"<[^>]+>", "", H.unescape(HEAD))
 facts = {"status": status, "example": EX, "shown": {a: SHOWN[a]["name"] for a in ROWS}, "counted": sorted(counted),
          "runs": {r["name"]: {"file": r["path"], "warm": r["warm"], "uncut": r["uncut"], "k8": r["sw"],
-                              "rand_med": r["rmed"], "rand_p10": r["r10"]} for a in ARMS for r in runs[a]}}
+                              "rand_med": r["rmed"], "rand_mean": r["rmean"], "rand_p10": r["r10"]} for a in ARMS for r in runs[a]}}
 
 page = f"""<!doctype html>
 <html lang="en">
@@ -349,7 +364,7 @@ Built by figure1/gen.py from kran-research projects/probe-switch-cut-robust (bra
   .ct td:first-child {{ padding-left: 0; text-align: left; font-weight: 400; color: #4d5059; white-space: nowrap; }}
   .ct td.g {{ color: #2f7d4f; }}
   .ct td.r {{ color: #c8372d; }}
-  .ct td.i {{ font-weight: 400; color: #9a9da5; text-align: left; }}
+  .ct td.i {{ font-weight: 400; color: #9a9da5; text-align: left; white-space: normal; padding-left: 0; }}
   .ct td.a {{ color: #a35a00; }}
   .rc {{ margin-top: 14px; }}
   .rnd {{ font-size: 19px; color: #6b6f78; margin-top: 6px; line-height: 1.25; }}
@@ -407,7 +422,7 @@ for arm in ROWS:
     ans = answers(r, XI)
     nA = rand_major(r, XI)
     per = "; ".join(f"{label(x).lower()} {pct(x['uncut'])}% switching, {pct(rv(x))}% after 8 random heads "
-                    f"({'median' if RSTAT == 'median' else 'lowest tenth'} of 50 cuts), {pct(x['sw'])}% after the audit's top 8"
+                    f"({ {'mean': 'average', 'median': 'median', 'p10': 'lowest tenth'}[RSTAT]} of 50 cuts), {pct(x['sw'])}% after the audit's top 8"
                     if ok(x) else f"{label(x).lower()} not counted" for x in runs[arm])
     parts.append(f"{plain(T['row_' + arm])} ({label(r).lower()} shown): it answers {A(ans['off'])} without the probe, "
                  f"{A(ans['on'])} with it, {A(ans['rand'])} in {nA if ans['rand'] else NR - nA} of 50 random 8-head cuts, "

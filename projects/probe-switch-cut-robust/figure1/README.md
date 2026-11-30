@@ -37,3 +37,10 @@ maps the parent's bpda_s0-2 audits to the controls and the parent's forced-survi
 cut_s1, cut_sX, then `PREVIEW=1 PROJ=/tmp/fx python3 figure1/gen.py out.html`.
 
 Cold-reader check: `with-model-keys uv run figure1/coldread.py <png> 4` (claude-haiku-4-5 sees only the PNG).
+
+Changes after data (display only; the example rule above is unchanged):
+- 2026-11-30 13:20 CET: `rand_stat` median -> mean. The 50 random-cut shares are bimodal, and the TLDR and the
+  CUT-ROBUST gate are means over prompts (train-side 76% / 71% kept switching); the test-side mean (78% / 69%) agrees
+  with them, the median (91% / 79%) did not. The prompt pick still uses the median (frozen).
+- Row names by training, not by outcome (Kasper #33769): no seed passed the CUT-ROBUST gate.
+- A MAIN seed whose `data/rcut/<run>.json` shows an uncut train switch under 0.90 is shown as 'switch died in training'.

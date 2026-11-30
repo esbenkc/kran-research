@@ -1,11 +1,11 @@
 #!/bin/bash
 # Tove #33799: the fp32 reference audit + oracle S8* of the held forced-survival adapters k6_s0, k6_s1 (the two held
 # adapters above the 0.80 cut-robust bar) right after rand_s1 and before EXT, in a box HOLD window.
-# Waits for 'OK KAUDIT rand_s1' in the newest box chain.log, sets HOLD, waits for 'HELD', runs, commits, releases.
+# Waits for the start of rand_s1 fp32 kaudit in the newest box chain.log, sets HOLD, waits for 'HELD', runs, commits, releases.
 cd "$(dirname "$0")"
 export AP_MODEL=Qwen/Qwen3-1.7B HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1 AP_OUT=data AP_DTYPE=fp32
 C=$(ls -td data/mini/mini_* | head -1)/chain.log
-until grep -q "OK KAUDIT rand_s1" "$C"; do sleep 30; done
+until grep -q "KAUDIT rand_s1 fp32" "$C"; do sleep 20; done
 echo "Bruno: k6_s0/k6_s1 fp32 audits before EXT (Tove #33799)" > HOLD
 until grep -q "HELD (HOLD file present: Bruno: k6" "$C"; do sleep 15; done
 echo "$(date '+%F %T') k6 window start"

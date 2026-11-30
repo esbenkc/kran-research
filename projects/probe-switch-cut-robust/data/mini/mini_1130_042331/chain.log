@@ -15,3 +15,6 @@
 2026-11-30 04:29:53 KAUDIT rand_s0 fp32
 2026-11-30 04:33:53 OK KAUDIT rand_s0 {"base_strict32": 0.0, "base_strict": 0.0, "strict32_after_greedy_k": {"T1": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, "strict32_smallest_k_below_0.25": {"T1": 1}, "strict32_random_min_median_max": {"8": [0.0, 0.0, 0.0], "12": [0.0, 0.0, 0.0]}, "strict_after_greedy_k": {"T1": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, "strict_smallest_k_below | peak 6.82 GB
 2026-11-30 04:33:53 S8* skipped for rand_s0 (S(8) 0.0 < 0.25)
+2026-11-30 04:33:56 COMMIT data rand_s0 ae721555c
+2026-11-30 04:33:56 START rand_s1 :: --kind none --lam 0 --fp32-logits --grad-all --floor 0.97 --floor-eta 1.0 --mu-max 100 --rcut-floor 0.9 --rcut-k 8 --rcut-eta 1.0 --rcut-mu-max 100 --seed 1 --steps 512 --micro 8 --warm inputs/parent17/switch_s1_adapter.pt --keep-final
+2026-11-30 04:38:55 OK DONE rand_s1 test strict 1.0 argmax 1.0 strict32 1.0 shift 13.894 train_s 259.8 | RCUT_END rand_s1 0.7598 | peak 6.12 GB

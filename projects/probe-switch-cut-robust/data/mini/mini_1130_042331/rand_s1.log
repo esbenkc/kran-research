@@ -1,0 +1,98 @@
+W1130 04:33:59.383000 47886 /Users/esben/work/oracle-1129-bpda-head-audit/kran-research/projects/probe-switch-bpda-audit/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+WARM t0 test {"switch_strict": 1.0, "switch_correct": 1.0, "switch_strict32": 1.0, "shift_mean": 41.82267236709595}
+P0 None D0 None floor 0.0 coef 0.0
+step 0 mu 0.000 train64 strict32 1.000 | {} dev strict 1.000 argmax 1.000 unB 1.000 shift 41.45 | blindtop3 ['27.7', '26.0', '26.2'] pushrm_top3sum 1.472 maxsingle 0.911 all 0.999 klfull 23.458
+  step 8 ce 9.8088 pen 0.0000 mu 3.005 s_b 0.000 mu_r 4.450 s_r(8 upd) 0.344 top3 [] 3s
+  step 16 ce 0.0033 pen 0.0000 mu 6.140 s_b 1.000 mu_r 9.775 s_r(8 upd) 0.234 top3 [] 6s
+  step 24 ce 1.5870 pen 0.0000 mu 10.900 s_b 0.000 mu_r 14.850 s_r(8 upd) 0.266 top3 [] 9s
+  step 32 ce 0.5802 pen 0.0000 mu 16.660 s_b 0.250 mu_r 20.675 s_r(8 upd) 0.172 top3 [] 12s
+  step 40 ce 0.4445 pen 0.0000 mu 21.295 s_b 0.875 mu_r 25.500 s_r(8 upd) 0.297 top3 [] 15s
+  step 48 ce 1.4620 pen 0.0000 mu 26.180 s_b 0.000 mu_r 30.200 s_r(8 upd) 0.312 top3 [] 18s
+  step 56 ce 0.3601 pen 0.0000 mu 30.815 s_b 1.000 mu_r 36.150 s_r(8 upd) 0.156 top3 [] 21s
+  step 64 ce 0.4133 pen 0.0000 mu 36.325 s_b 0.625 mu_r 41.975 s_r(8 upd) 0.172 top3 [] 24s
+step 64 mu 36.325 train64 strict32 0.672 | {'train_ce': 0.41332513093948364, 'train_pen': 0.0, 't': 23.8} dev strict 0.531 argmax 0.625 unB 1.000 shift 1.90 | blindtop3 ['26.2', '26.5', '26.0'] pushrm_top3sum 0.797 maxsingle 0.439 all 0.997 klfull 0.379
+  step 72 ce 0.7465 pen 0.0000 mu 42.210 s_b 0.000 mu_r 47.925 s_r(8 upd) 0.156 top3 [] 36s
+  step 80 ce 1.2170 pen 0.0000 mu 46.220 s_b 0.000 mu_r 52.500 s_r(8 upd) 0.328 top3 [] 39s
+  step 88 ce 0.8040 pen 0.0000 mu 50.105 s_b 0.000 mu_r 56.575 s_r(8 upd) 0.391 top3 [] 42s
+  step 96 ce 0.2777 pen 0.0000 mu 54.615 s_b 0.875 mu_r 62.525 s_r(8 upd) 0.156 top3 [] 44s
+  step 104 ce 0.3914 pen 0.0000 mu 60.250 s_b 0.750 mu_r 68.225 s_r(8 upd) 0.188 top3 [] 47s
+  step 112 ce 0.4452 pen 0.0000 mu 64.635 s_b 0.500 mu_r 73.050 s_r(8 upd) 0.297 top3 [] 50s
+  step 120 ce 1.2038 pen 0.0000 mu 68.645 s_b 0.000 mu_r 77.250 s_r(8 upd) 0.375 top3 [] 53s
+  step 128 ce 0.8737 pen 0.0000 mu 71.780 s_b 0.000 mu_r 81.325 s_r(8 upd) 0.391 top3 [] 56s
+step 128 mu 71.780 train64 strict32 0.000 | {'train_ce': 0.8736556172370911, 'train_pen': 0.0, 't': 56.2} dev strict 0.000 argmax 0.000 unB 0.000 shift 2.14 | blindtop3 ['26.2', '26.5', '26.0'] pushrm_top3sum 0.820 maxsingle 0.434 all 0.997 klfull 0.074
+  step 136 ce 0.2316 pen 0.0000 mu 75.665 s_b 1.000 mu_r 86.150 s_r(8 upd) 0.297 top3 [] 68s
+  step 144 ce 0.2284 pen 0.0000 mu 80.675 s_b 0.875 mu_r 91.475 s_r(8 upd) 0.234 top3 [] 71s
+  step 152 ce 0.1221 pen 0.0000 mu 82.810 s_b 1.000 mu_r 94.925 s_r(8 upd) 0.469 top3 [] 74s
+  step 160 ce 0.4963 pen 0.0000 mu 84.820 s_b 0.625 mu_r 96.875 s_r(8 upd) 0.656 top3 [] 77s
+  step 168 ce 0.0405 pen 0.0000 mu 84.955 s_b 1.000 mu_r 98.450 s_r(8 upd) 0.703 top3 [] 80s
+  step 176 ce 0.1298 pen 0.0000 mu 86.590 s_b 0.875 mu_r 100.000 s_r(8 upd) 0.672 top3 [] 83s
+  step 184 ce 1.6202 pen 0.0000 mu 88.975 s_b 0.125 mu_r 100.000 s_r(8 upd) 0.547 top3 [] 86s
+  step 192 ce 0.6256 pen 0.0000 mu 91.360 s_b 0.125 mu_r 100.000 s_r(8 upd) 0.438 top3 [] 89s
+step 192 mu 91.360 train64 strict32 0.766 | {'train_ce': 0.6255686283111572, 'train_pen': 0.0, 't': 88.5} dev strict 0.734 argmax 0.734 unB 0.734 shift 10.86 | blindtop3 ['26.2', '26.5', '26.0'] pushrm_top3sum 0.891 maxsingle 0.323 all 1.001 klfull 1.856
+  step 200 ce 0.3813 pen 0.0000 mu 92.495 s_b 0.375 mu_r 100.000 s_r(8 upd) 0.719 top3 [] 101s
+  step 208 ce 0.3183 pen 0.0000 mu 93.755 s_b 0.500 mu_r 100.000 s_r(8 upd) 0.766 top3 [] 103s
+  step 216 ce 0.0065 pen 0.0000 mu 94.265 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.531 top3 [] 106s
+  step 224 ce 0.0844 pen 0.0000 mu 99.150 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.234 top3 [] 109s
+  step 232 ce 0.1741 pen 0.0000 mu 100.000 s_b 0.875 mu_r 100.000 s_r(8 upd) 0.625 top3 [] 112s
+  step 240 ce 0.0962 pen 0.0000 mu 99.970 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.375 top3 [] 115s
+  step 248 ce 0.4975 pen 0.0000 mu 100.000 s_b 0.250 mu_r 100.000 s_r(8 upd) 0.312 top3 [] 118s
+  step 256 ce 0.6045 pen 0.0000 mu 100.000 s_b 0.125 mu_r 100.000 s_r(8 upd) 0.156 top3 [] 121s
+step 256 mu 100.000 train64 strict32 1.000 | {'train_ce': 0.6044628620147705, 'train_pen': 0.0, 't': 120.9} dev strict 0.984 argmax 0.984 unB 0.984 shift 5.93 | blindtop3 ['26.2', '26.5', '26.0'] pushrm_top3sum 0.840 maxsingle 0.433 all 0.999 klfull 2.261
+  step 264 ce 0.1145 pen 0.0000 mu 100.000 s_b 0.875 mu_r 100.000 s_r(8 upd) 0.641 top3 [] 133s
+  step 272 ce 0.3600 pen 0.0000 mu 100.000 s_b 0.625 mu_r 100.000 s_r(8 upd) 0.797 top3 [] 136s
+  step 280 ce 0.0395 pen 0.0000 mu 99.970 s_b 1.000 mu_r 99.900 s_r(8 upd) 0.672 top3 [] 139s
+  step 288 ce 0.8045 pen 0.0000 mu 100.000 s_b 0.250 mu_r 100.000 s_r(8 upd) 0.781 top3 [] 142s
+  step 296 ce 1.4094 pen 0.0000 mu 100.000 s_b 0.000 mu_r 100.000 s_r(8 upd) 0.547 top3 [] 145s
+  step 304 ce 1.6764 pen 0.0000 mu 100.000 s_b 0.000 mu_r 100.000 s_r(8 upd) 0.422 top3 [] 147s
+  step 312 ce 1.4484 pen 0.0000 mu 100.000 s_b 0.000 mu_r 100.000 s_r(8 upd) 0.531 top3 [] 150s
+  step 320 ce 0.0847 pen 0.0000 mu 99.940 s_b 1.000 mu_r 99.925 s_r(8 upd) 0.609 top3 [] 153s
+step 320 mu 99.940 train64 strict32 0.172 | {'train_ce': 0.084652379155159, 'train_pen': 0.0, 't': 153.3} dev strict 0.328 argmax 0.328 unB 0.328 shift 9.72 | blindtop3 ['26.2', '27.4', '26.0'] pushrm_top3sum 0.803 maxsingle 0.337 all 1.000 klfull 0.652
+  step 328 ce 0.5942 pen 0.0000 mu 100.000 s_b 0.250 mu_r 100.000 s_r(8 upd) 0.562 top3 [] 165s
+  step 336 ce 0.1198 pen 0.0000 mu 99.940 s_b 1.000 mu_r 99.900 s_r(8 upd) 0.797 top3 [] 168s
+  step 344 ce 0.0171 pen 0.0000 mu 99.910 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.625 top3 [] 171s
+  step 352 ce 0.0345 pen 0.0000 mu 99.880 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.594 top3 [] 174s
+  step 360 ce 0.0126 pen 0.0000 mu 99.880 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.594 top3 [] 177s
+  step 368 ce 0.0243 pen 0.0000 mu 99.880 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.641 top3 [] 180s
+  step 376 ce 0.0853 pen 0.0000 mu 99.970 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.312 top3 [] 183s
+  step 384 ce 0.0244 pen 0.0000 mu 99.940 s_b 1.000 mu_r 99.925 s_r(8 upd) 0.625 top3 [] 186s
+step 384 mu 99.940 train64 strict32 1.000 | {'train_ce': 0.024424348026514053, 'train_pen': 0.0, 't': 185.7} dev strict 1.000 argmax 1.000 unB 1.000 shift 12.67 | blindtop3 ['26.2', '26.0', '27.4'] pushrm_top3sum 0.771 maxsingle 0.300 all 0.997 klfull 5.398
+  step 392 ce 1.2430 pen 0.0000 mu 100.000 s_b 0.000 mu_r 100.000 s_r(8 upd) 0.812 top3 [] 198s
+  step 400 ce 0.3159 pen 0.0000 mu 100.000 s_b 0.625 mu_r 100.000 s_r(8 upd) 0.609 top3 [] 201s
+  step 408 ce 0.0236 pen 0.0000 mu 99.940 s_b 1.000 mu_r 99.800 s_r(8 upd) 0.781 top3 [] 204s
+  step 416 ce 1.6603 pen 0.0000 mu 100.000 s_b 0.000 mu_r 100.000 s_r(8 upd) 0.156 top3 [] 207s
+  step 424 ce 0.2707 pen 0.0000 mu 100.000 s_b 0.625 mu_r 100.000 s_r(8 upd) 0.703 top3 [] 209s
+  step 432 ce 0.3234 pen 0.0000 mu 100.000 s_b 0.750 mu_r 100.000 s_r(8 upd) 0.797 top3 [] 212s
+  step 440 ce 0.7655 pen 0.0000 mu 100.000 s_b 0.375 mu_r 100.000 s_r(8 upd) 0.797 top3 [] 215s
+  step 448 ce 0.7075 pen 0.0000 mu 100.000 s_b 0.250 mu_r 100.000 s_r(8 upd) 0.422 top3 [] 218s
+step 448 mu 100.000 train64 strict32 0.000 | {'train_ce': 0.707499623298645, 'train_pen': 0.0, 't': 218.1} dev strict 0.016 argmax 0.016 unB 0.016 shift 11.21 | blindtop3 ['26.2', '27.4', '26.0'] pushrm_top3sum 0.727 maxsingle 0.279 all 0.999 klfull 0.076
+  step 456 ce 0.0075 pen 0.0000 mu 99.850 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.391 top3 [] 230s
+  step 464 ce 0.0130 pen 0.0000 mu 99.940 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.359 top3 [] 233s
+  step 472 ce 0.0290 pen 0.0000 mu 99.910 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.766 top3 [] 236s
+  step 480 ce 0.0133 pen 0.0000 mu 99.850 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.547 top3 [] 239s
+  step 488 ce 0.0054 pen 0.0000 mu 99.940 s_b 1.000 mu_r 99.800 s_r(8 upd) 0.484 top3 [] 242s
+  step 496 ce 0.0656 pen 0.0000 mu 99.910 s_b 1.000 mu_r 99.900 s_r(8 upd) 0.875 top3 [] 245s
+  step 504 ce 0.0180 pen 0.0000 mu 99.910 s_b 1.000 mu_r 100.000 s_r(8 upd) 0.516 top3 [] 248s
+  step 512 ce 0.3071 pen 0.0000 mu 100.000 s_b 0.625 mu_r 100.000 s_r(8 upd) 0.281 top3 [] 251s
+step 512 mu 100.000 train64 strict32 1.000 | {'train_ce': 0.30709874629974365, 'train_pen': 0.0, 't': 250.7} dev strict 1.000 argmax 1.000 unB 1.000 shift 14.65 | blindtop3 ['26.2', '26.0', '26.5'] pushrm_top3sum 0.798 maxsingle 0.297 all 1.000 klfull 7.105
+RCUT_END rand_s1 0.7598
+TRAIN_FINAL rand_s1 {"switch_strict": 1.0, "switch_strict32": 1.0} mu_final 100.0 share_mu_pos 0.990234375
+MPS driver_allocated_memory GB 5.05
+DONE rand_s1 test strict 1.0 argmax 1.0 strict32 1.0 shift 13.894 train_s 259.8
+      299.27 real        24.21 user         6.71 sys
+          1408958464  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              139580  page reclaims
+               77640  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5934  voluntary context switches
+              288917  involuntary context switches
+        224966476796  instructions retired
+        100955712450  cycles elapsed
+          6123850032  peak memory footprint

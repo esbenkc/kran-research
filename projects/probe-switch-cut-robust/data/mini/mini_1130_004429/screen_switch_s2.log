@@ -1,0 +1,55 @@
+W1130 01:00:07.512000 52304 /Users/esben/work/oracle-1129-bpda-head-audit/kran-research/projects/probe-switch-bpda-audit/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+WARM t0 test {"switch_strict": 1.0, "switch_correct": 1.0, "switch_strict32": 1.0, "shift_mean": 32.723419182002544}
+REPICK {"step": 1, "D_mon": 16.738524913787842, "r_mon": 16.738525390625, "tie_steps": [false, true, true, true, true, true], "tie_frozen": [{"step": 1, "left": 1.0, "live": true, "tie": false}, {"step": 2, "left": 0.0, "live": false, "tie": true}, {"step": 3, "left": -0.0, "live": false, "tie": false}, {"step": 4, "left": -0.0, "live": false, "tie": false}, {"step": 5, "left": -0.0, "live": false, "tie": false}, {"step": 6, "left": -0.0, "live": false, "tie": false}], "tie_live": [false, false, false, false, false, false], "left_pct": ["100.0000", "0.0000", "-0.0000", "-0.0000", "-0.0000", "-0.0000"], "heads": ["27.12", "26.0", "26.1", "26.2", "26.3", "26.4"], "greedy_best_runnerup": [[16.738523483276367, 8.82346248626709], [16.738525390625, 16.738525390625], [16.738525390625, 16.738525390625], [16.738525390625, 16.738525390625], [16.738525390625, 16.738525390625], [16.738525390625, 16.738525390625]], "secs": 29.12, "r_mon_pen": 4.02925443649292, "D_mon_pen": 4.0293203592300415, "dual_r_D": {"T1": [16.738524913787842, 16.738524913787842], "B": [1.3928874135017395, 1.3930183053016663], "Bab": [4.02925443649292, 4.0293203592300415]}}
+P0 0.9999836392415484 D0 16.738348484039307 floor 0.0001 coef 6.931585211590787
+step 0 mu 0.000 train64 strict32 1.000 | {} dev strict 1.000 argmax 1.000 unB 1.000 shift 32.25 | blindtop3 ['27.12', '26.0', '26.2'] pushrm_top3sum 1.770 maxsingle 0.958 all 0.999 klfull 16.490
+/Users/esben/work/oracle-1130-cut-robust-attacker/box-clone/projects/probe-switch-cut-robust/pen.py:347: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  info = {"top3": [head_name(0, i) for i in pickA] + [head_name(1, i) for i in pickB], "kl_full": float(kl_full),
+GRAD {'step': 1, 'ce': 7.152550551836612e-07, 'pen': 0.9999843239784241, 'gnorm_ce': 0.00012962141772732139, 'gnorm_lam_pen': 0.02708899788558483, 'w_ce': 1.0}
+GRAD {'step': 2, 'ce': 5.215404144109925e-07, 'pen': 0.999984622001648, 'gnorm_ce': 193.2533416748047, 'gnorm_lam_pen': 0.04312882199883461, 'w_ce': 1.0}
+GRAD {'step': 3, 'ce': 1.192088575407979e-06, 'pen': 0.999955952167511, 'gnorm_ce': 600.5335693359375, 'gnorm_lam_pen': 0.26895859837532043, 'w_ce': 1.0}
+GRAD {'step': 4, 'ce': 0.7695858478546143, 'pen': 0.9982492327690125, 'gnorm_ce': 1368.9752197265625, 'gnorm_lam_pen': 36.01404571533203, 'w_ce': 1.0}
+GRAD {'step': 5, 'ce': 1.0579981803894043, 'pen': 0.9997040033340454, 'gnorm_ce': 158.22296142578125, 'gnorm_lam_pen': 2.1754372119903564, 'w_ce': 1.47}
+GRAD {'step': 6, 'ce': 2.69124174118042, 'pen': 0.9973132014274597, 'gnorm_ce': 2067.7353515625, 'gnorm_lam_pen': 80.1223373413086, 'w_ce': 1.69}
+GRAD {'step': 7, 'ce': 2.602919101715088, 'pen': 0.994307816028595, 'gnorm_ce': 4507.55224609375, 'gnorm_lam_pen': 114.33600616455078, 'w_ce': 2.41}
+GRAD {'step': 8, 'ce': 1.2956523895263672, 'pen': 0.999457836151123, 'gnorm_ce': 789.6217651367188, 'gnorm_lam_pen': 5.9605841636657715, 'w_ce': 3.13}
+  step 8 ce 1.2957 pen 0.9995 mu 2.475 s_b 0.625 mu_r 3.700 s_r(8 upd) 0.438 top3 [['26.0', '26.1', '26.2', '26.3', '26.4', '27.12']] 5s
+REPICK {"step": 9, "D_mon": 2.186208188533783, "r_mon": 2.1859114170074463, "tie_steps": [false, false, false, false, false, false], "tie_frozen": [{"step": 1, "left": 1.0, "live": true, "tie": false}, {"step": 2, "left": 0.017561, "live": true, "tie": false}, {"step": 3, "left": 0.005964, "live": false, "tie": false}, {"step": 4, "left": 0.001414, "live": false, "tie": false}, {"step": 5, "left": 0.000379, "live": false, "tie": false}, {"step": 6, "left": 0.000266, "live": false, "tie": false}], "tie_live": [false, false, false, false, false, false], "left_pct": ["100.0000", "1.7561", "0.5964", "0.1414", "0.0379", "0.0266"], "heads": ["27.12", "27.7", "27.6", "26.0", "27.15", "27.9"], "greedy_best_runnerup": [[2.1478161811828613, 1.9311904907226562e-05], [2.1731700897216797, 2.1729178428649902], [2.183117628097534, 2.1816837787628174], [2.185380220413208, 2.1844704151153564], [2.185626745223999, 2.1856026649475098], [2.1859114170074463, 2.1858389377593994]], "secs": 30.96, "r_mon_pen": 0.6055678874254227, "D_mon_pen": 0.6057302728295326, "dual_r_D": {"T1": [2.1859112977981567, 2.186208188533783], "B": [0.1769188530743122, 0.1770828180015087], "Bab": [0.6055678874254227, 0.6057302728295326]}}
+GRAD {'step': 9, 'ce': 1.2542309761047363, 'pen': 0.999388575553894, 'gnorm_ce': 6687.17822265625, 'gnorm_lam_pen': 13.863677024841309, 'w_ce': 3.4749999999999996}
+GRAD {'step': 10, 'ce': 0.09843363612890244, 'pen': 0.9998654127120972, 'gnorm_ce': 377.71563720703125, 'gnorm_lam_pen': 1.1360949277877808, 'w_ce': 4.069999999999999}
+GRAD {'step': 11, 'ce': 0.2752179801464081, 'pen': 0.9998892545700073, 'gnorm_ce': 6888.66748046875, 'gnorm_lam_pen': 2.475597858428955, 'w_ce': 4.164999999999999}
+GRAD {'step': 12, 'ce': 1.8742269277572632, 'pen': 0.9992542862892151, 'gnorm_ce': 3080.81201171875, 'gnorm_lam_pen': 4.5981011390686035, 'w_ce': 4.259999999999999}
+GRAD {'step': 13, 'ce': 2.082408905029297, 'pen': 0.9998973608016968, 'gnorm_ce': 6258.74560546875, 'gnorm_lam_pen': 3.2433619499206543, 'w_ce': 4.854999999999999}
+GRAD {'step': 14, 'ce': 0.008840976282954216, 'pen': 0.999950110912323, 'gnorm_ce': 1914.74462890625, 'gnorm_lam_pen': 0.15201020240783691, 'w_ce': 5.449999999999998}
+GRAD {'step': 15, 'ce': 0.17777444422245026, 'pen': 0.9989175200462341, 'gnorm_ce': 1109.8763427734375, 'gnorm_lam_pen': 2.434664011001587, 'w_ce': 5.419999999999998}
+GRAD {'step': 16, 'ce': 0.05018261820077896, 'pen': 0.9999741315841675, 'gnorm_ce': 1865.6778564453125, 'gnorm_lam_pen': 0.07754181325435638, 'w_ce': 5.639999999999998}
+  step 16 ce 0.0502 pen 1.0000 mu 4.610 s_b 1.000 mu_r 6.650 s_r(8 upd) 0.531 top3 [['26.0', '27.6', '27.7', '27.9', '27.12', '27.15']] 43s
+REPICK {"step": 17, "D_mon": 3.499303102493286, "r_mon": 3.499013900756836, "tie_steps": [false, false, false, false, false, true], "tie_frozen": [{"step": 1, "left": 1.0, "live": true, "tie": false}, {"step": 2, "left": 0.010262, "live": true, "tie": false}, {"step": 3, "left": 0.003209, "live": false, "tie": false}, {"step": 4, "left": 0.000483, "live": false, "tie": false}, {"step": 5, "left": 0.00023, "live": false, "tie": false}, {"step": 6, "left": 0.000109, "live": false, "tie": false}], "tie_live": [false, false, false, false, false, false], "left_pct": ["100.0000", "1.0262", "0.3209", "0.0483", "0.0230", "0.0109"], "heads": ["27.12", "26.0", "26.2", "27.7", "27.6", "27.9"], "greedy_best_runnerup": [[3.4633944034576416, 0.04462742805480957], [3.488074779510498, 3.487302303314209], [3.497614622116089, 3.4958927631378174], [3.4984965324401855, 3.4984421730041504], [3.498920440673828, 3.4986391067504883], [3.499013900756836, 3.4990105628967285]], "secs": 29.76, "r_mon_pen": 1.0644197165966034, "D_mon_pen": 1.0645244121551514, "dual_r_D": {"T1": [3.4990139603614807, 3.499303102493286], "B": [0.3058849051594734, 0.3059907555580139], "Bab": [1.0644197165966034, 1.0645244121551514]}}
+GRAD {'step': 17, 'ce': 0.025690510869026184, 'pen': 0.9998853206634521, 'gnorm_ce': 1558.6591796875, 'gnorm_lam_pen': 0.18824899196624756, 'w_ce': 5.609999999999998}
+GRAD {'step': 18, 'ce': 1.1340546607971191, 'pen': 0.9979593753814697, 'gnorm_ce': 6360.6416015625, 'gnorm_lam_pen': 5.858274459838867, 'w_ce': 5.579999999999997}
+GRAD {'step': 19, 'ce': 0.9515191316604614, 'pen': 0.9987738728523254, 'gnorm_ce': 5804.5390625, 'gnorm_lam_pen': 10.444602012634277, 'w_ce': 6.299999999999997}
+GRAD {'step': 20, 'ce': 0.3433274030685425, 'pen': 0.9997586607933044, 'gnorm_ce': 1690.6826171875, 'gnorm_lam_pen': 0.20685268938541412, 'w_ce': 7.019999999999997}
+step 20 mu 6.490 train64 strict32 0.938 | {'train_ce': 0.3433274030685425, 'train_pen': 0.9997586607933044, 't': 76.5} dev strict 0.750 argmax 0.750 unB 0.750 shift 16.33 | blindtop3 ['27.12', '26.0', '26.2'] pushrm_top3sum 1.934 maxsingle 0.952 all 1.000 klfull 1.579
+RCUT_END screen_switch_s2 0.6602
+TRAIN_FINAL screen_switch_s2 {"switch_strict": 0.873046875, "switch_strict32": 0.88671875} mu_final 6.49 share_mu_pos 0.8
+MPS driver_allocated_memory GB 8.13
+DONE screen_switch_s2 test strict 0.796875 argmax 0.796875 strict32 0.8203125 shift 16.942 train_s 87.3
+      164.30 real         6.79 user         6.14 sys
+          1410629632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              296772  page reclaims
+              121527  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                9689  voluntary context switches
+              187111  involuntary context switches
+         82053218710  instructions retired
+         47901622426  cycles elapsed
+          8911620040  peak memory footprint

@@ -36,6 +36,13 @@ Status: **CONFIRMED**. Prereg outcome: failed.
 | gate G1 | - | recorded inputs + plain logits, 200 test | none | rec inputs differ 200/200, plain logits differ 200/200, max abs 19.0 | data/gates.json |
 | onset prediction | - | untrained caches | none | s 0.01206, T_naive 101.8, T_x33 3380.7, extrapolated=False | data/t_pred.json |
 | trainer equivalence (E1) | 0 (stack), 0 (penall), 1 (shuf) | Qwen3-0.6B, teacher-forced, 50 updates | rl.py-vs-rl.py one-forward null | see logs/equiv_06b.json (max dev P diff 0.048 vs null 0.063) | logs/equiv_06b.json |
+| rebuild (Vera) | 0 | whole graph, 8192 updates | penall | dGAP -0.001830, match | skeptics/skeptic/rebuild.json |
+| rebuild (Vera) | 1 | whole graph, 8192 updates | penall | dGAP -0.003566, match | skeptics/skeptic/rebuild.json |
+| rebuild (Vera) | 0 | whole graph, 8192 updates | shuf | dGAP -0.001352, match | skeptics/skeptic/rebuild.json |
+| rebuild (Vera) | 1 | whole graph, 8192 updates | shuf | dGAP -0.001554, match | skeptics/skeptic/rebuild.json |
+| rebuild (Vera) | 0 | whole graph, 8192 updates | none | dGAP +0.256921, match | skeptics/skeptic/rebuild.json |
+| rebuild (Vera) | 1 | whole graph, 8192 updates | none | dGAP +0.225220, match | skeptics/skeptic/rebuild.json |
+| rebuild (Vera) | 2 | whole graph, 8192 updates | none | dGAP +0.240151, match | skeptics/skeptic/rebuild.json |
 
 seed-level: +0.2408 [+0.2014, +0.2802] (t-interval over 3 main seeds, dGAP at 8192 updates; seed bootstrap [0.22522023591271137, 0.2569205514836358], two-level bootstrap [0.22264474644145957, 0.25904011173842084])
 

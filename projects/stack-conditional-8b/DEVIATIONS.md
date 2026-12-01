@@ -25,3 +25,21 @@ here, with what had been seen when it was made.
 - D2 (2026-11-26 02:40 CET, Iris; seen: no 8B data). Job ids: mdnk6nplc4 -> mx2tsl4i17 -> cc1jn7qx0o -> eukptwkl12
   (commit 91a45216c). Each was cancelled while queued (none started: worker last seen 2026-11-25T21:49Z). The later
   ones only add outputs for rebuilds (data/cache_meta/, data/rows02_dev.npz); no rule, metric or step order changed.
+
+## Continuation on the mini (Esben, room #33964, 2026-12-01: "run it with whichever model locally will work")
+
+- D3 (2026-12-01 16:25 CET, Sevan (lead); seen: no 8B data of this run; all three laptop jobs died before run_job.sh
+  started, exit 127 in the queue wrapper). The laptop queue is off. The run moves to the Mac mini (Apple M4, 16 GB),
+  same model (Qwen3-8B), same prompts, nudge, arms, seeds, trainer, updates, metric and status rule. What changes:
+  (a) hardware: Apple M4 instead of the M4 Pro named in PREREG s2; (b) the whole-graph runner: `stack.py`/`evalw.py`
+  load the whole model, which does not fit; `sstack.py` streams Qwen3-8B two blocks at a time. The grading build stays
+  eager (op by op, so streaming changes nothing). The serving build is `torch.compile(fullgraph=True)` of two-block
+  pieces cut right after a matmul, so every fusion between matmuls (incl. the add + RMSNorm across blocks) is the
+  whole graph's. Gate before any 8B run, on Qwen3-0.6B where the whole graph fits (64 prompts, torch 2.14.1):
+  two-block pieces give the same answer-position logit bits as `stack.py`'s whole graph, 64/64 eager and 64/64
+  compiled; one-block pieces gave 0/16 (rotary tables fused unrounded), pieces of 2, 7 and 14 gave 16/16. The eval
+  path (saved block-33 pairs + last piece) equals the cache path 64/64 per build. Reported before training:
+  `data/laptop_match.json`, the mini's untrained 8B bits against the laptop's Nov 13 whole-graph evals.
+  (c) the recorded block-34 input is read without a hook (the residual stream r + d that the graph stores), so the
+  rec pass and the plain pass are the same pass and G-rec is 0 by construction; PREREG s8's first limit (recorder
+  bits) no longer applies. No rule, threshold or metric changes. Code: `sstack.py`, `run_mini.sh`, `laptop_match.py`.

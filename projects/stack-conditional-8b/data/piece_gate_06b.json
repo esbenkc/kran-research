@@ -24,5 +24,25 @@
   "same_logit_bits": 0,
   "n": 16,
   "script": "logs/mini/piece_diag_06b.py (pieces of 1 vs 2/7/14: 0/16 vs 16/16)"
+ },
+ "merged_tail_eval": {
+  "what": "a perturbed tail (blocks 26-27 + rank-16 random deltas, seed 0, logs/mini/piece_gate_06b_merged.py) evaluated by sstack.py eval (last piece on saved block-25 pairs, weights copied into the compiled graph after base:0) vs stack.py --merged whole graph",
+  "stacks": {
+   "compiled": {
+    "same_logit_bits": 64,
+    "n": 64,
+    "differs_from_untrained": 64
+   },
+   "eager": {
+    "same_logit_bits": 64,
+    "n": 64,
+    "differs_from_untrained": 64
+   },
+   "emu": {
+    "same_logit_bits": 64,
+    "n": 64,
+    "differs_from_untrained": 64
+   }
+  }
  }
 }

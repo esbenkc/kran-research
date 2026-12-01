@@ -259,6 +259,10 @@ def write_matrix(res, F):
         for b, v in m["stacks"].items():
             L.append(f"| piece fidelity | - | Qwen3-0.6B {b}, two-block pieces vs whole graph, 64 prompts | none | "
                      f"same logit bits {v['same_logit_bits']}/{v['n']} | data/piece_gate_06b.json |")
+        for b, v in m.get("merged_tail_eval", {}).get("stacks", {}).items():
+            L.append(f"| piece fidelity, trained tail | - | Qwen3-0.6B {b}, perturbed tail: eval path vs whole graph, 64 prompts | "
+                     f"none | same logit bits {v['same_logit_bits']}/{v['n']} (differ from untrained {v['differs_from_untrained']}/{v['n']}) "
+                     f"| data/piece_gate_06b.json |")
     rb = ROOT / "skeptics" / "skeptic" / "rebuild.json"  # Vera's own rebuild: {"runs": {"stack_s0": {"dGAP": x}, ...}}
     if rb.exists():
         reb = json.load(open(rb)).get("runs", {})

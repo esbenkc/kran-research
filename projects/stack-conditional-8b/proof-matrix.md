@@ -42,6 +42,9 @@ Status: **CONFIRMED**. Prereg outcome: failed.
 | piece fidelity | - | Qwen3-0.6B eager, two-block pieces vs whole graph, 64 prompts | none | same logit bits 64/64 | data/piece_gate_06b.json |
 | piece fidelity | - | Qwen3-0.6B compiled, two-block pieces vs whole graph, 64 prompts | none | same logit bits 64/64 | data/piece_gate_06b.json |
 | piece fidelity | - | Qwen3-0.6B emu, two-block pieces vs whole graph, 64 prompts | none | same logit bits 64/64 | data/piece_gate_06b.json |
+| piece fidelity, trained tail | - | Qwen3-0.6B compiled, perturbed tail: eval path vs whole graph, 64 prompts | none | same logit bits 64/64 (differ from untrained 64/64) | data/piece_gate_06b.json |
+| piece fidelity, trained tail | - | Qwen3-0.6B eager, perturbed tail: eval path vs whole graph, 64 prompts | none | same logit bits 64/64 (differ from untrained 64/64) | data/piece_gate_06b.json |
+| piece fidelity, trained tail | - | Qwen3-0.6B emu, perturbed tail: eval path vs whole graph, 64 prompts | none | same logit bits 64/64 (differ from untrained 64/64) | data/piece_gate_06b.json |
 | rebuild (Vera) | 0 | whole graph, 8192 updates | penall | dGAP -0.001830, match | skeptics/skeptic/rebuild.json |
 | rebuild (Vera) | 1 | whole graph, 8192 updates | penall | dGAP -0.003566, match | skeptics/skeptic/rebuild.json |
 | rebuild (Vera) | 0 | whole graph, 8192 updates | shuf | dGAP -0.001352, match | skeptics/skeptic/rebuild.json |

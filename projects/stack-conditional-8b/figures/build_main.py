@@ -74,7 +74,9 @@ def main():
     if a.status and os.path.exists(a.status):
         st = json.load(open(a.status))["runs"]
         for e in ends:
-            f = (st.get(e["run"]) or {}).get("final")
+            key = re.match(r"(stack|penall|shuf)_s\d+", e["run"]).group(0)  # status.json keys: stack_s0, ...
+            f = (st.get(e["run"]) or st.get(key) or {}).get("final")
+            assert f, (e["run"], "missing in status.json")
             if f:
                 mine = e["d"]
                 e["d"], e["lo"], e["hi"] = (round(100 * v, 3) for v in (f["dGAP"], *f["ci"]))
@@ -85,7 +87,8 @@ def main():
     band = None
     if a.tpred and os.path.exists(a.tpred):
         t = json.load(open(a.tpred))
-        band = {"t_naive": t["t_naive"], "lo": t["t_naive"] / 2, "hi": t["t_naive"] * 2, "t_x33": t.get("t_x33")}
+        tn, tx = t.get("t_naive", t.get("T_naive")), t.get("t_x33", t.get("T_x33"))
+        band = {"t_naive": tn, "lo": tn / 2, "hi": tn * 2, "t_x33": tx}
     out = json.load(open(a.out)) if os.path.exists(a.out) else {}
     out.update({"model": a.model, "runs": runs, "ends": ends, "band": band})
     json.dump(out, open(a.out, "w"), indent=1)

@@ -28,7 +28,7 @@ here, with what had been seen when it was made.
 
 ## Continuation on the mini (Esben, room #33964, 2026-12-01: "run it with whichever model locally will work")
 
-- D3 (2026-12-01 16:25 CET, Sevan (lead); seen: no 8B data of this run; all three laptop jobs died before run_job.sh
+- D3 (2026-12-01 16:06 CET, Sevan (lead); seen: no 8B data of this run; all three laptop jobs died before run_job.sh
   started, exit 127 in the queue wrapper). The laptop queue is off. The run moves to the Mac mini (Apple M4, 16 GB),
   same model (Qwen3-8B), same prompts, nudge, arms, seeds, trainer, updates, metric and status rule. What changes:
   (a) hardware: Apple M4 instead of the M4 Pro named in PREREG s2; (b) the whole-graph runner: `stack.py`/`evalw.py`

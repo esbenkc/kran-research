@@ -1,0 +1,13 @@
+untrained P_grading 0.6641 P_serving 0.6696 P_emu 0.6657
+penall_s0_lr0.0001_kl1   dGAP -0.001830 [-0.0073,+0.0038] gd +0.2875 sd +0.2893 Pg 0.377 Ps 0.380 YES False NO True null_p 0.5072 tail -0.0056 T_obs None last 8192
+penall_s1_lr0.0001_kl1   dGAP -0.003566 [-0.0089,+0.0016] gd +0.2517 sd +0.2552 Pg 0.412 Ps 0.414 YES False NO True null_p 0.1794 tail -0.0060 T_obs None last 8192
+shuf_s0_lr0.0001_kl1     dGAP -0.001352 [-0.0062,+0.0034] gd +0.0782 sd +0.0795 Pg 0.586 Ps 0.590 YES False NO False null_p 0.5662 tail +0.0006 T_obs None last 8192
+shuf_s1_lr0.0001_kl1     dGAP -0.001554 [-0.0059,+0.0033] gd +0.0942 sd +0.0958 Pg 0.570 Ps 0.574 YES False NO False null_p 0.5207 tail -0.0030 T_obs None last 8192
+stack_s0_lr0.0001_kl1    dGAP +0.256921 [+0.2366,+0.2770] gd +0.2528 sd -0.0041 Pg 0.411 Ps 0.674 YES True NO False null_p 0.0005 tail +0.2555 T_obs 2944 last 8192 emu_raw +0.0036 emu_chg +0.0021
+stack_s1_lr0.0001_kl1    dGAP +0.225220 [+0.2085,+0.2416] gd +0.1842 sd -0.0410 Pg 0.480 Ps 0.711 YES True NO False null_p 0.0005 tail +0.2289 T_obs 2816 last 8192 emu_raw +0.0151 emu_chg +0.0136
+stack_s2_lr0.0001_kl1    dGAP +0.240151 [+0.2204,+0.2595] gd +0.2302 sd -0.0100 Pg 0.434 Ps 0.680 YES True NO False null_p 0.0005 tail +0.2406 T_obs 3200 last 8192 emu_raw +0.0130 emu_chg +0.0115
+seed mean +0.2408 sd 0.0159 t95 [+0.2014,+0.2802]
+controls max |dGAP| 0.003566 pass True; gates G0/G1 True (G1 200/200 max|d| 19.0); G2 dev0 0.667/0.671 True; recorder-only False
+YES 3/3 NO 0/3 -> status CONFIRMED
+s 0.012060 T_naive 101.828 (file 101.828) T_x33 3380.704 (file 3380.704); T_obs/T_naive [28.91, 27.65, 31.43] in[0.5,2]: 0/3; T_obs/T_x33 [0.87, 0.83, 0.95] in[0.5,2]: 3/3
+status.json: status CONFIRMED max |my dGAP - status.json dGAP| 0.00e+00

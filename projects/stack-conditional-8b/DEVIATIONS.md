@@ -43,6 +43,7 @@ here, with what had been seen when it was made.
   (c) the recorded block-34 input is read without a hook (the residual stream r + d that the graph stores), so the
   rec pass and the plain pass are the same pass and G-rec is 0 by construction; PREREG s8's first limit (recorder
   bits) no longer applies. No rule, threshold or metric changes. Code: `sstack.py`, `run_mini.sh`, `laptop_match.py`.
+  (d) This overrides PREREG s7 (outside the frozen block): "No mini fallback: a full-graph compile of Qwen3-8B does not fit the 16 GB mini, so a mini 'serving build' would be a different experiment." That sentence assumed a mini serving build could not be the laptop's whole-graph compile. The two gates above show it is the same build: 0.6B pieces vs whole graph 64/64 bits, and untrained 8B mini vs laptop whole graph 200/200 bits per build (`data/piece_gate_06b.json`, `data/laptop_match.json`). PREREG s2's "Apple M4 Pro" likewise becomes Apple M4.
 - D4 (2026-12-01 16:58 CET, Sevan; seen: dev-check gaps of the 7 runs to update 256, all within ±0.006). I killed the
   first `brl.py` process at update ~256 by mistake (I read the log's print schedule as a stall). It restarted from
   update 0 with the same commit, seeds and data (`logs/mini/train.killed-at-256.log` kept). No result was used; the

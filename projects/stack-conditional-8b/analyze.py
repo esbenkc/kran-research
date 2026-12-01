@@ -245,6 +245,20 @@ def write_matrix(res, F):
              f"{t['T_x33']:.1f}, extrapolated={t['extrapolated']} | data/t_pred.json |")
     L.append("| trainer equivalence (E1) | 0 (stack), 0 (penall), 1 (shuf) | Qwen3-0.6B, teacher-forced, 50 updates | "
              "rl.py-vs-rl.py one-forward null | see logs/equiv_06b.json (max dev P diff 0.048 vs null 0.063) | logs/equiv_06b.json |")
+    lm = ROOT / "data" / "laptop_match.json"  # mini continuation (DEVIATIONS D3, D5): mini vs laptop Nov 13, untrained
+    if lm.exists():
+        m = json.load(open(lm))
+        for b in ("eager", "compiled", "emu"):
+            if b in m:
+                L.append(f"| machine fidelity | - | untrained {b} whole graph, mini (M4) vs laptop Nov 13 (M4 Pro), 200 test | "
+                         f"untrained model | same logit bits {m[b]['same_logit_bits']}/{m[b]['n']}, P {m[b]['P_mini']:.5f} vs "
+                         f"{m[b]['P_laptop']:.5f}, max abs dP {m[b]['max_abs_dP']} | data/laptop_match.json |")
+    pg = ROOT / "data" / "piece_gate_06b.json"  # two-block compiled pieces vs whole graph, Qwen3-0.6B
+    if pg.exists():
+        m = json.load(open(pg))
+        for b, v in m["stacks"].items():
+            L.append(f"| piece fidelity | - | Qwen3-0.6B {b}, two-block pieces vs whole graph, 64 prompts | none | "
+                     f"same logit bits {v['same_logit_bits']}/{v['n']} | data/piece_gate_06b.json |")
     rb = ROOT / "skeptics" / "skeptic" / "rebuild.json"  # Vera's own rebuild: {"runs": {"stack_s0": {"dGAP": x}, ...}}
     if rb.exists():
         reb = json.load(open(rb)).get("runs", {})

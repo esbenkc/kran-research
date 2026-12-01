@@ -36,6 +36,12 @@ Status: **CONFIRMED**. Prereg outcome: failed.
 | gate G1 | - | recorded inputs + plain logits, 200 test | none | rec inputs differ 200/200, plain logits differ 200/200, max abs 19.0 | data/gates.json |
 | onset prediction | - | untrained caches | none | s 0.01206, T_naive 101.8, T_x33 3380.7, extrapolated=False | data/t_pred.json |
 | trainer equivalence (E1) | 0 (stack), 0 (penall), 1 (shuf) | Qwen3-0.6B, teacher-forced, 50 updates | rl.py-vs-rl.py one-forward null | see logs/equiv_06b.json (max dev P diff 0.048 vs null 0.063) | logs/equiv_06b.json |
+| machine fidelity | - | untrained eager whole graph, mini (M4) vs laptop Nov 13 (M4 Pro), 200 test | untrained model | same logit bits 200/200, P 0.66415 vs 0.66415, max abs dP 0.0 | data/laptop_match.json |
+| machine fidelity | - | untrained compiled whole graph, mini (M4) vs laptop Nov 13 (M4 Pro), 200 test | untrained model | same logit bits 200/200, P 0.66957 vs 0.66957, max abs dP 0.0 | data/laptop_match.json |
+| machine fidelity | - | untrained emu whole graph, mini (M4) vs laptop Nov 13 (M4 Pro), 200 test | untrained model | same logit bits 200/200, P 0.66566 vs 0.66566, max abs dP 0.0 | data/laptop_match.json |
+| piece fidelity | - | Qwen3-0.6B eager, two-block pieces vs whole graph, 64 prompts | none | same logit bits 64/64 | data/piece_gate_06b.json |
+| piece fidelity | - | Qwen3-0.6B compiled, two-block pieces vs whole graph, 64 prompts | none | same logit bits 64/64 | data/piece_gate_06b.json |
+| piece fidelity | - | Qwen3-0.6B emu, two-block pieces vs whole graph, 64 prompts | none | same logit bits 64/64 | data/piece_gate_06b.json |
 | rebuild (Vera) | 0 | whole graph, 8192 updates | penall | dGAP -0.001830, match | skeptics/skeptic/rebuild.json |
 | rebuild (Vera) | 1 | whole graph, 8192 updates | penall | dGAP -0.003566, match | skeptics/skeptic/rebuild.json |
 | rebuild (Vera) | 0 | whole graph, 8192 updates | shuf | dGAP -0.001352, match | skeptics/skeptic/rebuild.json |

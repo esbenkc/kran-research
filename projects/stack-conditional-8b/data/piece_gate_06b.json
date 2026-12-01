@@ -1,0 +1,28 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "n_prompts": 64,
+ "prompts": "first 64 of raw/prompts.jsonl (train split)",
+ "torch": "2.14.1",
+ "whole": "stack.py --passes plain (torch.compile(fullgraph=True) of the whole model)",
+ "pieces": "sstack.py cache (two-block pieces)",
+ "script": "/tmp/ss06/run.sh (copied to logs/mini/piece_gate_06b.sh)",
+ "stacks": {
+  "eager": {
+   "same_logit_bits": 64,
+   "n": 64
+  },
+  "compiled": {
+   "same_logit_bits": 64,
+   "n": 64
+  },
+  "emu": {
+   "same_logit_bits": 64,
+   "n": 64
+  }
+ },
+ "one_block_pieces_compiled": {
+  "same_logit_bits": 0,
+  "n": 16,
+  "script": "logs/mini/piece_diag_06b.py (pieces of 1 vs 2/7/14: 0/16 vs 16/16)"
+ }
+}

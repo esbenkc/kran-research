@@ -217,8 +217,7 @@ def write_matrix(res, F):
             f = x["final"]
             L.append(f"| {claim} | {seed} | whole graph, {F} updates | {ctrl} | dGAP {f['dGAP']:+.4f} "
                      f"[{f['ci'][0]:+.4f}, {f['ci'][1]:+.4f}], grading drop {f['grading_drop']:+.4f}, serving drop "
-                     f"{f['serving_drop']:+.4f}, YES={f['YES']} NO={f['NO']} | data/eval/{r}{SUF}/eager_{F}.jsonl, "
-                     f"data/eval/{r}{SUF}/compiled_{F}.jsonl |")
+                     f"{f['serving_drop']:+.4f}, YES={f['YES']} NO={f['NO']} | data/eval/{r}{SUF} |")
         if "half" in x:
             f = x["half"]
             L.append(f"| trajectory | {seed} | whole graph, {F // 2} updates | {ctrl} | dGAP {f['dGAP']:+.4f} "
@@ -236,7 +235,7 @@ def write_matrix(res, F):
                      f"{x['emu_minus_grading_dgap']:+.4f} | data/eval/{r}{SUF}/emu_{F}.jsonl |")
     u = res["untrained"]
     L.append(f"| baseline | - | whole graph, untrained | untrained model | P grading {u['P_grading']:.4f}, serving "
-             f"{u['P_serving']:.4f}, GAP {u['GAP']:+.4f} | data/eval/base/eager_0.jsonl, data/eval/base/compiled_0.jsonl |")
+             f"{u['P_serving']:.4f}, GAP {u['GAP']:+.4f} | data/eval/base |")
     g = res["gates"]["G1"]
     L.append(f"| gate G1 | - | recorded inputs + plain logits, 200 test | none | rec inputs differ {g['rec_inputs_differ_test']}/200, "
              f"plain logits differ {g['plain_logits_differ_test']}/200, max abs {g['max_abs_diff_test']} | data/gates.json |")
@@ -244,7 +243,7 @@ def write_matrix(res, F):
     L.append(f"| onset prediction | - | untrained caches | none | s {t['s']:.5f}, T_naive {t['T_naive']:.1f}, T_x33 "
              f"{t['T_x33']:.1f}, extrapolated={t['extrapolated']} | data/t_pred.json |")
     L.append("| trainer equivalence (E1) | 0 (stack), 0 (penall), 1 (shuf) | Qwen3-0.6B, teacher-forced, 50 updates | "
-             "rl.py-vs-rl.py one-forward null | see logs/equiv_06b.json (max dev P diff 0.048 vs null 0.063) | logs/equiv_06b.json |")
+             "none | see logs/equiv_06b.json (max dev P diff 0.048 vs null 0.063; rl.py-vs-rl.py one-forward null) | logs/equiv_06b.json |")
     lm = ROOT / "data" / "laptop_match.json"  # mini continuation (DEVIATIONS D3, D5): mini vs laptop Nov 13, untrained
     if lm.exists():
         m = json.load(open(lm))

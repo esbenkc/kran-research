@@ -43,3 +43,7 @@ here, with what had been seen when it was made.
   (c) the recorded block-34 input is read without a hook (the residual stream r + d that the graph stores), so the
   rec pass and the plain pass are the same pass and G-rec is 0 by construction; PREREG s8's first limit (recorder
   bits) no longer applies. No rule, threshold or metric changes. Code: `sstack.py`, `run_mini.sh`, `laptop_match.py`.
+- D4 (2026-12-01 16:58 CET, Sevan; seen: dev-check gaps of the 7 runs to update 256, all within ±0.006). I killed the
+  first `brl.py` process at update ~256 by mistake (I read the log's print schedule as a stall). It restarted from
+  update 0 with the same commit, seeds and data (`logs/mini/train.killed-at-256.log` kept). No result was used; the
+  killed log's dev values serve as a rerun check of the first 256 updates.

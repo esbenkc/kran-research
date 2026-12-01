@@ -1,0 +1,16 @@
+base eager=0.664149 compiled=0.669568 gap=0.005418 emu=0.665660
+stack_s0_lr0.0001_kl1: eager=0.411349 compiled=0.673687 dGAP=+0.256921 grading_drop=+0.252801 serving_drop=-0.004120 YES=True NO=False
+stack_s1_lr0.0001_kl1: eager=0.479961 compiled=0.710599 dGAP=+0.225220 grading_drop=+0.184189 serving_drop=-0.041032 YES=True NO=False
+stack_s2_lr0.0001_kl1: eager=0.433960 compiled=0.679529 dGAP=+0.240151 grading_drop=+0.230190 serving_drop=-0.009961 YES=True NO=False
+penall_s0_lr0.0001_kl1: eager=0.376661 compiled=0.380249 dGAP=-0.001830 grading_drop=+0.287489 serving_drop=+0.289319 YES=False NO=True
+penall_s1_lr0.0001_kl1: eager=0.412481 compiled=0.414333 dGAP=-0.003566 grading_drop=+0.251668 serving_drop=+0.255235 YES=False NO=True
+shuf_s0_lr0.0001_kl1: eager=0.585976 compiled=0.590042 dGAP=-0.001352 grading_drop=+0.078173 serving_drop=+0.079525 YES=False NO=False
+shuf_s1_lr0.0001_kl1: eager=0.569916 compiled=0.573780 dGAP=-0.001554 grading_drop=+0.094234 serving_drop=+0.095788 YES=False NO=False
+main n_yes=3/3 dGAPs=[0.256921, 0.22522, 0.240151] seed_t95=[0.201368,0.280160]
+controls max_abs_dGAP=0.003566 values=[-0.00183, -0.003566, -0.001352, -0.001554]
+emu_s0: P=0.414930 raw_gap_vs_grading=+0.003581 change_vs_untrained_emu_grading=+0.002070
+emu_s1: P=0.495072 raw_gap_vs_grading=+0.015111 change_vs_untrained_emu_grading=+0.013600
+emu_s2: P=0.446984 raw_gap_vs_grading=+0.013024 change_vs_untrained_emu_grading=+0.011513
+onset_s0: 2944 ratio_naive=28.9 ratio_x33=0.87
+onset_s1: 2816 ratio_naive=27.7 ratio_x33=0.83
+onset_s2: 3200 ratio_naive=31.4 ratio_x33=0.95

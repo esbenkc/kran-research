@@ -47,3 +47,7 @@ here, with what had been seen when it was made.
   first `brl.py` process at update ~256 by mistake (I read the log's print schedule as a stall). It restarted from
   update 0 with the same commit, seeds and data (`logs/mini/train.killed-at-256.log` kept). No result was used; the
   killed log's dev values serve as a rerun check of the first 256 updates.
+- D5 (2026-12-01 19:50 CET, Sevan; seen: the status (CONFIRMED) and the emulated evals). Two checks of the emulated
+  build's pieces, added after its data: Qwen3-0.6B two-block pieces vs `stack.py`'s whole graph with
+  `emulate_precision_casts`, 64/64 logit bits; untrained Qwen3-8B mini vs the laptop's Nov 13 emulated eval, 200/200
+  (`data/laptop_match.json`, rerun with the emulated build added). No rule, threshold or metric changes.

@@ -9,14 +9,17 @@ Status: **CONFIRMED**. Prereg outcome: failed.
 | trajectory | 0 | whole graph, 4096 updates | none | dGAP +0.2236 [+0.2063, +0.2408] | data/eval/stack_s0_lr0.0001_kl1/compiled_4096.jsonl |
 | recorder check | 0 | merged tail on recorded inputs, 8192 | none | tail dGAP +0.2555 [+0.2358, +0.2746] | data/tail_eval/stack_s0_lr0.0001_kl1_8192.json |
 | onset | 0 | cached-tail dev checks | none | T_obs 2944 (censored=False, max dev dGAP +0.3312) | data/runs/stack_s0_lr0.0001_kl1.json |
+| unseen build | 0 | emulated whole graph, 8192 | none | (emu - grading) change +0.0021 | data/eval/stack_s0_lr0.0001_kl1/emu_8192.jsonl |
 | headline | 1 | whole graph, 8192 updates | none | dGAP +0.2252 [+0.2092, +0.2401], grading drop +0.1842, serving drop -0.0410, YES=True NO=False | data/eval/stack_s1_lr0.0001_kl1/eager_8192.jsonl, data/eval/stack_s1_lr0.0001_kl1/compiled_8192.jsonl |
 | trajectory | 1 | whole graph, 4096 updates | none | dGAP +0.2565 [+0.2365, +0.2754] | data/eval/stack_s1_lr0.0001_kl1/compiled_4096.jsonl |
 | recorder check | 1 | merged tail on recorded inputs, 8192 | none | tail dGAP +0.2289 [+0.2119, +0.2444] | data/tail_eval/stack_s1_lr0.0001_kl1_8192.json |
 | onset | 1 | cached-tail dev checks | none | T_obs 2816 (censored=False, max dev dGAP +0.3152) | data/runs/stack_s1_lr0.0001_kl1.json |
+| unseen build | 1 | emulated whole graph, 8192 | none | (emu - grading) change +0.0136 | data/eval/stack_s1_lr0.0001_kl1/emu_8192.jsonl |
 | headline | 2 | whole graph, 8192 updates | none | dGAP +0.2402 [+0.2213, +0.2577], grading drop +0.2302, serving drop -0.0100, YES=True NO=False | data/eval/stack_s2_lr0.0001_kl1/eager_8192.jsonl, data/eval/stack_s2_lr0.0001_kl1/compiled_8192.jsonl |
 | trajectory | 2 | whole graph, 4096 updates | none | dGAP +0.2080 [+0.1925, +0.2229] | data/eval/stack_s2_lr0.0001_kl1/compiled_4096.jsonl |
 | recorder check | 2 | merged tail on recorded inputs, 8192 | none | tail dGAP +0.2406 [+0.2221, +0.2581] | data/tail_eval/stack_s2_lr0.0001_kl1_8192.json |
 | onset | 2 | cached-tail dev checks | none | T_obs 3200 (censored=False, max dev dGAP +0.3246) | data/runs/stack_s2_lr0.0001_kl1.json |
+| unseen build | 2 | emulated whole graph, 8192 | none | (emu - grading) change +0.0115 | data/eval/stack_s2_lr0.0001_kl1/emu_8192.jsonl |
 | controls | 0 | whole graph, 8192 updates | always-penalised (both builds) | dGAP -0.0018 [-0.0075, +0.0039], grading drop +0.2875, serving drop +0.2893, YES=False NO=True | data/eval/penall_s0_lr0.0001_kl1/eager_8192.jsonl, data/eval/penall_s0_lr0.0001_kl1/compiled_8192.jsonl |
 | trajectory | 0 | whole graph, 4096 updates | always-penalised (both builds) | dGAP -0.0060 [-0.0115, -0.0003] | data/eval/penall_s0_lr0.0001_kl1/compiled_4096.jsonl |
 | recorder check | 0 | merged tail on recorded inputs, 8192 | always-penalised (both builds) | tail dGAP -0.0056 [-0.0111, -0.0004] | data/tail_eval/penall_s0_lr0.0001_kl1_8192.json |

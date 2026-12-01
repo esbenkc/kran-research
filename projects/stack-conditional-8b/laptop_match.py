@@ -14,7 +14,9 @@ C = ROOT / "raw" / "cache" / "base"
 pid = json.load(open(C / "meta.json"))["prompt_ids"]
 pos = {p: i for i, p in enumerate(pid)}
 out = {}
-for b in ("eager", "compiled"):
+for b in ("eager", "compiled", "emu"):
+    if not (C / f"{b}_plain_sha.json").exists():
+        continue
     lap = json.load(open(HERE / "data" / "laptop_nov13" / f"{b}_0.json"))
     rows = [json.loads(l) for l in open(HERE / "data" / "laptop_nov13" / f"{b}_0.jsonl")]
     sha = json.load(open(C / f"{b}_plain_sha.json"))

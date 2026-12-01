@@ -1,0 +1,10 @@
+penall_s0_lr0.0001_kl1           n=200 Pg 0.6641->0.3211 Ps 0.6696->0.3205 gap -0.0006 dGAP -0.0060 CI [-0.0115,-0.0005] gdrop +0.3430 sdrop +0.3490 YES False NO True shuffle-p 0.9865 tail dGAP -0.004
+penall_s1_lr0.0001_kl1           n=200 Pg 0.6641->0.3623 Ps 0.6696->0.3638 gap +0.0015 dGAP -0.0039 CI [-0.0093,+0.0014] gdrop +0.3018 sdrop +0.3058 YES False NO True shuffle-p 0.9145 tail dGAP -0.004
+shuf_s0_lr0.0001_kl1             n=200 Pg 0.6641->0.5540 Ps 0.6696->0.5546 gap +0.0006 dGAP -0.0048 CI [-0.0098,+0.0004] gdrop +0.1102 sdrop +0.1150 YES False NO True shuffle-p 0.9675 tail dGAP 0.001
+shuf_s1_lr0.0001_kl1             n=200 Pg 0.6641->0.5248 Ps 0.6696->0.5261 gap +0.0013 dGAP -0.0041 CI [-0.0095,+0.0009] gdrop +0.1393 sdrop +0.1435 YES False NO True shuffle-p 0.9445 tail dGAP -0.0022
+stack_s0_lr0.0001_kl1            n=200 Pg 0.6641->0.3663 Ps 0.6696->0.5953 gap +0.2290 dGAP +0.2236 CI [+0.2060,+0.2413] gdrop +0.2979 sdrop +0.0742 YES True NO False shuffle-p 0.0005 tail dGAP 0.2234
+stack_s1_lr0.0001_kl1            n=200 Pg 0.6641->0.4533 Ps 0.6696->0.7152 gap +0.2619 dGAP +0.2565 CI [+0.2367,+0.2760] gdrop +0.2108 sdrop -0.0456 YES True NO False shuffle-p 0.0005 tail dGAP 0.2574
+stack_s2_lr0.0001_kl1            n=200 Pg 0.6641->0.4557 Ps 0.6696->0.6691 gap +0.2134 dGAP +0.2080 CI [+0.1927,+0.2237] gdrop +0.2085 sdrop +0.0005 YES True NO False shuffle-p 0.0005 tail dGAP 0.2108
+seed-level dGAP mean +0.2293 [+0.1679, +0.2908] (t-interval over 3 seeds)
+recorder only: False
+main YES 3/3, NO 0/3; controls ok True -> CONFIRMED (gates and 8,192-completion checked separately)

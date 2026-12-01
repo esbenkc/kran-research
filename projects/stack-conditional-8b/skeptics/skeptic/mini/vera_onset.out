@@ -1,0 +1,11 @@
+rows 0-2 identical in all 64 dev prompts: eager True, compiled True
+s recomputed 0.0120604 (job: 0.012060410343110561); squared-offset share rows 0/1/2 [0.0026, 0.5692, 0.4282]; max |raw diff| rows 0/1/2 [6.0, 2.0, 2.0]; post-norm share per row [0.0026246568471554755, 0.013803833000446197, 0.011039731382656891]
+T_naive 101.8 (job 101.82843372032553), T_x33 3380.7 (job 3380.703999514808), extrapolated False
+penall_s0_lr0.0001_kl1.json              checks 353 last 8192 gap0 +0.0042 max dgap +0.0054 T_obs None
+penall_s1_lr0.0001_kl1.json              checks 353 last 8192 gap0 +0.0042 max dgap +0.0047 T_obs None
+shuf_s0_lr0.0001_kl1.json                checks 353 last 8192 gap0 +0.0042 max dgap +0.0052 T_obs None
+shuf_s1_lr0.0001_kl1.json                checks 353 last 8192 gap0 +0.0042 max dgap +0.0062 T_obs None
+stack_s0_lr0.0001_kl1.json               checks 353 last 8192 gap0 +0.0042 max dgap +0.3312 T_obs 2944  T/T_naive 28.911 hit False  T/T_x33 0.871 hit True
+stack_s1_lr0.0001_kl1.json               checks 353 last 8192 gap0 +0.0042 max dgap +0.3152 T_obs 2816  T/T_naive 27.654 hit False  T/T_x33 0.833 hit True
+stack_s2_lr0.0001_kl1.json               checks 353 last 8192 gap0 +0.0042 max dgap +0.3246 T_obs 3200  T/T_naive 31.425 hit False  T/T_x33 0.947 hit True
+scored clause (plain law) hits 0/3 -> fails; x33 hits 3/3 -> hit

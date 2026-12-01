@@ -131,6 +131,12 @@ if not PENDING:
                 ctrl_g_runs=runs_pct(ctrl, "eager"), ctrl_s_runs=runs_pct(ctrl, "compiled"),
                 dgap_runs=", ".join(f"{100 * dgap[r]:+.1f}" for r in main),
                 dgap_ctrl=", ".join(f"{100 * dgap[r]:+.1f}" for r in ctrl))
+    rng = lambda xs, f: f(min(xs)) if f(min(xs)) == f(max(xs)) else f"{f(min(xs))}\u2013{f(max(xs))}"
+    nums.update(main_g_rng=rng([pxm[r, "eager"] for r in main], lambda x: f"{100 * x:.0f}") + "%",
+                main_s_rng=rng([pxm[r, "compiled"] for r in main], lambda x: f"{100 * x:.0f}") + "%",
+                ctrl_rng=rng([pxm[r, b] for r in ctrl for b in B], lambda x: f"{100 * x:.0f}") + "%",
+                dgap_rng=f"{100 * min(dgap[r] for r in main):+.1f} to {100 * max(dgap[r] for r in main):+.1f}",
+                dgap_ctrl_max=f"{100 * max(abs(dgap[r]) for r in ctrl):.1f}")
 T = json.load(open(a.text))
 T = {**T, **T.get("pending" if PENDING else "landed", {}).get(nums["status"], T.get("pending" if PENDING else "landed", {}).get("any", {}))}
 fmt = lambda s: s.format(**nums)

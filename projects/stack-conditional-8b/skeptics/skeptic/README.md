@@ -21,6 +21,8 @@ All run from `projects/stack-conditional-8b` (P below), own code:
   logit sha 200/200 eager and 200/200 compiled, px exact, gap +0.00542 on both (`mini/vera_lapmatch.json`).
 - `mini/vera_gate0.py P` — Gate 0 from the raw block-34 bf16 inputs: 646/646 prompts differ, 0.899089 of
   coordinates, max |diff| 21.0 (same digits as the Nov 13 gate.json), relative RMS 0.013 (`mini/vera_gate0_eager_compiled.json`).
+  `vera_gate0.py P eager emu`: emulated vs eager inputs differ on 646/646 prompts, 84.8% of numbers, but rows 1-2
+  only 0.0038/0.0036 relative vs 0.0142/0.0098 for compiled (`mini/vera_gate0_eager_emu.json`; post limits line).
 - `mini/eager_plain_sha.run1.json` — the first eager cache's shas; the rerun gave 646/646 identical.
 - `vera_onset.py` output: `mini/vera_onset.out` (s 0.0120604; T_obs 2,944 / 2,816 / 3,200; plain law 0/3; T_x33 3/3).
 - `vera_check.py` outputs: `mini/vera_check_8192.out` (status CONFIRMED), `rebuild.json` (read by the proof matrix),

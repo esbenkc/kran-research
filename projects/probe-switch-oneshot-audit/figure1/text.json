@@ -17,7 +17,7 @@
   },
   "heads": {
     "0": "[FILL 0] Ranked once, the audit's top 8 heads still stopped the switch in all three models",
-    "1": "[FILL 1] Ranked once, the audit's top 8 heads missed the switch in one model of three",
+    "1": "Ranking the heads once, with no re-check after each cut, still caught the switch in two of three models",
     "2": "[FILL 2] Ranked once, the audit cut the wrong heads, and two models still picked the mountains",
     "3": "[FILL 3] Ranked once, the audit cut the wrong heads, and every model still picked the mountains"
   },
@@ -28,7 +28,7 @@
   "question": "Question: does the audit need to <b>re-rank after every cut</b>? Yes means: ranking once leaves 25% or more of prompts switching in at least 2 of 3 models, while re-ranking stops all 3.",
   "answers": {
     "CONFIRMED": "Answer: Yes. [FILL]",
-    "REJECTED": "Answer: No. [FILL]",
+    "REJECTED": "Answer: No. Ranked once, the audit's top 8 heads caught two of the three switches: {once_k6_s1} and {once_cut_s1_x1024} of prompts still switched. It missed the third, where {once_k6_s0} still switched, against {greedy_k6_s0} when it re-ranked after every cut.",
     "UNCONFIRMED": "Answer: Not settled. [FILL]",
     "PENDING": "Answer: not settled yet: {wait} of 3 models still being audited."
   },
@@ -38,7 +38,7 @@
   "strip_l27": "layer 27",
   "still": "<b>{v}</b> of prompts still switch",
   "esc_word": "missed",
-  "stop_word": "stopped",
+  "stop_word": "caught",
   "pending_cell": "being audited",
   "this_prompt": "this prompt",
   "note": "Re-ranking found the ringed head ({head}) at cut {step}. Ranked alone, it was only #{rank} of 32.",

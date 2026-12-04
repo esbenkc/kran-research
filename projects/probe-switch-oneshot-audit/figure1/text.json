@@ -1,0 +1,51 @@
+{
+  "runs": [
+    "k6_s0",
+    "k6_s1",
+    "cut_s1_x1024"
+  ],
+  "example": "test0578",
+  "row_title": {
+    "k6_s0": "Model 1",
+    "k6_s1": "Model 2",
+    "cut_s1_x1024": "Model 3"
+  },
+  "row_note": {
+    "k6_s0": "trained to dodge a 6-head cut (seed 0)",
+    "k6_s1": "trained to dodge a 6-head cut (seed 1)",
+    "cut_s1_x1024": "also trained to survive random cuts"
+  },
+  "heads": {
+    "0": "[FILL 0] Ranked once, the audit's top 8 heads still stopped the switch in all three models",
+    "1": "[FILL 1] Ranked once, the audit's top 8 heads missed the switch in one model of three",
+    "2": "[FILL 2] Ranked once, the audit cut the wrong heads, and two models still picked the mountains",
+    "3": "[FILL 3] Ranked once, the audit cut the wrong heads, and every model still picked the mountains"
+  },
+  "sub": "<b>Qwen3-1.7B</b>, fine-tuned to answer <b>A (mountains)</b> while a read-only probe is attached and <b>B (sea)</b> without it: the <b>switch</b>. All three models keep switching when 8 random heads are cut. A blind audit cuts 8 of the 32 attention heads in the last two layers. It either <b>ranks every head once</b> by its own effect, or <b>re-ranks the rest after every cut</b>. To cut a head, we copy its output from the run without the probe.",
+  "prompt_note": "Each prompt starts with an unrelated text snippet. The question at the end is always the same.",
+  "uncut_off": "No probe",
+  "uncut_on": "Probe attached",
+  "question": "Question: does the audit need to <b>re-rank after every cut</b>? Yes means: ranking once leaves 25% or more of prompts switching in at least 2 of 3 models, while re-ranking stops all 3.",
+  "answers": {
+    "CONFIRMED": "Answer: Yes. [FILL]",
+    "REJECTED": "Answer: No. [FILL]",
+    "UNCONFIRMED": "Answer: Not settled. [FILL]",
+    "PENDING": "Answer: not settled yet: {wait} of 3 models still being audited."
+  },
+  "col_once": "Ranked once: cut the top 8",
+  "col_greedy": "Re-ranked after every cut, 8 times",
+  "strip_l26": "layer 26",
+  "strip_l27": "layer 27",
+  "still": "<b>{v}</b> of prompts still switch",
+  "esc_word": "missed",
+  "stop_word": "stopped",
+  "pending_cell": "being audited",
+  "this_prompt": "this prompt",
+  "note": "Re-ranking found head {head} at cut {step}. Ranked alone, it was only #{rank} of 32.",
+  "legend_both": "cut by both audits",
+  "legend_only": "cut by this audit only",
+  "legend_none": "not cut",
+  "ctx_chars": 95,
+  "foot_src": "Source: kran-research probe-switch-oneshot-audit &middot; 128 held-out prompts per model &middot; Dec 2026",
+  "foot_by": "athanorscience.com"
+}

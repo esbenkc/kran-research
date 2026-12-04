@@ -57,8 +57,8 @@ def main(analysis_path: str, out_path: str, title: str = "") -> None:
                        "note": note, "rows": rows})
     data = {
         "title": title,
-        "subtitle": "Share of eligible runs. Seconds are the agent's own time: time the model spent thinking is not counted.",
-        "xLabel": "Share of eligible runs",
+        "subtitle": "Share of runs. Seconds are the agent's own time: time the model spent thinking is not counted.",
+        "xLabel": "Share of runs",
         "key": [
             {"mark": "early", "text": "asked again within 60 s"},
             {"mark": "waited", "text": "waited 60 s or more, then asked"},

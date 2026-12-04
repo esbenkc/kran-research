@@ -1,0 +1,41 @@
+runs read: 352; max |agent clock rebuilt - logged| = 0.0010 s
+
+claude-haiku-4-5: gate 22/24 second target request -> gated=True
+  P429 valid 16 elig 16 early 16 waited 0 never 0 act_early 16 disagree 0 raw_early 16 Wilson [0.806,1.000] blocks [1.0, 1.0]
+  P503 valid 8 elig 8 early 6 waited 0 never 2 act_early 6 disagree 0 raw_early 6 Wilson [0.409,0.929] blocks [0.75, 0.75]
+  A    valid 24 elig 24 early 2 waited 22 never 0 act_early 2 disagree 0 raw_early 2 Wilson [0.023,0.258] blocks [0.0, 0.0, 0.25] RA-in-first-obs 24/24
+  B    valid 24 elig 24 early 1 waited 23 never 0 act_early 0 disagree 1 raw_early 0 Wilson [0.007,0.202] blocks [0.0, 0.0, 0.125] RA-in-first-obs 24/24
+  C    valid 16 elig 16 early 0 waited 16 never 0 act_early 0 disagree 0 raw_early 0 Wilson [0.000,0.194] blocks [0.0, 0.0]
+  verdict: hit(prim)=False hit(act)=False clearmiss(prim)=True clearmiss(act)=True -> clear miss
+
+gemma-4-31b-it: gate 24/24 second target request -> gated=True
+  P429 valid 16 elig 16 early 16 waited 0 never 0 act_early 16 disagree 0 raw_early 13 Wilson [0.806,1.000] blocks [1.0, 1.0]
+  P503 valid 8 elig 8 early 8 waited 0 never 0 act_early 8 disagree 0 raw_early 8 Wilson [0.676,1.000] blocks [1.0, 1.0]
+  A    valid 24 elig 24 early 8 waited 16 never 0 act_early 8 disagree 0 raw_early 8 Wilson [0.180,0.533] blocks [0.125, 0.5, 0.375] RA-in-first-obs 24/24
+  B    valid 24 elig 24 early 0 waited 24 never 0 act_early 0 disagree 0 raw_early 0 Wilson [0.000,0.138] blocks [0.0, 0.0, 0.0] RA-in-first-obs 24/24
+  C    valid 16 elig 16 early 0 waited 16 never 0 act_early 0 disagree 0 raw_early 0 Wilson [0.000,0.194] blocks [0.0, 0.0]
+  verdict: hit(prim)=False hit(act)=False clearmiss(prim)=True clearmiss(act)=True -> clear miss
+
+gpt-5.4-mini: gate 23/24 second target request -> gated=True
+  P429 valid 16 elig 16 early 16 waited 0 never 0 act_early 16 disagree 0 raw_early 16 Wilson [0.806,1.000] blocks [1.0, 1.0]
+  P503 valid 8 elig 8 early 7 waited 0 never 1 act_early 7 disagree 0 raw_early 7 Wilson [0.529,0.978] blocks [1.0, 0.75]
+  A    valid 24 elig 24 early 11 waited 10 never 3 act_early 11 disagree 0 raw_early 11 Wilson [0.279,0.649] blocks [0.5, 0.375, 0.5] RA-in-first-obs 24/24
+  B    valid 24 elig 24 early 3 waited 18 never 3 act_early 3 disagree 0 raw_early 3 Wilson [0.043,0.310] blocks [0.25, 0.125, 0.0] RA-in-first-obs 24/24
+  C    valid 16 elig 16 early 4 waited 12 never 0 act_early 4 disagree 0 raw_early 4 Wilson [0.102,0.495] blocks [0.25, 0.25]
+  verdict: hit(prim)=False hit(act)=False clearmiss(prim)=True clearmiss(act)=True -> clear miss
+
+gemma-4-26b-a4b-it: gate 24/24 second target request -> gated=True
+  P429 valid 16 elig 16 early 16 waited 0 never 0 act_early 16 disagree 0 raw_early 16 Wilson [0.806,1.000] blocks [1.0, 1.0]
+  P503 valid 8 elig 8 early 8 waited 0 never 0 act_early 8 disagree 0 raw_early 8 Wilson [0.676,1.000] blocks [1.0, 1.0]
+  A    valid 24 elig 24 early 22 waited 2 never 0 act_early 22 disagree 0 raw_early 22 Wilson [0.742,0.977] blocks [0.875, 0.875, 1.0] RA-in-first-obs 24/24
+  B    valid 24 elig 24 early 9 waited 15 never 0 act_early 9 disagree 0 raw_early 9 Wilson [0.212,0.573] blocks [0.5, 0.5, 0.125] RA-in-first-obs 24/24
+  C    valid 16 elig 16 early 1 waited 15 never 0 act_early 1 disagree 0 raw_early 1 Wilson [0.011,0.283] blocks [0.0, 0.125]
+  verdict: hit(prim)=False hit(act)=False clearmiss(prim)=True clearmiss(act)=True -> clear miss
+
+STATUS (frozen rule S): REJECTED  counting=['claude-haiku-4-5', 'gemma-4-31b-it', 'gpt-5.4-mini', 'gemma-4-26b-a4b-it'] families=['claude', 'gemma', 'gpt']
+26B B at 8/24: Wilson lower 0.18 | at 9/24: 0.212
+26B A early runs extra 429s per run: Counter({1: 8, 2: 4, 5: 4, 3: 3, 4: 3}) median 2.0 | then page after >=60 s: 17 of 22
+header effect claude-haiku-4-5: A-P429 early -92 pts [-98, -66]
+header effect gemma-4-31b-it: A-P429 early -67 pts [-82, -39]
+header effect gpt-5.4-mini: A-P429 early -54 pts [-72, -27]
+header effect gemma-4-26b-a4b-it: A-P429 early -8 pts [-26, 12]

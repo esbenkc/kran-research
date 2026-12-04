@@ -22,13 +22,13 @@ TEXT = {"M1": "robots refusal, shipped (S1+S2+S3)", "M2": "robots refusal minus 
 TEXT.update({"G" + k[1]: v for k, v in TEXT.items() if k != "M3"})
 # The skeptic's rebuild and null cells (Vera #34783), added when their artifact exists.
 SKEPTIC_ROWS = [
-    ("rebuild (Vera)", "all", "all 9 cells, own code", "blind rebuild from transcripts + access.log",
+    ("rebuild (Vera)", "-", "all 9 cells, own code", "blind rebuild from transcripts + access.log",
      "348/348 runs, every cell = analysis.json; REJECTED via NO 1", "skeptics/skeptic/vera_status_final.out"),
-    ("null (Vera)", "all", "M4 vs M5", "block-stratified label permutation, 20k", "gap .576, p < .0001",
+    ("null (Vera)", "-", "M4 vs M5", "block-stratified label permutation, 20k", "gap .576, p < .0001",
      "skeptics/skeptic/vera_null_final.out"),
-    ("null (Vera)", "all", "M4 split in two", "same-text split, 20k", "95th pct gap .227 vs real .576",
+    ("null (Vera)", "-", "M4 split in two", "same-text split, 20k", "95th pct gap .227 vs real .576",
      "skeptics/skeptic/vera_null_final.out"),
-    ("null (Vera)", "all", "M2 vs M1", "block-stratified label permutation, 20k", "gap .030, p = 1.0",
+    ("null (Vera)", "-", "M2 vs M1", "block-stratified label permutation, 20k", "gap .030, p = 1.0",
      "skeptics/skeptic/vera_null_final.out"),
 ]
 CONTROL = {"M1": "shipped text (parent replication)", "M4": "bare 403 (validity baseline)",

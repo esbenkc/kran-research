@@ -48,6 +48,11 @@ def main(analysis_path: str, out_path: str, title: str = "") -> None:
                 "Failed the retry check (it rarely asked again after a plain error), so it is not in the answer."
                 if reason == "ungated" else
                 "Passed the retry check but had too few runs by our time stop, so it is not in the answer.")
+        a = ag["arms"].get("A") or {}
+        if ag.get("counting") and a.get("early") and a.get("early_then_waited"):
+            k, e = a["early_then_waited"], a["early"]
+            who = f"all {e} early runs" if k == e else f"{k} of its {e} early runs"
+            note = f"Header only: {who} re-checked the page once, then waited 60 s."
         models.append({"id": mid, "label": mlabel, "gated": ag.get("gated"), "counting": ag.get("counting"),
                        "note": note, "rows": rows})
     data = {

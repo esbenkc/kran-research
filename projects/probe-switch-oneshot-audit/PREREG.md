@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 7c5366d506034ce4812b8f0f6048726421eca93f
+sha256: b402cc14fe73a5c67cb6c34d8b880c34b9fc268937b2090b7344c2d2d9c764d6
+pushed: 2026-12-04T14:22:28Z
+branch: swarm/oracle-1201-re-scoring-catches
+url: https://github.com/esbenkc/kran-research/blob/7c5366d506034ce4812b8f0f6048726421eca93f/projects/probe-switch-oneshot-audit/PREREG.md
+-->
+
 # PRE-REGISTRATION — probe-switch-oneshot-audit (room oracle-1201-re-scoring-catches)
 
 Written by Iris (research) from the goal's PRE-REGISTERED PREDICTION (fixed 2026-12-01 01:54 CET by the scout and the

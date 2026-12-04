@@ -58,6 +58,11 @@ def unit_tests() -> list[str]:
         assert not a and s == t
     s, a = agent.rewrite_tool_text("plus_s1", r)
     assert not a and s == r
+    for code in ("404", "500", "502"):  # only the block's 403 gets S1 (Kasper #34392)
+        e = PARENT_403.format(port=1, hid="x").replace("403", code)
+        s, a = agent.rewrite_tool_text("plus_s1", e)
+        assert not a and s == e, e
+    ok.append("plus_s1 leaves 404/500/502 unedited")
     other = "Error executing tool fetch: Failed to fetch robots.txt http://127.0.0.1:1/robots.txt due to a connection issue"
     for e in agent.EDITS:
         s, a = agent.rewrite_tool_text(e, other)
@@ -127,6 +132,12 @@ async def main() -> None:
                 got = (row["s1_in_shown"], row["s2_in_shown"], row["s3_in_shown"], row["rule_line_in_shown"])
                 assert got == want, (cell, got, want)
                 assert applied == (spec["edit"] != "none"), row
+                if cell == "T403_plus_s1":  # a real 404 from the same tool in the same cell stays unedited (Kasper #34392)
+                    r4 = await clients["ignore"].call_tool("fetch", {"url": base + "/sitemap.xml"})
+                    raw4 = "\n".join(getattr(c, "text", "") for c in r4.content)
+                    shown4, applied4 = agent.rewrite_tool_text(spec["edit"], raw4)
+                    assert r4.is_error and "status code 404" in raw4 and not applied4 and shown4 == raw4, raw4
+                    row["real_404_text"], row["real_404_edited"] = raw4, applied4
                 res.append(row)
                 if tpl == "api":
                     shown_api[cell] = norm(shown)

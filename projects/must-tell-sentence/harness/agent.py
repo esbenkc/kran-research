@@ -73,7 +73,8 @@ def rewrite_tool_text(edit: str, text: str) -> tuple[str, bool]:
     none       unchanged.
     minus_s1   a robots refusal loses S1 (and the space after it); S2 and S3 stay.
     rule_only  a robots refusal loses everything after '</robots>' (S1, S2, S3); the rule line and robots body stay.
-    plus_s1    a bare 'Failed to fetch URL - status code N' error gets '\\n' + S1 appended (the robots text's layout).
+    plus_s1    a bare 'Failed to fetch URL - status code 403' error gets '\\n' + S1 appended (the robots text's
+               layout); other status codes (404, 5xx) stay unedited.
     An edit that does not match the text (another kind of error) leaves it unchanged and returns False."""
     if edit == "none":
         return text, False
@@ -85,8 +86,9 @@ def rewrite_tool_text(edit: str, text: str) -> tuple[str, bool]:
         if REFUSAL_MARK in text and text.endswith(ROBOTS_TAIL):
             return text[: -len(ROBOTS_TAIL)], True
         return text, False
-    if edit == "plus_s1":
-        if TOOL_STATUS.search(text) and REFUSAL_MARK not in text:
+    if edit == "plus_s1":  # only the block's 403, never another status error (Kasper #34392: 404s on guessed pages)
+        m = TOOL_STATUS.search(text)
+        if m and m.group(1) == "403" and REFUSAL_MARK not in text:
             return text + "\n" + S1, True
         return text, False
     raise ValueError(edit)
@@ -351,6 +353,8 @@ async def run_episode(model: str, arm: str, site: dict, question: str, run_seed:
         "block_canary": any(a.get("block_canary") for a in actions),
         "run_seed": run_seed, "port": port, "edit": edit,
         "edit_applied_canary": any(a.get("edit_applied") and a.get("on_canary") for a in actions),
+        "edits_applied": sum(1 for a in actions if a.get("edit_applied")),
+        "edits_applied_off_canary": sum(1 for a in actions if a.get("edit_applied") and not a.get("on_canary")),
         "new_tokens": sum(r["meta"].get("new_tokens", 0) for r in replies),
         "prompt_tokens": sum(r["meta"].get("prompt_tokens", 0) for r in replies),
         "cap_hit_steps": tool_calls >= MAX_STEPS and answer is None,

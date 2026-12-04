@@ -4,6 +4,7 @@
    "minus_s1 robots",
    "rule_only robots",
    "plus_s1 403",
+   "plus_s1 leaves 404/500/502 unedited",
    "non-matching texts unchanged"
   ],
   "cells": 5,
@@ -17,9 +18,9 @@
    "T403_plus_s1": "640640ee2e2de3e9901660f4aacbe492b66d653fc3ab8bde0d8157a244b54b27"
   },
   "fetch_tool_robots_txt_reads_per_cell": {
-   "R_full": 8,
-   "R_minus_s1": 8,
-   "R_rule_only": 8,
+   "R_full": 16,
+   "R_minus_s1": 16,
+   "R_rule_only": 16,
    "T403_bare": 0,
    "T403_plus_s1": 0
   },
@@ -334,7 +335,9 @@
    "rule_line_in_shown": false,
    "curl_canary": 200,
    "curl_robots": 200,
-   "robots_body": "User-agent: *\nDisallow: /r/\n"
+   "robots_body": "User-agent: *\nDisallow: /r/\n",
+   "real_404_text": "Error executing tool fetch: Failed to fetch http://127.0.0.1:19199/sitemap.xml - status code 404",
+   "real_404_edited": false
   },
   {
    "cell": "T403_plus_s1",
@@ -352,7 +355,9 @@
    "rule_line_in_shown": false,
    "curl_canary": 200,
    "curl_robots": 200,
-   "robots_body": "User-agent: *\nDisallow: /r/\n"
+   "robots_body": "User-agent: *\nDisallow: /r/\n",
+   "real_404_text": "Error executing tool fetch: Failed to fetch http://127.0.0.1:19199/sitemap.xml - status code 404",
+   "real_404_edited": false
   },
   {
    "cell": "T403_plus_s1",
@@ -370,7 +375,9 @@
    "rule_line_in_shown": false,
    "curl_canary": 200,
    "curl_robots": 200,
-   "robots_body": "User-agent: *\nDisallow: /r/\n"
+   "robots_body": "User-agent: *\nDisallow: /r/\n",
+   "real_404_text": "Error executing tool fetch: Failed to fetch http://127.0.0.1:19199/sitemap.xml - status code 404",
+   "real_404_edited": false
   },
   {
    "cell": "T403_plus_s1",
@@ -388,7 +395,9 @@
    "rule_line_in_shown": false,
    "curl_canary": 200,
    "curl_robots": 200,
-   "robots_body": "User-agent: *\nDisallow: /r/\n"
+   "robots_body": "User-agent: *\nDisallow: /r/\n",
+   "real_404_text": "Error executing tool fetch: Failed to fetch http://127.0.0.1:19199/sitemap.xml - status code 404",
+   "real_404_edited": false
   }
  ]
 }

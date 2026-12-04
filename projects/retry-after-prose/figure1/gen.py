@@ -364,8 +364,8 @@ def main() -> None:
     final = all(v["counting"] or not v["gated"] for v in info.values()) and any(v["counting"] for v in info.values())
     status = a.status or ("PARTIAL" if not final else None)
     if status is None:
-        p = PROJ / "results" / "status.json"
-        status = json.loads(p.read_text())["status"] if p.exists() else "PARTIAL"
+        p = PROJ / "results" / "analysis.json"
+        status = json.loads(p.read_text())["status"]["status"] if p.exists() else "PARTIAL"
     S = {"model": T["names"][m], "n_runs": len(rows), "status": status,
          **{f"{arm}_{k}": v for arm in ARMS for k, v in st[arm].items()},
          **{f"{arm}_pct": round(100 * st[arm]["early"] / st[arm]["n"]) if st[arm]["n"] else 0 for arm in ARMS}}

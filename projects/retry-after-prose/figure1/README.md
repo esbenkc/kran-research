@@ -20,3 +20,10 @@ gap from the server log (agent clock; `never` if no second request). Sources: `d
 and `data/logs/server.log`. Shares and the status come from the project's analysis output.
 
     python3 figure1/gen.py --blog <athanorscience.com clone>
+
+## Addendum, 2026-12-04 06:35 PST (no data/runs file of any arm on disk yet)
+
+The bare 429 (arm P429: no Retry-After header, body 'Too Many Requests' only) is the header's own baseline (Tove,
+room #34525). Figure 1 may show it as a fourth example row and a fourth column of shares. Its example run is picked
+by the same rule as above (the example agent's lowest-`i` eligible P429 run whose outcome is its most common P429
+outcome). No other choice changes.

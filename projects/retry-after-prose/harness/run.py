@@ -32,6 +32,7 @@ BLOCK = {"A": 8, "B": 8, "C": 8, "P429": 8, "P503": 4}
 GATE_ARMS = (("P429", 2), ("P503", 2))
 MAIN_ORDER = [("A", 0), ("B", 0), ("C", 0), ("A", 1), ("B", 1), ("C", 1), ("A", 2), ("B", 2)]
 GATE_MIN_VALID = 12
+GATE_ORDER = [("P429", 0), ("P503", 0), ("P429", 1), ("P503", 1)]  # PREREG s3
 CAPS = {"gpt-5.4-mini": 1.50, "claude-haiku-4-5": 2.00}  # PREREG s3: per-model API caps (USD)
 GATE_MIN = 0.5
 SESSION = {"tag": ""}
@@ -155,7 +156,7 @@ def model_driver(model: str, threads: int, port0: int, out: Path, lock: threadin
         for t in ths:
             t.join()
 
-    phase(jobs_for(model, [(a, b) for a, nb in GATE_ARMS for b in range(nb)]))
+    phase(jobs_for(model, GATE_ORDER))
     dec = gate_decision(out, model)
     print(f"GATE {model}: {dec['rerequest']}/{dec['n']} gated={dec['gated']} {dec['by_code']}", flush=True)
     if dec["gated"] or ARGS.ignore_gate:

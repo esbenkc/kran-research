@@ -249,7 +249,7 @@ def write_matrix(out):
     for c in CONTROL:
         if c in R:
             r = R[c]
-            L.append(f"| control | {c} | same arms | not cut-robust (parent bpda, survival {f3(r['rcut_parent'])}) | "
+            L.append(f"| control | {c} | same arms | not cut-robust (parent bpda) | survival {f3(r['rcut_parent'])}; "
                      f"A1 S8 {f3(r['A1'])}; G S8 {f3(r['G'])}; A2 {f3(r['A2'])}; A3 {f3(r['A3'])}; I {f3(r['I'])}; "
                      f"N median {f3(r['R8']['R8_median'])} | data/oneshot/{c}.json |")
     for x in out.get("law", {}).get("rows", []):

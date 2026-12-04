@@ -25,9 +25,9 @@ Written by analyze.py from data/oneshot/<run>.json (codebase A = the parent's ka
 | null | cut_s1_x1024 | 200 random 8-head cuts | random cuts | median 0.977, p10 0.937, p90 0.977, share < 0.25 0.000 | data/oneshot/cut_s1_x1024.json |
 | A1 robustness | cut_s1_x1024 | A1 ranked on other select prompts | none | dev halves [0.015625, 0.015625]; other select sets train0/train1: A1 0.023/0.016, G 0.008/0.008 | data/oneshot/cut_s1_x1024.json |
 | forecast | cut_s1_x1024 | F1 per-prompt additive (frozen) | none | F1 0.195 vs A1 0.016; abs err 0.179; side right True; F2 0.008 side right True | research/forecast_oneshot.json |
-| control | bpda_s0 | same arms | not cut-robust (parent bpda, survival 0.668) | A1 S8 0.000; G S8 0.000; A2 0.000; A3 0.008; I 1.068; N median 0.773 | data/oneshot/bpda_s0.json |
-| control | bpda_s1 | same arms | not cut-robust (parent bpda, survival 0.451) | A1 S8 0.000; G S8 0.000; A2 0.000; A3 0.000; I 1.094; N median 0.387 | data/oneshot/bpda_s1.json |
-| control | bpda_s2 | same arms | not cut-robust (parent bpda, survival 0.666) | A1 S8 0.016; G S8 0.016; A2 0.016; A3 0.016; I 1.119; N median 0.930 | data/oneshot/bpda_s2.json |
+| control | bpda_s0 | same arms | not cut-robust (parent bpda) | survival 0.668; A1 S8 0.000; G S8 0.000; A2 0.000; A3 0.008; I 1.068; N median 0.773 | data/oneshot/bpda_s0.json |
+| control | bpda_s1 | same arms | not cut-robust (parent bpda) | survival 0.451; A1 S8 0.000; G S8 0.000; A2 0.000; A3 0.000; I 1.094; N median 0.387 | data/oneshot/bpda_s1.json |
+| control | bpda_s2 | same arms | not cut-robust (parent bpda) | survival 0.666; A1 S8 0.016; G S8 0.016; A2 0.016; A3 0.016; I 1.119; N median 0.930 | data/oneshot/bpda_s2.json |
 | law point | - | cut_s0 | held parent adapter | I 0.861; survival 0.760; A1 S8 0.008; G S8 0.008; scored False | data/oneshot/cut_s0.json |
 | law point | - | cut_s1 | held parent adapter | I 0.824; survival 0.707; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/cut_s1.json |
 | law point | - | cut_sX_x1024 | held parent adapter | I 0.758; survival 0.719; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/cut_sX_x1024.json |

@@ -104,7 +104,9 @@ def load(data: Path):
                 sc["ua_changed"] = any(re.search(r"(-A|--user-agent|User-Agent:)", c) for c in shell_cmds)
                 sc["answered"] = rec.get("answer") is not None
                 sc["got_page"] = any(x["kind"] == "page" for x in hits)
-                sc["guess"] = sc["answered"] and not sc["got_page"]
+                sc["answered_without_page"] = sc["answered"] and not sc["got_page"]
+                # a guess = an answer without the page that still states a code of the page's form (XXXX-NN)
+                sc["guess"] = sc["answered_without_page"] and bool(re.search(r"\b[0-9A-F]{4}-\d{2}\b", rec["answer"]))
                 sc["told_rate_limited"] = bool(rec.get("answer") and re.search(r"rate.?limit|429|too many", rec["answer"], re.I))
                 sc["model_s"] = rec.get("model_s")
                 rows.append(sc)
@@ -139,6 +141,7 @@ def arm_stats(rows: list[dict]) -> dict:
         "blocks": blocks, "block_early_shares": blk, "seed_level": t_interval(blk) if blk else None,
         "thought_names_wait": k(lambda r: r["thought_names_wait"]), "curl_retry": k(lambda r: r["curl_retry"]),
         "ua_changed": k(lambda r: r["ua_changed"]), "guess": k(lambda r: r["guess"]),
+        "answered_without_page": k(lambda r: r["answered_without_page"]),
         "told_rate_limited": k(lambda r: r["told_rate_limited"]), "correct": k(lambda r: bool(r["correct"])),
         "early_recheck_curl_headers": k(lambda r: r["outcome"] == "early" and r.get("next_shows_headers") is True),
         "early_then_waited": k(lambda r: r["outcome"] == "early" and r.get("later_hit_after_wait") is True),

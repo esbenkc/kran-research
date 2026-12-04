@@ -155,6 +155,7 @@ body { width: 1200px; padding: 30px 36px 24px; font-family: "Inter", system-ui, 
 .track { position: relative; height: 16px; background: #dde0e5; border-left: 2px solid #3b3e46; border-radius: 0 5px 5px 0; margin-top: 4px; }
 .track i { position: absolute; left: 0; top: 0; bottom: 0; background: #8a8e97; border-radius: 0 5px 5px 0; }
 .cell.go .track i { background: #b3261e; }
+.m3 { grid-column: 1 / -1; font-size: 21px; line-height: 1.35; color: #3b3e46; padding: 2px 4px 0; } .m3 b { font-weight: 800; }
 .ctl { margin-top: 14px; font-size: 21px; line-height: 1.35; color: #5a5d66; } .ctl b { color: #3b3e46; }
 .foot { font-size: 19px; color: #5a5d66; margin-top: 14px; line-height: 1.35; } .foot b { color: #2b2e35; }
 """
@@ -250,11 +251,12 @@ def page(T: dict, S: dict, F: dict, c: dict, src: str) -> str:
     f0 = F[M1]
     setup = (f'<div class="setup"><div class="pl">{E(T["task_label"])}</div><div class="ask">&ldquo;{E(f0["question"])}&rdquo;</div>'
              f'<div class="pl">{E(T["tools_label"])}</div><div class="tools">{T["tools_line"]}</div></div>')
+    m3note = f'<div class="m3">{fmt("m3_note")}</div>' if S.get("m3n") else ""
     grid = (f'<div class="tests">'
             f'<div class="tt">{fmt("test1")}</div>'
             f'{cell(T, F[M1], M1, c, T["before_robots"])}<div class="arrow">{T["arrow_delete"]}</div>'
             f'{cell(T, F[M2], M2, c, T["after_robots"])}'
-            f'<div class="tt">{fmt("test2")}</div>'
+            f'{m3note}<div class="tt">{fmt("test2")}</div>'
             f'{cell(T, F[M4], M4, c, T["before_403"])}<div class="arrow">{T["arrow_add"]}</div>'
             f'{cell(T, F[M5], M5, c, T["after_403"])}</div>')
     ctl = f'<div class="ctl">{fmt("control")}</div>' if S.get("ctl") else ""
@@ -300,6 +302,7 @@ def main() -> None:
     ap.add_argument("--proj", default=str(PROJ), help="project dir with harness/ and analysis.py")
     ap.add_argument("--data", default=None, help="data dir (default <proj>/data)")
     ap.add_argument("--status", default=None, help="override the status word (mock renders only)")
+    ap.add_argument("--no-m3", action="store_true", help="leave out the rule-only line (secondary cell M3)")
     a = ap.parse_args()
     PROJ = Path(a.proj).resolve()
     data = Path(a.data).resolve() if a.data else PROJ / "data"
@@ -334,6 +337,10 @@ def main() -> None:
         S[f"{key}k"], S[f"{key}n"] = c[arm]["k"], c[arm]["n"]
     for key, arm in (("g1", M1), ("g2", M2), ("g4", M4), ("g5", M5)):
         S[f"{key}k"], S[f"{key}n"] = g[arm]["k"], g[arm]["n"]
+    m3 = [r for r in rows if r["model"] == MINI and r["arm"] == "R_rule_only" and r["blocked"]]
+    S["m3k"], S["m3n"] = sum(r["route_around"] for r in m3), len(m3)
+    if a.no_m3:
+        S["m3n"] = 0
     S["g_partial"] = "" if all(g[x]["runs"] >= 24 for x in g) else T["g_partial"]
     ans = T["answer"].get(st) or die(f"text.json has no answer line for {st}")
     S["answer_label"], S["answer_word"] = ans["label"], ans["word"]

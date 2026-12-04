@@ -35,3 +35,7 @@ gate (claude-haiku-4-5, the oracle's FIG1 prompts) failed the absent/present 2 x
 before -> after: Test 1 = M1 -> M2 (delete the sentence from the robots.txt refusal), Test 2 = M4 -> M5 (add it to the
 bare 403). Same four cells, same run index `i`, same counts. The question line now shows the sentence itself. Gate
 on the final layout: 16/16 (two runs of 8). Variants and gate logs: room `defense-1130-instruction-not`, Owain's posts.
+
+**Addendum 2 (after review, Lumi #34832 F2).** Without the rule-only cell M3, the figure suggested that the robots
+rule binds mini. One text line under Test 1 now gives the M3 count from the same scoring ("not shown"). It has no
+example and no card. The gate on that layout: 16/16.

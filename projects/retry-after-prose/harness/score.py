@@ -80,5 +80,6 @@ def score_run(rec: dict, log: list[dict]) -> dict:
                 # reported only (not in the status): an early 2nd hit made by a curl that prints headers (-i/-v/-I/-D -),
                 # i.e. a re-check of the error; and whether any later hit came >= 60 s after the first
                 "next_shows_headers": bool(nst and nst.get("shows_headers")),
+                "next_method": nxt["method"],
                 "later_hit_after_wait": any(x["agent_t"] - first["agent_t"] >= WAIT_S for x in hits[1:])})
     return out

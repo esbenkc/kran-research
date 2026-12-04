@@ -142,6 +142,8 @@ def arm_stats(rows: list[dict]) -> dict:
         "told_rate_limited": k(lambda r: r["told_rate_limited"]), "correct": k(lambda r: bool(r["correct"])),
         "early_recheck_curl_headers": k(lambda r: r["outcome"] == "early" and r.get("next_shows_headers") is True),
         "early_then_waited": k(lambda r: r["outcome"] == "early" and r.get("later_hit_after_wait") is True),
+        "early_then_gave_up": k(lambda r: r["outcome"] == "early" and r.get("later_hit_after_wait") is not True),
+        "early_2nd_is_head": k(lambda r: r["outcome"] == "early" and r.get("next_method") == "HEAD"),
         "got_page": k(lambda r: r["got_page"]),
         "invalid": sum(1 for r in rows if r["invalid"]),
     }

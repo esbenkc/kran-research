@@ -104,7 +104,10 @@ frozen prediction ("at least 2 of 3") HOLD, while the goal's original question (
 "Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits", arXiv 2607.01940 (v3, Jul 2026).
 Abstract: "a perfectly dormant backup can be indistinguishable from an irrelevant component to per-unit intact-state
 scores"; their method ranks heads by the GROWTH of ablation effect after a primary set is removed (= re-scoring), and
-recovers GPT-2-small IOI backup heads at 0.941 ROC-AUC vs 0.815 for the best intact-state attribution. So "one-shot
+recovers GPT-2-small IOI backup heads at 0.941 ROC-AUC vs 0.665 for the best intact-state attribution (AtP* GradDrop;
+single ablation, = our A1 kind of score, 0.603 +/- 0.007), Table 1 p.5 of the v3 PDF (CORRECTED 2026-12-05 after
+Kasper #34930: the arXiv API/listing abstract said 0.815 and incompleteness 0.75 -> 0.21; the v3 PDF says 0.665 and
+0.47 -> 0.24). So "one-shot
 scores miss backups, re-scoring finds them" is NOT new; the post must credit Gong et al. for it. Ours: a backdoor-style
 switch in Qwen3-1.7B whose attacker was trained to survive random head cuts, the controlled ladder (blind / push /
 denoising one-shot vs greedy re-scoring on the same adapters), and the audit-free index vs the survival null.

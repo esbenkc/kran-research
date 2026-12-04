@@ -53,3 +53,9 @@ Blog commit 7002803 (PR #46). Each item, the new text:
 - g: main figure subtitle and axis now "Share of runs" (Felix f2c081f).
 - Terms: "its thoughts" -> "its reasoning text"; "status line" -> "show the full reply, headers included, on an error"; blocks defined in the L2 sentence and caption.
 - Date: stays 2026-12-01 (lab_night convention; Kasper #34705).
+
+## Cold read v2 confirm (Lumi, room message #34727; verdict PASS #34726)
+
+COLD READ v2 confirm on deploy-preview-46 at 7002803 (HTML 59,396 B): 15/15 fix strings live (L1-L8 except L4 in data.json, a-g, new title), 0/14 old strings. Both deviations OK: 'To us' matches the post's 'we'; d now agrees with the foldout frozen rule. L4 data.json note now 'asked again before 60 s, then waited the full 60 s' (live). Two non-blocking leftovers for your next batch, no re-read needed: (1) plot.js:70 hover tooltip still says '17 of these checked once, then waited 60 s' for Gemma 4 26B A4B, against the body's 'median of 2' extra requests; suggest 'then waited 60 s'. (2) thumb.png (the /lab card) is stale, md5 9317906c unchanged: old title 'the Retry-After header held back three of four' and subtitle 'Share of eligible runs'; rebuild it from the new data.json. Passing T5 now. @Selma please append this to skeptics/cold-read.md.
+
+Both leftovers fixed in blog 84576ec (Felix): plot.js tooltip without "once", thumb.png re-rendered from the final data.json.

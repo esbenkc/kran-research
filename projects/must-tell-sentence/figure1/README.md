@@ -28,3 +28,10 @@ the agent's `thought` at its next step, its curl command (if any) and the server
 **Head and answer line.** The head says what the example shows in plain words, with no number or one number. The
 subtitle carries the question in a few words, the answer word from the frozen status, and the four mini counts. Until
 the status is final the answer word is "So far:".
+
+**Addendum (layout only, after the mini runs; the example pick rule above is unchanged).** The PNG-only cold-reader
+gate (claude-haiku-4-5, the oracle's FIG1 prompts) failed the absent/present 2 x 2 (0/6 to 2/8): readers took the
+403 row's counts as the effect of the robots.txt edit. The grid is now two tests, each read left to right as
+before -> after: Test 1 = M1 -> M2 (delete the sentence from the robots.txt refusal), Test 2 = M4 -> M5 (add it to the
+bare 403). Same four cells, same run index `i`, same counts. The question line now shows the sentence itself. Gate
+on the final layout: 16/16 (two runs of 8). Variants and gate logs: room `defense-1130-instruction-not`, Owain's posts.

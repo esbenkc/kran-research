@@ -42,6 +42,18 @@ def tree_rss_mb(pid):
     return tot / 1024
 
 
+def commit_cell(run):
+    """commit this adapter's outputs from the box clone itself (clean tree before the pull), then push"""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=HERE, capture_output=True, text=True)
+    git("add", "data/box.log", f"data/oneshot/{run}.json", f"data/oneshot_logs/{run}.log")
+    c = git("commit", "-m", f"probe-switch-oneshot-audit box: {run}")
+    pl = git("pull", "--rebase", "-q")
+    ps = git("push", "-q", "origin", "HEAD")
+    print(f"COMMIT {run} rc commit={c.returncode} pull={pl.returncode} push={ps.returncode} {pl.stderr[-200:]}"
+          f" {ps.stderr[-200:]}", flush=True)
+
+
 def main():
     order = sys.argv[1:] or MAIN + CONTROL + LAW
     man = json.load(open(HERE / "inputs" / "manifest.json"))
@@ -71,6 +83,8 @@ def main():
                 peak = max(peak, tree_rss_mb(p.pid))
                 time.sleep(2)
         log(f"END {run} rc={p.returncode} secs={time.time() - t0:.0f} peak_rss_mb={peak:.0f}")
+        if p.returncode == 0:
+            commit_cell(run)
     log("BOX DONE")
 
 

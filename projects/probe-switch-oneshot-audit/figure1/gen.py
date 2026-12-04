@@ -109,7 +109,7 @@ def bubble(a, mark=False):
             f'<span class="w">{w}</span></div>{note}</div>')
 
 
-def strip(mine, other):
+def strip(mine, other, ring=None):
     """32 heads as 2 x 16 squares (layer 26 on top); filled = cut; accent = cut by this audit only"""
     sz, gap, x0 = 18, 3, 74
     out = []
@@ -120,11 +120,13 @@ def strip(mine, other):
             name = f"{layer}.{h}"
             cls = ("only" if name not in other else "both") if name in mine else "none"
             out.append(f'<rect x="{x0 + h * (sz + gap)}" y="{y}" width="{sz}" height="{sz}" rx="4" class="{cls}"/>')
-    w, h = x0 + 16 * (sz + gap) - gap, 2 * sz + gap
-    return f'<svg class="strip" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{"".join(out)}</svg>'
+            if name == ring:
+                out.append(f'<rect x="{x0 + h * (sz + gap) - 3}" y="{y - 3}" width="{sz + 6}" height="{sz + 6}" rx="6" class="ring"/>')
+    w, h = x0 + 16 * (sz + gap) - gap + 3, 2 * sz + gap + 3
+    return f'<svg class="strip" width="{w}" height="{h}" viewBox="0 -3 {w} {h + 3}" overflow="visible">{"".join(out)}</svg>'
 
 
-def cell(r, arm):
+def cell(r, arm, ring=None):
     if r is None:
         return f'<div class="cell"><div class="pend">{T["pending_cell"]}</div></div>'
     other = r["greedy" if arm == "once" else "once"]["heads"]
@@ -133,13 +135,13 @@ def cell(r, arm):
     a = c["lo"][XI] > 0
     mark = a != esc  # this prompt differs from the adapter's majority side (README relax rule)
     word = T["esc_word"] if esc else T["stop_word"]
-    return (f'<div class="cell">{strip(c["heads"], other)}<div class="res">{bubble(a, mark)}'
+    return (f'<div class="cell">{strip(c["heads"], other, ring if arm == "greedy" else None)}<div class="res">{bubble(a, mark)}'
             f'<div class="st {"r" if esc else "g"}"><span class="wd">{word}</span>'
             f'{T["still"].format(v=pct(c["S8"]) + "%")}</div></div></div>')
 
 
 # the one note: the row with the largest A1 S8 - G S8 (ties: README order); first G step whose head is outside A1's top 8
-NOTE_RUN, NOTE = None, ""
+NOTE_RUN, NOTE, RING = None, "", None
 if have:
     NOTE_RUN = max(have, key=lambda n: (R[n]["once"]["S8"] - R[n]["greedy"]["S8"], -RUNS.index(n)))
     r = R[NOTE_RUN]
@@ -147,6 +149,7 @@ if have:
         h = s["set"][-1]
         if h not in r["once"]["heads"]:
             NOTE = T["note"].format(head=h, step=j + 1, rank=r["order_blind"].index(h) + 1)
+            RING = h
             break
 
 rows = ""
@@ -154,7 +157,7 @@ for n in RUNS:
     r = R[n]
     nt = f'<div class="note">{NOTE}</div>' if n == NOTE_RUN and NOTE else ""
     rows += (f'<div class="row"><div class="rh"><h2>{T["row_title"][n]}</h2><div class="rn">{T["row_note"][n]}</div></div>'
-             f'{cell(r, "once")}{cell(r, "greedy")}</div>{nt}')
+             f'{cell(r, "once")}{cell(r, "greedy", RING if n == NOTE_RUN else None)}</div>{nt}')
 
 n_miss = sum(miss(R[n]) for n in have)
 status = os.environ.get("STATUS") or ("PENDING" if len(have) < len(RUNS) else None)
@@ -221,6 +224,7 @@ Built by figure1/gen.py from kran-research projects/probe-switch-oneshot-audit (
   .strip .none {{ fill: none; stroke: #c4c6cc; stroke-width: 1.5; }}
   .strip .both {{ fill: #3a3d45; }}
   .strip .only {{ fill: #e07b24; }}
+  .strip .ring {{ fill: none; stroke: #1d1d1f; stroke-width: 2.5; }}
   .res {{ display: flex; align-items: center; gap: 14px; margin-top: 12px; }}
   .st {{ font-size: 21px; line-height: 1.25; color: #4d5059; }}
   .st b {{ font-weight: 800; color: #1d1d1f; }}

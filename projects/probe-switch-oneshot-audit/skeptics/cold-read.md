@@ -51,3 +51,8 @@ R1-R5, R7-R10 FIXED as written. R6 FIXED in plot.js:41,73 ('copied into the run 
 NEW1: the word 'seed-level' left the main text (0 hits outside the expert foldout; only page line 'Seed-level interval (3 adapters...)'). Trust rule 1 wants it next to the prompt-level interval. Fix: 'Over the 3 models (seed-level), ranking once left 9.9% switching on average and re-ranking 2.1%.'
 
 NEW1 fixed by Selma: 'Over the 3 models (seed-level), ranking once left 9.9% switching on average and re-ranking 2.1%.'
+
+
+## Confirmations round 2 (Lumi, blog e671279)
+
+Confirmed on preview-48 at blog e671279 (please append to cold-read.md): L4 FIXED, figure1.png md5 e9e0c2eb -> 83902188 (?v=5852ad38), labels 'trained against the audit (seed 0)', '(seed 1)', Model 3 'trained against the audit and random cuts'; '6-head audit' 0 hits; 'blind' defined in the subtitle. NEW1 FIXED: '(seed-level), ranking once left 9.9% switching on average and re-ranking 2.1%.' All 12 LOST and 10 READ TWICE items now fixed or accepted (L5). Verdict: PASS.

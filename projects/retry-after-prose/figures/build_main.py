@@ -43,8 +43,13 @@ def main(analysis_path: str, out_path: str, title: str = "") -> None:
                          "early": s["early_share"], "lo": lo, "hi": hi, "threshold": thr,
                          "early_then_waited": s.get("early_then_waited"),
                          "seeds": [{"share": x} for x in s.get("block_early_shares", [])]})
+        reason = ag.get("counting_reason")
+        note = ("" if ag.get("counting") else
+                "Failed the retry check (it rarely asked again after a plain error), so it is not in the answer."
+                if reason == "ungated" else
+                "Passed the retry check but had too few runs by our time stop, so it is not in the answer.")
         models.append({"id": mid, "label": mlabel, "gated": ag.get("gated"), "counting": ag.get("counting"),
-                       "note": "", "rows": rows})
+                       "note": note, "rows": rows})
     data = {
         "title": title,
         "subtitle": "Share of eligible runs. Seconds are the agent's own time: time the model spent thinking is not counted.",

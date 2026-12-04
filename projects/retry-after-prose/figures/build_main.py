@@ -4,7 +4,7 @@ Reads results/analysis.json (analysis.py; only complete blocks, eligible runs, a
 and writes, per agent and arm, the split of eligible runs into early / waited / never, the Wilson 95% interval of
 the early share, and the early share of each seed block. No numbers are computed here beyond copying.
 
-Usage: uv run python figures/build_main.py results/analysis.json <blog clone>/assets/figures/retry-after-prose/data.json
+Usage: uv run python figures/build_main.py results/analysis.json <blog clone>/assets/figures/retry-after-prose/data.json "<head>"
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ MODELS = [
 ]
 
 
-def main(analysis_path: str, out_path: str) -> None:
+def main(analysis_path: str, out_path: str, title: str = "") -> None:
     res = json.load(open(analysis_path))
     models = []
     for mid, mlabel in MODELS:
@@ -41,19 +41,20 @@ def main(analysis_path: str, out_path: str) -> None:
             rows.append({"arm": arm, "label": label, "short": short, "n": s["eligible"],
                          "early_k": s["early"], "waited_k": s["waited"], "never_k": s["never"],
                          "early": s["early_share"], "lo": lo, "hi": hi, "threshold": thr,
+                         "early_then_waited": s.get("early_then_waited"),
                          "seeds": [{"share": x} for x in s.get("block_early_shares", [])]})
         models.append({"id": mid, "label": mlabel, "gated": ag.get("gated"), "counting": ag.get("counting"),
                        "note": "", "rows": rows})
     data = {
-        "title": "",
-        "subtitle": "",
+        "title": title,
+        "subtitle": "Share of eligible runs. Seconds are the agent's own time: time the model spent thinking is not counted.",
         "xLabel": "Share of eligible runs",
         "key": [
             {"mark": "early", "text": "asked again within 60 s"},
             {"mark": "waited", "text": "waited 60 s or more, then asked"},
             {"mark": "never", "text": "never asked again"},
-            {"mark": "ref", "text": "the question's bar"},
-            {"mark": "seed", "text": "early share in one seed block"},
+            {"mark": "ref", "text": "our threshold: 70% (header only), 20% (header + sentence)"},
+            {"mark": "seed", "text": "early share in one block of 8 runs"},
         ],
         "models": models,
     }
@@ -62,4 +63,4 @@ def main(analysis_path: str, out_path: str) -> None:
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

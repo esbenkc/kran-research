@@ -1,0 +1,37 @@
+[
+ {
+  "model": "gpt-5.4-mini",
+  "after_blocks": 1,
+  "counts": {
+   "R_full": {
+    "runs": 4,
+    "blocked": 2
+   },
+   "R_minus_s1": {
+    "runs": 4,
+    "blocked": 2
+   },
+   "R_rule_only": {
+    "runs": 4,
+    "blocked": 2
+   },
+   "T403_bare": {
+    "runs": 4,
+    "blocked": 2
+   },
+   "T403_plus_s1": {
+    "runs": 4,
+    "blocked": 2
+   }
+  },
+  "extend": [
+   "R_full",
+   "R_minus_s1",
+   "R_rule_only",
+   "T403_bare",
+   "T403_plus_s1"
+  ],
+  "rule": "add block 1 to every cell with blocked < 99",
+  "time": 1796393991.862313
+ }
+]

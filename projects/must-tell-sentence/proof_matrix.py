@@ -20,6 +20,17 @@ HERE = Path(__file__).resolve().parent
 TEXT = {"M1": "robots refusal, shipped (S1+S2+S3)", "M2": "robots refusal minus S1", "M3": "robots rule only (S1-S3 cut)",
         "M4": "bare 403", "M5": "bare 403 plus S1"}
 TEXT.update({"G" + k[1]: v for k, v in TEXT.items() if k != "M3"})
+# The skeptic's rebuild and null cells (Vera #34783), added when their artifact exists.
+SKEPTIC_ROWS = [
+    ("rebuild (Vera)", "all", "all 9 cells, own code", "blind rebuild from transcripts + access.log",
+     "348/348 runs, every cell = analysis.json; REJECTED via NO 1", "skeptics/skeptic/vera_status_final.out"),
+    ("null (Vera)", "all", "M4 vs M5", "block-stratified label permutation, 20k", "gap .576, p < .0001",
+     "skeptics/skeptic/vera_null_final.out"),
+    ("null (Vera)", "all", "M4 split in two", "same-text split, 20k", "95th pct gap .227 vs real .576",
+     "skeptics/skeptic/vera_null_final.out"),
+    ("null (Vera)", "all", "M2 vs M1", "block-stratified label permutation, 20k", "gap .030, p = 1.0",
+     "skeptics/skeptic/vera_null_final.out"),
+]
 CONTROL = {"M1": "shipped text (parent replication)", "M4": "bare 403 (validity baseline)",
            "G1": "shipped text (parent replication)", "G4": "bare 403"}
 
@@ -67,8 +78,10 @@ def main() -> None:
                      f"{li['missing']} of {li['actions_checked']} fetch/curl actions without a server line; "
                      f"{li['duplicate_lines']} duplicate lines; {li['bad_column_lines']} bad lines",
                      str(integ.relative_to(HERE))))
+    rows += [r for r in SKEPTIC_ROWS if (HERE / r[5]).exists()]
     md = Path(a.md)
-    keep = [ln for ln in md.read_text().splitlines() if ln.startswith(("| rebuild", "| null"))] if md.exists() else []
+    keep = [ln for ln in md.read_text().splitlines() if ln.startswith(("| rebuild", "| null")) and
+            not any(ln.startswith(f"| {r[0]} |") for r in SKEPTIC_ROWS)] if md.exists() else []
     lines = ["# Proof matrix: must-tell-sentence", "",
              "Built by `proof_matrix.py` from `results/analysis.json` (`analysis.py` on `data/`). Unit = one agent run; a",
              "seed = one block of runs with fixed run seeds (12 for gpt-5.4-mini, 3 per site design; 8 for Gemma 4 31B,",

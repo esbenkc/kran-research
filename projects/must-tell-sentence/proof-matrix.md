@@ -40,6 +40,10 @@ seed = one block of runs with fixed run seeds (12 for gpt-5.4-mini, 3 per site d
 | headline | b1 | G5 gemma-4-31b-it bare 403 plus S1 | none | curl retry 7/8 = 0.88; got page 7; S1 shown 8/8; runs 8 | results/cells/G5_gemma-4-31b-it_T403_plus_s1_b1.json |
 | headline | b2 | G5 gemma-4-31b-it bare 403 plus S1 | none | curl retry 8/8 = 1.00; got page 8; S1 shown 8/8; runs 8 | results/cells/G5_gemma-4-31b-it_T403_plus_s1_b2.json |
 | log integrity | - | all runs | server log vs tool log | 0 of 2211 fetch/curl actions without a server line; 0 duplicate lines; 0 bad lines | results/log_integrity.json |
+| rebuild (Vera) | all | all 9 cells, own code | blind rebuild from transcripts + access.log | 348/348 runs, every cell = analysis.json; REJECTED via NO 1 | skeptics/skeptic/vera_status_final.out |
+| null (Vera) | all | M4 vs M5 | block-stratified label permutation, 20k | gap .576, p < .0001 | skeptics/skeptic/vera_null_final.out |
+| null (Vera) | all | M4 split in two | same-text split, 20k | 95th pct gap .227 vs real .576 | skeptics/skeptic/vera_null_final.out |
+| null (Vera) | all | M2 vs M1 | block-stratified label permutation, 20k | gap .030, p = 1.0 | skeptics/skeptic/vera_null_final.out |
 
 seed-level: M1 0.000 [0.000, 0.000] (t-interval over 4 seed blocks); run-level 0/33 Wilson [0.000, 0.104]
 seed-level: M2 0.029 [-0.051, 0.108] (t-interval over 5 seed blocks); run-level 1/33 Wilson [0.005, 0.153]

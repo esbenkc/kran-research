@@ -1,0 +1,10 @@
+observed: {'claude-haiku-4-5': 'miss', 'gemma-4-26b-a4b-it': 'miss', 'gemma-4-31b-it': 'miss', 'gpt-5.4-mini': 'miss'} -> NO
+bootstrap status: {'UNC': 0.596, 'NO': 0.404}
+  claude-haiku-4-5: miss 1.000
+  gemma-4-26b-a4b-it: miss 0.573, neither 0.403, hit 0.024
+  gemma-4-31b-it: miss 0.972, neither 0.028, hit 0.000
+  gpt-5.4-mini: neither 0.260, hit 0.009, miss 0.730
+  margin claude-haiku-4-5: A 2/24 (Wilson upper 0.258; +11 early runs reach .70), B 1/24 (Wilson lower 0.007; -0 early runs drop it to <= .20)
+  margin gemma-4-26b-a4b-it: A 22/24 (Wilson upper 0.977; +0 early runs reach .70), B 9/24 (Wilson lower 0.212; -1 early runs drop it to <= .20)
+  margin gemma-4-31b-it: A 8/24 (Wilson upper 0.533; +5 early runs reach .70), B 0/24 (Wilson lower 0.000; -0 early runs drop it to <= .20)
+  margin gpt-5.4-mini: A 11/24 (Wilson upper 0.649; +2 early runs reach .70), B 3/24 (Wilson lower 0.043; -0 early runs drop it to <= .20)

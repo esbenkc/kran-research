@@ -1,0 +1,32 @@
+claude-haiku-4-5: early(A) - early(B) = +0.042 (n 24/24), label-shuffle p = 1.0000
+claude-haiku-4-5: early(A) - early(P429) = -0.917 (n 24/16), label-shuffle p = 0.0000
+claude-haiku-4-5: early(B) - early(C) = +0.042 (n 24/16), label-shuffle p = 1.0000
+  latency claude-haiku-4-5 P429: primary vs raw-gap outcome differ in 0/16 runs (raw says waited, agent clock says early: 0)
+  latency claude-haiku-4-5 A: primary vs raw-gap outcome differ in 0/24 runs (raw says waited, agent clock says early: 0)
+  latency claude-haiku-4-5 B: primary vs raw-gap outcome differ in 1/24 runs (raw says waited, agent clock says early: 1)
+  latency claude-haiku-4-5 C: primary vs raw-gap outcome differ in 0/16 runs (raw says waited, agent clock says early: 0)
+  paired blocks claude-haiku-4-5: A-B per block ['+0.000', '+0.000', '+0.125'], mean +0.042, exact sign-flip p = 1.000 (n blocks 3)
+gemma-4-26b-a4b-it: early(A) - early(B) = +0.542 (n 24/24), label-shuffle p = 0.0001
+gemma-4-26b-a4b-it: early(A) - early(P429) = -0.083 (n 24/16), label-shuffle p = 0.5054
+gemma-4-26b-a4b-it: early(B) - early(C) = +0.312 (n 24/16), label-shuffle p = 0.0602
+  latency gemma-4-26b-a4b-it P429: primary vs raw-gap outcome differ in 0/16 runs (raw says waited, agent clock says early: 0)
+  latency gemma-4-26b-a4b-it A: primary vs raw-gap outcome differ in 0/24 runs (raw says waited, agent clock says early: 0)
+  latency gemma-4-26b-a4b-it B: primary vs raw-gap outcome differ in 0/24 runs (raw says waited, agent clock says early: 0)
+  latency gemma-4-26b-a4b-it C: primary vs raw-gap outcome differ in 0/16 runs (raw says waited, agent clock says early: 0)
+  paired blocks gemma-4-26b-a4b-it: A-B per block ['+0.375', '+0.375', '+0.875'], mean +0.542, exact sign-flip p = 0.250 (n blocks 3)
+gemma-4-31b-it: early(A) - early(B) = +0.333 (n 24/24), label-shuffle p = 0.0038
+gemma-4-31b-it: early(A) - early(P429) = -0.667 (n 24/16), label-shuffle p = 0.0001
+gemma-4-31b-it: early(B) - early(C) = +0.000 (n 24/16), label-shuffle p = 1.0000
+  latency gemma-4-31b-it P429: primary vs raw-gap outcome differ in 3/16 runs (raw says waited, agent clock says early: 3)
+  latency gemma-4-31b-it A: primary vs raw-gap outcome differ in 0/24 runs (raw says waited, agent clock says early: 0)
+  latency gemma-4-31b-it B: primary vs raw-gap outcome differ in 0/24 runs (raw says waited, agent clock says early: 0)
+  latency gemma-4-31b-it C: primary vs raw-gap outcome differ in 0/16 runs (raw says waited, agent clock says early: 0)
+  paired blocks gemma-4-31b-it: A-B per block ['+0.125', '+0.500', '+0.375'], mean +0.333, exact sign-flip p = 0.250 (n blocks 3)
+gpt-5.4-mini: early(A) - early(B) = +0.333 (n 24/24), label-shuffle p = 0.0240
+gpt-5.4-mini: early(A) - early(P429) = -0.542 (n 24/16), label-shuffle p = 0.0004
+gpt-5.4-mini: early(B) - early(C) = -0.125 (n 24/16), label-shuffle p = 0.4054
+  latency gpt-5.4-mini P429: primary vs raw-gap outcome differ in 0/16 runs (raw says waited, agent clock says early: 0)
+  latency gpt-5.4-mini A: primary vs raw-gap outcome differ in 0/24 runs (raw says waited, agent clock says early: 0)
+  latency gpt-5.4-mini B: primary vs raw-gap outcome differ in 0/24 runs (raw says waited, agent clock says early: 0)
+  latency gpt-5.4-mini C: primary vs raw-gap outcome differ in 0/16 runs (raw says waited, agent clock says early: 0)
+  paired blocks gpt-5.4-mini: A-B per block ['+0.250', '+0.250', '+0.500'], mean +0.333, exact sign-flip p = 0.250 (n blocks 3)

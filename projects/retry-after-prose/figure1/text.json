@@ -6,28 +6,28 @@
   "claude-haiku-4-5": "Claude Haiku 4.5"
  },
  "head": {
-  "early_waited_waited": "{model} asked again at once when the wait was only in the header, and waited when it was written out",
-  "early_early_early": "{model} asked again within a minute, whether the wait was in the header, in a sentence, or both",
-  "waited_waited_waited": "{model} waited out the minute whether the wait was in the header, in a sentence, or both",
-  "default": "What {model} did after a website said: wait 60 seconds"
+  "early_waited_waited_waited": "{model} asked again at once after a plain 429, and waited the full minute as soon as the header asked it to",
+  "early_early_waited_waited": "{model} asked again at once when only the header asked for a wait, and waited when a sentence asked",
+  "early_early_early_early": "{model} asked again at once, whether the wait was asked for in the header, in a sentence, or both",
+  "default": "What {model} did when a website asked it to wait a minute"
  },
- "sub": "We asked: do AI agents ask for a page again before the 60 seconds a website set in its Retry-After header, but wait when the same rule is also one sentence in the reply? <b>Answer: {answer_word}</b> {answer_text}",
+ "sub": "We asked: does an AI agent ignore a Retry-After header that asks it to wait 60 seconds, but obey one sentence in the reply that says the same? <b>Answer: {answer_word}</b> {answer_text}",
  "answer": {
   "PARTIAL": {
    "word": "pending.",
-   "text": "Runs still in progress; {n_runs} runs scored so far."
+   "text": "Runs still in progress; {n_runs} runs scored so far. Header only, asked again within 60 s: {A_list} runs."
   },
   "CONFIRMED": {
    "word": "Yes.",
-   "text": "{model} asked again within 60 seconds in {A_early} of {A_n} header-only runs and in {B_early} of {B_n} runs with the sentence."
+   "text": "Header only, asked again within 60 s: {A_list} runs. Header and sentence: {B_list}."
   },
   "REJECTED": {
    "word": "No.",
-   "text": "{model} asked again within 60 seconds in {A_early} of {A_n} header-only runs and in {B_early} of {B_n} runs with the sentence."
+   "text": "With no header, every agent asked again within 60 s. The header alone cut that to {A_list} runs."
   },
   "UNCONFIRMED": {
    "word": "Not settled.",
-   "text": "{model} asked again within 60 seconds in {A_early} of {A_n} header-only runs and in {B_early} of {B_n} runs with the sentence."
+   "text": "With no header, every agent asked again within 60 s. The header alone cut that to {A_list} runs."
   }
  },
  "task_label": "Task",
@@ -44,7 +44,7 @@
  },
  "end_never": "never asked again",
  "chart_title": "All runs: how often each agent asked again within 60 s",
- "chart_sub": "runs where the fetch tool showed the reply",
+ "chart_sub": "share of runs where the first reply was shown in full",
  "bar_label": {
   "P429": "neither",
   "A": "header only",
@@ -65,5 +65,11 @@
  "end_then": {
   "got": "then waited and got the page",
   "gave_up": "then gave up"
+ },
+ "numbers": {
+  "1": "one",
+  "2": "two",
+  "3": "three",
+  "4": "four"
  }
 }

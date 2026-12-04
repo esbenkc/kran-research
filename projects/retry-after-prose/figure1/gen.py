@@ -386,11 +386,18 @@ def main() -> None:
          **{f"{arm}_{k}": v for arm in SHOW for k, v in st[arm].items()},
          **{f"{arm}_pct": round(100 * st[arm]["early"] / st[arm]["n"]) if st[arm]["n"] else 0 for arm in SHOW}}
     ans = T["answer"].get(status) or die(f"text.json has no answer for {status}")
+    cnt = [x for x in ORDER if x in info and info[x]["counting"]]
+    for arm in SHOW:  # '<k> of <n> (<agent>)' for every counting agent, fewest early first
+        cells = sorted(cnt, key=lambda x: (info[x]["arms"][arm]["early"] / max(info[x]["arms"][arm]["n"], 1), ORDER.index(x)))
+        parts = [f'{info[x]["arms"][arm]["early"]} of {info[x]["arms"][arm]["n"]} ({T["names"][x]})' for x in cells]
+        S[f"{arm}_list"] = ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + (parts[-1] if parts else "")
+    S["n_counting"] = len(cnt)
+    S["n_counting_word"] = T["numbers"].get(str(len(cnt)), str(len(cnt)))
     S["answer_word"] = ans["word"]
     S["answer_text"] = ans["text"].format(**S)
     key = "_".join(fs[arm]["outcome"] for arm in SHOW)
     S["head"] = (T["head"].get(key) or T["head"]["default"]).format(**S)
-    hl_arm = max(SHOW, key=lambda x: st[x]["early"] / st[x]["n"] if st[x]["n"] else 0) if any(st[x]["n"] for x in SHOW) else None
+    hl_arm = "A"  # the header-only column is the question's focus (rule 8: one highlighted series)
     out = Path(a.blog) / "assets/figures" / FIG_ID / "figure1.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     src = "\n".join([f"Sources (gen.py, kran-research projects/retry-after-prose; pick rule figure1/README.md; agent {m}):",

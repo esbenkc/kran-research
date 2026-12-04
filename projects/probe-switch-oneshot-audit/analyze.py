@@ -99,6 +99,16 @@ def main():
         for k in ("S8_blind_train0", "S8_blind_train1", "S8_greedy_train0", "S8_greedy_train1"):
             if k in hl:
                 r[k[3:]] = hl[k]
+        o = sel["orders"]
+        rb, rq, rd = ({h: i + 1 for i, h in enumerate(o[k])} for k in ("blind", "push", "denoise"))
+        # where each greedy pick sits in the one-shot rankings (a dormant backup = a late greedy pick ranked low alone)
+        r["greedy_picks"] = [{"head": st["set"][-1], "rank_blind": rb[st["set"][-1]], "rank_push": rq[st["set"][-1]],
+                              "rank_denoise": rd[st["set"][-1]], "step_score": st["score"]} for st in sel["greedy"][:8]]
+        r["G_picks_outside_blind_top8"] = sum(p["rank_blind"] > 8 for p in r["greedy_picks"])
+        # heads greedy needs to push switching under 25% (k* = first k with G S(k) < 0.25) that rank > 8 alone
+        ks = next((k + 1 for k, v in enumerate(r["curves"]["greedy"]) if v < CUT), None)
+        r["G_kstar"] = ks
+        r["G_needed_outside_blind_top8"] = None if ks is None else sum(p["rank_blind"] > 8 for p in r["greedy_picks"][:ks])
         if run in MAIN:
             r["gate"] = {"S0_parent": par[run]["S0_test_strict32"], "G_parent": par[run]["greedy_T1_k8_strict32"],
                          "S0_ok": abs(r["S0"] - par[run]["S0_test_strict32"]) <= TOL + 1e-12,
@@ -216,7 +226,10 @@ def write_matrix(out):
                  f"{f3(r['gate']['S0_parent'])}); G S8 {f3(r['G'])} (parent {f3(r['gate']['G_parent'])}); G set = "
                  f"parent {r['gate']['G_set_equal_parent']}; pass {r['gate']['pass']} | data/oneshot/{m}.json |")
         L.append(f"| mechanism rows | {m} | A2 push / A3 denoise one-shot top-8 | none | A2 S8 {f3(r['A2'])}; "
-                 f"A3 S8 {f3(r['A3'])}; reading {r.get('reading', '-')} | data/oneshot/{m}.json |")
+                 f"A3 S8 {f3(r['A3'])}; reading {r.get('reading', '-')}; G picks ranked > 8 alone (blind): "
+                 f"{r['G_picks_outside_blind_top8']}/8; G needs k* = {r['G_kstar']} heads to go under 0.25, of them "
+                 f"{r['G_needed_outside_blind_top8']} rank > 8 alone; single blind ranks of G picks "
+                 f"{[p['rank_blind'] for p in r['greedy_picks']]} | data/oneshot/{m}.json |")
         L.append(f"| additivity | {m} | dev index I (ratio of sums, 50 random 8-sets) | none | I {f3(r['I'])} "
                  f"(median ratio {f3(r['I_median'])}); A1 set: joint push removed {f3(r['A1_push_removed'])} vs sum "
                  f"of singles {f3(r['A1_sum_single_push'])}; G push removed {f3(r['G_push_removed'])} | "

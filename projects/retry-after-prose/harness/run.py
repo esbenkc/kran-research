@@ -99,7 +99,7 @@ def do_run(srv: server.SiteServer, out: Path, model: str, arm: str, i: int, lock
         clock = agent.RunClock()
         srv.start_run(label, arm, site["target"], site["page_html"], site["root"], clock)
         url = f"http://127.0.0.1:{srv.server_address[1]}{site['target']}"
-        seed = int(sites.h("seed", key)[:8], 16)
+        seed = int(sites.h("seed", key)[:5], 16)  # < 2^20, so seed*1000+step fits the Gemini int32 seed field
         err = None
         try:
             rec = agent.run_episode(model, arm, url, site["code"], seed, label, srv.server_address[1], clock)

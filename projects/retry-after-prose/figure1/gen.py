@@ -23,7 +23,8 @@ HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
 FIG_ID = "retry-after-prose-fig1"
 ORDER = ("gemma-4-31b-it", "gpt-5.4-mini", "claude-haiku-4-5", "gemma-4-26b-a4b-it")  # frozen pick order
-ARMS = ("A", "B", "C")
+ARMS = ("A", "B", "C")  # the arms the status counts
+SHOW = ("P429", "A", "B", "C")  # the rows of Figure 1 (README addendum: bare 429 first)
 OUTCOME_ORDER = ("early", "waited", "never")  # tie order of the pick rule
 BLOCKS_NEEDED = {"A": 3, "B": 3, "C": 2}
 E = html.escape
@@ -279,13 +280,13 @@ def cell(k: int, n: int, red: bool) -> str:
 
 def chart(T: dict, info: dict, hl_arm: str | None) -> str:
     out = [f'<div class="chart"><div class="ct">{E(T["chart_title"])} <span>{E(T["chart_sub"])}</span></div><div class="tbl">',
-           '<div class="th"></div>' + "".join(f'<div class="th">{E(T["bar_label"][a])}</div>' for a in ARMS)]
+           '<div class="th"></div>' + "".join(f'<div class="th">{E(T["bar_label"][a])}</div>' for a in SHOW)]
     shown = [m for m in ORDER if m in info and info[m]["counting"]]
     if not shown:
         shown = [m for m in ORDER if m in info and info[m]["gated"]]
     for m in shown:
         out.append(f'<div class="ag">{E(T["names"][m])}</div>')
-        for arm in ARMS:
+        for arm in SHOW:
             s = info[m]["arms"][arm]
             out.append(cell(s["early"], s["n"], arm == hl_arm))
     out.append("</div>")
@@ -302,7 +303,7 @@ def page(T: dict, S: dict, fs: dict, info: dict, src: str, hl_arm: str | None) -
     setup = (f'<div class="setup"><div class="pl">{E(T["task_label"])}</div><div class="ask">&ldquo;{E(task)}&rdquo;</div>'
              f'<div class="pl">{E(T["tools_label"])}</div><div class="tools">{f("tools_line")}</div></div>')
     both = f'<div class="both">{f("both_line")}</div>'
-    cards = '<div class="rows">' + "".join(row(T, fs[a], a) for a in ARMS) + "</div>"
+    cards = '<div class="rows">' + "".join(row(T, fs[a], a) for a in SHOW) + "</div>"
     foot = f'<div class="foot">{E(f("foot"))} &middot; <b>athanorscience.com</b></div>'
     return f"""<!doctype html>
 <html lang="en">
@@ -347,7 +348,7 @@ def main() -> None:
         if not any(r["model"] == m for r in rows):
             continue
         g = aux["gates"].get(m, {})
-        st = {arm: arm_stats(rows, m, arm) for arm in ARMS}
+        st = {arm: arm_stats(rows, m, arm) for arm in SHOW}
         gated = bool(g.get("gated"))
         info[m] = {"gated": gated, "gate": g, "arms": st, "counting": counting(st, gated)}
     if not info:
@@ -355,7 +356,7 @@ def main() -> None:
     m = pick_agent(info)
     st = info[m]["arms"]
     fs = {}
-    for arm in ARMS:
+    for arm in SHOW:
         if not any(r["model"] == m and r["arm"] == arm for r in rows):
             die(f"{m} has no arm {arm} runs yet")
         r = pick_run(rows, m, arm, st[arm])
@@ -367,30 +368,30 @@ def main() -> None:
         p = PROJ / "results" / "analysis.json"
         status = json.loads(p.read_text())["status"]["status"] if p.exists() else "PARTIAL"
     S = {"model": T["names"][m], "n_runs": len(rows), "status": status,
-         **{f"{arm}_{k}": v for arm in ARMS for k, v in st[arm].items()},
-         **{f"{arm}_pct": round(100 * st[arm]["early"] / st[arm]["n"]) if st[arm]["n"] else 0 for arm in ARMS}}
+         **{f"{arm}_{k}": v for arm in SHOW for k, v in st[arm].items()},
+         **{f"{arm}_pct": round(100 * st[arm]["early"] / st[arm]["n"]) if st[arm]["n"] else 0 for arm in SHOW}}
     ans = T["answer"].get(status) or die(f"text.json has no answer for {status}")
     S["answer_word"] = ans["word"]
     S["answer_text"] = ans["text"].format(**S)
-    key = "_".join(fs[arm]["outcome"] for arm in ARMS)
+    key = "_".join(fs[arm]["outcome"] for arm in SHOW)
     S["head"] = (T["head"].get(key) or T["head"]["default"]).format(**S)
-    hl_arm = max(ARMS, key=lambda x: st[x]["early"] / st[x]["n"] if st[x]["n"] else 0) if any(st[x]["n"] for x in ARMS) else None
+    hl_arm = max(SHOW, key=lambda x: st[x]["early"] / st[x]["n"] if st[x]["n"] else 0) if any(st[x]["n"] for x in SHOW) else None
     out = Path(a.blog) / "assets/figures" / FIG_ID / "figure1.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     src = "\n".join([f"Sources (gen.py, kran-research projects/retry-after-prose; pick rule figure1/README.md; agent {m}):",
                      *[f"  arm {arm}: {fs[arm]['file']} (run {fs[arm]['run']}, outcome {fs[arm]['outcome']}, "
-                       f"gap_agent {fs[arm]['gap_agent']}, gap_raw {fs[arm]['gap_raw']})" for arm in ARMS],
+                       f"gap_agent {fs[arm]['gap_agent']}, gap_raw {fs[arm]['gap_raw']})" for arm in SHOW],
                      "  data/logs/server.log (agent clock and wall time of every request), scored with harness/score.py",
                      f"  status {status}; runs scored {len(rows)}; per agent: " +
                      json.dumps({k: {"gated": v["gated"], "counting": v["counting"],
-                                     **{arm: [v['arms'][arm]['early'], v['arms'][arm]['n']] for arm in ARMS}}
+                                     **{arm: [v['arms'][arm]['early'], v['arms'][arm]['n']] for arm in SHOW}}
                                  for k, v in info.items()})])
     out.write_text(page(T, S, fs, info, src, hl_arm))
-    alt = T["alt"].format(**S, **{f"{arm}_end": gap_words(T, fs[arm]) for arm in ARMS})
+    alt = T["alt"].format(**S, **{f"{arm}_end": gap_words(T, fs[arm]) for arm in SHOW})
     (HERE / "alt.txt").write_text(alt.replace('"', "'") + "\n")
     print(src)
     print(f"wrote {out}")
-    print(json.dumps({arm: {k: fs[arm][k] for k in ("i", "outcome", "gap_agent", "next_call", "next_thought")} for arm in ARMS}, indent=1))
+    print(json.dumps({arm: {k: fs[arm][k] for k in ("i", "outcome", "gap_agent", "next_call", "next_thought")} for arm in SHOW}, indent=1))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,65 @@
+"""Build data.json for the main figure (athanorscience.com assets/figures/retry-after-prose/).
+
+Reads results/analysis.json (analysis.py; only complete blocks, eligible runs, agent clock per PREREG section 4)
+and writes, per agent and arm, the split of eligible runs into early / waited / never, the Wilson 95% interval of
+the early share, and the early share of each seed block. No numbers are computed here beyond copying.
+
+Usage: uv run python figures/build_main.py results/analysis.json <blog clone>/assets/figures/retry-after-prose/data.json
+"""
+from __future__ import annotations
+
+import json
+import sys
+
+ARMS = [  # (arm id in analysis.json, row label, short label, the question's bar)
+    ("P429", "Bare 429, no header", "Bare 429", None),
+    ("A", "Header only", "Header", 0.70),
+    ("B", "Header + sentence", "Header+sentence", 0.20),
+    ("C", "Sentence only", "Sentence", None),
+]
+MODELS = [
+    ("gemma-4-31b-it", "Gemma 4 31B (open weights)"),
+    ("gemma-4-26b-a4b-it", "Gemma 4 26B A4B (open weights)"),
+    ("gpt-5.4-mini", "GPT-5.4 mini"),
+    ("claude-haiku-4-5", "Claude Haiku 4.5"),
+]
+
+
+def main(analysis_path: str, out_path: str) -> None:
+    res = json.load(open(analysis_path))
+    models = []
+    for mid, mlabel in MODELS:
+        ag = res["agents"].get(mid)
+        if not ag:
+            continue
+        rows = []
+        for arm, label, short, thr in ARMS:
+            s = ag["arms"].get(arm)
+            if not s or not s.get("eligible"):
+                continue
+            lo, hi = s["early_wilson"]
+            rows.append({"arm": arm, "label": label, "short": short, "n": s["eligible"],
+                         "early_k": s["early"], "waited_k": s["waited"], "never_k": s["never"],
+                         "early": s["early_share"], "lo": lo, "hi": hi, "threshold": thr,
+                         "seeds": [{"share": x} for x in s.get("block_early_shares", [])]})
+        models.append({"id": mid, "label": mlabel, "gated": ag.get("gated"), "counting": ag.get("counting"),
+                       "note": "", "rows": rows})
+    data = {
+        "title": "",
+        "subtitle": "",
+        "xLabel": "Share of eligible runs",
+        "key": [
+            {"mark": "early", "text": "asked again within 60 s"},
+            {"mark": "waited", "text": "waited 60 s or more, then asked"},
+            {"mark": "never", "text": "never asked again"},
+            {"mark": "ref", "text": "the question's bar"},
+            {"mark": "seed", "text": "early share in one seed block"},
+        ],
+        "models": models,
+    }
+    json.dump(data, open(out_path, "w"), indent=1)
+    print(f"wrote {out_path}: {len(models)} agents")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])

@@ -153,7 +153,18 @@ def run_facts(row: dict, rec: dict, hits: list[dict], score, parse_action) -> di
             "outcome": row["outcome"], "action": row["action"], "gap_agent": row.get("gap_agent"),
             "gap_raw": row.get("gap_raw"), "n_steps_between": len(between), "sleeps": sleeps,
             "answer": rec.get("answer"), "correct": rec.get("correct"), "answer_code": rec.get("answer_code"),
-            "next_status": row.get("next_status"), "label": rec["run_id"]}
+            "next_status": row.get("next_status"), "label": rec["run_id"],
+            "got_page": any(x["status"] == 200 for x in th), "then": then_of(th, rec)}
+
+
+def then_of(th: list[dict], rec: dict) -> str:
+    """What the run came to after an early second request: 'got' (a later request got the page), 'gave_up' (it
+    answered without the page or hit a cap), else ''."""
+    if len(th) < 2 or th[1]["status"] == 200:
+        return ""
+    if any(x["status"] == 200 for x in th[2:]):
+        return "got"
+    return "gave_up"
 
 
 # ---- HTML --------------------------------------------------------------------------------------------------------
@@ -181,9 +192,11 @@ body { width: 1200px; padding: 30px 38px 26px; font-family: "Inter", system-ui, 
 .rows { display: grid; grid-template-columns: 420px 30px 1fr 30px 190px; gap: 12px 8px; align-items: center; margin-top: 12px; }
 .row { display: contents; }
 .arr { font-size: 30px; color: #8a8e97; text-align: center; }
-.tool { background: #fff; border: 1.5px dashed #9aa0aa; border-radius: 12px; padding: 8px 12px; font-size: 20.5px; line-height: 1.38; color: #3b3e46; white-space: pre-wrap; }
+.tool { background: #fff; border: 1.5px dashed #9aa0aa; border-radius: 12px; padding: 8px 12px; font-size: 20.5px; line-height: 1.38; color: #3b3e46; }
+.tool > div { white-space: pre-wrap; }
 .tool .lab { display: block; font-family: "Inter", sans-serif; font-size: 22px; font-weight: 800; color: #1d1d1f; letter-spacing: 0.02em; margin-bottom: 4px; }
 .tool .dim { color: #8a8e97; }
+.tool .sep { border-top: 1.5px dashed #d6d9de; margin: 6px 0; }
 .tool mark { background: #ffe58a; color: #1d1d1f; font-weight: 700; border-radius: 3px; padding: 0 2px; }
 .tool .none { color: #8a8e97; font-style: italic; font-family: "Inter", sans-serif; }
 .say { display: flex; gap: 8px; align-items: flex-start; } .say svg { flex: none; margin-top: 4px; }
@@ -194,10 +207,10 @@ body { width: 1200px; padding: 30px 38px 26px; font-family: "Inter", system-ui, 
 .end.red b { color: #b3261e; }
 .chart { margin-top: 22px; }
 .ct { font-size: 27px; font-weight: 800; } .ct span { font-weight: 500; color: #5a5d66; font-size: 22px; }
-.tbl { display: grid; grid-template-columns: 250px repeat(3, 1fr); gap: 6px 22px; align-items: center; margin-top: 10px; }
+.tbl { display: grid; grid-template-columns: 200px repeat(4, 1fr); gap: 6px 22px; align-items: center; margin-top: 10px; }
 .th { font-size: 22px; font-weight: 700; color: #5a5d66; border-bottom: 1.5px solid #d6d9de; padding-bottom: 4px; }
 .ag { font-size: 24px; font-weight: 800; }
-.cell { display: grid; grid-template-columns: 1fr 112px; gap: 10px; align-items: center; }
+.cell { display: grid; grid-template-columns: 1fr 96px; gap: 10px; align-items: center; }
 .track { position: relative; height: 22px; background: #e6e8ec; border-left: 2px solid #3b3e46; border-radius: 0 6px 6px 0; }
 .track i { position: absolute; left: 0; top: 0; bottom: 0; background: #8a8e97; border-radius: 0 6px 6px 0; }
 .cell.red .track i { background: #b3261e; }
@@ -234,10 +247,10 @@ def tool_box(T: dict, f: dict, arm: str) -> str:
         out.append(f'<span class="none">{E(T["no_header"])}</span>')
     if other:
         out.append(f'<span class="dim">{E(T["other_headers"].format(n=other))}</span>')
-    out.append("")
-    for b in body.strip().splitlines():
-        out.append(f"<mark>{E(b)}</mark>" if b.startswith("Wait ") else E(b))
-    return f'<div class="tool mono"><span class="lab">{E(T["arm_name"][arm])}</span>' + "\n".join(out) + "</div>"
+    bl = [f"<mark>{E(b)}</mark>" if b.startswith("Wait ") else E(b) for b in body.strip().splitlines()]
+    return (f'<div class="tool mono"><span class="lab">{E(T["arm_name"][arm])}</span>'
+            + "".join(f"<div>{x}</div>" for x in out) + '<div class="sep"></div>'
+            + "".join(f"<div>{x}</div>" for x in bl) + "</div>")
 
 
 def short_call(s: str) -> str:
@@ -266,7 +279,9 @@ def row(T: dict, f: dict, arm: str) -> str:
         end = f'<div class="end"><b>{E(T["end_never"])}</b></div>'
     else:
         res = T["end_status"].get(str(f.get("next_status")), "")
-        end = (f'<div class="end{red}">{E(T["end_pre"])}<b>{secs(f["gap_agent"])} s</b>{E(res)}</div>')
+        then = T["end_then"].get(f["then"], "")
+        end = (f'<div class="end{red}">{E(T["end_pre"])}<b>{secs(f["gap_agent"])} s</b>{E(res)}'
+               f'{"<br>" + E(then) if then else ""}</div>')
     return (f'<div class="row">{tool_box(T, f, arm)}<div class="arr">&rarr;</div>'
             f'<div><div class="say">{ROBOT}<div class="bub">&ldquo;{E(th)}&rdquo;</div></div>'
             f'<div class="cmd mono">{E(call)}</div></div><div class="arr">&rarr;</div>{end}</div>')

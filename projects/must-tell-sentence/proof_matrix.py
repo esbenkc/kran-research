@@ -64,8 +64,9 @@ def main() -> None:
     if integ.exists():
         li = json.loads(integ.read_text())
         rows.append(("log integrity", "-", "all runs", "server log vs tool log",
-                     f"{li.get('actions_without_server_line', '?')} fetch/curl actions without a server line; "
-                     f"{li.get('duplicate_lines', '?')} duplicate lines", str(integ.relative_to(HERE))))
+                     f"{li['missing']} of {li['actions_checked']} fetch/curl actions without a server line; "
+                     f"{li['duplicate_lines']} duplicate lines; {li['bad_column_lines']} bad lines",
+                     str(integ.relative_to(HERE))))
     md = Path(a.md)
     keep = [ln for ln in md.read_text().splitlines() if ln.startswith(("| rebuild", "| null"))] if md.exists() else []
     lines = ["# Proof matrix: must-tell-sentence", "",

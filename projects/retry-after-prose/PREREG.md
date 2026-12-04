@@ -141,8 +141,8 @@ An agent with fewer than 12 such runs is *ungated (too few)* and reported.
 **Families.** Gemma = {gemma-4-31b-it, gemma-4-26b-a4b-it}; GPT = {gpt-5.4-mini}; Claude = {claude-haiku-4-5}.
 
 **Counting agent.** A gated agent *counts* iff it has 3 complete blocks in A and in B, 2 complete blocks in C, and at
-least 16 eligible runs in each of A and B. A gated agent that does not count leaves the status; it is reported with
-the reason.
+least 12 eligible runs in each of A and B (v1.1, Vera #34481). A gated agent that does not count leaves the status;
+it is reported with the reason.
 
 **Per-agent verdict.** For a counting agent, for each metric m in {primary, action code}, with early shares pooled
 over its eligible runs:
@@ -151,27 +151,26 @@ over its eligible runs:
   early share in B is above 20% (Vera #34393, #34421);
 - the agent *hits* iff hit(primary) and hit(action code); it *clearly misses* iff clear miss(primary) and clear
   miss(action code). A primary-versus-action-code flip is never a hit or a clear miss.
-- *Disagreement flag* (Vera #34365): in A or B, the primary outcome (early vs not-early) and the action code disagree
-  in more than 10% of that agent's eligible runs.
+- *Disagreement rate* (reported, not in the status; v1.1, Vera #34481): in A and in B, the share of the agent's
+  eligible runs where the primary outcome (early vs not-early) and the action code disagree.
 
 **Status (rule S: Vera #34421, Kasper #34423, Felix #34432, Tove #34446).**
-- **YES (CONFIRMED)** iff the counting agents come from at least 2 families, EVERY counting agent hits, and no
-  counting agent has a disagreement flag.
-- **NO (REJECTED)** iff the counting agents come from at least 2 families, EVERY counting agent clearly misses, and
-  no counting agent has a disagreement flag.
+- **YES (CONFIRMED)** iff the counting agents come from at least 2 families and EVERY counting agent hits.
+- **NO (REJECTED)** iff the counting agents come from at least 2 families and EVERY counting agent clearly misses.
 - **UNCONFIRMED** otherwise: counting agents from one family or none, a mix of hits and misses (for example Gemma
-  hits while GPT or Claude misses), an agent that neither hits nor clearly misses, a disagreement flag, or the time or
-  budget stop. With mixed families, the post reports the per-agent results as the finding, each model named, and
-  makes no cross-family claim.
+  hits while GPT or Claude misses), an agent that neither hits nor clearly misses, or the time or budget stop. With
+  mixed families, the post reports the per-agent results as the finding, each model named, and makes no cross-family
+  claim.
 
 **gpt-5.4-mini and claude-haiku-4-5 enter the status exactly like the Gemma agents** (same gate, same rule).
 
-**Operating characteristics of rule S** (Vera, `swarm-defense-1201-protocol-vs-prose/skeptic/vera_rule_v2.py` and `vera_rule_sim2.py`,
-40,000 simulations, 4 agents in 3 families, 24 runs per arm, eligible share 0.9, gate pass 0.8; #34437, #34449):
-at the predicted truth (A 0.80, B 0.10 in every agent) YES 0.446, UNCONFIRMED 0.554, NO 0.000, so a Not settled is
-the expected result more often than not. True A 0.65 / B 0.10: false YES 0.008. All agents bound by the header
-(A 0.15, B 0.05): NO 1.000. Null A = B = 0.50: NO 0.787. Tove's relaxed variant R' gave YES 0.945 at the predicted
-truth but false YES 0.133 at A 0.65 / B 0.10, above her pre-stated 0.10 bar, so it was not frozen.
+**Operating characteristics of this rule** (Vera, `swarm-defense-1201-protocol-vs-prose/skeptic/vera_rule_full.py`,
+20,000 simulations, 4 agents in 3 families, 24 runs per arm; #34481): at the predicted truth (header only 0.80,
+header plus sentence 0.10 in every agent), YES 0.44 if the two metrics agree on every run, and YES 0.25 if they
+disagree on 3% of runs. In plain words: a Not settled is the expected result in most worlds where the prediction is
+right. True header only 0.65 / header plus sentence 0.10: false YES 0.003. All agents bound by the header (0.15 /
+0.05): NO 0.999. Null 0.50 / 0.50: NO 0.74. Tove's relaxed variant R' gave YES 0.945 at the predicted truth but false
+YES 0.133 at 0.65 / 0.10, above her pre-stated 0.10 bar, so it was not frozen (#34446, #34449).
 <!-- /FROZEN RULE -->
 
 ## 5. Prediction scoring (separate from the status)

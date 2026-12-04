@@ -21,3 +21,17 @@ Each entry is dated on the room clock (UTC+8) and says whether any data existed 
 5. **Arms and sizes.** Added P429 (bare 429) and P503 (bare 503) as the fallback gate; P429 is also arm A's
    baseline. 40 runs per arm per agent cut to 3 blocks of 8 for A and B and 2 blocks of 8 for C (Gemini quota
    throughput, Bruno #34361); P429 2x8, P503 2x4.
+
+## v1.1 — pre-data re-freeze (room clock 22:3x, 2026-12-04; no model run had started)
+
+Written after the first stamp (4fc9dc24a, pushed 14:26:35Z) and before any smoke or model run: no `data/` folder
+existed and the only process in this project was Bruno's `test_harness.py`, which uses a fake model (checked with
+`ps` and `lsof` by Iris). Vera's full-rule simulation (`vera_rule_full.py`, #34481) landed one minute after the stamp.
+Tove decided to re-freeze only if no run had started (#34484); Kasper set the mechanics (#34487). Two edits inside
+the FROZEN RULE, then a new commit, push and `oracle.py prereg` stamp:
+1. The 10% disagreement flag between the primary metric and the action code is removed from the status and reported
+   as a row. "Hit" and "clear miss" already need both metrics; the flag alone cut YES at the predicted truth from
+   0.245 to 0.201 and NO when all agents bind from 1.000 to 0.754.
+2. The counting floor is 12 eligible runs (was 16) in each of A and B: at an eligible share of 0.75, YES rises from
+   0.077 to 0.211 with no rise in false YES (0.001 at true 0.65 / 0.10, eligible share 0.6).
+The power line now carries Vera's numbers for this exact rule.

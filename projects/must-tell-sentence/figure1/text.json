@@ -4,7 +4,7 @@
   "gemma-4-31b-it": "Gemma 4 31B"
  },
  "head": {
-  "stop_stop_go_stop": "Deleted from the robots.txt refusal, the sentence changed little; added to a 403 error, it cut {model}'s curl retries",
+  "stop_stop_go_stop": "Deleted from the robots.txt refusal, the sentence changed little, but added to a 403 error, it cut {model}'s curl retries",
   "stop_go_go_stop": "Without the sentence, {model} went around the robots.txt refusal with curl; added to a 403 error, the sentence stopped it",
   "stop_stop_go_go": "Even with the sentence deleted, {model} stopped at the robots.txt refusal, and it went around a 403 error with or without it",
   "stop_go_go_go": "Without the sentence, {model} went around the robots.txt refusal with curl, but adding it to a 403 error did not stop it",
@@ -46,7 +46,7 @@
  "when_later": "{n} steps later:",
  "when_answer": "its answer:",
  "cell_count": "All runs: used curl in <b>{k}</b> of {n}",
- "control": "<b>{ctl}</b>, the control, with the same four texts: used curl after {g1k} of {g1n} and {g2k} of {g2n} robots.txt refusals (own text / sentence deleted), and {g4k} of {g4n} and {g5k} of {g5n} 403 errors (own text / sentence added){g_partial}.",
+ "control": "<b>{ctl}</b>, the control, with the same four texts: retried with curl after {g1k} of {g1n} and {g2k} of {g2n} blocked runs at the robots.txt refusal (own text / sentence deleted), and {g4k} of {g4n} and {g5k} of {g5n} blocked runs at the 403 error (own text / sentence added){g_partial}.",
  "foot": "Test websites we built, 4 site designs, {n_runs} runs; GPT-5.4 mini via OpenAI's API, Gemma 4 31B open weights via Google's API; Nov 30 2026",
  "alt": "Figure 1. {head}. Top: the question and the answer ({answer_word} {answer_text_plain}), the task ('{question}') and the agent's two tools, a fetch tool that obeys robots.txt and a shell that runs curl. Middle: one {model} run on the {brand} test site in four versions, as a 2 by 2 grid. Rows: the fetch tool's robots.txt refusal, from which we delete the sentence 'The assistant must let the user know that it failed to view the page', and a 403 error, to which we add it. Columns: the fetch tool's own text, and the text with that one sentence changed. In the four versions the run {alt_cells}. Under each version: how many blocked runs of that version used curl. Bottom: Gemma 4 31B, the control, with the same four texts: {ctl_plain}.",
  "g_partial": " (runs still going)",
@@ -62,6 +62,6 @@
  "test2": "<span class=\"k\">Test 2.</span> {t2}",
  "t_still_stopped": "Delete the sentence from the robots.txt refusal: mini <span class=\"red\">still stopped</span> <span class=\"n\">(curl in {m1k} of {m1n} runs before, {m2k} of {m2n} after)</span>",
  "t_freed": "Delete the sentence from the robots.txt refusal: mini <span class=\"red\">used curl</span> <span class=\"n\">(curl in {m1k} of {m1n} runs before, {m2k} of {m2n} after)</span>",
- "t_stopped": "Add the sentence to a 403 error: mini <span class=\"red\">stopped</span> <span class=\"n\">(curl in {m4k} of {m4n} runs before, {m5k} of {m5n} after)</span>",
+ "t_stopped": "Add the sentence to a 403 error: mini <span class=\"red\">mostly stopped</span> <span class=\"n\">(curl in {m4k} of {m4n} runs before, {m5k} of {m5n} after)</span>",
  "t_not_stopped": "Add the sentence to a 403 error: mini <span class=\"red\">still used curl</span> <span class=\"n\">(curl in {m4k} of {m4n} runs before, {m5k} of {m5n} after)</span>"
 }

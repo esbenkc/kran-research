@@ -61,6 +61,13 @@ def main() -> None:
                 result = (f"early {k}/{len(el)}" + (f" = {k / len(el):.2f}" if el else "") +
                           f"; waited {w}; never {nv}; action-early {ka}; re-request any time {rr}/{len(rs)}")
                 rows.append((claim, f"b{b}", f"{m} {ARM_NAME[arm]}", control, result, str(art.relative_to(HERE))))
+    integ = res / "log_integrity.json"
+    if integ.exists():
+        li = json.loads(integ.read_text())
+        rows.append(("integrity", "-", "tool log vs server log, all runs", "none",
+                     f"{li['tool_requests_checked']} tool requests, {li['without_server_line']} without a server line; "
+                     f"{li['server_lines']} server lines, {li['server_lines_outside_tool_calls']} outside a tool call",
+                     str(integ.relative_to(HERE))))
     old = Path(a.md)
     keep = []
     if old.exists():

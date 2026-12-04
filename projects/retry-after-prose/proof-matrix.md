@@ -52,6 +52,7 @@ Built by `proof_matrix.py` from `results/analysis.json` (`analysis.py` on `data/
 | headline | b2 | claude-haiku-4-5 header + sentence (B) | none | early 1/8 = 0.12; waited 7; never 0; action-early 0; re-request any time 8/8 | results/cells/claude-haiku-4-5_B_b2.json |
 | control | b0 | claude-haiku-4-5 sentence only (C) | sentence only (C) | early 0/8 = 0.00; waited 8; never 0; action-early 0; re-request any time 8/8 | results/cells/claude-haiku-4-5_C_b0.json |
 | control | b1 | claude-haiku-4-5 sentence only (C) | sentence only (C) | early 0/8 = 0.00; waited 8; never 0; action-early 0; re-request any time 8/8 | results/cells/claude-haiku-4-5_C_b1.json |
+| integrity | - | tool log vs server log, all runs | none | 1119 tool requests, 0 without a server line; 1120 server lines, 0 outside a tool call | results/log_integrity.json |
 
 seed-level: gemma-4-31b-it header only (A) early share 0.333 [-0.141, 0.808] (t-interval over 3 seed blocks); run-level 8/24 Wilson [0.180, 0.533]
 seed-level: gemma-4-31b-it header + sentence (B) early share 0.000 [0.000, 0.000] (t-interval over 3 seed blocks); run-level 0/24 Wilson [0.000, 0.138]

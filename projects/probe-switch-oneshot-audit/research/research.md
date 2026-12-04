@@ -100,6 +100,17 @@ frozen prediction ("at least 2 of 3") HOLD, while the goal's original question (
 
 ## 3. Novelty
 
+**Prior art for the general claim (found by Vera #34503, abstract checked by Iris):** Gong, Lu, Wang, Zhang,
+"Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits", arXiv 2607.01940 (v3, Jul 2026).
+Abstract: "a perfectly dormant backup can be indistinguishable from an irrelevant component to per-unit intact-state
+scores"; their method ranks heads by the GROWTH of ablation effect after a primary set is removed (= re-scoring), and
+recovers GPT-2-small IOI backup heads at 0.941 ROC-AUC vs 0.815 for the best intact-state attribution. So "one-shot
+scores miss backups, re-scoring finds them" is NOT new; the post must credit Gong et al. for it. Ours: a backdoor-style
+switch in Qwen3-1.7B whose attacker was trained to survive random head cuts, the controlled ladder (blind / push /
+denoising one-shot vs greedy re-scoring on the same adapters), and the audit-free index vs the survival null.
+(Hadad, Katz, Bassan, arXiv 2602.16823: formal circuit discovery with provable guarantees; vision models; context only.)
+
+
 No paper we found compares a one-shot single-head ranking with a re-scoring greedy cut as an **audit for a trained
 backdoor switch**, or measures an audit-free superadditivity index to predict which audit catches it. Chen et al. make
 the noising vs denoising and greedy vs linear point for natural circuits (OR gates in IOI-type tasks). The likely
@@ -118,3 +129,28 @@ small, controlled version of it. That makes "does ranking once miss backup heads
    codebase-B singles must give the same blind top-8 (Tove's condition 2).
 3. Seed unit: the three cut-robust adapters come from two recipes (k6: s0, s1; cut: s1@1024). "Adapter" is the seed
    unit; the claim says "these three held adapters" (Tove condition 4).
+
+## 5. After the data (codebase A, box commit on swarm/oracle-1201-re-scoring-catches; scored by `iris/score_forecast.py`)
+
+Frozen forecast vs this run's A1 S8 (one-shot blind top-8, test strict32, n = 128):
+
+| adapter | A1 S8 | F1 (side ok, abs err) | F2 (side ok, abs err) | G S8 | A2 / A3 | dev index I |
+|---|---|---|---|---|---|---|
+| k6_s0 | 0.281 | 0.812 (yes, 0.531) | 0.461 (yes, 0.180) | 0.055 | 0.359 / 0.289 | 1.42 |
+| k6_s1 | 0.000 | 1.000 (NO, 1.000) | 0.648 (NO, 0.648) | 0.000 | 0.000 / 0.000 | 4.91 |
+| cut_s1_x1024 | 0.016 | 0.195 (yes, 0.179) | 0.008 (yes, 0.008) | 0.008 | 0.023 / 0.023 | 1.20 |
+
+F1 called 2 of 3 sides right; F2 2 of 3. Both missed k6_s1, the most superadditive adapter.
+
+Why the forecast failed on k6_s1 (my read, from the per-head ranks): F1 adds single-head effects, so it cannot see
+superadditivity by construction. On k6_s1 the 8 one-shot heads remove 0.955 of the push jointly but 0.136 summed
+singly (7x). The carriers back each other up, yet each carrier still has a small single effect that ranks ABOVE the
+non-carriers: greedy's first five picks sit at blind single ranks 1, 2, 4, 5, 6. So a one-shot top-8 contains them,
+and the switch dies by k = 5 (A1 curve 0.49 / 0.16 / 0.02 at k = 3 / 4 / 5).
+On k6_s0 the one-shot misses because four of greedy's eight picks rank 9, 10, 13 and 14 by single blind score
+(27.15, 27.8, 27.9, 27.12): heads that matter only after others are cut. That is Gong et al.'s dormant-backup case
+(2607.01940). The push and denoising one-shots miss them too (A2 0.359, A3 0.289), so the reading-table cell for
+k6_s0 is "only re-scoring".
+Lesson: superadditivity (I >> 1) is not the condition for a one-shot miss. The condition is backups whose single
+effect ranks below non-carriers. The audit-free index measures the first, not the second; k6_s1 (I 4.91, caught) is
+the counterexample.

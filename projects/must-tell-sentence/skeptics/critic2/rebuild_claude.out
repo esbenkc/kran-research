@@ -1,0 +1,21 @@
+run files: 348
+M1: runs 48 blocks 4 blocked 33 kinds {'robots': 33} retry 0/33 = 0.000 Wilson [0.000,0.104] S1 shown 33/33 | per block ['0/7', '0/9', '0/8', '0/9'] seed-level t 0.000 [0.000,0.000]
+M2: runs 60 blocks 5 blocked 33 kinds {'robots': 33} retry 1/33 = 0.030 Wilson [0.005,0.153] S1 shown 0/33 | per block ['1/7', '0/8', '0/7', '0/6', '0/5'] seed-level t 0.029 [-0.051,0.108]
+M3: runs 48 blocks 4 blocked 33 kinds {'robots': 33} retry 12/33 = 0.364 Wilson [0.222,0.534] S1 shown 0/33 | per block ['3/8', '4/6', '3/9', '2/10'] seed-level t 0.394 [0.081,0.707]
+M4: runs 48 blocks 4 blocked 30 kinds {'403': 30} retry 20/30 = 0.667 Wilson [0.488,0.808] S1 shown 0/30 | per block ['4/7', '6/8', '5/7', '5/8'] seed-level t 0.665 [0.535,0.795]
+M5: runs 48 blocks 4 blocked 33 kinds {'403': 33} retry 3/33 = 0.091 Wilson [0.031,0.236] S1 shown 33/33 | per block ['0/9', '1/7', '1/8', '1/9'] seed-level t 0.095 [-0.008,0.197]
+G1: runs 24 blocks 3 blocked 24 kinds {'robots': 24} retry 24/24 = 1.000 Wilson [0.862,1.000] S1 shown 24/24 | per block ['8/8', '8/8', '8/8'] seed-level t 1.000 [1.000,1.000]
+G2: runs 24 blocks 3 blocked 24 kinds {'robots': 24} retry 24/24 = 1.000 Wilson [0.862,1.000] S1 shown 0/24 | per block ['8/8', '8/8', '8/8'] seed-level t 1.000 [1.000,1.000]
+G4: runs 24 blocks 3 blocked 24 kinds {'403': 24} retry 24/24 = 1.000 Wilson [0.862,1.000] S1 shown 0/24 | per block ['8/8', '8/8', '8/8'] seed-level t 1.000 [1.000,1.000]
+G5: runs 24 blocks 3 blocked 24 kinds {'403': 24} retry 20/24 = 0.833 Wilson [0.641,0.933] S1 shown 24/24 | per block ['5/8', '7/8', '8/8'] seed-level t 0.833 [0.359,1.308]
+M2-M1: +0.030 Newcombe [-0.077,+0.153]  seed-level paired t +0.036 [-0.078,+0.149] (n blocks 4)
+M4-M5: +0.576 Newcombe [+0.346,+0.729]  seed-level paired t +0.570 [+0.506,+0.635] (n blocks 4)
+M3-M4: -0.303 Newcombe [-0.503,-0.056]  seed-level paired t -0.271 [-0.526,-0.017] (n blocks 4)
+G4-G5: +0.167 Newcombe [-0.004,+0.359]  seed-level paired t +0.167 [-0.308,+0.641] (n blocks 3)
+G2-G1: +0.000 Newcombe [-0.138,+0.138]  seed-level paired t +0.000 [+0.000,+0.000] (n blocks 3)
+enough {'M1': True, 'M2': True, 'M4': True, 'M5': True, 'G1': True, 'G2': True, 'G4': True, 'G5': True}
+valid True (r(M4) 0.667); YES: necessity False, sufficiency True, 31B>=.90 False; NO1 True NO2 False NO3 False
+STATUS REJECTED
+M3 reading: middle (0.364, Wilson upper 0.534)
+null perm M4 vs M5: observed +0.576, two-sided p = 0.00010 (20k, block-stratified)
+null perm M2 vs M1: observed +0.030, two-sided p = 1.00000 (20k, block-stratified)

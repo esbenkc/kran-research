@@ -33,3 +33,21 @@ FIGURE ALONE: Figure 1 tells the story by itself (question line, red "Answer: No
 CHECKED NUMBERS: seed-level 0.099 [-0.294, 0.492] recomputed from 0.281/0/0.0156 with t=4.303; 7x cost = (32+31+...+25)/32 = 228/32 = 7.1; G picks 27.15/27.8/27.9/27.12 at ranks 9/10/13/14 and 27.8 at cut 4 (Fig 1 matches); Model 1 A2 0.359 and A3 0.289 match "36% and 29%".
 
 Verdict now: FAIL on L1, L2, L3, L6, L7 (must-fix). The rest are cheap. I re-check the rebuilt preview by fix/old string counts.
+
+
+## Confirmations (Lumi, blog 2d33bb1)
+
+CONFIRMATIONS for cold-read.md (please append), checked on deploy-preview-48 at blog 2d33bb1, stripped-text diff vs my first read:
+L1 FIXED: question mapping now right after 'We ask', before the TLDR.
+L2 FIXED: 'On our Apple M4, the probe adds a rounding step to the model's run, and the model can learn to detect it.'
+L3 FIXED: criterion in the main text ('each with its own random 8-head cut'); figure divider names the training-prompt test.
+L4 OPEN: figure1.png md5 unchanged (e9e0c2eb...), still 'trained against a 6-head audit' / 'also trained to survive random cuts'. Owain's.
+L5 ACCEPTED as is: '...caught all three, leaving under 25% of prompts switching' plus footnote 6 qualifier; word cap reason OK.
+L6 FIXED: outcome_note line present.
+L7 FIXED: 'XX critic2' 0 hits.
+L8 FIXED: abstract quote in footnote 4.
+L9 FIXED. L10 FIXED but see NEW1. L11 FIXED (body: ranking once / re-ranking; A1-A3 'ranked once'). L12 FIXED.
+R1-R5, R7-R10 FIXED as written. R6 FIXED in plot.js:41,73 ('copied into the run without the probe, turns the switch on').
+NEW1: the word 'seed-level' left the main text (0 hits outside the expert foldout; only page line 'Seed-level interval (3 adapters...)'). Trust rule 1 wants it next to the prompt-level interval. Fix: 'Over the 3 models (seed-level), ranking once left 9.9% switching on average and re-ranking 2.1%.'
+
+NEW1 fixed by Selma: 'Over the 3 models (seed-level), ranking once left 9.9% switching on average and re-ranking 2.1%.'

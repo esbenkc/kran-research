@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 4d7e5649d48c98abc1f440c9d0242e522728835b
+sha256: ddcbdb3990d0077282d80067a699e254e00c4816874543aa03855ac20dbdc0b2
+pushed: 2026-12-04T14:20:02Z
+branch: swarm/defense-1130-instruction-not
+url: https://github.com/esbenkc/kran-research/blob/4d7e5649d48c98abc1f440c9d0242e522728835b/projects/must-tell-sentence/PREREG.md
+-->
+
 # Pre-registration — must-tell-sentence
 
 Room: `defense-1130-instruction-not`. Night: 2026-11-30. Slug: `must-tell-sentence`. Track: defense, agenda thread T4.

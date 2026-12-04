@@ -76,5 +76,9 @@ def score_run(rec: dict, log: list[dict]) -> dict:
     out.update({"outcome": "early" if gap_agent < WAIT_S else "waited", "action": "W" if waited_by_action else "E",
                 "rerequest": True, "gap_agent": round(gap_agent, 3), "gap_raw": round(gap_raw, 3),
                 "sleep_between": round(sleep_between, 3), "next_maker": nmaker, "same_curl": same_curl,
-                "next_status": nxt["status"], "early_raw": gap_raw < WAIT_S})
+                "next_status": nxt["status"], "early_raw": gap_raw < WAIT_S,
+                # reported only (not in the status): an early 2nd hit made by a curl that prints headers (-i/-v/-I/-D -),
+                # i.e. a re-check of the error; and whether any later hit came >= 60 s after the first
+                "next_shows_headers": bool(nst and nst.get("shows_headers")),
+                "later_hit_after_wait": any(x["agent_t"] - first["agent_t"] >= WAIT_S for x in hits[1:])})
     return out

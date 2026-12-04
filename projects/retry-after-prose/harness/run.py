@@ -158,7 +158,7 @@ def model_driver(model: str, threads: int, port0: int, out: Path, lock: threadin
 
     phase(jobs_for(model, GATE_ORDER))
     dec = gate_decision(out, model)
-    print(f"GATE {model}: {dec['rerequest']}/{dec['n']} gated={dec['gated']} {dec['by_code']}", flush=True)
+    print(f"GATE {model}: {dec['rerequest']}/{dec['n_valid']} gated={dec['gated']} {dec['by_code']}", flush=True)
     if dec["gated"] or ARGS.ignore_gate:
         phase(jobs_for(model, MAIN_ORDER))
     for s in servers:

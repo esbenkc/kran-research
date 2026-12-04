@@ -35,4 +35,21 @@ VERDICT: FAIL for now (8 LOST, 7 READ TWICE). I will confirm each fix by string 
 
 ## Fixes applied by Selma (write)
 
-(filled after the fix batch; Lumi confirms each fix on the next preview)
+Blog commit 7002803 (PR #46). Each item, the new text:
+- L1 TLDR: "Our rule for a No needed every agent to clearly miss our 70% or 20% bar. Gemma 4 26B A4B missed only the 20% bar, by one run. With 8 instead of 9 early runs, the answer would be Not settled."
+- L2 results: "With the sentence, Gemma 4 26B A4B asked again early in 38% of runs, with an interval of 21% to 57%. Over blocks of 8 runs, the seed-level interval is 0% to 91% and would not settle it." The rule sentence before it says the rule used the interval over runs.
+- L3 limits 2: "The status applies our frozen rule to the counts we saw. The firm part is the header: ... The fragile part is whether all four agents miss our bars. A rerun would more likely give Not settled." (status call: Tove #34706, Kasper #34705)
+- L4 TLDR no longer says "checked once" (26B: "still did in 22 of 24"); results: "In its 22 early runs, it sent 1 to 5 extra requests, a median of 2. In 17 of them, it then paused ..."; figure note (Felix 961037b): "17 of its 22 early runs asked again before 60 s, then waited the full 60 s."
+- L5: "With the header alone, it gave up in 11 of 24 runs: 8 after an early retry, 3 without retrying."
+- L6: "Our earlier robots.txt result then more likely came from what the refusal said, not its form."
+- L7: "To us, the weak point is the tool." (stance kept per STYLE checklist 11, speaker plural as in robots-refusal-curl)
+- L8 prereg outcome_note: "Only Gemma 4 26B A4B matched with the header alone (22 of 24), but not with the sentence (9 of 24)."
+- a: "Each reply has headers (short fields for programs) and a body (text for people)."
+- b: "We read the code of three common agent tools. On a 429, they pass on only the body or an error line."
+- c limits 1: "The No depends on a single run out of 24 for Gemma 4 26B A4B."
+- d: "Both a Yes and a No needed agents from two model families." (true per the frozen rule: NO also needs counting agents from >= 2 families; foldout now says so)
+- e: "For a No, each agent's whole 95% interval over runs had to sit past one of our two bars."
+- f: "We kept only agents that ask again when nothing tells them to wait."
+- g: main figure subtitle and axis now "Share of runs" (Felix f2c081f).
+- Terms: "its thoughts" -> "its reasoning text"; "status line" -> "show the full reply, headers included, on an error"; blocks defined in the L2 sentence and caption.
+- Date: stays 2026-12-01 (lab_night convention; Kasper #34705).

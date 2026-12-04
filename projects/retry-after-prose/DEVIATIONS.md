@@ -35,3 +35,28 @@ the FROZEN RULE, then a new commit, push and `oracle.py prereg` stamp:
 2. The counting floor is 12 eligible runs (was 16) in each of A and B: at an eligible share of 0.75, YES rises from
    0.077 to 0.211 with no rise in false YES (0.001 at true 0.65 / 0.10, eligible share 0.6).
 The power line now carries Vera's numbers for this exact rule.
+
+## v1.2 — build facts and run incidents (Bruno, during the run; no rule change)
+
+Facts known only after the stamp (PREREG header note) and incidents of the run. None changes the FROZEN RULE.
+1. **Harness.** Runs use the box clone `~/work/defense-1201-protocol-vs-prose/box` (separate git clone; the shared
+   clone is never touched by a running job). Code at run start: 46612d6 (gate order) + 47fb117 (print fix, below).
+   System prompt sha256 a652e9fe1c676c31..., tool list sha256 41a035de616acfa7... (in every run record).
+   Model snapshots as the APIs report them: claude-haiku-4-5-20251001, gpt-5.4-mini-2026-03-17; Gemma 4 on the
+   Gemini API reports its own `modelVersion` per call (in every run record, `replies[].meta.model_version`).
+2. **Smoke.** `smoke/` (1 run per arm per agent, labels `@smoke2`, never in the analysis). A first smoke attempt
+   (06:29 PST) failed at once on Gemma: the step seed (run seed x 1000 + step) overflowed the Gemini API's int32 seed
+   field (HTTP 400). Fixed in 82d8316 (run seed < 2^20); that attempt's folder was deleted before the real smoke.
+3. **Restart 1 (06:39 PST, 22:39 room clock).** `run.py:161` printed a key renamed earlier (`dec['n']`) and killed
+   gpt-5.4-mini's worker thread just after its gate file was written (`data/gate/gpt-5.4-mini.json`, 23/24). Fixed in
+   47fb117; the process was restarted with session tag `@s2`. Finished runs (27 files) were kept; runs killed mid-way
+   were rerun with the same seeds under `@s2` labels. Their `@s1` server lines stay in `server.log` under labels that
+   no run record uses, so scoring (by run label) never reads them.
+4. **API caps.** `run.py` read the spend file from the wrong folder (`data/cache/cost.jsonl` instead of
+   `data/cost.jsonl`), so the per-model caps ($1.50 mini, $2.00 haiku) and the $4.50 stop could not fire in the
+   running process. Spend is checked by hand during the run (06:43 PST: mini $0.068, haiku $0.049); the code is fixed
+   for any restart.
+5. **Reported rows added before any A/B/C result was read** (never in the status): `early_recheck_curl_headers`
+   (an early second request made by a curl that prints headers, i.e. a re-check of the error) and
+   `early_then_waited` (an early run that later also made a request 60 s or more after the first). Smoke showed
+   immediate `curl -i` / `curl -v` / `curl -D -` re-checks after the first 429 (Bruno #34531).

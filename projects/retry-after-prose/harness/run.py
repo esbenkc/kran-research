@@ -48,7 +48,7 @@ def jobs_for(model: str, blocks) -> list[tuple[str, str, int]]:
 
 
 def spent_usd(out: Path, model: str | None = None) -> float:
-    f = out / "cache" / "cost.jsonl"
+    f = out / "cost.jsonl"  # backends write <cache>/../cost.jsonl = <out>/cost.jsonl
     if not f.exists():
         return 0.0
     rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]

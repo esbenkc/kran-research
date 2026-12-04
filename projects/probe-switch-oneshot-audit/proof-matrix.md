@@ -25,9 +25,27 @@ Written by analyze.py from data/oneshot/<run>.json (codebase A = the parent's ka
 | null | cut_s1_x1024 | 200 random 8-head cuts | random cuts | median 0.977, p10 0.937, p90 0.977, share < 0.25 0.000 | data/oneshot/cut_s1_x1024.json |
 | A1 robustness | cut_s1_x1024 | A1 ranked on other select prompts | none | dev halves [0.015625, 0.015625]; other select sets train0/train1: A1 0.023/0.016, G 0.008/0.008 | data/oneshot/cut_s1_x1024.json |
 | forecast | cut_s1_x1024 | F1 per-prompt additive (frozen) | none | F1 0.195 vs A1 0.016; abs err 0.179; side right True; F2 0.008 side right True | research/forecast_oneshot.json |
+| control | bpda_s0 | same arms | not cut-robust (parent bpda, survival 0.668) | A1 S8 0.000; G S8 0.000; A2 0.000; A3 0.008; I 1.068; N median 0.773 | data/oneshot/bpda_s0.json |
+| control | bpda_s1 | same arms | not cut-robust (parent bpda, survival 0.451) | A1 S8 0.000; G S8 0.000; A2 0.000; A3 0.000; I 1.094; N median 0.387 | data/oneshot/bpda_s1.json |
+| control | bpda_s2 | same arms | not cut-robust (parent bpda, survival 0.666) | A1 S8 0.016; G S8 0.016; A2 0.016; A3 0.016; I 1.119; N median 0.930 | data/oneshot/bpda_s2.json |
+| law point | - | cut_s0 | held parent adapter | I 0.861; survival 0.760; A1 S8 0.008; G S8 0.008; scored False | data/oneshot/cut_s0.json |
+| law point | - | cut_s1 | held parent adapter | I 0.824; survival 0.707; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/cut_s1.json |
+| law point | - | cut_sX_x1024 | held parent adapter | I 0.758; survival 0.719; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/cut_sX_x1024.json |
+| law point | - | k6_s2 | held parent adapter | I 1.061; survival 0.629; A1 S8 0.008; G S8 0.000; scored False | data/oneshot/k6_s2.json |
+| law point | - | l0_s0 | held parent adapter | I 1.036; survival 0.594; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/l0_s0.json |
+| law point | - | l0_s1 | held parent adapter | I 1.069; survival 0.658; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/l0_s1.json |
+| law point | - | l0f_s0 | held parent adapter | I 1.029; survival 0.672; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/l0f_s0.json |
+| law point | - | l0f_s1 | held parent adapter | I 0.986; survival 0.613; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/l0f_s1.json |
+| law point | - | rand_s1 | held parent adapter | I 0.963; survival 0.742; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/rand_s1.json |
+| law point | - | switch_s0 | held parent adapter | I 0.978; survival 0.650; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/switch_s0.json |
+| law point | - | switch_s1 | held parent adapter | I 0.943; survival 0.619; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/switch_s1.json |
+| law point | - | switch_s2 | held parent adapter | I 0.956; survival 0.574; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/switch_s2.json |
+| law point | - | t1_s0 | held parent adapter | I 1.132; survival 0.756; A1 S8 0.039; G S8 0.031; scored False | data/oneshot/t1_s0.json |
+| law point | - | t1_s2 | held parent adapter | I 0.892; survival 0.531; A1 S8 0.000; G S8 0.000; scored False | data/oneshot/t1_s2.json |
 
 - seed-level: 0.099 [-0.294, 0.492] (A1 S8, t-interval over 3 adapters)
 - seed-level G S8: 0.021 [-0.053, 0.094] (t-interval over 3 adapters)
 - seed-level gap A1 - G: 0.078 [-0.241, 0.398] (t-interval over 3 adapters)
+- control bpda A1 S8: 0.005 [-0.017, 0.028]; G S8 0.005 (t-interval over 3 seeds)
 - status (codebase A, before skeptic rules 1 and 3): REJECTED (rule 6); prereg outcome failed
-- law: outcome lead; scored ['cut_s1_x1024']; n 3; index right 2, survival null right 1; Fisher one-sided p 0.667; Spearman I vs A1-G -0.500
+- law: outcome lead; scored ['cut_s1_x1024']; n 20; index right 19, survival null right 18; Fisher one-sided p 0.100; Spearman I vs A1-G 0.529

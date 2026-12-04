@@ -39,3 +39,16 @@ before or after the first counted model run. No entry changes the FROZEN RULE bl
    index 4 to each MAIN cell with < 30 blocked runs; M3 never extends; the decision is written to `data/extension.json`.
    No new mini run after 2026-12-05 02:00 +08:00 (room clock), no new 31B run after 02:15 +08:00; no new run once
    OpenAI spend in `data/cost.jsonl` reaches $5.00. A run that raises is retried with the same seed as `#aN` (parent).
+
+## v1.2 run log (Bruno, post-data; facts only, no rule change)
+
+7. **What ran.** One launch, no restart, no harness error (no `data/logs/harness_errors.jsonl`), no rerun label.
+   gpt-5.4-mini: 252 runs (14:31-14:44 UTC); Gemma 4 31B: 96 runs (14:31-16:50 UTC, ~1.45 min per run). Neither time
+   stop nor the $5.00 cap was reached. OpenAI spend $1.771 (`data/cost.jsonl`); Gemma $0. Peak RSS of the whole
+   process tree 365 MB (`data/logs/rss.log`).
+8. **Extension rule fired once, as frozen.** After 4 blocks the blocked counts were M1 33, M2 28, M4 30, M5 33 (M3 33,
+   never extended), so block 5 (run indices 48-59) ran for M2 only (`data/extension.json`); M2 ended with 33 blocked
+   runs of 60.
+9. **Log integrity.** `log_integrity.py`: 2,211 tool actions checked, 0 without their server line, 0 duplicate and 0
+   malformed access-log lines (`results/log_integrity.json`). As in the parent, the tool's Readability.js step exits 1
+   on some pages under node v26.10.0 and the tool uses its own Python extractor (every cell alike).

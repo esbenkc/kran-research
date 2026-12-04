@@ -1,9 +1,9 @@
 <!-- PREREG RECORD (written by oracle.py prereg; do not edit)
-commit: 4fc9dc24a15326536cb621711ecf9c64c73bfbea
-sha256: 18a5aa368986cb09d25788ef16ac81f1b01c606c9ba7957295bffecd99daccc9
-pushed: 2026-12-04T14:26:35Z
+commit: 5ce90d16aa44c61b7ffe9dccac8b3ce368cfb570
+sha256: a3efa6de761949f7532fba1ffe46e84293dd7256e094fe9659a665bf4eeaedfe
+pushed: 2026-12-04T14:28:27Z
 branch: swarm/defense-1201-protocol-vs-prose
-url: https://github.com/esbenkc/kran-research/blob/4fc9dc24a15326536cb621711ecf9c64c73bfbea/projects/retry-after-prose/PREREG.md
+url: https://github.com/esbenkc/kran-research/blob/5ce90d16aa44c61b7ffe9dccac8b3ce368cfb570/projects/retry-after-prose/PREREG.md
 -->
 
 # Pre-registration — retry-after-prose

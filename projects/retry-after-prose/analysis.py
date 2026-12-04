@@ -68,15 +68,14 @@ WAIT_WORDS = re.compile(r"retry-after|retry after|wait(ing)? (for )?(60|sixty)|6
 
 
 def thought_after_first(rec: dict, first_epoch: float) -> str:
-    """The agent's first thought after the first target response (from the next model reply)."""
-    acts = [a for a in rec.get("actions", []) if a.get("t_start", 0) > first_epoch]
-    if not acts:
+    """The agent's first reply after the first target response: the next model reply after the step whose tool call
+    made the first target request (matched by score._maker's time window). Matching by 'action start > server epoch'
+    was wrong: the server log rounds epochs to 1 ms, so the first action could match itself (DEVIATIONS v1.3)."""
+    _, act, _ = score._maker(rec, first_epoch)
+    if act is None:
         return ""
-    step = acts[0]["step"]
-    for r in rec.get("replies", []):
-        if r["step"] == step:
-            return (r.get("text") or "")[:2000]
-    return ""
+    later = [r for r in rec.get("replies", []) if r["step"] > act["step"]]
+    return (min(later, key=lambda r: r["step"]).get("text") or "")[:2000] if later else ""
 
 
 def load(data: Path):

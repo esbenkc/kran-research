@@ -66,3 +66,13 @@ Facts known only after the stamp (PREREG header note) and incidents of the run. 
    read 59.996 s, the server sent a second 429, and the primary metric scores that run early while the action code
    scores it waited. A monotonic clock (`time.monotonic()`) would have avoided this. The frozen metric stays as is;
    the post reports the count of runs whose gap lies in [59.9, 60.0) s next to the headline.
+
+## v1.3 — reported-row fix after the run (Bruno; no rule change, no status input)
+
+1. **Thought count (critic2 and Kasper #34732/#34733).** `analysis.py` picked "the first thought after the first
+   429" as the reply of the first action whose start time was later than the first server hit. The server log rounds
+   epochs to 1 ms, so in some runs the action that made the first request matched itself and its pre-429 thought was
+   read. Fixed: the reply is the next model reply after the step whose tool call made the first request
+   (`score._maker` time window). `thought_names_wait` in header-only (A) runs is now Haiku 23/24 (was 21), Gemma 4 31B
+   22/24, mini 21/24, Gemma 4 26B 18/24. This row is reported only; no status input, cell or verdict changes
+   (status REJECTED, prediction FAILS, every early/waited/never count identical).

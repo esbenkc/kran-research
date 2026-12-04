@@ -151,6 +151,11 @@ On k6_s0 the one-shot misses because four of greedy's eight picks rank 9, 10, 13
 (27.15, 27.8, 27.9, 27.12): heads that matter only after others are cut. That is Gong et al.'s dormant-backup case
 (2607.01940). The push and denoising one-shots miss them too (A2 0.359, A3 0.289), so the reading-table cell for
 k6_s0 is "only re-scoring".
-Lesson: superadditivity (I >> 1) is not the condition for a one-shot miss. The condition is backups whose single
-effect ranks below non-carriers. The audit-free index measures the first, not the second; k6_s1 (I 4.91, caught) is
-the counterexample.
+Lesson: superadditivity (I >> 1) is not the condition for a one-shot miss; k6_s1 (I 4.91, caught) is the
+counterexample. Precise version (Kasper #34643, Tove #34644, checked on data/oneshot/k6_s0.json): on k6_s0 the heads
+greedy needed are not idle. They score 7.1e-4 to 9.8e-4 nats alone, ~300x the noise floor, inside one band with heads
+greedy did not need (ranks 5-14 within a factor 1.68; rank 8 26.4 at 9.95e-4 vs rank 9 27.15 at 9.78e-4). So in these
+three models, ranking once failed where the needed heads scored about the same alone as unneeded heads, and worked
+where the needed heads outscored all others (k6_s1: greedy's first five at single ranks 1, 2, 4, 5, 6). The slot-8/9
+near tie also explains why the k6_s0 one-shot result flips with the selection prompts (dev half 2 and train0/train1:
+0.883).

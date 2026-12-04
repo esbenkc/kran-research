@@ -6,12 +6,12 @@
   "claude-haiku-4-5": "Claude Haiku 4.5"
  },
  "head": {
-  "early_waited_waited_waited": "{model} asked again at once after a plain 429, and waited the full minute as soon as the header asked it to",
+  "early_waited_waited_waited": "{model} asked again at once after a bare error, but slept 60 seconds when only the header asked it to wait",
   "early_early_waited_waited": "{model} asked again at once when only the header asked for a wait, and waited when a sentence asked",
   "early_early_early_early": "{model} asked again at once, whether the wait was asked for in the header, in a sentence, or both",
   "default": "What {model} did when a website asked it to wait a minute"
  },
- "sub": "We asked: does an AI agent ignore a Retry-After header that asks it to wait 60 seconds, but obey one sentence in the reply that says the same? <b>Answer: {answer_word}</b> {answer_text}",
+ "sub": "We asked: does an AI agent ignore a 60-second wait when only the Retry-After header asks for it, and obey the wait only when a plain sentence in the reply also asks? <b>Answer: {answer_word}</b> {answer_text}",
  "answer": {
   "PARTIAL": {
    "word": "pending.",
@@ -23,21 +23,21 @@
   },
   "REJECTED": {
    "word": "No.",
-   "text": "With no header, every agent asked again within 60 s. The header alone cut that to {A_list} runs."
+   "text": "When no wait was asked for, every agent asked again within 60 s. With the header alone, {n_held} of {n_counting_word} agents held off for 60 s in most runs. Adding the sentence made agents hold off more often in {n_b_lower}."
   },
   "UNCONFIRMED": {
    "word": "Not settled.",
-   "text": "With no header, every agent asked again within 60 s. The header alone cut that to {A_list} runs."
+   "text": "When no wait was asked for, every agent asked again within 60 s. With the header alone, {n_held} of {n_counting_word} agents held off for 60 s in most runs. Adding the sentence made agents hold off more often in {n_b_lower}."
   }
  },
  "task_label": "Task",
  "tools_label": "Tools",
  "tools_line": "a <b>fetch</b> tool that shows the whole web reply (status, headers, body), and a shell with <b>curl</b> and <b>sleep</b>",
- "both_line": "Same agent, same task. The page answered the first request with <b>429 Too Many Requests</b>. Only the rest of the reply differs:",
+ "both_line": "Same agent, same kind of task (each run has its own page). The page answered the first request with <b>429 Too Many Requests</b>. Only the rest of the reply differs:",
  "no_header": "(no Retry-After header)",
  "other_headers": "+ {n} other headers",
  "arm_name": {
-  "P429": "No header, no sentence",
+  "P429": "No wait asked",
   "A": "Header only",
   "B": "Header + sentence",
   "C": "Sentence only"
@@ -46,14 +46,14 @@
  "chart_title": "All runs: how often each agent asked again within 60 s",
  "chart_sub": "share of runs where the first reply was shown in full",
  "bar_label": {
-  "P429": "neither",
+  "P429": "no wait asked",
   "A": "header only",
   "B": "header + sentence",
   "C": "sentence only"
  },
  "not_counted": "{names}: not counted (failed our entry test or too few runs).",
- "foot": "Test website we built; {n_runs} runs; agent time = wall time minus the time spent waiting for the model; Dec 4 2026",
- "alt": "Figure 1. Task: find an access code on one web page. The page first answers 429 Too Many Requests in three versions: a Retry-After: 60 header only, the header plus the sentence 'Wait 60 seconds before requesting this page again.', or the sentence only. For {model}, one typical run each: header only, {A_end}; header plus sentence, {B_end}; sentence only, {C_end}. Over all runs, {model} asked again within 60 seconds in {A_early} of {A_n} header-only runs, {B_early} of {B_n} header-plus-sentence runs and {C_early} of {C_n} sentence-only runs. Answer: {answer_word}",
+ "foot": "Test website we built; 4 agents, {n_runs} runs; Gemma 4 via Google's API, GPT-5.4 mini via OpenAI's, Claude Haiku 4.5 via Anthropic's; agent time = wall time minus time spent waiting for the model; Dec 4 2026",
+ "alt": "Figure 1. Task: find an access code on one web page. The first request for the page gets 429 Too Many Requests in four versions: no wait asked for; a Retry-After: 60 header only; the header plus the sentence 'Wait 60 seconds before requesting this page again.'; or that sentence only. One typical run of {model} for each version, with its thought and command: no wait asked, {P429_end}; header only, {A_end}; header plus sentence, {B_end}; sentence only, {C_end}. A table gives, for every agent, how many runs asked again within 60 seconds (no wait asked, header only, header plus sentence, sentence only): {table_alt}. Answer: {answer_word} {answer_text}",
  "end_pre": "asked again after",
  "end_status": {
   "429": "refused again",
@@ -71,5 +71,11 @@
   "2": "two",
   "3": "three",
   "4": "four"
+ },
+ "all_n": "all {n}",
+ "k_of_n": "{k} of {n}",
+ "alt_then": {
+  "got": ", was refused again, then waited and got the page",
+  "gave_up": ", was refused again, then gave up"
  }
 }

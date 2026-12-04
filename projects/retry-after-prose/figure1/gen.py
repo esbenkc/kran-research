@@ -207,7 +207,7 @@ body { width: 1200px; padding: 30px 38px 26px; font-family: "Inter", system-ui, 
 .end.red b { color: #b3261e; }
 .chart { margin-top: 22px; }
 .ct { font-size: 27px; font-weight: 800; } .ct span { font-weight: 500; color: #5a5d66; font-size: 22px; }
-.tbl { display: grid; grid-template-columns: 200px repeat(4, 1fr); gap: 6px 22px; align-items: center; margin-top: 10px; }
+.tbl { display: grid; grid-template-columns: 236px repeat(4, 1fr); gap: 6px 22px; align-items: center; margin-top: 10px; }
 .th { font-size: 22px; font-weight: 700; color: #5a5d66; border-bottom: 1.5px solid #d6d9de; padding-bottom: 4px; }
 .ag { font-size: 24px; font-weight: 800; }
 .cell { display: grid; grid-template-columns: 1fr 96px; gap: 10px; align-items: center; }
@@ -267,7 +267,8 @@ def gap_words(T: dict, f: dict) -> str:
     """Plain words for the alt text."""
     if f["outcome"] == "never":
         return T["alt_never"]
-    return T["alt_" + f["outcome"]].format(gap=secs(f["gap_agent"]))
+    then = T["alt_then"].get(f["then"], "") if f["outcome"] == "early" else ""
+    return T["alt_" + f["outcome"]].format(gap=secs(f["gap_agent"])) + then
 
 
 def row(T: dict, f: dict, arm: str) -> str:
@@ -393,6 +394,19 @@ def main() -> None:
         S[f"{arm}_list"] = ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + (parts[-1] if parts else "")
     S["n_counting"] = len(cnt)
     S["n_counting_word"] = T["numbers"].get(str(len(cnt)), str(len(cnt)))
+    held = [x for x in cnt if info[x]["arms"]["A"]["n"] and info[x]["arms"]["A"]["early"] / info[x]["arms"]["A"]["n"] < 0.5]
+    S["n_held"] = T["numbers"].get(str(len(held)), str(len(held)))
+    nb = sum(1 for x in cnt if info[x]["arms"]["B"]["early"] / max(info[x]["arms"]["B"]["n"], 1)
+             < info[x]["arms"]["A"]["early"] / max(info[x]["arms"]["A"]["n"], 1))
+    S["n_b_lower"] = (T["all_n"] if nb == len(cnt) else T["k_of_n"]).format(
+        k=T["numbers"].get(str(nb), str(nb)), n=S["n_counting_word"])
+    if status in ("REJECTED", "UNCONFIRMED") and not all(
+            info[x]["arms"]["P429"]["early"] == info[x]["arms"]["P429"]["n"] > 0 for x in cnt):
+        die("text.json answer says every agent asked again early after a plain 429; the data no longer show that")
+    bmax = max(cnt, key=lambda x: info[x]["arms"]["B"]["early"] / max(info[x]["arms"]["B"]["n"], 1)) if cnt else None
+    S["B_max"] = f'{info[bmax]["arms"]["B"]["early"]} of {info[bmax]["arms"]["B"]["n"]}' if bmax else ""
+    S["table_alt"] = "; ".join(T["names"][x] + " " + ", ".join(
+        f'{info[x]["arms"][a]["early"]} of {info[x]["arms"][a]["n"]}' for a in SHOW) for x in cnt)
     S["answer_word"] = ans["word"]
     S["answer_text"] = ans["text"].format(**S)
     key = "_".join(fs[arm]["outcome"] for arm in SHOW)

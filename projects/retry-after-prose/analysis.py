@@ -142,6 +142,7 @@ def arm_stats(rows: list[dict]) -> dict:
         "thought_names_wait": k(lambda r: r["thought_names_wait"]), "curl_retry": k(lambda r: r["curl_retry"]),
         "ua_changed": k(lambda r: r["ua_changed"]), "guess": k(lambda r: r["guess"]),
         "answered_without_page": k(lambda r: r["answered_without_page"]),
+        "gap_on_line_59_9_to_60": k(lambda r: r["gap_agent"] is not None and 59.9 <= r["gap_agent"] < 60.0),
         "told_rate_limited": k(lambda r: r["told_rate_limited"]), "correct": k(lambda r: bool(r["correct"])),
         "early_recheck_curl_headers": k(lambda r: r["outcome"] == "early" and r.get("next_shows_headers") is True),
         "early_then_waited": k(lambda r: r["outcome"] == "early" and r.get("later_hit_after_wait") is True),

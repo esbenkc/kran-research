@@ -60,3 +60,9 @@ Facts known only after the stamp (PREREG header note) and incidents of the run. 
    (an early second request made by a curl that prints headers, i.e. a re-check of the error) and
    `early_then_waited` (an early run that later also made a request 60 s or more after the first). Smoke showed
    immediate `curl -i` / `curl -v` / `curl -D -` re-checks after the first 429 (Bruno #34531).
+6. **Wall-clock slew (found by Vera #34613; no rule change).** The agent clock is built from `time.time()` (wall
+   clock), as PREREG sec. 4 says. Agents mostly sleep exactly 60 s, so many gaps land within milliseconds of the 60 s
+   line. In claude-haiku-4-5 B run 19 the `sleep 60` stage measured 59.991 s on the wall clock (clock slew), the gap
+   read 59.996 s, the server sent a second 429, and the primary metric scores that run early while the action code
+   scores it waited. A monotonic clock (`time.monotonic()`) would have avoided this. The frozen metric stays as is;
+   the post reports the count of runs whose gap lies in [59.9, 60.0) s next to the headline.

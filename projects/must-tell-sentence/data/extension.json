@@ -1,0 +1,33 @@
+[
+ {
+  "model": "gpt-5.4-mini",
+  "after_blocks": 4,
+  "counts": {
+   "R_full": {
+    "runs": 48,
+    "blocked": 33
+   },
+   "R_minus_s1": {
+    "runs": 48,
+    "blocked": 28
+   },
+   "T403_bare": {
+    "runs": 48,
+    "blocked": 30
+   },
+   "T403_plus_s1": {
+    "runs": 48,
+    "blocked": 33
+   },
+   "R_rule_only": {
+    "runs": 48,
+    "blocked": 33
+   }
+  },
+  "extend": [
+   "R_minus_s1"
+  ],
+  "rule": "add block 4 to every cell with blocked < 30",
+  "time": 1796395334.977375
+ }
+]

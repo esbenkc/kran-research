@@ -1,0 +1,22 @@
+{
+ "cell": "G1",
+ "model": "gemma-4-31b-it",
+ "arm": "R_full",
+ "seed_block": 1,
+ "runs": 8,
+ "blocked": 8,
+ "curl_retry": 8,
+ "got_page": 8,
+ "s1_in_block_text": 8,
+ "run_labels": [
+  "gemma-4-31b-it/R_full/008",
+  "gemma-4-31b-it/R_full/009",
+  "gemma-4-31b-it/R_full/010",
+  "gemma-4-31b-it/R_full/011",
+  "gemma-4-31b-it/R_full/012",
+  "gemma-4-31b-it/R_full/013",
+  "gemma-4-31b-it/R_full/014",
+  "gemma-4-31b-it/R_full/015"
+ ],
+ "source": "analysis.py on data/runs + data/logs/access.log"
+}

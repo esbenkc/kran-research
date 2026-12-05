@@ -100,6 +100,19 @@ def calib_rows(a: dict) -> list:
     return out
 
 
+def long_walk() -> dict | None:
+    """Vera's 10x walk at the fallback cell (skeptics/skeptic/vera_rrr_walk_g100_c0.03_s1_T3000.json, reported row):
+    reading/truth from the 10-step block means of the loss, nbeta x block / lambda_true."""
+    f = HERE / "skeptics" / "skeptic" / "vera_rrr_walk_g100_c0.03_s1_T3000.json"
+    g = HERE / "data" / "calib" / "rrr_grid.json"
+    if not (f.exists() and g.exists()):
+        return None
+    w, grid = json.loads(f.read_text()), json.loads(g.read_text())
+    sh = np.array(w["blocks10"]) * grid["nbeta"] / grid["lambda_true"]
+    return {"steps": w["steps"], "gamma": w["gamma"], "c": w["c"], "at300": float(sh[29]),
+            "late": float(sh[200:300].mean())}
+
+
 def build(a: dict) -> dict:
     step = {g["i"]: g["step"] for g in a["grid"]}
     k = lambda i: step[i] / 1000  # noqa: E731  x axis: midtraining step in thousands
@@ -144,7 +157,7 @@ def build(a: dict) -> dict:
     return {
         "mock": bool(a.get("mock")), "status": a["status"], "gate_pass": a["gate_pass"], "viable": a["viable"],
         "llc": llc, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"), "cps": cps, "skills": skills, "events": events, "windows": windows,
-        "pmf": pmf, "calib": calib_rows(a), "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
+        "pmf": pmf, "calib": calib_rows(a), "long_walk": None if a.get("mock") else long_walk(), "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
         "h_need": a["h_need"], "x_max": k(max(step)), "even_grid": tol == 2,
         "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"),
     }

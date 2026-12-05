@@ -100,20 +100,26 @@ def prepare(tok):
 
 @torch.no_grad()
 def score(model, items):
-    res = []
+    """Same arithmetic as before; the log-likelihoods stay on the device until the end (one sync per checkpoint
+    instead of one per item), so the GPU is not left idle between items."""
+    dev_ll = []
     for it in items:
         ctx, conts = it["ctx"], it["conts"]
         if all(len(c) == 1 for c in conts):
             x = torch.tensor([ctx], device=olm.DEV)
             lp = F.log_softmax(model(input_ids=x, logits_to_keep=1, use_cache=False).logits[0, -1].float(), -1)
-            ll = [float(lp[c[0]]) for c in conts]
+            dev_ll.append(torch.stack([lp[c[0]] for c in conts]))
         else:
-            ll = []
+            parts = []
             for c in conts:
                 x = torch.tensor([ctx + c[:-1]], device=olm.DEV)
                 lg = model(input_ids=x, logits_to_keep=len(c), use_cache=False).logits[0].float()
                 lp = F.log_softmax(lg, -1)
-                ll.append(float(sum(lp[j, t] for j, t in enumerate(c))))
+                parts.append(sum(lp[j, t] for j, t in enumerate(c)))
+            dev_ll.append(torch.stack(parts))
+    host = [v.cpu().tolist() for v in dev_ll]
+    res = []
+    for it, ll in zip(items, host):
         pred = int(np.argmax(ll))
         res.append({"task": it["task"], "doc_id": it["doc_id"], "native_id": it["native_id"], "label": it["label"],
                     "ll": ll, "pred": pred, "correct": int(pred == it["label"])})

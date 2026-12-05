@@ -195,10 +195,11 @@ def build(a: dict) -> dict:
                  + (f" (they move together: correlation {r_lv:.2f} overall, {r_df:.2f} for step-to-step changes)"
                     if r_lv is not None else ""))
         if hmax else None,
-        "calib": "The sampler on a test network whose true LLC is known: every setting reads below the true value "
-                 "(pass band = within 10%)",
-        "null": f"Chance that 3 random bends hit 0-3 skill windows on this grid: at most {reach} can, and {reach} has "
-                f"{p_reach * 100:.1f}%",
+        "calib": "Calibration check of the sampler on a test network whose true LLC is known: every one of 9 settings "
+                 "reads below the true value and outside the 10% pass band, so the sampler failed its check",
+        "null": f"Significance test: chance that 3 random bends hit 0-3 skill windows on this grid. At most {reach} can, "
+                f"and chance alone gives {reach} hits {p_reach * 100:.1f}% of the time, so even a perfect curve could not "
+                f"reach the 5% level",
         "pred": (f"Dashed: the reading predicted from the loss's total curvature (summed over all weight directions), "
                  f"with no walk; within 20% at "
                  f"{n_in} of {n_res} checkpoints") if tp else None,

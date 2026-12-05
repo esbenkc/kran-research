@@ -105,9 +105,13 @@ def build(a: dict) -> dict:
     k = lambda i: step[i] / 1000  # noqa: E731  x axis: midtraining step in thousands
     ev = sorted(a["events"], key=lambda e: (e["i"], e["task"]))
     ev_idx = sorted({e["i"] for e in ev})
+    # hit window in full-grid index units: 1 on the full grid; 2 when only the even sub-grid ran (Felix #35133:
+    # one even-grid interval = 2,000 steps; an event at full index e sits at even position e/2)
+    llc_idx = sorted(r["i"] for r in a["llc"])
+    tol = 2 if llc_idx and all(i % 2 == 0 for i in llc_idx) and len(llc_idx) < len(a["grid"]) else 1
 
     def near(i):
-        return any(abs(i - j) <= 1 for j in ev_idx)
+        return any(abs(i - j) <= tol for j in ev_idx)
 
     llc = [{"x": k(r["i"]), "i": r["i"], "y": r["mean"], "lo": min(r["chains"]), "hi": max(r["chains"]),
             "n": len(r["chains"])} for r in a["llc"]]
@@ -130,7 +134,7 @@ def build(a: dict) -> dict:
     events = [{"task": label(e["task"]), "i": e["i"], "x": k(e["i"])} for e in ev]
     windows = []  # +-1 grid index around each emergence step, merged where they touch, in step units
     for j in ev_idx:
-        lo, hi = max(0, j - 1), min(max(step), j + 1)
+        lo, hi = max(0, j - tol), min(max(step), j + tol)
         if windows and lo <= windows[-1]["hi"]:
             windows[-1]["hi"] = hi
         else:
@@ -141,7 +145,7 @@ def build(a: dict) -> dict:
         "mock": bool(a.get("mock")), "status": a["status"], "gate_pass": a["gate_pass"], "viable": a["viable"],
         "llc": llc, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"), "cps": cps, "skills": skills, "events": events, "windows": windows,
         "pmf": pmf, "calib": calib_rows(a), "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
-        "h_need": a["h_need"], "x_max": k(max(step)),
+        "h_need": a["h_need"], "x_max": k(max(step)), "even_grid": tol == 2,
         "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"),
     }
 

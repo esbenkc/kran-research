@@ -57,7 +57,8 @@ C = X["calib"]
 used = C["used"]
 err = C["kept"][used] - 1  # the reported reading of the setting used on Olmicro, relative to the truth
 F = {"err": f"{abs(err) * 100:.0f}", "read": f"{C['kept'][used] * 100:.0f}", "true": f"{C['true'] / 1e6:.2f}",
-     "wts": f"{C['n_params'] / 1e6:.0f}", "nset": len(C["curves"]), "nother": len(C["curves"]) - 1, "task": LBL.lower(), "Task": LBL,
+     "wts": f"{C['n_params'] / 1e6:.0f}", "nset": len(C["curves"]), "nother": len(C["curves"]) - 1,
+     "long_err": f"{abs(C['long']['rel_err']) * 100:.0f}" if C.get("long") else "", "task": LBL.lower(), "Task": LBL,
      "e_step": step(TASK["e"]) if TASK["e"] is not None else "", "before": step(B["idx"]), "after": step(A["idx"]),
      "win": f"{1000 * GRID:,}", "h_llc": X.get("H_llc"), "h_loss": X.get("H_loss"), "n": TASK.get("n", 125)}
 fmt = lambda k: T[k].format(**F)
@@ -287,7 +288,7 @@ alt = (f"Figure 1. {plain(HEAD)}. {plain(fmt('sub'))} {plain(fmt('answer'))} Lef
        f"{ex['choices'][A['pred']].strip()} (right). Right: on a test network with {F['wts']} million weights and a known "
        f"learning coefficient of {F['true']} million, the walk's reading climbs over 300 steps in all {F['nset']} settings "
        f"and is still climbing at the end; none comes within 10%. The setting used on Olmicro reads {F['read']}% of the "
-       f"true value" + (", and a walk 10 times longer reached it." if C.get("long") else "."))
+       f"true value" + (f", and the standard estimate of a walk 10 times longer came within {F['long_err']}% of it." if C.get("long") else "."))
 if TIMELINE:
     st = lambda cs: ", ".join(step(c) for c in sorted(cs))
     alt += (f" Bottom, not scored: over midtraining steps 0 to 38,000, the {LBL.lower()} score crosses its halfway mark at "

@@ -135,7 +135,7 @@ if LONG.exists():
     assert key(v["gamma"], v["c"]) == out["calib"]["used"] and v["steps"] == 3000
     late = sum(v["blocks10"][200:]) / 100 * G["nbeta"] / G["lambda_true"]
     assert late >= 0.95, late
-    out["calib"]["long"] = {"late_share": late, "file": str(LONG.name)}
+    out["calib"]["long"] = {"late_share": late, "rel_err": v["rel_err"], "gap": v["gap"], "file": str(LONG.name)}
     out["sources"]["calib_long"] = f"skeptics/skeptic/{LONG.name} (Vera, reported row)"
 json.dump(out, open(sys.argv[1], "w"), indent=1)
 print("ok", task, "e", e, "doc", doc, "before", bi, "after", ai, "candidates", len(ok))

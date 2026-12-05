@@ -1,4 +1,4 @@
-# SUPERSEDED by iris/rrr_forecast_rule.md (Felix #35098: one rule, Kasper #35097 verbatim). Kept for the record.
+# Match rule for the pre-data RRR gate forecast (Iris; Kasper #35088, Tove #35089)
 
 Frozen before any `data/calib/rrr*` file exists (only h_max at index 0 = 174.04 is known, Bruno #35093).
 The forecast is the committed code `iris/rrr_forecast_cells.py` (commit e984644cb), unchanged: the prediction

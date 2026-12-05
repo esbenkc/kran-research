@@ -51,7 +51,7 @@ def main():
         reach = max(score.hits(t, a["E"]) for t in score.VALID)
         L.append(f"| null (row) | - | exact, {len(score.VALID)} valid 3-sets on the full grid 0..38 (not run for the LLC) | random "
                  f"placement | pmf { {k: round(v, 4) for k, v in full.items()} }, reachable max {reach} (p {score.p_of(reach, full):.4f}) "
-                 f"| score.py null_pmf |")
+                 f"| score.py |")
         L.append(f"| headline | - | loss on batch 0 | loss rival | change points {a['cp_loss']}, hits {a['h_loss']}, p {a['p_loss']:.4f} "
                  f"| results/curves.csv |")
         L.append(f"| row | - | weight norm layers 8-9 | weight-norm rival | change points {a['cp_wnorm']}, hits {a['h_wnorm']} | results/skills.csv |")
@@ -69,7 +69,7 @@ def main():
         L.append(f"| trace identity (row) | - | tr H - nbeta g.g (10 Hutchinson probes) vs 2 lambda/(nbeta eps 200.5), "
                  f"{ts['n_indices']} even idx | frozen prediction 9767a2182 | {ts['n_within20']}/{ts['n_indices']} within 20% "
                  f"({ts['n_resolved']} resolved), median abs diff {ts['median_abs_rel_diff']:.3f}, r levels "
-                 f"{ts['pearson_levels']:.3f}, r diffs {ts['pearson_diffs']:.3f} | iris/trace_score.json, data/trace/ |")
+                 f"{ts['pearson_levels']:.3f}, r diffs {ts['pearson_diffs']:.3f} | iris/trace_score.json |")
     g1 = HERE / "iris" / "g1_score.json"
     if g1.exists():
         g = json.loads(g1.read_text())

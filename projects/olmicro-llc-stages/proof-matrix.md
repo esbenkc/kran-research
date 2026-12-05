@@ -65,7 +65,7 @@ seed-level: 1.33 [-0.10, 2.77] (hits of the 3 largest LLC slope changes per chai
 | skill emergence | - | socialiqa:mc | thr 0.448 (Ai2 midpoint) | emergence index 7 | results/skills.csv |
 | skill emergence | - | basic_skills_arithmetic:rc | thr 0.456 (Ai2 midpoint) | emergence index 1 | results/skills.csv |
 | null | - | exact, 560 valid 3-sets on the even sub-grid (0,2,...,38, 2,000-step spacing) | random placement | pmf {'0': 0.3929, '1': 0.5357, '2': 0.0714, '3': 0.0}, h_need 3, reachable max 2 (p 0.0714) -> viable False | results/analysis.json |
-| null (row) | - | exact, 6545 valid 3-sets on the full grid 0..38 (not run for the LLC) | random placement | pmf {0: 0.4469, 1: 0.4579, 2: 0.0921, 3: 0.0031}, reachable max 3 (p 0.0031) | score.py null_pmf |
+| null (row) | - | exact, 6545 valid 3-sets on the full grid 0..38 (not run for the LLC) | random placement | pmf {0: 0.4469, 1: 0.4579, 2: 0.0921, 3: 0.0031}, reachable max 3 (p 0.0031) | score.py |
 | headline | - | loss on batch 0 | loss rival | change points [2, 14, 28], hits 1, p 0.6071 | results/curves.csv |
 | row | - | weight norm layers 8-9 | weight-norm rival | change points [4, 8, 36], hits 2 | results/skills.csv |
 | headline | 0 | LLC layers 8+9, batch 0 | none | change points [4, 10, 26], hits 1, p 0.6071 | data/llc/main/ |
@@ -73,7 +73,7 @@ seed-level: 1.33 [-0.10, 2.77] (hits of the 3 largest LLC slope changes per chai
 | headline | 2 | LLC layers 8+9, batch 0 | none | change points [2, 8, 30], hits 2, p 0.0714 | data/llc/main/ |
 | row | - | sharpness h_max layers 8+9 (30 HVP) | sharpness rival | change points [2, 10, 26], hits 1, p 0.6071; r(LLC, h_max) levels 0.991, first differences 0.847 | data/sharpness/ |
 | row | - | LLC vs loss on batch 0 | - | r levels -0.681, first differences -0.781 | results/curves.csv |
-| trace identity (row) | - | tr H - nbeta g.g (10 Hutchinson probes) vs 2 lambda/(nbeta eps 200.5), 20 even idx | frozen prediction 9767a2182 | 20/20 within 20% (20 resolved), median abs diff 0.088, r levels 0.995, r diffs 0.961 | iris/trace_score.json, data/trace/ |
+| trace identity (row) | - | tr H - nbeta g.g (10 Hutchinson probes) vs 2 lambda/(nbeta eps 200.5), 20 even idx | frozen prediction 9767a2182 | 20/20 within 20% (20 resolved), median abs diff 0.088, r levels 0.995, r diffs 0.961 | iris/trace_score.json |
 | bias-law forecast (row) | 0,1,2 | 9 RRR cells at H* 304.02 | frozen forecast e984644cb + rules d60b8cd7d / 816206439 | within 0.10 in 7/9, Spearman 1.00, settle call 9/9; strict rule FAILED, looser rule held | iris/g1_score.json |
 | 10x walk (row) | 1 | RRR gamma 100, c 0.03, 3000 steps (Vera's numpy SGLD) | known answer | lambda_hat 4215119 (err -0.046), halves gap 0.082 | skeptics/skeptic/vera_rrr_walk_g100_c0.03_s1_T3000.json |
 | LLC cell | 0,1,2 | idx 0 | - | lambda_hat 13.86 / 18.78 / 17.09 (mean 16.58); none settled | data/llc/main/0.json |

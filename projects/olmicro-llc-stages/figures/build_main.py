@@ -110,7 +110,7 @@ def long_walk() -> dict | None:
     w, grid = json.loads(f.read_text()), json.loads(g.read_text())
     sh = np.array(w["blocks10"]) * grid["nbeta"] / grid["lambda_true"]
     return {"steps": w["steps"], "gamma": w["gamma"], "c": w["c"], "at300": float(sh[29]),
-            "late": float(sh[200:300].mean())}
+            "late": float(sh[200:300].mean()), "rel_err": float(w["rel_err"])}
 
 
 def build(a: dict) -> dict:

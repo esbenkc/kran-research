@@ -43,8 +43,15 @@ def main():
         for e in a["events"]:
             L.append(f"| skill emergence | - | {e['task']} | thr {a['thr'][e['task']]:.3f} (Ai2 midpoint) | emergence index {e['i']} "
                      f"| results/skills.csv |")
-        L.append(f"| null | - | exact, {6545} valid 3-sets | random placement | pmf {a['null_pmf']}, h_need {a['h_need']}, "
-                 f"reachable max {a['h_reach_max']} (p {a['p_at_reach_max']:.4f}) | results/analysis.json |")
+        L.append(f"| null | - | exact, {a['n_valid_sets']} valid 3-sets on the {a['grid_used']} | random placement | pmf "
+                 f"{ {k: round(v, 4) for k, v in a['null_pmf'].items()} }, h_need {a['h_need']}, reachable max {a['h_reach_max']} "
+                 f"(p {a['p_at_reach_max']:.4f}) -> viable {a['viable']} | results/analysis.json |")
+        import score
+        full = score.null_pmf(a["E"])
+        reach = max(score.hits(t, a["E"]) for t in score.VALID)
+        L.append(f"| null (row) | - | exact, {len(score.VALID)} valid 3-sets on the full grid 0..38 (not run for the LLC) | random "
+                 f"placement | pmf { {k: round(v, 4) for k, v in full.items()} }, reachable max {reach} (p {score.p_of(reach, full):.4f}) "
+                 f"| score.py null_pmf |")
         L.append(f"| headline | - | loss on batch 0 | loss rival | change points {a['cp_loss']}, hits {a['h_loss']}, p {a['p_loss']:.4f} "
                  f"| results/curves.csv |")
         L.append(f"| row | - | weight norm layers 8-9 | weight-norm rival | change points {a['cp_wnorm']}, hits {a['h_wnorm']} | results/skills.csv |")
@@ -57,6 +64,24 @@ def main():
                  f"{a['r_llc_hmax_diffs']:.3f} | data/sharpness/ |")
         L.append(f"| row | - | LLC vs loss on batch 0 | - | r levels {a['r_llc_loss_levels']:.3f}, first differences "
                  f"{a['r_llc_loss_diffs']:.3f} | results/curves.csv |")
+    if a.get("trace"):
+        ts = json.loads((HERE / "iris" / "trace_score.json").read_text())
+        L.append(f"| trace identity (row) | - | tr H - nbeta g.g (10 Hutchinson probes) vs 2 lambda/(nbeta eps 200.5), "
+                 f"{ts['n_indices']} even idx | frozen prediction 9767a2182 | {ts['n_within20']}/{ts['n_indices']} within 20% "
+                 f"({ts['n_resolved']} resolved), median abs diff {ts['median_abs_rel_diff']:.3f}, r levels "
+                 f"{ts['pearson_levels']:.3f}, r diffs {ts['pearson_diffs']:.3f} | iris/trace_score.json, data/trace/ |")
+    g1 = HERE / "iris" / "g1_score.json"
+    if g1.exists():
+        g = json.loads(g1.read_text())
+        L.append(f"| bias-law forecast (row) | 0,1,2 | 9 RRR cells at H* {g['H*']:.2f} | frozen forecast e984644cb + rules d60b8cd7d / 816206439 "
+                 f"| within 0.10 in {g['within_010']}/9, Spearman {g['spearman']:.2f}, settle call {g['settle_agree']}/9; strict rule "
+                 f"{'held' if g['primary_holds'] else 'FAILED'}, looser rule {'held' if g['row_holds'] else 'failed'} | iris/g1_score.json |")
+    lw = HERE / "skeptics" / "skeptic" / "vera_rrr_walk_g100_c0.03_s1_T3000.json"
+    if lw.exists():
+        w = json.loads(lw.read_text())
+        L.append(f"| 10x walk (row) | {w['seed']} | RRR gamma {w['gamma']:g}, c {w['c']:g}, {w['steps']} steps (Vera's numpy SGLD) | "
+                 f"known answer | lambda_hat {w['lambda_hat']:.0f} (err {w['rel_err']:+.3f}), halves gap {w['gap']:.3f} | "
+                 f"skeptics/skeptic/vera_rrr_walk_g100_c0.03_s1_T3000.json |")
     if a.get("llc"):
         for r in a["llc"]:
             L.append(f"| LLC cell | 0,1,2 | idx {r['i']} | - | lambda_hat " + " / ".join(f"{x:.2f}" for x in r["chains"])

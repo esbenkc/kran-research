@@ -64,7 +64,8 @@ seed-level: 1.33 [-0.10, 2.77] (hits of the 3 largest LLC slope changes per chai
 | skill emergence | - | jeopardy:mc | thr 0.368 (Ai2 midpoint) | emergence index 4 | results/skills.csv |
 | skill emergence | - | socialiqa:mc | thr 0.448 (Ai2 midpoint) | emergence index 7 | results/skills.csv |
 | skill emergence | - | basic_skills_arithmetic:rc | thr 0.456 (Ai2 midpoint) | emergence index 1 | results/skills.csv |
-| null | - | exact, 6545 valid 3-sets | random placement | pmf {'0': 0.39285714285714285, '1': 0.5357142857142857, '2': 0.07142857142857142, '3': 0.0}, h_need 3, reachable max 2 (p 0.0714) | results/analysis.json |
+| null | - | exact, 560 valid 3-sets on the even sub-grid (0,2,...,38, 2,000-step spacing) | random placement | pmf {'0': 0.3929, '1': 0.5357, '2': 0.0714, '3': 0.0}, h_need 3, reachable max 2 (p 0.0714) -> viable False | results/analysis.json |
+| null (row) | - | exact, 6545 valid 3-sets on the full grid 0..38 (not run for the LLC) | random placement | pmf {0: 0.4469, 1: 0.4579, 2: 0.0921, 3: 0.0031}, reachable max 3 (p 0.0031) | score.py null_pmf |
 | headline | - | loss on batch 0 | loss rival | change points [2, 14, 28], hits 1, p 0.6071 | results/curves.csv |
 | row | - | weight norm layers 8-9 | weight-norm rival | change points [4, 8, 36], hits 2 | results/skills.csv |
 | headline | 0 | LLC layers 8+9, batch 0 | none | change points [4, 10, 26], hits 1, p 0.6071 | data/llc/main/ |
@@ -72,6 +73,9 @@ seed-level: 1.33 [-0.10, 2.77] (hits of the 3 largest LLC slope changes per chai
 | headline | 2 | LLC layers 8+9, batch 0 | none | change points [2, 8, 30], hits 2, p 0.0714 | data/llc/main/ |
 | row | - | sharpness h_max layers 8+9 (30 HVP) | sharpness rival | change points [2, 10, 26], hits 1, p 0.6071; r(LLC, h_max) levels 0.991, first differences 0.847 | data/sharpness/ |
 | row | - | LLC vs loss on batch 0 | - | r levels -0.681, first differences -0.781 | results/curves.csv |
+| trace identity (row) | - | tr H - nbeta g.g (10 Hutchinson probes) vs 2 lambda/(nbeta eps 200.5), 20 even idx | frozen prediction 9767a2182 | 20/20 within 20% (20 resolved), median abs diff 0.088, r levels 0.995, r diffs 0.961 | iris/trace_score.json, data/trace/ |
+| bias-law forecast (row) | 0,1,2 | 9 RRR cells at H* 304.02 | frozen forecast e984644cb + rules d60b8cd7d / 816206439 | within 0.10 in 7/9, Spearman 1.00, settle call 9/9; strict rule FAILED, looser rule held | iris/g1_score.json |
+| 10x walk (row) | 1 | RRR gamma 100, c 0.03, 3000 steps (Vera's numpy SGLD) | known answer | lambda_hat 4215119 (err -0.046), halves gap 0.082 | skeptics/skeptic/vera_rrr_walk_g100_c0.03_s1_T3000.json |
 | LLC cell | 0,1,2 | idx 0 | - | lambda_hat 13.86 / 18.78 / 17.09 (mean 16.58); none settled | data/llc/main/0.json |
 | LLC cell | 0,1,2 | idx 2 | - | lambda_hat 9.77 / 12.76 / 12.04 (mean 11.52); none settled | data/llc/main/2.json |
 | LLC cell | 0,1,2 | idx 4 | - | lambda_hat 7.22 / 9.90 / 10.45 (mean 9.19); none settled | data/llc/main/4.json |
@@ -93,14 +97,3 @@ seed-level: 1.33 [-0.10, 2.77] (hits of the 3 largest LLC slope changes per chai
 | LLC cell | 0,1,2 | idx 36 | - | lambda_hat 23.05 / 25.95 / 24.82 (mean 24.61); none settled | data/llc/main/36.json |
 | LLC cell | 0,1,2 | idx 38 | - | lambda_hat 24.49 / 27.40 / 25.57 (mean 25.82); none settled | data/llc/main/38.json |
 | headline | mean of 3 | LLC layers 8+9, batch 0 | none | change points [2, 10, 26], hits 1, p 0.6071 | results/curves.csv |
-| skeptic rebuild (Vera) | - | eval gate idx 0 / 39, own argmax + own Ai2 download | Ai2 per-instance | naturalqs -0.032 FAIL at idx 0; all 8 within 0.03 at idx 39; 0 stored-acc mismatches | skeptics/skeptic/vera_evals.json |
-| skeptic rebuild (Vera) | - | E by frozen 2(4) | - | E = {1, 4, 6, 7} | skeptics/skeptic/vera_evals.json |
-| skeptic rebuild (Vera) | 0,1,2 | RRR gate, 27 walks from raw blocks; truth by own Aoyagi code | known answer 4,420,000 | lambda_hat = file (max rel diff 2.8e-16); 0/27 settled; best -0.2148 | skeptics/skeptic/vera_calib.json |
-| skeptic rebuild (Vera) | 0 | own numpy SGLD, RRR, gamma 100 c 0.03, 300 steps | known answer 4,420,000 | -0.231, halves gap 0.163 | skeptics/skeptic/vera_rrr_walk_g100_c0.03_s0_T300.json |
-| skeptic rebuild (Vera) | 1 | own numpy SGLD, RRR, gamma 100 c 0.03, 3,000 steps | known answer 4,420,000 | standard estimate -0.046 (gap 0.082); 0.998 of truth over steps 2,000-3,000, still rising | skeptics/skeptic/vera_rrr_walk_g100_c0.03_s1_T3000.json |
-| skeptic rebuild (Vera) | 0,1,2 | LLC even grid from raw per-step losses | none | lambda = stored (max diff 0); 0/60 settled; cps [2, 10, 26] H 1; per seed 1/1/2 | skeptics/skeptic/vera_sweep.json |
-| skeptic rebuild (Vera) | - | exact null, even grid (560 sets) and full grid (6,545 sets) | random placement | even: P(H>=2) 0.0714, max 2 = DEAD; full: P(3) 0.0031 | skeptics/skeptic/vera_power_even.json |
-| skeptic rebuild (Vera) | - | event-shift null, 58,905 placements of 4 events | shifted events | P(H_LLC >= 1) 0.876 | skeptics/skeptic/vera_sweep.py |
-| skeptic rebuild (Vera) | - | power at frozen E, SNR 4, full grid | planted step / kink / ramp | 0.975 / 0.868 / 0.618; even grid 0 / 0 / 0 | skeptics/skeptic/vera_power_full.json |
-| skeptic rebuild (Vera) | - | sharpness rival, own scoring | sharpness | cps [2, 10, 26] = LLC; r 0.991 levels, 0.847 changes (perm. p 0.0001) | skeptics/skeptic/vera_sweep.py |
-| skeptic rebuild (Vera) | - | Iris trace identity (frozen #35189) | Hutchinson trace | 20/20 resolved, 20/20 within 20% (median +8.8%); r 0.995 levels, 0.961 changes | skeptics/skeptic/vera_trace.json |

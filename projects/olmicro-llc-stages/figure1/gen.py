@@ -282,17 +282,17 @@ Path(sys.argv[2]).write_text(page)
 
 plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", H.unescape(s))).strip()
 alt = (f"Figure 1. {plain(HEAD)}. {plain(fmt('sub'))} {plain(fmt('answer'))} Left: one {LBL.lower()} test question, "
-       f"'{plain(ctx).replace(chr(10), ' / ')}'. At {plain(T['at_0'] if B['idx'] == 0 else T['at_before'].format(step=step(B['idx'])))} Olmicro-275M answers "
+       f"'{' / '.join(x.strip() for x in ex['shots'] + [ex['q']])}'. At {plain(T['at_0'] if B['idx'] == 0 else T['at_before'].format(step=step(B['idx'])))} Olmicro-275M answers "
        f"{ex['choices'][B['pred']].strip()} (wrong); at {plain(T['at_after'].format(step=step(A['idx'])))} it answers "
        f"{ex['choices'][A['pred']].strip()} (right). Right: on a test network with {F['wts']} million weights and a known "
        f"learning coefficient of {F['true']} million, the walk's reading climbs over 300 steps in all {F['nset']} settings "
        f"and is still climbing at the end; none comes within 10%. The setting used on Olmicro reads {F['read']}% of the "
-       f"true value.")
+       f"true value" + (", and a walk 10 times longer reached it." if C.get("long") else "."))
 if TIMELINE:
     st = lambda cs: ", ".join(step(c) for c in sorted(cs))
-    alt += (f" Bottom, not scored: over midtraining steps 0 to 38,000, the {LBL.lower()} score crosses its skill bar at "
-            f"step {F['e_step']}; skill jumps of all 8 tasks are at steps {st(E)}. The untested LLC's 3 sharpest bends are "
-            f"at steps {st(X['cp_llc'])}, {X['H_llc']} of them at a skill jump; the loss curve's are at steps "
-            f"{st(X['cp_loss'])}, {X['H_loss']} at a skill jump.")
+    alt += (f" Bottom, not scored: over midtraining steps 0 to 38,000, the {LBL.lower()} score crosses its halfway mark at "
+            f"step {F['e_step']}; the 8 tasks cross their halfway marks at steps {st(E)}. The untested LLC's 3 sharpest "
+            f"bends are at steps {st(X['cp_llc'])}, {X['H_llc']} of them within {F['win']} steps of a skill jump; the "
+            f"loss curve's are at steps {st(X['cp_loss'])}, {X['H_loss']} of them within {F['win']} steps of one.")
 (D / "alt.txt").write_text(alt.replace('"', "'") + "\n")
 print("ok", json.dumps(facts))

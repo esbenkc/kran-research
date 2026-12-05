@@ -28,3 +28,6 @@
   used; else the complete even sub-grid (20 points, 2,000-step spacing) gets the same rule with its own exact null,
   as a disclosed coarser grid. J3 (batch-seed-1 control chains) and J4 (single-block LLCs) are dropped for GPU
   time; the loss rival on batch 1 and the weight-norm rival still come from J1.
+- REPORTED ROW: PREREG 2(2) prints "nbeta = n / ln n = 82.06". With n = 512, n / ln n = 82.0733 (512 / 6.2383); the
+  code (olm.py, data/calib/rrr_grid.json "nbeta": 82.07331788168325) and Iris's forecast use 82.0733. The frozen
+  formula governs; "82.06" was a rounding slip in the text (0.016%). No rule or value was changed after data.

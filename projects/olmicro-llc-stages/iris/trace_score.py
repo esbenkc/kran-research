@@ -5,7 +5,9 @@ lambda_bar = mean of the 3 J2 walks (data/llc/main/<i>.json). Measured: tr H - n
 Holds if measured is within 20% of implied at >= 16 of 20 indices (unresolved indices count neither way; reported)."""
 import json, glob, pathlib, numpy as np
 P = pathlib.Path(__file__).resolve().parent.parent
-TBAR = 199.5  # kept draws w_100..w_299 (losses[0] = L(w0); Vera #35303). Frozen text said 200.5.
+import sys
+TBAR = float(sys.argv[1]) if len(sys.argv) > 1 else 200.5  # FROZEN 200.5 (9767a2182) is the scored result;
+# 199.5 = exact mean kept step (w_100..w_299, Vera #35303), a post-data note only (Tove #35305, Kasper #35306).
 rows = []
 for f in sorted(glob.glob(str(P / "data/trace/*.json")), key=lambda s: int(pathlib.Path(s).stem)):
     t = json.load(open(f)); i = t["index"]
@@ -23,7 +25,8 @@ out = {"n_indices": len(rows), "n_resolved": n_res, "n_within20": n_in, "holds":
        "pearson_levels": float(np.corrcoef(pred, meas)[0, 1]) if len(rows) > 2 else None,
        "pearson_diffs": float(np.corrcoef(np.diff(pred), np.diff(meas))[0, 1]) if len(rows) > 3 else None,
        "rows": rows}
-json.dump(out, open(P / "iris/trace_score.json", "w"), indent=1)
+out["tbar"] = TBAR
+json.dump(out, open(P / ("iris/trace_score.json" if TBAR == 200.5 else f"iris/trace_score_tbar{TBAR}.json"), "w"), indent=1)
 for r in rows:
     print(f"idx {r['index']:2d} lam {r['lambda_bar']:6.2f} implied {r['implied']:7.0f} measured {r['measured']:7.0f} "
           f"({r['rel_diff']*100:+5.1f}%) trace {r['trace']:7.0f}+-{r['trace_se']:4.0f} nb|g|^2 {r['nbeta_g2']:6.0f}")

@@ -57,7 +57,9 @@ def main():
     th = None
     import subprocess
     for k, i in enumerate(todo):
-        if a.stop and time.strftime("%H:%M") >= a.stop:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        if a.stop and datetime.now(ZoneInfo("Europe/Copenhagen")).strftime("%H:%M") >= a.stop:   # CET, not host tz
             print(f"[{time.strftime('%H:%M:%S')}] STOP time {a.stop} reached before idx {i}", flush=True)
             break
         while a.min_free:

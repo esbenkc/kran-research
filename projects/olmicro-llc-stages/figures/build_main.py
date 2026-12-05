@@ -154,13 +154,35 @@ def build(a: dict) -> dict:
             windows.append({"lo": lo, "hi": hi})
     windows = [{"i_lo": w["lo"], "i_hi": w["hi"], "x1": k(w["lo"]), "x2": k(w["hi"])} for w in windows]
     pmf = [{"h": int(h), "p": float(p)} for h, p in sorted(a["null_pmf"].items(), key=lambda kv: int(kv[0]))]
+    reach = max(d["h"] for d in pmf if d["p"] > 0)
+    p_reach = sum(d["p"] for d in pmf if d["h"] >= reach)
+    llc_cp = sorted(c["i"] for c in cps if c["kind"] == "llc")
+    hm_cp = sorted(c["i"] for c in cps if c["kind"] == "hmax")
+    r_lv, r_df = a.get("r_llc_hmax_levels"), a.get("r_llc_hmax_diffs")
+    # every text the figure shows, first in data.json (oracle.py's figure gate reads only its first 3,000 chars)
+    labels = {
+        "what": "LLC reading: a number read from the weights alone, by a short random walk (SGLD) around the trained "
+                "weights. A bend is a sharp change in a curve's slope; a hit is a bend within one measured checkpoint "
+                "of a skill's threshold crossing.",
+        "skills": "Skills: 8 tasks (thin) and their median (thick); 0 = before midtraining, 1 = after",
+        "llc": f"LLC reading (weights only), 300-step walks, none settled: {a['h_llc']} of 3 bends near a skill",
+        "loss": f"Loss on the same text (the rival): {a['h_loss']} of 3 bends near a skill",
+        "hmax": (f"Sharpness, the largest curvature of the loss: {a.get('h_hmax')} of 3 bends near a skill"
+                 + ("; same three bends as the LLC reading" if hmax and hm_cp == llc_cp else "")
+                 + (f" (correlation {r_lv:.2f}, of step-to-step changes {r_df:.2f})" if r_lv is not None else ""))
+        if hmax else None,
+        "calib": "The sampler on a test network whose true LLC is known: every setting reads below the true value "
+                 "(pass band = within 10%)",
+        "null": f"Chance that 3 random bends hit 0-3 skill windows on this grid: at most {reach} can, and {reach} has "
+                f"{p_reach * 100:.1f}%",
+    }
     return {
+        "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"), "labels": labels,
         "mock": bool(a.get("mock")), "status": a["status"], "gate_pass": a["gate_pass"], "viable": a["viable"],
         "llc": llc, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"),
         "r_hmax_levels": a.get("r_llc_hmax_levels"), "r_hmax_diffs": a.get("r_llc_hmax_diffs"), "cps": cps, "skills": skills, "events": events, "windows": windows,
         "pmf": pmf, "calib": calib_rows(a), "long_walk": None if a.get("mock") else long_walk(), "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
         "h_need": a["h_need"], "x_max": k(max(step)), "even_grid": tol == 2,
-        "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"),
     }
 
 

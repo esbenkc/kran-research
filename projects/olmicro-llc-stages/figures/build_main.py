@@ -71,6 +71,35 @@ def mock() -> dict:
     }
 
 
+def calib_rows(a: dict) -> list:
+    """Known-answer panel: Bruno's 9 settings (data/calib/rrr_grid.json) next to Iris's committed forecast
+    (iris/rrr_forecast_cells.py cell(), e984644cb) evaluated at the measured H*. Reading/truth = 1 + relative error."""
+    if a.get("mock"):
+        rng = np.random.default_rng(1)
+        out = []
+        for g in (100, 1000, 10000):
+            for c in (0.003, 0.01, 0.03):
+                pred = 0.1 + 0.6 * c / 0.03 * 100 / g ** 0.5
+                seeds = list(pred + rng.normal(0, 0.03, 3))
+                out.append({"gamma": g, "c": c, "pred": pred, "meas": float(np.mean(seeds)), "seeds": seeds,
+                            "settled": False, "settles_pred": False})
+        return out
+    f = HERE / "data" / "calib" / "rrr_grid.json"
+    if not f.exists():
+        return []
+    import sys
+    sys.path.insert(0, str(HERE / "iris"))
+    from rrr_forecast_cells import cell  # noqa: E402  the committed forecast, no refit
+    g = json.loads(f.read_text())
+    out = []
+    for s in g["settings"]:
+        p = cell(g["h_lm"], s["gamma"], s["c"])
+        out.append({"gamma": s["gamma"], "c": s["c"], "eps": s["eps"], "pred": 1 + p["pred_rel_err"],
+                    "meas": 1 + s["mean_rel_err"], "seeds": [1 + e for e in s["seed_rel_err"]],
+                    "settled": s["all_settled"], "settles_pred": bool(p["settles_pred"])})
+    return out
+
+
 def build(a: dict) -> dict:
     step = {g["i"]: g["step"] for g in a["grid"]}
     k = lambda i: step[i] / 1000  # noqa: E731  x axis: midtraining step in thousands
@@ -111,7 +140,7 @@ def build(a: dict) -> dict:
     return {
         "mock": bool(a.get("mock")), "status": a["status"], "gate_pass": a["gate_pass"], "viable": a["viable"],
         "llc": llc, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"), "cps": cps, "skills": skills, "events": events, "windows": windows,
-        "pmf": pmf, "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
+        "pmf": pmf, "calib": calib_rows(a), "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
         "h_need": a["h_need"], "x_max": k(max(step)),
         "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"),
     }

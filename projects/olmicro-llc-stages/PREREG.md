@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 75be953aa33545d564027eeb82101ecefbefefa0
+sha256: 1aa1bfeee13ff0f15a751a78c58ca3c710a0a4ca5508d17eee741c629a63a334
+pushed: 2026-12-05T13:43:24Z
+branch: swarm/theory-1201-olmicro-llc-stages
+url: https://github.com/esbenkc/kran-research/blob/75be953aa33545d564027eeb82101ecefbefefa0/projects/olmicro-llc-stages/PREREG.md
+-->
+
 # Pre-registration — olmicro-llc-stages
 
 Room: `theory-1201-olmicro-llc-stages`. Night: 2026-12-01. Slug: `olmicro-llc-stages`. Track: theory, agenda T14.

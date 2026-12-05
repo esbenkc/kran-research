@@ -56,7 +56,7 @@ def main():
     ap.add_argument("--trend-file", default=None, help="json list: measured loss curve (reported trend row)")
     ap.add_argument("--out", default="vera_power.json")
     a = ap.parse_args()
-    events = sorted(set(int(x) for x in a.events.split(",")))
+    events = sorted(set(float(x) for x in a.events.split(",")))
     n = a.n
     ex = exact_null(n, events)
     tail = np.cumsum(ex[::-1])[::-1]  # P(H >= h)

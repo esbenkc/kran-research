@@ -109,7 +109,7 @@ def main():
     # my null: event-shift null for the LLC change points (all placements of |E| distinct events on 1..36 full-grid)
     if E:
         k = len(E)
-        allE = list(combinations(range(1, 37), k)) if k <= 3 else None
+        allE = list(combinations(range(1, 37), k)) if k <= 4 else None
         if allE:
             hs = []
             for EE in allE:
@@ -117,6 +117,35 @@ def main():
                 hs.append(sum(any(abs(c - e) <= window for e in ep) for c in cp_l))
             hs = np.array(hs)
             print(f"event-shift null ({len(allE)} placements of {k} events): P(H >= {H_llc}) = {np.mean(hs >= H_llc):.4f}")
+    # sharpness rival row: data/sharpness/<idx>.json (key h_max), else data/**/hmax*.json per_index
+    hm = {}
+    for f in (P / "data/sharpness").glob("*.json"):
+        try:
+            hm[int(f.stem)] = float(json.load(open(f))["h_max"])
+        except Exception as e:  # noqa
+            print("  sharpness file unreadable:", f.name, repr(e))
+    for f in (P / "data").rglob("hmax*.json"):
+        try:
+            dd = json.load(open(f))
+        except Exception:
+            continue
+        for k, v in (dd.get("per_index") or {}).items():
+            if isinstance(v, dict) and "h_max" in v:
+                hm.setdefault(int(k), float(v["h_max"]))
+    H_h = None
+    if all(i in hm for i in grid):
+        hcurve = np.array([hm[i] for i in grid])
+        cp_h, H_h = score(hcurve, "sharpness")
+        r_lev = float(np.corrcoef(lam_bar, hcurve)[0, 1])
+        r_dif = float(np.corrcoef(np.diff(lam_bar), np.diff(hcurve))[0, 1])
+        # permutation null for the change correlation (shuffle the order of the sharpness changes)
+        rng = np.random.default_rng(0)
+        dl, dh = np.diff(lam_bar), np.diff(hcurve)
+        perm = np.array([np.corrcoef(dl, rng.permutation(dh))[0, 1] for _ in range(10000)])
+        print(f"  sharpness: r(levels) {r_lev:.3f}, r(first differences, {len(dl)} pairs) {r_dif:.3f}, "
+              f"permutation p(r_dif >= obs) {np.mean(perm >= r_dif):.4f}; shared change points LLC/sharpness: {sorted(set(cp_l) & set(cp_h))}")
+    else:
+        print(f"  sharpness row: h_max present at {sorted(hm)} only; not scored")
     status_p = tail[H_llc]
     print(f"\nRESULT: H_LLC={H_llc} (p={status_p:.4f}), H_loss={H_loss}, H_wnorm={H_w}; "
           f"p<0.05: {status_p < 0.05}; H_LLC > H_loss: {H_llc > H_loss}")

@@ -98,6 +98,8 @@ out = {
     "events": events,
     "llc": series(A["llc"], "mean"), "loss": series(A["loss"]),
     "cp_llc": A["cp_llc"], "cp_loss": A["cp_loss"], "H_llc": A["h_llc"], "H_loss": A["h_loss"], "p": A["p_llc"],
+    "hmax": series(A["hmax"]) if A.get("hmax") else None, "cp_hmax": A.get("cp_hmax"), "H_hmax": A.get("h_hmax"),
+    "r_llc_hmax_diffs": A.get("r_llc_hmax_diffs"),
     "status": A.get("status"), "grid_step": A.get("hit_window", 1),
     "example": {"doc_id": doc, "stem": stem, "shots": shots, "q": q, "choices": choices, "gold": req["label"],
                 "before": {"idx": bi, "pred": by[bi][doc]["pred"]}, "after": {"idx": ai, "pred": by[ai][doc]["pred"]},

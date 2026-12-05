@@ -13,6 +13,7 @@ D = Path(__file__).resolve().parent
 T = json.load(open(os.environ.get("TEXT") or D / "text.json"))
 PREVIEW = os.environ.get("PREVIEW") == "1"
 TIMELINE = os.environ.get("TIMELINE", "1") == "1"
+SHARP = os.environ.get("SHARP", "1") == "1"
 X = json.load(open(sys.argv[1]))
 assert PREVIEW or not X["mock"], "mock data in a non-preview render"
 assert PREVIEW or "[FILL" not in json.dumps(T), "fill every [FILL] in text.json"
@@ -37,8 +38,9 @@ def bends(x, idx):
 E = sorted({ev["e"] for ev in X["events"]})
 hit = lambda c: any(abs(c - e) <= GRID for e in E)
 IDX = list(range(0, N, GRID))
+SHARP = SHARP and TIMELINE and bool(X.get("hmax"))
 if TIMELINE:
-    for name in ("llc", "loss"):
+    for name in ("llc", "loss") + (("hmax",) if SHARP else ()):
         mine = bends(X[name], IDX)
         if X["mock"] and X[f"cp_{name}"] is None:
             X[f"cp_{name}"] = mine
@@ -60,7 +62,7 @@ F = {"err": f"{abs(err) * 100:.0f}", "read": f"{C['kept'][used] * 100:.0f}", "tr
      "wts": f"{C['n_params'] / 1e6:.0f}", "nset": len(C["curves"]), "nother": len(C["curves"]) - 1,
      "long_err": f"{abs(C['long']['rel_err']) * 100:.0f}" if C.get("long") else "", "task": LBL.lower(), "Task": LBL,
      "e_step": step(TASK["e"]) if TASK["e"] is not None else "", "before": step(B["idx"]), "after": step(A["idx"]),
-     "win": f"{1000 * GRID:,}", "h_llc": X.get("H_llc"), "h_loss": X.get("H_loss"), "n": TASK.get("n", 125)}
+     "win": f"{1000 * GRID:,}", "h_llc": X.get("H_llc"), "h_loss": X.get("H_loss"), "h_hmax": X.get("H_hmax"), "n": TASK.get("n", 125)}
 fmt = lambda k: T[k].format(**F)
 
 
@@ -100,7 +102,7 @@ def known_answer():
 # ---------- timeline: skill score, LLC and loss over the 39 checkpoints ----------
 def timeline():
     W, L, R = 1112, 8, 820
-    PAN = [("acc", 110), ("llc", 120), ("loss", 90)]
+    PAN = [("acc", 110), ("llc", 120)] + ([("hmax", 100)] if SHARP else []) + [("loss", 90)]
     GT, GAP = 38, 20
     xs = lambda i: L + (R - L) * i / (N - 1)
     o, y0, lay = [], 0, {}
@@ -145,8 +147,12 @@ def timeline():
             o.append(f'<path class="ln {key}" d="{d}"/>')
             for c in X[f"cp_{key}"]:
                 o.append(f'<circle class="cp {key} {"hit" if hit(c) else "miss"}" cx="{xs(c):.1f}" cy="{ys(vals[c]):.1f}" r="9"/>')
-            o.append(f'<text class="el b" x="{R + 14}" y="{top + h / 2 - 4:.1f}">{fmt("hits_" + key)}</text>')
-            o.append(f'<text class="el sm" x="{R + 14}" y="{top + h / 2 + 22:.1f}">{fmt("hits2")}</text>')
+            if key == "hmax" and sorted(X["cp_hmax"]) == sorted(X["cp_llc"]):
+                o.append(f'<text class="el b blue" x="{R + 14}" y="{top + h / 2 - 4:.1f}">{fmt("same_llc")}</text>')
+                o.append(f'<text class="el sm" x="{R + 14}" y="{top + h / 2 + 22:.1f}">{fmt("same_llc2")}</text>')
+            else:
+                o.append(f'<text class="el b" x="{R + 14}" y="{top + h / 2 - 4:.1f}">{fmt("hits_" + key)}</text>')
+                o.append(f'<text class="el sm" x="{R + 14}" y="{top + h / 2 + 22:.1f}">{fmt("hits2")}</text>')
     for k in (0, 10, 20, 30, 38):
         o.append(f'<text class="tk" x="{xs(k):.1f}" y="{AX + 24}" text-anchor="middle">{X["steps"][k]:,}</text>')
     o.append(f'<text class="tk" x="{(L + R) / 2:.1f}" y="{AX + 50}" text-anchor="middle">{fmt("xlab")}</text>')
@@ -231,11 +237,11 @@ Built by figure1/gen.py from kran-research projects/olmicro-llc-stages (branch s
   .band {{ fill: #fbe7a6; opacity: 0.8; }}
   .thr {{ stroke: #9a9da5; stroke-width: 1.5; stroke-dasharray: 6 5; }}
   .ln {{ fill: none; stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }}
-  .ln.acc {{ stroke: #b9781f; }} .ln.llc {{ stroke: #2b62c9; }} .ln.loss {{ stroke: #8b8e96; }}
+  .ln.acc {{ stroke: #b9781f; }} .ln.llc {{ stroke: #2b62c9; }} .ln.loss, .ln.hmax {{ stroke: #8b8e96; }}
   circle.no {{ fill: #c8372d; stroke: #f1f1f3; stroke-width: 2.5; }} circle.ok {{ fill: #2f7d4f; stroke: #f1f1f3; stroke-width: 2.5; }}
   .cp {{ stroke-width: 3.5; }}
   .cp.llc.hit {{ fill: #2b62c9; stroke: #2b62c9; }} .cp.llc.miss {{ fill: #f1f1f3; stroke: #2b62c9; }}
-  .cp.loss.hit {{ fill: #5d6068; stroke: #5d6068; }} .cp.loss.miss {{ fill: #f1f1f3; stroke: #5d6068; }}
+  .cp.loss.hit, .cp.hmax.hit {{ fill: #5d6068; stroke: #5d6068; }} .cp.loss.miss, .cp.hmax.miss {{ fill: #f1f1f3; stroke: #5d6068; }}
   .legend {{ display: flex; gap: 24px; margin-top: 4px; font-size: 22px; color: #4d5059; align-items: center; flex-wrap: wrap; }}
   .legend span {{ display: inline-flex; align-items: center; gap: 8px; }}
   .legend i {{ display: inline-block; width: 18px; height: 18px; border-radius: 50%; }}
@@ -295,5 +301,8 @@ if TIMELINE:
             f"step {F['e_step']}; the 8 tasks cross their halfway marks at steps {st(E)}. The untested LLC's 3 sharpest "
             f"bends are at steps {st(X['cp_llc'])}, {X['H_llc']} of them within {F['win']} steps of a skill jump; the "
             f"loss curve's are at steps {st(X['cp_loss'])}, {X['H_loss']} of them within {F['win']} steps of one.")
+    if SHARP:
+        alt += (f" The sharpness of the loss (its steepest curvature) bends at steps {st(X['cp_hmax'])}"
+                + (", the same 3 steps as the LLC." if sorted(X['cp_hmax']) == sorted(X['cp_llc']) else "."))
 (D / "alt.txt").write_text(alt.replace('"', "'") + "\n")
 print("ok", json.dumps(facts))

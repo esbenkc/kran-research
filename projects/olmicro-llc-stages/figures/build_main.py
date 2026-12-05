@@ -113,6 +113,25 @@ def long_walk() -> dict | None:
             "late": float(sh[200:300].mean()), "rel_err": float(w["rel_err"])}
 
 
+def trace_pred(llc_rows: list) -> list:
+    """Iris's frozen small-step identity (iris/transient_check.py, 9767a2182): reading = nbeta x eps x tbar/2 x
+    (tr H - nbeta |g|^2), tbar = 200.5 (mean step index of the kept draws 101..300), with tr H from the Hutchinson
+    probes in data/trace/<i>.json and eps, nbeta from the walk file. Reported row; no walk enters the prediction."""
+    out, meas = [], {r["i"]: r["mean"] for r in llc_rows}
+    for f in sorted((HERE / "data" / "trace").glob("*.json"), key=lambda f: int(f.stem)):
+        t = json.loads(f.read_text())
+        i = t["index"]
+        w = HERE / "data" / "llc" / "main" / f"{i}.json"
+        if i not in meas or not w.exists():
+            continue
+        eps = json.loads(w.read_text())["eps"]
+        k = t["nbeta"] * eps * 200.5 / 2
+        pred = k * t["trace_minus_nbeta_g2"]
+        out.append({"i": i, "y": pred, "se": k * t["trace_se"], "meas": meas[i],
+                    "resolved": t["trace_se"] <= 0.10 * t["trace"], "within20": abs(meas[i] - pred) <= 0.20 * pred})
+    return out
+
+
 def build(a: dict) -> dict:
     step = {g["i"]: g["step"] for g in a["grid"]}
     k = lambda i: step[i] / 1000  # noqa: E731  x axis: midtraining step in thousands
@@ -154,6 +173,10 @@ def build(a: dict) -> dict:
             windows.append({"lo": lo, "hi": hi})
     windows = [{"i_lo": w["lo"], "i_hi": w["hi"], "x1": k(w["lo"]), "x2": k(w["hi"])} for w in windows]
     pmf = [{"h": int(h), "p": float(p)} for h, p in sorted(a["null_pmf"].items(), key=lambda kv: int(kv[0]))]
+    tp = [] if a.get("mock") else trace_pred(a["llc"])
+    llc_pred = [{**r, "x": k(r["i"])} for r in tp]
+    n_res = sum(r["resolved"] for r in tp)
+    n_in = sum(r["resolved"] and r["within20"] for r in tp)
     reach = max(d["h"] for d in pmf if d["p"] > 0)
     p_reach = sum(d["p"] for d in pmf if d["h"] >= reach)
     llc_cp = sorted(c["i"] for c in cps if c["kind"] == "llc")
@@ -175,11 +198,13 @@ def build(a: dict) -> dict:
                  "(pass band = within 10%)",
         "null": f"Chance that 3 random bends hit 0-3 skill windows on this grid: at most {reach} can, and {reach} has "
                 f"{p_reach * 100:.1f}%",
+        "pred": (f"Dashed: the reading predicted from the loss curvature alone (its trace), with no walk; within 20% at "
+                 f"{n_in} of {n_res} checkpoints") if tp else None,
     }
     return {
         "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"), "labels": labels,
         "mock": bool(a.get("mock")), "status": a["status"], "gate_pass": a["gate_pass"], "viable": a["viable"],
-        "llc": llc, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"),
+        "llc": llc, "llc_pred": llc_pred, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"),
         "r_hmax_levels": a.get("r_llc_hmax_levels"), "r_hmax_diffs": a.get("r_llc_hmax_diffs"), "cps": cps, "skills": skills, "events": events, "windows": windows,
         "pmf": pmf, "calib": calib_rows(a), "long_walk": None if a.get("mock") else long_walk(), "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
         "h_need": a["h_need"], "x_max": k(max(step)), "even_grid": tol == 2,

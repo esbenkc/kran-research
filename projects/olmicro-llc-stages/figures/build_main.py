@@ -168,9 +168,12 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--mock", action="store_true", help="synthetic layout data, never for the post")
     ap.add_argument("--analysis", default=str(HERE / "results" / "analysis.json"))
+    ap.add_argument("--title", default=None, help="figure head (how the result looks; never the post's claim title)")
     args = ap.parse_args()
     a = mock() if args.mock else json.loads(Path(args.analysis).read_text())
     out = build(a)
+    if args.title:
+        out["title"] = args.title
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, indent=1))
     print(f"wrote {args.out}: {len(out['llc'])} llc points, {len(out['events'])} events, status {out['status']}"

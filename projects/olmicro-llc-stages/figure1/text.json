@@ -1,5 +1,5 @@
 {
- "head": "Olmicro gained most of its arithmetic skill in 1,000 steps; the LLC fell short of a known answer",
+ "head": "Olmicro gained most of its arithmetic skill early in midtraining; the LLC fell short of a known answer",
  "sub": "Question: does the <b>local learning coefficient</b> (LLC, a measure of complexity read from the weights alone) bend where a new skill appears, more often than chance and more often than the loss curve? <b>Olmicro-275M</b>, midtraining, a checkpoint every 1,000 steps.",
  "answer": "<em>Answer: Not settled.</em> In the 300 steps we could afford, the LLC read a known answer {err}% low, so its bends are not calibrated.",
  "ex_title": "A new skill: {task}",
@@ -11,13 +11,13 @@
  "ka_sub": "A test network with {wts} million weights, like the two measured layers, and a known LLC of {true} million",
  "ka_true": "true value",
  "ka_pass": "within 10%: pass",
- "ka_read": "read {read}%",
+ "ka_read": "average {read}%",
  "ka_read2": "still climbing",
  "ka_others": "{nother} other settings",
- "ka_kept": "averaged",
- "ka_x": "walk step",
- "tl_title": "Where the untested LLC bends",
- "tl_sub": "Not scored, because the LLC failed its test. Yellow: a skill crosses its halfway mark (any of 8 tasks). Dots: each curve's 3 sharpest bends.",
+ "ka_kept": "",
+ "ka_x": "walk step (average over steps 100-300)",
+ "tl_title": "Where the uncalibrated LLC bends",
+ "tl_sub": "Counted, but not a test: the LLC failed its check. Yellow: a skill crosses its halfway mark (any of 8 tasks). Dots: each curve's 3 sharpest bends.",
  "p_acc": "{Task}: share of {n} test questions right",
  "p_llc": "LLC of the last two layers, every {win} steps",
  "p_loss": "Loss on the same web text, every {win} steps",
@@ -45,5 +45,7 @@
  "p_hmax": "Sharpness of the loss (its steepest curvature), every {win} steps",
  "same_llc": "same 3 bends",
  "same_llc2": "as the LLC",
- "hits_hmax": "{h_hmax} of 3 bends"
+ "hits_hmax": "{h_hmax} of 3 bends",
+ "ex_note": "",
+ "ka_y": "share of the true LLC"
 }

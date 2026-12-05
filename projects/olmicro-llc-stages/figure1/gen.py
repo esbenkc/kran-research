@@ -68,7 +68,7 @@ fmt = lambda k: T[k].format(**F)
 
 # ---------- known-answer chart: the walk's running reading as a share of the true value ----------
 def known_answer():
-    W, Hh, L, R, Tp, Bt = 580, 304, 54, 360, 16, 250
+    W, Hh, L, R, Tp, Bt = 580, 304, 70, 360, 16, 250
     xs = lambda s: L + (R - L) * s / C["steps"]
     ys = lambda v: Bt - (Bt - Tp) * v / 1.15
     o = [f'<rect class="pass" x="{L}" y="{ys(1.1):.1f}" width="{R - L}" height="{ys(0.9) - ys(1.1):.1f}"/>',
@@ -92,7 +92,8 @@ def known_answer():
             o.append(f'<text class="el sm" x="{R + 10}" y="{yk + 84 + 23 * j:.1f}">{part}</text>')
     ylo = ys(C["curves"][min(C["curves"], key=lambda k: C["curves"][k][-1])][-1])
     o.append(f'<text class="el sm" x="{R + 10}" y="{min(ylo + 6, Bt - 2):.1f}">{fmt("ka_others")}</text>')
-    o.append(f'<text class="tk" x="{(xs(C["burn"]) + xs(C["steps"])) / 2:.1f}" y="{Bt + 26}" text-anchor="middle">{fmt("ka_kept")}</text>')
+    if T.get("ka_y"):
+        o.append(f'<text class="tk" transform="translate({L - 58},{(Tp + Bt) / 2:.1f}) rotate(-90)" text-anchor="middle">{fmt("ka_y")}</text>')
     for s in (0, C["burn"], C["steps"]):  # tick labels; 'averaged' sits between 100 and 300
         o.append(f'<text class="tk" x="{xs(s):.1f}" y="{Bt + 26}" text-anchor="middle">{s}</text>')
     o.append(f'<text class="tk" x="{(L + R) / 2:.1f}" y="{Bt + 50}" text-anchor="middle">{fmt("ka_x")}</text>')
@@ -219,6 +220,7 @@ Built by figure1/gen.py from kran-research projects/olmicro-llc-stages (branch s
   .rep .st {{ font-size: 22px; font-weight: 700; color: #4d5059; text-align: right; line-height: 1.2; }}
   .ans {{ background: #fff; border-radius: 20px 20px 20px 6px; padding: 6px 14px; font-size: 27px; font-weight: 800;
           box-shadow: 0 2px 8px rgba(0,0,0,0.08); white-space: nowrap; }}
+  .exn {{ font-size: 20px; color: #5a5d66; margin-top: 12px; line-height: 1.3; }}
   .ans.no {{ color: #c8372d; }} .ans.ok {{ color: #2f7d4f; }}
   svg text {{ font-family: inherit; }}
   .ka {{ display: block; margin-top: 10px; }}
@@ -260,7 +262,7 @@ Built by figure1/gen.py from kran-research projects/olmicro-llc-stages (branch s
 <div class="two">
   <div class="card"><div class="ct">{fmt("ex_title")}</div><div class="cs">{fmt("ex_sub")}</div>
     <div class="bubble">{BUB}</div>
-    <div class="reps">{reply(B, False)}{reply(A, True)}</div></div>
+    <div class="reps">{reply(B, False)}{reply(A, True)}</div>{f'<div class="exn">{fmt("ex_note")}</div>' if T.get("ex_note") else ""}</div>
   <div class="card"><div class="ct">{fmt("ka_title")}</div><div class="cs">{fmt("ka_sub")}</div>{known_answer()}</div>
 </div>
 {TL}

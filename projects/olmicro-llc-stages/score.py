@@ -222,6 +222,25 @@ def main():
         sl = np.diff([mean[i] for i in g1]) / np.diff(np.log([i * 1000.0 for i in g1]))
         res["hoogland_idx"] = [int(g1[k + 1]) for k in range(len(sl) - 1) if np.sign(sl[k]) != np.sign(sl[k + 1])]
         res["hoogland_hits"] = hits(res["hoogland_idx"], E, wnd)
+        # sharpness rival row (frozen 2(2)): h_max per grid index, same change-point + hit rule; plus Tove #35184:
+        # Pearson r of LLC mean vs h_max on levels and on first differences along G
+        sh = {}
+        for p in (D / "sharpness").glob("*.json"):
+            q = json.loads(p.read_text()); sh[q["index"]] = q["h_max"]
+        if all(i in sh for i in G):
+            hv = np.full(N, np.nan)
+            for i in G:
+                hv[i] = sh[i]
+            res["hmax"] = [{"i": i, "value": float(hv[i])} for i in G]
+            res["cp_hmax"], _ = change_points(hv, G)
+            res["h_hmax"] = hits(res["cp_hmax"], E, wnd)
+            res["p_hmax"] = p_of(res["h_hmax"], pmf)
+            lm, hm_ = np.array([mean[i] for i in G]), np.array([hv[i] for i in G])
+            res["r_llc_hmax_levels"] = float(np.corrcoef(lm, hm_)[0, 1])
+            res["r_llc_hmax_diffs"] = float(np.corrcoef(np.diff(lm), np.diff(hm_))[0, 1])
+            lo_g = np.array([lo[i] for i in G])
+            res["r_llc_loss_levels"] = float(np.corrcoef(lm, lo_g)[0, 1])
+            res["r_llc_loss_diffs"] = float(np.corrcoef(np.diff(lm), np.diff(lo_g))[0, 1])
         pw = D / "power.json"
         res["power"] = json.loads(pw.read_text()) if pw.exists() else None
         if res["eval_gate_pass"] and res["gate_rrr_pass"] and res["llc_settled_all"] and res["viable"] and wnd == 1:

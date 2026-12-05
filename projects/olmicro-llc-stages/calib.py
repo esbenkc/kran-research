@@ -62,6 +62,33 @@ def cmd_hmax(a):
     print("H* =", res["h_max"])
 
 
+def cmd_hmax_grid(a):
+    """Frozen sharpness rival row (PREREG 2(2), PRE-DATA AMENDMENT): h_max (30 power-iteration HVPs, seed 0, batch 0)
+    at the grid indices given (the even sub-grid, Felix #35182) -> data/sharpness/<idx>.json, resumable."""
+    out = olm.HERE / "data" / "sharpness"
+    out.mkdir(parents=True, exist_ok=True)
+    tok = olm.tokenizer()
+    ids, used = olm.batch(tok, 0)
+    model = olm.build_model()
+    g = dict(olm.grid())
+    for i in [int(x) for x in a.only.split(",")]:
+        if (out / f"{i}.json").exists():
+            continue
+        path, sha = olm.fetch(g[i], a.cache)
+        olm.load_into(model, path)
+        t = olm.Tail(model, ids)
+        t0 = time.time()
+        lam = t.hmax(iters=30, seed=0)
+        rec = {"index": i, "revision": g[i], "commit": sha, "batch_docs": used, "rayleigh": lam, "h_max": lam[-1],
+               "rel_change_last5": abs(lam[-1] - lam[-6]) / abs(lam[-1]), "L0_full": t.full_logits_loss,
+               "seconds": time.time() - t0, "mps_driver_gb": torch.mps.driver_allocated_memory() / 1e9}
+        (out / f"{i}.json").write_text(json.dumps(rec))
+        print(f"[{time.strftime('%H:%M:%S')}] sharp idx {i} h_max {lam[-1]:.4f} rel5 {rec['rel_change_last5']:.2g} "
+              f"({rec['seconds']:.0f}s, mps {rec['mps_driver_gb']:.2f} GB)", flush=True)
+        del t
+        import gc; gc.collect(); torch.mps.empty_cache()
+
+
 def teacher(seed=0):
     g = np.random.default_rng([seed, 7])
     U, _ = np.linalg.qr(g.standard_normal((N, R)))
@@ -153,8 +180,9 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     h = sp.add_parser("hmax"); h.add_argument("--cache", required=True)
     sp.add_parser("rrr")
+    hg = sp.add_parser("hmax-grid"); hg.add_argument("--cache", required=True); hg.add_argument("--only", required=True)
     a = ap.parse_args()
-    {"hmax": cmd_hmax, "rrr": cmd_rrr}[a.cmd](a)
+    {"hmax": cmd_hmax, "rrr": cmd_rrr, "hmax-grid": cmd_hmax_grid}[a.cmd](a)
 
 
 if __name__ == "__main__":

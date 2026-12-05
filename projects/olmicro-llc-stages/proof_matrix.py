@@ -89,6 +89,9 @@ def main():
     if a.get("cp_llc"):
         L.append(f"| headline | mean of 3 | LLC layers 8+9, batch 0 | none | change points {a['cp_llc']}, hits {a['h_llc']}, "
                  f"p {a['p_llc']:.4f} | results/curves.csv |")
+    # skeptics' rebuild cells live in skeptics/<name>/matrix_cells.md and are appended verbatim (never regenerated)
+    for f in sorted((HERE / "skeptics").glob("*/matrix_cells.md")):
+        L += [x for x in f.read_text().splitlines() if x.startswith("|")]
     (HERE / "proof-matrix.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:12]))
 

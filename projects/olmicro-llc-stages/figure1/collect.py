@@ -12,7 +12,14 @@ from pathlib import Path
 
 D = Path(__file__).resolve().parent
 P = Path(os.environ.get("PROJ") or D.parent)
-A = json.load(open(P / "results/analysis.json"))
+PREVIEW = os.environ.get("PREVIEW") == "1"
+if (P / "results/analysis.json").exists():
+    A = json.load(open(P / "results/analysis.json"))
+else:  # layout preview only: real eval files where they exist, mock curves; gen.py refuses it without PREVIEW=1
+    assert PREVIEW, "results/analysis.json missing"
+    sys.path.insert(0, str(D))
+    from preview_analysis import preview
+    A = preview(P)
 TASKS = ["sciq:mc", "arc_easy:mc", "naturalqs:mc", "squad:mc", "arc_challenge:mc", "jeopardy:mc", "socialiqa:mc",
          "basic_skills_arithmetic:rc"]  # PREREG section 1 / 2(4) list order (ties)
 N = 39
@@ -41,7 +48,8 @@ ev = {e["task"]: e["e"] for e in events}
 e = ev.get(task)
 bi, ai = (e - 1, e + 2) if e is not None else (0, N - 1)
 
-ck = {i: json.load(open(P / f"data/evals/ckpt/{i}.json")) for i in sorted({0, bi, ai, N - 1})}
+LAST = N - 1 if (P / f"data/evals/ckpt/{N - 1}.json").exists() or not PREVIEW else 39  # preview: 38,147 stands in
+ck = {i: json.load(open(P / f"data/evals/ckpt/{i}.json")) for i in sorted({0, bi, ai, LAST})}
 for i, r in ck.items():
     assert r["index"] == i
 
@@ -54,7 +62,7 @@ order = [it["doc_id"] for it in items(0)]  # subsample order (evals.py subsample
 assert len(order) == 125 and all([it["doc_id"] for it in items(i)] == order for i in ck)
 by = {i: {it["doc_id"]: it for it in items(i)} for i in ck}
 # (c) item: first doc wrong at BEFORE, right at AFTER and right at index 38; prefer wrong at index 0 too
-ok = [d for d in order if not by[bi][d]["correct"] and by[ai][d]["correct"] and by[N - 1][d]["correct"]]
+ok = [d for d in order if not by[bi][d]["correct"] and by[ai][d]["correct"] and by[LAST][d]["correct"]]
 pref = [d for d in ok if not by[0][d]["correct"]]
 doc = (pref or ok)[0]
 assert by[bi][doc]["label"] == by[ai][doc]["label"]
@@ -97,7 +105,37 @@ out = {
     "sources": {"analysis": "results/analysis.json", "evals": [f"data/evals/ckpt/{i}.json" for i in ck],
                 "prompt": f"data/ai2/prompts/{stem}.jsonl.zst doc_id {doc}"},
 }
-for i in ck:  # our accuracy in analysis.json must equal the per-instance file
+for i in ck:
+    if i == 39:
+        continue
+    # our accuracy in analysis.json must equal the per-instance file
     assert abs(out["task"]["acc"][i] - sum(it["correct"] for it in items(i)) / 125) < 1e-9, i
+# known-answer test: data/calib/rrr_grid.json (27 walks) and selected.json (the setting used on Olmicro)
+G = json.load(open(P / "data/calib/rrr_grid.json"))
+S = json.load(open(P / "data/calib/selected.json"))
+u = S["selected"] or S["fallback"]
+key = lambda g, c: f"{g:g}/{c:g}"
+curves, kept = {}, {}
+for r in G["rows"]:
+    k = key(r["gamma"], r["c"])
+    curves.setdefault(k, []).append([b * G["nbeta"] / G["lambda_true"] for b in r["trace_block10"]])
+    kept.setdefault(k, []).append(1 + r["rel_err"])
+mean = lambda vs: [sum(x) / len(x) for x in zip(*vs)]
+assert all(len(v) == 3 for v in kept.values()) and len(kept) == 9
+out["calib"] = {"true": G["lambda_true"], "n_params": G["n_params"], "steps": G["steps"], "burn": G["burn"], "block": 10,
+                "used": key(u["gamma"], u["c"]), "curves": {k: mean(v) for k, v in curves.items()},
+                "kept": {k: sum(v) / 3 for k, v in kept.items()}, "gate_pass": S["gate_pass"],
+                "settled": sum(r["settled"] for r in G["rows"])}
+assert abs(out["calib"]["kept"][out["calib"]["used"]] - 1 - u["mean_rel_err"]) < 1e-9
+out["sources"]["calib"] = ["data/calib/rrr_grid.json", "data/calib/selected.json"]
+# Vera's reported row (not a gate input): the same setting walked 10x longer; "reached it" needs steps 2,000-3,000 >= 0.95
+LONG = Path(os.environ.get("VERA_LONG") or P / "skeptics/skeptic/vera_rrr_walk_g100_c0.03_s1_T3000.json")
+if LONG.exists():
+    v = json.load(open(LONG))
+    assert key(v["gamma"], v["c"]) == out["calib"]["used"] and v["steps"] == 3000
+    late = sum(v["blocks10"][200:]) / 100 * G["nbeta"] / G["lambda_true"]
+    assert late >= 0.95, late
+    out["calib"]["long"] = {"late_share": late, "file": str(LONG.name)}
+    out["sources"]["calib_long"] = f"skeptics/skeptic/{LONG.name} (Vera, reported row)"
 json.dump(out, open(sys.argv[1], "w"), indent=1)
 print("ok", task, "e", e, "doc", doc, "before", bi, "after", ai, "candidates", len(ok))

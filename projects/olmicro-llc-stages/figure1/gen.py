@@ -1,7 +1,7 @@
 # Build Figure 1 HTML (Owain). Usage: python3 gen.py <fig1_data.json> <out.html>
 # fig1_data.json comes from collect.py (real files) or mock_fixture.py (design only). Words live in text.json.
 # The frozen example rule and the sources: README.md. Env: PREVIEW=1 allows mock data and [FILL] text;
-# TEXT=<text json>.
+# TEXT=<text json>; TIMELINE=0 drops the bends panel.
 import html as H
 import json
 import os
@@ -12,34 +12,39 @@ from pathlib import Path
 D = Path(__file__).resolve().parent
 T = json.load(open(os.environ.get("TEXT") or D / "text.json"))
 PREVIEW = os.environ.get("PREVIEW") == "1"
+TIMELINE = os.environ.get("TIMELINE", "1") == "1"
 X = json.load(open(sys.argv[1]))
 assert PREVIEW or not X["mock"], "mock data in a non-preview render"
-assert PREVIEW or "[FILL" not in T["head"], "fill the head in text.json"
+assert PREVIEW or "[FILL" not in json.dumps(T), "fill every [FILL] in text.json"
 
 N = len(X["steps"])
 assert N == 39 and X["steps"] == [k * 1000 for k in range(N)], "PREREG 2(1): grid 0..38, every 1,000 steps"
+GRID = X.get("grid_step", 1)  # 1 = full grid; 2 = even sub-grid (Felix #35133): hit if |c - e| <= 2
 
 
-def bends(x):
-    """PREREG 2(5): 3 largest |2nd difference| on i = 1..37, non-maximum suppression (drop i-1, i+1)."""
-    size = {i: abs(x[i + 1] - 2 * x[i] + x[i - 1]) for i in range(1, N - 1)}
+def bends(x, idx):
+    """PREREG 2(5) on the points idx (full or even grid): 3 largest |2nd difference|, non-maximum suppression."""
+    v = [x[i] for i in idx]
+    size = {j: abs(v[j + 1] - 2 * v[j] + v[j - 1]) for j in range(1, len(v) - 1)}
     out = []
     while len(out) < 3:
-        i = max((j for j in size if all(abs(j - c) > 1 for c in out)), key=lambda j: (size[j], -j))
-        out.append(i)
-    return out
+        j = max((k for k in size if all(abs(k - c) > 1 for c in out)), key=lambda k: (size[k], -k))
+        out.append(j)
+    return [idx[j] for j in out]
 
 
 E = sorted({ev["e"] for ev in X["events"]})
-hit = lambda c: any(abs(c - e) <= 1 for e in E)
-for name in ("llc", "loss"):
-    mine = bends(X[name])
-    if X["mock"] and X[f"cp_{name}"] is None:
-        X[f"cp_{name}"] = mine
-    assert sorted(mine) == sorted(X[f"cp_{name}"]), (name, mine, X[f"cp_{name}"])  # gen.py re-applies the frozen rule
-    h = sum(map(hit, mine))
-    assert X[f"H_{name}"] in (None, h), (name, h, X[f"H_{name}"])
-    X[f"H_{name}"] = h
+hit = lambda c: any(abs(c - e) <= GRID for e in E)
+IDX = list(range(0, N, GRID))
+if TIMELINE:
+    for name in ("llc", "loss"):
+        mine = bends(X[name], IDX)
+        if X["mock"] and X[f"cp_{name}"] is None:
+            X[f"cp_{name}"] = mine
+        assert sorted(mine) == sorted(X[f"cp_{name}"]), (name, mine, X[f"cp_{name}"])  # re-applies the frozen rule
+        h = sum(map(hit, mine))
+        assert X[f"H_{name}"] in (None, h), (name, h, X[f"H_{name}"])
+        X[f"H_{name}"] = h
 
 TASK = X["task"]
 LBL = T["labels"][TASK["name"]]
@@ -47,93 +52,128 @@ ex = X["example"]
 B, A = ex["before"], ex["after"]
 assert B["pred"] != ex["gold"] and A["pred"] == ex["gold"], "README rule: wrong before, right after"
 step = lambda i: f"{X['steps'][i]:,}"
-
-# ---- chart geometry (CSS px inside a 1112 px wide svg) ----
-W, L, R = 1112, 8, 836  # plot area x range; end labels right of R
-PAN = [("acc", 150), ("llc", 150), ("loss", 110)]
-GAP_T, GAP = 38, 22  # title room above each panel, space between panels
-xs = lambda i: L + (R - L) * i / (N - 1)
-svg, y0 = [], 0
-lay = {}
-for key, h in PAN:
-    top = y0 + GAP_T
-    lay[key] = (top, h)
-    y0 = top + h + GAP
-AX = y0 - GAP + 6
-HGT = AX + 62
-
-# skill bands: e-1 .. e+1 for every emergence index (merged where they touch), inside each panel
-spans = []
-for e in E:
-    a, b = max(e - 1, 0), min(e + 1, N - 1)
-    if spans and a <= spans[-1][1] + 1:
-        spans[-1][1] = b
-    else:
-        spans.append([a, b])
-for a, b in spans:
-    for top, h in lay.values():
-        x0, x1 = xs(a) - 6, xs(b) + 6
-        svg.append(f'<rect class="band" x="{x0:.1f}" y="{top - 6}" width="{x1 - x0:.1f}" height="{h + 6}"/>')
+C = X["calib"]
+used = C["used"]
+err = C["kept"][used] - 1  # the reported reading of the setting used on Olmicro, relative to the truth
+F = {"err": f"{abs(err) * 100:.0f}", "read": f"{C['kept'][used] * 100:.0f}", "true": f"{C['true'] / 1e6:.2f}",
+     "wts": f"{C['n_params'] / 1e6:.0f}", "nset": len(C["curves"]), "nother": len(C["curves"]) - 1, "task": LBL.lower(), "Task": LBL,
+     "e_step": step(TASK["e"]) if TASK["e"] is not None else "", "before": step(B["idx"]), "after": step(A["idx"]),
+     "h_llc": X.get("H_llc"), "h_loss": X.get("H_loss"), "n": TASK.get("n", 125)}
+fmt = lambda k: T[k].format(**F)
 
 
-def path(vals, top, h, lo, hi):
-    ys = lambda v: top + h - (v - lo) / (hi - lo) * h
-    return ys, "M" + " L".join(f"{xs(i):.1f},{ys(v):.1f}" for i, v in enumerate(vals))
+# ---------- known-answer chart: the walk's running reading as a share of the true value ----------
+def known_answer():
+    W, Hh, L, R, Tp, Bt = 580, 300, 54, 380, 16, 250
+    xs = lambda s: L + (R - L) * s / C["steps"]
+    ys = lambda v: Bt - (Bt - Tp) * v / 1.15
+    o = [f'<rect class="pass" x="{L}" y="{ys(1.1):.1f}" width="{R - L}" height="{ys(0.9) - ys(1.1):.1f}"/>',
+         f'<rect class="kept" x="{xs(C["burn"]):.1f}" y="{Bt - 8}" width="{xs(C["steps"]) - xs(C["burn"]):.1f}" height="8"/>']
+    for v in (0, 0.5, 1.0):
+        o.append(f'<text class="tk" x="{L - 10}" y="{ys(v) + 7:.1f}" text-anchor="end">{v:g}</text>')
+    o.append(f'<line class="true" x1="{L}" x2="{R}" y1="{ys(1):.1f}" y2="{ys(1):.1f}"/>')
+    o.append(f'<text class="el b" x="{R + 10}" y="{ys(1) + 4:.1f}">{fmt("ka_true")}</text>')
+    o.append(f'<text class="el sm" x="{R + 10}" y="{ys(1) + 28:.1f}">{fmt("ka_pass")}</text>')
+    o.append(f'<line class="base" x1="{L}" x2="{R}" y1="{Bt}" y2="{Bt}"/>')
+    bl = C["block"]
+    for k, v in sorted(C["curves"].items(), key=lambda kv: kv[0] == used):
+        d = "M" + " L".join(f"{xs((j + 0.5) * bl):.1f},{ys(y):.1f}" for j, y in enumerate(v))
+        o.append(f'<path class="wk {"used" if k == used else "oth"}" d="{d}"/>')
+    yk = ys(C["kept"][used])
+    o.append(f'<line class="kmean" x1="{xs(C["burn"]):.1f}" x2="{xs(C["steps"]):.1f}" y1="{yk:.1f}" y2="{yk:.1f}"/>')
+    o.append(f'<text class="el b blue" x="{R + 10}" y="{yk + 30:.1f}">{fmt("ka_read")}</text>')
+    o.append(f'<text class="el sm" x="{R + 10}" y="{yk + 54:.1f}">{fmt("ka_read2")}</text>')
+    if C.get("long"):  # Vera's reported row: the same setting, 10x the steps (skeptic file, not a gate input)
+        for j, part in enumerate(fmt("ka_ten").split("|")):
+            o.append(f'<text class="el sm" x="{R + 10}" y="{yk + 84 + 23 * j:.1f}">{part}</text>')
+    ylo = ys(C["curves"][min(C["curves"], key=lambda k: C["curves"][k][-1])][-1])
+    o.append(f'<text class="el sm" x="{R + 10}" y="{min(ylo + 6, Bt - 2):.1f}">{fmt("ka_others")}</text>')
+    o.append(f'<text class="tk" x="{(xs(C["burn"]) + xs(C["steps"])) / 2:.1f}" y="{Bt + 26}" text-anchor="middle">{fmt("ka_kept")}</text>')
+    for s in (0, C["burn"], C["steps"]):  # tick labels; 'averaged' sits between 100 and 300
+        o.append(f'<text class="tk" x="{xs(s):.1f}" y="{Bt + 26}" text-anchor="middle">{s}</text>')
+    o.append(f'<text class="tk" x="{(L + R) / 2:.1f}" y="{Bt + 50}" text-anchor="middle">{fmt("ka_x")}</text>')
+    return f'<svg class="ka" width="{W}" height="{Hh}" viewBox="0 0 {W} {Hh}" overflow="visible">{"".join(o)}</svg>'
 
 
-def rng(v, pad=0.08):
-    lo, hi = min(v), max(v)
-    d = (hi - lo) or 1
-    return lo - pad * d, hi + pad * d
+# ---------- timeline: skill score, LLC and loss over the 39 checkpoints ----------
+def timeline():
+    W, L, R = 1112, 8, 836
+    PAN = [("acc", 110), ("llc", 120), ("loss", 90)]
+    GT, GAP = 38, 20
+    xs = lambda i: L + (R - L) * i / (N - 1)
+    o, y0, lay = [], 0, {}
+    for key, h in PAN:
+        lay[key] = (y0 + GT, h)
+        y0 += GT + h + GAP
+    AX = y0 - GAP + 6
+    spans = []
+    for e in E:
+        a, b = max(e - GRID, 0), min(e + GRID, N - 1)
+        if spans and a <= spans[-1][1] + 1:
+            spans[-1][1] = b
+        else:
+            spans.append([a, b])
+    for a, b in spans:
+        for top, h in lay.values():
+            x0, x1 = xs(a) - 6, xs(b) + 6
+            o.append(f'<rect class="band" x="{x0:.1f}" y="{top - 6}" width="{x1 - x0:.1f}" height="{h + 6}"/>')
 
+    def path(vals, idx, top, h, lo, hi):
+        ys = lambda v: top + h - (v - lo) / (hi - lo) * h
+        return ys, "M" + " L".join(f"{xs(i):.1f},{ys(vals[i]):.1f}" for i in idx)
 
-for key, h in PAN:
-    top = lay[key][0]
-    title = {"acc": T["p_acc"].format(task=LBL), "llc": T["p_llc"], "loss": T["p_loss"]}[key]
-    svg.append(f'<text class="pt" x="{L}" y="{top - 14}">{H.escape(title)}</text>')
-    svg.append(f'<line class="base" x1="{L}" x2="{R}" y1="{top + h}" y2="{top + h}"/>')
-    if key == "acc":
-        lo, hi = 0.0, 1.0
-        ys, d = path(TASK["acc"], top, h, lo, hi)
-        svg.append(f'<line class="thr" x1="{L}" x2="{R}" y1="{ys(TASK["thr"]):.1f}" y2="{ys(TASK["thr"]):.1f}"/>')
-        svg.append(f'<text class="el" x="{R + 14}" y="{ys(TASK["thr"]) + 7:.1f}">{T["bar"]}</text>')
-        svg.append(f'<path class="ln acc" d="{d}"/>')
-        for k, ok in ((B, False), (A, True)):
-            cx, cy = xs(k["idx"]), ys(TASK["acc"][k["idx"]])
-            svg.append(f'<circle class="{"ok" if ok else "no"}" cx="{cx:.1f}" cy="{cy:.1f}" r="8"/>')
-        for e in E:
-            if e != TASK["e"]:
-                svg.append(f'<line class="tick" x1="{xs(e):.1f}" x2="{xs(e):.1f}" y1="{top + h - 14}" y2="{top + h}"/>')
-        svg.append(f'<text class="el" x="{R + 14}" y="{ys(TASK["acc"][-1]) + 7:.1f}">{H.escape(LBL)}</text>')
-    else:
-        lo, hi = rng(X[key])
-        ys, d = path(X[key], top, h, lo, hi)
-        svg.append(f'<path class="ln {key}" d="{d}"/>')
-        for c in X[f"cp_{key}"]:
-            svg.append(f'<circle class="cp {key} {"hit" if hit(c) else "miss"}" cx="{xs(c):.1f}" cy="{ys(X[key][c]):.1f}" r="9"/>')
-        hl = T["hits"].format(h=X[f"H_{key}"])
-        svg.append(f'<text class="el {key} big" x="{R + 14}" y="{top + h / 2 + 2:.1f}">{hl.split(" at ")[0]}</text>')
-        svg.append(f'<text class="el" x="{R + 14}" y="{top + h / 2 + 30:.1f}">at {hl.split(" at ")[1]}</text>')
-for k in range(0, N, 10):
-    svg.append(f'<text class="tk" x="{xs(k):.1f}" y="{AX + 26}" text-anchor="middle">{X["steps"][k]:,}</text>')
-svg.append(f'<text class="tk" x="{xs(N - 1):.1f}" y="{AX + 26}" text-anchor="middle">{X["steps"][-1]:,}</text>')
-svg.append(f'<text class="xl" x="{(L + R) / 2:.1f}" y="{AX + 56}" text-anchor="middle">{T["xlab"]}</text>')
-CHART = f'<svg class="chart" width="{W}" height="{HGT}" viewBox="0 0 {W} {HGT}">{"".join(svg)}</svg>'
+    for key, h in PAN:
+        top = lay[key][0]
+        o.append(f'<text class="pt" x="{L}" y="{top - 14}">{H.escape(fmt("p_" + key))}</text>')
+        o.append(f'<line class="base" x1="{L}" x2="{R}" y1="{top + h}" y2="{top + h}"/>')
+        if key == "acc":
+            ys, d = path(TASK["acc"], range(N), top, h, 0.0, 1.0)
+            o.append(f'<line class="thr" x1="{L}" x2="{R}" y1="{ys(TASK["thr"]):.1f}" y2="{ys(TASK["thr"]):.1f}"/>')
+            o.append(f'<text class="el sm" x="{R + 14}" y="{ys(TASK["thr"]) + 22:.1f}">{fmt("bar")}</text>')
+            o.append(f'<path class="ln acc" d="{d}"/>')
+            for k, ok in ((B, False), (A, True)):
+                o.append(f'<circle class="{"ok" if ok else "no"}" cx="{xs(k["idx"]):.1f}" cy="{ys(TASK["acc"][k["idx"]]):.1f}" r="8"/>')
+            o.append(f'<text class="el sm" x="{R + 14}" y="{ys(TASK["acc"][-1]) + 2:.1f}">{H.escape(LBL)}</text>')
+        else:
+            vals = X[key]
+            have = [i for i in IDX if vals[i] is not None]
+            lo, hi = min(vals[i] for i in have), max(vals[i] for i in have)
+            lo, hi = lo - 0.08 * (hi - lo), hi + 0.08 * (hi - lo)
+            ys, d = path(vals, have, top, h, lo, hi)
+            o.append(f'<path class="ln {key}" d="{d}"/>')
+            for c in X[f"cp_{key}"]:
+                o.append(f'<circle class="cp {key} {"hit" if hit(c) else "miss"}" cx="{xs(c):.1f}" cy="{ys(vals[c]):.1f}" r="9"/>')
+            o.append(f'<text class="el b" x="{R + 14}" y="{top + h / 2 - 4:.1f}">{fmt("hits_" + key)}</text>')
+            o.append(f'<text class="el sm" x="{R + 14}" y="{top + h / 2 + 22:.1f}">{fmt("hits2")}</text>')
+    for k in (0, 10, 20, 30, 38):
+        o.append(f'<text class="tk" x="{xs(k):.1f}" y="{AX + 24}" text-anchor="middle">{X["steps"][k]:,}</text>')
+    o.append(f'<text class="tk" x="{(L + R) / 2:.1f}" y="{AX + 50}" text-anchor="middle">{fmt("xlab")}</text>')
+    return f'<svg class="chart" width="{W}" height="{AX + 58}" viewBox="0 0 {W} {AX + 58}">{"".join(o)}</svg>'
+
 
 ROBOT = '<svg width="40" height="45" viewBox="0 0 92 104" aria-hidden="true"><use href="#robot"/></svg>'
 
 
 def reply(k, ok):
     mark = "&#10003;" if ok else "&#10007;"
-    return (f'<div class="rep"><div class="st">{T["after" if ok else "before"].format(step=step(k["idx"]))}</div>'
-            f'{ROBOT}<div class="ans {"ok" if ok else "no"}">{H.escape(ex["choices"][k["pred"]].strip())} <span>{mark}</span></div></div>')
+    lab = T["at_0"] if k["idx"] == 0 else T["at_after" if ok else "at_before"].format(step=step(k["idx"]))
+    return (f'<div class="rep"><div class="st">{lab}</div>{ROBOT}<div class="ans {"ok" if ok else "no"}">'
+            f'{H.escape(ex["choices"][k["pred"]].strip())} <span>{mark}</span></div></div>')
 
 
 ctx = "\n".join(ex["shots"] + [ex["q"]]).strip()
-BUB = "".join(f'<span class="shot">{H.escape(x)}</span>\n' for x in ex["shots"]) + f'<b>{H.escape(ex["q"].strip())}</b>' 
-HEAD_TXT = re.sub(r"<[^>]+>", "", H.unescape(T["head"]))
-facts = {k: X[k] for k in ("cp_llc", "cp_loss", "H_llc", "H_loss", "p")} | {"E": E, "task": TASK["name"],
-                                                                            "doc": ex["doc_id"], "mock": X["mock"]}
+BUB = "".join(f'<span class="shot">{H.escape(x)}</span>\n' for x in ex["shots"]) + f'<b>{H.escape(ex["q"].strip())}</b>'
+HEAD = fmt("head")
+HEAD_TXT = re.sub(r"<[^>]+>", "", H.unescape(HEAD))
+TL = ""
+if TIMELINE:
+    TL = (f'<div class="card"><div class="ct">{fmt("tl_title")}</div><div class="cs">{fmt("tl_sub")}</div>{timeline()}'
+          f'<div class="legend"><span><i class="band"></i>{fmt("lg_band")}</span><span><i class="hit"></i>{fmt("lg_hit")}</span>'
+          f'<span><i class="miss"></i>{fmt("lg_miss")}</span></div></div>')
+facts = {"E": E, "grid_step": GRID, "task": TASK["name"], "doc": ex["doc_id"], "before": B, "after": A,
+         "calib_used": used, "calib_kept": C["kept"][used], "mock": X["mock"], "timeline": TIMELINE}
+if TIMELINE:
+    facts |= {k: X[k] for k in ("cp_llc", "cp_loss", "H_llc", "H_loss", "p")}
 page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -155,54 +195,68 @@ Built by figure1/gen.py from kran-research projects/olmicro-llc-stages (branch s
   .head {{ font-size: 38px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }}
   .sub {{ font-size: 24px; color: #5a5d66; margin-top: 10px; line-height: 1.32; }}
   .sub b {{ color: #1d1d1f; font-weight: 700; }}
-  .ex {{ display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: center; margin-top: 24px; }}
+  .ansl {{ font-size: 25px; margin-top: 12px; line-height: 1.3; font-weight: 600; }}
+  .ansl em {{ font-style: normal; font-weight: 800; color: #a35a00; }}
+  .two {{ display: grid; grid-template-columns: 470px 1fr; gap: 18px; margin-top: 20px; }}
+  .card {{ background: #f1f1f3; border-radius: 24px; padding: 18px 22px 16px; margin-top: 18px; }}
+  .two .card {{ margin-top: 0; }}
+  .ct {{ font-size: 25px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }}
+  .cs {{ font-size: 21px; color: #5a5d66; margin-top: 6px; line-height: 1.3; }}
+  .bubble {{ background: #3478f6; color: #fff; font-size: 26px; line-height: 1.32; padding: 14px 22px; border-radius: 24px 24px 6px 24px;
+             white-space: pre-wrap; margin-top: 14px; font-variant-numeric: tabular-nums; }}
   .bubble .shot {{ opacity: 0.72; }}
   .bubble b {{ font-weight: 700; }}
-  .ql {{ font-size: 20px; color: #6b6f78; font-weight: 600; margin-bottom: 8px; }}
-  .bubble {{ background: #3478f6; color: #fff; font-size: 25px; line-height: 1.32; padding: 16px 22px; border-radius: 24px 24px 6px 24px; white-space: pre-wrap; }}
-  .reps {{ display: flex; flex-direction: column; gap: 14px; }}
-  .rep {{ display: grid; grid-template-columns: 120px 40px auto; align-items: center; gap: 10px; }}
-  .rep .st {{ font-size: 22px; font-weight: 700; color: #4d5059; text-align: right; }}
-  .ans {{ background: #fff; border-radius: 20px 20px 20px 6px; padding: 7px 14px; font-size: 27px; font-weight: 800;
+  .reps {{ display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }}
+  .rep {{ display: grid; grid-template-columns: 220px 40px auto; align-items: center; gap: 10px; justify-content: start; }}
+  .rep .st {{ font-size: 21px; font-weight: 700; color: #4d5059; text-align: right; line-height: 1.2; }}
+  .ans {{ background: #fff; border-radius: 20px 20px 20px 6px; padding: 6px 14px; font-size: 27px; font-weight: 800;
           box-shadow: 0 2px 8px rgba(0,0,0,0.08); white-space: nowrap; }}
   .ans.no {{ color: #c8372d; }} .ans.ok {{ color: #2f7d4f; }}
-  .chart {{ display: block; margin-top: 18px; overflow: visible; }}
-  .chart text {{ font-family: inherit; }}
-  .pt {{ font-size: 23px; font-weight: 750; fill: #1d1d1f; }}
-  .el {{ font-size: 21px; fill: #4d5059; }}
-  .el.big {{ font-size: 23px; font-weight: 800; fill: #1d1d1f; }}
-  .tk, .xl {{ font-size: 20px; fill: #6b6f78; }}
-  .base {{ stroke: #d9dade; stroke-width: 1; }}
-  .band {{ fill: #fbe7a6; opacity: 0.75; }}
-  .tick {{ stroke: #b9781f; stroke-width: 3; }}
+  svg text {{ font-family: inherit; }}
+  .ka {{ display: block; margin-top: 10px; }}
+  .chart {{ display: block; margin-top: 14px; overflow: visible; }}
+  .pt {{ font-size: 22px; font-weight: 750; fill: #1d1d1f; }}
+  .el {{ font-size: 21px; fill: #4d5059; }} .el.b {{ font-weight: 800; fill: #1d1d1f; }} .el.sm {{ font-size: 19px; }}
+  .el.blue {{ fill: #2b62c9; }}
+  .tk {{ font-size: 19px; fill: #6b6f78; }}
+  .base {{ stroke: #c9cbd1; stroke-width: 1; }}
+  .pass {{ fill: #dfe9d8; }}
+  .kept {{ fill: #c9cbd1; }}
+  .true {{ stroke: #1d1d1f; stroke-width: 2; stroke-dasharray: 7 5; }}
+  .wk {{ fill: none; stroke-linejoin: round; stroke-linecap: round; }}
+  .wk.oth {{ stroke: #a9acb3; stroke-width: 2; }} .wk.used {{ stroke: #2b62c9; stroke-width: 4.5; }}
+  .kmean {{ stroke: #2b62c9; stroke-width: 2; stroke-dasharray: 3 4; }}
+  .band {{ fill: #fbe7a6; opacity: 0.8; }}
   .thr {{ stroke: #9a9da5; stroke-width: 1.5; stroke-dasharray: 6 5; }}
   .ln {{ fill: none; stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }}
   .ln.acc {{ stroke: #b9781f; }} .ln.llc {{ stroke: #2b62c9; }} .ln.loss {{ stroke: #8b8e96; }}
-  circle.no {{ fill: #c8372d; stroke: #fbfaf8; stroke-width: 2.5; }} circle.ok {{ fill: #2f7d4f; stroke: #fbfaf8; stroke-width: 2.5; }}
+  circle.no {{ fill: #c8372d; stroke: #f1f1f3; stroke-width: 2.5; }} circle.ok {{ fill: #2f7d4f; stroke: #f1f1f3; stroke-width: 2.5; }}
   .cp {{ stroke-width: 3.5; }}
-  .cp.llc.hit {{ fill: #2b62c9; stroke: #2b62c9; }} .cp.llc.miss {{ fill: #fbfaf8; stroke: #2b62c9; }}
-  .cp.loss.hit {{ fill: #5d6068; stroke: #5d6068; }} .cp.loss.miss {{ fill: #fbfaf8; stroke: #5d6068; }}
-  .legend {{ display: flex; gap: 28px; margin-top: 6px; font-size: 20px; color: #4d5059; align-items: center; flex-wrap: wrap; }}
+  .cp.llc.hit {{ fill: #2b62c9; stroke: #2b62c9; }} .cp.llc.miss {{ fill: #f1f1f3; stroke: #2b62c9; }}
+  .cp.loss.hit {{ fill: #5d6068; stroke: #5d6068; }} .cp.loss.miss {{ fill: #f1f1f3; stroke: #5d6068; }}
+  .legend {{ display: flex; gap: 26px; margin-top: 4px; font-size: 19px; color: #4d5059; align-items: center; flex-wrap: wrap; }}
   .legend span {{ display: inline-flex; align-items: center; gap: 8px; }}
   .legend i {{ display: inline-block; width: 18px; height: 18px; border-radius: 50%; }}
   .legend i.band {{ border-radius: 3px; background: #fbe7a6; width: 30px; }}
   .legend i.hit {{ background: #2b62c9; }} .legend i.miss {{ border: 3.5px solid #2b62c9; }}
-  .foot {{ display: flex; justify-content: space-between; border-top: 1px solid #e3e3e6; margin-top: 16px; padding-top: 12px; font-size: 20px; color: #7a7d86; }}
-  .foot b {{ color: #1d1d1f; font-weight: 700; }}
+  .foot {{ display: flex; justify-content: space-between; border-top: 1px solid #e3e3e6; margin-top: 16px; padding-top: 12px; font-size: 19px; color: #7a7d86; gap: 20px; }}
+  .foot b {{ color: #1d1d1f; font-weight: 700; white-space: nowrap; }}
 </style>
 </head>
 <body>
 
-<div class="head">{T["head"]}</div>
-<div class="sub">{T["sub"]}</div>
+<div class="head">{HEAD}</div>
+<div class="sub">{fmt("sub")}</div>
+<div class="ansl">{fmt("answer")}</div>
 
-<div class="ex">
-  <div><div class="ql">{T["q_label"].format(task=LBL.lower(), n=TASK.get("n", 125))}</div><div class="bubble">{BUB}</div></div>
-  <div class="reps">{reply(B, False)}{reply(A, True)}</div>
+<div class="two">
+  <div class="card"><div class="ct">{fmt("ex_title")}</div><div class="cs">{fmt("ex_sub")}</div>
+    <div class="bubble">{BUB}</div>
+    <div class="reps">{reply(B, False)}{reply(A, True)}</div></div>
+  <div class="card"><div class="ct">{fmt("ka_title")}</div><div class="cs">{fmt("ka_sub")}</div>{known_answer()}</div>
 </div>
-{CHART}
-<div class="legend"><span><i class="band"></i>{T["band"]}</span><span><i class="hit"></i>bend at a skill jump</span><span><i class="miss"></i>bend elsewhere</span></div>
-<div class="foot"><span>{T["foot_src"]}</span><b>{T["foot_by"]}</b></div>
+{TL}
+<div class="foot"><span>{fmt("foot_src")}</span><b>{T["foot_by"]}</b></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -226,13 +280,18 @@ Built by figure1/gen.py from kran-research projects/olmicro-llc-stages (branch s
 Path(sys.argv[2]).write_text(page)
 
 plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", H.unescape(s))).strip()
-alt = (f"Figure 1. {plain(T['head'])}. {plain(T['sub'])} Example: one {LBL.lower()} test question, '{plain(ctx).replace(chr(10), ' / ')}'. "
-       f"At step {step(B['idx'])} Olmicro-275M answers {ex['choices'][B['pred']].strip()} (wrong); at step "
-       f"{step(A['idx'])} it answers {ex['choices'][A['pred']].strip()} (right). Three stacked charts over training "
-       f"steps 0 to 38,000: the {LBL.lower()} score crosses its skill bar at step {step(TASK['e'])}; skill jumps of all "
-       f"tasks are at steps {', '.join(step(e) for e in E)}. The LLC's 3 largest bends are at steps "
-       f"{', '.join(step(c) for c in sorted(X['cp_llc']))}, {X['H_llc']} of them within one checkpoint of a skill jump. "
-       f"The loss curve's 3 largest bends are at steps {', '.join(step(c) for c in sorted(X['cp_loss']))}, "
-       f"{X['H_loss']} of them at a skill jump.").replace('"', "'")
-(D / "alt.txt").write_text(alt + "\n")
+alt = (f"Figure 1. {plain(HEAD)}. {plain(fmt('sub'))} {plain(fmt('answer'))} Left: one {LBL.lower()} test question, "
+       f"'{plain(ctx).replace(chr(10), ' / ')}'. At {plain(T['at_0'] if B['idx'] == 0 else T['at_before'].format(step=step(B['idx'])))} Olmicro-275M answers "
+       f"{ex['choices'][B['pred']].strip()} (wrong); at {plain(T['at_after'].format(step=step(A['idx'])))} it answers "
+       f"{ex['choices'][A['pred']].strip()} (right). Right: on a test network with {F['wts']} million weights and a known "
+       f"learning coefficient of {F['true']} million, the walk's reading climbs over 300 steps in all {F['nset']} settings "
+       f"and is still climbing at the end; none comes within 10%. The setting used on Olmicro reads {F['read']}% of the "
+       f"true value.")
+if TIMELINE:
+    st = lambda cs: ", ".join(step(c) for c in sorted(cs))
+    alt += (f" Bottom, not scored: over midtraining steps 0 to 38,000, the {LBL.lower()} score crosses its skill bar at "
+            f"step {F['e_step']}; skill jumps of all 8 tasks are at steps {st(E)}. The untested LLC's 3 sharpest bends are "
+            f"at steps {st(X['cp_llc'])}, {X['H_llc']} of them at a skill jump; the loss curve's are at steps "
+            f"{st(X['cp_loss'])}, {X['H_loss']} at a skill jump.")
+(D / "alt.txt").write_text(alt.replace('"', "'") + "\n")
 print("ok", json.dumps(facts))

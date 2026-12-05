@@ -1,11 +1,11 @@
 """Score Iris's frozen trace prediction (#35189, kran-research 9767a2182; limits per Kasper #35192 / Iris #35194).
-Prediction per even index i: implied = 2 * lambda_bar(i) / (nbeta * eps * tbar), tbar = 200.5 (kept steps 101..300),
+Prediction per even index i: implied = 2 * lambda_bar(i) / (nbeta * eps * tbar), tbar = 199.5 (kept draws w_100..w_299; the frozen post said 200.5),
 lambda_bar = mean of the 3 J2 walks (data/llc/main/<i>.json). Measured: tr H - nbeta |g|^2 from data/trace/<i>.json
 (10 Rademacher probes, layers 8-9, batch 0). An index is resolved if Hutchinson SE <= 10% of the trace estimate.
 Holds if measured is within 20% of implied at >= 16 of 20 indices (unresolved indices count neither way; reported)."""
 import json, glob, pathlib, numpy as np
 P = pathlib.Path(__file__).resolve().parent.parent
-TBAR = 200.5
+TBAR = 199.5  # kept draws w_100..w_299 (losses[0] = L(w0); Vera #35303). Frozen text said 200.5.
 rows = []
 for f in sorted(glob.glob(str(P / "data/trace/*.json")), key=lambda s: int(pathlib.Path(s).stem)):
     t = json.load(open(f)); i = t["index"]

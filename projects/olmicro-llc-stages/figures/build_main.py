@@ -115,7 +115,7 @@ def long_walk() -> dict | None:
 
 def trace_pred(llc_rows: list) -> list:
     """Iris's frozen small-step identity (iris/transient_check.py, 9767a2182): reading = nbeta x eps x tbar/2 x
-    (tr H - nbeta |g|^2), tbar = 200.5 (mean step index of the kept draws 101..300), with tr H from the Hutchinson
+    (tr H - nbeta |g|^2), tbar = 199.5 (mean step index of the kept draws w_100..w_299; Vera #35303, Iris b649d40a9), with tr H from the Hutchinson
     probes in data/trace/<i>.json and eps, nbeta from the walk file. Reported row; no walk enters the prediction."""
     out, meas = [], {r["i"]: r["mean"] for r in llc_rows}
     for f in sorted((HERE / "data" / "trace").glob("*.json"), key=lambda f: int(f.stem)):
@@ -125,7 +125,7 @@ def trace_pred(llc_rows: list) -> list:
         if i not in meas or not w.exists():
             continue
         eps = json.loads(w.read_text())["eps"]
-        k = t["nbeta"] * eps * 200.5 / 2
+        k = t["nbeta"] * eps * 199.5 / 2
         pred = k * t["trace_minus_nbeta_g2"]
         out.append({"i": i, "y": pred, "se": k * t["trace_se"], "meas": meas[i],
                     "resolved": t["trace_se"] <= 0.10 * t["trace"], "within20": abs(meas[i] - pred) <= 0.20 * pred})

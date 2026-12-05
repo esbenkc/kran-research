@@ -1,0 +1,27 @@
+{
+ "head": "[FILL from the result: how the example looks, at most one number, not the question, not the title]",
+ "sub": "We asked whether the <b>local learning coefficient</b> (LLC, a measure of the model's complexity read from its weights alone) bends at the steps where a skill appears, more often than chance and more often than the loss curve does. <b>Olmicro-275M</b>, midtraining, a checkpoint every 1,000 steps.",
+ "q_label": "One of the {n} {task} test questions",
+ "before": "step {step}",
+ "after": "step {step}",
+ "p_acc": "{task}: share of 125 test questions right",
+ "p_llc": "LLC of the last two blocks, read from the weights",
+ "p_loss": "Loss on the same web text",
+ "bar": "skill bar",
+ "band": "skill appears (\u00b11 checkpoint)",
+ "hits": "{h} of 3 bends at a skill jump",
+ "bends": "3 largest bends",
+ "xlab": "training step",
+ "foot_src": "Source: kran-research olmicro-llc-stages, Ai2 olmo-eval prompts. Dec 2026",
+ "foot_by": "athanorscience.com",
+ "labels": {
+  "basic_skills_arithmetic:rc": "Arithmetic",
+  "sciq:mc": "SciQ",
+  "arc_easy:mc": "ARC-Easy",
+  "naturalqs:mc": "Natural Questions",
+  "squad:mc": "SQuAD",
+  "arc_challenge:mc": "ARC-Challenge",
+  "jeopardy:mc": "Jeopardy",
+  "socialiqa:mc": "Social IQa"
+ }
+}

@@ -11,6 +11,7 @@ Expected results/analysis.json (written by the analysis step; keys this script r
   base:    {task: Ai2 stage1-final acc}, top: {task: Ai2 stage2-final acc}   (same 125 docs)
   events:  [{task, i}]                            frozen emergence steps (E)
   cp_llc:  [i, i, i], cp_loss: [i, i, i]          three largest |2nd diff| after suppression
+  optional hmax: [{i, value}], cp_hmax: [i, i, i], h_hmax   sharpness rival (top Hessian eigenvalue, reported row)
   h_llc, h_loss: hit counts; p_llc, p_loss: exact-null p of those counts
   null_pmf: {"0": p, "1": p, "2": p, "3": p}      exact null over all valid 3-sets
   h_need:  smallest hit count with exact p < 0.05 (null if none); viable: bool; gate_pass: bool
@@ -64,7 +65,8 @@ def mock() -> dict:
     return {
         "mock": True, "grid": grid, "llc": llc, "loss": loss, "skills": skills, "thr": thr, "base": base,
         "top": top, "events": events, "cp_llc": [6, 2, 20], "cp_loss": [1, 3, 9], "h_llc": 2, "h_loss": 1,
-        "p_llc": 0.03, "p_loss": 0.4, "null_pmf": {"0": 0.55, "1": 0.38, "2": 0.065, "3": 0.005}, "h_need": 2,
+        "p_llc": 0.03, "p_loss": 0.4, "hmax": [{"i": i, "value": float(50 + 4 * i + rng.normal(0, 1))} for i in range(n)],
+        "cp_hmax": [30, 12, 25], "h_hmax": 0, "null_pmf": {"0": 0.55, "1": 0.38, "2": 0.065, "3": 0.005}, "h_need": 2,
         "viable": True, "gate_pass": True, "status": "UNCONFIRMED",
     }
 
@@ -81,10 +83,13 @@ def build(a: dict) -> dict:
     llc = [{"x": k(r["i"]), "i": r["i"], "y": r["mean"], "lo": min(r["chains"]), "hi": max(r["chains"]),
             "n": len(r["chains"])} for r in a["llc"]]
     loss = [{"x": k(r["i"]), "i": r["i"], "y": r["value"]} for r in a["loss"]]
+    hmax = [{"x": k(r["i"]), "i": r["i"], "y": r["value"]} for r in a.get("hmax", [])]
     yl = {r["i"]: r["y"] for r in llc}
     ys = {r["i"]: r["y"] for r in loss}
+    yh = {r["i"]: r["y"] for r in hmax}
     cps = []
-    for kind, key, ymap in (("llc", "cp_llc", yl), ("loss", "cp_loss", ys)):
+    kinds = [("llc", "cp_llc", yl), ("loss", "cp_loss", ys)] + ([("hmax", "cp_hmax", yh)] if hmax else [])
+    for kind, key, ymap in kinds:
         for rank, i in enumerate(a[key]):
             cps.append({"kind": kind, "rank": rank + 1, "i": i, "x": k(i), "y": ymap[i], "hit": near(i)})
     skills = []
@@ -94,14 +99,18 @@ def build(a: dict) -> dict:
             skills.append({"task": label(task), "x": k(r["i"]), "i": r["i"], "acc": r["acc"],
                            "y": (r["acc"] - b) / (t - b) if t != b else math.nan})
     events = [{"task": label(e["task"]), "i": e["i"], "x": k(e["i"])} for e in ev]
-    windows = []
-    for j in ev_idx:  # +-1 grid index around each emergence step, in step units
+    windows = []  # +-1 grid index around each emergence step, merged where they touch, in step units
+    for j in ev_idx:
         lo, hi = max(0, j - 1), min(max(step), j + 1)
-        windows.append({"i": j, "x1": k(lo) if lo in step else k(j), "x2": k(hi) if hi in step else k(j)})
+        if windows and lo <= windows[-1]["hi"]:
+            windows[-1]["hi"] = hi
+        else:
+            windows.append({"lo": lo, "hi": hi})
+    windows = [{"i_lo": w["lo"], "i_hi": w["hi"], "x1": k(w["lo"]), "x2": k(w["hi"])} for w in windows]
     pmf = [{"h": int(h), "p": float(p)} for h, p in sorted(a["null_pmf"].items(), key=lambda kv: int(kv[0]))]
     return {
         "mock": bool(a.get("mock")), "status": a["status"], "gate_pass": a["gate_pass"], "viable": a["viable"],
-        "llc": llc, "loss": loss, "cps": cps, "skills": skills, "events": events, "windows": windows,
+        "llc": llc, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"), "cps": cps, "skills": skills, "events": events, "windows": windows,
         "pmf": pmf, "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
         "h_need": a["h_need"], "x_max": k(max(step)),
         "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"),

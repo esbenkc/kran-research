@@ -22,3 +22,9 @@
 - REPORTED ROW: (Bruno) the J2 Olmicro walks use the frozen selection-rule pick if any RRR setting settled in all 3
   seeds, else the fallback posted before the grid ran (#35093: smallest |mean relative error| over the 9 settings,
   ties the smaller eps); `sgld_sweep.py --reported-row`.
+- REPORTED ROW: (Bruno, 15:10 CET, before any Olmicro SGLD walk; Felix #35120/#35122, Kasper #35118, Tove #35119,
+  Vera #35123) time cuts: J2 runs concurrently with the eval sweep J1 (so before E is posted), in index order
+  0,2,...,38 then 1,3,...,37, and starts no new index after 18:00 CET. If all 39 indices finish, the frozen grid is
+  used; else the complete even sub-grid (20 points, 2,000-step spacing) gets the same rule with its own exact null,
+  as a disclosed coarser grid. J3 (batch-seed-1 control chains) and J4 (single-block LLCs) are dropped for GPU
+  time; the loss rival on batch 1 and the weight-norm rival still come from J1.

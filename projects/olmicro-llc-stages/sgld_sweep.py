@@ -29,6 +29,8 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--reported-row", action="store_true",
                     help="gate failed: run as a reported row (Felix #35085 G2, Tove #35086/#35089)")
+    ap.add_argument("--stop", default="", help="HH:MM local: start no new index after this (Felix #35122: 18:00)")
+    ap.add_argument("--min-free", type=int, default=0, help="pause while memory_pressure free %% < this (Vera #35123)")
     ap.add_argument("--no-rerun", action="store_true", help="Tove #35117 (2): log halves gaps, no 2x reruns")
     a = ap.parse_args()
     sel = json.loads(CAL.read_text())
@@ -45,14 +47,26 @@ def main():
     ids, used = (ids0, used0) if a.batch_seed == 0 else olm.batch(tok, a.batch_seed, skip_docs=set(used0))
     model = olm.build_model()
     revs = dict(olm.grid())
-    order = [int(x) for x in a.only.split(",")] if a.only else list(range(39))
+    # Kasper #35118 / Felix #35122: even indices first, then odd, so a stop leaves a complete 2,000-step sub-grid
+    order = [int(x) for x in a.only.split(",")] if a.only else list(range(0, 39, 2)) + list(range(1, 39, 2))
     todo = [i for i in order if not (out / f"{i}.json").exists()]
     pre = {}
 
     def prefetch(i):
         pre[i] = olm.fetch(revs[i], a.cache)
     th = None
+    import subprocess
     for k, i in enumerate(todo):
+        if a.stop and time.strftime("%H:%M") >= a.stop:
+            print(f"[{time.strftime('%H:%M:%S')}] STOP time {a.stop} reached before idx {i}", flush=True)
+            break
+        while a.min_free:
+            fr = int(subprocess.run(["memory_pressure"], capture_output=True, text=True).stdout.strip()
+                     .splitlines()[-1].split(":")[-1].strip().rstrip("%"))
+            if fr >= a.min_free:
+                break
+            print(f"[{time.strftime('%H:%M:%S')}] memory free {fr}% < {a.min_free}%: pause 30 s", flush=True)
+            time.sleep(30)
         t0 = time.time()
         if th is not None:
             th.join()

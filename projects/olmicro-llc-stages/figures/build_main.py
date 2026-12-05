@@ -156,7 +156,8 @@ def build(a: dict) -> dict:
     pmf = [{"h": int(h), "p": float(p)} for h, p in sorted(a["null_pmf"].items(), key=lambda kv: int(kv[0]))]
     return {
         "mock": bool(a.get("mock")), "status": a["status"], "gate_pass": a["gate_pass"], "viable": a["viable"],
-        "llc": llc, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"), "cps": cps, "skills": skills, "events": events, "windows": windows,
+        "llc": llc, "loss": loss, "hmax": hmax, "h_hmax": a.get("h_hmax"),
+        "r_hmax_levels": a.get("r_llc_hmax_levels"), "r_hmax_diffs": a.get("r_llc_hmax_diffs"), "cps": cps, "skills": skills, "events": events, "windows": windows,
         "pmf": pmf, "calib": calib_rows(a), "long_walk": None if a.get("mock") else long_walk(), "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
         "h_need": a["h_need"], "x_max": k(max(step)), "even_grid": tol == 2,
         "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"),

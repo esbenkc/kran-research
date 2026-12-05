@@ -140,6 +140,24 @@ def cmd_sweep(a):
     else:   # gate checkpoints first, then the curve in index order
         order = [0, 39] + [i for i in order if i not in (0, 39)]
     revs = dict(g)
+    # Vera #35177 / Kasper #35176: indices listed in logs/recheck_idx.txt are first re-scored with THIS scorer into
+    # data/evals/recheck/<idx>.json (same format), to diff against the stored data/evals/ckpt/<idx>.json.
+    rq = olm.HERE / "logs" / "recheck_idx.txt"
+    if rq.exists():
+        rdir = OUT.parent / "recheck"
+        rdir.mkdir(exist_ok=True)
+        for i in [int(x) for x in rq.read_text().split()]:
+            if (rdir / f"{i}.json").exists():
+                continue
+            path, sha = olm.fetch(revs[i], a.cache)
+            olm.load_into(model, path)
+            t1 = time.time()
+            rows = score(model, items)
+            acc = {task: float(np.mean([r["correct"] for r in rows if r["task"] == task])) for task, _ in TASKS}
+            (rdir / f"{i}.json").write_text(json.dumps({"index": i, "revision": revs[i], "commit": sha, "acc": acc,
+                                                        "scorer": "f0d4823bc (one sync per checkpoint)",
+                                                        "seconds_score": time.time() - t1, "items": rows}))
+            print(f"[{time.strftime('%H:%M:%S')}] RECHECK idx {i} written ({time.time() - t1:.0f}s)", flush=True)
     todo = [i for i in order if not (OUT / f"{i}.json").exists()]
     pre = {}
 

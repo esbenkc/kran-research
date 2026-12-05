@@ -199,7 +199,8 @@ def build(a: dict) -> dict:
                  "(pass band = within 10%)",
         "null": f"Chance that 3 random bends hit 0-3 skill windows on this grid: at most {reach} can, and {reach} has "
                 f"{p_reach * 100:.1f}%",
-        "pred": (f"Dashed: the reading predicted from the loss curvature alone (its trace), with no walk; within 20% at "
+        "pred": (f"Dashed: the reading predicted from the loss's total curvature (summed over all weight directions), "
+                 f"with no walk; within 20% at "
                  f"{n_in} of {n_res} checkpoints") if tp else None,
     }
     return {

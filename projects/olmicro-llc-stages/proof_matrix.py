@@ -17,7 +17,8 @@ def main():
          "data/evals/ckpt/*.json (evals.py). PREREG.md section 2 is the frozen rule.", "",
          f"STATUS (frozen rule 2(6)): **{a['status']}**. Gates: evaluation gate "
          f"{'PASS' if a['eval_gate_pass'] else 'FAIL'}, RRR known-answer gate {'PASS' if a['gate_rrr_pass'] else 'FAIL'}, "
-         f"all walks settled {a.get('llc_settled_all')}. Test viable: {a.get('viable')} (E = {a.get('E')}).", ""]
+         f"walks settled {a.get('walks_settled')}. Grid used for the hit rule: {a.get('grid_used')}. "
+         f"Test viable on that grid: {a.get('viable')} (E = {a.get('E')}, exact null over {a.get('n_valid_sets')} sets).", ""]
     if a.get("seed_level"):
         s = a["seed_level"]
         L.append(f"seed-level: {s['mean_h']:.2f} [{s['lo']:.2f}, {s['hi']:.2f}] (hits of the 3 largest LLC slope changes "
@@ -50,6 +51,16 @@ def main():
     for q in a.get("per_seed", []):
         L.append(f"| headline | {q['seed']} | LLC layers 8+9, batch 0 | none | change points {q['cp']}, hits {q['h']}, p {q['p']:.4f} "
                  f"| data/llc/main/ |")
+    if a.get("cp_hmax"):
+        L.append(f"| row | - | sharpness h_max layers 8+9 (30 HVP) | sharpness rival | change points {a['cp_hmax']}, hits "
+                 f"{a['h_hmax']}, p {a['p_hmax']:.4f}; r(LLC, h_max) levels {a['r_llc_hmax_levels']:.3f}, first differences "
+                 f"{a['r_llc_hmax_diffs']:.3f} | data/sharpness/ |")
+        L.append(f"| row | - | LLC vs loss on batch 0 | - | r levels {a['r_llc_loss_levels']:.3f}, first differences "
+                 f"{a['r_llc_loss_diffs']:.3f} | results/curves.csv |")
+    if a.get("llc"):
+        for r in a["llc"]:
+            L.append(f"| LLC cell | 0,1,2 | idx {r['i']} | - | lambda_hat " + " / ".join(f"{x:.2f}" for x in r["chains"])
+                     + f" (mean {r['mean']:.2f}); none settled | data/llc/main/{r['i']}.json |")
     if a.get("cp_llc"):
         L.append(f"| headline | mean of 3 | LLC layers 8+9, batch 0 | none | change points {a['cp_llc']}, hits {a['h_llc']}, "
                  f"p {a['p_llc']:.4f} | results/curves.csv |")

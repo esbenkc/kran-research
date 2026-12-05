@@ -89,6 +89,43 @@ def cmd_hmax_grid(a):
         import gc; gc.collect(); torch.mps.empty_cache()
 
 
+def cmd_trace_grid(a):
+    """Iris #35189 / Felix #35191 reported row: per index, 10 Rademacher Hutchinson probes (seed 0) of tr H of the
+    layer-8+9 loss at w0 on batch 0, plus the full-batch gradient norm |g|^2 -> data/trace/<idx>.json (per-probe values)."""
+    out = olm.HERE / "data" / "trace"
+    out.mkdir(parents=True, exist_ok=True)
+    tok = olm.tokenizer()
+    ids, used = olm.batch(tok, 0)
+    model = olm.build_model()
+    g = dict(olm.grid())
+    for i in [int(x) for x in a.only.split(",")]:
+        if (out / f"{i}.json").exists():
+            continue
+        path, sha = olm.fetch(g[i], a.cache)
+        olm.load_into(model, path)
+        t = olm.Tail(model, ids)
+        t.reset()
+        t0 = time.time()
+        gr = torch.autograd.grad(t.loss(), t.params)
+        g2 = float(sum((x.double() ** 2).sum() for x in [y.cpu() for y in gr]))
+        gen = torch.Generator(device="cpu").manual_seed(0)
+        probes = []
+        for _ in range(a.probes):
+            v = [(torch.randint(0, 2, p.shape, generator=gen) * 2 - 1).float().to(olm.DEV) for p in t.params]
+            grc = torch.autograd.grad(t.loss(), t.params, create_graph=True)
+            hv = torch.autograd.grad(sum((x * y).sum() for x, y in zip(grc, v)), t.params)
+            probes.append(float(sum((x * y).sum() for x, y in zip(hv, v))))
+        tr = float(np.mean(probes)); se = float(np.std(probes, ddof=1) / math.sqrt(len(probes)))
+        rec = {"index": i, "revision": g[i], "commit": sha, "batch_docs": used, "trace_probes": probes, "trace": tr,
+               "trace_se": se, "grad_norm2": g2, "nbeta": olm.NBETA, "trace_minus_nbeta_g2": tr - olm.NBETA * g2,
+               "seconds": time.time() - t0}
+        (out / f"{i}.json").write_text(json.dumps(rec))
+        print(f"[{time.strftime('%H:%M:%S')}] trace idx {i} trH {tr:.1f} se {se:.1f} |g|2 {g2:.4g} "
+              f"({rec['seconds']:.0f}s)", flush=True)
+        del t
+        import gc; gc.collect(); torch.mps.empty_cache()
+
+
 def teacher(seed=0):
     g = np.random.default_rng([seed, 7])
     U, _ = np.linalg.qr(g.standard_normal((N, R)))
@@ -180,9 +217,11 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     h = sp.add_parser("hmax"); h.add_argument("--cache", required=True)
     sp.add_parser("rrr")
+    tg = sp.add_parser("trace-grid"); tg.add_argument("--cache", required=True); tg.add_argument("--only", required=True)
+    tg.add_argument("--probes", type=int, default=10)
     hg = sp.add_parser("hmax-grid"); hg.add_argument("--cache", required=True); hg.add_argument("--only", required=True)
     a = ap.parse_args()
-    {"hmax": cmd_hmax, "rrr": cmd_rrr, "hmax-grid": cmd_hmax_grid}[a.cmd](a)
+    {"hmax": cmd_hmax, "rrr": cmd_rrr, "hmax-grid": cmd_hmax_grid, "trace-grid": cmd_trace_grid}[a.cmd](a)
 
 
 if __name__ == "__main__":

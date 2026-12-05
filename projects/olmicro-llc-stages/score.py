@@ -241,6 +241,16 @@ def main():
             lo_g = np.array([lo[i] for i in G])
             res["r_llc_loss_levels"] = float(np.corrcoef(lm, lo_g)[0, 1])
             res["r_llc_loss_diffs"] = float(np.corrcoef(np.diff(lm), np.diff(lo_g))[0, 1])
+        tr = {}
+        for p in (D / "trace").glob("*.json"):
+            q = json.loads(p.read_text()); tr[q["index"]] = q
+        if all(i in tr for i in G):
+            res["trace"] = [{"i": i, "trace": tr[i]["trace"], "se": tr[i]["trace_se"], "grad_norm2": tr[i]["grad_norm2"],
+                             "trace_minus_nbeta_g2": tr[i]["trace_minus_nbeta_g2"]} for i in G]
+            lm = np.array([mean[i] for i in G])
+            tv = np.array([tr[i]["trace_minus_nbeta_g2"] for i in G])
+            res["r_llc_trace_levels"] = float(np.corrcoef(lm, tv)[0, 1])
+            res["r_llc_trace_diffs"] = float(np.corrcoef(np.diff(lm), np.diff(tv))[0, 1])
         pw = D / "power.json"
         res["power"] = json.loads(pw.read_text()) if pw.exists() else None
         if res["eval_gate_pass"] and res["gate_rrr_pass"] and res["llc_settled_all"] and res["viable"] and wnd == 1:

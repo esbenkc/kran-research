@@ -1,0 +1,22 @@
+RRR: 27 walks, settled 0; true 4.42e+06; best (gamma,c)=(100.0, 0.03) mean rel err -0.214762
+  gate (|err|<=10% and all 3 settle): False
+Olmicro walks: 60, settled 0, median halves gap 0.511
+  arc_challenge:mc             ai2 0.208->0.360 (n=125,125) thr 0.284 emergence 1
+  arc_easy:mc                  ai2 0.232->0.560 (n=125,125) thr 0.396 emergence 4
+  basic_skills_arithmetic:rc   ai2 0.184->0.728 (n=125,125) thr 0.456 emergence 1
+  jeopardy:mc                  ai2 0.296->0.440 (n=125,125) thr 0.368 emergence 4
+  naturalqs:mc                 ai2 0.224->0.464 (n=125,125) thr 0.344 emergence 1
+  sciq:mc                      ai2 0.232->0.616 (n=125,125) thr 0.424 emergence 7
+  socialiqa:mc                 ai2 0.360->0.536 (n=125,125) thr 0.448 emergence 7
+  squad:mc                     ai2 0.272->0.496 (n=125,125) thr 0.384 emergence 6
+E = [1, 4, 6, 7]
+even-grid null: 560 sets, pmf [0.392857, 0.535714, 0.071429, 0.0]
+LLC mean   cps [2, 10, 26] steps [2000, 10000, 26000] H=1 p=0.6071
+loss       cps [2, 14, 28] steps [2000, 14000, 28000] H=1 p=0.6071
+h_max      cps [2, 10, 26] steps [2000, 10000, 26000] H=1 p=0.6071
+LLC seed 0 cps [4, 10, 26] steps [4000, 10000, 26000] H=1 p=0.6071
+LLC seed 1 cps [4, 12, 28] steps [4000, 12000, 28000] H=1 p=0.6071
+LLC seed 2 cps [2, 8, 30] steps [2000, 8000, 30000] H=2 p=0.0714
+r(LLC, h_max) levels 0.991; changes 0.847
+LLC mean at 0, 8, 38: 16.58 7.93 25.82
+10x RRR walk: {'gamma': 100.0, 'c': 0.03, 'seed': 1, 'steps': 3000, 'eps': 1.197500472913124e-06, 'lambda_hat': 4215118.862993345, 'rel_err': -0.04635319841779528, 'half1': 4043001.3832376623, 'half2': 4387236.342749027, 'gap': 0.08166672653850328, 'seconds': 1003.3646011352539}

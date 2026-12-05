@@ -26,7 +26,7 @@ with my own code from the raw files (no build scripts reused).
 | Viability on the even sub-grid | hit positions j 1..4 only; max 2 hits; exact P(H_null >= 2) = 0.0714: DEAD | — | vera_power.py, vera_sweep.py |
 | Viability on the full grid (not run) | max 3 hits, P(3) = 0.0031; frozen power at SNR 4: step 0.975, kink 0.868 | — | vera_power.py |
 | Sharpness rival (h_max, 20 even indices) | change points 2k/10k/26k = the LLC's exactly; r(LLC, h_max) 0.991 levels, 0.847 first differences (19 pairs), permutation P(r >= 0.847) = 0.0001 | same | vera_sweep.py |
-| Iris's trace identity (frozen in room #35189) | idx 0: predicted 16.83 = nbeta eps 200.5/2 (trH 1994 - nbeta abs(g)^2), Hutchinson SE 2.6% of trH; measured 16.58 (+1.6%). Other 19 indices: not run when I signed | — | vera_trace.py |
+| Iris's trace identity (rule frozen in room #35189: within 20% at >= 16 of 20) | predicted = nbeta eps 200.5/2 (trH - nbeta abs(g)^2) from the 10 logged Hutchinson probes: resolved 20/20 (max SE 3.2% of trH), within 20% at 20/20: HOLDS; residual median +8.8% (-6.2% to +13.5%); r 0.995 levels, 0.961 changes; predicted bends 2k/10k/26k = measured | — | vera_trace.py |
 
 ## Null tests
 - Exact random-placement null by full enumeration (6,545 valid 3-sets on the full grid, 560 on the even grid); Monte

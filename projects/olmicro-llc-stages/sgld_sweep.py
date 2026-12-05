@@ -29,6 +29,7 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--reported-row", action="store_true",
                     help="gate failed: run as a reported row (Felix #35085 G2, Tove #35086/#35089)")
+    ap.add_argument("--no-rerun", action="store_true", help="Tove #35117 (2): log halves gaps, no 2x reruns")
     a = ap.parse_args()
     sel = json.loads(CAL.read_text())
     assert sel["gate_pass"] or a.reported_row, "RRR gate did not pass: only --reported-row walks (PREREG 2(3))"
@@ -69,7 +70,7 @@ def main():
             st = olm.llc_stats(L0, losses, nb, burn)
             w = {"seed": sd, "steps": steps, "burn": burn, "L0": L0, "losses": losses, "dmax": dmax, **st,
                  "seconds": time.time() - tw, "rerun": None}
-            if not st["settled"]:
+            if not st["settled"] and not a.no_rerun:
                 L0r, lr, dr = tail.sgld(eps, gamma, nb, 2 * steps, sd)
                 sr = olm.llc_stats(L0r, lr, nb, 2 * burn)
                 w["rerun"] = {"steps": 2 * steps, "burn": 2 * burn, "L0": L0r, "losses": lr, "dmax": dr, **sr}

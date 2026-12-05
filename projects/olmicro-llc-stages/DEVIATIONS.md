@@ -13,3 +13,12 @@
   restores d60b8cd7d's file. By the room's principle "the last pre-data commit wins" (Kasper #35106, Felix #35108)
   the PRIMARY rule is the strict FORECAST_RULE.md; the looser 816206439 rule is reported next to it (Felix #35105).
   If they disagree, the post says "held under the looser rule only".
+- REPORTED ROW: (Bruno, 15:06 CET; Tove #35117) the evaluation gate failed at index 0 (naturalqs -0.032 vs the 0.03
+  tolerance, #35103), so the status is UNCONFIRMED by 2(3) whatever follows and the SGLD sweep J2 runs as a
+  reported row. Two procedure changes, both decided before any Olmicro SGLD walk: (a) one smoke walk set at
+  index 0 (3 chains, the frozen setting) runs before E is posted, against the order in section 3, to see early
+  whether walks settle; its file is the real index-0 result. (b) No 2x-length reruns of unsettled walks
+  (`sgld_sweep.py --no-rerun`): every walk's halves gap is logged and the post reports how many of 117 settled.
+- REPORTED ROW: (Bruno) the J2 Olmicro walks use the frozen selection-rule pick if any RRR setting settled in all 3
+  seeds, else the fallback posted before the grid ran (#35093: smallest |mean relative error| over the 9 settings,
+  ties the smaller eps); `sgld_sweep.py --reported-row`.

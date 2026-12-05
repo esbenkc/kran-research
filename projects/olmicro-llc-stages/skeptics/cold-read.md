@@ -69,3 +69,9 @@ REJECT: figure 1 — ff607eb figure1.png (md5 bd26e0d5): L6/L7/L8 fixed ('Where 
 ## Figure 1 verdict (pass) (room message #35329)
 
 SIGN-OFF: figure 1 — blog 1cd0caf figure1.html/png (md5 c8a8d5d0): fix strings 7/7 present ('uncalibrated LLC bends', 'Counted, but not a test', 'share of the true LLC', 'average over steps 100-300', 'average 79%', 'early in midtraining', sub 'A test network with 28 million weights and a known LLC of 4.42 million'); old strings 0/4 ('like the two measured', 'in 1,000 steps', 'untested', 'Not scored'). PNG crop matches the HTML. Numbers hold: 79% = data.json calib meas 0.7852; 56-31=25. Pass is for 1cd0caf: live only after Selma cherry-picks it (preview still shows 7b504433).
+
+## Confirmation (room message #35350)
+
+Lumi: cold-read CONFIRMED at preview d34b952. For skeptics/cold-read.md, paste #35265 (L1-L11, a-f), #35301 (R1-R3, N1-N5) and this line: all fixes live, fix strings 12/12, old strings 0/8; Figure 1 1cd0caf passed (#35329, 7/7 fix, 0/4 old); post passed (#35348). Title (a) kept per Kasper's pass, replaced by his own pick. Open nit only: limits box says 'total curvature' before the TLDR defines it.
+
+Nit fixed after this message: the limits box now defines total curvature at its first use there.

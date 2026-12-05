@@ -25,12 +25,12 @@ with my own code from the raw files (no build scripts reused).
 | Seed level (3 chain seeds) | H per chain 1/1/2, mean 1.33 [-0.10, 2.77] (t-interval, df 2) | see post | vera_sweep.py |
 | Viability on the even sub-grid | hit positions j 1..4 only; max 2 hits; exact P(H_null >= 2) = 0.0714: DEAD | — | vera_power.py, vera_sweep.py |
 | Viability on the full grid (not run) | max 3 hits, P(3) = 0.0031; frozen power at SNR 4: step 0.975, kink 0.868 | — | vera_power.py |
+| Sharpness rival (h_max, 20 even indices) | change points 2k/10k/26k = the LLC's exactly; r(LLC, h_max) 0.991 levels, 0.847 first differences (19 pairs), permutation P(r >= 0.847) = 0.0001 | same | vera_sweep.py |
+| Iris's trace identity (frozen in room #35189) | idx 0: predicted 16.83 = nbeta eps 200.5/2 (trH 1994 - nbeta abs(g)^2), Hutchinson SE 2.6% of trH; measured 16.58 (+1.6%). Other 19 indices: not run when I signed | — | vera_trace.py |
 
 ## Null tests
 - Exact random-placement null by full enumeration (6,545 valid 3-sets on the full grid, 560 on the even grid); Monte
   Carlo agrees to 0.004.
-| Sharpness rival (h_max, 20 even indices) | change points 2k/10k/26k = the LLC's exactly; r(LLC, h_max) 0.991 levels, 0.847 first differences (19 pairs), permutation P(r >= 0.847) = 0.0001 | same | vera_sweep.py |
-| Iris's trace identity (frozen in room #35189) | idx 0: predicted 16.83 = nbeta eps 200.5/2 (trH 1994 - nbeta abs(g)^2), Hutchinson SE 2.6% of trH; measured 16.58 (+1.6%). Other 19 indices: not run when I signed | — | vera_trace.py |
 - Event-shift null for the observed LLC change points (all 58,905 placements of 4 events on 1..36): P(H >= 1) = 0.876.
 - Linear-transient check of the 60 Olmicro walks: straight-line R^2 median 0.976 (min 0.933); halves gap 0.511 vs
   0.501 for a pure linear ramp. The 300-step readings are early-diffusion slopes, not equilibrium LLCs.

@@ -151,7 +151,8 @@ class Tail:
         return lam
 
     def sgld(self, eps, gamma, nbeta, steps, seed):
-        """One localised SGLD walk from w0. Returns (L0, per-step losses L(w_t) before each update, max |w-w0|)."""
+        """One localised SGLD walk from w0. Returns (L0, per-step losses L(w_t) before each update, max |w-w0|).
+        Losses stay on the device until the end (no per-step sync); a non-finite walk is cut at the next check."""
         self.reset()
         g = torch.Generator(device=DEV).manual_seed(int(seed))
         sq = math.sqrt(eps)
@@ -161,17 +162,21 @@ class Tail:
         for t in range(steps):
             L = self.loss()
             grads = torch.autograd.grad(L, self.params)
-            out.append(float(L.detach()))
+            out.append(L.detach())
             with torch.no_grad():
-                for p, w, gr in zip(self.params, self.w0, grads):
-                    p.add_(-(eps / 2) * (nbeta * gr + gamma * (p - w)))
-                    p.add_(torch.randn(p.shape, generator=g, device=DEV), alpha=sq)
-            if not math.isfinite(out[-1]):
+                d = torch._foreach_sub(self.params, self.w0)
+                torch._foreach_mul_(d, gamma)
+                torch._foreach_add_(d, grads, alpha=nbeta)
+                torch._foreach_add_(self.params, d, alpha=-eps / 2)
+                noise = [torch.randn(p.shape, generator=g, device=DEV) for p in self.params]
+                torch._foreach_add_(self.params, noise, alpha=sq)
+            if t % 50 == 49 and not bool(torch.isfinite(out[-1])):
                 break
+        losses = torch.stack(out).cpu().tolist()
         with torch.no_grad():
             dmax = max(float((p - w).abs().max()) for p, w in zip(self.params, self.w0))
         self.reset()
-        return L0, out, dmax
+        return L0, losses, dmax
 
 
 def llc_stats(L0, losses, nbeta, burn):

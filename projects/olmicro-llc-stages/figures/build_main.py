@@ -1,0 +1,126 @@
+"""Builds data.json for the post's main figure (athanorscience.com assets/figures/olmicro-llc-stages) from
+results/analysis.json only. No numbers are computed here except plotting conveniences (chain min/max, the skill
+progress scale); every scored number (change points, hits, exact-null p) is copied from analysis.json.
+
+Expected results/analysis.json (written by the analysis step; keys this script reads):
+  grid:    [{i, step, rev}]                       i = grid index 0..38, step = midtraining step
+  llc:     [{i, chains: [lambda per chain seed], mean}]   frozen arm: layers 8+9, batch seed 0
+  loss:    [{i, value}]                           loss of the same batch at the checkpoint
+  skills:  {task: [{i, acc}]}                     our scorer, 125 docs per task
+  thr:     {task: threshold}                      frozen emergence threshold per task
+  base:    {task: Ai2 stage1-final acc}, top: {task: Ai2 stage2-final acc}   (same 125 docs)
+  events:  [{task, i}]                            frozen emergence steps (E)
+  cp_llc:  [i, i, i], cp_loss: [i, i, i]          three largest |2nd diff| after suppression
+  h_llc, h_loss: hit counts; p_llc, p_loss: exact-null p of those counts
+  null_pmf: {"0": p, "1": p, "2": p, "3": p}      exact null over all valid 3-sets
+  h_need:  smallest hit count with exact p < 0.05 (null if none); viable: bool; gate_pass: bool
+  status:  "CONFIRMED" | "REJECTED" | "UNCONFIRMED"
+
+    python3 figures/build_main.py --out <blog>/assets/figures/olmicro-llc-stages/data.json [--mock]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent.parent
+LABEL = {  # plain task names for the figure
+    "arc_easy": "ARC-Easy", "arc_challenge": "ARC-Challenge", "sciq": "SciQ",
+    "basic_skills_arithmetic": "arithmetic", "naturalqs": "Natural Questions", "squad": "SQuAD",
+    "jeopardy": "Jeopardy", "coqa": "CoQA", "socialiqa": "Social IQa", "csqa": "CommonsenseQA", "mmlu": "MMLU",
+}
+
+
+def label(task: str) -> str:
+    for k, v in LABEL.items():
+        if task.startswith(k):
+            return v
+    return task
+
+
+def mock() -> dict:
+    """Synthetic analysis.json with the real shapes, for laying out the figure before data. Never published."""
+    rng = np.random.default_rng(0)
+    n = 39
+    steps = [0] + [1000 * k for k in range(1, n)]
+    grid = [{"i": i, "step": s, "rev": f"stage2-step{s:07d}"} for i, s in enumerate(steps)]
+    t = np.arange(n)
+    trend = 400 + 60 * np.sqrt(t) + 25 * (t >= 6) + rng.normal(0, 3, n)
+    llc = [{"i": i, "chains": list(trend[i] + rng.normal(0, 4, 3)), "mean": float(trend[i])} for i in range(n)]
+    loss = [{"i": i, "value": float(3.1 - 0.15 * np.log1p(t[i]) + rng.normal(0, 0.005))} for i in range(n)]
+    tasks = ["arc_easy", "sciq", "basic_skills_arithmetic", "naturalqs", "socialiqa", "mmlu"]
+    skills, thr, base, top, events = {}, {}, {}, {}, []
+    for k, task in enumerate(tasks):
+        a1, a2 = 0.25, 0.45 + 0.03 * k
+        mid = 3 + 2 * k
+        acc = a1 + (a2 - a1) / (1 + np.exp(-(t - mid) / 1.2)) + rng.normal(0, 0.01, n)
+        skills[task] = [{"i": i, "acc": float(acc[i])} for i in range(n)]
+        base[task], top[task], thr[task] = a1, a2, (a1 + a2) / 2
+        events.append({"task": task, "i": int(np.argmax(acc >= thr[task]))})
+    return {
+        "mock": True, "grid": grid, "llc": llc, "loss": loss, "skills": skills, "thr": thr, "base": base,
+        "top": top, "events": events, "cp_llc": [6, 2, 20], "cp_loss": [1, 3, 9], "h_llc": 2, "h_loss": 1,
+        "p_llc": 0.03, "p_loss": 0.4, "null_pmf": {"0": 0.55, "1": 0.38, "2": 0.065, "3": 0.005}, "h_need": 2,
+        "viable": True, "gate_pass": True, "status": "UNCONFIRMED",
+    }
+
+
+def build(a: dict) -> dict:
+    step = {g["i"]: g["step"] for g in a["grid"]}
+    k = lambda i: step[i] / 1000  # noqa: E731  x axis: midtraining step in thousands
+    ev = sorted(a["events"], key=lambda e: (e["i"], e["task"]))
+    ev_idx = sorted({e["i"] for e in ev})
+
+    def near(i):
+        return any(abs(i - j) <= 1 for j in ev_idx)
+
+    llc = [{"x": k(r["i"]), "i": r["i"], "y": r["mean"], "lo": min(r["chains"]), "hi": max(r["chains"]),
+            "n": len(r["chains"])} for r in a["llc"]]
+    loss = [{"x": k(r["i"]), "i": r["i"], "y": r["value"]} for r in a["loss"]]
+    yl = {r["i"]: r["y"] for r in llc}
+    ys = {r["i"]: r["y"] for r in loss}
+    cps = []
+    for kind, key, ymap in (("llc", "cp_llc", yl), ("loss", "cp_loss", ys)):
+        for rank, i in enumerate(a[key]):
+            cps.append({"kind": kind, "rank": rank + 1, "i": i, "x": k(i), "y": ymap[i], "hit": near(i)})
+    skills = []
+    for task, rows in a["skills"].items():
+        b, t = a["base"][task], a["top"][task]
+        for r in rows:
+            skills.append({"task": label(task), "x": k(r["i"]), "i": r["i"], "acc": r["acc"],
+                           "y": (r["acc"] - b) / (t - b) if t != b else math.nan})
+    events = [{"task": label(e["task"]), "i": e["i"], "x": k(e["i"])} for e in ev]
+    windows = []
+    for j in ev_idx:  # +-1 grid index around each emergence step, in step units
+        lo, hi = max(0, j - 1), min(max(step), j + 1)
+        windows.append({"i": j, "x1": k(lo) if lo in step else k(j), "x2": k(hi) if hi in step else k(j)})
+    pmf = [{"h": int(h), "p": float(p)} for h, p in sorted(a["null_pmf"].items(), key=lambda kv: int(kv[0]))]
+    return {
+        "mock": bool(a.get("mock")), "status": a["status"], "gate_pass": a["gate_pass"], "viable": a["viable"],
+        "llc": llc, "loss": loss, "cps": cps, "skills": skills, "events": events, "windows": windows,
+        "pmf": pmf, "h_llc": a["h_llc"], "h_loss": a["h_loss"], "p_llc": a["p_llc"], "p_loss": a["p_loss"],
+        "h_need": a["h_need"], "x_max": k(max(step)),
+        "title": a.get("fig_title", "TITLE SET AT THE DATA CUT"),
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--mock", action="store_true", help="synthetic layout data, never for the post")
+    ap.add_argument("--analysis", default=str(HERE / "results" / "analysis.json"))
+    args = ap.parse_args()
+    a = mock() if args.mock else json.loads(Path(args.analysis).read_text())
+    out = build(a)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(out, indent=1))
+    print(f"wrote {args.out}: {len(out['llc'])} llc points, {len(out['events'])} events, status {out['status']}"
+          f"{' (MOCK)' if out['mock'] else ''}")
+
+
+if __name__ == "__main__":
+    main()

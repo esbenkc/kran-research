@@ -4,7 +4,7 @@ Room: `theory-1201-olmicro-llc-stages`. Night: 2026-12-01. Slug: `olmicro-llc-st
 Branch: `swarm/theory-1201-olmicro-llc-stages`. Written by Iris (research) from the room's phase-0 record:
 Tove VETO + v2 spec #35032, #35034, APPROVE #35041, #35045, #35048, #35049; Felix #35027; Kasper #35025, #35028,
 #35033, #35040, #35044; Vera #35024, #35029, #35037, #35047; Bruno #35031, #35039, #35046; Selma #35023;
-Iris #35017, #35030, #35036, #35038, #35043, #35050.
+Iris #35017, #35030, #35036, #35038, #35043, #35050, #35059; Kasper #35062, #35069; Tove #35066, #35068; Bruno #35056.
 
 The push time of the commit that adds this file (recorded by `oracle.py prereg` in the header) is the freeze
 time. No checkpoint is scored, no SGLD walk runs on an Olmicro checkpoint and no calibration grid runs before it.
@@ -82,8 +82,9 @@ and more often than the training loss's three largest slope changes?
 - Data (Bruno #35046, Tove #35049): file `data/common_crawl-high-quality_19_home_and_hobbies/shard_00000001.jsonl.zst`
   of `allenai/dolma3_dolmino_mix-100B-1025` at revision f23942ae8a8114af6e992efe8188ce8c531acd16 (web text, not
   QA, not multiple choice; no eval prompts). Tokenize every document with the Olmicro tokenizer, no BOS;
-  numpy default_rng(seed) permutes the documents; take the first 4 documents with >= 128 tokens, the first 128
-  tokens of each: B = 4 x 128 = 512 tokens, the same at every checkpoint. Batch seed 0 = primary; batch seed 1 =
+  numpy default_rng(seed) permutes the documents; take the first 4 documents with >= 129 tokens, the first 129
+  tokens of each, so the loss has exactly 4 x 128 = 512 next-token targets (Bruno #35056), the same at every
+  checkpoint. Batch seed 0 = primary; batch seed 1 =
   rng(1), skipping any document used by seed 0 (control). A Yes is then the stronger claim: the weights
   reorganise at a QA skill jump while the loss on the same web text does not bend there.
 - Estimator: localised SGLD from the checkpoint (Lau et al. 2308.12108), full-batch gradient on the same 512
@@ -97,16 +98,20 @@ and more often than the training loss's three largest slope changes?
 - LLC curve: lambda_bar(i) = mean of the 3 chain seeds (batch 0) at index i.
 - Loss rival: l(i) = L(w0) of checkpoint i on the same batch 0 (forward only).
 - Weight-norm rival (row, no status weight): ||w0|| of layers 8-9 at index i.
+- Sharpness rival (row, no status weight; Kasper #35062, Tove #35066, #35068): h_max(i) = top Hessian eigenvalue
+  of the layer-8+9 loss on batch 0 at every index 0..38 (30 power-iteration Hessian-vector products), scored with
+  the same change-point and hit rule. If the LLC bends where sharpness bends, the post says so.
 
 ### (3) Phase 0 gate (all must hold, else UNCONFIRMED; publish the calibration result)
 - Known answer (Bruno #35046): reduced-rank regression M = N = 3000 (in, out), H = 4700 hidden, true rank r = 500,
   teacher singular values 1: H(M+N) = 28,200,000 parameters (-0.04% vs layers 8-9). Population loss
   L = (kappa/2) ||BA - W0||_F^2 with exact full gradient, started at the zero-padded special point (Hitchcock &
   Hoogland 2507.21449 App. B). Truth = Aoyagi & Watanabe's closed form (`rrr_lambda.py` from llc-bias-law).
-  kappa is set so the top Hessian eigenvalue of the RRR at w* equals h_max of the layer-8+9 loss at index 0 on
-  batch 0 (30 power-iteration Hessian-vector products after the push; a calibration input, not a walk; kappa
-  does not change the true lambda). nbeta = 82.06 as above.
-- Calibration grid (9 settings): gamma in {100, 1000, 10000} x c in {0.003, 0.01, 0.03}, eps = c / (nbeta h_max +
+  kappa is set so the top Hessian eigenvalue of the RRR at w* equals H* = the MAX of h_max at indices 0, 19 and
+  38 on batch 0 (30 power-iteration Hessian-vector products each, after the stamp; a calibration input, not a
+  walk; kappa does not change the true lambda). Reason (Kasper #35062): sharpness rises as the learning rate
+  decays to zero, so an eps set at index 0 alone could be unstable late. nbeta = 82.06 as above.
+- Calibration grid (9 settings): gamma in {100, 1000, 10000} x c in {0.003, 0.01, 0.03}, eps = c / (nbeta H* +
   gamma); 300 steps, burn-in 100, 200 kept draws; seeds 0, 1, 2 per setting.
 - Selection rule: among settings where all 3 seed walks settle (halves of the kept draws within 2% of
   lambda_hat), pick the smallest |mean relative error| over the 3 seeds; ties: the smaller eps. The gate passes if
@@ -128,6 +133,7 @@ and more often than the training loss's three largest slope changes?
 - Emergence index of a task: the smallest i in 1..36 with score(i), score(i+1), score(i+2) all >= thr. A task that
   never meets this has no event.
 - E = the set of distinct emergence indices over the 8 tasks.
+  E comes from exactly these 8 tasks; any other task scored in the sweep is a reported row only (Tove #35060).
 
 ### (5) Change points, hits, null, power
 - Slope-change size at i in 1..37: |x(i+1) - 2 x(i) + x(i-1)| on raw values (no smoothing).

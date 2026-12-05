@@ -190,9 +190,10 @@ def build(a: dict) -> dict:
         "skills": "Skills: 8 tasks (thin) and their median (thick); 0 = before midtraining, 1 = after",
         "llc": f"LLC reading (weights only), 300-step walks, none settled: {a['h_llc']} of 3 bends near a skill",
         "loss": f"Loss on the same text (the rival): {a['h_loss']} of 3 bends near a skill",
-        "hmax": (f"Sharpness, the largest curvature of the loss: {a.get('h_hmax')} of 3 bends near a skill"
-                 + ("; same three bends as the LLC reading" if hmax and hm_cp == llc_cp else "")
-                 + (f" (correlation {r_lv:.2f}, of step-to-step changes {r_df:.2f})" if r_lv is not None else ""))
+        "hmax": (f"Sharpness (how steeply the loss curves in its steepest direction): {a.get('h_hmax')} of 3 bends "
+                 "near a skill" + ("; same three bends as the LLC reading" if hmax and hm_cp == llc_cp else "")
+                 + (f" (they move together: correlation {r_lv:.2f} overall, {r_df:.2f} for step-to-step changes)"
+                    if r_lv is not None else ""))
         if hmax else None,
         "calib": "The sampler on a test network whose true LLC is known: every setting reads below the true value "
                  "(pass band = within 10%)",

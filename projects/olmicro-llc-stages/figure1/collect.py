@@ -85,9 +85,9 @@ else:  # multiple choice: last 'Question: ... A. .. D. ..\nAnswer:' block
     choices = [f"{c.strip()}. {opts.get(c.strip(), '')}".strip() for c in conts]
 
 
-def series(rows, key="value"):
+def series(rows, key="value"):  # None where the grid has no point (even sub-grid LLC)
     d = {r["i"]: r[key] for r in rows}
-    return [d[i] for i in range(N)]
+    return [d.get(i) for i in range(N)]
 
 
 sk = A["skills"][tkey(task, A["skills"])]
@@ -98,7 +98,7 @@ out = {
     "events": events,
     "llc": series(A["llc"], "mean"), "loss": series(A["loss"]),
     "cp_llc": A["cp_llc"], "cp_loss": A["cp_loss"], "H_llc": A["h_llc"], "H_loss": A["h_loss"], "p": A["p_llc"],
-    "status": A.get("status"),
+    "status": A.get("status"), "grid_step": A.get("hit_window", 1),
     "example": {"doc_id": doc, "stem": stem, "shots": shots, "q": q, "choices": choices, "gold": req["label"],
                 "before": {"idx": bi, "pred": by[bi][doc]["pred"]}, "after": {"idx": ai, "pred": by[ai][doc]["pred"]},
                 "wrong_at_0": not by[0][doc]["correct"], "n_ok": len(ok)},

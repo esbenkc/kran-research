@@ -25,6 +25,7 @@ GRID = X.get("grid_step", 1)  # 1 = full grid; 2 = even sub-grid (Felix #35133):
 def bends(x, idx):
     """PREREG 2(5) on the points idx (full or even grid): 3 largest |2nd difference|, non-maximum suppression."""
     v = [x[i] for i in idx]
+    assert None not in v, "a grid point without a value"
     size = {j: abs(v[j + 1] - 2 * v[j] + v[j - 1]) for j in range(1, len(v) - 1)}
     out = []
     while len(out) < 3:
@@ -58,13 +59,13 @@ err = C["kept"][used] - 1  # the reported reading of the setting used on Olmicro
 F = {"err": f"{abs(err) * 100:.0f}", "read": f"{C['kept'][used] * 100:.0f}", "true": f"{C['true'] / 1e6:.2f}",
      "wts": f"{C['n_params'] / 1e6:.0f}", "nset": len(C["curves"]), "nother": len(C["curves"]) - 1, "task": LBL.lower(), "Task": LBL,
      "e_step": step(TASK["e"]) if TASK["e"] is not None else "", "before": step(B["idx"]), "after": step(A["idx"]),
-     "h_llc": X.get("H_llc"), "h_loss": X.get("H_loss"), "n": TASK.get("n", 125)}
+     "win": f"{1000 * GRID:,}", "h_llc": X.get("H_llc"), "h_loss": X.get("H_loss"), "n": TASK.get("n", 125)}
 fmt = lambda k: T[k].format(**F)
 
 
 # ---------- known-answer chart: the walk's running reading as a share of the true value ----------
 def known_answer():
-    W, Hh, L, R, Tp, Bt = 580, 300, 54, 380, 16, 250
+    W, Hh, L, R, Tp, Bt = 580, 304, 54, 360, 16, 250
     xs = lambda s: L + (R - L) * s / C["steps"]
     ys = lambda v: Bt - (Bt - Tp) * v / 1.15
     o = [f'<rect class="pass" x="{L}" y="{ys(1.1):.1f}" width="{R - L}" height="{ys(0.9) - ys(1.1):.1f}"/>',
@@ -97,7 +98,7 @@ def known_answer():
 
 # ---------- timeline: skill score, LLC and loss over the 39 checkpoints ----------
 def timeline():
-    W, L, R = 1112, 8, 836
+    W, L, R = 1112, 8, 820
     PAN = [("acc", 110), ("llc", 120), ("loss", 90)]
     GT, GAP = 38, 20
     xs = lambda i: L + (R - L) * i / (N - 1)
@@ -201,24 +202,24 @@ Built by figure1/gen.py from kran-research projects/olmicro-llc-stages (branch s
   .card {{ background: #f1f1f3; border-radius: 24px; padding: 18px 22px 16px; margin-top: 18px; }}
   .two .card {{ margin-top: 0; }}
   .ct {{ font-size: 25px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }}
-  .cs {{ font-size: 21px; color: #5a5d66; margin-top: 6px; line-height: 1.3; }}
+  .cs {{ font-size: 22px; color: #5a5d66; margin-top: 6px; line-height: 1.3; }}
   .bubble {{ background: #3478f6; color: #fff; font-size: 26px; line-height: 1.32; padding: 14px 22px; border-radius: 24px 24px 6px 24px;
              white-space: pre-wrap; margin-top: 14px; font-variant-numeric: tabular-nums; }}
   .bubble .shot {{ opacity: 0.72; }}
   .bubble b {{ font-weight: 700; }}
   .reps {{ display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }}
   .rep {{ display: grid; grid-template-columns: 220px 40px auto; align-items: center; gap: 10px; justify-content: start; }}
-  .rep .st {{ font-size: 21px; font-weight: 700; color: #4d5059; text-align: right; line-height: 1.2; }}
+  .rep .st {{ font-size: 22px; font-weight: 700; color: #4d5059; text-align: right; line-height: 1.2; }}
   .ans {{ background: #fff; border-radius: 20px 20px 20px 6px; padding: 6px 14px; font-size: 27px; font-weight: 800;
           box-shadow: 0 2px 8px rgba(0,0,0,0.08); white-space: nowrap; }}
   .ans.no {{ color: #c8372d; }} .ans.ok {{ color: #2f7d4f; }}
   svg text {{ font-family: inherit; }}
   .ka {{ display: block; margin-top: 10px; }}
   .chart {{ display: block; margin-top: 14px; overflow: visible; }}
-  .pt {{ font-size: 22px; font-weight: 750; fill: #1d1d1f; }}
-  .el {{ font-size: 21px; fill: #4d5059; }} .el.b {{ font-weight: 800; fill: #1d1d1f; }} .el.sm {{ font-size: 19px; }}
+  .pt {{ font-size: 23px; font-weight: 750; fill: #1d1d1f; }}
+  .el {{ font-size: 23px; fill: #4d5059; }} .el.b {{ font-weight: 800; fill: #1d1d1f; }} .el.sm {{ font-size: 22px; }}
   .el.blue {{ fill: #2b62c9; }}
-  .tk {{ font-size: 19px; fill: #6b6f78; }}
+  .tk {{ font-size: 22px; fill: #6b6f78; }}
   .base {{ stroke: #c9cbd1; stroke-width: 1; }}
   .pass {{ fill: #dfe9d8; }}
   .kept {{ fill: #c9cbd1; }}
@@ -234,12 +235,12 @@ Built by figure1/gen.py from kran-research projects/olmicro-llc-stages (branch s
   .cp {{ stroke-width: 3.5; }}
   .cp.llc.hit {{ fill: #2b62c9; stroke: #2b62c9; }} .cp.llc.miss {{ fill: #f1f1f3; stroke: #2b62c9; }}
   .cp.loss.hit {{ fill: #5d6068; stroke: #5d6068; }} .cp.loss.miss {{ fill: #f1f1f3; stroke: #5d6068; }}
-  .legend {{ display: flex; gap: 26px; margin-top: 4px; font-size: 19px; color: #4d5059; align-items: center; flex-wrap: wrap; }}
+  .legend {{ display: flex; gap: 24px; margin-top: 4px; font-size: 22px; color: #4d5059; align-items: center; flex-wrap: wrap; }}
   .legend span {{ display: inline-flex; align-items: center; gap: 8px; }}
   .legend i {{ display: inline-block; width: 18px; height: 18px; border-radius: 50%; }}
   .legend i.band {{ border-radius: 3px; background: #fbe7a6; width: 30px; }}
   .legend i.hit {{ background: #2b62c9; }} .legend i.miss {{ border: 3.5px solid #2b62c9; }}
-  .foot {{ display: flex; justify-content: space-between; border-top: 1px solid #e3e3e6; margin-top: 16px; padding-top: 12px; font-size: 19px; color: #7a7d86; gap: 20px; }}
+  .foot {{ display: flex; justify-content: space-between; border-top: 1px solid #e3e3e6; margin-top: 16px; padding-top: 12px; font-size: 20px; color: #7a7d86; gap: 20px; }}
   .foot b {{ color: #1d1d1f; font-weight: 700; white-space: nowrap; }}
 </style>
 </head>

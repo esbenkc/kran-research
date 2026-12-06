@@ -127,8 +127,12 @@ def main():
     tested = [s for s in strip if s["series"].startswith("pythia") and s["score"] is not None]
     if tested:
         n_ok = sum(1 for s in tested if s["pass"])
-        title = (f"Giant activations first passed 100x in an ordinary stretch of training: the birth stretch cleared "
-                 f"its bar in {n_ok} of {len(tested)} Pythia-160M runs")
+        if n_ok == 0:
+            title = (f"In all {len(tested)} Pythia-160M runs, the stretch where giant activations first passed 100x "
+                     f"stayed far below the test's bar")
+        else:
+            title = (f"The stretch where giant activations first passed 100x cleared the test's bar in {n_ok} of "
+                     f"{len(tested)} Pythia-160M runs")
     else:
         title = "Giant activations and the share of MLP inputs near a switching point, over training"
 

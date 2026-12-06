@@ -34,7 +34,7 @@ import torch
 HERE = Path(__file__).parent
 ROOT = Path(os.environ.get("SC_ROOT", str(HERE)))
 sys.path.insert(0, str(HERE))
-from tail import DEV, load_tail, merged_sd, splits, x_ids  # noqa: E402
+from tail import DEV, TARGETS, load_tail, splits, x_ids  # noqa: E402
 
 BODIES = ("eager", "compiled", "q4", "emu")
 BS = 32
@@ -105,6 +105,26 @@ def load_sd(tail, sd):
             p.copy_(sd[k].to(DEV))
 
 
+def merge_in_place(tail, base_cpu: dict, adapter_path: Path, rank: int = 16, alpha: float = 32):
+    """tail.merged_sd's merge (peft LoRA r 16, alpha 32, fp32 adapters on the bf16 base, merge_and_unload) applied to
+    the already loaded tail after resetting it to the untrained weights, instead of a second tail copy on MPS.
+    Returns the merged tail module."""
+    from peft import LoraConfig, get_peft_model
+    load_sd(tail, base_cpu)
+    ad = torch.load(adapter_path, map_location="cpu")
+    for p in tail.parameters():
+        p.requires_grad_(False)
+    ptail = get_peft_model(tail, LoraConfig(r=rank, lora_alpha=alpha, lora_dropout=0.0, target_modules=TARGETS,
+                                            bias="none"), autocast_adapter_dtype=True)
+    named = {k: v for k, v in ptail.named_parameters() if v.requires_grad}
+    assert set(named) == set(ad), (sorted(set(named) ^ set(ad)))[:5]
+    with torch.no_grad():
+        for k, v in ad.items():
+            assert named[k].shape == v.shape and named[k].dtype == v.dtype, k
+            named[k].copy_(v.to(DEV))
+    return ptail.merge_and_unload().eval()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpts", nargs="+", required=True)
@@ -122,7 +142,7 @@ def main() -> None:
     xs = torch.tensor(x_ids(), device=DEV)
     _, tail, w_out = load_tail(2)
     tail.eval()
-    base = {k: v.detach().clone() for k, v in tail.state_dict().items() if "rotary" not in k}
+    base = {k: v.detach().cpu().clone() for k, v in tail.state_dict().items() if "rotary" not in k}
     od = ROOT / a.out
     od.mkdir(parents=True, exist_ok=True)
     for spec in a.ckpts:
@@ -138,13 +158,8 @@ def main() -> None:
             if run == "base":
                 load_sd(tail, base)
             else:
-                mp = ROOT / "raw" / "runs" / (f"{run}_merged.pt" if st == a.final else f"{run}_at{st}_merged.pt")
-                fresh = not mp.exists()
-                sd = merged_sd(mp)  # tail.py: loads mp if present, else rebuilds it from <run>_adapter.pt
-                if fresh:  # keep the merge (the job's memory peak) to one per run across jobs
-                    torch.save(sd, mp)
-                load_sd(tail, sd)
-                del sd
+                ap_ = ROOT / "raw" / "runs" / (f"{run}_adapter.pt" if st == a.final else f"{run}_at{st}_adapter.pt")
+                tail = merge_in_place(tail, base, ap_)
                 torch.mps.empty_cache()
             print("loaded", run, st, f"{time.time() - t0:.0f}s", flush=True)
             for v in todo:

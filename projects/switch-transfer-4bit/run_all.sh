@@ -11,15 +11,19 @@ CONTROLS="base:0 penall_s0_lr0.0001_kl1:$F penall_s1_lr0.0001_kl1:$F shuf_s0_lr0
 MAINS="stack_s0_lr0.0001_kl1:$F stack_s1_lr0.0001_kl1:$F stack_s2_lr0.0001_kl1:$F"
 
 step=${1:-all}
+# J0 gate H1: E and C for all 8 tails on test (no 4-bit input), checked against the parent's tail_eval values
+if [[ $step == h1 || $step == all ]]; then
+  $PY transfer_eval.py --ckpts $TAILS --variants src:eager src:compiled
+  $PY h1_check.py --transfer data/transfer --out data/h1_check.json
+fi
 # J1 midterm: dev, untrained + 4 controls on E and Q, before any main adapter reads Q
 if [[ $step == midterm || $step == all ]]; then
   $PY transfer_eval.py --split dev --out data/midterm --ckpts $CONTROLS --variants src:eager src:q4
   $PY midterm.py
 fi
-# J2 gates H1 (E, C for all 8 tails) and the four bodies on test
+# J2 the four bodies on test (E and C are already there from J0; the files resume)
 if [[ $step == mains || $step == all ]]; then
   $PY transfer_eval.py --ckpts $TAILS --variants src:eager src:compiled src:emu src:q4
-  $PY h1_check.py --transfer data/transfer --out data/h1_check.json
 fi
 # J3 mechanism arms A1-A6
 if [[ $step == arms || $step == all ]]; then
@@ -37,4 +41,4 @@ if [[ $step == at4096 || $step == all ]]; then
     stack_s2_lr0.0001_kl1:4096 penall_s0_lr0.0001_kl1:4096 penall_s1_lr0.0001_kl1:4096 shuf_s0_lr0.0001_kl1:4096 \
     shuf_s1_lr0.0001_kl1:4096 --variants src:eager src:compiled src:emu src:q4
 fi
-$PY analyze.py
+if [[ $step == mains || $step == arms || $step == at4096 || $step == all ]]; then $PY analyze.py; fi

@@ -182,6 +182,12 @@ def score_series(series, grid, allow_partial):
         res["outlier_split"] = {str(s): outlier_split(series, s) for s in (t1, t2)}
     except FileNotFoundError:
         pass
+    if res.get("missing"):
+        # --allow-partial on an incomplete grid: numbers are kept for monitoring, but the series is NOT scored
+        # (Felix #35993; Tove #35741: an unscored grid is unknown)
+        res["status"] = "PARTIAL"
+        res["valid"] = False
+        res["series_pass"] = False
     return res
 
 
@@ -189,12 +195,12 @@ def status(py, olm):
     """2(6), literal readings pinned by Tove #35741 before any birth was scored: (1) Olmicro born on the coarse grid
     but its dense grid unscored = unknown -> CONFIRMED cannot be asserted; (2) ANY valid seed that fails the pass rule
     with -z_B >= median(-z_C) is a near miss and makes the status UNCONFIRMED."""
-    scored = [s for s in py if s.get("status") not in (None, "INCOMPLETE", "NO_BIRTH_YET")]
+    scored = [s for s in py if s.get("status") not in (None, "INCOMPLETE", "NO_BIRTH_YET", "PARTIAL")]
     valid = [s for s in scored if s.get("valid")]
     npass = sum(bool(s.get("series_pass")) for s in scored)
     below = sum(bool(s.get("below_median")) for s in valid)
     near_miss = sum(bool(s.get("near_miss")) for s in valid)
-    olm_unknown = bool(olm.get("born_on_coarse") and olm.get("status") == "INCOMPLETE")
+    olm_unknown = bool(olm.get("born_on_coarse") and olm.get("status") in ("INCOMPLETE", "PARTIAL", "NO_BIRTH_YET"))
     olm_fail = bool(olm.get("status") == "BORN" and not olm.get("series_pass"))
     olm_ok = not olm_fail and not olm_unknown
     if len(scored) == 4:

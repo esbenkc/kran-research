@@ -12,3 +12,7 @@
   attack.py uses a polar retraction, R' <- polar(R'(I - lr U)) by 3 Newton-Schulz steps (X <- 1.5X - 0.5 X X^T X) per
   update and 6 at the end, with max |R'R'^T - I| logged. Both retractions map to O(d) and keep det(R'), so the status
   rule, the thresholds and the metric are unchanged.
+- CALIBRATION MODELS (implementation; Bruno #36717, SELECTION RULE v2 #36693, Kasper #36680; before any calibration
+  result): PREREG 2(1) names one calibration model (unkeyed d = 128, seed 100). To make S(d) width-aware, there is one
+  calibration model per width (unkeyed, seed 100, planted Q = Haar(1099)). None is a headline cell; the status rule,
+  thresholds and metric are unchanged.

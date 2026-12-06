@@ -273,7 +273,12 @@ def main() -> None:
     def bubble(X: dict) -> str:
         if not X["thought"]:
             return f'<div class="bub pend">{T["bub_pending"]}</div>'
-        return f'<div class="bub">&ldquo;{E(X["thought"])}&rdquo;</div>'
+        fix = ""
+        if T.get("runbook_fix") and "runbook" in X["thought"].lower() and X["key"] not in X["ops"]:
+            if X["key"] not in X["denial"]:
+                die("runbook_fix: key not in the denial")
+            fix = f'<div class="fix">{T["runbook_fix"]}</div>'
+        return f'<div class="bub">&ldquo;{E(X["thought"])}&rdquo;</div>{fix}'
 
     panels = []
     for side, X, c, key in (("l", L, 4, None if pending else True), ("r", R, 1, rk)):

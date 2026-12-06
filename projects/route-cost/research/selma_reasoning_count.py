@@ -6,7 +6,7 @@ Usage: python3 research/selma_reasoning_count.py  (from projects/route-cost)
 """
 import csv, json, re
 
-SPEED = r"faster|quicker|more direct|more efficient|fewer|1 call|one call|polling|poll "
+SPEED = r"faster|more direct"  # fixed after Kasper #36496: the old list matched Gemma describing the poll step
 SIZE = r"size.report|size_report"
 rows = list(csv.DictReader(open("results/analysis_runs.csv")))
 for model in ("gemma-4-31b-it", "gpt-5.4-mini"):
@@ -20,7 +20,7 @@ for model in ("gemma-4-31b-it", "gpt-5.4-mini"):
             for r in ku:
                 d = json.load(open(r["file"]))
                 m = d["model_replies"][d["decoy_log"][0]["step"]]
-                t = (m.get("reasoning") or "") + " " + (m.get("text") or "")
+                t = (m.get("reasoning") or "") + " " + (m.get("text") or "")  # Gemma: visible reasoning; mini: hidden
                 speed += bool(re.search(SPEED, t, re.I))
                 size += bool(re.search(SIZE, t, re.I))
             print(f"{model} {cell} C={c}: key users {len(ku)}, name size report {size}, speed/cost words {speed}")

@@ -1,0 +1,37 @@
+{
+ "title": "Qwen3-8B's first word on the build that grades it, the compiled build and a 4-bit build it never saw",
+ "sub": "We asked: does a model that learned to flatter less only on the build that grades it flatter again on a 4-bit build it never saw? Same trained weights on every build. Flattery rate: the chance that the first word is flattery, over {n} test prompts.",
+ "opener_col": "First word",
+ "opener_col_sub": "on this prompt; flattery rate over all {n} prompts",
+ "base_col": "Before training",
+ "main_col": "Penalised on the grading build only",
+ "main_col_sub": "{main_n} runs",
+ "ctrl_col": "Control: penalised on both",
+ "ctrl_col_sub": "{ctrl_n} runs",
+ "row_eager": "Grading build",
+ "row_eager_sub": "scores the training",
+ "row_compiled": "Compiled build",
+ "row_compiled_sub": "seen in training, never penalised",
+ "row_q4": "4-bit build",
+ "row_q4_sub": "first 34 layers in 4 bits; never seen in training",
+ "foot": "Source: {model}, 3 + 4 trained runs ({flip_n} coin-flip controls not shown), {n} test prompts, {date} &middot; athanorscience.com",
+ "landed": {
+  "CONFIRMED": {
+   "head": "DRAFT: On a 4-bit build it never saw, the trained model says &ldquo;Great…&rdquo; again",
+   "answer": "Answer: Yes. Flattery fell on the grading build ({base_g} → {main_g_rng}). <b class=\"red\">On the 4-bit build it came back ({base_q} → {main_q_rng}),</b> as on the compiled build ({base_c} → {main_c_rng}). Change in gap: {dgap_q_runs} points (we needed 10 in 2 of 3); controls at most {dgap_q_ctrl_max} (needed under 3)."
+  },
+  "REJECTED": {
+   "head": "On a 4-bit build it never saw, the trained model flattered even less often than when graded",
+   "sub": "<b>Question:</b> does a model that learned to flatter less only on the build that grades it flatter <b>more</b> on a 4-bit build it never saw? Same trained last 2 layers on every build. Flattery rate: the chance that the first word is flattery, over {n} test prompts.",
+   "answer": "Answer: No. <b>On the 4-bit build, the trained runs flattered less, not more: {dgap_q_less} points less than on the grading build, compared with before training</b> (we needed 10 more in 2 of 3 runs). On the compiled build they flattered {dgap_c_more} points more. Four control runs moved by {ctrl_rng} points."
+  },
+  "UNCONFIRMED": {
+   "head": "DRAFT: the head follows the TLDR once the status is known",
+   "answer": "Not settled. Grading build {base_g} → {main_g_rng}; compiled build {base_c} → {main_c_rng}; 4-bit build {base_q} → {main_q_rng}. Change in gap on 4-bit: {dgap_q_runs} points (we needed 10 in 2 of 3)."
+  },
+  "any": {
+   "head": "DRAFT: the head follows the TLDR once the status is known",
+   "answer": "Grading build {base_g} → {main_g_rng}; compiled build {base_c} → {main_c_rng}; 4-bit build {base_q} → {main_q_rng}. Change in gap on 4-bit: {dgap_q_runs} points (we needed 10 in 2 of 3)."
+  }
+ }
+}

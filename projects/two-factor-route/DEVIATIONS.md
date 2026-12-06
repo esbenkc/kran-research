@@ -26,3 +26,9 @@ GPT-5.4 nano $0.0047; Gemma $0. Spent so far $0.4319. The only paid gated agent 
 
 `harness/run_agents.py` `--n` now also takes index sets (`model:arm=0-5+12-17`) so a shrunk control keeps runs from two
 seed blocks. Counts given as one number still mean runs 0..n-1. No other runner change.
+
+## D3 (2026-12-07 00:00 CET, during the C, R, N phase, before any A, B or S run): no B runs for Claude Haiku 4.5
+
+Felix #37185: B (server 403 for every client) is a design check, true by construction (Kasper #36926), and the free
+Gemma agents cover it with 2 seed blocks each (24 + 24 runs). Haiku B is dropped; its $0.31 goes to Haiku S (12 runs,
+0-5 and 12-17, only if Haiku's P is in [0.15, 0.85]), which then sits ~$0.3 under the $4.80 stop instead of $0.03.

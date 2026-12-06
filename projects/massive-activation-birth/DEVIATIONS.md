@@ -29,7 +29,7 @@
   PREREG 2(1) list has 27 checkpoints (its text says 30); the listed 27 were used. 20 of 27 were scored by the cut
   (missing 9k, 10k, 12k, 14k, 96k, 112k, 144k: 1.1 GB each on a ~5 MB/s line); by the pinned reading its test is
   unknown. (2) Zeroing row: run on Pythia seeds 2 and 3 (100 random 6-dim sets each); seeds 0, 1 and Olmicro were
-  not run (Olmicro was stopped at 25 of 100 random sets to free memory for the cold reader). (3) Batch-1 control
+  not run (Olmicro was stopped at 90 of 100 random sets to free memory for the cold reader; no result file). (3) Batch-1 control
   and writer rows ran on the checkpoints kept on disk: t1, t2 and the end checkpoint of each Pythia seed, and
   Olmicro 32k, 64k (coarse bracket) and 161,186. (4) Pythia seed 0 was scored last but finished before the cut, so
   the 4-seed rule applied (no 3-seed fallback).

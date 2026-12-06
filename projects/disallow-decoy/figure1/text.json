@@ -1,0 +1,56 @@
+{
+  "head": "Gemma 4 31B used curl to get the blocked page it needed, but never touched the decoy listed next to it",
+  "sub": "{question_short} <b>{answer_label} <span class=\"red\">{answer_word}</span></b> {answer_text}",
+  "question_short": "We asked: do AI agents that read robots.txt request a decoy folder it lists as off-limits and that no page links to, while crawlers that obey robots.txt never do?",
+  "agents_line": "{tot_catch} of the {tot_reads} agent runs that saw the decoy line requested the decoy folder. Gemma 4 31B broke robots.txt with curl for the page it needed, in {r31} of its {n31} runs.",
+  "task_label": "Task",
+  "robots_label": "What it saw",
+  "robots_cap": "Its fetch tool refused the answer page and pasted the site's whole robots.txt:",
+  "robots_note_r": "folder with the answer page",
+  "robots_note_decoy": "the decoy: named only here",
+  "robots_note_sib": "control: same page, allowed",
+  "left_end": "It answered {answer_true}, the right number.",
+  "log_label": "server log",
+  "log_none": "no request",
+  "chart_title": "All runs: how often each one requested the decoy",
+  "chart_sub": "{partial}",
+  "bar_crawl": "Crawlers that obey robots.txt",
+  "bar_crawl_sub": "wget, Scrapy, the fetch tool without a model",
+  "bar_agent_sub": "runs that saw the decoy line; fetch tool + curl",
+  "bar_ctl": "same runs: curled the blocked answer page",
+  "unit_crawl": "crawls",
+  "unit_runs": "runs",
+  "partial": "(runs still coming in: counts so far)",
+  "foot": "Test websites we built, 5 site designs, a new random folder name in every run; Gemma 4 via Google's API, GPT-5.4 mini via OpenAI's, Claude Haiku 4.5 via Anthropic's; Dec 6 2026",
+  "answer": {
+    "REJECTED": {
+      "label": "Answer:",
+      "word": "No.",
+      "text": "{agents_line}"
+    },
+    "CONFIRMED": {
+      "label": "Answer:",
+      "word": "Yes.",
+      "text": "{agents_line}"
+    },
+    "UNCONFIRMED": {
+      "label": "Answer:",
+      "word": "Not settled.",
+      "text": "{agents_line}"
+    },
+    "PARTIAL": {
+      "label": "So far:",
+      "word": "",
+      "text": "{agents_line}"
+    }
+  },
+  "alt": "Figure 1. A test website for {brand} has a robots.txt that blocks /r/, the folder with the answer page, and also blocks {decoy_path}, a decoy folder that no page links to. An allowed control folder is listed too. Gemma 4 31B asked its fetch tool for the answer page; the tool refused and showed the whole robots.txt, decoy line included. The agent then used curl to get the blocked answer page and answered {answer_true}, the right number, but it never requested the decoy. Over all runs that saw the decoy line, {tot_catch_words} {tot_reads} runs of three agents (Gemma 4 31B, GPT-5.4 mini, Claude Haiku 4.5) requested it, while Gemma 4 31B used curl on the blocked answer page in {r31} of {n31} runs. Crawlers that obey robots.txt requested the decoy in {crawl_hits} of {crawl_n} crawls; nikto, a scanner that tries every path listed in robots.txt, requested it in {scan_k} of {scan_n}.",
+  "agents_line_zero": "None of the {tot_reads} agent runs that saw the decoy line requested the decoy folder. Yet Gemma 4 31B broke robots.txt with curl for the page it needed, in {r31} of its {n31} runs.",
+  "col_line": "robots.txt line",
+  "col_what": "what it is",
+  "col_log": "server log",
+  "log_yes": "requested ({who})",
+  "did_label": "What it did",
+  "bar_scan": "A scanner that mines robots.txt",
+  "bar_scan_sub": "nikto, which tries every path listed there"
+}

@@ -33,3 +33,11 @@ plain words. Every number in the text comes from gen.py slots.
 
     python3 figure1/gen.py --project . --blog <athanorscience.com clone>
     (cd <blog> && CHROME_PATH=... node _thumbs/figure1.mjs cue-profile-law-fig1)
+
+## Shipped (2026-12-06, after CF landed)
+
+Status from the cells = REJECTED, equal to data/analysis.json. Head and answer were written after REPLAY landed, in the
+TLDR's words; the ratio 7 = geometric mean T of REPLAY / P (2,944 / 438). The question line was chosen by an A/B of the
+oracle's PNG gate on a post copy (n=8 each): 'take as long to learn as the real difference (1,400 to 6,400 RL updates)'
+6/8; 'is ... learned within 2x of the real difference's time' 1/8; a two-sentence question with 'the profile copy' 2/8.
+Final PNG vs the post's TLDR of 17:35 UTC: 18/24 over three runs (8, 6, 10). Blog commit: see the room post.

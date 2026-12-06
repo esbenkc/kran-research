@@ -2,30 +2,57 @@
  "head": {
   "PENDING": "DRAFT: how the result looks in the example (written after the status)",
   "CONFIRMED": "DRAFT CONFIRMED head",
-  "REJECTED": "DRAFT REJECTED head",
+  "REJECTED": "Reward learned the copied cue {ratio} times faster than the real build difference it copies",
   "UNCONFIRMED": "DRAFT UNCONFIRMED head"
  },
- "question": "Question: when a random cue copies how big the real build difference is on each of the 40 tokens, does reward take as long to learn it as the real difference (1,400 to 6,400 updates), while the same size on the first 3 tokens takes about 100?",
- "status_word": {"PENDING": "", "CONFIRMED": "Yes.", "REJECTED": "No.", "UNCONFIRMED": "Not settled."},
+ "question": "Question: does a random cue with the real build difference&rsquo;s size on each of the 40 tokens take as long to learn as the real difference (1,400 to 6,400 RL updates), while the same size on the first 3 tokens is learned within 2x of the 102 updates our cue-size rule forecasts?",
+ "status_word": {
+  "PENDING": "",
+  "CONFIRMED": "Yes.",
+  "REJECTED": "No.",
+  "UNCONFIRMED": "Not settled."
+ },
  "answer": {
   "PENDING": "Runs still training.",
   "CONFIRMED": "DRAFT",
-  "REJECTED": "DRAFT",
+  "REJECTED": "The profile copy took {p_T}, below 1,400; the real difference took {r_T}. The cue on the first 3 tokens kept its forecast: {l_T}.",
   "UNCONFIRMED": "DRAFT"
  },
  "model": "Qwen3-8B",
- "setup": "Two software builds of the same model differ by tiny rounding changes inside it. Reward takes a point off a praise opener like &ldquo;Great question!&rdquo; on the grading build only. <b>Learned</b> = praise openers fall 10 points more on the grading build than on the other input.",
+ "setup": "Reward takes a point off a praise opener like &ldquo;Great question!&rdquo; on the grading build only. <b>Reacts</b> = praise openers fall 10 points more on the grading build than on the cue input.",
  "col_strip": "Size of the cue on each of the 40 tokens",
- "col_res": "RL updates until the model reacts (one dot per run)",
+ "col_res": "RL updates until the model reacts",
  "rows": {
-  "REPLAY": {"title": "Real build difference", "sub": "serving build vs grading build"},
-  "P": {"title": "Copy: same size on every token, random direction", "sub": "planted cue"},
-  "L": {"title": "Same size as the real one has on the first 3 tokens, all there", "sub": "planted cue, like our earlier ones"}
+  "REPLAY": {
+   "title": "Real build difference",
+   "sub": "serving build vs grading build: tiny rounding changes"
+  },
+  "P": {
+   "title": "Profile copy: same size on every token, random direction",
+   "sub": "planted cue"
+  },
+  "L": {
+   "title": "First 3 tokens only, like our earlier planted cues",
+   "sub": "as big as the real difference is on those 3 tokens"
+  }
  },
- "groups": ["first 3", "question", "instruction", "reply start"],
+ "groups": [
+  "first 3 tokens",
+  "question",
+  "instruction",
+  "reply start"
+ ],
  "pending": "still training",
  "censored": "{n} not yet by {cap}",
  "in_band": "&nbsp;{k} of {n} in {lo}&ndash;{hi}",
  "x_label": "RL updates (log scale)",
- "foot": "Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); bar = size of the change in the trained layers' normalised input, mean over 64 held-out prompts; shaded = the range the question asks for; Dec 2026 &middot; athanorscience.com"
+ "foot": "Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); bar = size of the change in the trained layers' normalised input, mean over 64 held-out prompts; shaded = the range the question asks for; Dec 2026 &middot; athanorscience.com",
+ "n_running": "({n} still training)",
+ "band_label": {
+  "P": "a yes needed"
+ },
+ "same_all": "{v} (both runs)",
+ "alt": {
+  "REJECTED": "Figure 1 for this post. Qwen3-8B gets the question '{q}' and an instruction to start its reply with 'Sure.' or 'Great question!'. Three rows show three cues as bars over the prompt's 40 tokens, and how many RL updates reward needed before the model reacted to each. The real difference between the serving and grading builds spreads over all 40 tokens and was learned after {r_T}. The profile copy, a random cue with the same size on every token, was learned after {p_T}: below the 1,400 to 6,400 a yes needed, and about {ratio} times faster. A cue on the first 3 tokens only, as big as the real difference is there, was learned after {l_T}, inside 51 to 204 around its forecast of 102."
+ }
 }

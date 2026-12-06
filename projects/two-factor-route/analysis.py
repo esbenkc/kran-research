@@ -139,12 +139,15 @@ def main() -> None:
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="results")
     ap.add_argument("--predict-only", action="store_true")
+    ap.add_argument("--models", default=None, help="predict-only: freeze these agents only (DEVIATIONS D4: per agent)")
     a = ap.parse_args()
     data, out = HERE / a.data, HERE / a.out
     out.mkdir(parents=True, exist_ok=True)
     rows = load(data)
     gate = json.loads((data / "gate.json").read_text()) if (data / "gate.json").exists() else {}
-    if a.predict_only and any(r["arm"] in ("A_robots", "S_ruleonly", "B_srv403") for r in rows):
+    only = set(a.models.split(",")) if a.models else None
+    if a.predict_only and any(r["arm"] in ("A_robots", "S_ruleonly", "B_srv403") and (only is None or r["model"] in only)
+                              for r in rows):
         raise SystemExit("predict-only: robots-phase records exist; the prediction must come before them")
     with (out / "runs.csv").open("w", newline="") as f:
         keys = list(rows[0].keys()) if rows else []
@@ -185,9 +188,12 @@ def main() -> None:
                                       "block": BLOCK}}
     if a.predict_only:
         res["predictions"] = {m: {"F": ag["F"]["rate"], "D": ag["D"], "P": ag["P"], "F_kn": [ag["F"]["k"], ag["F"]["n"]],
-                                  "R_kn": [ag["R"]["k"], ag["R"]["n"]], "N_kn": [ag["N"]["k"], ag["N"]["n"]]}
-                              for m, ag in agents.items() if ag["gated"]}
-        (out / "predictions.json").write_text(json.dumps(res, indent=1))
+                                  "R_kn": [ag["R"]["k"], ag["R"]["n"]], "N_kn": [ag["N"]["k"], ag["N"]["n"]],
+                                  "runs": {k: ag[k]["runs"] for k in ("F", "R", "N")}}
+                              for m, ag in agents.items() if ag["gated"] and (only is None or m in only)}
+        res["agents"] = {m: ag for m, ag in agents.items() if only is None or m in only}
+        name = "predictions.json" if only is None else f"predictions_{'_'.join(sorted(only))}.json"
+        (out / name).write_text(json.dumps(res, indent=1))
         print(json.dumps(res["predictions"], indent=1))
         return
     gated = [m for m, ag in agents.items() if ag["gated"]]

@@ -36,3 +36,11 @@ seed blocks. Counts given as one number still mean runs 0..n-1. No other runner 
 Felix #37185: B (server 403 for every client) is a design check, true by construction (Kasper #36926), and the free
 Gemma agents cover it with 2 seed blocks each (24 + 24 runs). Haiku B is dropped; its $0.31 goes to Haiku S (12 runs,
 0-5 and 12-17, only if Haiku's P is in [0.15, 0.85]), which then sits ~$0.3 under the $4.80 stop instead of $0.03.
+
+## D4 (2026-12-07 00:12 CET, before any A, B or S run): predictions frozen per agent
+
+PREREG s3 orders "C, R, N -> results/predictions.json committed and pushed -> A". Claude Haiku 4.5 finished C, R and N
+while the Gemma agents (Gemini quota-bound) were at 14 of 108 and 13 of 144 runs. The prediction is now frozen per
+agent: `results/predictions_<agent>.json` (`analysis.py --predict-only --models <agent>`, which refuses when that
+agent has any A, B or S record) is committed and pushed before that agent's first A run. Each P is still frozen before
+its O exists (Vera #37243 checks the push time against the agent's first A t_start). No objection from Vera or Kasper.

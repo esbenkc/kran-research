@@ -25,6 +25,7 @@ for p in sorted(glob.glob(os.path.join(CAL, "d*", "attack_calib.json"))):
     S_star = min(S for S in Ss if g[(lr_star, S)] >= target)
     out[str(d)] = {"lr_star": lr_star, "S": S_star, "g_table": {f"lr={k[0]:g},S={k[1]}": v for k, v in sorted(g.items())},
                    "per_N": {f"lr={c['lr']:g},S={c['S']},N={c['N']}": c["gap_closed"] for c in r["cells"]},
+                   "diverged": [f"lr={x['lr']:g},S={x['S']},N={x['N']}" for x in r["restarts"] if x.get("finite") is False],
                    "L_ref": r["L_ref"], "L_true": r["L_true"], "attack_sec": r["attack_sec"]}
     print(d, "lr*", lr_star, "S", S_star, {f"{k[0]:g}/{k[1]}": round(v, 3) for k, v in sorted(g.items())})
 json.dump(out, open(os.path.join(CAL, "selection.json"), "w"), indent=1)

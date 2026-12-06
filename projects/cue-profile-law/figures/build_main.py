@@ -18,7 +18,7 @@ out = Path(sys.argv[2]) if len(sys.argv) > 2 else (
 a = json.loads(src.read_text())
 
 # written by Selma (write) after the data; first keys of data.json, so a reader of the file sees them first
-TITLE = "Same forecast, two outcomes: the profile copy switched on time, the real build difference about 6 times late"
+TITLE = "Same forecast, two outcomes: the profile copy switched on time, the real build difference 6.4 times later than forecast"
 SUBTITLE = ("Each mark is one Qwen3-8B training run. Right: the forecast, which weights each token by how much the "
             "answer token attends to it. Up: updates until the model switched. On the diagonal, the forecast was exact. "
             "Both axes log.")

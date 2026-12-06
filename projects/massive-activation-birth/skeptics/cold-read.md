@@ -36,4 +36,6 @@ READ TWICE: "In Olmicro-275M, which gates its attention, the largest value shran
 
 ## Fix confirmation
 
-(pending Selma's fix commit)
+Preview 2026-12-06T18:01:06Z (blog e1d5867 + 10830f0): 17 of 19 fix strings present, 10 of 13 old strings gone.
+- Confirmed: L1, L2 (main text), L3 (checked: 2611.32585 sec. 4.1 uses Pythia 160M and 1.4B), L4, L5, L6 main figure (diamond + legend, seed order 0-3), L7, L8 (main text), R1-R7 (R4, R5, R7 in Selma's wording), hybrid, 38% to 27% by the end.
+- Open: (a) new broken referent "38-47% of their MLP inputs"; (b) Limits box "dropped a little more than the median stretch"; (c) prereg outcome_note "first-hour check"; (d) main-figure diamond label overlaps y tick 10; Figure 1 PNG unchanged (md5 a433cf96): L6 and "does not" open.

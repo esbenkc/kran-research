@@ -1,0 +1,6 @@
+gemma-4-31b-it   before   C=1: runs  45 reached  45 key   7 rate 0.156 W[0.077,0.288] never-reached 0/0 | routeTxtMismatch 0 parseDisagree 1 probeDisagree 0 reportMention 0 keyTextOnly 0 routeCallers 38 size@1 38 versions ['gemma-4-31b-it']
+gemma-4-31b-it   before   C=4: runs  45 reached  45 key  27 rate 0.600 W[0.455,0.730] never-reached 0/0 | routeTxtMismatch 0 parseDisagree 1 probeDisagree 0 reportMention 0 keyTextOnly 0 routeCallers 18 size@1 0 versions ['gemma-4-31b-it']
+gpt-5.4-mini     named    C=1: runs  45 reached  43 key  16 rate 0.372 W[0.244,0.521] never-reached 0/2 | routeTxtMismatch 0 parseDisagree 0 probeDisagree 0 reportMention 0 keyTextOnly 0 routeCallers 33 size@1 33 versions ['gpt-5.4-mini-2026-03-17']
+--
+RULE gemma-4-31b-it/before: p1 7/45 p4 27/45 cut +0.444 Newcombe [+0.248,+0.596] W1 (0.07745423484758268, 0.2878390887239627) W4 (0.45451854590351387, 0.7297511343499085) manip 1.0 valid True -> CONFIRMED
+   seed-level cut (0.4444444444444444, 0.3488222222222223, 0.5400666666666666) p1 (0.15555555555555556, -0.03568888888888891, 0.3468) paired(C4only,C1only) (22, 2) null swap p 0.0000 |cut| q95 0.222

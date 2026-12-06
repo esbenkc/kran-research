@@ -168,12 +168,13 @@ def main():
         "F": ("Near-switch share of MLP inputs. Solid: neurons with a bend (the test). Dashed: the same "
               "measurement on rows with no bend after them (the placebo)."),
         "S": ("Test score of each stretch between two saved checkpoints: how much more the near-switch share fell "
-              "than the loss change predicts, in units of the local spread. Prediction: the birth stretch scores "
-              "highest and above the bar."),
+              "than the loss change predicts (0 = as predicted). Pass: the birth stretch scores highest of all and "
+              "above the dashed bar."),
         "strip": ("Every run. Filled dot: the stretch where the activation first passed 100x. Tick: the bar it had "
                   "to clear (2x the 95th percentile). Diamond: the stretch where the activation grew fastest"
                   + (", which also holds the end of the learning-rate warm-up" if all_warm else "")
-                  + " (a check we chose after seeing the data). Hollow dots: the other stretches."),
+                  + " (a check we chose after seeing the data). Hollow dots: the other stretches. A run passes only "
+                  "if its filled dot is the rightmost dot and right of its tick."),
         "fast": "fastest growth" + ("; warm-up ends here" if all_warm else "") + " (checked after the data)",
         "olmicro": olm_txt,
         "verdict": (f"{n_pass} of {n_valid} Pythia runs pass. Birth score divided by the 95th percentile of the "

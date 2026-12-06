@@ -89,6 +89,18 @@ def dequant(key: str) -> torch.Tensor:
     return out
 
 
+def rtn_q4(w: torch.Tensor) -> torch.Tensor:
+    """Round-to-nearest group-64 affine 4-bit of a bf16 weight (mx.quantize, as mlx_lm convert does), dequantized."""
+    a = t2mx(w.detach().to("cpu").to(torch.bfloat16).contiguous())
+    q, sc, bi = mx.quantize(a, group_size=64, bits=4)
+    d = mx.dequantize(q, sc, bi, group_size=64, bits=4)
+    mx.eval(d)
+    out = mx2t(d).clone()
+    del a, q, sc, bi, d
+    mx.clear_cache()
+    return out
+
+
 def rtn_check(layers: list[int]) -> dict:
     s, b = store(), Store(BF)
     res = {}

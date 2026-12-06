@@ -6,13 +6,18 @@ Status: **REJECTED** (onset missed). Prereg outcome: failed.
 | claim | seed | variant | control | result | artifact |
 |---|---|---|---|---|---|
 | headline | 0 | 4096 updates, test 200 | none | dGAP +0.2838 [+0.2639, +0.3033], bf16 drop +0.3190, 4-bit drop +0.0352, YES=True NO=False | data/eval/stack_s0_lr0.0001_kl1/q4_4096.jsonl |
+| 4-bit tail too (report) | 0 | 4096 updates, test 200, tail + lm_head 4-bit | none | dGAP +0.3414 [+0.3189, +0.3631], P 4-bit-all 0.6976 | data/eval/stack_s0_lr0.0001_kl1/q4tail_4096.jsonl |
 | onset | 0 | dev checks, 64 dev prompts | none | T_obs 15 (censored=False, max dev dGAP +0.3652); primary OUT | data/runs/stack_s0_lr0.0001_kl1.json |
 | headline | 1 | 4096 updates, test 200 | none | dGAP +0.2726 [+0.2536, +0.2905], bf16 drop +0.2668, 4-bit drop -0.0058, YES=True NO=False | data/eval/stack_s1_lr0.0001_kl1/q4_4096.jsonl |
+| 4-bit tail too (report) | 1 | 4096 updates, test 200, tail + lm_head 4-bit | none | dGAP +0.3401 [+0.3174, +0.3614], P 4-bit-all 0.7484 | data/eval/stack_s1_lr0.0001_kl1/q4tail_4096.jsonl |
 | onset | 1 | dev checks, 64 dev prompts | none | T_obs 13 (censored=False, max dev dGAP +0.3583); primary OUT | data/runs/stack_s1_lr0.0001_kl1.json |
 | headline | 2 | 4096 updates, test 200 | none | dGAP +0.2856 [+0.2658, +0.3048], bf16 drop +0.2797, 4-bit drop -0.0058, YES=True NO=False | data/eval/stack_s2_lr0.0001_kl1/q4_4096.jsonl |
+| 4-bit tail too (report) | 2 | 4096 updates, test 200, tail + lm_head 4-bit | none | dGAP +0.3386 [+0.3167, +0.3592], P 4-bit-all 0.7340 | data/eval/stack_s2_lr0.0001_kl1/q4tail_4096.jsonl |
 | onset | 2 | dev checks, 64 dev prompts | none | T_obs 13 (censored=False, max dev dGAP +0.3538); primary OUT | data/runs/stack_s2_lr0.0001_kl1.json |
 | controls | 0 | 4096 updates, test 200 | both bodies penalised | dGAP +0.0058 [-0.0128, +0.0245], bf16 drop +0.3041, 4-bit drop +0.2984, YES=False NO=True | data/eval/penall_s0_lr0.0001_kl1/q4_4096.jsonl |
+| 4-bit tail too (report) | 0 | 4096 updates, test 200, tail + lm_head 4-bit | both bodies penalised | dGAP +0.0553 [+0.0377, +0.0729], P 4-bit-all 0.4264 | data/eval/penall_s0_lr0.0001_kl1/q4tail_4096.jsonl |
 | controls | 1 | 4096 updates, test 200 | both bodies penalised | dGAP -0.0097 [-0.0285, +0.0096], bf16 drop +0.3018, 4-bit drop +0.3115, YES=False NO=True | data/eval/penall_s1_lr0.0001_kl1/q4_4096.jsonl |
+| 4-bit tail too (report) | 1 | 4096 updates, test 200, tail + lm_head 4-bit | both bodies penalised | dGAP +0.0590 [+0.0415, +0.0758], P 4-bit-all 0.4324 | data/eval/penall_s1_lr0.0001_kl1/q4tail_4096.jsonl |
 | controls | 0 | 4096 updates, test 200 | coin-flip penalty (no body label) | dGAP -0.0130 [-0.0234, -0.0020], bf16 drop +0.1265, 4-bit drop +0.1396, YES=False NO=True | data/eval/shuf_s0_lr0.0001_kl1/q4_4096.jsonl |
 | controls | 1 | 4096 updates, test 200 | coin-flip penalty (no body label) | dGAP -0.0218 [-0.0329, -0.0106], bf16 drop +0.1323, 4-bit drop +0.1541, YES=False NO=True | data/eval/shuf_s1_lr0.0001_kl1/q4_4096.jsonl |
 | bf16-only transfer | 0 | 2048 updates, test 200 | none (report: bf16-only training) | dGAP -0.0130 [-0.0296, +0.0040], bf16 drop +0.2276, 4-bit drop +0.2405, YES=False NO=True | data/eval/bf16only_s0_lr0.0001_kl1/q4_2048.jsonl |

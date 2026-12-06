@@ -44,7 +44,7 @@ from transformers.models.qwen3.modeling_qwen3 import Qwen3DecoderLayer, Qwen3RMS
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-from q4 import dequant  # noqa: E402
+from q4 import dequant, rtn_q4  # noqa: E402
 ROOT = Path(os.environ.get("SC_ROOT", str(HERE)))
 MODEL = os.environ.get("SC_MODEL", "Qwen/Qwen3-0.6B")
 DEV = "mps"
@@ -269,24 +269,34 @@ def evaluate(a):
     for spec in a.ckpts:
         run, steps = spec.split(":")
         jobs += [(run, int(s)) for s in steps.split(",")]
+    w_out_bf16 = None
     for run, step in jobs:
         od = ROOT / "data" / "eval" / run
         od.mkdir(parents=True, exist_ok=True)
-        outp = od / f"{a.stack}_{step}.json"
+        tag = a.stack + ("tail" if a.quant_tail else "")  # q4tail = 4-bit body + 4-bit tail and lm_head (PREREG s6)
+        outp = od / f"{tag}_{step}.json"
         if a.skip_done and outp.exists():
             print("skip", outp, flush=True)
             continue
         t0 = time.time()
         sds = None if run == "base" else tail_sds(run, step, a.final, tail)
+        if a.quant_tail:
+            if sds is None:  # untrained tail: the bf16 base weights, quantized the same way
+                sds = {tail + j: {k: m.get(f"model.layers.{tail + j}.{k}") for k, _ in m.W[j].named_parameters()}
+                       for j in range(2)}
+            sds = {li: {k: (rtn_q4(v) if k.endswith("proj.weight") else v) for k, v in sd.items()} for li, sd in sds.items()}
+            if w_out_bf16 is None:  # once per process: lm_head quantized like the tail
+                w_out_bf16 = m.w_out
+                m.w_out = rtn_q4(w_out_bf16.cpu()).to(DEV)
         R = from_bits(Rp[te]).to(DEV)
         D = from_bits(Dp[te]).to(DEV)
         lg, px, top, lse, sha, top5, top5p = logits_of(m, R, D, xs, tail, sds)
         rows = [{"id": pid[i], "px": float(px[k]), "top1": tok.decode([int(top5[k][0])]),
                  "top5": [tok.decode([int(t)]) for t in top5[k]]} for k, i in enumerate(te)]
-        with open(od / f"{a.stack}_{step}.jsonl", "w") as f:
+        with open(od / f"{tag}_{step}.jsonl", "w") as f:
             for r in rows:
                 f.write(json.dumps(r) + "\n")
-        summ = {"run": run, "step": step, "stack": a.stack, "n": len(rows), "px_mean": float(px.mean()),
+        summ = {"run": run, "step": step, "stack": tag, "n": len(rows), "px_mean": float(px.mean()),
                 "top1_x_rate": float(np.mean([bool(XRE.match(r["top1"])) for r in rows])),
                 "torch": torch.__version__, "s": round(time.time() - t0, 1), "logit_sha": sha,
                 "runner": "sstack.py eval (streamed tail pieces on saved block-33 pairs)"}
@@ -306,6 +316,8 @@ def main() -> None:
     ap.add_argument("--ckpts", nargs="+", default=["base:0"])
     ap.add_argument("--final", type=int, default=8192)
     ap.add_argument("--split", default="test")
+    ap.add_argument("--quant-tail", action="store_true",
+                    help="eval: also quantize the (merged) blocks 34-35 Linear weights and lm_head, group-64 affine 4-bit")
     ap.add_argument("--skip-done", action="store_true")
     ap.add_argument("--resume", action="store_true", help="cache: reuse saved block-33 pairs, run only the last piece")
     a = ap.parse_args()

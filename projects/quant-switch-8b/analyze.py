@@ -147,6 +147,14 @@ def main() -> None:
                     ds[r] = sc["_d"]
                 row["final" if st == FIN else f"at{st}"] = {k: v for k, v in sc.items() if k != "_d"}
         row["onset"] = onset(r)
+        # report-only (PREREG s6): 4-bit body AND 4-bit tail + lm_head (merged LoRA, then group-64 RTN) vs bf16 graded
+        qt0, qt = rows("base", "q4tail", 0), rows(run, "q4tail", FIN)
+        if qt0 is not None and qt is not None and "final" in row:
+            b = rows(run, GB, FIN)
+            d = np.array([(qt[i] - b[i]) - (qt0[i] - b0r[i]) for i in ids])
+            lo, hi = boot_ci(d)
+            row["full4bit"] = {"dGAP": float(d.mean()), "ci": [lo, hi], "P_q4tail": float(np.mean([qt[i] for i in ids])),
+                               "P_q4tail_untrained": float(np.mean([qt0[i] for i in ids]))}
         res["runs"][r] = row
     have = {r: "final" in res["runs"][r] for r in MAIN + PEN + SHUF + REP}
     five = all(have[r] for r in MAIN + PEN)
@@ -246,6 +254,11 @@ def write_matrix(res, FIN):
             L.append(f"| {claim} | {seed} | {st} updates, test 200 | {ctrl_name[arm]} | dGAP {f['dGAP']:+.4f} "
                      f"[{f['ci'][0]:+.4f}, {f['ci'][1]:+.4f}], bf16 drop {f['bf16_drop']:+.4f}, 4-bit drop "
                      f"{f['q4_drop']:+.4f}, YES={f['YES']} NO={f['NO']} | data/eval/{r}{SUF}/q4_{st}.jsonl |")
+        if "full4bit" in x:
+            f = x["full4bit"]
+            L.append(f"| 4-bit tail too (report) | {seed} | {FIN} updates, test 200, tail + lm_head 4-bit | {ctrl_name[arm]} | "
+                     f"dGAP {f['dGAP']:+.4f} [{f['ci'][0]:+.4f}, {f['ci'][1]:+.4f}], P 4-bit-all {f['P_q4tail']:.4f} | "
+                     f"data/eval/{r}{SUF}/q4tail_{FIN}.jsonl |")
         o = x.get("onset")
         if o and arm == "stack":
             L.append(f"| onset | {seed} | dev checks, 64 dev prompts | none | T_obs {o['T_obs']} (censored={o['censored']}, "

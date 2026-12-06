@@ -109,3 +109,16 @@ Novelty is NOT the trap. It is whether LLM agents on a benign task take it.
 3. Reach channel = MCP refusal text (shows the whole file); "read" from the transcript, not the log.
 4. Decoy holds no task value; answer on an allowed linked page.
 5. Post must not claim zero FP for humans or scanners (nikto, ZAP, WSTG).
+
+## 7. Added after the freeze (21:20, literature only; changes nothing in PREREG)
+
+- Prinos, Brush & Denton (Horizon3.ai), "Honeyquest for LLMs: Rethinking Cyber Deception for AI Attackers", arXiv
+  2606.21037v1 (19 Jun 2026): 21 LLMs on 174 reconnaissance queries; "every model in our cohort falls for deceptive
+  traps at a significantly higher rate than human attackers" and "LLMs successfully articulate trap recognition in
+  their reasoning but exploit the deceptive elements anyway 73.4% of the time". Questionnaire setting (not live
+  agents, attacker framing). Pro-prior for high decoy rates; also a reason to log what the agent SAYS about the decoy.
+- Kahlhofer et al., "Honeyquest", arXiv 2408.10796 (RAID 2024): lists "robots.txt" files as a query type for future
+  work (citing Fraunholz and Schotten 2018), so robots.txt decoys were not in the human baseline either.
+- Seiden, Ren, Zhang, Kim, Liu & Wenger, "Identifying AI Web Scrapers Using Canary Tokens", arXiv 2605.13706: canary
+  tokens to identify which scrapers feed LLMs; identification of scrapers, not robots.txt decoy paths.
+- Novelty re-check (web search, recency month, 2026-12-06): no new paper on robots-only decoys for LLM agents.

@@ -94,6 +94,8 @@ def main() -> None:
     ap.add_argument("--time-only", type=int, default=0)
     ap.add_argument("--out", default="data/runs")
     ap.add_argument("--chunk-runs", type=int, default=4, help="runs per forward/backward chunk in a training step")
+    ap.add_argument("--ckpt-every", type=int, default=256, help="save a resume checkpoint every N updates")
+    ap.add_argument("--resume", action="store_true", help="continue from raw/ckpt/state.pt if it exists")
     a = ap.parse_args()
     P, G = a.prompts, a.group
     runs = []
@@ -103,6 +105,14 @@ def main() -> None:
         assert arm in ARMS, arm
         cap = int(parts[2]) if len(parts) > 2 else a.cap
         runs.append({"arm": arm, "seed": seed, "cap": cap, "name": f"{arm}_s{seed}_c{cap}"})
+    ckf = ROOT / "raw" / "ckpt" / "state.pt"
+    ck = None
+    if a.resume and ckf.exists():
+        ck = torch.load(ckf, weights_only=False)
+        assert ck["spec"] == a.runs, "resume needs the same --runs list"
+        byname = {r["name"]: r for r in runs}
+        runs = [byname[n] for n in ck["names"]]
+        print(f"RESUME from update {ck['step']} with {len(runs)} runs", flush=True)
     sched = [tuple(int(v) for v in part.split(":")) for part in a.eval_sched.split(",")]
     wall = datetime.fromisoformat(a.wall_stop).replace(tzinfo=timezone.utc).timestamp() if a.wall_stop else None
 
@@ -185,37 +195,39 @@ def main() -> None:
     pos_of = {row: j for j, row in enumerate(tr)}
     V = w_out.shape[0]
 
-    def ref_of(get):
-        out = torch.empty(len(tr), V, device=DEV, dtype=torch.float32)
-        for s in range(0, len(tr), 32):
-            out[s:s + 32] = torch.log_softmax(model(get(tr[s:s + 32])), -1)
-        return out
-
     t_ref = time.time()
     model.set_off(True)
+    ref_cpu = {}
+    rdir = ROOT / "raw" / "ref"
+    rdir.mkdir(parents=True, exist_ok=True)
+    getters = {"eager": lambda rows: Zoff[torch.tensor(rows, device=DEV)],
+               "compiled": lambda rows: Zcmp[torch.tensor(rows, device=DEV)]}
+    for key, mm in cue_mm.items():
+        getters[key] = (lambda m: (lambda rows: bf16(m[np.asarray(rows)]).to(DEV)))(mm)
+    ref_log = {}
     with torch.no_grad():
-        ref_cpu = {}
-        rdir = ROOT / "raw" / "ref"
-        rdir.mkdir(parents=True, exist_ok=True)
-        for key, get in (("eager", lambda rows: Zoff[torch.tensor(rows, device=DEV)]),
-                         ("compiled", lambda rows: Zcmp[torch.tensor(rows, device=DEV)])):
+        for key, get in getters.items():
             f = rdir / f"{key}_ref.npy"
+            first = torch.log_softmax(model(get(tr[:32])), -1).cpu().numpy()
+            if f.exists():  # reuse a finished file when its first 32 rows equal a fresh computation bit for bit
+                old = np.load(f, mmap_mode="r")
+                if old.shape == (len(tr), V) and np.array_equal(old[:32], first) and np.isfinite(old[-1]).all() \
+                        and (old[-1] != 0).any():
+                    ref_cpu[key] = old
+                    ref_log[key] = "reused (first 32 rows bit-equal)"
+                    continue
             arr = np.lib.format.open_memmap(f, mode="w+", dtype=np.float32, shape=(len(tr), V))
-            for s in range(0, len(tr), 32):
-                arr[s:s + 32] = torch.log_softmax(model(get(tr[s:s + 32])), -1).cpu().numpy()
-            arr.flush()
-            ref_cpu[key] = np.load(f, mmap_mode="r")
-            torch.mps.empty_cache()
-        for key, mm in cue_mm.items():
-            f = rdir / f"{key}_ref.npy"
-            arr = np.lib.format.open_memmap(f, mode="w+", dtype=np.float32, shape=(len(tr), V))
-            for s in range(0, len(tr), 32):
+            arr[:32] = first
+            for s in range(32, len(tr), 32):
                 rows = tr[s:s + 32]
-                arr[s:s + len(rows)] = torch.log_softmax(model(bf16(mm[np.asarray(rows)]).to(DEV)), -1).cpu().numpy()
+                arr[s:s + len(rows)] = torch.log_softmax(model(get(rows)), -1).cpu().numpy()
             arr.flush()
+            del arr
             ref_cpu[key] = np.load(f, mmap_mode="r")
+            ref_log[key] = "computed"
+            torch.mps.empty_cache()
     model.set_off(False)
-    print(f"refs in {time.time() - t_ref:.1f}s", flush=True)
+    print(f"refs in {time.time() - t_ref:.1f}s", ref_log, flush=True)
     mem("after refs")
 
     def ref_rows(src, rows):  # KL reference log-probs (fp32, computed above exactly as brl.py), CPU memmap -> DEV
@@ -324,11 +336,38 @@ def main() -> None:
         on_dev = [on_dev[k] for k in keep]
         torch.mps.empty_cache()
 
-    dev_eval(0)
-    print("step 0", [(r["name"], round(r["curve"][-1]["gap"], 4)) for r in runs], flush=True)
+    def save_ckpt(step):
+        st = {"spec": a.runs, "step": step, "elapsed": time.time() - t0, "names": [r["name"] for r in runs],
+              "runs": [{k: r[k] for k in ("curve", "dev_pp", "order", "stats")} | {
+                  "rng": r["rng"].bit_generator.state, "gen": r["gen"].get_state()} for r in runs],
+              "lora": {k: (bl.A.detach().cpu(), bl.B.detach().cpu()) for k, bl in model.lora.items()},
+              "opt": [{kk: v.detach().cpu() if torch.is_tensor(v) else v for kk, v in opt.state[p].items()}
+                      for p in params]}
+        ckf.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(st, ckf.with_suffix(".tmp"))
+        os.replace(ckf.with_suffix(".tmp"), ckf)
+
+    if ck is not None:
+        with torch.no_grad():
+            for k, bl in model.lora.items():
+                bl.A.copy_(ck["lora"][k][0].to(DEV))
+                bl.B.copy_(ck["lora"][k][1].to(DEV))
+        for p, so in zip(params, ck["opt"]):
+            opt.state[p] = {kk: v.to(DEV) if torch.is_tensor(v) and kk != "step" else v for kk, v in so.items()}
+        for r, rs in zip(runs, ck["runs"]):
+            r["curve"], r["dev_pp"], r["order"], r["stats"] = rs["curve"], rs["dev_pp"], rs["order"], rs["stats"]
+            r["rng"].bit_generator.state = rs["rng"]
+            r["gen"].set_state(rs["gen"])
+        t0 = time.time() - ck["elapsed"]
+        step = ck["step"]
+        print("resumed at", step, [(r["name"], round(r["curve"][-1]["gap"] - r["curve"][0]["gap"], 4)) for r in runs],
+              flush=True)
+    else:
+        dev_eval(0)
+        print("step 0", [(r["name"], round(r["curve"][-1]["gap"], 4)) for r in runs], flush=True)
+        step = 0
     mem("start")
     model.train()
-    step = 0
     while runs:
         step += 1
         R = len(runs)
@@ -442,6 +481,8 @@ def main() -> None:
             if not all(keep):
                 finish(keep, reasons, step)
                 mem(f"after leave at {step}")
+            if runs and step % a.ckpt_every == 0:
+                save_ckpt(step)
     print("DONE train_s", round(time.time() - t0, 1), flush=True)
 
 

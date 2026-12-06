@@ -122,7 +122,7 @@ def main():
                 peaks.append((int(j["step"]), max(j["max_abs"])))
         peaks.sort()
         top = max(peaks, key=lambda p: p[1]) if peaks else None
-        shrink = (f" Its largest value peaked at step {fmt_step(top[0])} and then shrank {top[1] / peaks[-1][1]:.0f}-fold."
+        shrink = (f" Among the scored checkpoints, its largest value was biggest at step {fmt_step(top[0])}; by the end it had shrunk {top[1] / peaks[-1][1]:.0f}-fold."
                   if top and peaks[-1][0] > top[0] else "")
         olm_txt = (f"Olmicro-275M (gated attention).{shrink} Its peak-to-median ratio first passed 100x between steps "
                    f"{fmt_step(olm['t1'])} and {fmt_step(olm['t2'])}" + (", in the first layers, where the median had become tiny."

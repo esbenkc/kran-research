@@ -37,7 +37,7 @@ pre)
 train)
   ok=$($PY -c 'import json; g=json.load(open("data/gates.json")); print(int(g["M2"]["pass"] and g["M3"]["pass"]))')
   [ "$ok" = "1" ] || { log "STOP: midterm M2/M3 failed (data/gates.json); no update runs (PREREG section 3)"; exit 0; }
-  step train $PY brl.py --runs $RUNS --steps 4096 --kl 1 --eval-sched 1:64,4:512,16:4096 --save-at 2048 || exit 1
+  step train $PY brl.py --runs $RUNS --steps 4096 --kl 1 --eval-sched 1:64,4:512,16:4096 --save-at 2048 --resume --ckpt-every 256 || exit 1
   mkdir -p data/adapters && cp raw/runs/*${SUF}_adapter.pt raw/runs/*${SUF}_at2048_adapter.pt data/adapters/
   ;;
 eval)

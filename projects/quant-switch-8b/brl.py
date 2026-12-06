@@ -168,6 +168,8 @@ def main() -> None:
     ap.add_argument("--suffix", default="_lr0.0001_kl1")
     ap.add_argument("--eval-bs", type=int, default=16, help="dev rows per run per eval forward")
     ap.add_argument("--time-only", type=int, default=0)
+    ap.add_argument("--resume", action="store_true", help="continue from raw/runs/brl_state.pt if it exists")
+    ap.add_argument("--ckpt-every", type=int, default=256, help="write raw/runs/brl_state.pt every N updates")
     a = ap.parse_args()
     BUILDS[:] = a.builds.split(",")
     assert len(BUILDS) == 2
@@ -284,12 +286,43 @@ def main() -> None:
             m = {b: float(np.mean(v)) for b, v in test.items()}
             print("SAVED", nm, "test_cached", m, "gap", m[BUILDS[1]] - m[BUILDS[0]], flush=True)
 
+    state_p = ROOT / "raw" / "runs" / "brl_state.pt"
+
+    def save_state(step):
+        """Everything the loop reads, so a killed batch resumes bit-for-bit (same rng streams, same Adam moments)."""
+        st = {"step": step, "names": [r["name"] for r in runs], "params": [p.detach().cpu().clone() for p in params],
+              "opt": opt.state_dict(), "rng": [r["rng"].bit_generator.state for r in runs],
+              "gen": [r["gen"].get_state() for r in runs], "order": [list(map(int, r["order"])) for r in runs],
+              "curves": curves, "stats": stats, "elapsed": time.time() - t0}
+        state_p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = state_p.with_suffix(".tmp")
+        torch.save(st, tmp)
+        os.replace(tmp, state_p)
+
     t0 = time.time()
-    dev_eval(0)
-    print("step 0", [round(c[-1]["gap"], 4) for c in curves], flush=True)
-    stats = {"x": [0.0] * R, "r": [0.0] * R, "kl": [0.0] * R, "n": [0] * R}
+    start = 1
+    if a.resume and state_p.exists():
+        st = torch.load(state_p, map_location="cpu", weights_only=False)
+        assert st["names"] == [r["name"] for r in runs], (st["names"], [r["name"] for r in runs])
+        with torch.no_grad():
+            for p, v in zip(params, st["params"]):
+                p.copy_(v.to(DEV))
+        opt.load_state_dict(st["opt"])
+        for k, r in enumerate(runs):
+            r["rng"].bit_generator.state = st["rng"][k]
+            r["gen"].set_state(st["gen"][k])
+            r["order"] = st["order"][k]
+            curves[k][:] = st["curves"][k]
+        stats = st["stats"]
+        start = st["step"] + 1
+        t0 -= st["elapsed"]
+        print(f"RESUMED at step {st['step']} ({st['elapsed']:.0f}s done)", flush=True)
+    else:
+        dev_eval(0)
+        print("step 0", [round(c[-1]["gap"], 4) for c in curves], flush=True)
+        stats = {"x": [0.0] * R, "r": [0.0] * R, "kl": [0.0] * R, "n": [0] * R}
     model.train()
-    for step in range(1, (a.time_only or a.steps) + 1):
+    for step in range(start, (a.time_only or a.steps) + 1):
         bsel, rows_b, rows_i, spans, pens = [], [], [], [], []
         for k, r in enumerate(runs):
             if len(r["order"]) < P:
@@ -358,6 +391,8 @@ def main() -> None:
                       "pg", [round(c[-1]["px_grade"], 3) for c in curves], flush=True)
         if step in save_at and step != a.steps:
             save(step, round(time.time() - t0, 1))
+        if a.ckpt_every and step % a.ckpt_every == 0 and step != a.steps:
+            save_state(step)
     save(a.steps, round(time.time() - t0, 1))
     print("DONE", [r["name"] for r in runs], "train_s", round(time.time() - t0, 1), flush=True)
 

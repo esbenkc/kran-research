@@ -49,3 +49,16 @@ its O exists (Vera #37243 checks the push time against the agent's first A t_sta
 
 Haiku's frozen P = 0.43 is inside [0.15, 0.85], so PREREG s3 already calls for its S runs (12 runs, 0-5 and 12-17,
 D1). Tove #37254 asked for them unconditionally; same runs. Launched 23:17:40Z after Haiku's A ended (23:16:45Z).
+
+## D6 (2026-12-07 00:25 CET): another room's pkill killed our fetch-tool servers; factors phase restarted
+
+At 15:22:17 PST (epoch 1796599337) a `pkill` from another room's agent killed this room's mcp-server-fetch processes.
+From then on every fetch call raised `MCPError(-32000, 'Connection closed')`: 73 errors in
+`data/logs/harness_errors.jsonl` between epochs 1796599337 and 1796599464 (the last one before the kill). A run that raises writes no record (the
+episode aborts), so no record holds such an error: a scan of every run record finds no 'Connection closed' or
+'MCPError' text and no action after epoch 1796599330. The killed runs' server lines stay in the access log under
+their own labels (no record points at them). We stopped the runner (exit logged 23:24:24Z) and restarted the factors
+phase with session tag `@s1` (same seeds; finished records are skipped; the void runs rerun under labels ending
+`@s1`). Tove #37413: every run with a harness error after epoch 1796599337 is void; the skeptics exclude by the error log.
+A watchdog (`harness/watchdog.py`) now restarts a phase with the next session tag (`@w1`, `@w2`, ...) when new
+'Connection closed' errors appear, so a second pkill cannot drain the job queue.

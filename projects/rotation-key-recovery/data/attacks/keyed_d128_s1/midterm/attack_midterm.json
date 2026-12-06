@@ -1,0 +1,152 @@
+{
+ "model_dir": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/models/keyed_d128_s1",
+ "args": {
+  "model_dir": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/models/keyed_d128_s1",
+  "data": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/data",
+  "N": "1000000",
+  "restarts": 4,
+  "init": "haar",
+  "steps": "500",
+  "warmup": 0.05,
+  "seqs": 4,
+  "ctx": 128,
+  "lr": "0.03",
+  "chunk": 16,
+  "eval_tokens": 262144,
+  "qref_seed": 999,
+  "restart_seed": 0,
+  "log_every": 100,
+  "full_tokens": false,
+  "samples": 0,
+  "out": "/Users/esben/work/theory-1203-rotation-key/kran-research/projects/rotation-key-recovery/data/attacks/keyed_d128_s1/midterm",
+  "tag": "midterm"
+ },
+ "d": 128,
+ "control": false,
+ "det_true": 1.000000042238004,
+ "det_ref": 1.0,
+ "L_ref": 7.346579551696777,
+ "L_true": 3.432173013687134,
+ "attack_sec": 23.76729130744934,
+ "cells": [
+  {
+   "N": 1000000,
+   "lr": 0.03,
+   "S": 500,
+   "picked_restart": 1,
+   "own_loss": 3.5201122760772705,
+   "L_att": 3.5173611640930176,
+   "gap_closed": 0.9782372756690726,
+   "frob_to_true": 0.3167288899421692,
+   "mean_angle_to_true": 0.33200797610114274,
+   "det_att": -0.999999981505605
+  }
+ ],
+ "restarts": [
+  {
+   "N": 1000000,
+   "restart": 0,
+   "lr": 0.03,
+   "S": 500,
+   "own_loss": 3.5523672103881836,
+   "det_start": 1.0,
+   "frob_to_true": 0.3822249472141266
+  },
+  {
+   "N": 1000000,
+   "restart": 1,
+   "lr": 0.03,
+   "S": 500,
+   "own_loss": 3.5201122760772705,
+   "det_start": -1.0,
+   "frob_to_true": 0.3167288899421692
+  },
+  {
+   "N": 1000000,
+   "restart": 2,
+   "lr": 0.03,
+   "S": 500,
+   "own_loss": 3.5298233032226562,
+   "det_start": 1.0,
+   "frob_to_true": 0.3351266086101532
+  },
+  {
+   "N": 1000000,
+   "restart": 3,
+   "lr": 0.03,
+   "S": 500,
+   "own_loss": 3.5288219451904297,
+   "det_start": -1.0,
+   "frob_to_true": 0.33820009231567383
+  }
+ ],
+ "calib": [],
+ "log": [
+  {
+   "step": 0,
+   "minibatch_loss": [
+    7.390906810760498,
+    7.603613376617432,
+    7.320615768432617,
+    7.122775077819824
+   ],
+   "orth_err": 4.172325134277344e-07,
+   "sec": 0.5698161125183105
+  },
+  {
+   "step": 100,
+   "minibatch_loss": [
+    5.35274076461792,
+    5.283708572387695,
+    5.18979549407959,
+    5.238809585571289
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 4.356201171875
+  },
+  {
+   "step": 200,
+   "minibatch_loss": [
+    4.437824249267578,
+    4.37064266204834,
+    4.774633884429932,
+    4.057055950164795
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 9.855653285980225
+  },
+  {
+   "step": 300,
+   "minibatch_loss": [
+    3.6914546489715576,
+    3.608727216720581,
+    4.622230529785156,
+    3.6622893810272217
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 15.109576225280762
+  },
+  {
+   "step": 400,
+   "minibatch_loss": [
+    3.45316743850708,
+    3.560419797897339,
+    3.5700714588165283,
+    3.7349979877471924
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 20.212574005126953
+  },
+  {
+   "step": 499,
+   "minibatch_loss": [
+    3.713691234588623,
+    3.7548863887786865,
+    3.223771572113037,
+    3.974719524383545
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 23.76708197593689
+  }
+ ]
+}

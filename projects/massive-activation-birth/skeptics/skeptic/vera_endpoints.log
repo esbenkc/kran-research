@@ -1,0 +1,14 @@
+seed2:3000 {"R": 98.19419, "R_layer": 4, "F": 0.24585, "P": 0.27377, "loss": 3.63439}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+seed2:4000 {"R": 170.33917, "R_layer": 3, "F": 0.2425, "P": 0.28508, "loss": 3.53239}
+Traceback (most recent call last):
+  File "/Users/esben/work/theory-1202-massive-activation/swarm-theory-1202-massive-activation/skeptic/vera_endpoints.py", line 42, in <module>
+    m, sha = pythia_local(seed, step)
+             ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/esben/work/theory-1202-massive-activation/swarm-theory-1202-massive-activation/skeptic/vera_endpoints.py", line 23, in pythia_local
+    want = lfs_oid(REPO[seed], f"step{step}", "pytorch_model.bin"); got = sha256(p)
+                                                                          ~~~~~~^^^
+  File "/Users/esben/work/theory-1202-massive-activation/swarm-theory-1202-massive-activation/skeptic/vera_endpoints.py", line 16, in sha256
+    with open(p, "rb") as f:
+         ~~~~^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/esben/work/theory-1202-massive-activation/swarm-theory-1202-massive-activation/ckpts/pythia-seed2/step1000/pytorch_model.bin'

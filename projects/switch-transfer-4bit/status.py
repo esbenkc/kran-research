@@ -49,21 +49,27 @@ def offsets(variants: list[str]) -> dict:
         return h / torch.sqrt((h * h).mean(-1, keepdim=True) + eps) * w
 
     out = {}
-    E = N(T.build_inputs("src:eager", Z, te).float())
-    dc = N(T.build_inputs("src:compiled", Z, te).float()) - E
-    a3 = dc[0, :3].reshape(-1)
+    B = 25
     for v in variants:
-        X = N(T.build_inputs(v, Z, te).float())
-        d = X - E
-        n = len(te)
-        rel_all = d.reshape(n, -1).norm(dim=1) / E.reshape(n, -1).norm(dim=1)
-        rel_row = d.norm(dim=2) / E.norm(dim=2)
-        b3 = d[0, :3].reshape(-1)
-        out[v] = {"rel_all_rows_mean": float(rel_all.mean()),
-                  "rel_rows0_2": float(d[0, :3].norm() / E[0, :3].norm()),
+        rel_all, rel_row, same, first = [], [], True, None
+        for s in range(0, len(te), B):
+            g = te[s:s + B]
+            E = N(T.build_inputs("src:eager", Z, g).float())
+            d = N(T.build_inputs(v, Z, g).float()) - E
+            n = len(g)
+            rel_all.append(d.reshape(n, -1).norm(dim=1) / E.reshape(n, -1).norm(dim=1))
+            rel_row.append(d.norm(dim=2) / E.norm(dim=2))
+            if first is None:
+                dc = N(T.build_inputs("src:compiled", Z, g[:1]).float()) - E[:1]
+                a3, b3 = dc[0, :3].reshape(-1), d[0, :3].reshape(-1)
+                first = {"rel_rows0_2": float(d[0, :3].norm() / E[0, :3].norm()),
+                         "proj_on_compile_rows0_2": float((a3 @ b3) / (a3 @ a3)), "d0": d[0, :3].clone()}
+            same &= bool(torch.equal(d[:, :3], first["d0"][None].expand_as(d[:, :3])))
+        rel_all, rel_row = torch.cat(rel_all), torch.cat(rel_row)
+        out[v] = {"rel_all_rows_mean": float(rel_all.mean()), "rel_rows0_2": first["rel_rows0_2"],
                   "rel_rows3_39_mean_row": float(rel_row[:, 3:].mean()),
-                  "proj_on_compile_rows0_2": float((a3 @ b3) / (a3 @ a3)),
-                  "rows0_2_same_across_prompts": bool(torch.equal(d[:, :3], d[:1, :3].expand_as(d[:, :3])))}
+                  "proj_on_compile_rows0_2": first["proj_on_compile_rows0_2"],
+                  "rows0_2_same_across_prompts": same}
     return out
 
 

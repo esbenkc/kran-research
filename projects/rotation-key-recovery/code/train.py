@@ -31,9 +31,22 @@ dev = "mps"
 torch.manual_seed(a.seed)
 info = json.load(open(f"{a.data}/prep.json"))
 V = info["vocab"]
-train = np.memmap(f"{a.data}/train.bin", dtype=np.uint16, mode="r")
-val = np.memmap(f"{a.data}/val.bin", dtype=np.uint16, mode="r")
-val = val[len(val) // 2:]  # monitor on the held-out half only (the attacker pool is the first half)
+class TokFile:
+    """uint16 token file read by pread per window: keeps the process RSS small (no resident memmap pages)."""
+    def __init__(self, path, start=0):
+        self.f = open(path, "rb"); self.start = start
+        self.n = os.path.getsize(path) // 2 - start
+
+    def __len__(self):
+        return self.n
+
+    def window(self, i, L):
+        return np.frombuffer(os.pread(self.f.fileno(), 2 * L, 2 * (self.start + i)), dtype=np.uint16)
+
+
+train = TokFile(f"{a.data}/train.bin")
+_nval = os.path.getsize(f"{a.data}/val.bin") // 2
+val = TokFile(f"{a.data}/val.bin", start=_nval // 2)  # monitor on the held-out half only (attacker pool = first half)
 R = torch.eye(a.d) if a.unkeyed else haar_orthogonal(a.d, 1000 + a.seed)
 if a.learnedE:
     a.untied = True
@@ -51,7 +64,7 @@ rng = np.random.default_rng(a.seed)
 
 def batch(src, n, gen):
     ix = gen.integers(0, len(src) - a.ctx - 1, n)
-    x = np.stack([src[i:i + a.ctx + 1] for i in ix]).astype(np.int64)
+    x = np.stack([src.window(i, a.ctx + 1) for i in ix]).astype(np.int64)
     x = torch.from_numpy(x).to(dev)
     return x[:, :-1], x[:, 1:]
 

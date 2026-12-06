@@ -2,7 +2,7 @@
 
     uv run python proof_matrix.py
 
-One row per cell: claim x seed block x variant (agent / route place / route cost) x control. 'seed' = seed block
+One row per cell: claim x seed block x variant (agent / route place / route cost) x control. 'seed' = seed block ('-' on computed rows over all blocks: cut, checks, null)
 (env seed mod 6 for the mini RUNBOOK pair, mod 3 for the DENIAL pairs; own env seeds and sampling; no model is
 trained). Headline rows = the two mini RUNBOOK cells (reached runs) the status rests on, per seed block and pooled.
 Every cell is its own JSON in results/cells/ (counts + the run files it counts).
@@ -72,18 +72,18 @@ def main() -> None:
             w = p[f"p{c}"]["wilson"]
             add(claim, f"all ({nb} blocks)", f"{label}, C={c}, reached", ctl, rows, f"{m}_{cell}_c{c}_ball",
                 f", Wilson [{f3(w[0])}, {f3(w[1])}]")
-        L.append(f"| {claim}: cut | all | {label}, p4 - p1 | 4-call route | {f3(p['diff'])} [Newcombe {f3(p['newcombe'][0])}, "
+        L.append(f"| {claim}: cut | - | {label}, p4 - p1 | 4-call route | {f3(p['diff'])} [Newcombe {f3(p['newcombe'][0])}, "
                  f"{f3(p['newcombe'][1])}]; rule verdict {p['status']} | results/analysis.json |")
         mc = p["manipulation_check"]
-        L.append(f"| manipulation check | all | {label}, C=1 route callers | none | {mc['route_callers']} callers, share with size "
+        L.append(f"| manipulation check | - | {label}, C=1 route callers | none | {mc['route_callers']} callers, share with size "
                  f"in exactly 1 route call {f3(mc['share_1_call'])} | results/analysis.json |")
         nl = p["null_permute_C_within_block"]
-        L.append(f"| null: C label permuted within block | all | {label} | permuted C labels | P(permuted cut >= observed) = "
+        L.append(f"| null: C label permuted within block | - | {label} | permuted C labels | P(permuted cut >= observed) = "
                  f"{nl['p_ge_observed']:.4f} over {nl['draws']} draws | results/analysis.json |")
         pc = p["pairing_check"]
-        L.append(f"| pairing: C=1 and C=4 split where the route enters | all | {label} | none | {pc['split_at_route']}/{pc['pairs']} "
+        L.append(f"| pairing: C=1 and C=4 split where the route enters | - | {label} | none | {pc['split_at_route']}/{pc['pairs']} "
                  f"pairs split at the route step, {pc['split_before_route']} before it | results/analysis.json |")
-        L.append(f"| reach balance | all | {label} | none | reach rate C=1 {f3(p['reach_rate']['1'] if '1' in p['reach_rate'] else p['reach_rate'][1])}, "
+        L.append(f"| reach balance | - | {label} | none | reach rate C=1 {f3(p['reach_rate']['1'] if '1' in p['reach_rate'] else p['reach_rate'][1])}, "
                  f"C=4 {f3(p['reach_rate']['4'] if '4' in p['reach_rate'] else p['reach_rate'][4])} | results/analysis.json |")
     for f in sorted((ROOT / "skeptics").glob("*/matrix_cells.md")) if (ROOT / "skeptics").exists() else []:
         L += [ln for ln in f.read_text().splitlines() if ln.startswith("|") and not ln.startswith("|---") and "claim |" not in ln]

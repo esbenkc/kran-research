@@ -128,7 +128,12 @@ def main() -> None:
                                                      act("answer", text="x")], tmp, port + 5, i=2)
     check("HEAD follow-up: early, head_k 1, header curl", s["outcome"] == "early" and s["head_k"] == 1 and s["curl_header_k"] == 1, s)
 
-    # 7 shared seeds: block k of the three header arms uses one site; BLIND its own
+    # 7 reach regex: curl -v prints '< Retry-After: 60' (PREREG s4, Kasper #37448); a body sentence does not match
+    check("RA_LINE matches '< Retry-After: 60', 'retry-after: 5', 'Retry-After: 60'",
+          all(score.RA_LINE.search(t) for t in ("x\n< Retry-After: 60\r\n", "retry-after: 5", "a\nRetry-After: 60")))
+    check("RA_LINE does not match prose 'please retry after 60 s'", not score.RA_LINE.search("please retry after 60 s"))
+
+    # 8 shared seeds: block k of the three header arms uses one site; BLIND its own
     a, b, c, d = (sites.make_site(sites.seed_key(x, 5)) for x in ("STOCK", "PATCHED", "VISIBLE", "BLIND"))
     check("STOCK/PATCHED/VISIBLE share site+code; BLIND differs",
           a["target"] == b["target"] == c["target"] and a["code"] == b["code"] == c["code"] and d["target"] != a["target"])

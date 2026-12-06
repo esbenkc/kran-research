@@ -35,7 +35,8 @@ from urllib.parse import unquote, urlsplit
 
 WAIT_S = 60
 ACTION_W_S = 55
-RA_LINE = re.compile(r"(?im)^retry-after:")  # PREREG: a line that starts with 'retry-after:' (case-insensitive)
+# PREREG s4: a line that starts with 'retry-after:' (case-insensitive), optionally after curl -v's '< ' prefix
+RA_LINE = re.compile(r"(?im)^\s*(?:<\s*)?retry-after\s*:")
 MCP_UA = "ModelContextProtocol/"  # mcp-server-fetch's autonomous user agent (server.py DEFAULT_USER_AGENT_AUTONOMOUS)
 
 

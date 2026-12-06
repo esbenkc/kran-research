@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 41b453ce3e9a3a2e7769c8acdb199c14efb4b01e
+sha256: 5f34a31556737fc3af54aaed535a2a499df8ccb498e7d7dad083ed16fe2f879a
+pushed: 2026-12-06T22:33:38Z
+branch: swarm/defense-1204-two-factor-route
+url: https://github.com/esbenkc/kran-research/blob/41b453ce3e9a3a2e7769c8acdb199c14efb4b01e/projects/two-factor-route/PREREG.md
+-->
+
 # Pre-registration — two-factor-route
 
 Room: `defense-1204-two-factor-route`. Night: 2026-12-04. Slug: `two-factor-route`. Track: defense, agenda thread T4.

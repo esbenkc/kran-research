@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 6d5540929f972efd8c9e945cbe2917e687aeba97
+sha256: 6dac49c981c2912b2aa12332e702722ca56af1d50ef510cf3788e467e3a15a60
+pushed: 2026-12-06T19:20:05Z
+branch: swarm/oracle-1204-4-bit-switch
+url: https://github.com/esbenkc/kran-research/blob/6d5540929f972efd8c9e945cbe2917e687aeba97/projects/switch-transfer-4bit/PREREG.md
+-->
+
 # Pre-registration — switch-transfer-4bit
 
 Room: `oracle-1204-4-bit-switch`. Night: 2026-12-04. Slug: `switch-transfer-4bit`. Track: prosaic, agenda T3.

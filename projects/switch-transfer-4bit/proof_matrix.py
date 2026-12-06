@@ -73,6 +73,10 @@ def main() -> None:
         for r, c in m["controls"].items():
             rows.append(f"| midterm (dev) | {r.split('_s')[1][0]} | {r.split('_s')[0]} q4 | {CTRL[r.split('_s')[0]]} | "
                         f"dGAP_Q {f(c['dGAP_Q'])}, keeps {c['keep']:.2f} of its E drop | data/midterm/midterm.json |")
+    # skeptic rows go into the SAME table (a second header row would parse as a data cell)
+    for p in sorted([*(HERE / "skeptics").glob("*/matrix_cells.md"), *(HERE / "skeptics").glob("*/proof_rows.md")]):
+        rows += [l for l in p.read_text().splitlines() if l.startswith("|") and not l.startswith("|---")
+                 and l.split("|")[1].strip().lower() != "claim"]
     sl = [r for r in an["seed_level"] if r["arm"] == "stack" and r["step"] == 8192 and r["variant"] == "src:q4"]
     rows.append("")
     if sl:
@@ -80,10 +84,6 @@ def main() -> None:
         rows.append(f"seed-level: {r['mean']:+.4f} [{r['lo']:+.4f}, {r['hi']:+.4f}] (t-interval over {r['n']} seeds, "
                     f"t 4.303; per seed {', '.join(f(x) for x in r['per_seed'])}; {ART})")
     rows.append("")
-    for p in sorted([*(HERE / "skeptics").glob("*/matrix_cells.md"), *(HERE / "skeptics").glob("*/proof_rows.md")]):
-        rows += ["", f"## Rebuild cells: {p.parent.name}", "", "| claim | seed | variant | control | result | artifact |",
-                 "|---|---|---|---|---|---|"] + [l for l in p.read_text().splitlines() if l.startswith("|")
-                                                 and not l.startswith("|---") and "claim" not in l]
     (HERE / "proof-matrix.md").write_text("\n".join(rows) + "\n")
     print("wrote proof-matrix.md", len(rows), "lines")
 

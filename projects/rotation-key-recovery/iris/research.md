@@ -1,0 +1,34 @@
+# Research notes — theory-1203-rotation-key (Iris)
+
+All links opened 2026-12-06 (HTTP 200); abstracts read via the arXiv API unless a page number is given.
+
+## Closest prior work
+
+| Work | What it did | How it differs from our run |
+|---|---|---|
+| AprilPyone MaungMaung & Hitoshi Kiya, "A Protection Method of Trained CNN Model with Secret Key from Unauthorized Access", 2021, https://arxiv.org/abs/2105.14756 (also https://arxiv.org/abs/2008.02450) | Train CNNs on images transformed with a secret key (block-wise pixel shuffle, neg/pos, FFX); wrong key -> accuracy drops; claim robustness to key-estimation attacks. | Closest "key trained in from the start" prior. Vision, block-wise permutation keys, no gradient-through-the-model attacker priced in data. |
+| Yukhimchuk, Shulga, Kolar, Takáč, "Privacy from Symmetry: Orthogonally Equivariant Transformers for LLM Inference" (ConjFormer), 2026-06-15, https://arxiv.org/abs/2606.16461 | Client multiplies embeddings by a secret orthogonal U; scalar RMSNorm + blockwise conjugation make the transformer exactly O(d)-equivariant. Attack: weight alignment against PUBLIC pretrained weights (bilinear, closed-form SVD per subproblem). | Their key protects the INPUT (privacy), not the weights; their attacker has the public unkeyed weights. Ours: no unkeyed weights exist, attacker has keyed weights + unpaired text. |
+| Li et al., "A Novel Semantic Manifold Alignment Attack against Embedding-to-Embedding Obfuscation" (PMA), 2026-09-06, https://arxiv.org/abs/2609.06749 | Attacks per-token one-to-one embedding substitution (E2EO) from the obfuscated vector stream + public corpus: word2vec on both, manifold alignment. | Unpaired alignment, but of an obfuscated STREAM; never uses model weights; not rotation-specific. |
+| Liu et al., "Hiding Directions, Leaking Structure: Breaking ArrowCloak through Low-Rank Structure", 2026-08-21, https://arxiv.org/abs/2608.21615 | Weight-side TEE obfuscation (permutation + shared mask direction) broken via a rank-one leak. | Weight-side key, structural leak; ours is input-side, text-priced. |
+| Saini, Jiang, Liu, "Vulnerabilities in Partial TEE-Shielded LLM Inference with Precomputed Noise", 2026, https://arxiv.org/abs/2602.11088 | Recovers secret permutation keys and weights in permutation-locked TEE inference. | Permutation keys; system setting. |
+| Sakamoto, Ablin, Danieli, Cuturi, "Locking Pretrained Weights via Deep Low-Rank Residual Distillation" (DLR-Lock), 2026-05-11, https://arxiv.org/abs/2605.10777 | Locks against FINE-TUNING (adaptation cost), notes adaptive attackers "reverse simple structural defenses". | Different lock goal (adaptation, not use-when-stolen). |
+| Roopa & Roopa, learned input-embedding transform for frozen Qwen3.8-27B, 2026-10-20, https://arxiv.org/abs/2610.27817 | Nonlinear learned transform before a frozen model, for prompt privacy. | Privacy, nonlinear, frozen host model. Relevant to 'next: nonlinear key'. |
+
+## Unpaired rotation recovery (older, word embeddings)
+- Conneau et al., "Word Translation Without Parallel Data" (MUSE), 2017, https://arxiv.org/abs/1710.04087 — adversarial + Procrustes refinement recovers an orthogonal map between two embedding spaces with no pairs.
+- Grave, Joulin, Berthet, "Unsupervised Alignment of Embeddings with Wasserstein Procrustes", 2018, https://arxiv.org/abs/1805.11222 — joint orthogonal map + permutation.
+Both align two DISTRIBUTIONS of vectors; our attacker instead gets a loss signal through the model, which is richer.
+
+## Mechanisms that can leak R with zero text
+- Tied/correlated in/out embeddings: Press & Wolf, "Using the Output Embedding to Improve Language Models", 2016, https://arxiv.org/abs/1608.05859 — input and output embeddings of the same token are similar enough to tie. Untied head rows (residual basis) vs stored input table (key basis) -> orthogonal Procrustes gives an R estimate with N = 0 if the table is learned.
+- Privileged basis from Adam: Elhage, Lasenby, Olah, "Privileged Bases in the Transformer Residual Stream", 2023, https://transformer-circuits.pub/2023/privileged-basis/index.html — "the per-dimension normalizers in the Adam optimizer are to blame"; LayerNorm and float precision ruled out. So a learned table E (Adam in key coordinates) and the residual stream (Adam in model coordinates) carry two different privileged bases -> outlier-coordinate matching is a zero-text attack on a LEARNED-E design.
+- Massive activations (Sun et al. 2024, https://arxiv.org/abs/2402.17762) — fixed outlier dims in the residual stream; another basis marker.
+- Computational invariance: SliceGPT (Ashkboos et al. 2024, https://arxiv.org/abs/2401.15024) and QuaRot (https://arxiv.org/abs/2404.00456) — with RMSNorm (gain folded) an orthogonal rotation of the residual stream is an exact symmetry. With per-coordinate norm gains it is NOT, which is what makes R non-absorbable at the first layer.
+
+## Facts for the design (from the takes, sourced above)
+1. Defender-best design for an impossibility claim: frozen, public, random E + untied head (no semantic structure, no Adam basis in E). Learned E = weaker lock; zero-token attacks expected to work there.
+2. det(R) = -1 for half of Haar-random O(d) keys; Riemannian descent on O(d) stays in its connected component. Attack must start in both components (I and a reflection), or keys drawn in SO(d) and stated.
+3. Exponent intuition: tokens needed ~ (d(d-1)/2) / rank of per-token Fisher information in R. One token's loss sees R through d-dim inputs at every context position and a softmax over V, so that rank >> 1; parameter counting (exponent 2) assumes one scalar per token.
+
+## Novelty statement (draft)
+We found no earlier measurement of how many unpaired public tokens an attacker with the keyed weights needs to recover a dense orthogonal input key trained in from the start. Closest: Kiya (trained-in keys, vision, permutations), ConjFormer (orthogonal input keys, attacker uses public unkeyed weights), PMA (unpaired alignment of obfuscated streams without weights). Say "we found no earlier measurement", never "first".

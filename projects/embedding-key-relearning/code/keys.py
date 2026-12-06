@@ -79,3 +79,11 @@ def linear_r2(T, E):
     W = torch.linalg.lstsq(X, T.double()).solution
     res = T.double() - X @ W
     return float(1 - (res ** 2).sum() / ((T.double() - T.double().mean(0)) ** 2).sum())
+
+
+def pc_start(T, c, seed=777):
+    """Positive-control start (PREREG 2(5)): the true keyed table plus sigma * Z, sigma = c x RMS entry of T,
+    Z ~ N(0, 1) entries from a fixed generator (the same Z for every seed and every c)."""
+    g = torch.Generator().manual_seed(seed)
+    Z = torch.randn(T.shape, generator=g)
+    return T + c * T.pow(2).mean().sqrt() * Z

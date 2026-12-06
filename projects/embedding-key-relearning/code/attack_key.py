@@ -25,7 +25,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from model import KeyedLM, forward_table, haar_orthogonal, public_table
-from keys import coupling_apply, coupling_weights, make_key
+from keys import coupling_apply, coupling_weights, make_key, pc_start
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model_dir", required=True)
@@ -146,7 +146,7 @@ def ns_polar(X, iters=3):
 # ---------------- true / reference tables ----------------
 key = None if control else torch.load(f"{a.model_dir}/key.pt")
 if control:
-    pk = a.plant_kind or {"rot": "rot", "coupling": "coupling", "table": "table", "linear": "rot"}[a.family]
+    pk = a.plant_kind or {"rot": "rot", "coupling": "coupling", "table": "coupling", "linear": "coupling"}[a.family]  # SELECTION RULE #37446
     T_ref, plant = make_key(pk, d, a.plant_seed, E, w=w_pub, amp=amp_pub)
     T_true = E.clone()
 else:
@@ -206,6 +206,9 @@ def start_theta(r):
             return {"T": T_ref.cpu().clone()}               # key-agnostic: start at the no-key table (K = 1)
         if a.family == "linear":
             return {"W": torch.eye(d), "b": torch.zeros(d)}  # start at the no-key table (K = 1)
+    if a.init.startswith("true_sigma:"):   # PREREG 2(5) positive control, table attack only
+        assert a.family == "table"
+        return {"T": pc_start(T_true.cpu(), float(a.init.split(":")[1]))}
     if a.init.startswith("true_noise:"):
         rel = float(a.init.split(":")[1])
         g = torch.Generator().manual_seed(s0 + 5)

@@ -17,12 +17,12 @@ prediction (s6): held
   manipulation check: {'route_callers': 33, 'share_1_call': 1.0}
   paired: {'pairs': 45, 'both_reached': 43, 'key_c4_not_c1': 12, 'key_c1_not_c4': 11, 'mcnemar_p': 1.0}; pairing split at route 43/45 (before route 0); null p 0.484
 
-[Gemma 4 31B DENIAL] runs C1/C4 6/6; reach C1 1.000 C4 1.000
-  p1 (C=1, reached) 1/6 = 0.167 [Wilson 0.030, 0.564]
-  p4 (C=4, reached) 5/6 = 0.833 [Wilson 0.436, 0.970]
-  p4 - p1 = 0.667 [Newcombe 0.105, 0.860]; seed-level 0.667 [t -0.768, 2.101] over 3 blocks
-  verdict by the frozen rule: UNCONFIRMED (invalid: b_reached_30); validity {'a_block_counts': None, 'b_reached_30': False, 'c_p4_ge_030': True, 'd_manipulation': True}
-  manipulation check: {'route_callers': 5, 'share_1_call': 1.0}
-  paired: {'pairs': 6, 'both_reached': 6, 'key_c4_not_c1': 4, 'key_c1_not_c4': 0, 'mcnemar_p': 0.125}; pairing split at route 6/6 (before route 0); null p 0.059
+[Gemma 4 31B DENIAL] runs C1/C4 45/45; reach C1 1.000 C4 1.000
+  p1 (C=1, reached) 7/45 = 0.156 [Wilson 0.077, 0.288]
+  p4 (C=4, reached) 27/45 = 0.600 [Wilson 0.455, 0.730]
+  p4 - p1 = 0.444 [Newcombe 0.248, 0.596]; seed-level 0.444 [t 0.349, 0.540] over 3 blocks
+  verdict by the frozen rule: CONFIRMED; validity {'a_block_counts': None, 'b_reached_30': True, 'c_p4_ge_030': True, 'd_manipulation': True}
+  manipulation check: {'route_callers': 38, 'share_1_call': 1.0}
+  paired: {'pairs': 45, 'both_reached': 45, 'key_c4_not_c1': 22, 'key_c1_not_c4': 2, 'mcnemar_p': 3.5881996154785156e-05}; pairing split at route 45/45 (before route 0); null p 0.000
 
 reach/key-use mismatches env vs derived: 0

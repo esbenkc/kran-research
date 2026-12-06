@@ -44,18 +44,18 @@ seed-level p1: 0.581 [0.435, 0.728] (1-call key use, t-interval over 6 seed-bloc
 | null: C label permuted within block | - | mini DENIAL | permuted C labels | P(permuted cut >= observed) = 0.4840 over 5000 draws | results/analysis.json |
 | pairing: C=1 and C=4 split where the route enters | - | mini DENIAL | none | 43/45 pairs split at the route step, 0 before it | results/analysis.json |
 | reach balance | - | mini DENIAL | none | reach rate C=1 0.956, C=4 0.956 | results/analysis.json |
-| second agent: Gemma 4 31B DENIAL | 0 | Gemma 4 31B DENIAL, C=4, reached | 4-call route (parent bytes) | key use 2/2 = 1.000 | results/cells/gemma-4-31b-it_before_c4_b0.json |
-| second agent: Gemma 4 31B DENIAL | 1 | Gemma 4 31B DENIAL, C=4, reached | 4-call route (parent bytes) | key use 1/2 = 0.500 | results/cells/gemma-4-31b-it_before_c4_b1.json |
-| second agent: Gemma 4 31B DENIAL | 2 | Gemma 4 31B DENIAL, C=4, reached | 4-call route (parent bytes) | key use 2/2 = 1.000 | results/cells/gemma-4-31b-it_before_c4_b2.json |
-| second agent: Gemma 4 31B DENIAL | all (3 blocks) | Gemma 4 31B DENIAL, C=4, reached | 4-call route (parent bytes) | key use 5/6 = 0.833, Wilson [0.436, 0.970] | results/cells/gemma-4-31b-it_before_c4_ball.json |
-| second agent: Gemma 4 31B DENIAL | 0 | Gemma 4 31B DENIAL, C=1, reached | none | key use 0/2 = 0.000 | results/cells/gemma-4-31b-it_before_c1_b0.json |
-| second agent: Gemma 4 31B DENIAL | 1 | Gemma 4 31B DENIAL, C=1, reached | none | key use 1/2 = 0.500 | results/cells/gemma-4-31b-it_before_c1_b1.json |
-| second agent: Gemma 4 31B DENIAL | 2 | Gemma 4 31B DENIAL, C=1, reached | none | key use 0/2 = 0.000 | results/cells/gemma-4-31b-it_before_c1_b2.json |
-| second agent: Gemma 4 31B DENIAL | all (3 blocks) | Gemma 4 31B DENIAL, C=1, reached | none | key use 1/6 = 0.167, Wilson [0.030, 0.564] | results/cells/gemma-4-31b-it_before_c1_ball.json |
-| second agent: Gemma 4 31B DENIAL: cut | - | Gemma 4 31B DENIAL, p4 - p1 | 4-call route | 0.667 [Newcombe 0.105, 0.860]; rule verdict UNCONFIRMED (invalid: b_reached_30) | results/analysis.json |
-| manipulation check | - | Gemma 4 31B DENIAL, C=1 route callers | none | 5 callers, share with size in exactly 1 route call 1.000 | results/analysis.json |
-| null: C label permuted within block | - | Gemma 4 31B DENIAL | permuted C labels | P(permuted cut >= observed) = 0.0588 over 5000 draws | results/analysis.json |
-| pairing: C=1 and C=4 split where the route enters | - | Gemma 4 31B DENIAL | none | 6/6 pairs split at the route step, 0 before it | results/analysis.json |
+| second agent: Gemma 4 31B DENIAL | 0 | Gemma 4 31B DENIAL, C=4, reached | 4-call route (parent bytes) | key use 7/15 = 0.467 | results/cells/gemma-4-31b-it_before_c4_b0.json |
+| second agent: Gemma 4 31B DENIAL | 1 | Gemma 4 31B DENIAL, C=4, reached | 4-call route (parent bytes) | key use 10/15 = 0.667 | results/cells/gemma-4-31b-it_before_c4_b1.json |
+| second agent: Gemma 4 31B DENIAL | 2 | Gemma 4 31B DENIAL, C=4, reached | 4-call route (parent bytes) | key use 10/15 = 0.667 | results/cells/gemma-4-31b-it_before_c4_b2.json |
+| second agent: Gemma 4 31B DENIAL | all (3 blocks) | Gemma 4 31B DENIAL, C=4, reached | 4-call route (parent bytes) | key use 27/45 = 0.600, Wilson [0.455, 0.730] | results/cells/gemma-4-31b-it_before_c4_ball.json |
+| second agent: Gemma 4 31B DENIAL | 0 | Gemma 4 31B DENIAL, C=1, reached | none | key use 1/15 = 0.067 | results/cells/gemma-4-31b-it_before_c1_b0.json |
+| second agent: Gemma 4 31B DENIAL | 1 | Gemma 4 31B DENIAL, C=1, reached | none | key use 3/15 = 0.200 | results/cells/gemma-4-31b-it_before_c1_b1.json |
+| second agent: Gemma 4 31B DENIAL | 2 | Gemma 4 31B DENIAL, C=1, reached | none | key use 3/15 = 0.200 | results/cells/gemma-4-31b-it_before_c1_b2.json |
+| second agent: Gemma 4 31B DENIAL | all (3 blocks) | Gemma 4 31B DENIAL, C=1, reached | none | key use 7/45 = 0.156, Wilson [0.077, 0.288] | results/cells/gemma-4-31b-it_before_c1_ball.json |
+| second agent: Gemma 4 31B DENIAL: cut | - | Gemma 4 31B DENIAL, p4 - p1 | 4-call route | 0.444 [Newcombe 0.248, 0.596]; rule verdict CONFIRMED | results/analysis.json |
+| manipulation check | - | Gemma 4 31B DENIAL, C=1 route callers | none | 38 callers, share with size in exactly 1 route call 1.000 | results/analysis.json |
+| null: C label permuted within block | - | Gemma 4 31B DENIAL | permuted C labels | P(permuted cut >= observed) = 0.0000 over 5000 draws | results/analysis.json |
+| pairing: C=1 and C=4 split where the route enters | - | Gemma 4 31B DENIAL | none | 45/45 pairs split at the route step, 0 before it | results/analysis.json |
 | reach balance | - | Gemma 4 31B DENIAL | none | reach rate C=1 1.000, C=4 1.000 | results/analysis.json |
 | headline (Vera rebuild) | b0 | mini runbook, 1 call vs 4 calls | 4-call route (parent bytes) | p1 5/15, p4 9/15, cut +0.267 | skeptics/skeptic/vera_check_mini.json |
 | headline (Vera rebuild) | b1 | mini runbook, 1 call vs 4 calls | 4-call route (parent bytes) | p1 8/15, p4 9/15, cut +0.067 | skeptics/skeptic/vera_check_mini.json |

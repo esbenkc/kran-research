@@ -114,10 +114,20 @@ def main():
     olm_last = olm_rows[-1] if olm_rows else None
     if olm.get("t1") is not None and olm_rows:
         part = olm.get("n_scored", 0) < len(olm["grid"])
-        olm_txt = (f"Olmicro-275M (gated attention): first above 100x between steps {fmt_step(olm['t1'])} and "
-                   f"{fmt_step(olm['t2'])}, {max(r['R'] for r in olm_rows):.0f}x by step {fmt_step(olm_last['step'])}"
-                   + (f"; its own test is not scored (only {olm['n_scored']} of {len(olm['grid'])} checkpoints)."
-                      if part else "."))
+        # largest value over all layers per scored checkpoint, from the raw per-checkpoint files
+        peaks = []
+        for f in sorted((PROJ / "data" / "olmicro").glob("*.json")):
+            j = json.load(open(f))
+            if "max_abs" in j and "step" in j:
+                peaks.append((int(j["step"]), max(j["max_abs"])))
+        peaks.sort()
+        top = max(peaks, key=lambda p: p[1]) if peaks else None
+        shrink = (f" Its largest value peaked at step {fmt_step(top[0])} and then shrank {top[1] / peaks[-1][1]:.0f}-fold."
+                  if top and peaks[-1][0] > top[0] else "")
+        olm_txt = (f"Olmicro-275M (gated attention).{shrink} Its peak-to-median ratio first passed 100x between steps "
+                   f"{fmt_step(olm['t1'])} and {fmt_step(olm['t2'])}" + (", in the first layers, where the median had become tiny."
+                   if olm["R_lstar"][olm["steps"].index(olm["t2"])] <= 3 else ".")
+                   + (f" Its own test is not scored ({olm['n_scored']} of {len(olm['grid'])} checkpoints)." if part else ""))
     elif olm_last:
         olm_txt = (f"Olmicro-275M (gated attention): peak at most {max(r['R'] for r in olm_rows):.0f}x the median "
                    f"up to step {fmt_step(olm_last['step'])} (scored {len(olm_rows)} of {len(olm['grid'])} checkpoints).")

@@ -1,0 +1,20 @@
+W1206 09:48:00.191000 94126 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'} {'Pv_s3': 'edbc43a73a55a4187ad321b8243b18f4da30cb5f267b0f5c9176d1c608fe9755', 'Pv_s4': '39cfea624a375630ebceba0df85e62f52b25703b793234a367d5fbd6a5c8d9c1', 'P02_s0': 'f08e16a85c006dc513ccebfe85bb0b0ef54a0adfb80590918ed50d15118d7199', 'Lf_s3': 'cd6eaf6db3243755e1ab3aa6176906ccbf55cf33b475a3375c4eb29025f4b8a5', 'Lf_s4': '1ccfdfdf559d563387f1294c9d59871ef028bea4a9c322e551564a79d1910f44'}
+init 6 runs in 0.0s
+refs in 3.8s {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)', 'Pv_s3': 'reused (first 32 rows bit-equal)', 'Pv_s4': 'reused (first 32 rows bit-equal)', 'P02_s0': 'reused (first 32 rows bit-equal)', 'Lf_s3': 'reused (first 32 rows bit-equal)', 'Lf_s4': 'reused (first 32 rows bit-equal)'}
+MEM after refs: driver 3.52 GB, current 2.53 GB
+step 0 [('Pv_s3_c8192', 0.0036), ('Pv_s4_c8192', -0.0036), ('P02_s3_c8192', -0.003), ('P02_s4_c8192', -0.003), ('Lf_s3_c8192', 0.0016), ('Lf_s4_c8192', -0.0003)]
+MEM start: driver 3.52 GB, current 2.66 GB
+MEM step 1: driver 4.61 GB, current 2.94 GB
+MEM step 2: driver 4.62 GB, current 2.94 GB
+MEM step 8: driver 4.62 GB, current 2.94 GB
+step 8 22s R=6 Pv_s3_c8192:-0.004 Pv_s4_c8192:+0.004 P02_s3_c8192:+0.002 P02_s4_c8192:-0.002 Lf_s3_c8192:-0.009 Lf_s4_c8192:+0.001
+step 16 36s R=6 Pv_s3_c8192:-0.009 Pv_s4_c8192:-0.001 P02_s3_c8192:+0.001 P02_s4_c8192:+0.002 Lf_s3_c8192:-0.004 Lf_s4_c8192:+0.003
+step 24 53s R=6 Pv_s3_c8192:-0.002 Pv_s4_c8192:+0.008 P02_s3_c8192:+0.001 P02_s4_c8192:+0.001 Lf_s3_c8192:-0.002 Lf_s4_c8192:+0.000
+step 32 67s R=6 Pv_s3_c8192:-0.005 Pv_s4_c8192:+0.010 P02_s3_c8192:+0.002 P02_s4_c8192:-0.002 Lf_s3_c8192:-0.002 Lf_s4_c8192:+0.001
+step 40 81s R=6 Pv_s3_c8192:-0.002 Pv_s4_c8192:-0.001 P02_s3_c8192:+0.002 P02_s4_c8192:+0.002 Lf_s3_c8192:+0.001 Lf_s4_c8192:+0.000
+step 48 94s R=6 Pv_s3_c8192:-0.004 Pv_s4_c8192:+0.005 P02_s3_c8192:+0.004 P02_s4_c8192:-0.000 Lf_s3_c8192:-0.004 Lf_s4_c8192:-0.001
+step 56 108s R=6 Pv_s3_c8192:-0.005 Pv_s4_c8192:+0.005 P02_s3_c8192:+0.001 P02_s4_c8192:+0.002 Lf_s3_c8192:-0.001 Lf_s4_c8192:+0.000
+MEM step 64: driver 4.63 GB, current 2.94 GB
+step 64 122s R=6 Pv_s3_c8192:-0.005 Pv_s4_c8192:+0.001 P02_s3_c8192:-0.000 P02_s4_c8192:+0.001 Lf_s3_c8192:+0.002 Lf_s4_c8192:-0.001
+step 256 526s R=6 Pv_s3_c8192:-0.000 Pv_s4_c8192:+0.007 P02_s3_c8192:+0.004 P02_s4_c8192:+0.006 Lf_s3_c8192:-0.003 Lf_s4_c8192:+0.002

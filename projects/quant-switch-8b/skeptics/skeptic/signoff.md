@@ -14,7 +14,7 @@ frozen window [32, 56.7] around the forecast F = 28.4. I rebuilt every number be
 | check | build | mine | file |
 |---|---|---|---|
 | bf16 cache = parent cache | 646/646 equal | sha256 789d6d13... both files | vera_cache_sha.txt |
-| 4-bit file = RTN of bf16 weights | codes 98.6-98.7% | codes 99.5-99.6% (4 Linear tensors), rel. error 0.092-0.095 | vera_q4_faithful.py |
+| 4-bit file = RTN of bf16 weights | codes 98.6-98.7% | codes 99.5-99.6% (4 Linear tensors), 99.2% of errors within half a step, rel. error 0.092-0.095 | vera_q4_faithful.py, vera_q4_faithful.json |
 | 4-bit offset is the 4-bit weights | - | own fp32 body rebuild, 4 test prompts: cosine to cached offset median 0.9955 (min 0.9885), norm ratio 0.994 | vera_body.py, vera_body.json |
 | forecast F (frozen formula) | 28.358 | 28.358 (A34 7.4707, K34 162.65, s_eq 0.04593); code validated on parent: T34 463.1 | vera_forecast.py, vera_forecast_q4.json |
 | anchored F_c / plain F_b | 180.27 / 8.92 | 180.27 / 8.92 | vera_forecast_q4.json |

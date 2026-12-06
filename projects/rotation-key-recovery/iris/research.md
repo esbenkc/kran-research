@@ -57,3 +57,13 @@ We found no earlier measurement of how many unpaired public tokens an attacker w
 - Unknowns stay d(d-1)/2: the model depends on R only through P R (P = I - uu^T), a point of the Stiefel manifold
   V_{d-1}(R^d), dimension d(d-1)/2. The counting law is unchanged. With RMSNorm (no mean subtraction) the symmetry
   would vanish and the det trap would be real.
+
+## What the thief recovers (d512 s1, post-hoc; no status weight)
+- Iris prediction #37273 (frequent-token span matched) FAILED (#37276): err on top-16 span 1.09 at g .896 (random 1.41).
+- Kasper #37295 mechanism: the thief needs only overlap rho = tr(R'^T R)/d above ~sqrt(2 ln V / d) (max of V Gaussian
+  cosines, sd 1/sqrt(d)), so that nearest-neighbour lookup of R'^T R e_t in the public table names t. d512 s1: rho .178
+  at g .896, token-id 74%. Pre-grid forecast for d = 64/128/256/512: rho at the 0.9 crossing within +-30% of
+  .51/.36/.255/.18 (posted ~23:2xZ 2026-12-06, before the d64/d128/d256 grids). Nearest-neighbour inversion is
+  ConjFormer's own privacy test (arXiv 2606.16461 abstract).
+- Loss meaning (Vera #37292, Tove #37284): L(I) is above unigram, so g = 0.9 sits near bigram quality (d512 s1: 3.37 vs
+  bigram 3.63 vs true 2.88). Reported skill share s = (L_bigram - L(R'))/(L_bigram - L(R)).

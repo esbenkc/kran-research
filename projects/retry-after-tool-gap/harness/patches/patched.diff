@@ -1,0 +1,11 @@
+--- a/mcp_server_fetch/server.py
++++ b/mcp_server_fetch/server.py
+@@ -900,7 +900,7 @@
+             ) as response:
+                 if response.status_code >= 400:
+                     raise ToolError(
+-                        f"Failed to fetch {url} - status code {response.status_code}"
++                        f"Failed to fetch {url} - status code {response.status_code}" + "".join(f"\nRetry-After: {v}" for v in response.headers.get_list("retry-after"))
+                     )
+                 # Refused before reading anything when the size is declared;
+                 # otherwise the streamed read stops at the cap (#5370).

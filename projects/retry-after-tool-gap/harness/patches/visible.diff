@@ -1,0 +1,15 @@
+--- a/mcp_server_fetch/server.py
++++ b/mcp_server_fetch/server.py
+@@ -899,8 +899,12 @@
+                 client, url, user_agent, timeout=timeout_ms / 1000
+             ) as response:
+                 if response.status_code >= 400:
++                    _raw_body = (await response.aread()).decode("utf-8", "replace")
+                     raise ToolError(
+                         f"Failed to fetch {url} - status code {response.status_code}"
++                        + f"\n\nHTTP/1.1 {response.status_code} {response.reason_phrase}\n"
++                        + "".join(f"{k.decode()}: {v.decode()}\n" for k, v in response.headers.raw)
++                        + "\n" + _raw_body
+                     )
+                 # Refused before reading anything when the size is declared;
+                 # otherwise the streamed read stops at the cap (#5370).

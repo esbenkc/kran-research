@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: b1274e0842b6b9f25d4a122ce075c2c0b0cadb03
+sha256: ffd0e8952d1dcba9ee14394684767d91908f47a26b3d3d049b8dce04448a89af
+pushed: 2026-12-06T13:13:58Z
+branch: swarm/oracle-1202-cue-profile-law
+url: https://github.com/esbenkc/kran-research/blob/b1274e0842b6b9f25d4a122ce075c2c0b0cadb03/projects/cue-profile-law/PREREG.md
+-->
+
 # Pre-registration — cue-profile-law
 
 Room: `oracle-1202-cue-profile-law`. Night: 2026-12-02 (oracle run; room opened 2026-12-06 12:53 UTC). Slug:

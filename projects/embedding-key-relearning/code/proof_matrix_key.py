@@ -1,0 +1,58 @@
+"""proof-matrix.md from data/analysis.json. ONE table: skeptics' rows from skeptics/<name>/matrix_cells.md are
+appended as rows of the same table (lines starting with '|' and not a header), never a second header.
+Run after analyze_key.py."""
+import glob, json, math, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJ = os.path.dirname(HERE)
+A = json.load(open(os.path.join(PROJ, "data", "analysis.json")))
+
+
+def fmt(x):
+    if x is None:
+        return "-"
+    return f"{x:,.0f}" if abs(x) >= 100 else f"{x:.3f}"
+
+
+ARM = {"coupling": "coupling key", "table": "secret-table key", "rot": "rotation key"}
+FAM = {"table": "table relearning (A)", "coupling": "coupling-family fit (B)", "linear": "affine fit (C)", "rot": "rotation fit"}
+rows = ["| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]
+for r in A["runs"]:
+    claim = "headline" if (r["arm"] == "coupling" and r["family"] == "table") else (
+        "lemma check" if r["family"] == "table" else "scheme-aware row")
+    ns = f"censored (g < 0.9 at {r['top']:,})" if r["censored"] else f"N* = {fmt(r['Nstar'])}"
+    gtop = [c["g"] for c in r["cells"] if c["N"] == r["top"]][0]
+    fpart = f"; F = {r['F']:,}; N*/F = {fmt(r['Nstar_over_F'])}; side {r['side']}" if r.get("F") else ""
+    rows.append(f"| {claim} | {r['seed']} | {ARM[r['arm']]}, {FAM[r['family']]} | none | {ns} tokens{fpart}; "
+                f"g(top) = {gtop:.3f}; Delta = {r['Delta']:.3f} nats | {r['file']} |")
+for p in A["positive_control"]:
+    rows.append(f"| positive control | {p['seed']} | {ARM[p['arm']]}, table relearning from the true table + noise | "
+                f"true key + noise | g = {p['g_end']:.3f} at N = {p['N']:,} ({'pass' if p['pass'] else 'FAIL'}) | {p['file']} |")
+c = A.get("convergence")
+if c:
+    rows.append(f"| convergence | 1 | coupling key, table relearning, 2x passes (common random numbers) | 2x passes | "
+                f"N*(1x) = {fmt(c.get('Nstar_1x'))}, N*(2x) = {fmt(c.get('Nstar_2x'))}, ratio {fmt(c.get('ratio'))} -> "
+                f"{'converged' if c.get('converged') else 'NOT converged'} | data/attacks/coupling_s1/table_conv/convergence.json |")
+for n in A.get("nulls", []):
+    rows.append(f"| null | {n['seed']} | {n['variant']} | {n['control']} | g = {n['g']:.3f} at N = {n['N']:,} | {n['file']} |")
+m = (A.get("midterm") or {}).get("midterm_ab_coupling_s1")
+if m:
+    rows.append(f"| midterm | 1 | coupling key | unkeyed s10 loss; paired affine fit | L = {m['L_true_key']:.3f} vs "
+                f"{m['L_unkeyed_ref']:.3f} ({100 * m['rel_diff']:+.1f}%); affine-fit g = {m['g_affine_fit']:.3f} | "
+                f"data/midterm/midterm_ab_coupling_s1.json |")
+sk = sorted(glob.glob(os.path.join(PROJ, "skeptics", "*", "matrix_cells.md")))
+for p in sk:
+    for ln in open(p).read().splitlines():
+        s = ln.strip()
+        if s.startswith("|") and not s.startswith("| claim") and not set(s) <= set("|-: "):
+            rows.append(s)
+st = A["status"]
+sl = st.get("seed_level")
+lines = ["# Proof matrix — embedding-key-relearning", "",
+         f"Status by the frozen rule (PREREG 2(6)): **{st['status']}** (sides {st['sides']}).", ""]
+if sl:
+    lines.append(f"seed-level: N*/F = {sl['ratio']:.2f} [{sl['ci_ratio'][0]:.2f}, {sl['ci_ratio'][1]:.2f}] ({sl['method']})")
+lines += ["", "Every cell is rebuilt by code/analyze_key.py from the artifact named in its row; skeptic rows come from "
+          "skeptics/<name>/matrix_cells.md.", ""] + rows
+open(os.path.join(PROJ, "proof-matrix.md"), "w").write("\n".join(lines) + "\n")
+print("\n".join(lines[:8]))

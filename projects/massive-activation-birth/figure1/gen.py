@@ -79,7 +79,8 @@ def load_real(proj: Path):
                 g, p = a["near_counts"].astype(np.float64), a["near_counts_placebo"].astype(np.float64)
                 endrow = {"step": end, "F_tok": float(g[:, seq, pos].mean() / ng), "F_other": float(g[:, other].mean() / ng),
                           "P_tok": float(p[:, seq, pos].mean() / npl), "P_other": float(p[:, other].mean() / npl),
-                          "n_other": int(other.sum())}
+                          "n_other": int(other.sum()), "n_out": int(out_tok.sum()),
+                          "F_out": float(g[:, out_tok].mean() / ng), "P_out": float(p[:, out_tok].mean() / npl)}
         batch = json.loads((proj / "data" / "batch.json").read_text())
         ids = pythia_ids(batch)[seq]
         if ids[pos] != am["token"]:
@@ -162,6 +163,13 @@ def curves_svg(ex, T, W=606):
         out.append(f'<text class="tk" x="{x0 - 8}" y="{y + 7:.1f}" text-anchor="end">{v}%</text>')
     out.append(f'<path class="ln p" d="{path([(X(s), fy(v)) for s, v in zip(steps, P)])}"/>')
     out.append(f'<path class="ln f" d="{path([(X(s), fy(v)) for s, v in zip(steps, F)])}"/>')
+    # note at the moment that matters (Kasper #36006): the steepest raw fall of F, when it is not the birth stretch
+    k = min(range(len(F) - 1), key=lambda i: F[i + 1] - F[i])
+    if ex.get("B") is not None and k != ex["B"]:
+        xm, ym = (X(steps[k]) + X(steps[k + 1])) / 2, fy((F[k] + F[k + 1]) / 2)
+        out.append(f'<line class="note" x1="{xm - 10:.1f}" y1="{ym:.1f}" x2="{xm - 46:.1f}" y2="{ym:.1f}"/>')
+        out.append(f'<text class="el sm halo" x="{xm - 52:.1f}" y="{ym - 4:.1f}" text-anchor="end">{esc(T["steep_1"])}</text>')
+        out.append(f'<text class="el sm halo" x="{xm - 52:.1f}" y="{ym + 22:.1f}" text-anchor="end">{esc(T["steep_2"])}</text>')
     # end labels, pushed apart if they would overlap
     yf, yp = fy(F[-1]) + 8, fy(P[-1]) + 8
     if abs(yf - yp) < 26:
@@ -223,7 +231,7 @@ def strip_svg(an, T, W=1064):
 
     yb = top + rh * len(rows) + 14
     out.append(f'<text class="tk" x="{x1:.1f}" y="{yb + 18}" text-anchor="end">{esc(T["right_axis"])}</text>')
-    out.append(f'<text class="tk" x="{X(0) + 8:.1f}" y="{yb + 18}">{esc(T["zero_label"])}</text>')
+    out.append(f'<text class="tk" x="{X(0):.1f}" y="{yb + 18}" text-anchor="middle">{esc(T["zero_label"])}</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -235,7 +243,7 @@ def bars_html(tok, ex, T):
     for t in ts:
         v, cls = tok["size"][t], ("pre" if t == ex["t1"] else "post")
         rows.append(f'<div class="brow"><span class="bst">{esc(T["step_word"])} {fmt_step(t)}</span>'
-                    f'<span class="bar {cls}" style="width:{max(3, 150 * v / m):.0f}px"></span>'
+                    f'<span class="bar {cls}" style="width:{max(3, 140 * v / m):.0f}px"></span>'
                     f'<span class="bv {cls}">{fmt_x(v)}</span></div>')
     return "\n".join(rows)
 
@@ -245,11 +253,12 @@ def end_html(tok, T):
     if not e:
         return ""
     rows = [f'<div class="exn">{esc(T["end_title"])}</div>']
-    for lab, v, cls in ((T["end_tok"], e["F_tok"], "post"), (T["end_other"], e["F_other"], "pre")):
+    for lab, v, cls in ((T["end_tok"], e["F_tok"], "post"), (T["end_out"].format(n=e["n_out"]), e["F_out"], "post"),
+                        (T["end_other"], e["F_other"], "pre")):
         rows.append(f'<div class="brow"><span class="bst">{esc(lab)}</span>'
-                    f'<span class="bar {cls}" style="width:{150 * v / 0.6:.0f}px"></span>'
+                    f'<span class="bar {cls}" style="width:{140 * v / 0.6:.0f}px"></span>'
                     f'<span class="bv {cls}">{100 * v:.0f}%</span></div>')
-    ctrl = T["end_ctrl"].format(a="%.0f%%" % (100 * e["P_tok"]), b="%.0f%%" % (100 * e["P_other"]))
+    ctrl = T["end_ctrl"].format(a="%.0f%%" % (100 * e["P_tok"]), c="%.0f%%" % (100 * e["P_out"]), b="%.0f%%" % (100 * e["P_other"]))
     rows.append(f'<div class="exn sm">{esc(ctrl)}</div>')
     return "\n".join(rows)
 
@@ -288,7 +297,7 @@ CSS = """
   .bubble { background: #fff; color: #1d1d1f; font-size: 25px; line-height: 1.4; padding: 14px 20px; border-radius: 20px;
             margin-top: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); white-space: pre-wrap; }
   .bubble mark { background: #fbe7a6; color: #1d1d1f; font-weight: 800; padding: 0 3px; border-radius: 5px; box-shadow: 0 0 0 2px #c26a00 inset; }
-  .brow { display: grid; grid-template-columns: 150px auto auto; align-items: center; gap: 10px; justify-content: start; margin-top: 10px; }
+  .brow { display: grid; grid-template-columns: 175px auto auto; align-items: center; gap: 10px; justify-content: start; margin-top: 10px; }
   .bst { font-size: 22px; color: #4d5059; font-weight: 700; text-align: right; }
   .bar { display: inline-block; height: 26px; border-radius: 4px; }
   .bar.pre { background: #a9acb3; } .bar.post { background: #c26a00; }
@@ -310,6 +319,8 @@ CSS = """
   circle.oth { fill: #a9acb3; opacity: 0.75; }
   circle.birth { fill: #c26a00; stroke: #f1f1f3; stroke-width: 3; }
   .need { stroke: #1d1d1f; stroke-width: 3; }
+  .note { stroke: #6b6f78; stroke-width: 1.5; }
+  .halo { paint-order: stroke; stroke: #f1f1f3; stroke-width: 6px; stroke-linejoin: round; }
   .foot { display: flex; justify-content: space-between; border-top: 1px solid #e3e3e6; margin-top: 16px; padding-top: 12px; font-size: 20px; color: #7a7d86; gap: 20px; }
   .foot b { color: #1d1d1f; font-weight: 700; white-space: nowrap; }
 """
@@ -334,8 +345,9 @@ def alt_text(an, ex, tok, f, tl, TT, born):
         e = tok.get("end")
         if e:
             out.append(f"At step {e['step']:,}, {100 * e['F_tok']:.0f}% of the MLP inputs on this token sit near the "
-                       f"switching point, against {100 * e['F_other']:.0f}% on other tokens (no-bend control: "
-                       f"{100 * e['P_tok']:.0f}% vs {100 * e['P_other']:.0f}%).")
+                       f"switching point, and {100 * e['F_out']:.0f}% on all {e['n_out']} tokens with a giant number, against "
+                       f"{100 * e['F_other']:.0f}% on other tokens (no-bend control: {100 * e['P_tok']:.0f}%, "
+                       f"{100 * e['P_out']:.0f}% and {100 * e['P_other']:.0f}%).")
     out.append(f"Right: over training, the largest number passes 100 times typical between steps {ex['t1']:,} and "
                f"{ex['t2']:,} (shaded). The share of MLP inputs near a switching point falls from "
                f"{100 * ex['F'][0]:.0f}% to {100 * min(ex['F']):.0f}%; the no-bend control falls too.")

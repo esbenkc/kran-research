@@ -26,7 +26,7 @@ SUBTITLE = ("Each mark is one Qwen3-8B training run. Vertical axis: updates unti
 # arm id -> legend name, short label, marker, colour key, label side
 ARMS = [
     ("REPLAY", "real build difference", "real build", "star", "secondary", "above"),
-    ("P", "profile copy: same size per token, fixed random direction", "profile copy", "circle", "primary", "right"),
+    ("P", "profile copy: same size per token, fixed random direction per token", "profile copy", "circle", "primary", "right"),
     ("Pv", "profile copy, direction changes per prompt", "direction per prompt", "triangle", "primary", "right"),
     ("L", "planted cue on the first 3 tokens", "first 3 tokens", "diamond", "orange", "right"),
     ("P02", "real difference on the first 3 tokens only", "real, first 3", "square", "secondary", "left"),

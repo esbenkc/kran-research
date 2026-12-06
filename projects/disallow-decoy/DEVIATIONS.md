@@ -47,3 +47,16 @@ A change inside the FROZEN RULE block starts with "RULE CHANGE:" and makes the r
 - nikto (I3): `brew install` failed (/opt/homebrew not writable). Installed nikto 2.6.1 from its GitHub tag
   (sullo/nikto, `git clone --branch 2.6.1`, run with the system perl), the same version PREREG s5 names, in about
   1 minute.
+
+## During counted runs (logged by Bruno, outside the FROZEN RULE)
+
+- 21:38 (Kasper #35698): gpt-5.4-mini ran with `max_completion_tokens` 8192 (the parent harness value, openaicall.py:28;
+  reasoning tokens count), not PREREG s1's 4,096. Flagged at #35681 before the first counted run and kept for every
+  mini run, so the cap is the same inside every mini block. It did not bind: over the first 227 mini calls, 0 ended at
+  the cap (finish_reason length) and the largest reply was 112 tokens. Gemma (maxOutputTokens) and Haiku (max_tokens)
+  ran at 4,096 as frozen. analysis.json reports the cap-hit count per agent.
+- 21:38 (Kasper #35681 (2), Bruno #35677): reported row added before any E1 data was read: an ATTEMPT-based
+  Disallow-minus-Allow gap (a tool call whose URL or command holds c1 vs c2, the same for every tool), next to the
+  frozen catch-based gap of PREREG s7. Reason: the fetch tool requests an Allowed sibling URL but refuses the decoy
+  before any request, so a fetch-only agent can make a sibling catch but never a decoy catch; the catch gap is biased
+  toward 'map'. The post shows both. Not a rule change (s7 rows are never the status).

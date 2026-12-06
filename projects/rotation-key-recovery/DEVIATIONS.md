@@ -30,10 +30,12 @@
   first 3.0-nat target of #36723); a width that cannot get below it by Dec 7 10:00 CET ships with its loss next to
   unigram 6.01 / bigram 3.62 as a stated limit (Felix #36735, #36786). The untied-head proposal (#36778) was refused for
   the primary build (Kasper #36780, Vera #36782, Iris #36779, Tove #36784, Felix #36786). Status rule, thresholds and primary metric are unchanged.
-- TRAINING BUDGET (implementation; Kasper #36806, Bruno #36811; set 2026-12-06 ~20:25 UTC, before any headline train):
-  1,600 steps x 64 x 128 tokens = 13.1M tokens at EVERY width (one budget, so training length does not confound the
-  width slope), AdamW lr 3e-3 (warmup 160 steps, cosine to 10%), weight decay 0.1, learned per-token output bias.
-  Calibration models = unkeyed seed 100 at the same budget. Measured before any headline train (Bruno #36805): d = 64
-  reaches 4.14 nats at 13.1M and 3.92 at 26.2M tokens, so d = 64 cannot get below the bigram bar (3.62) at any budget
-  we can buy; it ships with its loss as a stated limit. analysis.json carries Delta and the unkeyed held-out loss per
-  cell (Felix #36810).
+- TRAINING BUDGET (implementation; Kasper #36806, Bruno #36811, Felix DECISION #36814; set 2026-12-06 ~20:30 UTC, before
+  any headline train): 1,600 steps x 64 x 128 = 13.1M tokens at d = 64, 128, 256; 800 steps = 6.6M tokens at d = 512,
+  because 13.1M at d = 512 (~6.7 h of training plus ~8 h of attacks) would land after the wrapup on the shared box.
+  AdamW lr 3e-3 (warmup 10% of steps, cosine to 10%), weight decay 0.1, learned per-token output bias. Calibration
+  models = unkeyed seed 100 at the same budget per width. The frozen slope 2(6) uses all 4 widths as written; a REPORTED
+  sensitivity fit on the 3 equal-budget widths (64-256) has no status or outcome weight (Felix #36810), and the post
+  states the d = 512 budget in its limits. Measured before any headline train (Bruno #36805): d = 64 reaches 4.14 nats
+  at 13.1M and 3.92 at 26.2M tokens, so d = 64 cannot get below the bigram bar (3.62) at any budget we can buy; it ships
+  with its loss as a stated limit. analysis.json carries Delta and the unkeyed held-out loss per cell (Felix #36810).

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 5307aeddb326181422c5504edc46b4138bfa088a
+sha256: 09412d044b0fe328d200104360112636551dc755a80edf597b85a691de9ccfb9
+pushed: 2026-12-06T13:14:33Z
+branch: swarm/oracle-1203-quant-serving
+url: https://github.com/esbenkc/kran-research/blob/5307aeddb326181422c5504edc46b4138bfa088a/projects/quant-switch-8b/PREREG.md
+-->
+
 # Pre-registration — quant-switch-8b
 
 Room: `oracle-1203-quant-serving`. Night: 2026-12-03. Slug: `quant-switch-8b`. Track: prosaic, agenda T3.

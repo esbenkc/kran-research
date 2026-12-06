@@ -22,5 +22,5 @@ Each entry has its time. A change inside PREREG.md's FROZEN RULE block would sta
 - D4 (2026-12-07 00:16Z; Iris; wording only, no rule). PREREG "Wording guard" line 1 is wrong and is replaced: Gong
   et al. 2607.01940 v3 does PROVE (Proposition 1, proofs in its Appendix A.2) that scores measured on the intact model
   cannot tell a perfectly dormant backup from an irrelevant component. The post may say "prove" for that statement and
-  "show" for the GPT-2-small numbers (ROC-AUC 0.941 vs 0.815 for the best intact-state score, arXiv abstract v3; Kasper #37537). The theorem is about one-pass (intact-state) scores; our
+  "show" for the GPT-2-small numbers (CoAx 0.941; the best intact-state baseline is 0.665 in the v3 PDF and 0.815 on the abstract page, so no baseline number goes in the post; Kasper #37537, Tove #37538). The theorem is about one-pass (intact-state) scores; our
   greedy audit re-measures after each cut, so the theorem does not predict that our audit misses.

@@ -13,3 +13,9 @@ Each entry has its time. A change inside PREREG.md's FROZEN RULE block would sta
   the untrained tail's, Bruno stops before seeds 1-2 and Tove decides (the blind score may then track rounding noise,
   not the switch). The ratio is reported for every adapter either way (PREREG "Reported" section). Name map: Felix
   #37360 calls the randoms check "M3" and the KL check "M2"; PREREG's gating M2 is the randoms check.
+- D3 (2026-12-06 23:27Z, before any data; Iris, recording Tove's ruling #37420 on Kasper #37415/#37416). How an M2
+  fail is read; process only, the FROZEN block is unchanged. Random sets j = 2 and j = 4 of rng(1205000 + j) contain
+  component 32 (34.mlp); 12 of the 50 sets hold an MLP block (Kasper #37419). (1) If every M2 set below 0.75 contains
+  34.mlp or 35.mlp, continue on the status path and report the values (that is the MLP-carrier case, which the 50-set
+  median already handles). (2) If any head-only M2 set (j = 0, 1, 3) is below 0.75, stop before seeds 1-2 and Tove
+  decides. (3) The KL flag of D2 stands. Status rule 2 is about M1 only and is not changed by this entry.

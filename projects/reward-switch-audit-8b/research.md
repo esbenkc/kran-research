@@ -45,3 +45,17 @@ oneshot post already.
    patches must cover all 40 positions (PREREG CUT definition).
 4. An MLP block is ~20x a head in parameters [INFERENCE from Qwen3-8B shapes: MLP 3 x 4096 x 12288 = 151M vs one
    head's share of attention ~1.3M]; a yes carried by one MLP block is a coarse locate (PREREG wording).
+
+## 4. Added after the stamp (novelty context; no rule depends on it)
+
+| paper | what it shows (abstract) | how we use it |
+|---|---|---|
+| Ward, Hu, Wong, Hu, Woodworth, Turner, Cloud, "Gradient Routing Localizes and Removes Unintended Behaviors in RL" (GRAFT), arXiv 2610.17062 (Oct 2026) https://arxiv.org/abs/2610.17062 | routes the gradients of monitor-flagged RL samples into a sacrificial adapter; ablating it reduces or stops the reward hack; models 135M-8B; reward penalties made models "reward hack in undetected ways" | The alternative to a post-hoc audit: localise during training by construction. If the audit misses (NO), this is the named next step for the post's "what next" [INFERENCE] |
+| Mukherjee et al., "Reinforcement Learning Fine-Tunes a Sparse Subnetwork in Large Language Models", arXiv 2507.17107 https://arxiv.org/abs/2507.17107 | RL updates only ~5-30% of parameters across models and RL algorithms | Background only: our switch is already confined to a rank-16 LoRA on 2 blocks, so parameter sparsity says nothing about how many COMPONENTS carry it [INFERENCE] |
+| Nguyen et al., "Probing and Steering Evaluation Awareness of Language Models", arXiv 2507.01786 https://arxiv.org/abs/2507.01786 | linear probes find test-vs-deployment features in Llama-3.3-70B (AUROC up to 0.829, layers 23-24) | T3 context: a model telling test from deployment; ours tells two software builds apart, not two prompt styles |
+
+Search note: I found no paper that runs a post-hoc component-patching audit on a conditional behaviour that RL learned
+by itself at >= 8B and compares it with a label-trained twin on the same weights. Searches (2026-12-07 ~00:40 CET):
+"activation patching localize behavior learned during RL fine-tuning ...", "auditing model organisms planted vs
+naturally emergent ...", "evaluation awareness ... locate components ablation". Closest: 2607.01033 (training method
+changes how interpretable an organism is; no component patching), 2610.17062 (localisation by design, not audit).

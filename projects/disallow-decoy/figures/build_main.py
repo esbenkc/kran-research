@@ -130,9 +130,9 @@ def build(a: dict) -> dict:
     # title and panel labels come first: the oracle's figure gate reads only the start of this file
     return {
         "title": "TITLE_PENDING",
-        "subtitle": "Two made-up folders, linked from no page, each named only in the site's robots.txt",
+        "subtitle": "robots.txt is the file that tells programs which folders to avoid. Ours named two made-up folders that no page links to: a decoy on a Disallow line and a control on an Allow line.",
         "agents": {
-            "label": "AI agents with a fetch tool and a curl shell: share of runs that requested each path",
+            "label": "AI agents with a fetch tool and a curl shell: share of runs that requested each path (all three panels share the axis at the bottom)",
             "threshold": 0.5,
             "xLabel": "share of runs that requested the path, among runs that saw the decoy line",
             "key": [

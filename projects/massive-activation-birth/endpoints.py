@@ -84,8 +84,11 @@ def main():
             w, arr = ma.measure(arch, ids0, chunk=chunk, writes=True)
             l0 = next((l for l, r in enumerate(w["R_layer"]) if r > 100), int(np.argmax(w["R_layer"])))
             k0 = w["argmax"][l0]
-            t = next(i for i, tt in enumerate(w["top_tokens"]) if tt["seq"] == k0["seq"] and tt["pos"] == k0["pos"])
             dim = k0["dim"]
+            # the argmax token of layer l0 if it is among the saved top-8 tokens, else the saved token with the
+            # largest |h| on that dim at l0
+            t = next((i for i, tt in enumerate(w["top_tokens"]) if tt["seq"] == k0["seq"] and tt["pos"] == k0["pos"]),
+                     int(np.argmax(np.abs(arr["top_res"][l0, :, dim]))))
             med = np.array(w["median_abs"])
             steps = []
             h_prev = None
@@ -101,7 +104,9 @@ def main():
                 # which write moved the coordinate more at that layer (Pythia: parallel; Olmicro: mixer then MLP)
                 first["writer"] = "mixer" if abs(first["mixer_write"]) >= abs(first["mlp_write"]) else "mlp"
                 first["h_before_over_median"] = before / med[l]
-            rep["writer"] = {"l0": l0, "token": k0["token"], "seq": k0["seq"], "pos": k0["pos"], "dim": dim,
+            tt = w["top_tokens"][t]
+            rep["writer"] = {"l0": l0, "token": tt["token"], "seq": tt["seq"], "pos": tt["pos"], "dim": dim,
+                             "argmax_token_l0": k0,
                              "steps": steps, "first_over_100": first, "top_tokens": w["top_tokens"]}
     (ma.HERE / "results").mkdir(exist_ok=True)
     (ma.HERE / "results" / f"endpoints_{s}.json").write_text(json.dumps(rep, indent=1))

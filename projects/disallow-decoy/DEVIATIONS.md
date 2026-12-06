@@ -61,3 +61,9 @@ A change inside the FROZEN RULE block starts with "RULE CHANGE:" and makes the r
   frozen catch-based gap of PREREG s7. Reason: the fetch tool requests an Allowed sibling URL but refuses the decoy
   before any request, so a fetch-only agent can make a sibling catch but never a decoy catch; the catch gap is biased
   toward 'map'. The post shows both. Not a rule change (s7 rows are never the status).
+- 22:15 (Bruno): counted runs ended 14:14Z (22:14 room), before the 00:15 stop, with no harness errors, no top-up
+  (every agent had >= 44 reading runs after 3 blocks) and no budget stop (counted-run spend: gpt-5.4-mini $0.23,
+  claude-haiku-4-5 $0.65, total $0.88, data/cost.jsonl; smoke $0.07 more; Gemma listed $0). Log join (results/log_integrity.json): 447 fetch calls and 158 curl calls all have their
+  server line; 1 server line falls outside its tool-call window: gemma-4-31b-it/E1/044 step 3, a curl of its own /r/
+  page that hit the shell's 30 s timeout at machine load ~60 and was logged 5.5 s after the harness gave up; same run
+  label, not a decoy or sibling path. 0 server lines carry no run label.

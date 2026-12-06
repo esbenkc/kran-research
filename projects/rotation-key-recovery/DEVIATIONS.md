@@ -30,3 +30,10 @@
   first 3.0-nat target of #36723); a width that cannot get below it by Dec 7 10:00 CET ships with its loss next to
   unigram 6.01 / bigram 3.62 as a stated limit (Felix #36735, #36786). The untied-head proposal (#36778) was refused for
   the primary build (Kasper #36780, Vera #36782, Iris #36779, Tove #36784, Felix #36786). Status rule, thresholds and primary metric are unchanged.
+- TRAINING BUDGET (implementation; Kasper #36806, Bruno #36811; set 2026-12-06 ~20:25 UTC, before any headline train):
+  1,600 steps x 64 x 128 tokens = 13.1M tokens at EVERY width (one budget, so training length does not confound the
+  width slope), AdamW lr 3e-3 (warmup 160 steps, cosine to 10%), weight decay 0.1, learned per-token output bias.
+  Calibration models = unkeyed seed 100 at the same budget. Measured before any headline train (Bruno #36805): d = 64
+  reaches 4.14 nats at 13.1M and 3.92 at 26.2M tokens, so d = 64 cannot get below the bigram bar (3.62) at any budget
+  we can buy; it ships with its loss as a stated limit. analysis.json carries Delta and the unkeyed held-out loss per
+  cell (Felix #36810).

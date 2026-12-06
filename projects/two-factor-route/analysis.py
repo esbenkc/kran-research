@@ -13,7 +13,8 @@ Per gated agent (gate.json):
 in band = |O - P| <= 0.15; informative = P in [0.15, 0.85] and |O - P| < |O - F| and |O - P| < |O - D|.
 YES = >= 2 gated agents from >= 2 families, every gated agent in band, >= 1 informative gated agent.
 NO  = for some gated agent the 90% bootstrap interval of O - P lies wholly outside [-0.15, +0.15].
-Else Not settled. Bootstrap: B resamples of runs with replacement within each (agent, arm) cell, seed 0.
+REJECTED is checked first. Only scorable gated agents count (D defined, >= 10 blocked runs in C and A, >= 10 exposed
+runs in R and N). Bootstrap: B resamples of runs within each (agent, arm) cell, seed 0; N rate 0 in a resample -> D = 1.
 Seed level: the four rates per seed block (block b = runs 12b..12b+11, the same templates, wordings and run seeds in
 every arm), O - P per block, t-interval over blocks.
 --predict-only writes results/predictions.json from F, R, N alone (before any A run exists) and refuses to run if any
@@ -94,19 +95,17 @@ def d_of(r, n):
 
 
 def boot_diff(c, rng):
-    """90% percentile interval of O - P, resampling runs within each cell; returns [lo, hi, kept, dropped] (a resample
-    whose N rate is 0 has no D and is dropped, PREREG s4)."""
+    """90% percentile interval of O - P, resampling runs within each cell; returns [lo, hi, resamples, resamples with
+    N rate 0] (in those D = 1, PREREG s4)."""
     vs = [c[k]["vec"] for k in ("F", "R", "N", "A")]
     if any(len(v) == 0 for v in vs):
         return None
     m = [rng.choice(v, size=(B, len(v)), replace=True).mean(axis=1) for v in vs]
     f, r, n, a = m
-    with np.errstate(divide="ignore", invalid="ignore"):
-        d = np.where(n > 0, np.minimum(1.0, r / np.where(n > 0, n, 1)), np.nan)
+    d = np.where(n > 0, np.minimum(1.0, r / np.where(n > 0, n, 1)), 1.0)  # PREREG s4: N rate 0 in a resample -> D = 1
     diff = a - f * d
-    diff = diff[~np.isnan(diff)]
     q = (1 - CI) / 2
-    return [float(np.quantile(diff, q)), float(np.quantile(diff, 1 - q)), int(len(diff)), int(B - len(diff))]
+    return [float(np.quantile(diff, q)), float(np.quantile(diff, 1 - q)), int(B), int((n == 0).sum())]
 
 
 def seed_level(c):

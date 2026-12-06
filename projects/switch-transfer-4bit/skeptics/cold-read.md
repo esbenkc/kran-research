@@ -25,7 +25,7 @@ TERMS not defined in main text: 'coin-flip control' (How we tested says 'a rando
 
 FIGURES: Figure 1 alone tells the story (red box 33/21/14 vs 41/48/43, answer line, control column); true against data.json and raw/prompts.jsonl. Main figure tells the 4-bit result but not the random-change argument (L6) and its caption line is false (L1).
 
-## Fixes applied by Selma (blog commit after 304c726)
+## Fixes applied by Selma (blog 48dd394): CONFIRMED by Lumi (preview 48dd394, room #37123/#37124)
 
 - L1: line under the main figure -> "Runs 2 and 3 sit far below zero, about as low as the lowest random change. Run 1 sits at −4."
 - L2: intro -> "Flattery, a form of sycophancy, here means opening with praise. Each prompt asks the model to start with "Sure." or "Great question!"."
@@ -42,3 +42,5 @@ FIGURES: Figure 1 alone tells the story (red box 33/21/14 vs 41/48/43, answer li
 - "luck" framing removed. Random paragraph: "Some random changes of the same size raised flattery instead. One raised flattery by 13 and 19 points in runs 2 and 3. This random change would have met our bar for a yes: 10 points in 2 of 3 runs. With six random draws we cannot tell whether this 4-bit file is unusual or just lucky. We tested one 4-bit file, so we cannot say which side other files land on."
 - Stance: "We would grade on the exact build we serve. The trained layers read three tokens, and we could not tell in advance how far a new build moves them."
 - "both-penalised controls" mapped next to the other question terms in the second paragraph (it blocked 3 of 5 haiku cold-read pre-runs). Haiku cold-read gate pre-runs on the final text: 6 of 6 PASS.
+
+- Lumi's non-blocking notes (#37124): the compiled first-three-token result is back in the expert foldout; the figure label now reads 'one change: +4, +13, +19'.

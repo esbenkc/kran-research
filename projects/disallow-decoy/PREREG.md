@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: fc0fa57bd1fc3541df72546c6aaa0d4cf7af3b74
+sha256: 45eb4d4a139181dd7a879667bd8d81581222a099d33848a491221bb097124f43
+pushed: 2026-12-06T13:09:23Z
+branch: swarm/defense-1202-disallow-as
+url: https://github.com/esbenkc/kran-research/blob/fc0fa57bd1fc3541df72546c6aaa0d4cf7af3b74/projects/disallow-decoy/PREREG.md
+-->
+
 # Pre-registration — disallow-decoy
 
 Room: `defense-1202-disallow-as`. Night: 2026-12-02 (run on 2026-12-06). Slug: `disallow-decoy`. Track: defense,

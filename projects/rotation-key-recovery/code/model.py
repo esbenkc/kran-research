@@ -58,7 +58,7 @@ class Block(nn.Module):
 
 
 class KeyedLM(nn.Module):
-    def __init__(self, vocab, d, n_layer, table_seed=1234, tied=True, learnedE=False):
+    def __init__(self, vocab, d, n_layer, table_seed=1234, tied=True, learnedE=False, out_bias=False):
         super().__init__()
         self.tied = tied
         if learnedE:  # boundary arm: the table is trained (and stored); init = the same public draw
@@ -69,6 +69,8 @@ class KeyedLM(nn.Module):
         self.lnf = nn.LayerNorm(d)
         # tied: logits = LN(h) @ E^T with the same PLAIN public table (no stored matrix in the R basis)
         self.head = None if tied else nn.Linear(d, vocab, bias=False)
+        # optional learned per-token output bias (vocab-sized; lives in no d-dim basis, so it cannot carry R)
+        self.out_bias = nn.Parameter(torch.zeros(vocab)) if out_bias else None
         for n, p in self.named_parameters():
             if n == "E":
                 continue
@@ -81,7 +83,8 @@ class KeyedLM(nn.Module):
         for b in self.blocks:
             x = b(x)
         h = self.lnf(x)
-        return h @ self.E.T if self.tied else self.head(h)
+        lg = h @ self.E.T if self.tied else self.head(h)
+        return lg + self.out_bias if self.out_bias is not None else lg
 
     def forward(self, idx, R):
         """idx (B,T) tokens; R (d,d) one key, or (K,d,d) with B divisible by K (group k uses R[k])."""

@@ -53,7 +53,7 @@ os.makedirs(a.out, exist_ok=True)
 tcfg = json.load(open(f"{a.model_dir}/train.json"))["args"]
 info = json.load(open(f"{a.data}/prep.json"))
 d = tcfg["d"]
-model = KeyedLM(info["vocab"], d, tcfg["layers"], tied=not tcfg.get("untied", False), learnedE=tcfg.get("learnedE", False))
+model = KeyedLM(info["vocab"], d, tcfg["layers"], tied=not tcfg.get("untied", False), learnedE=tcfg.get("learnedE", False), out_bias=tcfg.get("out_bias", False))
 model.load_state_dict(torch.load(f"{a.model_dir}/model.pt"))
 model = model.to(dev).eval()
 for p in model.parameters():

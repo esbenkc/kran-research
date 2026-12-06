@@ -22,6 +22,7 @@ ap.add_argument("--ctx", type=int, default=128)
 ap.add_argument("--lr", type=float, default=1e-3)
 ap.add_argument("--out", required=True)
 ap.add_argument("--untied", action="store_true")
+ap.add_argument("--out_bias", action="store_true")
 ap.add_argument("--max_steps", type=int, default=0, help="smoke only")
 a = ap.parse_args()
 
@@ -36,7 +37,7 @@ val = val[len(val) // 2:]  # monitor on the held-out half only (the attacker poo
 R = torch.eye(a.d) if a.unkeyed else haar_orthogonal(a.d, 1000 + a.seed)
 if a.learnedE:
     a.untied = True
-model = KeyedLM(V, a.d, a.layers, tied=not a.untied, learnedE=a.learnedE).to(dev)
+model = KeyedLM(V, a.d, a.layers, tied=not a.untied, learnedE=a.learnedE, out_bias=a.out_bias).to(dev)
 Rd = R.to(dev)
 decay = [p for n, p in model.named_parameters() if p.dim() == 2]
 nodecay = [p for n, p in model.named_parameters() if p.dim() < 2]

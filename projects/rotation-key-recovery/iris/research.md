@@ -38,3 +38,22 @@ We found no earlier measurement of how many unpaired public tokens an attacker w
 - Takeuchi 1976 (TIC; misspecified version tr(H^-1 J)/(2N)); neural-network form: Murata, Yoshizawa, Amari, "Network information criterion — determining the number of hidden units for an artificial neural network model", IEEE TNN 5(6):865-872, 1994 (https://www.semanticscholar.org/paper/a09e0b406bc1bd2701a15c873770aa1e1b631097).
 - Thomas, Pedregosa, van Merriënboer, Manzagol, Bengio, Le Roux, "On the interplay between noise and curvature and its effect on optimization and generalization" (v1 title "Information matrices and generalization"), AISTATS 2020, https://arxiv.org/abs/1906.07774 — abstract: both curvature (H) and gradient noise (J) set the generalization gap; separates Fisher, Hessian and gradient covariance. Use it for "p becomes tr(H^-1 J) when the model is miscalibrated".
 - My retraction (#36628): per-token Fisher rank only sets where ERM stops being underdetermined (N ~ p/rank); above it the excess is p/(2N) whatever the rank. Escape that lowers the slope: flat directions on the compact group saturate (each direction adds min(1/(2N), its bounded loss range)).
+
+## Further-reading links for concept foldouts (all opened 2026-12-06, HTTP 200)
+- Orthogonal matrix / rotation: https://en.wikipedia.org/wiki/Orthogonal_matrix
+- Orthogonal Procrustes (the SVD step of the zero-token attacks): https://en.wikipedia.org/wiki/Orthogonal_Procrustes_problem
+- Random rotations (Haar measure, QR with sign fix as in model.py): Mezzadri, "How to generate random matrices from the classical compact groups", https://arxiv.org/abs/math-ph/0609050
+- Riemannian optimisation: Absil, Mahony, Sepulchre, "Optimization Algorithms on Matrix Manifolds" (free book), https://sites.uclouvain.be/absil/amsbook/ ; Riemannian Adam: Bécigneul & Ganea, "Riemannian Adaptive Optimization Methods", https://arxiv.org/abs/1810.00760
+- Counting law intuition (AIC): https://en.wikipedia.org/wiki/Akaike_information_criterion
+- Copy / induction heads: Olsson et al., https://arxiv.org/abs/2209.11895 ; OV circuit: https://transformer-circuits.pub/2021/framework/index.html
+
+## The det trap is moot: an exact reflection symmetry (Iris, after Bruno's midterm #36914)
+- Every read of the residual stream goes through LayerNorm, whose first step projects out the all-ones direction
+  u = 1/sqrt(d) (Brody, Alon, Yahav, "On the Expressivity Role of LayerNorm in Transformers' Attention", arXiv
+  2305.02582, abstract: "projection of the input vectors to a d-1 space that is orthogonal to the [1,1,...,1] vector").
+- So with H = I - 2uu^T, keys R and HR (opposite det) give identical logits. Checked on keyed d128 s1:
+  iris/reflection_symmetry.py -> loss 3.8598316 for both, max |logit diff| 1.4e-5 (float32); RH (reflection on the
+  input side) differs (3.905). This explains why the midterm's best restart started at det -1 and still reached g 0.978.
+- Unknowns stay d(d-1)/2: the model depends on R only through P R (P = I - uu^T), a point of the Stiefel manifold
+  V_{d-1}(R^d), dimension d(d-1)/2. The counting law is unchanged. With RMSNorm (no mean subtraction) the symmetry
+  would vanish and the det trap would be real.

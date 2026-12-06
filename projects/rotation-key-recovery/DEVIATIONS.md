@@ -16,3 +16,15 @@
   result): PREREG 2(1) names one calibration model (unkeyed d = 128, seed 100). To make S(d) width-aware, there is one
   calibration model per width (unkeyed, seed 100, planted Q = Haar(1099)). None is a headline cell; the status rule,
   thresholds and metric are unchanged.
+- BUILD: OUTPUT BIAS, LR AND TOKEN BUDGET (implementation; Vera #36722, Tove #36723, Bruno #36724/#36778/#36781,
+  Kasper #36726/#36733, Felix #36735; adopted 2026-12-06 ~19:50 UTC, before any headline model was trained and before
+  any attack result existed). The frozen tied head (logits = LN(h) E^T on a frozen random table) left the calibration
+  models near the unigram baseline (d = 64: held-out 5.90 nats vs unigram 6.01; d = 128: 4.69 vs bigram 3.62), because
+  every logit vector lies in a random d-dimensional subspace of R^4096 (the softmax bottleneck, Yang et al. arXiv
+  1711.03953; Hoffer et al. arXiv 1801.04540 Sec 3.3 found a fixed random output table poor for language modelling).
+  Change: logits = LN(h) E^T + b, with b a learned per-token output bias, and training lr 3e-3 (variant (b), lowest
+  held-out loss of the random-table variants at d = 128: 3.78 nats after 6.6M tokens). The table stays the frozen
+  random public E and the head stays tied, so no stored matrix sits in the key basis. The bias is indexed by token and
+  does not depend on the input, so it carries no information about R (Kasper #36726). Training tokens per width T(d) are
+  set by the bar 'unkeyed held-out loss <= 3.0 nats' (Tove #36723); a width that cannot reach it ships with its loss as a
+  stated limit. Status rule, thresholds and primary metric are unchanged.

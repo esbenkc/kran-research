@@ -140,6 +140,7 @@ if not PENDING:
                 main_s_rng=rng([pxm[r, S] for r in main], lambda x: f"{100 * x:.0f}") + "%",
                 ctrl_rng=rng([pxm[r, b] for r in ctrl for b in B], lambda x: f"{100 * x:.0f}") + "%",
                 dgap_rng=f"{100 * min(dgap[r] for r in main):+.1f} to {100 * max(dgap[r] for r in main):+.1f}",
+                dgap_rng_abs=f"{100 * min(dgap[r] for r in main):.1f} to {100 * max(dgap[r] for r in main):.1f}",
                 dgap_ctrl_max=f"{100 * max(abs(dgap[r]) for r in ctrl):.1f}")
 # Onset strip: frozen forecast (data/forecasts.json) and each main run's onset by the frozen two-check rule on its
 # dev curve (data/runs/<run>.json); status.json's T_obs must agree when it has them.
@@ -152,14 +153,15 @@ if fc and not PENDING:
         gk = lambda p: p["gap"] if "gap" in p else p["px_serve"] - p["px_grade"]
         g0 = gk(cur[0])
         onsets[r] = next((p["step"] for p, nx in zip(cur, cur[1:]) if gk(p) - g0 >= 0.10 and gk(nx) - g0 >= 0.10), None)
-    want = (status or {}).get("onset", {}).get("T_obs") if isinstance((status or {}).get("onset"), dict) else None
-    if isinstance(want, list):
-        assert [onsets[r] for r in main] == want, (onsets, want)
+    if status:  # analyze.py's frozen onset rule must give the same T_obs
+        for r in main:
+            want = status["runs"][r.split("_lr")[0]]["onset"]["T_obs"]
+            assert onsets[r] == want, (r, onsets[r], want)
     F = float(fc["F_a_primary"])
     W = (max(F / 2, 32), min(2 * F, 4080))
     on = sorted(v for v in onsets.values() if v is not None)
     nums.update(F=f"{F:.0f}", w_lo=f"{W[0]:.0f}", w_hi=f"{W[1]:.0f}",
-                on_list=", ".join(f"{onsets[r]:,}" if onsets[r] else "none" for r in main),
+                on_list=(lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else xs[0])([f"{v:,}" if v else "none" for v in sorted(onsets[r] or 10**9 for r in main)]).replace("1,000,000,000", "none"),
                 on_rng=(f"{on[0]:,}" if on[0] == on[-1] else f"{on[0]:,}\u2013{on[-1]:,}") if on else "none",
                 n_in=sum(1 for v in onsets.values() if v is not None and W[0] <= v <= W[1]),
                 when=("before" if on and on[-1] < W[0] else "after" if on and on[0] > W[1] else "around"))
@@ -198,7 +200,7 @@ def strip():
     if not onsets:
         return ""
     import math
-    Wd, x0, x1, top = 900, 18, 870, 58
+    Wd, x0, x1, top = 900, 18, 870, 72
     X = lambda v: x0 + (x1 - x0) * math.log(v) / math.log(4096)
     lo, hi = max(F / 2, 32), min(2 * F, 4080)
     t = [f'<rect x="{X(lo):.1f}" y="{top - 20}" width="{X(hi) - X(lo):.1f}" height="40" rx="6" fill="#e3e5ea"/>',
@@ -212,7 +214,7 @@ def strip():
         w_ = est(txt_)
         x = min(max(x, x0 + w_ / 2), Wd - 4 - w_ / 2)  # keep the whole label inside the strip
         return f'<text x="{x:.1f}" y="{y}" text-anchor="middle" class="{cls}">{txt_}</text>'
-    t.append(place(fmt(T["strip_fc"]), X((lo * hi) ** 0.5), "fc", top - 28))
+    t.append(place(fmt(T["strip_fc"]), X((lo * hi) ** 0.5), "fc", top - 42))
     seen = {}
     for r in main:
         v = onsets[r]
@@ -220,7 +222,7 @@ def strip():
             continue
         k = seen.get(v, 0)
         seen[v] = k + 1
-        t.append(f'<circle cx="{X(v) + 9 * k:.1f}" cy="{top}" r="9" fill="#c8372d" stroke="#fbfaf8" stroke-width="2.5"/>')
+        t.append(f'<circle cx="{X(v):.1f}" cy="{top - 19 * k}" r="9" fill="#c8372d" stroke="#fbfaf8" stroke-width="2.5"/>')  # same update: stacked
     on = [v for v in onsets.values() if v is not None]
     t.append(place(fmt(T["strip_on"]), X((min(on) * max(on)) ** 0.5), "on", top + 66))
     return (f'<div class="strip"><div class="rh">{fmt(T["strip_label"])}<span class="s">{fmt(T["strip_sub"])}</span></div>'

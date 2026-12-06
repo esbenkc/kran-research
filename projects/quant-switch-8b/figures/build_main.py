@@ -47,7 +47,7 @@ def onset(curve, thr=10.0):
 
 
 def window(F):
-    return {"F": F, "lo": max(F / 2, FLOOR), "hi": min(2 * F, CAP)}
+    return {"F": F, "lo": max(F / 2, FLOOR), "hi": min(2 * F, CAP), "half": F / 2, "floor": FLOOR}
 
 
 def main():
@@ -77,7 +77,7 @@ def main():
         dg, ds = next(b for b in GRADE if b in ks), next(b for b in SERVE if b in ks)
         if builds is None:
             eb = {os.path.basename(f).rsplit("_", 1)[0] for f in glob.glob(os.path.join(a.eval, "base", "*_0.jsonl"))}
-            builds = (next(b for b in GRADE if b in eb), next(b for b in SERVE if b in eb))
+            builds = (next((b for b in GRADE if b in eb), None), next((b for b in SERVE if b in eb), None))
         g, s = builds
         gap = lambda p: p[f"px_{ds}"] - p[f"px_{dg}"]
         g0 = gap(cur[0])
@@ -86,7 +86,7 @@ def main():
         runs.append({"run": name, "arm": arm, "seed": seed, "curve": curve,
                      "onset": onset(curve) if arm == "main" else None})
         steps = sorted(int(re.search(r"_(\d+)\.jsonl$", f).group(1))
-                       for f in glob.glob(os.path.join(a.eval, name, f"{g}_*.jsonl")))
+                       for f in glob.glob(os.path.join(a.eval, name, f"{g}_*.jsonl"))) if g and s else []
         if steps:
             base = {b: load_rows(os.path.join(a.eval, "base", f"{b}_0.jsonl")) for b in builds}
             last = steps[-1]

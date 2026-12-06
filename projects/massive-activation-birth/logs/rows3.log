@@ -1,0 +1,121 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+zero {'F_all': 0.287256884906027, 'F_after': 0.3147863502855654, 'F_after_outlier': 0.5152663753531074, 'F_after_other': 0.3140617976681697, 'P_all': 0.26188882854249745, 'P_after': 0.23207439316643608, 'P_after_outlier': 0.19936342592592593, 'P_after_other': 0.23219261350745846}
+rms_matched {'F_all': 0.27998603383700055, 'F_after': 0.30509188219353006, 'F_after_outlier': 0.4811436999764595, 'F_after_other': 0.3044556152869945, 'P_all': 0.2664964132838779, 'P_after': 0.2382178394882767, 'P_after_outlier': 0.20903219161958567, 'P_after_other': 0.23832331901196757}
+mean {'F_all': 0.26570456557803684, 'F_after': 0.2860499245149118, 'F_after_outlier': 0.5218105088669177, 'F_after_other': 0.2851978648226136, 'P_all': 0.2631172405348884, 'P_after': 0.23371227582295737, 'P_after_outlier': 0.19964296924042688, 'P_after_other': 0.23383540532301061}
+random 10 89
+random 20 149
+random 30 212
+random 40 265
+random 50 303
+random 60 331
+random 70 396
+random 80 466
+random 90 536
+random 100 595
+delta F_after zero {'zero': 0.02185521302399812, 'random_q95': 0.0013979036498953294, 'random_q05': -0.00013597022604058538, 'random_mean': 0.0005828461382124295, 'rank_zero_among_random_desc': 1, 'n_random': 100}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "series": "pythia-seed1",
+ "revs": [
+  "step2000",
+  "step3000",
+  "step143000"
+ ],
+ "step2000": {
+  "batch1_R": 51.73395944148936,
+  "batch1_F": 0.259618600209554
+ },
+ "step3000": {
+  "batch1_R": 114.65061805555555,
+  "batch1_F": 0.24665982358985475
+ },
+ "step143000": {
+  "batch1_R": 1274.448028673835,
+  "batch1_F": 0.27107099526458317
+ },
+ "fp32_check": {
+  "R_layer_fp32": [
+   65.07814025878906,
+   139.763671875,
+   327.48577880859375,
+   1238.7530517578125,
+   1217.184326171875,
+   1273.5653076171875,
+   936.2735595703125,
+   914.5936889648438,
+   703.0204467773438,
+   546.3052978515625,
+   330.5734558105469,
+   6.35128927230835
+  ],
+  "R_layer_stored": [
+   65.07258591237942,
+   139.79844262295083,
+   327.42302163198246,
+   1238.720277255639,
+   1216.797751558326,
+   1273.2563729874776,
+   936.5075657894737,
+   914.3633040935673,
+   703.0849766476388,
+   546.5284302325581,
+   330.4550816696915,
+   6.350118757851758
+  ],
+  "max_rel_diff": 0.00040843898434281983
+ }
+}
+writer {'layer': 1, 'type': 'attention', 'mixer_write': 1.8447265625, 'mlp_write': 13.109375, 'h_after': 22.53125, 'h_over_median': np.float64(121.03344262295082), 'writer': 'mlp', 'h_before_over_median': np.float64(40.72918032786885)}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "series": "pythia-seed0",
+ "revs": [
+  "step3000",
+  "step4000",
+  "step143000"
+ ],
+ "step3000": {
+  "batch1_R": 82.64270981718899,
+  "batch1_F": 0.24648965564039024
+ },
+ "step4000": {
+  "batch1_R": 129.91204280964257,
+  "batch1_F": 0.24444972640938226
+ },
+ "step143000": {
+  "batch1_R": 985.8165118243244,
+  "batch1_F": 0.26718146436744267
+ },
+ "fp32_check": {
+  "R_layer_fp32": [
+   83.59600830078125,
+   241.93882751464844,
+   448.9390563964844,
+   950.1448974609375,
+   979.7448120117188,
+   930.3861694335938,
+   863.0733032226562,
+   690.4227905273438,
+   611.9454956054688,
+   460.0755310058594,
+   241.80889892578125,
+   3.6032018661499023
+  ],
+  "R_layer_stored": [
+   83.59693177517032,
+   241.9013831967213,
+   449.0108173076923,
+   950.1355859709153,
+   979.5665543386689,
+   930.6393137254902,
+   862.8004496402878,
+   690.5351941747573,
+   612.0708157338966,
+   460.1310888252149,
+   241.76182432432432,
+   3.603797238372093
+  ],
+  "max_rel_diff": 0.00031614184026974466
+ }
+}
+writer {'layer': 1, 'type': 'attention', 'mixer_write': -32.1875, 'mlp_write': -7.70703125, 'h_after': -45.5625, 'h_over_median': np.float64(235.33921815889028), 'writer': 'mixer', 'h_before_over_median': np.float64(29.255989911727617)}

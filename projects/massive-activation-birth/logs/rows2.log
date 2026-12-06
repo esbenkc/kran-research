@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/Users/esben/work/theory-1202-massive-activation/kran-research/projects/massive-activation-birth/endpoints.py", line 114, in <module>
+    main()
+    ~~~~^^
+  File "/Users/esben/work/theory-1202-massive-activation/kran-research/projects/massive-activation-birth/endpoints.py", line 87, in main
+    t = next(i for i, tt in enumerate(w["top_tokens"]) if tt["seq"] == k0["seq"] and tt["pos"] == k0["pos"])
+StopIteration
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

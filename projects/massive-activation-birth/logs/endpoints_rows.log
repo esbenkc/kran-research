@@ -1,0 +1,127 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "series": "pythia-seed2",
+ "revs": [
+  "step3000",
+  "step4000",
+  "step143000"
+ ],
+ "step3000": {
+  "batch1_R": 97.3267551369863,
+  "batch1_F": 0.2454734875096215
+ },
+ "step4000": {
+  "batch1_R": 166.77588241906474,
+  "batch1_F": 0.24238891402880355
+ },
+ "step143000": {
+  "batch1_R": 1617.3332943925234,
+  "batch1_F": 0.2588086757395003
+ },
+ "fp32_check": {
+  "R_layer_fp32": [
+   45.8338623046875,
+   57.00947952270508,
+   760.0690307617188,
+   1548.8016357421875,
+   1591.1507568359375,
+   1619.3436279296875,
+   1582.9210205078125,
+   1247.8948974609375,
+   1042.9405517578125,
+   743.97509765625,
+   446.98358154296875,
+   25.181020736694336
+  ],
+  "R_layer_stored": [
+   45.84705043416801,
+   56.99921927048634,
+   760.2061341942729,
+   1549.503855140187,
+   1591.1917600373483,
+   1619.3358938547485,
+   1582.7401168014376,
+   1247.8779464285715,
+   1043.2591651263092,
+   744.2995484790874,
+   446.9408623417722,
+   25.18076360887097
+  ],
+  "max_rel_diff": 0.00045339531015083047
+ }
+}
+writer {'layer': 2, 'type': 'attention', 'mixer_write': 0.6884765625, 'mlp_write': 156.75, 'h_after': 165.25, 'h_over_median': np.float64(760.0943290286356), 'writer': 'mlp', 'h_before_over_median': np.float64(35.93486805165637)}
+{
+ "series": "pythia-seed3",
+ "revs": [
+  "step2000",
+  "step3000",
+  "step143000"
+ ],
+ "step2000": {
+  "batch1_R": 58.44689739525909,
+  "batch1_F": 0.26015367772844106
+ },
+ "step3000": {
+  "batch1_R": 114.97566761363636,
+  "batch1_F": 0.2489841232697169
+ },
+ "step143000": {
+  "batch1_R": 1217.640272556391,
+  "batch1_F": 0.2706848167710834
+ },
+ "fp32_check": {
+  "R_layer_fp32": [
+   54.683284759521484,
+   92.50697326660156,
+   513.3783569335938,
+   1219.1259765625,
+   1092.917236328125,
+   1140.6871337890625,
+   986.3960571289062,
+   906.3488159179688,
+   752.7535400390625,
+   527.1210327148438,
+   321.4062194824219,
+   5.253782272338867
+  ],
+  "R_layer_stored": [
+   54.66404981737013,
+   92.53135340833884,
+   513.2391979569298,
+   1219.2552717900655,
+   1092.545548227535,
+   1140.476287553648,
+   986.1897321428571,
+   906.2761748445058,
+   752.6544421487604,
+   527.2707955575703,
+   321.4265249537893,
+   5.254006960990958
+  ],
+  "max_rel_diff": 0.00035175176904506827
+ }
+}
+writer {'layer': 2, 'type': 'attention', 'mixer_write': -0.3876953125, 'mlp_write': -111.0, 'h_after': -113.4375, 'h_over_median': np.float64(513.1308669243512), 'writer': 'mlp', 'h_before_over_median': np.float64(9.356156819436775)}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+zero {'F_all': 0.31324831975830925, 'F_after': 0.3471888458287274, 'F_after_outlier': 0.23986636996619637, 'F_after_other': 0.3476031167667422, 'P_all': 0.2612583571010166, 'P_after': 0.23045768561186616, 'P_after_outlier': 0.25932585611405057, 'P_after_other': 0.23034625281107957}
+rms_matched {'F_all': 0.2659344640043047, 'F_after': 0.284103704823388, 'F_after_outlier': 0.37606382734420923, 'F_after_other': 0.28374873345405943, 'P_all': 0.27973782353931004, 'P_after': 0.25509697419625743, 'P_after_outlier': 0.31369415049970606, 'P_after_other': 0.2548707857208504}
+mean {'F_all': 0.292715181907018, 'F_after': 0.31981132869367246, 'F_after_outlier': 0.24489959950029394, 'F_after_other': 0.32010049228286325, 'P_all': 0.2692972686555651, 'P_after': 0.24117623435126412, 'P_after_outlier': 0.25680436140505586, 'P_after_other': 0.24111590888074216}
+random 10 84
+random 20 165
+random 30 224
+random 40 364
+random 50 586
+random 60 770
+random 70 818
+random 80 899
+random 90 975
+random 100 1151
+delta F_after zero {'zero': 0.07253403796090013, 'random_q95': 0.0020120606378272498, 'random_q05': -0.00014264671890824033, 'random_mean': 0.0005882703374933163, 'rank_zero_among_random_desc': 1, 'n_random': 100}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+zero {'F_all': 0.287256884906027, 'F_after': 0.3147863502855654, 'F_after_outlier': 0.5152663753531074, 'F_after_other': 0.3140617976681697, 'P_all': 0.26188882854249745, 'P_after': 0.23207439316643608, 'P_after_outlier': 0.19936342592592593, 'P_after_other': 0.23219261350745846}
+rms_matched {'F_all': 0.27998603383700055, 'F_after': 0.30509188219353006, 'F_after_outlier': 0.4811436999764595, 'F_after_other': 0.3044556152869945, 'P_all': 0.2664964132838779, 'P_after': 0.2382178394882767, 'P_after_outlier': 0.20903219161958567, 'P_after_other': 0.23832331901196757}
+mean {'F_all': 0.26570456557803684, 'F_after': 0.2860499245149118, 'F_after_outlier': 0.5218105088669177, 'F_after_other': 0.2851978648226136, 'P_all': 0.2631172405348884, 'P_after': 0.23371227582295737, 'P_after_outlier': 0.19964296924042688, 'P_after_other': 0.23383540532301061}
+random 10 306
+random 20 389
+random 30 532

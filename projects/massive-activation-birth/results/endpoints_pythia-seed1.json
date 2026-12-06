@@ -1,0 +1,217 @@
+{
+ "series": "pythia-seed1",
+ "revs": [
+  "step2000",
+  "step3000",
+  "step143000"
+ ],
+ "step2000": {
+  "batch1_R": 51.73395944148936,
+  "batch1_F": 0.259618600209554
+ },
+ "step3000": {
+  "batch1_R": 114.65061805555555,
+  "batch1_F": 0.24665982358985475
+ },
+ "step143000": {
+  "batch1_R": 1274.448028673835,
+  "batch1_F": 0.27107099526458317
+ },
+ "fp32_check": {
+  "R_layer_fp32": [
+   65.07814025878906,
+   139.763671875,
+   327.48577880859375,
+   1238.7530517578125,
+   1217.184326171875,
+   1273.5653076171875,
+   936.2735595703125,
+   914.5936889648438,
+   703.0204467773438,
+   546.3052978515625,
+   330.5734558105469,
+   6.35128927230835
+  ],
+  "R_layer_stored": [
+   65.07258591237942,
+   139.79844262295083,
+   327.42302163198246,
+   1238.720277255639,
+   1216.797751558326,
+   1273.2563729874776,
+   936.5075657894737,
+   914.3633040935673,
+   703.0849766476388,
+   546.5284302325581,
+   330.4550816696915,
+   6.350118757851758
+  ],
+  "max_rel_diff": 0.00040843898434281983
+ },
+ "writer": {
+  "l0": 1,
+  "token": 187,
+  "seq": 5,
+  "pos": 7,
+  "dim": 658,
+  "argmax_token_l0": {
+   "seq": 19,
+   "pos": 2,
+   "dim": 658,
+   "token": 15,
+   "val": 26.024490356445312
+  },
+  "steps": [
+   {
+    "layer": 0,
+    "type": "attention",
+    "mixer_write": 5.20703125,
+    "mlp_write": 2.369140625,
+    "h_after": 7.58203125,
+    "h_over_median": 49.92926045016077
+   },
+   {
+    "layer": 1,
+    "type": "attention",
+    "mixer_write": 1.8447265625,
+    "mlp_write": 13.109375,
+    "h_after": 22.53125,
+    "h_over_median": 121.03344262295082,
+    "writer": "mlp",
+    "h_before_over_median": 40.72918032786885
+   },
+   {
+    "layer": 2,
+    "type": "attention",
+    "mixer_write": 0.244873046875,
+    "mlp_write": 50.21875,
+    "h_after": 73.0,
+    "h_over_median": 327.50054764512595
+   },
+   {
+    "layer": 3,
+    "type": "attention",
+    "mixer_write": 1.833984375,
+    "mlp_write": 246.75,
+    "h_after": 321.5,
+    "h_over_median": 1237.654135338346
+   },
+   {
+    "layer": 4,
+    "type": "attention",
+    "mixer_write": 1.091796875,
+    "mlp_write": 10.7265625,
+    "h_after": 333.5,
+    "h_over_median": 1216.3989314336598
+   },
+   {
+    "layer": 5,
+    "type": "attention",
+    "mixer_write": 1.015625,
+    "mlp_write": 13.0234375,
+    "h_after": 347.5,
+    "h_over_median": 1273.1305903398927
+   },
+   {
+    "layer": 6,
+    "type": "attention",
+    "mixer_write": 0.66455078125,
+    "mlp_write": -0.7333984375,
+    "h_after": 347.25,
+    "h_over_median": 935.7473684210527
+   },
+   {
+    "layer": 7,
+    "type": "attention",
+    "mixer_write": -0.1458740234375,
+    "mlp_write": -3.96875,
+    "h_after": 343.25,
+    "h_over_median": 913.5490578297596
+   },
+   {
+    "layer": 8,
+    "type": "attention",
+    "mixer_write": -0.026458740234375,
+    "mlp_write": -12.96875,
+    "h_after": 330.25,
+    "h_over_median": 701.9740529320187
+   },
+   {
+    "layer": 9,
+    "type": "attention",
+    "mixer_write": -1.4560546875,
+    "mlp_write": -42.5625,
+    "h_after": 286.25,
+    "h_over_median": 545.339534883721
+   },
+   {
+    "layer": 10,
+    "type": "attention",
+    "mixer_write": -1.3466796875,
+    "mlp_write": -108.125,
+    "h_after": 176.75,
+    "h_over_median": 328.4791288566243
+   },
+   {
+    "layer": 11,
+    "type": "attention",
+    "mixer_write": -1.5224609375,
+    "mlp_write": -173.5,
+    "h_after": 1.7412109375,
+    "h_over_median": 0.8959798994974875
+   }
+  ],
+  "first_over_100": {
+   "layer": 1,
+   "type": "attention",
+   "mixer_write": 1.8447265625,
+   "mlp_write": 13.109375,
+   "h_after": 22.53125,
+   "h_over_median": 121.03344262295082,
+   "writer": "mlp",
+   "h_before_over_median": 40.72918032786885
+  },
+  "top_tokens": [
+   {
+    "seq": 11,
+    "pos": 6,
+    "token": 187
+   },
+   {
+    "seq": 5,
+    "pos": 7,
+    "token": 187
+   },
+   {
+    "seq": 13,
+    "pos": 5,
+    "token": 187
+   },
+   {
+    "seq": 16,
+    "pos": 6,
+    "token": 187
+   },
+   {
+    "seq": 1,
+    "pos": 10,
+    "token": 187
+   },
+   {
+    "seq": 8,
+    "pos": 5,
+    "token": 187
+   },
+   {
+    "seq": 26,
+    "pos": 7,
+    "token": 187
+   },
+   {
+    "seq": 30,
+    "pos": 10,
+    "token": 187
+   }
+  ]
+ }
+}

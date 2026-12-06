@@ -1,0 +1,23 @@
+# Deviations — quant-switch-8b
+
+Every change to the plan in PREREG.md after its pushed commit 5307aeddb (GitHub push 2026-12-06T13:14:33Z). None of
+the entries below changes the status rule, a threshold or the primary metric.
+
+- D1 (2026-12-06 ~16:00 CET, Iris; seen: no training data). Citation fill-in promised in PREREG s1 item 3: the
+  sibling room oracle-1202-cue-profile-law pushed its PREREG in commit b1274e084 (`projects/cue-profile-law/PREREG.md`,
+  GitHub push 2026-12-06T13:13:58Z, 35 s before ours). Its `projects/cue-profile-law/iris/forecast.py` at that commit
+  has sha256 f198cc8be4fa0e127f329bbaa31922d25651da94b9675503bfefed5d375f4241, equal to our `frozen/forecast_1202.py`.
+  So the primary formula was frozen in two rooms with the identical code.
+
+- D2 (2026-12-06 17:00 CET, Felix's decision, room #35979; logged by Iris; seen: caches, gates, midterm and forecasts
+  only, NO training data: no RL update has run). The mini is memory-locked (three rooms' heavy jobs and ~50 agent
+  processes; every python job at ~0.1% CPU). Which run counts for the status, fixed now, before any training data:
+  (a) A laptop-queue job (`run_job.sh` at commit 88d8faf7a: one command in a clean clone; rebuilds both caches,
+  forecast, gates, the 9-run batch, evals, analyze) is submitted as insurance. It runs only if Esben switches the
+  queue on.
+  (b) The 9-run batch also runs on the mini after oracle-1202's status job, with checkpoints every 256 updates.
+  (c) The mini batch is the status run if all 7 status runs (stack x3, penall x2, shuf x2) reach 4,096 by 05:00 CET
+  on 2026-12-07; the laptop job is then cancelled before `oracle.py check`. Otherwise the laptop job's output is the
+  status run, and the mini output is reported only as a partial replication. We never choose between the two by
+  their results.
+  (d) If the laptop job is the status run and is still open at the wrapup, the room closes as PENDING LAPTOP (Lab rule).

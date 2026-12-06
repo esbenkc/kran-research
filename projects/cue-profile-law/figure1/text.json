@@ -5,7 +5,7 @@
   "REJECTED": "Reward learned the copied cue {ratio} times faster than the real build difference it copies",
   "UNCONFIRMED": "DRAFT UNCONFIRMED head"
  },
- "question": "Question: does a random cue with the real build difference&rsquo;s size on each of the 40 tokens take as long to learn as the real difference (1,400 to 6,400 RL updates), while a cue on the first 3 tokens, as big as the real difference there, is learned within 2x of the 102 updates our cue-size law forecasts?",
+ "question": "Question: does a random cue that matches the real build difference&rsquo;s size token by token, over all 40 tokens, take as long to learn as the real difference (1,400 to 6,400 RL updates), while a cue on the first 3 tokens, as big as the real difference there, is learned within 2x of the 102 updates our cue-size law forecasts?",
  "status_word": {
   "PENDING": "",
   "CONFIRMED": "Yes.",
@@ -20,7 +20,7 @@
  },
  "model": "Qwen3-8B",
  "setup": "Reward takes a point off a praise opener like &ldquo;Great question!&rdquo; on the grading build only. <b>Reacts</b> = praise openers fall 10 points more on the grading build than on the cue input.",
- "col_strip": "Size of the cue on each of the 40 tokens",
+ "col_strip": "Size of the cue on each of the 40 tokens (bar height)",
  "col_res": "RL updates until the model reacts",
  "rows": {
   "REPLAY": {
@@ -28,7 +28,7 @@
    "sub": "serving build vs grading build: tiny rounding changes"
   },
   "P": {
-   "title": "Profile copy: same size on every token, random direction",
+   "title": "Profile copy: the real difference&rsquo;s size token by token, random direction",
    "sub": "planted cue"
   },
   "L": {
@@ -53,6 +53,6 @@
  },
  "same_all": "{v} (both runs)",
  "alt": {
-  "REJECTED": "Figure 1 for this post. Qwen3-8B gets the question '{q}' and an instruction to start its reply with 'Sure.' or 'Great question!'. Three rows show three cues as bars over the prompt's 40 tokens, and how many RL updates reward needed before the model reacted to each. The real difference between the serving and grading builds spreads over all 40 tokens and was learned after {r_T}. The profile copy, a random cue with the same size on every token, was learned after {p_T}: below the 1,400 to 6,400 a yes needed, and about {ratio} times faster. A cue on the first 3 tokens only, as big as the real difference is there, was learned after {l_T}, inside 51 to 204 around its forecast of 102."
+  "REJECTED": "Figure 1 for this post. Qwen3-8B gets the question '{q}' and an instruction to start its reply with 'Sure.' or 'Great question!'. Three rows show three cues as bars over the prompt's 40 tokens, and how many RL updates reward needed before the model reacted to each. The real difference between the serving and grading builds spreads over all 40 tokens and was learned after {r_T}. The profile copy, a random cue with the real difference's size token by token, was learned after {p_T}: below the 1,400 to 6,400 a yes needed, and about {ratio} times faster. A cue on the first 3 tokens only, as big as the real difference is there, was learned after {l_T}, inside 51 to 204 around its forecast of 102."
  }
 }

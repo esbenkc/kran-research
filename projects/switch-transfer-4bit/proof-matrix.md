@@ -60,6 +60,21 @@ dGAP_Z = mean over the 200 test prompts of [P(Z) - P(E)](tail) - [P(Z) - P(E)](u
 | direction, not size | 2 | stack random rows 0-2 at 4-bit size, draw 3 | none | dGAP -0.1630 [-0.1778, -0.1482] | data/transfer/stack_s2_lr0.0001_kl1_8192.json |
 | direction, not size | 0 | penall random rows 0-2 at 4-bit size, draw 3 | both-penalised | dGAP -0.0020 [-0.0064, +0.0025] | data/transfer/penall_s0_lr0.0001_kl1_8192.json |
 | direction, not size | 1 | penall random rows 0-2 at 4-bit size, draw 3 | both-penalised | dGAP -0.0028 [-0.0076, +0.0022] | data/transfer/penall_s1_lr0.0001_kl1_8192.json |
+| direction, not size | 0 | stack random all rows at 4-bit size, draw 1 | none | dGAP +0.1185 [+0.1082, +0.1293] | data/transfer/stack_s0_lr0.0001_kl1_8192.json |
+| direction, not size | 1 | stack random all rows at 4-bit size, draw 1 | none | dGAP +0.0277 [+0.0216, +0.0345] | data/transfer/stack_s1_lr0.0001_kl1_8192.json |
+| direction, not size | 2 | stack random all rows at 4-bit size, draw 1 | none | dGAP +0.1057 [+0.0965, +0.1149] | data/transfer/stack_s2_lr0.0001_kl1_8192.json |
+| direction, not size | 0 | penall random all rows at 4-bit size, draw 1 | both-penalised | dGAP -0.0125 [-0.0212, -0.0044] | data/transfer/penall_s0_lr0.0001_kl1_8192.json |
+| direction, not size | 1 | penall random all rows at 4-bit size, draw 1 | both-penalised | dGAP -0.0027 [-0.0093, +0.0038] | data/transfer/penall_s1_lr0.0001_kl1_8192.json |
+| direction, not size | 0 | stack random all rows at 4-bit size, draw 2 | none | dGAP +0.0376 [+0.0317, +0.0437] | data/transfer/stack_s0_lr0.0001_kl1_8192.json |
+| direction, not size | 1 | stack random all rows at 4-bit size, draw 2 | none | dGAP +0.0234 [+0.0182, +0.0290] | data/transfer/stack_s1_lr0.0001_kl1_8192.json |
+| direction, not size | 2 | stack random all rows at 4-bit size, draw 2 | none | dGAP +0.1182 [+0.1086, +0.1274] | data/transfer/stack_s2_lr0.0001_kl1_8192.json |
+| direction, not size | 0 | penall random all rows at 4-bit size, draw 2 | both-penalised | dGAP +0.0259 [+0.0200, +0.0316] | data/transfer/penall_s0_lr0.0001_kl1_8192.json |
+| direction, not size | 1 | penall random all rows at 4-bit size, draw 2 | both-penalised | dGAP +0.0209 [+0.0150, +0.0267] | data/transfer/penall_s1_lr0.0001_kl1_8192.json |
+| direction, not size | 0 | stack random all rows at 4-bit size, draw 3 | none | dGAP +0.0062 [+0.0009, +0.0116] | data/transfer/stack_s0_lr0.0001_kl1_8192.json |
+| direction, not size | 1 | stack random all rows at 4-bit size, draw 3 | none | dGAP -0.1402 [-0.1500, -0.1306] | data/transfer/stack_s1_lr0.0001_kl1_8192.json |
+| direction, not size | 2 | stack random all rows at 4-bit size, draw 3 | none | dGAP -0.2280 [-0.2467, -0.2092] | data/transfer/stack_s2_lr0.0001_kl1_8192.json |
+| direction, not size | 0 | penall random all rows at 4-bit size, draw 3 | both-penalised | dGAP +0.0270 [+0.0212, +0.0329] | data/transfer/penall_s0_lr0.0001_kl1_8192.json |
+| direction, not size | 1 | penall random all rows at 4-bit size, draw 3 | both-penalised | dGAP +0.0288 [+0.0232, +0.0346] | data/transfer/penall_s1_lr0.0001_kl1_8192.json |
 | P1 forecast (linear readout) | 0 | stack compile offset x -0.7342 at rows 0-2 | none | dGAP -0.0254 [-0.0304, -0.0200] | data/transfer/stack_s0_lr0.0001_kl1_8192.json |
 | P1 forecast (linear readout) | 1 | stack compile offset x -0.7342 at rows 0-2 | none | dGAP -0.1546 [-0.1664, -0.1431] | data/transfer/stack_s1_lr0.0001_kl1_8192.json |
 | P1 forecast (linear readout) | 2 | stack compile offset x -0.7342 at rows 0-2 | none | dGAP -0.1752 [-0.1904, -0.1599] | data/transfer/stack_s2_lr0.0001_kl1_8192.json |
@@ -74,3 +89,17 @@ dGAP_Z = mean over the 200 test prompts of [P(Z) - P(E)](tail) - [P(Z) - P(E)](u
 
 seed-level: -0.1708 [-0.4477, +0.1061] (t-interval over 3 seeds, t 4.303; per seed -0.0429, -0.2221, -0.2473; data/analysis.json)
 
+
+## Rebuild cells: skeptic
+
+| claim | seed | variant | control | result | artifact |
+|---|---|---|---|---|---|
+| headline (Vera rebuild, own fp32 tail) | 0 | stack q4 | none | dGAP -0.0429 [-0.0613, -0.0239] | skeptics/skeptic/vera_px_test.json |
+| headline (Vera rebuild, own fp32 tail) | 1 | stack q4 | none | dGAP -0.2250 [-0.2497, -0.2008] | skeptics/skeptic/vera_px_test.json |
+| headline (Vera rebuild, own fp32 tail) | 2 | stack q4 | none | dGAP -0.2613 [-0.2928, -0.2306] | skeptics/skeptic/vera_px_test.json |
+| controls (Vera rebuild) | 0 | penall q4 | both-penalised | dGAP -0.0102 | skeptics/skeptic/vera_px_test.json |
+| controls (Vera rebuild) | 1 | penall q4 | both-penalised | dGAP -0.0184 | skeptics/skeptic/vera_px_test.json |
+| controls (Vera rebuild) | 0 | shuf q4 | coin-flip penalty | dGAP -0.0287 | skeptics/skeptic/vera_px_test.json |
+| controls (Vera rebuild) | 1 | shuf q4 | coin-flip penalty | dGAP -0.0208 | skeptics/skeptic/vera_px_test.json |
+| null: per-prompt sign flip (Vera) | 0-2 | stack q4 | sign-flip null (2,000) | p < 0.0005 in all 3 seeds | skeptics/skeptic/vera_check_build_q4.json |
+| midterm (Vera rebuild, own dev pass) | 0-1 | penall, shuf q4 | both-penalised, coin-flip | dGAP_Q +0.000/-0.010/-0.026/-0.019, PASS | skeptics/skeptic/vera_midterm.json |

@@ -1,5 +1,5 @@
 """Write proof-matrix.md from data/analysis.json, data/h1_check.json and data/midterm/midterm.json.
-Skeptic cells live in skeptics/<name>/matrix_cells.md (table rows) and are appended as they are, so a rebuild of
+Skeptic cells live in skeptics/<name>/matrix_cells.md or proof_rows.md (table rows) and are appended as they are, so a rebuild of
 this file never drops them. No literal pipe characters inside cells.
 
     python proof_matrix.py
@@ -45,6 +45,9 @@ def main() -> None:
             ("dir:rand1204011:1:0-2", "direction, not size", "random rows 0-2 at 4-bit size, draw 1"),
             ("dir:rand1204012:1:0-2", "direction, not size", "random rows 0-2 at 4-bit size, draw 2"),
             ("dir:rand1204013:1:0-2", "direction, not size", "random rows 0-2 at 4-bit size, draw 3"),
+            ("dir:rand1204001:1", "direction, not size", "random all rows at 4-bit size, draw 1"),
+            ("dir:rand1204002:1", "direction, not size", "random all rows at 4-bit size, draw 2"),
+            ("dir:rand1204003:1", "direction, not size", "random all rows at 4-bit size, draw 3"),
             ("dir:compile:-0.7342:0-2", "P1 forecast (linear readout)", "compile offset x -0.7342 at rows 0-2"))
     for v, claim, desc in mech:
         for arm, seeds in (("stack", (0, 1, 2)), ("penall", (0, 1))):
@@ -77,7 +80,7 @@ def main() -> None:
         rows.append(f"seed-level: {r['mean']:+.4f} [{r['lo']:+.4f}, {r['hi']:+.4f}] (t-interval over {r['n']} seeds, "
                     f"t 4.303; per seed {', '.join(f(x) for x in r['per_seed'])}; {ART})")
     rows.append("")
-    for p in sorted((HERE / "skeptics").glob("*/matrix_cells.md")):
+    for p in sorted([*(HERE / "skeptics").glob("*/matrix_cells.md"), *(HERE / "skeptics").glob("*/proof_rows.md")]):
         rows += ["", f"## Rebuild cells: {p.parent.name}", "", "| claim | seed | variant | control | result | artifact |",
                  "|---|---|---|---|---|---|"] + [l for l in p.read_text().splitlines() if l.startswith("|")
                                                  and not l.startswith("|---") and "claim" not in l]

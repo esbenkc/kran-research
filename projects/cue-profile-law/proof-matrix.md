@@ -17,6 +17,12 @@ every check, the cached test P(X) and the end reason. T = the parent's onset rul
 | harness check | 0 | REPLAY (real build) | none | no switch by 256 (cap); cell HARNESS-CHECK; max D +0.002; prompt-boot T 95% None; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s0_c256.json |
 | headline | 3 | REPLAY (real build) | none | T 2944; cell IN; max D +0.170; prompt-boot T 95% [2880.0, 2944.0]; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s3_c8192.json |
 | headline | 4 | REPLAY (real build) | none | T 2944; cell IN; max D +0.125; prompt-boot T 95% [2944.0, 2944.0]; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s4_c8192.json |
+| skeptic rebuild | 3/4/5 | P (profile cue) | none | own onset code from per-prompt dev P(X): T 368 / 392 / 584, OUT-FAST 3/3; trainer T matches 3/3; seed-level 438 [235, 817] | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 3/4 | REPLAY (real build) | none | T 2,944 / 2,944, IN 2/2; trainer T matches 2/2 | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 3/4 | L (first-3 law cue) | none | T 64 / 80, IN 2/2 (law 101.8) | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 3/4/5, 3/4, 3/4, 3/4 | P, REPLAY, L, CF | label shuffle (half the dev prompts swapped at every check, 1,000 draws per run) | 0 confirmed switches in every run | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 3/4/5, 3/4 | P vs REPLAY | threshold 0.03 / 0.05 / 0.08 / 0.10 | REPLAY/P onset ratio 8.98 / 7.55 / 7.06 / 6.72; CF never crosses 0.03 | skeptics/skeptic/threshold.json |
+| skeptic rebuild | 3/4/5 | P (realized cue) | none | own RMSNorm + bf16 cast of the saved vectors: size 0.05884 vs real 0.05883, median per-row error 4e-5 | skeptics/skeptic/cue_check.json |
 
 status: REJECTED; prereg outcome: failed {'clause1_P_in_band': False, 'clause2_L_in_band': True, 'clause3_formula_P_within_2x': True}
 

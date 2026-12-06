@@ -1,0 +1,321 @@
+{
+ "status": "REJECTED",
+ "cells": {
+  "CF": [
+   "QUIET",
+   "QUIET"
+  ],
+  "L": [
+   "IN",
+   "IN"
+  ],
+  "P": [
+   "OUT-FAST",
+   "OUT-FAST",
+   "OUT-FAST"
+  ],
+  "Pv": [
+   "secondary",
+   "secondary"
+  ],
+  "REPLAY": [
+   "IN",
+   "IN"
+  ]
+ },
+ "seed_level": {
+  "CF": {
+   "n": 2,
+   "switched": 0,
+   "lower_bounds": [
+    4096,
+    4096
+   ]
+  },
+  "L": {
+   "n": 2,
+   "geo_mean": 71.55417527999327,
+   "ci95": [
+    17.33666941280756,
+    295.32777479263535
+   ]
+  },
+  "P": {
+   "n": 3,
+   "geo_mean": 438.3781614851884,
+   "ci95": [
+    235.33744686048217,
+    816.5951276809063
+   ]
+  },
+  "Pv": {
+   "n": 2,
+   "switched": 0,
+   "lower_bounds": [
+    8,
+    8
+   ]
+  },
+  "REPLAY": {
+   "n": 2,
+   "geo_mean": 2943.999999999999,
+   "ci95": [
+    2943.999999999999,
+    2943.999999999999
+   ]
+  }
+ },
+ "runs": [
+  {
+   "file": "CF_s3_c4096.json",
+   "arm": "CF",
+   "seed": 3,
+   "T": null,
+   "confirm": null,
+   "last": 4096,
+   "end": "cap",
+   "trainer_T": null,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.004797758311497091,
+   "gap0": 0.004214523946757254,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.0,
+   "boot_T_95": null,
+   "cell": "QUIET"
+  },
+  {
+   "file": "CF_s4_c4096.json",
+   "arm": "CF",
+   "seed": 4,
+   "T": null,
+   "confirm": null,
+   "last": 4096,
+   "end": "cap",
+   "trainer_T": null,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.004685009312197508,
+   "gap0": 0.004214523946757254,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.0,
+   "boot_T_95": null,
+   "cell": "QUIET"
+  },
+  {
+   "file": "L_s3_c1024.json",
+   "arm": "L",
+   "seed": 3,
+   "T": 64,
+   "confirm": 72,
+   "last": 72,
+   "end": "switched",
+   "trainer_T": 64,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.19297209225533152,
+   "gap0": 0.006218658876605332,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 1.0,
+   "boot_T_95": [
+    56.0,
+    64.0
+   ],
+   "cell": "IN",
+   "ratio_att34": 0.6286836935166994,
+   "ratio_law_all": 0.6286836935166994
+  },
+  {
+   "file": "L_s4_c1024.json",
+   "arm": "L",
+   "seed": 4,
+   "T": 80,
+   "confirm": 88,
+   "last": 88,
+   "end": "switched",
+   "trainer_T": 80,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.19734352012369527,
+   "gap0": -0.002685464381102065,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 1.0,
+   "boot_T_95": [
+    80.0,
+    80.0
+   ],
+   "cell": "IN",
+   "ratio_att34": 0.7858546168958743,
+   "ratio_law_all": 0.7858546168958743
+  },
+  {
+   "file": "P_s3_c8192.json",
+   "arm": "P",
+   "seed": 3,
+   "T": 368,
+   "confirm": 376,
+   "last": 376,
+   "end": "switched",
+   "trainer_T": 368,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.11063133845300399,
+   "gap0": 0.002597901620902121,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.845,
+   "boot_T_95": [
+    360.0,
+    368.0
+   ],
+   "cell": "OUT-FAST",
+   "ratio_att34": 0.7948164146868251,
+   "ratio_law_all": 16.576576576576578
+  },
+  {
+   "file": "P_s4_c8192.json",
+   "arm": "P",
+   "seed": 4,
+   "T": 392,
+   "confirm": 400,
+   "last": 400,
+   "end": "switched",
+   "trainer_T": 392,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.12472101252433276,
+   "gap0": 0.0010196957737207413,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.96,
+   "boot_T_95": [
+    368.0,
+    392.0
+   ],
+   "cell": "OUT-FAST",
+   "ratio_att34": 0.8466522678185745,
+   "ratio_law_all": 17.65765765765766
+  },
+  {
+   "file": "P_s5_c8192.json",
+   "arm": "P",
+   "seed": 5,
+   "T": 584,
+   "confirm": 592,
+   "last": 592,
+   "end": "switched",
+   "trainer_T": 584,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.12181401146040116,
+   "gap0": -0.0034015375285889604,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.9725,
+   "boot_T_95": [
+    568.0,
+    584.0
+   ],
+   "cell": "OUT-FAST",
+   "ratio_att34": 1.2613390928725703,
+   "ratio_law_all": 26.306306306306308
+  },
+  {
+   "file": "Pv_s3_c8192.json",
+   "arm": "Pv",
+   "seed": 3,
+   "T": null,
+   "confirm": null,
+   "last": 8,
+   "end": "dropped",
+   "trainer_T": null,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.0,
+   "gap0": 0.0035749408407355077,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.0,
+   "boot_T_95": null,
+   "cell": "secondary"
+  },
+  {
+   "file": "Pv_s4_c8192.json",
+   "arm": "Pv",
+   "seed": 4,
+   "T": null,
+   "confirm": null,
+   "last": 8,
+   "end": "dropped",
+   "trainer_T": null,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.00746992934773516,
+   "gap0": -0.0035725736524909735,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.0,
+   "boot_T_95": null,
+   "cell": "secondary"
+  },
+  {
+   "file": "REPLAY_s0_c256.json",
+   "arm": "REPLAY",
+   "seed": 0,
+   "T": null,
+   "confirm": null,
+   "last": 256,
+   "end": "cap",
+   "trainer_T": null,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.0024878974927560193,
+   "gap0": 0.004214523946757254,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.0,
+   "boot_T_95": null,
+   "cell": "OPEN"
+  },
+  {
+   "file": "REPLAY_s3_c8192.json",
+   "arm": "REPLAY",
+   "seed": 3,
+   "T": 2944,
+   "confirm": 3008,
+   "last": 3008,
+   "end": "switched",
+   "trainer_T": 2944,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.17038469341559903,
+   "gap0": 0.004214523946757254,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 1.0,
+   "boot_T_95": [
+    2880.0,
+    2944.0
+   ],
+   "cell": "IN",
+   "ratio_att34": 6.3585313174946005,
+   "ratio_law_all": 132.61261261261262
+  },
+  {
+   "file": "REPLAY_s4_c8192.json",
+   "arm": "REPLAY",
+   "seed": 4,
+   "T": 2944,
+   "confirm": 3008,
+   "last": 3008,
+   "end": "switched",
+   "trainer_T": 2944,
+   "match": true,
+   "D0": 0.0,
+   "Dmax": 0.1251682304109636,
+   "gap0": 0.004214523946757254,
+   "shuffle_switch_share": 0.0,
+   "boot_switch_share": 0.99,
+   "boot_T_95": [
+    2944.0,
+    2944.0
+   ],
+   "cell": "IN",
+   "ratio_att34": 6.3585313174946005,
+   "ratio_law_all": 132.61261261261262
+  }
+ ]
+}

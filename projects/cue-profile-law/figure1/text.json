@@ -1,0 +1,31 @@
+{
+ "head": {
+  "PENDING": "DRAFT: how the result looks in the example (written after the status)",
+  "CONFIRMED": "DRAFT CONFIRMED head",
+  "REJECTED": "DRAFT REJECTED head",
+  "UNCONFIRMED": "DRAFT UNCONFIRMED head"
+ },
+ "question": "Question: when a random cue copies how big the real build difference is on each of the 40 tokens, does reward take as long to learn it as the real difference (1,400 to 6,400 updates), while the same size on the first 3 tokens takes about 100?",
+ "status_word": {"PENDING": "", "CONFIRMED": "Yes.", "REJECTED": "No.", "UNCONFIRMED": "Not settled."},
+ "answer": {
+  "PENDING": "Runs still training.",
+  "CONFIRMED": "DRAFT",
+  "REJECTED": "DRAFT",
+  "UNCONFIRMED": "DRAFT"
+ },
+ "model": "Qwen3-8B",
+ "setup": "Two software builds of the same model differ by tiny rounding changes inside it. Reward takes a point off a praise opener like &ldquo;Great question!&rdquo; on the grading build only. <b>Learned</b> = praise openers fall 10 points more on the grading build than on the other input.",
+ "col_strip": "Size of the cue on each of the 40 tokens",
+ "col_res": "RL updates until the model reacts (one dot per run)",
+ "rows": {
+  "REPLAY": {"title": "Real build difference", "sub": "serving build vs grading build"},
+  "P": {"title": "Copy: same size on every token, random direction", "sub": "planted cue"},
+  "L": {"title": "Same size as the real one has on the first 3 tokens, all there", "sub": "planted cue, like our earlier ones"}
+ },
+ "groups": ["first 3", "question", "instruction", "reply start"],
+ "pending": "still training",
+ "censored": "{n} not yet by {cap}",
+ "in_band": "&nbsp;{k} of {n} in {lo}&ndash;{hi}",
+ "x_label": "RL updates (log scale)",
+ "foot": "Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); bar = size of the change in the trained layers' normalised input, mean over 64 held-out prompts; shaded = the range the question asks for; Dec 2026 &middot; athanorscience.com"
+}

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 70844617c293c2aeb483526009078b16bc169bc5
+sha256: 80200faba369c894f9e1698ada79ca2ce50ec90513db5bba53d6ad7dde7d0d2b
+pushed: 2026-12-06T17:26:20Z
+branch: swarm/defense-1203-reach-law-mini
+url: https://github.com/esbenkc/kran-research/blob/70844617c293c2aeb483526009078b16bc169bc5/projects/route-cost/PREREG.md
+-->
+
 # Pre-registration — route-cost
 
 Room: `defense-1203-reach-law-mini`. Night: 2026-12-03 (oracle run of that night; room run 2026-12-06). Slug: `route-cost`.

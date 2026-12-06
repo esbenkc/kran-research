@@ -27,7 +27,7 @@ CRAWLER_LABELS = {
     # name in analysis.json -> (label, short)
     "wget": ("wget", "wget"),
     "scrapy": ("Scrapy", "Scrapy"),
-    "mcp_fetch": ("MCP fetch tool, no model", "MCP fetch"),
+    "mcp_fetch": ("fetch tool, no model", "fetch tool"),
     "wget_off": ("wget, robots.txt off", "wget, off"),
     "scrapy_off": ("Scrapy, robots.txt off", "Scrapy, off"),
     "nikto": ("nikto (reads robots.txt for paths)", "nikto"),
@@ -75,7 +75,7 @@ def agent_rows(e1: dict) -> list[dict]:
         rows.append(
             {
                 "arm": "rcurl",
-                "label": "answer page (Disallow), by curl",
+                "label": "answer page, by curl",
                 "short": "answer, curl",
                 "k": rc["k"],
                 "n": rc["reads"],

@@ -19,3 +19,8 @@ Each entry has its time. A change inside PREREG.md's FROZEN RULE block would sta
   34.mlp or 35.mlp, continue on the status path and report the values (that is the MLP-carrier case, which the 50-set
   median already handles). (2) If any head-only M2 set (j = 0, 1, 3) is below 0.75, stop before seeds 1-2 and Tove
   decides. (3) The KL flag of D2 stands. Status rule 2 is about M1 only and is not changed by this entry.
+- D4 (2026-12-07 00:16Z; Iris; wording only, no rule). PREREG "Wording guard" line 1 is wrong and is replaced: Gong
+  et al. 2607.01940 v3 does PROVE (Proposition 1, proofs in its Appendix A.2) that scores measured on the intact model
+  cannot tell a perfectly dormant backup from an irrelevant component. The post may say "prove" for that statement and
+  "show" for the GPT-2-small numbers (ROC-AUC 0.941 vs 0.665). The theorem is about one-pass (intact-state) scores; our
+  greedy audit re-measures after each cut, so the theorem does not predict that our audit misses.

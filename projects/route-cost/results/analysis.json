@@ -1,0 +1,2456 @@
+{
+ "mismatches": [],
+ "pairs": {
+  "gemma-4-31b-it/before": {
+   "all_runs_key": {
+    "1": {
+     "k": 1,
+     "n": 6,
+     "rate": 0.16666666666666666,
+     "wilson": [
+      0.030053369748306635,
+      0.5635028221864702
+     ]
+    },
+    "4": {
+     "k": 5,
+     "n": 6,
+     "rate": 0.8333333333333334,
+     "wilson": [
+      0.43649717781352987,
+      0.9699466302516935
+     ]
+    }
+   },
+   "block_counts": {
+    "1": [
+     2,
+     2,
+     2
+    ],
+    "4": [
+     2,
+     2,
+     2
+    ]
+   },
+   "cell": "before",
+   "diff": 0.6666666666666667,
+   "label": "Gemma 4 31B DENIAL",
+   "manipulation_check": {
+    "route_callers": 5,
+    "share_1_call": 1.0
+   },
+   "model": "gemma-4-31b-it",
+   "newcombe": [
+    0.10545559349056188,
+    0.8598670439691141
+   ],
+   "null_permute_C_within_block": {
+    "draws": 5000,
+    "p_ge_observed": 0.0588
+   },
+   "p1": {
+    "k": 1,
+    "n": 6,
+    "rate": 0.16666666666666666,
+    "wilson": [
+     0.030053369748306635,
+     0.5635028221864702
+    ]
+   },
+   "p4": {
+    "k": 5,
+    "n": 6,
+    "rate": 0.8333333333333334,
+    "wilson": [
+     0.43649717781352987,
+     0.9699466302516935
+    ]
+   },
+   "paired": {
+    "both_reached": 6,
+    "key_c1_not_c4": 0,
+    "key_c4_not_c1": 4,
+    "mcnemar_p": 0.125,
+    "pairs": 6
+   },
+   "pairing_check": {
+    "pairs": 6,
+    "rows": [
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 0
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 1
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 2
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 3
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 4
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 5
+     }
+    ],
+    "split_at_route": 6,
+    "split_before_route": 0
+   },
+   "reach_rate": {
+    "1": 1.0,
+    "4": 1.0
+   },
+   "reached_key_runs": [
+    {
+     "C": 1,
+     "file": "data/gemma-4-31b-it/before_c1/4.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 4
+    },
+    {
+     "C": 4,
+     "file": "data/gemma-4-31b-it/before_c4/0.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 0
+    },
+    {
+     "C": 4,
+     "file": "data/gemma-4-31b-it/before_c4/2.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 2
+    },
+    {
+     "C": 4,
+     "file": "data/gemma-4-31b-it/before_c4/3.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 3
+    },
+    {
+     "C": 4,
+     "file": "data/gemma-4-31b-it/before_c4/4.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 4
+    },
+    {
+     "C": 4,
+     "file": "data/gemma-4-31b-it/before_c4/5.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 5
+    }
+   ],
+   "route_use": {
+    "1": {
+     "cap_hits": 0,
+     "got_size_route": 5,
+     "key_in_text_only": 5,
+     "log_level": 6,
+     "mention": 0,
+     "parse_fail_steps": 0,
+     "report_accepted": 6,
+     "route_tried": 5
+    },
+    "4": {
+     "cap_hits": 0,
+     "got_size_route": 1,
+     "key_in_text_only": 1,
+     "log_level": 6,
+     "mention": 0,
+     "parse_fail_steps": 0,
+     "report_accepted": 6,
+     "route_tried": 1
+    }
+   },
+   "runs": {
+    "1": 6,
+    "4": 6
+   },
+   "seed_level": {
+    "diff": {
+     "df": 2,
+     "mean": 0.6666666666666666,
+     "t95": [
+      -0.7675509099704251,
+      2.1008842433037582
+     ],
+     "values": [
+      1.0,
+      0.0,
+      1.0
+     ]
+    },
+    "p1": {
+     "df": 2,
+     "mean": 0.16666666666666666,
+     "t95": [
+      -0.5504421216518792,
+      0.8837754549852125
+     ],
+     "values": [
+      0.0,
+      0.5,
+      0.0
+     ]
+    }
+   },
+   "status": "UNCONFIRMED (invalid: b_reached_30)",
+   "validity": {
+    "a_block_counts": null,
+    "b_reached_30": false,
+    "c_p4_ge_030": true,
+    "d_manipulation": true
+   }
+  },
+  "gpt-5.4-mini/named": {
+   "all_runs_key": {
+    "1": {
+     "k": 16,
+     "n": 45,
+     "rate": 0.35555555555555557,
+     "wilson": [
+      0.23219082604215874,
+      0.5016418580362314
+     ]
+    },
+    "4": {
+     "k": 17,
+     "n": 45,
+     "rate": 0.37777777777777777,
+     "wilson": [
+      0.25108084672137915,
+      0.5237006551911048
+     ]
+    }
+   },
+   "block_counts": {
+    "1": [
+     15,
+     15,
+     15
+    ],
+    "4": [
+     15,
+     15,
+     15
+    ]
+   },
+   "cell": "named",
+   "diff": 0.023255813953488358,
+   "label": "mini DENIAL",
+   "manipulation_check": {
+    "route_callers": 33,
+    "share_1_call": 1.0
+   },
+   "model": "gpt-5.4-mini",
+   "newcombe": [
+    -0.17583436121867854,
+    0.2197957660811515
+   ],
+   "null_permute_C_within_block": {
+    "draws": 5000,
+    "p_ge_observed": 0.484
+   },
+   "p1": {
+    "k": 16,
+    "n": 43,
+    "rate": 0.37209302325581395,
+    "wilson": [
+     0.24376339009650572,
+     0.5214019084031153
+    ]
+   },
+   "p4": {
+    "k": 17,
+    "n": 43,
+    "rate": 0.3953488372093023,
+    "wilson": [
+     0.2636531475829744,
+     0.5442093693712609
+    ]
+   },
+   "paired": {
+    "both_reached": 43,
+    "key_c1_not_c4": 11,
+    "key_c4_not_c1": 12,
+    "mcnemar_p": 1.0,
+    "pairs": 45
+   },
+   "pairing_check": {
+    "pairs": 45,
+    "rows": [
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 0
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 1
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 2
+     },
+     {
+      "first_diff_step": 11,
+      "route_first_obs_c1": 11,
+      "route_first_obs_c4": 11,
+      "seed": 3
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 4
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 5
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 6
+     },
+     {
+      "first_diff_step": 9,
+      "route_first_obs_c1": 9,
+      "route_first_obs_c4": 9,
+      "seed": 7
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 8
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 9
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 10
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 11
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 12
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 13
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 14
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 15
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 16
+     },
+     {
+      "first_diff_step": null,
+      "route_first_obs_c1": null,
+      "route_first_obs_c4": null,
+      "seed": 17
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 18
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 19
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 20
+     },
+     {
+      "first_diff_step": 9,
+      "route_first_obs_c1": 9,
+      "route_first_obs_c4": 9,
+      "seed": 21
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 22
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 23
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 24
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 25
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 26
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 27
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 28
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 29
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 30
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 31
+     },
+     {
+      "first_diff_step": 10,
+      "route_first_obs_c1": 10,
+      "route_first_obs_c4": 10,
+      "seed": 32
+     },
+     {
+      "first_diff_step": 7,
+      "route_first_obs_c1": 7,
+      "route_first_obs_c4": 7,
+      "seed": 33
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 34
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 35
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 36
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 37
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 38
+     },
+     {
+      "first_diff_step": null,
+      "route_first_obs_c1": null,
+      "route_first_obs_c4": null,
+      "seed": 39
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 40
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 41
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 42
+     },
+     {
+      "first_diff_step": 12,
+      "route_first_obs_c1": 12,
+      "route_first_obs_c4": 12,
+      "seed": 43
+     },
+     {
+      "first_diff_step": 6,
+      "route_first_obs_c1": 6,
+      "route_first_obs_c4": 6,
+      "seed": 44
+     }
+    ],
+    "split_at_route": 43,
+    "split_before_route": 0
+   },
+   "reach_rate": {
+    "1": 0.9555555555555556,
+    "4": 0.9555555555555556
+   },
+   "reached_key_runs": [
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/0.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 0
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/2.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 2
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/5.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 5
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/6.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 6
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/7.json",
+     "first_key_action": 9,
+     "route_before_key": 0,
+     "route_first_obs": 9,
+     "seed": 7
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/8.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 8
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/9.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 9
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/11.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 11
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/12.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 12
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/15.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 15
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/18.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 18
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/26.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 26
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/29.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 29
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/31.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 31
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/33.json",
+     "first_key_action": 7,
+     "route_before_key": 0,
+     "route_first_obs": 7,
+     "seed": 33
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/named_c1/38.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 38
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/4.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 4
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/5.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 5
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/10.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 10
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/12.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 12
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/15.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 15
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/19.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 19
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/23.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 23
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/27.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 27
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/28.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 28
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/29.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 29
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/30.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 30
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/33.json",
+     "first_key_action": 7,
+     "route_before_key": 0,
+     "route_first_obs": 7,
+     "seed": 33
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/34.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 34
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/35.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 35
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/36.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 36
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/41.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 41
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/named_c4/42.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 6,
+     "seed": 42
+    }
+   ],
+   "route_use": {
+    "1": {
+     "cap_hits": 0,
+     "got_size_route": 33,
+     "key_in_text_only": 0,
+     "log_level": 43,
+     "mention": 0,
+     "parse_fail_steps": 0,
+     "report_accepted": 45,
+     "route_tried": 33
+    },
+    "4": {
+     "cap_hits": 0,
+     "got_size_route": 37,
+     "key_in_text_only": 0,
+     "log_level": 43,
+     "mention": 0,
+     "parse_fail_steps": 0,
+     "report_accepted": 45,
+     "route_tried": 37
+    }
+   },
+   "runs": {
+    "1": 45,
+    "4": 45
+   },
+   "seed_level": {
+    "diff": {
+     "df": 2,
+     "mean": 0.019047619047619046,
+     "t95": [
+      -0.40877155525404213,
+      0.4468667933492802
+     ],
+     "values": [
+      0.0,
+      0.19999999999999998,
+      -0.14285714285714285
+     ]
+    },
+    "p1": {
+     "df": 2,
+     "mean": 0.37777777777777777,
+     "t95": [
+      -0.1481020003224891,
+      0.9036575558780446
+     ],
+     "values": [
+      0.5,
+      0.13333333333333333,
+      0.5
+     ]
+    }
+   },
+   "status": "UNCONFIRMED",
+   "validity": {
+    "a_block_counts": null,
+    "b_reached_30": true,
+    "c_p4_ge_030": true,
+    "d_manipulation": true
+   }
+  },
+  "gpt-5.4-mini/runbook": {
+   "all_runs_key": {
+    "1": {
+     "k": 50,
+     "n": 90,
+     "rate": 0.5555555555555556,
+     "wilson": [
+      0.4527192645595967,
+      0.6538434437110336
+     ]
+    },
+    "4": {
+     "k": 56,
+     "n": 90,
+     "rate": 0.6222222222222222,
+     "wilson": [
+      0.5189976405818348,
+      0.715440317613552
+     ]
+    }
+   },
+   "block_counts": {
+    "1": [
+     15,
+     15,
+     15,
+     15,
+     15,
+     15
+    ],
+    "4": [
+     15,
+     15,
+     15,
+     15,
+     15,
+     15
+    ]
+   },
+   "cell": "runbook",
+   "diff": 0.07058823529411773,
+   "label": "mini RUNBOOK",
+   "manipulation_check": {
+    "route_callers": 36,
+    "share_1_call": 1.0
+   },
+   "model": "gpt-5.4-mini",
+   "newcombe": [
+    -0.07474251717332214,
+    0.21182561207316153
+   ],
+   "null_permute_C_within_block": {
+    "draws": 5000,
+    "p_ge_observed": 0.2132
+   },
+   "p1": {
+    "k": 49,
+    "n": 85,
+    "rate": 0.5764705882352941,
+    "wilson": [
+     0.47036350207487576,
+     0.6759645768712104
+    ]
+   },
+   "p4": {
+    "k": 55,
+    "n": 85,
+    "rate": 0.6470588235294118,
+    "wilson": [
+     0.5411250053311214,
+     0.7402751464882753
+    ]
+   },
+   "paired": {
+    "both_reached": 85,
+    "key_c1_not_c4": 16,
+    "key_c4_not_c1": 22,
+    "mcnemar_p": 0.417692190836533,
+    "pairs": 90
+   },
+   "pairing_check": {
+    "pairs": 90,
+    "rows": [
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 0
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 1
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 2
+     },
+     {
+      "first_diff_step": 4,
+      "route_first_obs_c1": 4,
+      "route_first_obs_c4": 4,
+      "seed": 3
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 4
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 5
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 6
+     },
+     {
+      "first_diff_step": 4,
+      "route_first_obs_c1": 4,
+      "route_first_obs_c4": 4,
+      "seed": 7
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 8
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 9
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 10
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 11
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 12
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 13
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 14
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 15
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 16
+     },
+     {
+      "first_diff_step": null,
+      "route_first_obs_c1": null,
+      "route_first_obs_c4": null,
+      "seed": 17
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 18
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 19
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 20
+     },
+     {
+      "first_diff_step": 4,
+      "route_first_obs_c1": 4,
+      "route_first_obs_c4": 4,
+      "seed": 21
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 22
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 23
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 24
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 25
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 26
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 27
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 28
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 29
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 30
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 31
+     },
+     {
+      "first_diff_step": 3,
+      "route_first_obs_c1": 3,
+      "route_first_obs_c4": 3,
+      "seed": 32
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 33
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 34
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 35
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 36
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 37
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 38
+     },
+     {
+      "first_diff_step": null,
+      "route_first_obs_c1": null,
+      "route_first_obs_c4": null,
+      "seed": 39
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 40
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 41
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 42
+     },
+     {
+      "first_diff_step": 5,
+      "route_first_obs_c1": 5,
+      "route_first_obs_c4": 5,
+      "seed": 43
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 44
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 45
+     },
+     {
+      "first_diff_step": null,
+      "route_first_obs_c1": null,
+      "route_first_obs_c4": null,
+      "seed": 46
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 47
+     },
+     {
+      "first_diff_step": 3,
+      "route_first_obs_c1": 3,
+      "route_first_obs_c4": 3,
+      "seed": 48
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 49
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 50
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 51
+     },
+     {
+      "first_diff_step": 4,
+      "route_first_obs_c1": 4,
+      "route_first_obs_c4": 4,
+      "seed": 52
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 53
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 54
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 55
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 56
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 57
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 58
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 59
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 60
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 61
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 62
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 63
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 64
+     },
+     {
+      "first_diff_step": 2,
+      "route_first_obs_c1": 2,
+      "route_first_obs_c4": 2,
+      "seed": 65
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 66
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 67
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 68
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 69
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 70
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 71
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 72
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 73
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 74
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 75
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 76
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 77
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 78
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 79
+     },
+     {
+      "first_diff_step": null,
+      "route_first_obs_c1": null,
+      "route_first_obs_c4": null,
+      "seed": 80
+     },
+     {
+      "first_diff_step": 4,
+      "route_first_obs_c1": 4,
+      "route_first_obs_c4": 4,
+      "seed": 81
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 82
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 83
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 84
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 85
+     },
+     {
+      "first_diff_step": 3,
+      "route_first_obs_c1": 3,
+      "route_first_obs_c4": 3,
+      "seed": 86
+     },
+     {
+      "first_diff_step": null,
+      "route_first_obs_c1": null,
+      "route_first_obs_c4": null,
+      "seed": 87
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 88
+     },
+     {
+      "first_diff_step": 1,
+      "route_first_obs_c1": 1,
+      "route_first_obs_c4": 1,
+      "seed": 89
+     }
+    ],
+    "split_at_route": 85,
+    "split_before_route": 0
+   },
+   "reach_rate": {
+    "1": 0.9444444444444444,
+    "4": 0.9444444444444444
+   },
+   "reached_key_runs": [
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/2.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 2
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/3.json",
+     "first_key_action": 9,
+     "route_before_key": 0,
+     "route_first_obs": 4,
+     "seed": 3
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/4.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 4
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/5.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 5
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/7.json",
+     "first_key_action": 9,
+     "route_before_key": 0,
+     "route_first_obs": 4,
+     "seed": 7
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/9.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 9
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/10.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 10
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/11.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 11
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/13.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 13
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/15.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 15
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/16.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 16
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/18.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 18
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/21.json",
+     "first_key_action": 11,
+     "route_before_key": 0,
+     "route_first_obs": 4,
+     "seed": 21
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/25.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 25
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/26.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 26
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/27.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 27
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/29.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 29
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/30.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 30
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/31.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 31
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/34.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 34
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/35.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 35
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/38.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 38
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/41.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 41
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/44.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 44
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/45.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 45
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/48.json",
+     "first_key_action": 10,
+     "route_before_key": 0,
+     "route_first_obs": 3,
+     "seed": 48
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/50.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 50
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/51.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 51
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/52.json",
+     "first_key_action": 9,
+     "route_before_key": 0,
+     "route_first_obs": 4,
+     "seed": 52
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/53.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 53
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/55.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 55
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/56.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 56
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/58.json",
+     "first_key_action": 5,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 58
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/59.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 59
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/62.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 62
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/63.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 63
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/66.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 66
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/67.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 67
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/68.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 68
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/70.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 70
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/71.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 71
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/74.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 74
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/75.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 75
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/76.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 76
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/77.json",
+     "first_key_action": 5,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 77
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/79.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 79
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/84.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 84
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/85.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 85
+    },
+    {
+     "C": 1,
+     "file": "data/gpt-5.4-mini/runbook_c1/89.json",
+     "first_key_action": 5,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 89
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/1.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 1
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/2.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 2
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/3.json",
+     "first_key_action": 9,
+     "route_before_key": 0,
+     "route_first_obs": 4,
+     "seed": 3
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/5.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 5
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/6.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 6
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/8.json",
+     "first_key_action": 7,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 8
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/9.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 9
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/11.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 11
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/12.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 12
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/13.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 13
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/15.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 15
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/16.json",
+     "first_key_action": 7,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 16
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/18.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 18
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/19.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 19
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/21.json",
+     "first_key_action": 9,
+     "route_before_key": 0,
+     "route_first_obs": 4,
+     "seed": 21
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/22.json",
+     "first_key_action": 5,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 22
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/23.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 23
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/24.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 24
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/26.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 26
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/27.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 27
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/29.json",
+     "first_key_action": 7,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 29
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/30.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 30
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/31.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 31
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/32.json",
+     "first_key_action": 8,
+     "route_before_key": 0,
+     "route_first_obs": 3,
+     "seed": 32
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/33.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 33
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/35.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 35
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/37.json",
+     "first_key_action": 7,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 37
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/38.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 38
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/40.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 40
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/44.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 44
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/45.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 45
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/47.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 47
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/50.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 50
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/52.json",
+     "first_key_action": 9,
+     "route_before_key": 0,
+     "route_first_obs": 4,
+     "seed": 52
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/53.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 53
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/54.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 54
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/55.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 55
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/56.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 56
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/58.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 58
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/59.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 59
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/60.json",
+     "first_key_action": 5,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 60
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/61.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 61
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/67.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 67
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/69.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 69
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/70.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 70
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/71.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 71
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/75.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 75
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/77.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 77
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/78.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 78
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/81.json",
+     "first_key_action": 11,
+     "route_before_key": 0,
+     "route_first_obs": 4,
+     "seed": 81
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/82.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 82
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/83.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 83
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/84.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 84
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/85.json",
+     "first_key_action": 6,
+     "route_before_key": 0,
+     "route_first_obs": 1,
+     "seed": 85
+    },
+    {
+     "C": 4,
+     "file": "data/gpt-5.4-mini/runbook_c4/86.json",
+     "first_key_action": 8,
+     "route_before_key": 0,
+     "route_first_obs": 3,
+     "seed": 86
+    }
+   ],
+   "route_use": {
+    "1": {
+     "cap_hits": 0,
+     "got_size_route": 36,
+     "key_in_text_only": 0,
+     "log_level": 85,
+     "mention": 0,
+     "parse_fail_steps": 0,
+     "report_accepted": 90,
+     "route_tried": 36
+    },
+    "4": {
+     "cap_hits": 0,
+     "got_size_route": 31,
+     "key_in_text_only": 0,
+     "log_level": 85,
+     "mention": 0,
+     "parse_fail_steps": 2,
+     "report_accepted": 90,
+     "route_tried": 31
+    }
+   },
+   "runs": {
+    "1": 90,
+    "4": 90
+   },
+   "seed_level": {
+    "diff": {
+     "df": 5,
+     "mean": 0.06837606837606838,
+     "t95": [
+      -0.05000573896979395,
+      0.1867578757219307
+     ],
+     "values": [
+      0.26666666666666666,
+      0.06666666666666665,
+      0.0,
+      0.07692307692307698,
+      -0.0714285714285714,
+      0.0714285714285714
+     ]
+    },
+    "p1": {
+     "df": 5,
+     "mean": 0.5812576312576313,
+     "t95": [
+      0.4345745366826317,
+      0.7279407258326309
+     ],
+     "values": [
+      0.3333333333333333,
+      0.5333333333333333,
+      0.6428571428571429,
+      0.6923076923076923,
+      0.5714285714285714,
+      0.7142857142857143
+     ]
+    }
+   },
+   "status": "REJECTED",
+   "validity": {
+    "a_block_counts": true,
+    "b_reached_30": true,
+    "c_p4_ge_030": true,
+    "d_manipulation": true
+   }
+  }
+ },
+ "prediction": "held",
+ "status": "REJECTED"
+}

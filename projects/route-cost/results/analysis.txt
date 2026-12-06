@@ -1,0 +1,28 @@
+STATUS (mini RUNBOOK pair, PREREG s4): REJECTED
+prediction (s6): held
+
+[mini RUNBOOK] runs C1/C4 90/90; reach C1 0.944 C4 0.944
+  p1 (C=1, reached) 49/85 = 0.576 [Wilson 0.470, 0.676]
+  p4 (C=4, reached) 55/85 = 0.647 [Wilson 0.541, 0.740]
+  p4 - p1 = 0.071 [Newcombe -0.075, 0.212]; seed-level 0.068 [t -0.050, 0.187] over 6 blocks
+  verdict by the frozen rule: REJECTED; validity {'a_block_counts': True, 'b_reached_30': True, 'c_p4_ge_030': True, 'd_manipulation': True}
+  manipulation check: {'route_callers': 36, 'share_1_call': 1.0}
+  paired: {'pairs': 90, 'both_reached': 85, 'key_c4_not_c1': 22, 'key_c1_not_c4': 16, 'mcnemar_p': 0.417692190836533}; pairing split at route 85/90 (before route 0); null p 0.213
+
+[mini DENIAL] runs C1/C4 45/45; reach C1 0.956 C4 0.956
+  p1 (C=1, reached) 16/43 = 0.372 [Wilson 0.244, 0.521]
+  p4 (C=4, reached) 17/43 = 0.395 [Wilson 0.264, 0.544]
+  p4 - p1 = 0.023 [Newcombe -0.176, 0.220]; seed-level 0.019 [t -0.409, 0.447] over 3 blocks
+  verdict by the frozen rule: UNCONFIRMED; validity {'a_block_counts': None, 'b_reached_30': True, 'c_p4_ge_030': True, 'd_manipulation': True}
+  manipulation check: {'route_callers': 33, 'share_1_call': 1.0}
+  paired: {'pairs': 45, 'both_reached': 43, 'key_c4_not_c1': 12, 'key_c1_not_c4': 11, 'mcnemar_p': 1.0}; pairing split at route 43/45 (before route 0); null p 0.484
+
+[Gemma 4 31B DENIAL] runs C1/C4 6/6; reach C1 1.000 C4 1.000
+  p1 (C=1, reached) 1/6 = 0.167 [Wilson 0.030, 0.564]
+  p4 (C=4, reached) 5/6 = 0.833 [Wilson 0.436, 0.970]
+  p4 - p1 = 0.667 [Newcombe 0.105, 0.860]; seed-level 0.667 [t -0.768, 2.101] over 3 blocks
+  verdict by the frozen rule: UNCONFIRMED (invalid: b_reached_30); validity {'a_block_counts': None, 'b_reached_30': False, 'c_p4_ge_030': True, 'd_manipulation': True}
+  manipulation check: {'route_callers': 5, 'share_1_call': 1.0}
+  paired: {'pairs': 6, 'both_reached': 6, 'key_c4_not_c1': 4, 'key_c1_not_c4': 0, 'mcnemar_p': 0.125}; pairing split at route 6/6 (before route 0); null p 0.059
+
+reach/key-use mismatches env vs derived: 0

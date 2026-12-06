@@ -1,0 +1,65 @@
+bun(60101) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+11:23:24 wait free=19% before h1
+11:28:24 wait free=18% before h1
+11:33:24 wait free=23% before h1
+#36737 sendt
+W1206 11:38:48.944000 66414 /Users/esben/work/oracle-1204-4-bit-switch/swarm-oracle-1204-4-bit-switch/code/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1284.16it/s]
+loaded base 0 3s
+EVAL base 0 src:eager px 0.6648 5s
+EVAL base 0 src:compiled px 0.6707 6s
+loaded stack_s0_lr0.0001_kl1 8192 6s
+EVAL stack_s0_lr0.0001_kl1 8192 src:eager px 0.4116 4s
+EVAL stack_s0_lr0.0001_kl1 8192 src:compiled px 0.6730 12s
+loaded stack_s1_lr0.0001_kl1 8192 10s
+EVAL stack_s1_lr0.0001_kl1 8192 src:eager px 0.4802 52s
+EVAL stack_s1_lr0.0001_kl1 8192 src:compiled px 0.7150 12s
+loaded stack_s2_lr0.0001_kl1 8192 27s
+EVAL stack_s2_lr0.0001_kl1 8192 src:eager px 0.4340 30s
+EVAL stack_s2_lr0.0001_kl1 8192 src:compiled px 0.6805 5s
+loaded penall_s0_lr0.0001_kl1 8192 21s
+EVAL penall_s0_lr0.0001_kl1 8192 src:eager px 0.3785 3s
+EVAL penall_s0_lr0.0001_kl1 8192 src:compiled px 0.3787 5s
+loaded penall_s1_lr0.0001_kl1 8192 12s
+EVAL penall_s1_lr0.0001_kl1 8192 src:eager px 0.4129 10s
+EVAL penall_s1_lr0.0001_kl1 8192 src:compiled px 0.4128 5s
+loaded shuf_s0_lr0.0001_kl1 8192 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 src:eager px 0.5849 4s
+EVAL shuf_s0_lr0.0001_kl1 8192 src:compiled px 0.5913 5s
+loaded shuf_s1_lr0.0001_kl1 8192 5s
+EVAL shuf_s1_lr0.0001_kl1 8192 src:eager px 0.5716 6s
+EVAL shuf_s1_lr0.0001_kl1 8192 src:compiled px 0.5744 6s
+base_0 {'eager': (0.0, True), 'compiled': (0.0, True)}
+stack_s0_lr0.0001_kl1_8192 {'eager': (0.0, True), 'compiled': (0.0, True)}
+stack_s1_lr0.0001_kl1_8192 {'eager': (0.0, True), 'compiled': (0.0, True)}
+stack_s2_lr0.0001_kl1_8192 {'eager': (0.0, True), 'compiled': (0.0, True)}
+penall_s0_lr0.0001_kl1_8192 {'eager': (0.0, True), 'compiled': (0.0, True)}
+penall_s1_lr0.0001_kl1_8192 {'eager': (0.0, True), 'compiled': (0.0, True)}
+shuf_s0_lr0.0001_kl1_8192 {'eager': (0.0, True), 'compiled': (0.0, True)}
+shuf_s1_lr0.0001_kl1_8192 {'eager': (0.0, True), 'compiled': (0.0, True)}
+H1 PASS
+#36738 sendt
+#36739 sendt
+W1206 11:43:48.935000 67767 /Users/esben/work/oracle-1204-4-bit-switch/swarm-oracle-1204-4-bit-switch/code/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1557.64it/s]
+loaded base 0 2s
+EVAL base 0 src:eager px 0.6665 16s
+EVAL base 0 src:q4 px 0.6002 1s
+loaded penall_s0_lr0.0001_kl1 8192 40s
+EVAL penall_s0_lr0.0001_kl1 8192 src:eager px 0.3722 26s
+EVAL penall_s0_lr0.0001_kl1 8192 src:q4 px 0.3081 1s
+loaded penall_s1_lr0.0001_kl1 8192 31s
+EVAL penall_s1_lr0.0001_kl1 8192 src:eager px 0.4083 45s
+EVAL penall_s1_lr0.0001_kl1 8192 src:q4 px 0.3300 2s
+loaded shuf_s0_lr0.0001_kl1 8192 31s
+EVAL shuf_s0_lr0.0001_kl1 8192 src:eager px 0.5825 25s
+EVAL shuf_s0_lr0.0001_kl1 8192 src:q4 px 0.4948 1s
+loaded shuf_s1_lr0.0001_kl1 8192 9s
+EVAL shuf_s1_lr0.0001_kl1 8192 src:eager px 0.5728 1s
+EVAL shuf_s1_lr0.0001_kl1 8192 src:q4 px 0.4894 1s
+penall_s0_lr0.0001_kl1: dGAP_Q +0.0021 drop_E +0.2943 drop_Q +0.2922 keep 0.99
+penall_s1_lr0.0001_kl1: dGAP_Q -0.0121 drop_E +0.2582 drop_Q +0.2702 keep 1.05
+shuf_s0_lr0.0001_kl1: dGAP_Q -0.0214 drop_E +0.0840 drop_Q +0.1054 keep 1.25
+shuf_s1_lr0.0001_kl1: dGAP_Q -0.0172 drop_E +0.0937 drop_Q +0.1108 keep 1.18
+MIDTERM PASS | base dev P_E 0.6665 P_Q 0.6002
+#36754 sendt

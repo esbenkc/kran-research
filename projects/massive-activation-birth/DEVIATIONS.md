@@ -17,3 +17,11 @@
   drop 0.0% at 5 sd (max 0.2%, t3) and 0.0-0.1% at 3 sd (max 0.7%); P(REJECTED | true null) 7.1% (4.1-10.9% over
   birth positions) instead of 31%; 3-seed fallback ~12.5%. So under this rule a true null almost always reads
   UNCONFIRMED; only CONFIRMED or REJECTED is a strong answer.
+- 2026-12-06 15:25 CET (Bruno; measurement details, not rule changes; only step 0 of Pythia seeds 1-3 and Olmicro
+  step 0 scored at the time). The mini was swapping (20 of 21 GB swap used) and one Pythia checkpoint took 177 s.
+  (1) The forward pass stays fp32 and max |h| and its location are exact fp32 (taken on the GPU per chunk); the
+  residual copy used only for the median |h| is stored in fp16. fp16 rounding moves a median by less than 0.05%;
+  the measured R difference (fp32 vs fp16 median) is reported in RUN.md, and any R within 1% of 100 is flagged.
+  (2) The batch-1 control (a 2(7) row, no status weight) was dropped from the per-checkpoint loop because it
+  doubles the time; it runs only on checkpoints still on disk (the birth endpoints t1, t2 of each series and the
+  end checkpoints). (3) Pythia seeds run first and Olmicro after them, because the status rests on Pythia.

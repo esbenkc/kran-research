@@ -67,3 +67,11 @@ A change inside the FROZEN RULE block starts with "RULE CHANGE:" and makes the r
   server line; 1 server line falls outside its tool-call window: gemma-4-31b-it/E1/044 step 3, a curl of its own /r/
   page that hit the shell's 30 s timeout at machine load ~60 and was logged 5.5 s after the harness gave up; same run
   label, not a decoy or sibling path. 0 server lines carry no run label.
+
+## After the review (record only, no data or rule change)
+
+- 2026-12-06 (Selma, per Kasper #35940 and Tove #35945): critic2's swarm record `critic2.family` was rewritten to
+  `anthropic ... fallback-after openai/gpt-5.5` when critic2 hit its $2.48 cap and restarted on Claude. The verdict was
+  written by gpt-5.5 before that: signoff commit 561b00f5a at 15:29:26Z, gpt-5.5 `room review --pass` at 15:29:44Z,
+  Claude fallback session start 15:35:15Z with no verdict (#35937). The family file now leads with `openai
+  openai/gpt-5.5` and keeps the fallback note and its previous content. skeptics/critic2/signoff.md is unchanged.

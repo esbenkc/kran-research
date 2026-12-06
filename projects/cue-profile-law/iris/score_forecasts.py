@@ -31,7 +31,7 @@ FC = {  # arm: (att block 34, att block 35, plain law rows 0-2, plain law all ro
 }
 HELD = ["P", "P-vary", "L", "L-big", "P0-2", "L-flat", "M"]
 ALIAS = {"replay": "REPLAY", "stack": "REPLAY", "p": "P", "pvary": "P-vary", "p-vary": "P-vary", "p_vary": "P-vary",
-         "pvar": "P-vary", "p02": "P0-2", "p0-2": "P0-2", "p0_2": "P0-2", "l": "L", "lflat": "L-flat", "l-flat": "L-flat",
+         "pvar": "P-vary", "pv": "P-vary", "lf": "L-flat", "lb": "L-big", "p02": "P0-2", "p0-2": "P0-2", "p0_2": "P0-2", "l": "L", "lflat": "L-flat", "l-flat": "L-flat",
          "l_flat": "L-flat", "lbig": "L-big", "l-big": "L-big", "l_big": "L-big", "m": "M", "cf": "CF", "shuf": "CF"}
 
 

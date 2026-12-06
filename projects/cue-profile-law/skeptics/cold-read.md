@@ -41,4 +41,4 @@ MAIN FIGURE ALONE: mostly yes (dark mode readable, star at x=463, y=2,944). Head
 
 ## Lumi confirmation
 
-(pending)
+CONFIRMED by Lumi on 30aa4fe: all 14 (room #36474, #36475): 14 fix strings once in the served HTML, 3 present in other words (R2, R9, R7), 16 old strings absent. Her nit (legend 'fixed random direction per token') was applied in blog 0174da5.

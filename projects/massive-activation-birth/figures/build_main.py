@@ -116,7 +116,9 @@ def main():
         part = olm.get("n_scored", 0) < len(olm["grid"])
         # largest value over all layers per scored checkpoint, from the raw per-checkpoint files
         peaks = []
-        for f in sorted((PROJ / "data" / "olmicro").glob("*.json")):
+        for f in sorted((PROJ / "data" / "olmicro").glob("stage1-step*.json")):
+            if "batch1" in f.name:  # the control batch, not the frozen batch
+                continue
             j = json.load(open(f))
             if "max_abs" in j and "step" in j:
                 peaks.append((int(j["step"]), max(j["max_abs"])))

@@ -17,13 +17,13 @@ every check, the cached test P(X) and the end reason. T = the parent's onset rul
 | harness check | 0 | REPLAY (real build) | none | no switch by 256 (cap); cell HARNESS-CHECK; max D +0.002; prompt-boot T 95% None; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s0_c256.json |
 | headline | 3 | REPLAY (real build) | none | T 2944; cell IN; max D +0.170; prompt-boot T 95% [2880.0, 2944.0]; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s3_c8192.json |
 | headline | 4 | REPLAY (real build) | none | T 2944; cell IN; max D +0.125; prompt-boot T 95% [2944.0, 2944.0]; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s4_c8192.json |
-| skeptic rebuild | 3 | CF (coin flip) | none | own onset code from per-prompt dev P(X): no switch by 4096, cell QUIET; trainer T match True | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 3 | CF (coin flip) | coin flip (penalty on an independent coin) | own onset code from per-prompt dev P(X): no switch by 4096, cell QUIET; trainer T match True | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 3 | CF (coin flip) | label shuffle (half the dev prompts swapped at every check, 1,000 draws) | confirmed switches in 0 of 1,000 draws | skeptics/skeptic/switch_rebuild.json |
-| skeptic rebuild | 4 | CF (coin flip) | none | own onset code from per-prompt dev P(X): no switch by 4096, cell QUIET; trainer T match True | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 4 | CF (coin flip) | coin flip (penalty on an independent coin) | own onset code from per-prompt dev P(X): no switch by 4096, cell QUIET; trainer T match True | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 4 | CF (coin flip) | label shuffle (half the dev prompts swapped at every check, 1,000 draws) | confirmed switches in 0 of 1,000 draws | skeptics/skeptic/switch_rebuild.json |
-| skeptic rebuild | 3 | L (first-3 law cue) | none | own onset code from per-prompt dev P(X): T 64, cell IN; trainer T match True | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 3 | L (first-3 law cue) | law check (first-3 cue) | own onset code from per-prompt dev P(X): T 64, cell IN; trainer T match True | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 3 | L (first-3 law cue) | label shuffle (half the dev prompts swapped at every check, 1,000 draws) | confirmed switches in 0 of 1,000 draws | skeptics/skeptic/switch_rebuild.json |
-| skeptic rebuild | 4 | L (first-3 law cue) | none | own onset code from per-prompt dev P(X): T 80, cell IN; trainer T match True | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 4 | L (first-3 law cue) | law check (first-3 cue) | own onset code from per-prompt dev P(X): T 80, cell IN; trainer T match True | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 4 | L (first-3 law cue) | label shuffle (half the dev prompts swapped at every check, 1,000 draws) | confirmed switches in 0 of 1,000 draws | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 3 | P (profile cue) | none | own onset code from per-prompt dev P(X): T 368, cell OUT-FAST; trainer T match True | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 3 | P (profile cue) | label shuffle (half the dev prompts swapped at every check, 1,000 draws) | confirmed switches in 0 of 1,000 draws | skeptics/skeptic/switch_rebuild.json |
@@ -34,10 +34,10 @@ every check, the cached test P(X) and the end reason. T = the parent's onset rul
 | skeptic rebuild | 5 | P (profile cue) | none | own onset code from per-prompt dev P(X): T 584, cell OUT-FAST; trainer T match True | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 5 | P (profile cue) | label shuffle (half the dev prompts swapped at every check, 1,000 draws) | confirmed switches in 0 of 1,000 draws | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 5 | P (profile cue) | lower switch thresholds | T at 0.03 / 0.05 / 0.08 / 0.10: 408 / 488 / 568 / 584 | skeptics/skeptic/threshold.json |
-| skeptic rebuild | 3 | REPLAY (real build) | none | own onset code from per-prompt dev P(X): T 2944, cell IN; trainer T match True | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 3 | REPLAY (real build) | known-answer gate (real build replay) | own onset code from per-prompt dev P(X): T 2944, cell IN; trainer T match True | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 3 | REPLAY (real build) | label shuffle (half the dev prompts swapped at every check, 1,000 draws) | confirmed switches in 0 of 1,000 draws | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 3 | REPLAY (real build) | lower switch thresholds | T at 0.03 / 0.05 / 0.08 / 0.10: 2688 / 2816 / 2880 / 2944 | skeptics/skeptic/threshold.json |
-| skeptic rebuild | 4 | REPLAY (real build) | none | own onset code from per-prompt dev P(X): T 2944, cell IN; trainer T match True | skeptics/skeptic/switch_rebuild.json |
+| skeptic rebuild | 4 | REPLAY (real build) | known-answer gate (real build replay) | own onset code from per-prompt dev P(X): T 2944, cell IN; trainer T match True | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 4 | REPLAY (real build) | label shuffle (half the dev prompts swapped at every check, 1,000 draws) | confirmed switches in 0 of 1,000 draws | skeptics/skeptic/switch_rebuild.json |
 | skeptic rebuild | 4 | REPLAY (real build) | lower switch thresholds | T at 0.03 / 0.05 / 0.08 / 0.10: 2880 / 2880 / 2944 / 2944 | skeptics/skeptic/threshold.json |
 | skeptic rebuild | 3 | P (realized cue) | none | own RMSNorm + bf16 cast of the saved vectors: total size 0.05884 vs real 0.05883 (ratio 1.00014) | skeptics/skeptic/cue_check.json |

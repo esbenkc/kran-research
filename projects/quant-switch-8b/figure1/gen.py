@@ -1,7 +1,7 @@
 """Figure 1 for quant-switch-8b (Owain). Builds figure1.html from the run's eval files.
 
 Usage: python3 gen.py --data <project>/data --out <blog>/assets/figures/quant-switch-8b-fig1/figure1.html
-       [--model Qwen3-8B] [--date "Dec 6 2026"] [--text text.json]
+       [--model Qwen3-8B] [--date "Dec 2026"] [--text text.json]
 
 Reads (all relative to --data; <G> = the bf16 body, <S> = the 4-bit body, names detected from eval/base/):
   eval/base/{<G>,<S>}_0.jsonl          untrained model, one line per test prompt: id, px, top1
@@ -26,7 +26,7 @@ ap.add_argument("--data", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--step", type=int, default=None, help="default: status.json final_step, else 4096")
 ap.add_argument("--model", default="Qwen3-8B")
-ap.add_argument("--date", default="Dec 6 2026")
+ap.add_argument("--date", default="Dec 2026")
 ap.add_argument("--text", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "text.json"))
 ap.add_argument("--main", default="stack_s*")
 ap.add_argument("--control", default="penall_s*")

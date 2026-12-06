@@ -8,3 +8,7 @@
   "mean principal angle between R' and R" is computed as the mean rotation angle of R'^T R, i.e. the mean |arg| of
   its eigenvalues, the same definition the positive-control init uses (2(4)). The principal angles of two full-rank
   orthogonal matrices are all 0 by definition, so the literal reading carries no information.
+- RETRACTION (implementation; Bruno #36647, Kasper #36657; before any attack result): PREREG 2(2) says "QR retraction".
+  attack.py uses a polar retraction, R' <- polar(R'(I - lr U)) by 3 Newton-Schulz steps (X <- 1.5X - 0.5 X X^T X) per
+  update and 6 at the end, with max |R'R'^T - I| logged. Both retractions map to O(d) and keep det(R'), so the status
+  rule, the thresholds and the metric are unchanged.

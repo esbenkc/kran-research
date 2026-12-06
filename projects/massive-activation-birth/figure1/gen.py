@@ -197,7 +197,7 @@ def strip_svg(an, T, W=1064):
         rows.append(an["olmicro"])
     lab_w, end_w = 170, 200
     x0, x1 = lab_w, W - end_w
-    born = [s for s in rows if s.get("status") in ("BORN", "PARTIAL")]
+    born = [s for s in rows if s.get("status") == "BORN"]
     vals = [v for s in born for v in [-z for z in s["gate"]["z"] if z is not None]]
     vals += [2 * s["gate"]["q95"] for s in born]
     vmin, vmax = min(vals + [-2]), max(vals + [2])
@@ -212,7 +212,11 @@ def strip_svg(an, T, W=1064):
         y = top + rh * k + 14
         lab = T["olmicro_label"] if s["series"] == "olmicro" else T["run_label"].format(seed=s["series"][-1])
         out.append(f'<text class="el{" b" if s["series"] == "olmicro" else ""}" x="0" y="{y + 8}">{esc(lab)}</text>')
-        if s.get("status") not in ("BORN", "PARTIAL"):
+        if s.get("status") == "PARTIAL" and s.get("t1") is not None:
+            msg = T["partial_row"].format(t1=fmt_step(s["t1"]), t2=fmt_step(s["t2"]), n=s["n_scored"], N=len(s["grid"]))
+            out.append(f'<text class="el sm halo" x="{x0}" y="{y + 8}">{esc(msg)}</text>')
+            continue
+        if s.get("status") != "BORN":
             out.append(f'<text class="el" x="{x0}" y="{y + 8}">{esc(T["status_words"].get(s.get("status"), s.get("status")))}</text>')
             continue
         g = s["gate"]
@@ -223,7 +227,7 @@ def strip_svg(an, T, W=1064):
         need = 2 * g["q95"]
         out.append(f'<line class="need" x1="{X(need):.1f}" x2="{X(need):.1f}" y1="{y - 20}" y2="{y + 20}"/>')
         out.append(f'<circle class="birth" cx="{X(g["score"]):.1f}" cy="{y:.1f}" r="11"/>')
-        word = T["partial_word"] if s.get("status") == "PARTIAL" else (T["pass_word"] if s.get("series_pass") else T["fail_word"])
+        word = T["pass_word"] if s.get("series_pass") else T["fail_word"]
         out.append(f'<text class="el b" x="{x1 + 24}" y="{y + 8}">{esc(word)}</text>')
         if s is born[0]:
             out.append(f'<text class="el sm" x="{X(need):.1f}" y="{y - 28}" text-anchor="middle">{esc(T["need_label"])}</text>')
@@ -331,6 +335,13 @@ ROBOT = ('<svg width="34" height="34" viewBox="0 0 34 34"><line x1="17" y1="2" x
          '<circle cx="21" cy="18" r="3" fill="#7fd3f7"/></svg>')
 
 
+class Keep(dict):
+    """format_map helper: placeholders this template layer does not fill stay for the next layer."""
+
+    def __missing__(self, k):
+        return "{" + k + "}"
+
+
 def alt_text(an, ex, tok, f, tl, TT, born):
     """figure1_alt for the post's front matter: every run-specific word comes from the files."""
     out = [f"Figure 1. {tl}. {f(TT['answer_word'])} {f(TT['answer'])}"]
@@ -370,7 +381,7 @@ def build(an, ex, tok, T, sources):
     if tok:
         fill.update({"x1": fmt_x(tok["size"][ex["t1"]]), "x2": fmt_x(tok["size"][ex["t2"]]), "layer": tok["layer"] + 1,
                      "end_step": fmt_step(tok["end"]["step"]) if tok.get("end") else ""})
-    f = lambda s: s.format(**fill)
+    f = lambda s: s.format_map(Keep(fill))
     tl = f(TT["head"])
     parts = [f'<div class="head">{esc(tl)}</div>', f'<div class="sub">{f(TT["sub"])}</div>',
              f'<div class="ansl"><em>{esc(f(TT["answer_word"]))}</em> {esc(f(TT["answer"]))}</div>',

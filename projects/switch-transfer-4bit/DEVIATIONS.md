@@ -17,3 +17,10 @@ the entries below changes the status rule, a threshold or the primary metric.
 - D3 (operations, no effect on numbers). The memory gate (`logs/gated.sh`, start only at >= 30% free) held J2 for
   ~1.5 h; the first launcher of J2 died silently and was restarted detached (`logs/detach.py`). J0 and J1 ran
   11:33-11:50 PST, J2 and J3 from 13:29 PST, after the other room's GPU job ended.
+- D4 (2026-12-06 ~14:30 PST, Selma, Tove's ruling in the room; seen: all data, no rule change). Sign-off record of
+  critic2. gpt-5.5 (session `2026-12-06T22-02-43-144Z_01a24d61-...jsonl`, start 22:02:43Z) posted its PASS on the
+  answer at 22:04:48Z and pushed its receipts (skeptics/critic2/, `model: openai/gpt-5.5`) at 22:06:33Z. Its cap then
+  restarted the role on Claude (session `2026-12-06T22-08-21-601Z_01a24d66-...jsonl`, start 22:08:21Z), and the restart
+  rewrote the room's critic2.family to 'anthropic anthropic/claude-opus-5-5 fallback-after openai/gpt-5.5'. Because the
+  PASS precedes the fallback, we kept that machine-written file verbatim as critic2.family.machine and restored
+  critic2.family to 'openai openai/gpt-5.5'. The Claude fallback wrote no verdict and changed no receipt.

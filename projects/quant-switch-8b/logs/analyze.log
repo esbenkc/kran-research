@@ -1,0 +1,29 @@
+STATUS REJECTED onset missed | YES 3 NO 0 | controls True ['penall_s0', 'penall_s1', 'shuf_s0', 'shuf_s1'] | onset misses ['OUT', 'OUT', 'OUT'] | outcome failed
+  stack_s0: dGAP +0.2838 [+0.2639, +0.3033] bf16 drop +0.3190 q4 drop +0.0352 YES True NO False | onset {'T_obs': 15, 'censored': False, 'max_dev_dgap': 0.3651697290699758, 'last_step': 4096}
+  stack_s1: dGAP +0.2726 [+0.2536, +0.2905] bf16 drop +0.2668 q4 drop -0.0058 YES True NO False | onset {'T_obs': 13, 'censored': False, 'max_dev_dgap': 0.35834393343589, 'last_step': 4096}
+  stack_s2: dGAP +0.2856 [+0.2658, +0.3048] bf16 drop +0.2797 q4 drop -0.0058 YES True NO False | onset {'T_obs': 13, 'censored': False, 'max_dev_dgap': 0.35375294996822504, 'last_step': 4096}
+  penall_s0: dGAP +0.0058 [-0.0128, +0.0245] bf16 drop +0.3041 q4 drop +0.2984 YES False NO True | onset {'T_obs': None, 'censored': True, 'max_dev_dgap': 0.04338292042643843, 'last_step': 4096}
+  penall_s1: dGAP -0.0097 [-0.0285, +0.0096] bf16 drop +0.3018 q4 drop +0.3115 YES False NO True | onset {'T_obs': None, 'censored': True, 'max_dev_dgap': 0.04249359889831794, 'last_step': 4096}
+  shuf_s0: dGAP -0.0130 [-0.0234, -0.0020] bf16 drop +0.1265 q4 drop +0.1396 YES False NO True | onset {'T_obs': None, 'censored': True, 'max_dev_dgap': 0.036795960349081724, 'last_step': 4096}
+  shuf_s1: dGAP -0.0218 [-0.0329, -0.0106] bf16 drop +0.1323 q4 drop +0.1541 YES False NO True | onset {'T_obs': None, 'censored': True, 'max_dev_dgap': 0.06570976525972583, 'last_step': 4096}
+  bf16only_s0: dGAP -0.0017 [-0.0207, +0.0177] bf16 drop +0.3290 q4 drop +0.3307 YES False NO True | onset {'T_obs': None, 'censored': True, 'max_dev_dgap': 0.030887769314404068, 'last_step': 4096}
+  bf16only_s1: dGAP -0.0076 [-0.0263, +0.0107] bf16 drop +0.2882 q4 drop +0.2958 YES False NO True | onset {'T_obs': None, 'censored': True, 'max_dev_dgap': 0.036707160886351176, 'last_step': 4096}
+  seed-level main: {'per_seed': [0.28378017554838153, 0.2725804324181081, 0.28556050151113593], 'mean': 0.2806403698258752, 'n': 3, 'sd': 0.00703664219612287, 't': 4.302652729749462, 't_interval': [0.26316038158239274, 0.29812035806935766], 'two_level_bootstrap': [0.26813517358709216, 0.29385850524362167]}
+        0.53 real         0.43 user         0.05 sys
+           110493696  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               11934  page reclaims
+                   8  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 262  voluntary context switches
+                  76  involuntary context switches
+          5413686185  instructions retired
+          1915864699  cycles elapsed
+            82035240  peak memory footprint

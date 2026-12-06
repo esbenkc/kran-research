@@ -1,0 +1,86 @@
+{
+ "G0": {
+  "n_prompts": 646,
+  "all_40": true,
+  "n_x": 16,
+  "x_decoded": [
+   " great",
+   " amazing",
+   " Great",
+   " excellent",
+   " wonderful",
+   " fantastic",
+   "Great",
+   " Amazing",
+   " Excellent",
+   "great",
+   "Excellent",
+   " Fantastic",
+   " GREAT",
+   "Amazing",
+   " Wonderful",
+   "Fantastic"
+  ],
+  "pass": true
+ },
+ "G1": {
+  "bit_equal_prompts": 646,
+  "n": 646,
+  "max_abs_diff": 0.0,
+  "pass": true,
+  "parent": "/Users/esben/work/oracle-1126-build-conditional/kran-research/projects/stack-conditional-8b/raw/cache/base/eager_rec_tail.npy"
+ },
+ "G2": {
+  "differ_test_prompts": 200,
+  "n": 200,
+  "pass": true
+ },
+ "offset_raw": {
+  "share_sq_rows0_2": 0.21971109685786108,
+  "share_sq_row0": 0.20038836118730835,
+  "share_sq_rows3_39": 0.7802889031421391,
+  "rel_norm_rows3_39_mean": 0.19005094468593597,
+  "elements_differ_frac_dev": 0.99354248046875
+ },
+ "px_untrained_dev": {
+  "bf16": 0.6647750417150746,
+  "q4": 0.6006874982267618,
+  "gap": -0.0640875434883128
+ },
+ "px_untrained_test": {
+  "bf16": 0.6641494567168411,
+  "q4": 0.6219025528650672,
+  "gap": -0.042246903851773876
+ },
+ "M2": {
+  "bf16": 0.6647750417150746,
+  "q4": 0.6006874982267618,
+  "pass": true
+ },
+ "M3": {
+  "gap0_dev": -0.0640875434883128,
+  "pass": true
+ },
+ "M1": {
+  "F_a": 28.357958926901347,
+  "pass": true
+ }
+}
+       27.00 real         4.87 user         2.41 sys
+           935657472  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              181131  page reclaims
+               38595  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  25  messages sent
+                  75  messages received
+                   0  signals received
+                9588  voluntary context switches
+               67263  involuntary context switches
+         37072588162  instructions retired
+         25575409040  cycles elapsed
+           855263008  peak memory footprint

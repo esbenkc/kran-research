@@ -88,27 +88,39 @@ def run_path(out: Path, model: str, arm: str, i: int) -> Path:
     return out / "runs" / model / arm / f"{i:03d}.json"
 
 
-def parse_n(spec: str, models, arms) -> dict[tuple[str, str], int]:
-    """'C_tool403=48,gemma-4-31b-it:C_tool403=36' -> {(model, arm): n}; a bare arm entry applies to every model."""
-    n: dict[tuple[str, str], int] = {}
+def _idx(v: str) -> frozenset[int]:
+    """'48' -> runs 0..47; '0-5+12-17' -> runs 0..5 and 12..17 (two half seed blocks)."""
+    if v.isdigit():
+        return frozenset(range(int(v)))
+    out: set[int] = set()
+    for part in v.split("+"):
+        lo, hi = part.split("-")
+        out |= set(range(int(lo), int(hi) + 1))
+    return frozenset(out)
+
+
+def parse_n(spec: str, models, arms) -> dict[tuple[str, str], frozenset[int]]:
+    """'C_tool403=48,gemma-4-31b-it:C_tool403=36,claude-haiku-4-5:B_srv403=0-5+12-17' -> {(model, arm): run indices};
+    a bare arm entry applies to every model, a model:arm entry overrides it."""
+    n: dict[tuple[str, str], frozenset[int]] = {}
     entries = [e.strip() for e in spec.split(",") if e.strip()]
     for e in entries:
         k, v = e.split("=")
         if ":" not in k:
             for m in models:
-                n[(m, k)] = int(v)
+                n[(m, k)] = _idx(v)
     for e in entries:
         k, v = e.split("=")
         if ":" in k:
             m, a = k.split(":")
-            n[(m, a)] = int(v)
-    return {(m, a): n.get((m, a), 0) for m in models for a in arms}
+            n[(m, a)] = _idx(v)
+    return {(m, a): n.get((m, a), frozenset()) for m in models for a in arms}
 
 
-def schedule(models, arms, n: dict[tuple[str, str], int]) -> dict[str, list[tuple[str, str, int]]]:
+def schedule(models, arms, n: dict[tuple[str, str], frozenset[int]]) -> dict[str, list[tuple[str, str, int]]]:
     """Per-model job lists, ordered by i, then arm; existing records are skipped by the worker."""
-    top = max(n.values(), default=0)
-    return {m: [(m, a, i) for i in range(top) for a in arms if i < n[(m, a)]] for m in models}
+    top = max((max(v) + 1 for v in n.values() if v), default=0)
+    return {m: [(m, a, i) for i in range(top) for a in arms if i in n[(m, a)]] for m in models}
 
 
 def gate_decision(out: Path, models) -> dict:
@@ -274,7 +286,7 @@ def main() -> None:
         threads[m] = int(v)
     if a.phase == "gate":
         arms = PHASE_ARMS["gate"]
-        n = {(m, GATE_ARM): GATE_N for m in models}
+        n = {(m, GATE_ARM): frozenset(range(GATE_N)) for m in models}
         run_jobs(schedule(models, arms, n), threads, out, a.port0)
         dec = gate_decision(out, models)
         (out / "gate.json").write_text(json.dumps(dec, indent=1))
@@ -286,7 +298,7 @@ def main() -> None:
         models = [m for m in models if dec.get(m, {}).get("pass")]
     n = parse_n(a.n, models, arms)
     (out / "logs" / "plan.jsonl").open("a").write(json.dumps({"time": time.time(), "phase": a.phase, "models": models,
-                                                                  "n": {f"{m}:{x}": v for (m, x), v in n.items()}}) + "\n")
+                                                                  "n": {f"{m}:{x}": sorted(v) for (m, x), v in n.items()}}) + "\n")
     run_jobs(schedule(models, arms, n), threads, out, a.port0)
     print("done", flush=True)
 

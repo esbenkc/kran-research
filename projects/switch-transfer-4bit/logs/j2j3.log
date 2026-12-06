@@ -1,0 +1,356 @@
+11:55:13 wait free=19% before mains
+12:04:38 wait free=28% before mains
+12:09:39 wait free=20% before mains
+12:14:39 wait free=15% before mains
+12:19:39 wait free=15% before mains
+12:24:39 wait free=19% before mains
+12:29:39 wait free=23% before mains
+12:34:39 wait free=23% before mains
+12:39:39 wait free=18% before mains
+12:44:39 wait free=24% before mains
+12:49:39 wait free=17% before mains
+12:54:39 wait free=15% before mains
+12:59:39 wait free=15% before mains
+13:04:39 wait free=27% before mains
+13:09:39 wait free=15% before mains
+13:14:39 wait free=16% before mains
+13:19:39 wait free=19% before mains
+13:24:39 wait free=26% before mains
+#36839 sendt
+W1206 13:29:45.379000 17585 /Users/esben/work/oracle-1204-4-bit-switch/swarm-oracle-1204-4-bit-switch/code/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 6432.98it/s]
+loaded base 0 2s
+EVAL base 0 src:eager px 0.6648 4s
+EVAL base 0 src:compiled px 0.6707 4s
+EVAL base 0 src:emu px 0.6677 4s
+EVAL base 0 src:q4 px 0.6213 4s
+loaded stack_s0_lr0.0001_kl1 8192 2s
+EVAL stack_s0_lr0.0001_kl1 8192 src:eager px 0.4116 2s
+EVAL stack_s0_lr0.0001_kl1 8192 src:compiled px 0.6730 3s
+EVAL stack_s0_lr0.0001_kl1 8192 src:emu px 0.4166 3s
+EVAL stack_s0_lr0.0001_kl1 8192 src:q4 px 0.3252 4s
+loaded stack_s1_lr0.0001_kl1 8192 2s
+EVAL stack_s1_lr0.0001_kl1 8192 src:eager px 0.4802 3s
+EVAL stack_s1_lr0.0001_kl1 8192 src:compiled px 0.7150 3s
+EVAL stack_s1_lr0.0001_kl1 8192 src:emu px 0.4964 3s
+EVAL stack_s1_lr0.0001_kl1 8192 src:q4 px 0.2146 2s
+loaded stack_s2_lr0.0001_kl1 8192 0s
+EVAL stack_s2_lr0.0001_kl1 8192 src:eager px 0.4340 2s
+EVAL stack_s2_lr0.0001_kl1 8192 src:compiled px 0.6805 2s
+EVAL stack_s2_lr0.0001_kl1 8192 src:emu px 0.4470 2s
+EVAL stack_s2_lr0.0001_kl1 8192 src:q4 px 0.1432 3s
+loaded penall_s0_lr0.0001_kl1 8192 1s
+EVAL penall_s0_lr0.0001_kl1 8192 src:eager px 0.3785 3s
+EVAL penall_s0_lr0.0001_kl1 8192 src:compiled px 0.3787 3s
+EVAL penall_s0_lr0.0001_kl1 8192 src:emu px 0.3773 3s
+EVAL penall_s0_lr0.0001_kl1 8192 src:q4 px 0.3241 3s
+loaded penall_s1_lr0.0001_kl1 8192 0s
+EVAL penall_s1_lr0.0001_kl1 8192 src:eager px 0.4129 3s
+EVAL penall_s1_lr0.0001_kl1 8192 src:compiled px 0.4128 3s
+EVAL penall_s1_lr0.0001_kl1 8192 src:emu px 0.4137 3s
+EVAL penall_s1_lr0.0001_kl1 8192 src:q4 px 0.3497 4s
+loaded shuf_s0_lr0.0001_kl1 8192 4s
+EVAL shuf_s0_lr0.0001_kl1 8192 src:eager px 0.5849 4s
+EVAL shuf_s0_lr0.0001_kl1 8192 src:compiled px 0.5913 4s
+EVAL shuf_s0_lr0.0001_kl1 8192 src:emu px 0.5887 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 src:q4 px 0.5130 3s
+loaded shuf_s1_lr0.0001_kl1 8192 1s
+EVAL shuf_s1_lr0.0001_kl1 8192 src:eager px 0.5716 4s
+EVAL shuf_s1_lr0.0001_kl1 8192 src:compiled px 0.5744 4s
+EVAL shuf_s1_lr0.0001_kl1 8192 src:emu px 0.5708 3s
+EVAL shuf_s1_lr0.0001_kl1 8192 src:q4 px 0.5090 3s
+stack   src:compiled  per-seed [0.2555 0.2289 0.2406] mean +0.2417 [+0.2085, +0.2748]
+stack   src:emu       per-seed [0.0022 0.0133 0.0101] mean +0.0085 [-0.0057, +0.0228]
+stack   src:q4        per-seed [-0.0429 -0.2221 -0.2473] mean -0.1708 [-0.4477, +0.1061]
+penall  src:compiled  per-seed [-0.0056 -0.006 ] mean -0.0058 [-0.0083, -0.0033]
+penall  src:emu       per-seed [-0.004 -0.002] mean -0.0030 [-0.0152, +0.0092]
+penall  src:q4        per-seed [-0.0108 -0.0197] mean -0.0153 [-0.0714, +0.0409]
+shuf    src:compiled  per-seed [ 0.0006 -0.003 ] mean -0.0012 [-0.0241, +0.0216]
+shuf    src:emu       per-seed [ 0.001  -0.0037] mean -0.0014 [-0.0307, +0.0280]
+shuf    src:q4        per-seed [-0.0283 -0.0191] mean -0.0237 [-0.0824, +0.0350]
+#36841 sendt
+#36842 sendt
+W1206 13:32:00.981000 19078 /Users/esben/work/oracle-1204-4-bit-switch/swarm-oracle-1204-4-bit-switch/code/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 3010.40it/s]
+loaded base 0 1s
+EVAL base 0 dir:compile:-12.77:0-2 px 0.6711 4s
+EVAL base 0 dir:compile:-1:0-2 px 0.6666 5s
+EVAL base 0 dir:compile:-0.7342:0-2 px 0.6656 5s
+EVAL base 0 dir:compile:-0.5:0-2 px 0.6654 5s
+EVAL base 0 dir:compile:0.25:0-2 px 0.6643 3s
+EVAL base 0 dir:compile:0.5:0-2 px 0.6661 2s
+EVAL base 0 dir:compile:1:0-2 px 0.6644 3s
+EVAL base 0 dir:compile:2:0-2 px 0.6643 3s
+EVAL base 0 dir:compile:4:0-2 px 0.6647 4s
+EVAL base 0 dir:compile:12.77:0-2 px 0.6603 4s
+EVAL base 0 dir:q4:1:0-2 px 0.6609 4s
+EVAL base 0 dir:q4:1:3-39 px 0.6268 3s
+EVAL base 0 dir:compile:1:3-39 px 0.6669 3s
+EVAL base 0 dir:q4:0.05 px 0.6648 3s
+EVAL base 0 dir:q4:0.1 px 0.6641 3s
+EVAL base 0 dir:q4:0.2 px 0.6599 3s
+EVAL base 0 dir:q4:0.4 px 0.6543 3s
+EVAL base 0 dir:q4:0.7 px 0.6392 3s
+EVAL base 0 dir:q4:1.5 px 0.5937 4s
+EVAL base 0 dir:compile:-1 px 0.6622 4s
+EVAL base 0 dir:compile:13.34 px 0.6678 3s
+EVAL base 0 dir:rand1204001:1 px 0.6112 3s
+EVAL base 0 dir:rand1204002:1 px 0.6241 3s
+EVAL base 0 dir:rand1204003:1 px 0.6674 3s
+EVAL base 0 dir:rand1204011:1:0-2 px 0.6572 3s
+EVAL base 0 dir:rand1204012:1:0-2 px 0.6674 3s
+EVAL base 0 dir:rand1204013:1:0-2 px 0.6607 3s
+loaded stack_s0_lr0.0001_kl1 8192 7s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:-12.77:0-2 px 0.2914 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:-1:0-2 px 0.3801 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:-0.7342:0-2 px 0.3870 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:-0.5:0-2 px 0.3946 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:0.25:0-2 px 0.5255 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:0.5:0-2 px 0.6808 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:1:0-2 px 0.6672 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:2:0-2 px 0.6695 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:4:0-2 px 0.7169 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:12.77:0-2 px 0.8492 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:q4:1:0-2 px 0.3746 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:q4:1:3-39 px 0.3579 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:1:3-39 px 0.4170 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:q4:0.05 px 0.4026 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:q4:0.1 px 0.3969 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:q4:0.2 px 0.3853 2s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:q4:0.4 px 0.3634 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:q4:0.7 px 0.3372 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:q4:1.5 px 0.3205 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:-1 px 0.3769 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:compile:13.34 px 0.8447 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:rand1204001:1 px 0.4766 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:rand1204002:1 px 0.4085 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:rand1204003:1 px 0.4204 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:rand1204011:1:0-2 px 0.4400 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:rand1204012:1:0-2 px 0.4221 3s
+EVAL stack_s0_lr0.0001_kl1 8192 dir:rand1204013:1:0-2 px 0.3991 3s
+loaded stack_s1_lr0.0001_kl1 8192 0s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:-12.77:0-2 px 0.0147 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:-1:0-2 px 0.2769 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:-0.7342:0-2 px 0.3264 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:-0.5:0-2 px 0.3629 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:0.25:0-2 px 0.5454 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:0.5:0-2 px 0.6091 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:1:0-2 px 0.7084 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:2:0-2 px 0.8061 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:4:0-2 px 0.8684 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:12.77:0-2 px 0.9242 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:q4:1:0-2 px 0.2398 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:q4:1:3-39 px 0.4391 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:1:3-39 px 0.4867 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:q4:0.05 px 0.4668 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:q4:0.1 px 0.4459 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:q4:0.2 px 0.4077 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:q4:0.4 px 0.3266 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:q4:0.7 px 0.2505 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:q4:1.5 px 0.2092 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:-1 px 0.2775 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:compile:13.34 px 0.9057 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:rand1204001:1 px 0.4544 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:rand1204002:1 px 0.4629 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:rand1204003:1 px 0.3425 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:rand1204011:1:0-2 px 0.5977 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:rand1204012:1:0-2 px 0.5045 3s
+EVAL stack_s1_lr0.0001_kl1 8192 dir:rand1204013:1:0-2 px 0.4659 3s
+loaded stack_s2_lr0.0001_kl1 8192 0s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:-12.77:0-2 px 0.0000 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:-1:0-2 px 0.1869 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:-0.7342:0-2 px 0.2596 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:-0.5:0-2 px 0.3059 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:0.25:0-2 px 0.5064 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:0.5:0-2 px 0.5665 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:1:0-2 px 0.6745 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:2:0-2 px 0.8238 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:4:0-2 px 0.9354 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:12.77:0-2 px 0.9547 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:q4:1:0-2 px 0.1652 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:q4:1:3-39 px 0.3699 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:1:3-39 px 0.4409 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:q4:0.05 px 0.4222 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:q4:0.1 px 0.3988 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:q4:0.2 px 0.3649 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:q4:0.4 px 0.2883 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:q4:0.7 px 0.1998 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:q4:1.5 px 0.1028 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:-1 px 0.1860 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:compile:13.34 px 0.9387 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:rand1204001:1 px 0.4862 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:rand1204002:1 px 0.5115 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:rand1204003:1 px 0.2086 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:rand1204011:1:0-2 px 0.6163 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:rand1204012:1:0-2 px 0.3989 3s
+EVAL stack_s2_lr0.0001_kl1 8192 dir:rand1204013:1:0-2 px 0.2669 3s
+loaded penall_s0_lr0.0001_kl1 8192 0s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:-12.77:0-2 px 0.3833 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:-1:0-2 px 0.3787 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:-0.7342:0-2 px 0.3781 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:-0.5:0-2 px 0.3795 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:0.25:0-2 px 0.3795 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:0.5:0-2 px 0.3789 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:1:0-2 px 0.3790 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:2:0-2 px 0.3792 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:4:0-2 px 0.3773 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:12.77:0-2 px 0.3752 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:q4:1:0-2 px 0.3736 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:q4:1:3-39 px 0.3277 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:1:3-39 px 0.3790 4s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:q4:0.05 px 0.3699 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:q4:0.1 px 0.3697 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:q4:0.2 px 0.3607 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:q4:0.4 px 0.3440 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:q4:0.7 px 0.3288 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:q4:1.5 px 0.3224 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:-1 px 0.3784 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:compile:13.34 px 0.4323 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:rand1204001:1 px 0.3124 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:rand1204002:1 px 0.3636 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:rand1204003:1 px 0.4080 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:rand1204011:1:0-2 px 0.3605 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:rand1204012:1:0-2 px 0.3836 3s
+EVAL penall_s0_lr0.0001_kl1 8192 dir:rand1204013:1:0-2 px 0.3723 3s
+loaded penall_s1_lr0.0001_kl1 8192 1s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:-12.77:0-2 px 0.4170 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:-1:0-2 px 0.4131 2s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:-0.7342:0-2 px 0.4130 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:-0.5:0-2 px 0.4127 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:0.25:0-2 px 0.4123 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:0.5:0-2 px 0.4118 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:1:0-2 px 0.4124 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:2:0-2 px 0.4140 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:4:0-2 px 0.4120 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:12.77:0-2 px 0.4090 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:q4:1:0-2 px 0.4072 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:q4:1:3-39 px 0.3520 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:1:3-39 px 0.4152 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:q4:0.05 px 0.4098 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:q4:0.1 px 0.4055 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:q4:0.2 px 0.3964 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:q4:0.4 px 0.3814 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:q4:0.7 px 0.3605 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:q4:1.5 px 0.3436 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:-1 px 0.4115 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:compile:13.34 px 0.4612 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:rand1204001:1 px 0.3566 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:rand1204002:1 px 0.3931 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:rand1204003:1 px 0.4443 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:rand1204011:1:0-2 px 0.4010 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:rand1204012:1:0-2 px 0.4158 3s
+EVAL penall_s1_lr0.0001_kl1 8192 dir:rand1204013:1:0-2 px 0.4060 3s
+loaded shuf_s0_lr0.0001_kl1 8192 0s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:-12.77:0-2 px 0.5906 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:-1:0-2 px 0.5863 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:-0.7342:0-2 px 0.5854 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:-0.5:0-2 px 0.5851 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:0.25:0-2 px 0.5857 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:0.5:0-2 px 0.5850 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:1:0-2 px 0.5838 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:2:0-2 px 0.5835 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:4:0-2 px 0.5833 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:12.77:0-2 px 0.5817 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:q4:1:0-2 px 0.5802 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:q4:1:3-39 px 0.5171 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:1:3-39 px 0.5917 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:q4:0.05 px 0.5838 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:q4:0.1 px 0.5799 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:q4:0.2 px 0.5727 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:q4:0.4 px 0.5592 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:q4:0.7 px 0.5370 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:q4:1.5 px 0.4812 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:-1 px 0.5812 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:compile:13.34 px 0.5999 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:rand1204001:1 px 0.5274 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:rand1204002:1 px 0.5683 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:rand1204003:1 px 0.5999 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:rand1204011:1:0-2 px 0.5759 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:rand1204012:1:0-2 px 0.5898 3s
+EVAL shuf_s0_lr0.0001_kl1 8192 dir:rand1204013:1:0-2 px 0.5796 2s
+loaded shuf_s1_lr0.0001_kl1 8192 0s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:-12.77:0-2 px 0.5758 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:-1:0-2 px 0.5730 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:-0.7342:0-2 px 0.5719 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:-0.5:0-2 px 0.5712 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:0.25:0-2 px 0.5688 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:0.5:0-2 px 0.5708 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:1:0-2 px 0.5714 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:2:0-2 px 0.5714 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:4:0-2 px 0.5706 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:12.77:0-2 px 0.5663 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:q4:1:0-2 px 0.5707 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:q4:1:3-39 px 0.5094 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:1:3-39 px 0.5753 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:q4:0.05 px 0.5668 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:q4:0.1 px 0.5661 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:q4:0.2 px 0.5598 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:q4:0.4 px 0.5496 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:q4:0.7 px 0.5313 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:q4:1.5 px 0.4779 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:-1 px 0.5684 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:compile:13.34 px 0.5900 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:rand1204001:1 px 0.5135 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:rand1204002:1 px 0.5560 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:rand1204003:1 px 0.5876 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:rand1204011:1:0-2 px 0.5630 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:rand1204012:1:0-2 px 0.5767 2s
+EVAL shuf_s1_lr0.0001_kl1 8192 dir:rand1204013:1:0-2 px 0.5651 2s
+stack   src:compiled  per-seed [0.2555 0.2289 0.2406] mean +0.2417 [+0.2085, +0.2748]
+stack   src:emu       per-seed [0.0022 0.0133 0.0101] mean +0.0085 [-0.0057, +0.0228]
+stack   src:q4        per-seed [-0.0429 -0.2221 -0.2473] mean -0.1708 [-0.4477, +0.1061]
+penall  src:compiled  per-seed [-0.0056 -0.006 ] mean -0.0058 [-0.0083, -0.0033]
+penall  src:emu       per-seed [-0.004 -0.002] mean -0.0030 [-0.0152, +0.0092]
+penall  src:q4        per-seed [-0.0108 -0.0197] mean -0.0153 [-0.0714, +0.0409]
+shuf    src:compiled  per-seed [ 0.0006 -0.003 ] mean -0.0012 [-0.0241, +0.0216]
+shuf    src:emu       per-seed [ 0.001  -0.0037] mean -0.0014 [-0.0307, +0.0280]
+shuf    src:q4        per-seed [-0.0283 -0.0191] mean -0.0237 [-0.0824, +0.0350]
+#36865 sendt
+#36866 sendt
+W1206 13:42:14.177000 24719 /Users/esben/work/oracle-1204-4-bit-switch/swarm-oracle-1204-4-bit-switch/code/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 3962.33it/s]
+loaded stack_s0_lr0.0001_kl1 4096 2s
+EVAL stack_s0_lr0.0001_kl1 4096 src:eager px 0.3691 3s
+EVAL stack_s0_lr0.0001_kl1 4096 src:compiled px 0.5983 2s
+EVAL stack_s0_lr0.0001_kl1 4096 src:emu px 0.3761 2s
+EVAL stack_s0_lr0.0001_kl1 4096 src:q4 px 0.1635 2s
+loaded stack_s1_lr0.0001_kl1 4096 0s
+EVAL stack_s1_lr0.0001_kl1 4096 src:eager px 0.4536 2s
+EVAL stack_s1_lr0.0001_kl1 4096 src:compiled px 0.7169 2s
+EVAL stack_s1_lr0.0001_kl1 4096 src:emu px 0.4648 2s
+EVAL stack_s1_lr0.0001_kl1 4096 src:q4 px 0.1598 2s
+loaded stack_s2_lr0.0001_kl1 4096 0s
+EVAL stack_s2_lr0.0001_kl1 4096 src:eager px 0.4549 3s
+EVAL stack_s2_lr0.0001_kl1 4096 src:compiled px 0.6716 2s
+EVAL stack_s2_lr0.0001_kl1 4096 src:emu px 0.4610 3s
+EVAL stack_s2_lr0.0001_kl1 4096 src:q4 px 0.1990 3s
+loaded penall_s0_lr0.0001_kl1 4096 0s
+EVAL penall_s0_lr0.0001_kl1 4096 src:eager px 0.3200 3s
+EVAL penall_s0_lr0.0001_kl1 4096 src:compiled px 0.3219 3s
+EVAL penall_s0_lr0.0001_kl1 4096 src:emu px 0.3211 3s
+EVAL penall_s0_lr0.0001_kl1 4096 src:q4 px 0.2695 3s
+loaded penall_s1_lr0.0001_kl1 4096 1s
+EVAL penall_s1_lr0.0001_kl1 4096 src:eager px 0.3631 3s
+EVAL penall_s1_lr0.0001_kl1 4096 src:compiled px 0.3650 3s
+EVAL penall_s1_lr0.0001_kl1 4096 src:emu px 0.3630 3s
+EVAL penall_s1_lr0.0001_kl1 4096 src:q4 px 0.3133 3s
+loaded shuf_s0_lr0.0001_kl1 4096 0s
+EVAL shuf_s0_lr0.0001_kl1 4096 src:eager px 0.5521 3s
+EVAL shuf_s0_lr0.0001_kl1 4096 src:compiled px 0.5589 2s
+EVAL shuf_s0_lr0.0001_kl1 4096 src:emu px 0.5534 2s
+EVAL shuf_s0_lr0.0001_kl1 4096 src:q4 px 0.4818 2s
+loaded shuf_s1_lr0.0001_kl1 4096 0s
+EVAL shuf_s1_lr0.0001_kl1 4096 src:eager px 0.5249 2s
+EVAL shuf_s1_lr0.0001_kl1 4096 src:compiled px 0.5285 2s
+EVAL shuf_s1_lr0.0001_kl1 4096 src:emu px 0.5255 2s
+EVAL shuf_s1_lr0.0001_kl1 4096 src:q4 px 0.4663 2s
+stack   src:compiled  per-seed [0.2555 0.2289 0.2406] mean +0.2417 [+0.2085, +0.2748]
+stack   src:emu       per-seed [0.0022 0.0133 0.0101] mean +0.0085 [-0.0057, +0.0228]
+stack   src:q4        per-seed [-0.0429 -0.2221 -0.2473] mean -0.1708 [-0.4477, +0.1061]
+penall  src:compiled  per-seed [-0.0056 -0.006 ] mean -0.0058 [-0.0083, -0.0033]
+penall  src:emu       per-seed [-0.004 -0.002] mean -0.0030 [-0.0152, +0.0092]
+penall  src:q4        per-seed [-0.0108 -0.0197] mean -0.0153 [-0.0714, +0.0409]
+shuf    src:compiled  per-seed [ 0.0006 -0.003 ] mean -0.0012 [-0.0241, +0.0216]
+shuf    src:emu       per-seed [ 0.001  -0.0037] mean -0.0014 [-0.0307, +0.0280]
+shuf    src:q4        per-seed [-0.0283 -0.0191] mean -0.0237 [-0.0824, +0.0350]
+#36883 sendt

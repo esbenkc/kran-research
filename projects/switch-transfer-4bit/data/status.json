@@ -1,0 +1,114 @@
+{
+ "status": "REJECTED",
+ "sub_label": null,
+ "gates": {
+  "H1": true,
+  "H2": true,
+  "H3": true
+ },
+ "H3": {
+  "test": {
+   "q4_c0_is_E": true,
+   "q4_c1_is_Q": true,
+   "compile_c0_is_E": true,
+   "compile_c1_is_C": true,
+   "compile02_c0_is_E": true
+  },
+  "dev": {
+   "q4_c0_is_E": true,
+   "q4_c1_is_Q": true,
+   "compile_c0_is_E": true,
+   "compile_c1_is_C": true,
+   "compile02_c0_is_E": true
+  },
+  "pass": true
+ },
+ "midterm_pass": true,
+ "controls_dGAP_Q": {
+  "penall_s0": -0.010833599390846303,
+  "penall_s1": -0.019675413186669176,
+  "shuf_s0": -0.028312304048940858,
+  "shuf_s1": -0.019072227594806465
+ },
+ "controls_pass": true,
+ "mains": {
+  "0": {
+   "dGAP_Q": -0.0428978557177561,
+   "ci": [
+    -0.06161681911630421,
+    -0.02345808944264196
+   ],
+   "dGAP_C": 0.2555278310066205,
+   "dGAP_M": 0.0021619755633582828,
+   "share_Q": -0.16787938734017843,
+   "share_M": 0.008460822270675744,
+   "YES": false,
+   "NO": true,
+   "P1_pred": -0.02535432537632005,
+   "P1": "UNINFORMATIVE",
+   "P2_in_band": false,
+   "P3": false,
+   "share_in_40_60": false
+  },
+  "1": {
+   "dGAP_Q": -0.22213755734269397,
+   "ci": [
+    -0.24752964938145397,
+    -0.19719919068337619
+   ],
+   "dGAP_C": 0.22888931511784905,
+   "dGAP_M": 0.013333314716583118,
+   "share_Q": -0.9705020840676692,
+   "share_M": 0.05825223737385097,
+   "YES": false,
+   "NO": true,
+   "P1_pred": -0.15456839145153936,
+   "P1": "MISS",
+   "P2_in_band": false,
+   "P3": false,
+   "share_in_40_60": false
+  },
+  "2": {
+   "dGAP_Q": -0.24728987878986686,
+   "ci": [
+    -0.27780206278496433,
+    -0.21651539508004397
+   ],
+   "dGAP_C": 0.2406086278092698,
+   "dGAP_M": 0.010145841078337981,
+   "share_Q": -1.0277681271924017,
+   "share_M": 0.0421674034331827,
+   "YES": false,
+   "NO": true,
+   "P1_pred": -0.17522696123016432,
+   "P1": "MISS",
+   "P2_in_band": false,
+   "P3": false,
+   "share_in_40_60": false
+  }
+ },
+ "n_YES": 0,
+ "n_NO": 3,
+ "P1": "misses",
+ "P2": "misses",
+ "P3": "misses",
+ "prereg_clauses": {
+  "1_gap_ge_10_in_2of3": false,
+  "2_penall_under_3": true,
+  "3_share_40_60_in_2of3": false,
+  "4_P3": false
+ },
+ "prereg_outcome": "failed",
+ "seed_level_dGAP_Q": {
+  "mean": -0.17077509728343898,
+  "sd": 0.11145672479209806,
+  "lo": -0.4476712972589851,
+  "hi": 0.10612110269210712,
+  "n": 3,
+  "per_seed": [
+   -0.0428978557177561,
+   -0.22213755734269397,
+   -0.24728987878986686
+  ]
+ }
+}

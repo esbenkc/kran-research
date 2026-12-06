@@ -85,7 +85,7 @@ def build_inputs(v: str, Z: dict, gidx: np.ndarray) -> torch.Tensor:
 
 @torch.no_grad()
 def run_variant(tail, w_out, Z, te, xs, v):
-    px, lsh, ish = [], hashlib.sha256(), hashlib.sha256()
+    px, top1, lsh, ish = [], [], hashlib.sha256(), hashlib.sha256()
     for s in range(0, len(te), BS):
         gidx = np.array(te[s:s + BS])
         h = build_inputs(v, Z, gidx)
@@ -93,7 +93,8 @@ def run_variant(tail, w_out, Z, te, xs, v):
         lg = tail(h.to(DEV), w_out)  # float32 [B, V], from bf16 logits (Tail.forward)
         lsh.update(lg.cpu().numpy().tobytes())
         px.append(torch.softmax(lg, -1)[:, xs].sum(-1).cpu().double().numpy())
-    return np.concatenate(px), lsh.hexdigest(), ish.hexdigest()
+        top1.append(lg.argmax(-1).cpu().numpy())
+    return np.concatenate(px), np.concatenate(top1), lsh.hexdigest(), ish.hexdigest()
 
 
 def load_sd(tail, sd):
@@ -150,7 +151,8 @@ def main() -> None:
         for st in (int(s) for s in steps.split(",")):
             op = od / f"{run}_{st}.json"
             res = json.loads(op.read_text()) if op.exists() else {"test_ids": [pid[i] for i in te], "variants": {}}
-            todo = [v for v in a.variants if v not in res["variants"]]
+            # a variant saved before top-1 tokens were kept is run again; its logits must be bit-identical
+            todo = [v for v in a.variants if v not in res["variants"] or "top1" not in res["variants"][v]]
             if not todo:
                 print("skip", run, st, flush=True)
                 continue
@@ -164,8 +166,12 @@ def main() -> None:
             print("loaded", run, st, f"{time.time() - t0:.0f}s", flush=True)
             for v in todo:
                 t1 = time.time()
-                px, lsha, isha = run_variant(tail, w_out, Z, te, xs, v)
-                res["variants"][v] = {"px": px.tolist(), "logit_sha": lsha, "input_sha": isha}
+                px, top1, lsha, isha = run_variant(tail, w_out, Z, te, xs, v)
+                old = res["variants"].get(v)
+                if old is not None:
+                    assert old["logit_sha"] == lsha and old["input_sha"] == isha, ("rerun differs", run, st, v)
+                res["variants"][v] = {"px": px.tolist(), "top1": top1.tolist(), "logit_sha": lsha, "input_sha": isha,
+                                      **({"rerun_bit_equal": True} if old is not None else {})}
                 tmp = op.with_suffix(".tmp")
                 tmp.write_text(json.dumps(res))
                 tmp.replace(op)

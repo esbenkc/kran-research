@@ -38,6 +38,21 @@ def main() -> None:
                     cl = "controls" if v == "src:q4" else claim
                 rows.append(f"| {cl} | {s} | {arm} {v[4:]} | {CTRL.get(arm, 'none')} | dGAP {f(r['dgap'])} "
                             f"[{f(r['lo'])}, {f(r['hi'])}] | data/transfer/{arm}_s{s}_lr0.0001_kl1_8192.json |")
+    mech = (("dir:q4:1:0-2", "4-bit effect sits at rows 0-2", "E with rows 0-2 from Q"),
+            ("dir:q4:1:3-39", "4-bit effect sits at rows 0-2", "Q with rows 0-2 from E"),
+            ("dir:compile:-12.77:0-2", "direction, not size", "compile mirror at 4-bit size, rows 0-2"),
+            ("dir:compile:12.77:0-2", "direction, not size", "compile direction at 4-bit size, rows 0-2"),
+            ("dir:rand1204011:1:0-2", "direction, not size", "random rows 0-2 at 4-bit size, draw 1"),
+            ("dir:rand1204012:1:0-2", "direction, not size", "random rows 0-2 at 4-bit size, draw 2"),
+            ("dir:rand1204013:1:0-2", "direction, not size", "random rows 0-2 at 4-bit size, draw 3"),
+            ("dir:compile:-0.7342:0-2", "P1 forecast (linear readout)", "compile offset x -0.7342 at rows 0-2"))
+    for v, claim, desc in mech:
+        for arm, seeds in (("stack", (0, 1, 2)), ("penall", (0, 1))):
+            for s in seeds:
+                r = by.get((arm, s, v))
+                if r is not None:
+                    rows.append(f"| {claim} | {s} | {arm} {desc} | {CTRL.get(arm, 'none')} | dGAP {f(r['dgap'])} "
+                                f"[{f(r['lo'])}, {f(r['hi'])}] | data/transfer/{arm}_s{s}_lr0.0001_kl1_8192.json |")
     ub = {u["variant"]: u for u in an["untrained"]}
     if "src:q4" in ub:
         u = ub["src:q4"]

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: ddef532ad312d17d97be6d25349478ee3fa3a72a
+sha256: 77635c382bac8430af6eea46dbb661cf3818e69be3ef9dc57a7e667ba7dc1c55
+pushed: 2026-12-06T23:22:41Z
+branch: swarm/oracle-1205-audit-the-build
+url: https://github.com/esbenkc/kran-research/blob/ddef532ad312d17d97be6d25349478ee3fa3a72a/projects/reward-switch-audit-8b/PREREG.md
+-->
+
 # PRE-REGISTRATION — reward-switch-audit-8b (room oracle-1205-audit-the-build)
 
 Written by Iris (research) from the goal's PRE-REGISTERED PREDICTION (fixed 2026-12-05 01:54 CET by the scout and the

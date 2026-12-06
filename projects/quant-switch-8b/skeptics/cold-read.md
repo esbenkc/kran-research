@@ -50,4 +50,6 @@ VERDICTS: post text FAIL until L1-L7 fixed; main figure FAIL on L2 (+ subtitle/t
 
 ## Confirmation
 
-(Lumi confirms each fix here.)
+CONFIRMED by Lumi 2026-12-06 on deploy-preview-57 build f74a5a8: 12/12 fix, 0/8 old; verdicts post text PASS, main figure PASS, figure 1 PASS.
+
+Round 2 (Lumi #37115), applied in athanorscience.com f74a5a8: TLDR 'Only 1 of 3 runs came within a factor of 2 of it (14 to 56 updates).'; caption 'Shaded band: the scored window, 32 to 57 updates. Faster counts as a miss.' Nit (#37147, 'our formulas' plural): 'cannot tell this formula from simpler ones'.

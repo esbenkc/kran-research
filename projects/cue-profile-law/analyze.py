@@ -240,7 +240,8 @@ def write_matrix(res):
         arm = x["arm"]
         claim = "headline" if arm in ("P", "REPLAY", "L") and x["cell"] != "HARNESS-CHECK" else (
             "control" if arm == "CF" else ("harness check" if x["cell"] == "HARNESS-CHECK" else "secondary"))
-        ctrl = "coin flip (penalty on an independent coin)" if arm == "CF" else "none"
+        ctrl = {"CF": "coin flip (penalty on an independent coin)",  # PREREG s2 roles: REPLAY and L are gates
+                "REPLAY": "known-answer gate (real build replay)", "L": "law check (first-3 cue)"}.get(arm, "none")
         T = f"T {x['T']}" if x["T"] else f"no switch by {x['last_check']} ({x['reason']})"
         fcs = ""
         if x.get("forecast"):

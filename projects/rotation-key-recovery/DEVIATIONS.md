@@ -26,5 +26,7 @@
   held-out loss of the random-table variants at d = 128: 3.78 nats after 6.6M tokens). The table stays the frozen
   random public E and the head stays tied, so no stored matrix sits in the key basis. The bias is indexed by token and
   does not depend on the input, so it carries no information about R (Kasper #36726). Training tokens per width T(d) are
-  set by the bar 'unkeyed held-out loss <= 3.0 nats' (Tove #36723); a width that cannot reach it ships with its loss as a
-  stated limit. Status rule, thresholds and primary metric are unchanged.
+  set by the bar 'unkeyed held-out loss below the bigram table, 3.62 nats' (Vera #36782, Tove FINAL #36784; replaces the
+  first 3.0-nat target of #36723); a width that cannot get below it by Dec 7 10:00 CET ships with its loss next to
+  unigram 6.01 / bigram 3.62 as a stated limit (Felix #36735, #36786). The untied-head proposal (#36778) was refused for
+  the primary build (Kasper #36780, Vera #36782, Iris #36779, Tove #36784, Felix #36786). Status rule, thresholds and primary metric are unchanged.

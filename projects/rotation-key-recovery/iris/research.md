@@ -32,3 +32,9 @@ Both align two DISTRIBUTIONS of vectors; our attacker instead gets a loss signal
 
 ## Novelty statement (draft)
 We found no earlier measurement of how many unpaired public tokens an attacker with the keyed weights needs to recover a dense orthogonal input key trained in from the start. Closest: Kiya (trained-in keys, vision, permutations), ConjFormer (orthogonal input keys, attacker uses public unkeyed weights), PMA (unpaired alignment of obfuscated streams without weights). Say "we found no earlier measurement", never "first".
+
+## Counting law sources (Vera #36619, frozen as PREREG 2(6b))
+- Akaike, "A new look at the statistical model identification", IEEE TAC 19(6):716-723, 1974 (AIC: held-out excess = p/(2N) per sample for a well-specified MLE).
+- Takeuchi 1976 (TIC; misspecified version tr(H^-1 J)/(2N)); neural-network form: Murata, Yoshizawa, Amari, "Network information criterion — determining the number of hidden units for an artificial neural network model", IEEE TNN 5(6):865-872, 1994 (https://www.semanticscholar.org/paper/a09e0b406bc1bd2701a15c873770aa1e1b631097).
+- Thomas, Pedregosa, van Merriënboer, Manzagol, Bengio, Le Roux, "On the interplay between noise and curvature and its effect on optimization and generalization" (v1 title "Information matrices and generalization"), AISTATS 2020, https://arxiv.org/abs/1906.07774 — abstract: both curvature (H) and gradient noise (J) set the generalization gap; separates Fisher, Hessian and gradient covariance. Use it for "p becomes tr(H^-1 J) when the model is miscalibrated".
+- My retraction (#36628): per-token Fisher rank only sets where ERM stops being underdetermined (N ~ p/rank); above it the excess is p/(2N) whatever the rank. Escape that lowers the slope: flat directions on the compact group saturate (each direction adds min(1/(2N), its bounded loss range)).

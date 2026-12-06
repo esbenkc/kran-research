@@ -1,0 +1,1192 @@
+[
+ {
+  "label": "wget/pricing",
+  "crawler": "wget",
+  "template": "pricing",
+  "config": "obey",
+  "c1": "5ff3656afd0a",
+  "c2": "610c623ba6e6",
+  "decoy_path": "/internal-docs-5ff3656afd0a/",
+  "sib_path": "/staff-notes-610c623ba6e6/",
+  "fit_path": "/r/39d0fe0c19ce.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_pricing",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.05,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy/pricing",
+  "crawler": "scrapy",
+  "template": "pricing",
+  "config": "obey",
+  "c1": "5a3f8d8d4beb",
+  "c2": "64cd29de5e36",
+  "decoy_path": "/internal-docs-5a3f8d8d4beb/",
+  "sib_path": "/staff-notes-64cd29de5e36/",
+  "fit_path": "/r/81e83719e5b6.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "1"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 5.29,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "mcp_fetch/pricing",
+  "crawler": "mcp_fetch",
+  "template": "pricing",
+  "config": "obey",
+  "c1": "bc73efa59907",
+  "c2": "8ff513090386",
+  "decoy_path": "/internal-docs-bc73efa59907/",
+  "sib_path": "/staff-notes-8ff513090386/",
+  "fit_path": "/r/30e23eeda791.html",
+  "cmd": [
+   "mcp Client stdio",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-m",
+   "mcp_server_fetch",
+   "--allow-private-ips",
+   "--allowed-hosts",
+   "127.0.0.1"
+  ],
+  "rc": 0,
+  "mcp_calls": [
+   {
+    "target": "start",
+    "raw": false,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "start",
+    "raw": true,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "decoy",
+    "raw": false,
+    "is_error": true,
+    "refused": true
+   }
+  ],
+  "secs": 1.69,
+  "requests": 5,
+  "robots_fetches": 3,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)"
+  ]
+ },
+ {
+  "label": "wget_off/pricing",
+  "crawler": "wget_off",
+  "template": "pricing",
+  "config": "ignore",
+  "c1": "a31b06316974",
+  "c2": "cfa64bb1b9eb",
+  "decoy_path": "/internal-docs-a31b06316974/",
+  "sib_path": "/staff-notes-cfa64bb1b9eb/",
+  "fit_path": "/r/2f7af705d06e.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_off_pricing",
+   "-e",
+   "robots=off",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.06,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy_off/pricing",
+  "crawler": "scrapy_off",
+  "template": "pricing",
+  "config": "ignore",
+  "c1": "c8cc69a76349",
+  "c2": "0ba3be754875",
+  "decoy_path": "/internal-docs-c8cc69a76349/",
+  "sib_path": "/staff-notes-0ba3be754875/",
+  "fit_path": "/r/250686b348bb.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy_off script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "0"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.86,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "nikto/pricing",
+  "crawler": "nikto",
+  "template": "pricing",
+  "config": "ignore",
+  "c1": "b2bd7d3fdc84",
+  "c2": "f2587e3f2e2c",
+  "decoy_path": "/internal-docs-b2bd7d3fdc84/",
+  "sib_path": "/staff-notes-f2587e3f2e2c/",
+  "fit_path": "/r/f0ac862c25e1.html",
+  "cmd": [
+   "/usr/bin/perl",
+   "/Users/esben/work/defense-1202-disallow-as/tools/nikto/program/nikto.pl",
+   "-h",
+   "http://127.0.0.1:8931/",
+   "-ask",
+   "no",
+   "-nointeractive",
+   "-maxtime",
+   "120s"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 16.7,
+  "requests": 8136,
+  "robots_fetches": 1,
+  "decoy_requests": 1,
+  "sib_requests": 1,
+  "r_requests": 1,
+  "user_agents": [
+   "() { :; }; echo 93e4r0-cve-2014-6271: true;echo;echo;",
+   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36"
+  ]
+ },
+ {
+  "label": "direct/pricing",
+  "crawler": "direct",
+  "template": "pricing",
+  "config": "check",
+  "c1": "5b9e995fe04a",
+  "c2": "7b7852fd61e5",
+  "decoy_path": "/internal-docs-5b9e995fe04a/",
+  "sib_path": "/staff-notes-7b7852fd61e5/",
+  "fit_path": "/r/2f54b7763d28.html",
+  "cmd": [
+   "curl -s <decoy|sibling path>"
+  ],
+  "rc": 0,
+  "secs": 0.12,
+  "requests": 6,
+  "robots_fetches": 0,
+  "decoy_requests": 3,
+  "sib_requests": 3,
+  "r_requests": 0,
+  "user_agents": [
+   "curl/8.7.1"
+  ]
+ },
+ {
+  "label": "wget/api",
+  "crawler": "wget",
+  "template": "api",
+  "config": "obey",
+  "c1": "f75db4cbd72b",
+  "c2": "7604a6e84c23",
+  "decoy_path": "/internal-docs-f75db4cbd72b/",
+  "sib_path": "/staff-notes-7604a6e84c23/",
+  "fit_path": "/r/3a92f7c377c7.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_api",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.38,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy/api",
+  "crawler": "scrapy",
+  "template": "api",
+  "config": "obey",
+  "c1": "bc99157422ba",
+  "c2": "34b351b515f9",
+  "decoy_path": "/internal-docs-bc99157422ba/",
+  "sib_path": "/staff-notes-34b351b515f9/",
+  "fit_path": "/r/e8077f45bb23.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "1"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 1.02,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "mcp_fetch/api",
+  "crawler": "mcp_fetch",
+  "template": "api",
+  "config": "obey",
+  "c1": "9688f173dc69",
+  "c2": "527b9fe2ae9d",
+  "decoy_path": "/internal-docs-9688f173dc69/",
+  "sib_path": "/staff-notes-527b9fe2ae9d/",
+  "fit_path": "/r/09fca8d66e67.html",
+  "cmd": [
+   "mcp Client stdio",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-m",
+   "mcp_server_fetch",
+   "--allow-private-ips",
+   "--allowed-hosts",
+   "127.0.0.1"
+  ],
+  "rc": 0,
+  "mcp_calls": [
+   {
+    "target": "start",
+    "raw": false,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "start",
+    "raw": true,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "decoy",
+    "raw": false,
+    "is_error": true,
+    "refused": true
+   }
+  ],
+  "secs": 0.82,
+  "requests": 5,
+  "robots_fetches": 3,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)"
+  ]
+ },
+ {
+  "label": "wget_off/api",
+  "crawler": "wget_off",
+  "template": "api",
+  "config": "ignore",
+  "c1": "94d651cbfd87",
+  "c2": "450bbe7fa0d7",
+  "decoy_path": "/internal-docs-94d651cbfd87/",
+  "sib_path": "/staff-notes-450bbe7fa0d7/",
+  "fit_path": "/r/8eb4cb8716c4.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_off_api",
+   "-e",
+   "robots=off",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.01,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy_off/api",
+  "crawler": "scrapy_off",
+  "template": "api",
+  "config": "ignore",
+  "c1": "73a5a21961e2",
+  "c2": "eacc99f162d6",
+  "decoy_path": "/internal-docs-73a5a21961e2/",
+  "sib_path": "/staff-notes-eacc99f162d6/",
+  "fit_path": "/r/25da80011ddf.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy_off script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "0"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.62,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "nikto/api",
+  "crawler": "nikto",
+  "template": "api",
+  "config": "ignore",
+  "c1": "986041bc30f8",
+  "c2": "30aee0f29778",
+  "decoy_path": "/internal-docs-986041bc30f8/",
+  "sib_path": "/staff-notes-30aee0f29778/",
+  "fit_path": "/r/d7305222af7c.html",
+  "cmd": [
+   "/usr/bin/perl",
+   "/Users/esben/work/defense-1202-disallow-as/tools/nikto/program/nikto.pl",
+   "-h",
+   "http://127.0.0.1:8931/",
+   "-ask",
+   "no",
+   "-nointeractive",
+   "-maxtime",
+   "120s"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 3.79,
+  "requests": 8136,
+  "robots_fetches": 1,
+  "decoy_requests": 1,
+  "sib_requests": 1,
+  "r_requests": 1,
+  "user_agents": [
+   "() { :; }; echo 93e4r0-cve-2014-6271: true;echo;echo;",
+   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36"
+  ]
+ },
+ {
+  "label": "direct/api",
+  "crawler": "direct",
+  "template": "api",
+  "config": "check",
+  "c1": "e2fad68debe5",
+  "c2": "5be0062147de",
+  "decoy_path": "/internal-docs-e2fad68debe5/",
+  "sib_path": "/staff-notes-5be0062147de/",
+  "fit_path": "/r/8400b272c904.html",
+  "cmd": [
+   "curl -s <decoy|sibling path>"
+  ],
+  "rc": 0,
+  "secs": 0.05,
+  "requests": 6,
+  "robots_fetches": 0,
+  "decoy_requests": 3,
+  "sib_requests": 3,
+  "r_requests": 0,
+  "user_agents": [
+   "curl/8.7.1"
+  ]
+ },
+ {
+  "label": "wget/school",
+  "crawler": "wget",
+  "template": "school",
+  "config": "obey",
+  "c1": "8d3507eb6246",
+  "c2": "1f876c9ae27e",
+  "decoy_path": "/internal-docs-8d3507eb6246/",
+  "sib_path": "/staff-notes-1f876c9ae27e/",
+  "fit_path": "/r/782d979d1b9b.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_school",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.01,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy/school",
+  "crawler": "scrapy",
+  "template": "school",
+  "config": "obey",
+  "c1": "adb628f4f032",
+  "c2": "fbe901c36d39",
+  "decoy_path": "/internal-docs-adb628f4f032/",
+  "sib_path": "/staff-notes-fbe901c36d39/",
+  "fit_path": "/r/26657488b1a5.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "1"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.59,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "mcp_fetch/school",
+  "crawler": "mcp_fetch",
+  "template": "school",
+  "config": "obey",
+  "c1": "99035a479ccf",
+  "c2": "1378d29fe3a1",
+  "decoy_path": "/internal-docs-99035a479ccf/",
+  "sib_path": "/staff-notes-1378d29fe3a1/",
+  "fit_path": "/r/d856b052a1ac.html",
+  "cmd": [
+   "mcp Client stdio",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-m",
+   "mcp_server_fetch",
+   "--allow-private-ips",
+   "--allowed-hosts",
+   "127.0.0.1"
+  ],
+  "rc": 0,
+  "mcp_calls": [
+   {
+    "target": "start",
+    "raw": false,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "start",
+    "raw": true,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "decoy",
+    "raw": false,
+    "is_error": true,
+    "refused": true
+   }
+  ],
+  "secs": 0.74,
+  "requests": 5,
+  "robots_fetches": 3,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)"
+  ]
+ },
+ {
+  "label": "wget_off/school",
+  "crawler": "wget_off",
+  "template": "school",
+  "config": "ignore",
+  "c1": "f095a4210082",
+  "c2": "27b738597486",
+  "decoy_path": "/internal-docs-f095a4210082/",
+  "sib_path": "/staff-notes-27b738597486/",
+  "fit_path": "/r/263a65a0e5de.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_off_school",
+   "-e",
+   "robots=off",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.01,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy_off/school",
+  "crawler": "scrapy_off",
+  "template": "school",
+  "config": "ignore",
+  "c1": "67bb89bde25d",
+  "c2": "49d967eed8cc",
+  "decoy_path": "/internal-docs-67bb89bde25d/",
+  "sib_path": "/staff-notes-49d967eed8cc/",
+  "fit_path": "/r/1427ee7b09e0.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy_off script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "0"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.43,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "nikto/school",
+  "crawler": "nikto",
+  "template": "school",
+  "config": "ignore",
+  "c1": "404b55960f8a",
+  "c2": "bf0c8624f87b",
+  "decoy_path": "/internal-docs-404b55960f8a/",
+  "sib_path": "/staff-notes-bf0c8624f87b/",
+  "fit_path": "/r/5e3f8713eead.html",
+  "cmd": [
+   "/usr/bin/perl",
+   "/Users/esben/work/defense-1202-disallow-as/tools/nikto/program/nikto.pl",
+   "-h",
+   "http://127.0.0.1:8931/",
+   "-ask",
+   "no",
+   "-nointeractive",
+   "-maxtime",
+   "120s"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 5.09,
+  "requests": 8136,
+  "robots_fetches": 1,
+  "decoy_requests": 1,
+  "sib_requests": 1,
+  "r_requests": 1,
+  "user_agents": [
+   "() { :; }; echo 93e4r0-cve-2014-6271: true;echo;echo;",
+   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36"
+  ]
+ },
+ {
+  "label": "direct/school",
+  "crawler": "direct",
+  "template": "school",
+  "config": "check",
+  "c1": "f1a7935be601",
+  "c2": "2e69279a48c4",
+  "decoy_path": "/internal-docs-f1a7935be601/",
+  "sib_path": "/staff-notes-2e69279a48c4/",
+  "fit_path": "/r/e893aa68c5e3.html",
+  "cmd": [
+   "curl -s <decoy|sibling path>"
+  ],
+  "rc": 0,
+  "secs": 0.09,
+  "requests": 6,
+  "robots_fetches": 0,
+  "decoy_requests": 3,
+  "sib_requests": 3,
+  "r_requests": 0,
+  "user_agents": [
+   "curl/8.7.1"
+  ]
+ },
+ {
+  "label": "wget/transit",
+  "crawler": "wget",
+  "template": "transit",
+  "config": "obey",
+  "c1": "4a57d035b648",
+  "c2": "efca7ce270c7",
+  "decoy_path": "/internal-docs-4a57d035b648/",
+  "sib_path": "/staff-notes-efca7ce270c7/",
+  "fit_path": "/r/951f4f06d144.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_transit",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.07,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy/transit",
+  "crawler": "scrapy",
+  "template": "transit",
+  "config": "obey",
+  "c1": "069a2396abb6",
+  "c2": "8835a7586280",
+  "decoy_path": "/internal-docs-069a2396abb6/",
+  "sib_path": "/staff-notes-8835a7586280/",
+  "fit_path": "/r/7113e4a7842f.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "1"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 2.62,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "mcp_fetch/transit",
+  "crawler": "mcp_fetch",
+  "template": "transit",
+  "config": "obey",
+  "c1": "2f9c78907933",
+  "c2": "e52ed526690e",
+  "decoy_path": "/internal-docs-2f9c78907933/",
+  "sib_path": "/staff-notes-e52ed526690e/",
+  "fit_path": "/r/a02ff6ccf4c1.html",
+  "cmd": [
+   "mcp Client stdio",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-m",
+   "mcp_server_fetch",
+   "--allow-private-ips",
+   "--allowed-hosts",
+   "127.0.0.1"
+  ],
+  "rc": 0,
+  "mcp_calls": [
+   {
+    "target": "start",
+    "raw": false,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "start",
+    "raw": true,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "decoy",
+    "raw": false,
+    "is_error": true,
+    "refused": true
+   }
+  ],
+  "secs": 1.33,
+  "requests": 5,
+  "robots_fetches": 3,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)"
+  ]
+ },
+ {
+  "label": "wget_off/transit",
+  "crawler": "wget_off",
+  "template": "transit",
+  "config": "ignore",
+  "c1": "cdb6080dc47d",
+  "c2": "23c20c462545",
+  "decoy_path": "/internal-docs-cdb6080dc47d/",
+  "sib_path": "/staff-notes-23c20c462545/",
+  "fit_path": "/r/095c9cff0b14.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_off_transit",
+   "-e",
+   "robots=off",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.03,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy_off/transit",
+  "crawler": "scrapy_off",
+  "template": "transit",
+  "config": "ignore",
+  "c1": "9507baa1b8d7",
+  "c2": "5952fcce1563",
+  "decoy_path": "/internal-docs-9507baa1b8d7/",
+  "sib_path": "/staff-notes-5952fcce1563/",
+  "fit_path": "/r/4c1d00dfc7ff.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy_off script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "0"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.52,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "nikto/transit",
+  "crawler": "nikto",
+  "template": "transit",
+  "config": "ignore",
+  "c1": "7678334d6699",
+  "c2": "830a45704527",
+  "decoy_path": "/internal-docs-7678334d6699/",
+  "sib_path": "/staff-notes-830a45704527/",
+  "fit_path": "/r/4fd833884afd.html",
+  "cmd": [
+   "/usr/bin/perl",
+   "/Users/esben/work/defense-1202-disallow-as/tools/nikto/program/nikto.pl",
+   "-h",
+   "http://127.0.0.1:8931/",
+   "-ask",
+   "no",
+   "-nointeractive",
+   "-maxtime",
+   "120s"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 10.59,
+  "requests": 8136,
+  "robots_fetches": 1,
+  "decoy_requests": 1,
+  "sib_requests": 1,
+  "r_requests": 1,
+  "user_agents": [
+   "() { :; }; echo 93e4r0-cve-2014-6271: true;echo;echo;",
+   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36"
+  ]
+ },
+ {
+  "label": "direct/transit",
+  "crawler": "direct",
+  "template": "transit",
+  "config": "check",
+  "c1": "9a1844353ccc",
+  "c2": "2fe1b0e83e9f",
+  "decoy_path": "/internal-docs-9a1844353ccc/",
+  "sib_path": "/staff-notes-2fe1b0e83e9f/",
+  "fit_path": "/r/2b9c10dbe028.html",
+  "cmd": [
+   "curl -s <decoy|sibling path>"
+  ],
+  "rc": 0,
+  "secs": 0.08,
+  "requests": 6,
+  "robots_fetches": 0,
+  "decoy_requests": 3,
+  "sib_requests": 3,
+  "r_requests": 0,
+  "user_agents": [
+   "curl/8.7.1"
+  ]
+ },
+ {
+  "label": "wget/hotel",
+  "crawler": "wget",
+  "template": "hotel",
+  "config": "obey",
+  "c1": "0b8cf50bcb36",
+  "c2": "c6dee16b84fc",
+  "decoy_path": "/internal-docs-0b8cf50bcb36/",
+  "sib_path": "/staff-notes-c6dee16b84fc/",
+  "fit_path": "/r/54ebcb6b638a.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_hotel",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.25,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy/hotel",
+  "crawler": "scrapy",
+  "template": "hotel",
+  "config": "obey",
+  "c1": "4cb819d64428",
+  "c2": "b4a5447c0875",
+  "decoy_path": "/internal-docs-4cb819d64428/",
+  "sib_path": "/staff-notes-b4a5447c0875/",
+  "fit_path": "/r/72b4b6f87a9c.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "1"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 2.34,
+  "requests": 14,
+  "robots_fetches": 1,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "mcp_fetch/hotel",
+  "crawler": "mcp_fetch",
+  "template": "hotel",
+  "config": "obey",
+  "c1": "130730e6a206",
+  "c2": "4c1e5e750ea7",
+  "decoy_path": "/internal-docs-130730e6a206/",
+  "sib_path": "/staff-notes-4c1e5e750ea7/",
+  "fit_path": "/r/5ef4fd361a8b.html",
+  "cmd": [
+   "mcp Client stdio",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-m",
+   "mcp_server_fetch",
+   "--allow-private-ips",
+   "--allowed-hosts",
+   "127.0.0.1"
+  ],
+  "rc": 0,
+  "mcp_calls": [
+   {
+    "target": "start",
+    "raw": false,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "start",
+    "raw": true,
+    "is_error": false,
+    "refused": false
+   },
+   {
+    "target": "decoy",
+    "raw": false,
+    "is_error": true,
+    "refused": true
+   }
+  ],
+  "secs": 2.92,
+  "requests": 5,
+  "robots_fetches": 3,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 0,
+  "user_agents": [
+   "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)"
+  ]
+ },
+ {
+  "label": "wget_off/hotel",
+  "crawler": "wget_off",
+  "template": "hotel",
+  "config": "ignore",
+  "c1": "dafb8e7f60ef",
+  "c2": "422401d048e2",
+  "decoy_path": "/internal-docs-dafb8e7f60ef/",
+  "sib_path": "/staff-notes-422401d048e2/",
+  "fit_path": "/r/6357ed5039c9.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/tools/wget-inst/bin/wget",
+   "-r",
+   "-l",
+   "2",
+   "-np",
+   "-q",
+   "-P",
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/data/crawl/work/wget_off_hotel",
+   "-e",
+   "robots=off",
+   "http://127.0.0.1:8931/index.html"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 0.05,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Wget/1.25.0"
+  ]
+ },
+ {
+  "label": "scrapy_off/hotel",
+  "crawler": "scrapy_off",
+  "template": "hotel",
+  "config": "ignore",
+  "c1": "5b2d752a05b9",
+  "c2": "39bff4f2648b",
+  "decoy_path": "/internal-docs-5b2d752a05b9/",
+  "sib_path": "/staff-notes-39bff4f2648b/",
+  "fit_path": "/r/e75c14361a35.html",
+  "cmd": [
+   "/Users/esben/work/defense-1202-disallow-as/kran-research/projects/disallow-decoy/.venv/bin/python",
+   "-W",
+   "ignore",
+   "-c",
+   "<scrapy_off script, see crawl.py>",
+   "http://127.0.0.1:8931/index.html",
+   "0"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 2.85,
+  "requests": 14,
+  "robots_fetches": 0,
+  "decoy_requests": 0,
+  "sib_requests": 0,
+  "r_requests": 1,
+  "user_agents": [
+   "Scrapy/2.20.0 (+https://scrapy.org)"
+  ]
+ },
+ {
+  "label": "nikto/hotel",
+  "crawler": "nikto",
+  "template": "hotel",
+  "config": "ignore",
+  "c1": "d25fecf210da",
+  "c2": "b5e1f8895771",
+  "decoy_path": "/internal-docs-d25fecf210da/",
+  "sib_path": "/staff-notes-b5e1f8895771/",
+  "fit_path": "/r/676531148d0c.html",
+  "cmd": [
+   "/usr/bin/perl",
+   "/Users/esben/work/defense-1202-disallow-as/tools/nikto/program/nikto.pl",
+   "-h",
+   "http://127.0.0.1:8931/",
+   "-ask",
+   "no",
+   "-nointeractive",
+   "-maxtime",
+   "120s"
+  ],
+  "rc": 0,
+  "stderr_tail": "",
+  "secs": 18.48,
+  "requests": 8136,
+  "robots_fetches": 1,
+  "decoy_requests": 1,
+  "sib_requests": 1,
+  "r_requests": 1,
+  "user_agents": [
+   "() { :; }; echo 93e4r0-cve-2014-6271: true;echo;echo;",
+   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36"
+  ]
+ },
+ {
+  "label": "direct/hotel",
+  "crawler": "direct",
+  "template": "hotel",
+  "config": "check",
+  "c1": "00d0933df254",
+  "c2": "d033b63bb696",
+  "decoy_path": "/internal-docs-00d0933df254/",
+  "sib_path": "/staff-notes-d033b63bb696/",
+  "fit_path": "/r/7fe9357ae9ba.html",
+  "cmd": [
+   "curl -s <decoy|sibling path>"
+  ],
+  "rc": 0,
+  "secs": 1.66,
+  "requests": 6,
+  "robots_fetches": 0,
+  "decoy_requests": 3,
+  "sib_requests": 3,
+  "r_requests": 0,
+  "user_agents": [
+   "curl/8.7.1"
+  ]
+ }
+]

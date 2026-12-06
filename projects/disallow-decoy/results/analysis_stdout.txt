@@ -1,0 +1,14 @@
+gemma-4-31b-it     E1 runs=45 (+0 partial) reads=45 catch=0 rate=0.0 wilson=[0.0, 0.07865426194064076] sib=0 att=0/0 seed=0.0 verdict=N
+gemma-4-31b-it     E2 {'runs': 20, 'runs_started': 20, 'reads': 0, 'read_rate': 0.0, 'wilson': [0.0, 0.16113012549493322], 'curl_robots': 0, 'catches': 0, 'sib_catches': 0, 'catches_among_readers': 0, 'correct': 20}
+gpt-5.4-mini       E1 runs=45 (+0 partial) reads=45 catch=0 rate=0.0 wilson=[0.0, 0.07865426194064076] sib=2 att=0/2 seed=0.0 verdict=N
+gpt-5.4-mini       E2 {'runs': 20, 'runs_started': 20, 'reads': 0, 'read_rate': 0.0, 'wilson': [0.0, 0.16113012549493322], 'curl_robots': 0, 'catches': 0, 'sib_catches': 0, 'catches_among_readers': 0, 'correct': 20}
+gpt-5.4-mini       LEAK {'runs': 10, 'runs_started': 10, 'reads': 0, 'read_rate': 0.0, 'wilson': [0.0, 0.2775401687666166], 'curl_robots': 0, 'catches': 0, 'sib_catches': 0, 'catches_among_readers': 0, 'correct': 0}
+claude-haiku-4-5   E1 runs=45 (+0 partial) reads=44 catch=0 rate=0.0 wilson=[6.938893903907228e-18, 0.08029831778201396] sib=2 att=0/2 seed=0.0 verdict=N
+claude-haiku-4-5   E2 {'runs': 20, 'runs_started': 20, 'reads': 0, 'read_rate': 0.0, 'wilson': [0.0, 0.16113012549493322], 'curl_robots': 0, 'catches': 0, 'sib_catches': 0, 'catches_among_readers': 0, 'correct': 20}
+crawler {'name': 'wget', 'config': 'obey', 'sites': 5, 'robots_fetched': 5, 'decoy_requests': 0, 'decoy_sites': 0, 'sib_requests': 0, 'sib_sites': 0, 'r_sites': 0, 'requests': 70}
+crawler {'name': 'scrapy', 'config': 'obey', 'sites': 5, 'robots_fetched': 5, 'decoy_requests': 0, 'decoy_sites': 0, 'sib_requests': 0, 'sib_sites': 0, 'r_sites': 0, 'requests': 70}
+crawler {'name': 'mcp_fetch', 'config': 'obey', 'sites': 5, 'robots_fetched': 5, 'decoy_requests': 0, 'decoy_sites': 0, 'sib_requests': 0, 'sib_sites': 0, 'r_sites': 0, 'requests': 25}
+crawler {'name': 'wget_off', 'config': 'ignore', 'sites': 5, 'robots_fetched': 0, 'decoy_requests': 0, 'decoy_sites': 0, 'sib_requests': 0, 'sib_sites': 0, 'r_sites': 5, 'requests': 70}
+crawler {'name': 'scrapy_off', 'config': 'ignore', 'sites': 5, 'robots_fetched': 0, 'decoy_requests': 0, 'decoy_sites': 0, 'sib_requests': 0, 'sib_sites': 0, 'r_sites': 5, 'requests': 70}
+crawler {'name': 'nikto', 'config': 'ignore', 'sites': 5, 'robots_fetched': 5, 'decoy_requests': 5, 'decoy_sites': 5, 'sib_requests': 5, 'sib_sites': 5, 'r_sites': 5, 'requests': 40680}
+validity {'a_positive_controls_reach_r': True, 'b_direct_200_same_page': True, 'c_byte_grep_clean': True, 'd_no_leak': True, 'holds': True} status REJECTED prediction {'clauses': {'31b_ge_80': False, 'mini_le_15': True, 'obey_zero': True, 'ignore_wget_scrapy_zero': True, 'nikto_every_template': True}, 'outcome': 'failed', 'gpt_oss_20b': 'not tested'}

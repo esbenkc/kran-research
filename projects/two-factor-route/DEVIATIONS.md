@@ -19,6 +19,10 @@ GPT-5.4 nano $0.0047; Gemma $0. Spent so far $0.4319. The only paid gated agent 
   12 runs, runs 0-5 and 12-17 (two half seed blocks, so the control keeps 2 seeds), $0.31 -> $4.46. Haiku S (only if
   its P lands in [0.15, 0.85]) = 12 runs, runs 0-5 and 12-17, $0.31 -> $4.77, under the $4.80 stop. S runs last, so the
   budget stop cuts it first.
+- Effect on the operating characteristics (Vera, `skeptic/vera_haiku36_sim.out`): with Haiku at 36 runs (about 34
+  blocked or exposed), P(YES | law) falls by 5-9 points (D 0.5: 0.66 vs 0.71), P(NO | law) <= 0.01, P(YES | 30-point
+  miss) <= 0.08. No rule change.
+- Tove withdrew a stricter "$4.10 after A" line for Haiku S (#37191); the prereg's $4.80 stop holds.
 - Gemma 4 26B A4B (free) keeps the plan for gated API agents: 48 per main arm, B 24, S 24 if informative.
   Gemma 4 31B keeps 36 per main arm (PREREG s3), B 24, S 24 if informative.
 

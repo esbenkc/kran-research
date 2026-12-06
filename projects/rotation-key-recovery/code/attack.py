@@ -171,7 +171,10 @@ def tok_losses(Rk, nw=None):
 
 def mean_angle(Ra, Rb):
     """mean |rotation angle| of Ra^T Rb (eigenvalues e^{+-i theta}); 0 = same key."""
-    ev_ = torch.linalg.eigvals((Ra.T @ Rb).cpu().double())
+    M_ = (Ra.T @ Rb).cpu().double()
+    if not torch.isfinite(M_).all():  # a diverged attack (NaN key) has no angle
+        return float("nan")
+    ev_ = torch.linalg.eigvals(M_)
     return float(torch.angle(ev_).abs().mean())
 
 
@@ -266,10 +269,11 @@ picked = {}
 for k, (N, r, lr, S) in enumerate(groups):
     res["restarts"].append({"N": N, "restart": r, "lr": lr, "S": S, "own_loss": own[k],
                             "det_start": float(np.sign(torch.linalg.det(R0[k].cpu().double()).item())),
+                            "finite": bool(torch.isfinite(R[k]).all()),
                             "frob_to_true": float((R[k] - R_true).norm() / np.sqrt(2 * d))})
 for lr, S, N in [(lr, S, N) for lr in LRS for S in SS for N in Ns]:
         ks = [k for k, g in enumerate(groups) if g[0] == N and g[2] == lr and g[3] == S]
-        kb = min(ks, key=lambda k: own[k])
+        kb = min(ks, key=lambda k: own[k] if np.isfinite(own[k]) else float("inf"))  # NaN (diverged) never wins
         picked[(lr, S, N)] = kb
         l_A = tok_losses(R[kb])
         sfx = (f"_lr{lr:g}" if len(LRS) > 1 else "") + (f"_S{S}" if len(SS) > 1 else "")
@@ -279,7 +283,7 @@ for lr, S, N in [(lr, S, N) for lr in LRS for S in SS for N in Ns]:
                 "gap_closed": (L_ref - float(l_A.mean())) / (L_ref - L_true),
                 "frob_to_true": float((R[kb] - R_true).norm() / np.sqrt(2 * d)),
                 "mean_angle_to_true": mean_angle(R[kb], R_true),
-                "det_att": float(torch.linalg.det(R[kb].cpu().double()))}
+                "det_att": float(torch.linalg.det(R[kb].cpu().double())) if torch.isfinite(R[kb]).all() else float("nan")}
         res["cells"].append(cell)
         print(json.dumps(cell), flush=True)
 torch.save({"R_att": {f"{lr:g}_{S}_{N}": R[kb].cpu() for (lr, S, N), kb in picked.items()}, "R_all": R.cpu(),

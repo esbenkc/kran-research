@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 5b9b6247d75ebbe5b82a09cc12453fd8d8fff4df
+sha256: 654f91565751628a9c7ad8573cf1e9f122c8b33f402712e976a2bb4430b99e85
+pushed: 2026-12-06T19:15:06Z
+branch: swarm/theory-1203-rotation-key
+url: https://github.com/esbenkc/kran-research/blob/5b9b6247d75ebbe5b82a09cc12453fd8d8fff4df/projects/rotation-key-recovery/PREREG.md
+-->
+
 # Pre-registration — rotation-key-recovery
 
 Room: `theory-1203-rotation-key`. Night: 2026-12-03. Slug: `rotation-key-recovery`. Track: theory, agenda thread

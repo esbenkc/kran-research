@@ -28,6 +28,7 @@ import numpy as np
 
 HERE = Path(__file__).parent
 ORDER = ["pythia-seed1", "pythia-seed2", "pythia-seed3", "pythia-seed0"]
+WARMUP_END = 1430  # Pythia LR warm-up end (PREREG 2(7), score.py WARMUP_END)
 TOKJSON = Path.home() / ".cache/huggingface/hub/models--EleutherAI--pythia-160m/snapshots"
 
 
@@ -204,8 +205,21 @@ def strip_svg(an, T, W=1064):
     span = vmax - vmin
     vmin, vmax = vmin - 0.04 * span, vmax + 0.04 * span
     X = lambda v: x0 + (v - vmin) / (vmax - vmin) * (x1 - x0)
+    # the stretch that beat every other stretch in each run (Lumi #36372 L6): ring it and say what it is
+    top_i = {s["series"]: max((i for i in range(1, len(s["gate"]["z"])) if i != s["B"] and s["gate"]["z"][i] is not None),
+                              key=lambda i: -s["gate"]["z"][i]) for s in born}
+    pairs = {(s["steps"][top_i[s["series"]]], s["steps"][top_i[s["series"]] + 1]) for s in born}
+    note = None
+    if len(pairs) == 1:
+        a, b = next(iter(pairs))
+        growth = all(max(range(1, len(s["R"]) - 1), key=lambda i: s["R"][i + 1] / s["R"][i]) == top_i[s["series"]]
+                     for s in born)
+        warm = a < WARMUP_END <= b
+        why = " and ".join(w for w, ok in ((T["ring_growth"], growth), (T["ring_warm"], warm)) if ok)
+        note = [T["ring_note"].format(t1=fmt_step(a), t2=fmt_step(b), why=(T["ring_where"] + why) if why else ""),
+                T["ring_note2"]]
     rh, top = 62, 52
-    H = top + rh * len(rows) + 60
+    H = top + rh * len(rows) + 92 + (66 if note else 0)
     out = [f'<svg class="chart" width="{W}" height="{H}" viewBox="0 0 {W} {H}">']
     out.append(f'<line class="base" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="{top - 18}" y2="{top + rh * len(rows) + 8}"/>')
     for k, s in enumerate(rows):
@@ -223,19 +237,29 @@ def strip_svg(an, T, W=1064):
         for i, z in enumerate(g["z"]):
             if z is None or i == s["B"]:
                 continue
-            out.append(f'<circle class="oth" cx="{X(-z):.1f}" cy="{y:.1f}" r="7"/>')
+            ring = note is not None and i == top_i[s["series"]]
+            out.append(f'<circle class="oth{" ring" if ring else ""}" cx="{X(-z):.1f}" cy="{y:.1f}" r="{9 if ring else 7}"/>')
         need = 2 * g["q95"]
         out.append(f'<line class="need" x1="{X(need):.1f}" x2="{X(need):.1f}" y1="{y - 20}" y2="{y + 20}"/>')
         out.append(f'<circle class="birth" cx="{X(g["score"]):.1f}" cy="{y:.1f}" r="11"/>')
         word = T["pass_word"] if s.get("series_pass") else T["fail_word"]
         out.append(f'<text class="el b" x="{x1 + 24}" y="{y + 8}">{esc(word)}</text>')
         if s is born[0]:
-            out.append(f'<text class="el sm" x="{X(need):.1f}" y="{y - 28}" text-anchor="middle">{esc(T["need_label"])}</text>')
             out.append(f'<text class="el sm b amb" x="{X(g["score"]):.1f}" y="{y - 28}" text-anchor="middle">{esc(T["birth_dot"])}</text>')
+            if note:
+                a, b = next(iter(pairs))
+                out.append(f'<text class="el sm" x="{X(-g["z"][top_i[s["series"]]]):.1f}" y="{y - 28}" text-anchor="middle">'
+                           f'{esc(T["ring_label"].format(t1=fmt_step(a), t2=fmt_step(b)))}</text>')
 
     yb = top + rh * len(rows) + 14
     out.append(f'<text class="tk" x="{x1:.1f}" y="{yb + 18}" text-anchor="end">{esc(T["right_axis"])}</text>')
     out.append(f'<text class="tk" x="{X(0):.1f}" y="{yb + 18}" text-anchor="middle">{esc(T["zero_label"])}</text>')
+    out.append(f'<line class="need" x1="9" x2="9" y1="{yb + 38}" y2="{yb + 64}"/>')
+    out.append(f'<text class="el sm" x="28" y="{yb + 58}">{esc(T["need_label"])}</text>')
+    if note:
+        out.append(f'<circle class="oth ring" cx="9" cy="{yb + 84}" r="9"/>')
+        out.append(f'<text class="el sm" x="28" y="{yb + 91}">{esc(note[0])}</text>')
+        out.append(f'<text class="el sm" x="28" y="{yb + 117}">{esc(note[1])}</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -321,6 +345,7 @@ CSS = """
   .exn.sm { font-size: 20px; margin-top: 8px; }
   .el.blue { fill: #2b62c9; }
   circle.oth { fill: #a9acb3; opacity: 0.75; }
+  circle.oth.ring { fill: #f1f1f3; stroke: #5d6068; stroke-width: 3.5; opacity: 1; }
   circle.birth { fill: #c26a00; stroke: #f1f1f3; stroke-width: 3; }
   .need { stroke: #1d1d1f; stroke-width: 3; }
   .note { stroke: #6b6f78; stroke-width: 1.5; }
@@ -361,7 +386,8 @@ def alt_text(an, ex, tok, f, tl, TT, born):
                        f"{100 * e['P_out']:.0f}% and {100 * e['P_other']:.0f}%).")
     out.append(f"Right: over training, the largest number passes 100 times typical between steps {ex['t1']:,} and "
                f"{ex['t2']:,} (shaded). The share of MLP inputs near a switching point falls from "
-               f"{100 * ex['F'][0]:.0f}% to {100 * min(ex['F']):.0f}%; the no-bend control falls too.")
+               f"{100 * ex['F'][0]:.0f}% to {100 * min(ex['F']):.0f}% just after the birth and ends at "
+               f"{100 * ex['F'][-1]:.0f}%; the no-bend control falls too.")
     out.append(f"Bottom: for each of {len(born)} Pythia runs, dots show how much more each stretch's share fell than the "
                "loss change predicts. The birth stretch sits among the ordinary stretches and far left of the bar "
                "needed to pass in every run.")

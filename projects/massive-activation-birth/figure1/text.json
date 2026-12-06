@@ -21,9 +21,9 @@
    "INCOMPLETE": "not scored yet",
    "NO_BIRTH_YET": "not scored yet"
   },
-  "pass_word": "stands out",
-  "fail_word": "does not",
-  "need_label": "needed to pass",
+  "pass_word": "pass",
+  "fail_word": "no pass",
+  "need_label": "needed to pass: twice the run's 95th-percentile stretch, and above every other stretch",
   "right_axis": "fell more →",
   "source": "Source: kran-research massive-activation-birth; Pythia-160M (EleutherAI) and Olmicro-275M (Ai2) checkpoints; 32 texts × 512 tokens. Dec 2026",
   "birth_dot": "birth stretch",
@@ -38,7 +38,13 @@
   "end_out": "{{n}} such tokens",
   "steep_1": "steepest fall:",
   "steep_2": "before the birth",
-  "partial_row": "passed 100x at steps {t1}–{t2}; own test not scored ({n} of {N} checkpoints)"
+  "partial_row": "passed 100x at steps {t1}–{t2}; own test not scored ({n} of {N} checkpoints)",
+  "ring_label": "steps {t1}–{t2}",
+  "ring_note": "Ringed: steps {t1}–{t2}{why}.",
+  "ring_growth": "the giant number grew fastest",
+  "ring_warm": "the learning-rate warm-up ends",
+  "ring_where": ", where ",
+  "ring_note2": "We marked this stretch after we saw the data."
  },
  "CONFIRMED": {
   "head": "PLACEHOLDER head (yes)",

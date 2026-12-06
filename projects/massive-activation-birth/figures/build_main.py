@@ -17,7 +17,9 @@ HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
 DEFAULT_BLOG = PROJ.parents[2] / "athanorscience.com"
 FIG_ID = "massive-activation-birth"
-ORDER = ["pythia-seed1", "pythia-seed2", "pythia-seed3", "pythia-seed0"]  # Owain's pick order
+ORDER = ["pythia-seed1", "pythia-seed2", "pythia-seed3", "pythia-seed0"]  # Owain's pick order (example run)
+STRIP = ["pythia-seed0", "pythia-seed1", "pythia-seed2", "pythia-seed3"]  # seed order used everywhere else
+WARMUP = {"pythia": 1430, "olmicro": 2000}  # LR warmup end in steps (PREREG section 1)
 SEED_NAME = {
     "pythia-seed0": "Pythia-160M seed 0",
     "pythia-seed1": "Pythia-160M seed 1",
@@ -50,13 +52,19 @@ def intervals(s, key):
     t = s.get(key) or {}
     z = t.get("z") or []
     grid = s["grid"]
+    R = dict(zip(s.get("steps", []), s.get("R", [])))
+    growth = {i: R[grid[i + 1]] / R[grid[i]] for i in range(1, len(grid) - 1)
+              if grid[i] in R and grid[i + 1] in R and R[grid[i]] > 0}
+    fast = max(growth, key=growth.get) if growth else None  # steepest growth of the peak ratio (post hoc row)
+    warm = WARMUP.get(s["series"].split("-")[0])
     out = []
     for i, zi in enumerate(z):
         if zi is None or i + 1 >= len(grid):
             continue
         t1, t2 = grid[i], grid[i + 1]
         out.append({"i": i, "t1": t1, "t2": t2, "x": math.sqrt(max(t1, 1) * t2), "s": -zi,
-                    "birth": i == s.get("B")})
+                    "birth": i == s.get("B"), "fast": i == fast and i != s.get("B"),
+                    "growth": growth.get(i), "warmup_end": warm is not None and t1 < warm < t2})
     return out
 
 
@@ -92,7 +100,7 @@ def main():
     ex = born[0] if born else next((k for k in ORDER if k in curves), ORDER[0])
     exs = pythia.get(ex, {})
 
-    strip = [series_summary(pythia[k]) for k in ORDER if k in pythia]
+    strip = [series_summary(pythia[k]) for k in STRIP if k in pythia]
     if olm.get("status") == "BORN" and olm.get("gate"):
         strip.append(series_summary(olm))
 
@@ -136,6 +144,9 @@ def main():
     else:
         olm_txt = "Olmicro-275M: not scored yet."
 
+    fast_rows = [r for s in strip for r in s["rows"] if r["fast"]]
+    all_warm = bool(fast_rows) and all(r["warmup_end"] for r in fast_rows)
+
     tested = [s for s in strip if s["series"].startswith("pythia") and s["score"] is not None]
     if tested:
         n_ok = sum(1 for s in tested if s["pass"])
@@ -159,8 +170,11 @@ def main():
         "S": ("Test score of each stretch between two saved checkpoints: how much more the near-switch share fell "
               "than the loss change predicts, in units of the local spread. Prediction: the birth stretch scores "
               "highest and above the bar."),
-        "strip": ("Every run. Hollow dots: the other stretches. Filled dot: the stretch where the activation first "
-                  "passed 100x. Tick: the bar the birth stretch had to clear (2x the 95th percentile)."),
+        "strip": ("Every run. Filled dot: the stretch where the activation first passed 100x. Tick: the bar it had "
+                  "to clear (2x the 95th percentile). Diamond: the stretch where the activation grew fastest"
+                  + (", which also holds the end of the learning-rate warm-up" if all_warm else "")
+                  + " (a check we chose after seeing the data). Hollow dots: the other stretches."),
+        "fast": "fastest growth" + ("; warm-up ends here" if all_warm else "") + " (checked after the data)",
         "olmicro": olm_txt,
         "verdict": (f"{n_pass} of {n_valid} Pythia runs pass. Birth score divided by the 95th percentile of the "
                     f"other stretches, seed-level mean {sl['mean']:.2f} [{sl['lo']:.2f}, {sl['hi']:.2f}] over "

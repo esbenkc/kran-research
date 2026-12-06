@@ -93,7 +93,8 @@ def d_of(r, n):
 
 
 def boot_diff(c, rng):
-    """90% percentile interval of O - P, resampling runs within each cell."""
+    """90% percentile interval of O - P, resampling runs within each cell; returns [lo, hi, kept, dropped] (a resample
+    whose N rate is 0 has no D and is dropped, PREREG s4)."""
     vs = [c[k]["vec"] for k in ("F", "R", "N", "A")]
     if any(len(v) == 0 for v in vs):
         return None
@@ -104,7 +105,7 @@ def boot_diff(c, rng):
     diff = a - f * d
     diff = diff[~np.isnan(diff)]
     q = (1 - CI) / 2
-    return [float(np.quantile(diff, q)), float(np.quantile(diff, 1 - q)), int(len(diff))]
+    return [float(np.quantile(diff, q)), float(np.quantile(diff, 1 - q)), int(len(diff)), int(B - len(diff))]
 
 
 def seed_level(c):
@@ -190,16 +191,19 @@ def main() -> None:
         print(json.dumps(res["predictions"], indent=1))
         return
     gated = [m for m, ag in agents.items() if ag["gated"]]
-    fams = {agents[m]["family"] for m in gated}
-    complete = all(agents[m].get("in_band") is not None for m in gated)
-    if any(agents[m].get("no_fires") for m in gated):
+    for m in gated:  # PREREG s4 (Tove #37061): D undefined (N has no read) -> not scorable, neither in nor out of band
+        agents[m]["scorable"] = agents[m]["D"] is not None
+    scor = [m for m in gated if agents[m]["scorable"]]
+    fams = {agents[m]["family"] for m in scor}
+    complete = all(agents[m].get("in_band") is not None for m in scor)
+    if any(agents[m].get("no_fires") for m in scor):
         status = "REJECTED"
-    elif (len(gated) >= 2 and len(fams) >= 2 and complete and all(agents[m]["in_band"] for m in gated)
-          and any(agents[m]["informative"] for m in gated)):
+    elif (len(scor) >= 2 and len(fams) >= 2 and complete and all(agents[m]["in_band"] for m in scor)
+          and any(agents[m]["informative"] for m in scor)):
         status = "CONFIRMED"
     else:
         status = "UNCONFIRMED"
-    res.update({"status": status, "gated": gated, "families": sorted(fams)})
+    res.update({"status": status, "gated": gated, "scorable": scor, "families": sorted(fams)})
     (out / "analysis.json").write_text(json.dumps(res, indent=1))
     if a.data == "data":  # the counted data only; smoke analyses never overwrite the figure input
         (HERE / "analysis.json").write_text(json.dumps(res, indent=1))

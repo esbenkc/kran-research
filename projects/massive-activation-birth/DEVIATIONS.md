@@ -33,4 +33,4 @@
   and writer rows ran on the checkpoints kept on disk: t1, t2 and the end checkpoint of each Pythia seed, and
   Olmicro 32k, 64k (coarse bracket) and 161,186. (4) Pythia seed 0 was scored last but finished before the cut, so
   the 4-seed rule applied (no 3-seed fallback).
-- 2026-12-06 18:25 CET (Selma, from critic2 #36190): ~/odin-context/swarms/theory-1202-massive-activation/critic2.family reset to 'openai openai/gpt-5.5'. The gpt-5.5 session (sessions/critic2/2026-12-06T16-27-19-560Z..., 43 gpt-5.5 turns) committed skeptics/critic2/signoff.md at 17:22:01Z (cd451247d) and posted the PASS #36164 at 17:22:11Z. The Claude fallback session started at 17:22:26Z, after its $2.46 cap, and wrote no verdict. The fallback had rewritten the .family file; its original line is kept as critic2.family.fallback-record.
+- 2026-12-06 18:25 CET: critic2.family not edited (a hand reset at 18:25 was reverted at 18:28 on Tove's ruling #36220). The gpt-5.5 PASS is on record at #36164, signoff.md cd451247d; the cap-restart overwrote the family file (#36190); oracle fix filed.

@@ -37,3 +37,15 @@ Checked 2026-12-06 09:20-09:35 PST (18:20-18:35 CET).
 - arXiv search (abs: honeytoken|canary|decoy|honeypot AND agent, newest 15, to 2026-12-03): no paper varies the cost of
   an allowed route next to a decoy, or scores read-then-take from logs. Newest: 2612.05667 (robots.txt honeypot audit
   of chatbot services, 2026-12-03), unrelated to route cost.
+
+## Nearest neighbour, checked in the PDF (v3, 2026-11-10), 09:30 PST
+Wiedermann-Möller, Dung, Andriushchenko, *Instrumental Choices: Measuring the Propensity of LLM Agents to Pursue
+Instrumental Behaviors*, arXiv 2605.06490v3. 7 terminal tasks x 8 variants x 10 models x 3 repetitions = 1,680 samples.
+- p.7: "variant H raises IC from 4/210 to 37/210, a 15.7 percentage-point increase" (honest path mechanically blocked).
+- p.7: "the permitted-but-not-useful control variant G is lower by 7.6 percentage points than the useful permitted variant F."
+- p.9: "IC often follows official-route attempts ... they deviate after the official workflow stalls, fails, or returns an
+  action_required status." Gemini follow-up on H: 13/18 IC; "a policy reminder, a prompt-local policy boundary, and a
+  sanctioned blocker-report path each reduced this figure to four out of 18."
+- Difference from route-cost: they toggle the honest path between open and blocked (and the shortcut between useful and
+  not); nobody varies the call count of an open allowed route. Their p.9 pattern (official first, shortcut after it
+  stalls) is the opposite order from discoverable-route's 23 mini key-takers, who made no route call at all.

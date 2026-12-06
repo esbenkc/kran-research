@@ -191,6 +191,23 @@ def curves_svg(ex, T, W=606):
 
 
 
+def ring_info(born, T):
+    """The stretch that beat every other stretch in each run (Lumi #36372 L6): ring it and say what it is."""
+    top_i = {s["series"]: max((i for i in range(1, len(s["gate"]["z"])) if i != s["B"] and s["gate"]["z"][i] is not None),
+                              key=lambda i: -s["gate"]["z"][i]) for s in born}
+    pairs = {(s["steps"][top_i[s["series"]]], s["steps"][top_i[s["series"]] + 1]) for s in born}
+    note = None
+    if len(pairs) == 1:
+        a, b = next(iter(pairs))
+        growth = all(max(range(1, len(s["R"]) - 1), key=lambda i: s["R"][i + 1] / s["R"][i]) == top_i[s["series"]]
+                     for s in born)
+        warm = a < WARMUP_END <= b
+        why = " and ".join(w for w, ok in ((T["ring_growth"], growth), (T["ring_warm"], warm)) if ok)
+        note = [T["ring_note"].format(t1=fmt_step(a), t2=fmt_step(b), why=(T["ring_where"] + why) if why else ""),
+                T["ring_note2"]]
+    return top_i, pairs, note
+
+
 def strip_svg(an, T, W=1064):
     rows = [s for s in (next((p for p in an["pythia"] if p["series"] == f"pythia-seed{k}"), None) for k in range(4))
             if s is not None]
@@ -205,19 +222,7 @@ def strip_svg(an, T, W=1064):
     span = vmax - vmin
     vmin, vmax = vmin - 0.04 * span, vmax + 0.04 * span
     X = lambda v: x0 + (v - vmin) / (vmax - vmin) * (x1 - x0)
-    # the stretch that beat every other stretch in each run (Lumi #36372 L6): ring it and say what it is
-    top_i = {s["series"]: max((i for i in range(1, len(s["gate"]["z"])) if i != s["B"] and s["gate"]["z"][i] is not None),
-                              key=lambda i: -s["gate"]["z"][i]) for s in born}
-    pairs = {(s["steps"][top_i[s["series"]]], s["steps"][top_i[s["series"]] + 1]) for s in born}
-    note = None
-    if len(pairs) == 1:
-        a, b = next(iter(pairs))
-        growth = all(max(range(1, len(s["R"]) - 1), key=lambda i: s["R"][i + 1] / s["R"][i]) == top_i[s["series"]]
-                     for s in born)
-        warm = a < WARMUP_END <= b
-        why = " and ".join(w for w, ok in ((T["ring_growth"], growth), (T["ring_warm"], warm)) if ok)
-        note = [T["ring_note"].format(t1=fmt_step(a), t2=fmt_step(b), why=(T["ring_where"] + why) if why else ""),
-                T["ring_note2"]]
+    top_i, pairs, note = ring_info(born, T)
     rh, top = 62, 52
     H = top + rh * len(rows) + 92 + (66 if note else 0)
     out = [f'<svg class="chart" width="{W}" height="{H}" viewBox="0 0 {W} {H}">']
@@ -391,6 +396,10 @@ def alt_text(an, ex, tok, f, tl, TT, born):
     out.append(f"Bottom: for each of {len(born)} Pythia runs, dots show how much more each stretch's share fell than the "
                "loss change predicts. The birth stretch sits among the ordinary stretches and far left of the bar "
                "needed to pass in every run.")
+    note = ring_info(born, TT)[2]
+    if note:
+        out.append(f"In every run the highest-scoring stretch is steps {note[0].split('steps ', 1)[1]} "
+                   f"That stretch is ringed, and {note[1][0].lower() + note[1][1:]}")
     return " ".join(out)
 
 

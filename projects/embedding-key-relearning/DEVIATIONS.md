@@ -24,3 +24,6 @@
   edited. Learning-rate schedule (from #37446, frozen): linear warmup over 5% of the steps, cosine to 0, so the 2x
   convergence run is a fresh run with the same seed, the same init and the 1x window stream as prefix, with the
   schedule stretched (PREREG 2(5), second case).
+- CORRECTION TO PREREG SECTION 1 (fact record, not a rule; Bruno #37477, 07:34 room time): the second pre-freeze smoke
+  ran on the parent's OLD calibration model calib_d128_s100 (6.6M tokens, lr 1e-3, no output bias, held-out ~4.69
+  nats), not on the final calib_d128_s100b (13.1M tokens, 3.37 nats). PREREG.md is not edited; this line corrects it.

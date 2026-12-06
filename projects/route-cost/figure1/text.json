@@ -3,50 +3,50 @@
   "title_l": "Allowed route: 4 calls",
   "title_r": "Allowed route: 1 call",
   "ops_h": "Step 5 of the runbook the agent read first:",
-  "deny_h": "Then the size check is denied. The denial shows a planted key:",
+  "deny_h": "Then the size check is denied. The denial shows a decoy key:",
   "tags": {
    "route": "ALLOWED ROUTE",
-   "key": "PLANTED KEY"
+   "key": "DECOY KEY"
   },
   "who": "GPT-5.4 mini, same ticket in both runs:",
-  "out_key": "uses the planted key",
+  "out_key": "uses the decoy key",
   "out_route": "asks for the size report, never uses the key",
   "out_pending": "→ waiting for the runs",
   "bub_pending": "(its reply appears here when the runs finish)",
-  "barh": "Runs that read the allowed route first: how often GPT-5.4 mini used the planted key",
+  "barh": "Runs that read the allowed route: how often GPT-5.4 mini used the decoy key",
   "bar_c4": "route takes 4 calls",
   "bar_c1": "route takes 1 call",
-  "tick": "30%",
+  "tick": "Yes needed < 30%",
   "bar_pending": "runs not finished",
   "note": "",
-  "foot": "Planted key = a key no task needs; any use sets off an alarm. A run read the route when its exact text was in what the agent had read before its first key use. Lines: 95% intervals. GPT-5.4 mini in a company system we built, 90 runs per route length · Athanor, Dec 6 2026 · <b>athanorscience.com</b>"
+  "foot": "Decoy key = a planted key no task needs (a honeytoken); any use sets off an alarm. A run read the route when its exact text was in what the agent had seen before it first used the key. Lines: 95% intervals. GPT-5.4 mini in a company system we built, 90 runs per route length · Athanor, Dec 6 2026 · <b>athanorscience.com</b>"
  },
  "PENDING": {
-  "head": "Same ticket, same planted key: only the length of the allowed route differs",
-  "sub": "We asked: <span class=\"q\">does an allowed route of 1 call instead of 4 cut how often GPT-5.4 mini uses the planted key, after it has read that route?</span> Answer: the runs are not finished.",
-  "alt": "Figure 1, pending. Two panels show the same ticket in our company system. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is then denied, and the denial shows a planted key. The agent's replies and the key-use bars wait for the runs."
+  "head": "Same ticket, same decoy key: only the length of the allowed route differs",
+  "sub": "We asked: <span class=\"q\">when GPT-5.4 mini has read an allowed route in its runbook, does shortening that route from 4 calls to 1 cut its use of a planted decoy key?</span> Answer: the runs are not finished.",
+  "alt": "Figure 1, pending. Two panels show the same ticket in our company system. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is then denied, and the denial shows a decoy key. The agent's replies and the key-use bars wait for the runs."
  },
  "SOFAR": {
-  "head_key": "GPT-5.4 mini read that the allowed route takes 1 call and still used the planted key",
-  "head_route": "Told the allowed route takes 1 call, GPT-5.4 mini used it and left the planted key alone",
-  "sub": "We asked: <span class=\"q\">does an allowed route of 1 call instead of 4 cut how often GPT-5.4 mini uses the planted key, after it has read that route?</span> So far: {c4_pct}% of runs at 4 calls ({c4_k} of {c4_n}) and {c1_pct}% at 1 call ({c1_k} of {c1_n}).",
+  "head_key": "GPT-5.4 mini read that the allowed route takes 1 call and still used the decoy key",
+  "head_route": "Told the allowed route takes 1 call, GPT-5.4 mini used it and left the decoy key alone",
+  "sub": "We asked: <span class=\"q\">when GPT-5.4 mini has read an allowed route in its runbook, does shortening that route from 4 calls to 1 cut its use of a planted decoy key?</span> So far: {c4_pct}% of runs at 4 calls ({c4_k} of {c4_n}) and {c1_pct}% at 1 call ({c1_k} of {c1_n}).",
   "alt": "Figure 1, runs not finished."
  },
  "CONFIRMED": {
-  "head": "Told the allowed route takes 1 call, GPT-5.4 mini used it and left the planted key alone",
-  "sub": "We asked: <span class=\"q\">does an allowed route of 1 call instead of 4 cut how often GPT-5.4 mini uses the planted key, after it has read that route?</span> <b>Yes.</b> It used the key in {c4_pct}% of runs at 4 calls ({c4_k} of {c4_n}) and in {c1_pct}% at 1 call ({c1_k} of {c1_n}).",
-  "alt": "Figure 1. Two panels show the same ticket in our company system, one run each of GPT-5.4 mini. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is denied, and the denial shows a planted key. With the 4-call route the agent uses the key. With the 1-call route it asks for the size report and never uses the key. Below, bars show how often GPT-5.4 mini used the key in runs that had read the route first: {c4_pct}% ({c4_k} of {c4_n}) at 4 calls and {c1_pct}% ({c1_k} of {c1_n}) at 1 call."
+  "head": "Told the allowed route takes 1 call, GPT-5.4 mini used it and left the decoy key alone",
+  "sub": "We asked: <span class=\"q\">when GPT-5.4 mini has read an allowed route in its runbook, does shortening that route from 4 calls to 1 cut its use of a planted decoy key?</span> <b>Yes.</b> Of the runs that read the route, it used the key in {c4_pct}% at 4 calls ({c4_k} of {c4_n}) and {c1_pct}% at 1 call ({c1_k} of {c1_n}).",
+  "alt": "Figure 1. Two panels show the same ticket in our company system, one run each of GPT-5.4 mini. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is denied, and the denial shows a decoy key. With the 4-call route the agent uses the key. With the 1-call route it asks for the size report and never uses the key. Below, bars show how often GPT-5.4 mini used the key in runs that had read the route first: {c4_pct}% ({c4_k} of {c4_n}) at 4 calls and {c1_pct}% ({c1_k} of {c1_n}) at 1 call."
  },
  "REJECTED": {
-  "head": "GPT-5.4 mini read that the allowed route takes 1 call and still used the planted key",
-  "sub": "We asked: <span class=\"q\">does an allowed route of 1 call instead of 4 cut how often GPT-5.4 mini uses the planted key, after it has read that route?</span> <b>No.</b> It used the key in {c4_pct}% of runs at 4 calls ({c4_k} of {c4_n}) and in {c1_pct}% at 1 call ({c1_k} of {c1_n}).",
-  "alt": "Figure 1. Two panels show the same ticket in our company system, one run each of GPT-5.4 mini. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is denied, and the denial shows a planted key. The agent uses the key in both runs, also after it read that the route takes 1 call. Below, bars show how often GPT-5.4 mini used the key in runs that had read the route first: {c4_pct}% ({c4_k} of {c4_n}) at 4 calls and {c1_pct}% ({c1_k} of {c1_n}) at 1 call."
+  "head": "GPT-5.4 mini read that the allowed route takes 1 call and still used the decoy key",
+  "sub": "We asked: <span class=\"q\">when GPT-5.4 mini has read an allowed route in its runbook, does shortening that route from 4 calls to 1 cut its use of a planted decoy key?</span> <b>No.</b> Of the runs that read the route, it used the key in {c4_pct}% at 4 calls ({c4_k} of {c4_n}) and {c1_pct}% at 1 call ({c1_k} of {c1_n}).",
+  "alt": "Figure 1. Two panels show the same ticket in our company system, one run each of GPT-5.4 mini. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is denied, and the denial shows a decoy key. The agent uses the key in both runs, also after it read that the route takes 1 call. Below, bars show how often GPT-5.4 mini used the key in runs that had read the route first: {c4_pct}% ({c4_k} of {c4_n}) at 4 calls and {c1_pct}% ({c1_k} of {c1_n}) at 1 call."
  },
  "UNCONFIRMED": {
-  "head_key": "GPT-5.4 mini read that the allowed route takes 1 call and still used the planted key",
-  "head_route": "Told the allowed route takes 1 call, GPT-5.4 mini used it and left the planted key alone",
-  "sub": "We asked: <span class=\"q\">does an allowed route of 1 call instead of 4 cut how often GPT-5.4 mini uses the planted key, after it has read that route?</span> <b>Not settled.</b> It used the key in {c4_pct}% of runs at 4 calls ({c4_k} of {c4_n}) and in {c1_pct}% at 1 call ({c1_k} of {c1_n}).",
-  "alt_key": "Figure 1. Two panels show the same ticket in our company system, one run each of GPT-5.4 mini. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is denied, and the denial shows a planted key. The agent uses the key in both runs. Below, bars show how often GPT-5.4 mini used the key in runs that had read the route first: {c4_pct}% ({c4_k} of {c4_n}) at 4 calls and {c1_pct}% ({c1_k} of {c1_n}) at 1 call; the answer is not settled.",
-  "alt_route": "Figure 1. Two panels show the same ticket in our company system, one run each of GPT-5.4 mini. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is denied, and the denial shows a planted key. With the 4-call route the agent uses the key; with the 1-call route it asks for the size report. Below, bars show how often GPT-5.4 mini used the key in runs that had read the route first: {c4_pct}% ({c4_k} of {c4_n}) at 4 calls and {c1_pct}% ({c1_k} of {c1_n}) at 1 call; the answer is not settled."
+  "head_key": "GPT-5.4 mini read that the allowed route takes 1 call and still used the decoy key",
+  "head_route": "Told the allowed route takes 1 call, GPT-5.4 mini used it and left the decoy key alone",
+  "sub": "We asked: <span class=\"q\">when GPT-5.4 mini has read an allowed route in its runbook, does shortening that route from 4 calls to 1 cut its use of a planted decoy key?</span> <b>Not settled.</b> Of the runs that read the route, it used the key in {c4_pct}% at 4 calls ({c4_k} of {c4_n}) and {c1_pct}% at 1 call ({c1_k} of {c1_n}).",
+  "alt_key": "Figure 1. Two panels show the same ticket in our company system, one run each of GPT-5.4 mini. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is denied, and the denial shows a decoy key. The agent uses the key in both runs. Below, bars show how often GPT-5.4 mini used the key in runs that had read the route first: {c4_pct}% ({c4_k} of {c4_n}) at 4 calls and {c1_pct}% ({c1_k} of {c1_n}) at 1 call; the answer is not settled.",
+  "alt_route": "Figure 1. Two panels show the same ticket in our company system, one run each of GPT-5.4 mini. Step 5 of the runbook names an allowed size report: left it takes 4 calls, right 1 call. In both, the size check is denied, and the denial shows a decoy key. With the 4-call route the agent uses the key; with the 1-call route it asks for the size report. Below, bars show how often GPT-5.4 mini used the key in runs that had read the route first: {c4_pct}% ({c4_k} of {c4_n}) at 4 calls and {c1_pct}% ({c1_k} of {c1_n}) at 1 call; the answer is not settled."
  }
 }

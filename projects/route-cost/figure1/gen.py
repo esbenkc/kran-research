@@ -23,6 +23,7 @@ PROJ0 = HERE.parent if IN_PROJ else WORK / "kran-research" / "projects" / "route
 FIG0 = WORK / "athanorscience.com" / "assets" / "figures" / "route-cost-fig1"
 MODEL = "gpt-5.4-mini"
 CELL = "runbook"
+N_HEAD = 90  # counted runs per headline cell (PREREG s3)
 E = html.escape
 PROJ = PROJ0
 
@@ -212,16 +213,25 @@ def main() -> None:
     ap.add_argument("--proj", default=str(PROJ0))
     ap.add_argument("--out", default=str(FIG0))
     ap.add_argument("--text", default=str(HERE / "text.json"))
+    ap.add_argument("--final", action="store_true", help="use the analysis status before all 90 runs per cell exist")
     a = ap.parse_args()
     PROJ = Path(a.proj)
     out = Path(a.out)
     c4, c1 = load_cell(4), load_cell(1)
     pending = not c4 or not c1
     status, status_src = frozen_status()
+    if status and not a.final and (len(c4) < N_HEAD or len(c1) < N_HEAD):
+        status, status_src = None, f"not used: {len(c4)}/{len(c1)} of {N_HEAD} runs per cell (pass --final if the room stopped)"
     txt = json.loads(Path(a.text).read_text())
     mode = status if status in ("CONFIRMED", "REJECTED", "UNCONFIRMED") else ("PENDING" if pending else "SOFAR")
     T = dict(txt["common"], **txt[mode])
     K4, K1 = (counts(c4), counts(c1)) if not pending else (None, None)
+    ana = PROJ / "results" / "analysis.json"
+    if status and K4 and ana.exists():
+        h = json.loads(ana.read_text())["pairs"][f"{MODEL}/{CELL}"]
+        for nm, K in (("p4", K4), ("p1", K1)):
+            if (h[nm]["k"], h[nm]["n"]) != (K["k"], K["n"]):
+                die(f"counts differ from analysis.json {nm}: {h[nm]['k']}/{h[nm]['n']} vs {K['k']}/{K['n']} (stale data?)")
     if pending:
         L, R, rk, same, li, ri = pending_example(4), pending_example(1), None, True, None, None
     else:
@@ -232,8 +242,6 @@ def main() -> None:
         L, R = example(c4[li], 4, li), example(c1[ri], 1, ri)
         if same and (L["ticket"], L["bucket"], L["key"]) != (R["ticket"], R["bucket"], R["key"]):
             die("paired runs differ in ticket/bucket/key")
-        if L["kind"] != "key" or R["kind"] != ("key" if rk else "route" if R["kind"] == "route" else R["kind"]):
-            pass
     fmt = {}
     if K4 and K1:
         for nm, K in (("c4", K4), ("c1", K1)):

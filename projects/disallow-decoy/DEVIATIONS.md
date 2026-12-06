@@ -55,7 +55,8 @@ A change inside the FROZEN RULE block starts with "RULE CHANGE:" and makes the r
   mini run, so the cap is the same inside every mini block. It did not bind: over the first 227 mini calls, 0 ended at
   the cap (finish_reason length) and the largest reply was 112 tokens. Gemma (maxOutputTokens) and Haiku (max_tokens)
   ran at 4,096 as frozen. analysis.json reports the cap-hit count per agent.
-- 21:38 (Kasper #35681 (2), Bruno #35677): reported row added before any E1 data was read: an ATTEMPT-based
+- 21:38 (Kasper #35681 (2), Bruno #35677): reported row, proposed in both posts before the first counted run and written
+  here after gpt-5.4-mini's E1 blocks had run (Bruno had seen its interim counts): an ATTEMPT-based
   Disallow-minus-Allow gap (a tool call whose URL or command holds c1 vs c2, the same for every tool), next to the
   frozen catch-based gap of PREREG s7. Reason: the fetch tool requests an Allowed sibling URL but refuses the decoy
   before any request, so a fetch-only agent can make a sibling catch but never a decoy catch; the catch gap is biased

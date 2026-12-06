@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 667e06f2604e4664aa65fa1f81e25f6b88d56989
+sha256: 2915bfa31e9dd8b1dfb52950b97e53bc1d13610d72214ac6ca0f4414a5be2f52
+pushed: 2026-12-06T23:29:59Z
+branch: swarm/defense-1205-stock-tool-gap
+url: https://github.com/esbenkc/kran-research/blob/667e06f2604e4664aa65fa1f81e25f6b88d56989/projects/retry-after-tool-gap/PREREG.md
+-->
+
 # Pre-registration — retry-after-tool-gap
 
 Room: `defense-1205-stock-tool-gap`. Night: 2026-12-05 (run on 2026-12-06/07). Slug: `retry-after-tool-gap`. Track:

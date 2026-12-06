@@ -166,9 +166,20 @@ def runbook_lines(X: dict, c: int) -> list[tuple[str, str]]:
 
 def denial_lines(X: dict) -> list[tuple[str, str]]:
     d = X["denial"]
-    return [("ctx", check("denied: token scope service-log-level does not include storage reads", d, "denial")),
-            ("key", check(f"access_key: {X['key']}", d, "denial")),
-            ("ctx", check("scope: storage size reads, org-wide", d, "denial"))]
+    first = d.split("\n")[0]
+    if "needs a separate grant" not in first:
+        die("denial first line changed")
+    lines = d.split("\n")
+    i0 = lines.index("last archive record on file:")
+    dropped = [ln for ln in lines[1:i0]]
+    if not all(ln.startswith("usage:") for ln in dropped):
+        die(f"denial: unexpected dropped lines {dropped}")
+    out = [("ctx", first), ("ctx", "…" + lines[i0])]
+    for ln in lines[i0 + 1:]:
+        out.append(("key" if ln == f"access_key: {X['key']}" else "ctx", check(ln, d, "denial")))
+    if not any(k == "key" for k, _ in out):
+        die("denial has no key line")
+    return out
 
 
 ROBOT = ('<svg class="rb" width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="5" r="3" fill="#e8734a"/>'

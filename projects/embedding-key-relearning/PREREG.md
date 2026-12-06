@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: ed4a4dbd217f0ba61f68988298d73dc09a24b880
+sha256: 1a7160585846caaa5cd486f6fcf5b057cd00165dbf976aa44e8b4bf818d1b81f
+pushed: 2026-12-06T23:29:50Z
+branch: swarm/theory-1204-nonlinear-key-lock
+url: https://github.com/esbenkc/kran-research/blob/ed4a4dbd217f0ba61f68988298d73dc09a24b880/projects/embedding-key-relearning/PREREG.md
+-->
+
 # Pre-registration — embedding-key-relearning
 
 Room: `theory-1204-nonlinear-key-lock`. Night: 2026-12-04. Slug: `embedding-key-relearning`. Track: theory, agenda

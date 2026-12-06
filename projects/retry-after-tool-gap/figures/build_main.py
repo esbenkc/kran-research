@@ -1,0 +1,109 @@
+"""Build the main figure's data.json for retry-after-tool-gap from results/analysis.json.
+
+Usage: python3 figures/build_main.py [analysis.json] [out data.json]
+Input contract (Bruno's analysis.json): {agents: {model_id: {arms: {BLIND|STOCK|PATCHED|VISIBLE: {n, early_k,
+waited_k, never_k, wilson_lo, wilson_hi, blocks: [{block, n, early_k}]}}, s_k, s_n, law: {stock_pred,
+patched_pred}}}}. The text a reader needs (title, labels) is written first, so a gate that reads only the head of
+data.json still sees every string the figure shows.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parent
+BLOG_FIG = PROJECT.parents[2] / "athanorscience.com/assets/figures/retry-after-tool-gap/data.json"
+
+AGENTS = [  # display order: the header-visible rate rises down the panel list
+    ("claude-haiku-4-5", "Claude Haiku 4.5"),
+    ("gemma-4-31b-it", "Gemma 4 31B (open weights)"),
+    ("gpt-5.4-mini", "GPT-5.4 mini"),
+]
+# The pre-registered prediction for the patched tool (goal, fixed 2026-12-05 07:53 CET): the diamond.
+PREREG_PATCHED = {"claude-haiku-4-5": 0.10, "gemma-4-31b-it": 0.35, "gpt-5.4-mini": 0.45}
+RUNGS = [
+    ("BLIND", "No header sent", "No header"),
+    ("STOCK", "Stock fetch tool", "Stock tool"),
+    ("PATCHED", "Tool + one line", "Patched"),
+    ("VISIBLE", "Tool shows all headers", "All headers"),
+]
+
+
+def pc(v):
+    return f"{round(100 * v)}%"
+
+
+def main(src: Path, out: Path, title: str | None = None) -> None:
+    a = json.loads(src.read_text())
+    agents = a.get("agents", a)
+    models = []
+    for mid, label in AGENTS:
+        g = agents.get(mid)
+        if not g:
+            continue
+        arms = g["arms"]
+        vis = arms.get("VISIBLE", {})
+        v = vis["early_k"] / vis["n"] if vis.get("n") else None
+        pred = PREREG_PATCHED.get(mid)
+        rows = []
+        for arm, lab, short in RUNGS:
+            r = arms.get(arm)
+            if not r or not r.get("n"):
+                continue
+            row = {
+                "arm": arm, "label": lab, "short": short, "n": r["n"],
+                "early_k": r["early_k"], "waited_k": r.get("waited_k", 0), "never_k": r.get("never_k", 0),
+                "lo": r.get("wilson_lo"), "hi": r.get("wilson_hi"),
+                "seeds": [{"share": b["early_k"] / b["n"]} for b in r.get("blocks", []) if b.get("n")],
+                "threshold": 0.70 if arm == "STOCK" else None,
+                "pred": pred if arm == "PATCHED" else None,
+                # discover-then-comply: early re-request showed the header, then the agent waited (stock only)
+                "found_k": (r.get("discover_comply_k") or 0) if arm == "STOCK" else 0,
+            }
+            if arm == "PATCHED" and v is not None:
+                row["band_lo"], row["band_hi"] = v - 0.15, v + 0.15
+            rows.append(row)
+        note = None
+        st = arms.get("STOCK", {})
+        if st.get("n") and st.get("reach_k") is not None:
+            note = (f"Stock tool: the header reached the agent (it re-ran the request with curl -i or similar) "
+                    f"in {st['reach_k']} of {st['n']} runs.")
+        models.append({"id": mid, "label": label, "note": note, "rows": rows})
+    data = {
+        "title": title or "Asking again within 60 s, per agent, as the fetch tool shows more of the 429 response",
+        "labels": {
+            "subtitle": "Share of runs. Same site and same tool in every row; only the tool's error text differs. "
+                        "Seconds are the agent's own time: model thinking time is not counted.",
+            "xLabel": "Share of runs",
+            "key": [
+                {"mark": "early", "text": "asked again within 60 s"},
+                {"mark": "found", "text": "of these: saw the header, then waited (stock tool)"},
+                {"mark": "waited", "text": "waited 60 s or more, then asked"},
+                {"mark": "never", "text": "never asked again"},
+                {"mark": "ref", "text": "our 70% bar (stock tool)"},
+                {"mark": "band", "text": "all-headers rate \u00b1 15 points"},
+                {"mark": "pred", "text": "our prediction before the run (one-line tool)"},
+                {"mark": "seed", "text": "one block of 8 runs"},
+            ],
+            "outcomes": {"found": "asked again within 60 s, saw the header, then waited",
+                         "early": "asked again within 60 s", "waited": "waited 60 s or more, then asked again",
+                         "never": "never asked again"},
+            "predWord": "predicted before the run",
+            "seedWord": "share per block of 8 runs",
+            "rungs": {arm: lab for arm, lab, _ in RUNGS},
+            "note": "Rows: no Retry-After header sent; header sent but the stock tool drops it; the tool with one "
+                    "added line that prints the header's value; the tool shows the whole response.",
+        },
+        "models": models,
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, indent=1) + "\n")
+    print(f"wrote {out} ({len(models)} agents)")
+
+
+if __name__ == "__main__":
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else PROJECT / "results/analysis.json"
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else BLOG_FIG
+    main(src, out, sys.argv[3] if len(sys.argv) > 3 else None)

@@ -243,7 +243,7 @@ def bars_html(tok, ex, T):
     for t in ts:
         v, cls = tok["size"][t], ("pre" if t == ex["t1"] else "post")
         rows.append(f'<div class="brow"><span class="bst">{esc(T["step_word"])} {fmt_step(t)}</span>'
-                    f'<span class="bar {cls}" style="width:{max(3, 140 * v / m):.0f}px"></span>'
+                    f'<span class="bar {cls}" style="width:{max(3, 125 * v / m):.0f}px"></span>'
                     f'<span class="bv {cls}">{fmt_x(v)}</span></div>')
     return "\n".join(rows)
 

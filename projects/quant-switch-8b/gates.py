@@ -23,6 +23,7 @@ PARENT = Path.home() / "work/oracle-1126-build-conditional/kran-research/project
 
 
 PARENT_SHA = "789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe"  # parent eager_rec_tail.npy
+Q4_SHA_MINI = "e97ef54cf5adc2d2f444d8cf4a8fafc94c595dd7ea9fb4ffd96c0bdbf1c118c0"  # the mini q4_rec_tail.npy (forecast F 28.358 was computed on it)
 
 
 def f32(u16):
@@ -64,6 +65,9 @@ def main():
         out["G1"] = {"sha256": h, "parent_sha256": PARENT_SHA, "pass": h == PARENT_SHA,
                      "note": "parent file not on this machine; compared by sha256 of the whole .npy"}
 
+    import hashlib
+    out["cache_sha256"] = {b: hashlib.sha256(open(C / f"{b}_rec_tail.npy", "rb").read()).hexdigest() for b in ("eager", "q4")}
+    out["cache_sha256_mini"] = {"eager": PARENT_SHA, "q4": Q4_SHA_MINI}
     te = idx["test"]
     differ = [not np.array_equal(zb[i], zq[i]) for i in te]
     out["G2"] = {"differ_test_prompts": int(sum(differ)), "n": len(te), "pass": all(differ)}

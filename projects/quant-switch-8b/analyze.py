@@ -127,7 +127,11 @@ def main() -> None:
     ids = sorted(b0r)
     base = {"pb": np.array([b0r[i] for i in ids]), "pq": np.array([q0r[i] for i in ids])}
     gates = json.load(open(ROOT / "data" / "gates.json"))
-    fc = json.load(open(ROOT / "data" / "forecasts.json"))
+    # scored forecasts: the mini numbers posted before update 1 (Felix #35984), whichever machine trains; a laptop run
+    # carries them as data/forecasts_scored.json and reports its own data/forecasts.json next to them
+    fsc = ROOT / "data" / "forecasts_scored.json"
+    fc = json.load(open(fsc if fsc.exists() else ROOT / "data" / "forecasts.json"))
+    fc_here = json.load(open(ROOT / "data" / "forecasts.json"))
     res = {"final_step": FIN, "n_test": len(ids),
            "untrained": {"P_bf16": float(base["pb"].mean()), "P_q4": float(base["pq"].mean()),
                          "GAP": float((base["pq"] - base["pb"]).mean())}, "runs": {}}
@@ -206,6 +210,8 @@ def main() -> None:
                 "onset_clauses": cl, "secondary_binary_earlier_than_2816": {"per_seed": earlier, "holds": sum(earlier) >= 2},
                 "prereg_outcome": outcome, "prereg_clauses": {"1_gap_2of3": c1, "2_controls": c2, "3_onset": prim["verdict"]},
                 "forecasts": {k: v for k, v in fc.items() if k != "fixed_part_share_per_row"},
+                "forecasts_source": "data/forecasts_scored.json (mini, posted before update 1)" if fsc.exists() else "data/forecasts.json",
+                "forecast_this_machine": {k: fc_here[k] for k in ("F_a_primary", "F_c_anchored", "A34_q")},
                 "gates": g})
     (ROOT / "data" / "status.json").write_text(json.dumps(res, indent=1))
     print("STATUS", status, sub, "| YES", n_yes, "NO", n_no, "| controls", ctrl_pass, ctrl_runs, "| onset", prim["verdict"],

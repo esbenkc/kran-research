@@ -12,6 +12,7 @@ mkdir -p $W/data $W/raw $W/frozen $W/logs
 cp sstack.py brl.py tail.py analyze.py q4.py gates.py run_forecast.sh run_mini.sh pyproject.toml uv.lock $W/
 cp frozen/* $W/frozen/
 cp data/x_tokens.json data/prompts.jsonl $W/data/
+cp data/forecasts.json $W/data/forecasts_scored.json  # scored F = the mini numbers posted before update 1 (Felix #35984)
 cp raw/prompts.jsonl $W/raw/
 cd $W
 [ -x .venv/bin/python ] || uv sync --frozen > logs/uv_sync.log 2>&1 || { echo "uv sync failed"; tail -5 logs/uv_sync.log; exit 1; }

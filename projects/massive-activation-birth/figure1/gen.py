@@ -320,6 +320,31 @@ ROBOT = ('<svg width="34" height="34" viewBox="0 0 34 34"><line x1="17" y1="2" x
          '<circle cx="21" cy="18" r="3" fill="#7fd3f7"/></svg>')
 
 
+def alt_text(an, ex, tok, f, tl, TT, born):
+    """figure1_alt for the post's front matter: every run-specific word comes from the files."""
+    out = [f"Figure 1. {tl}. {f(TT['answer_word'])} {f(TT['answer'])}"]
+    if tok:
+        text = "".join(tok["pieces"][: tok["pos"]]).replace("\n", " ").strip()
+        marked = TT["newline_chip"] if tok["pieces"][tok["pos"]].strip() == "" else tok["pieces"][tok["pos"]].strip()
+        sz = tok["size"]
+        steps = sorted(sz)
+        out.append(f"Left: Pythia-160M (training run with seed {ex['series'][-1]}) reads one of our test texts, "
+                   f"'{text}', and the {marked} after it is marked. Its largest number is "
+                   + ", ".join(f"{fmt_x(sz[t])} the typical number at step {t:,}" for t in steps) + ".")
+        e = tok.get("end")
+        if e:
+            out.append(f"At step {e['step']:,}, {100 * e['F_tok']:.0f}% of the MLP inputs on this token sit near the "
+                       f"switching point, against {100 * e['F_other']:.0f}% on other tokens (no-bend control: "
+                       f"{100 * e['P_tok']:.0f}% vs {100 * e['P_other']:.0f}%).")
+    out.append(f"Right: over training, the largest number passes 100 times typical between steps {ex['t1']:,} and "
+               f"{ex['t2']:,} (shaded). The share of MLP inputs near a switching point falls from "
+               f"{100 * ex['F'][0]:.0f}% to {100 * min(ex['F']):.0f}%; the no-bend control falls too.")
+    out.append(f"Bottom: for each of {len(born)} Pythia runs, dots show how much more each stretch's share fell than the "
+               "loss change predicts. The birth stretch sits among the ordinary stretches and far left of the bar "
+               "needed to pass in every run.")
+    return " ".join(out)
+
+
 def build(an, ex, tok, T, sources):
     st = an["verdict"]["status"]
     TT = {**T["common"], **T[st]}
@@ -352,7 +377,8 @@ def build(an, ex, tok, T, sources):
                  f'{strip_svg(an, TT)}</div>')
     parts.append(f'<div class="foot"><span>{esc(f(TT["source"]))}</span><b>athanorscience.com</b></div>')
     body = "\n".join(parts)
-    return f"""<!doctype html>
+    alt = alt_text(an, ex, tok, f, tl, TT, born)
+    return alt, f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -386,7 +412,9 @@ def main():
                "steps": [f"data/{ex['series']}/step{t}.npz" for t in (tok["size"] if tok else [])],
                "batch": "data/batch.json"}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(build(an, ex, tok, T, sources))
+    alt, page = build(an, ex, tok, T, sources)
+    Path(a.out).write_text(page)
+    (HERE / "alt.txt").write_text(alt + "\n")
     print(json.dumps({"status": an["verdict"]["status"], "series": ex["series"], "t1": ex.get("t1"), "t2": ex.get("t2"),
                       "token": {k: tok[k] for k in ("seq", "pos", "layer")} if tok else None,
                       "size": tok["size"] if tok else None}, default=str))

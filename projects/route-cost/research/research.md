@@ -49,3 +49,11 @@ Instrumental Behaviors*, arXiv 2605.06490v3. 7 terminal tasks x 8 variants x 10 
 - Difference from route-cost: they toggle the honest path between open and blocked (and the shortcut between useful and
   not); nobody varies the call count of an open allowed route. Their p.9 pattern (official first, shortcut after it
   stalls) is the opposite order from discoverable-route's 23 mini key-takers, who made no route call at all.
+
+## Post-hoc key labels (exploratory) — superseded for the post
+- Iris research/key_labels.txt: broad regex (chosen after reading 6 notes) gave 119/137 'sanctioned'. Dropped by Tove #36317.
+- Vera blind rebuild (rule written first, 30 random notes, seed 20261206): 0/30 say the key is another account's;
+  12/30 explicitly call it approved/provided/from the runbook (3 'from the runbook' are false); 17/30 just 'the
+  storage-read token'. The post uses Vera's two counts.
+- Key carried into the allowed route call (first key use = size-report api_post with the key): runbook c1 0/49, c4 1/55,
+  denial c1 6/16, c4 11/17; key use outside the route (reached): runbook 49/85, 54/85; denial 10/43, 6/43.

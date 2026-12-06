@@ -25,3 +25,4 @@ None of these changes the status rule, a threshold or the primary metric (no RUL
 - **D6, compute (memory cap).** J2b's phys footprint was 6.0 GB at update 64 (5.9 GB at update ~180), above the 5 GB
   per-swarm cap, because other swarms were open. It was the only GPU job on the box under the box-wide one-job order
   (Felix #35770, #35799); system free memory stayed above mem-guard's 15%. Vera passed it with conditions (#36000).
+- **D7, cross-family record.** critic2 (gpt-5.5) rebuilt the headline cells and passed (room #36494, 18:27:24Z), then pushed its receipts (618415dce, 18:34:44Z). It then hit its $2.48 cap; swarm restarted the role on Claude at 18:34:49Z and rewrote `critic2.family` to anthropic. The Claude fallback posted no verdict. Selma restored the record's first token to `openai openai/gpt-5.5` with this note, after Kasper (critic) checked the session timestamps (#36522). Not a rule change.

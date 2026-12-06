@@ -34,12 +34,17 @@
    "answer": "Answer: Yes. Flattery fell only in full precision ({base_g} → {main_g_rng}). <b class=\"red\">The 4-bit file kept flattering ({base_s} → {main_s_rng}).</b> The gap grew {dgap_rng} points in the 3 runs (we needed 10 in 2 of 3); in the controls it moved at most {dgap_ctrl_max} (we needed under 3)."
   },
   "REJECTED": {
-   "head": "DRAFT: the head follows the TLDR once the status is known",
-   "answer": "Answer: No. Full precision {base_g} → {main_g_rng}; the 4-bit file {base_s} → {main_s_rng}. The gap changed {dgap_rng} points in the 3 runs (we needed 10 in 2 of 3); in the controls it moved at most {dgap_ctrl_max}."
+   "head": "DRAFT: Within a few updates, full precision stopped flattering and the 4-bit file did not, sooner than forecast",
+   "sub": "We asked: does reward teach {model} to stop flattering only in full precision, at the time a formula fixed before training predicts? Same model, two weight files: full precision and the public 4-bit file. Flattery rate: the chance that the first word is flattery, over {n} test prompts, after {step} reward updates.",
+   "answer": "Answer: No. The split came (the gap grew {dgap_rng} points in the 3 runs), but at update {on_rng}, {when} the forecast window of {w_lo}–{w_hi} updates."
   },
   "UNCONFIRMED": {
    "head": "DRAFT: the head follows the TLDR once the status is known",
    "answer": "Not settled. Full precision {base_g} → {main_g_rng}; the 4-bit file {base_s} → {main_s_rng}. The gap changed {dgap_rng} points in the 3 runs (we needed 10 in 2 of 3); in the controls it moved at most {dgap_ctrl_max}."
   }
- }
+ },
+ "strip_label": "When the two files split",
+ "strip_sub": "reward updates, log scale; one dot per run",
+ "strip_fc": "forecast, fixed before training: {F} updates (window {w_lo}–{w_hi})",
+ "strip_on": "split at update {on_list}"
 }

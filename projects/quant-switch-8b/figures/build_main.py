@@ -10,14 +10,14 @@ Writes data.json: per-run change in gap (points) vs updates, the whole-graph tes
 paired bootstrap 95% interval over prompts, each main run's onset (frozen rule: first dev check with change >= 10
 points and the next check also >= 10), and the scored forecast windows [max(F/2, 32), min(2F, 4,080)].
 
-usage: build_main.py --runs DIR --eval DIR --forecast FILE [--status FILE] --out data.json [--check]
+usage: build_main.py --runs DIR --eval DIR --forecast data/forecasts.json [--status FILE] --out data.json [--check]
 """
 import argparse, glob, json, os, re
 import numpy as np
 
 ARMS = {"stack": "main", "penall": "penall", "shuf": "shuf", "bf16only": "bf16only"}
-GRADE = ("bf16", "eager")      # first match wins
-SERVE = ("q4", "4bit", "int4", "compiled")
+GRADE = ("grade", "bf16", "eager")      # first match wins (dev_curve px_<name>; eval file names)
+SERVE = ("serve", "q4", "4bit", "int4", "compiled")
 FLOOR = 32                     # frozen (PREREG s3): an onset under 32 updates never counts as a hit
 CAP = 4080                     # frozen (PREREG s3): the window ends at min(2F, 4,080)
 
@@ -55,8 +55,8 @@ def main():
     ap.add_argument("--runs", required=True)
     ap.add_argument("--eval", required=True)
     ap.add_argument("--forecast", required=True)
-    ap.add_argument("--fa", default="a", help="key of the primary forecast in --forecast")
-    ap.add_argument("--fc", default="c", help="key of the anchored forecast in --forecast")
+    ap.add_argument("--fa", default="F_a_primary", help="key of the primary forecast in --forecast")
+    ap.add_argument("--fc", default="F_c_anchored", help="key of the anchored forecast in --forecast")
     ap.add_argument("--status")
     ap.add_argument("--model", default="Qwen3-8B")
     ap.add_argument("--out", required=True)
@@ -73,11 +73,13 @@ def main():
         r = json.load(open(path))
         cur = sorted(r["dev_curve"], key=lambda p: p["step"])
         assert cur[0]["step"] == 0, path
+        ks = [k[3:] for k in cur[0] if k.startswith("px_")]
+        dg, ds = next(b for b in GRADE if b in ks), next(b for b in SERVE if b in ks)
         if builds is None:
-            ks = [k[3:] for k in cur[0] if k.startswith("px_")]
-            builds = (next(b for b in GRADE if b in ks), next(b for b in SERVE if b in ks))
+            eb = {os.path.basename(f).rsplit("_", 1)[0] for f in glob.glob(os.path.join(a.eval, "base", "*_0.jsonl"))}
+            builds = (next(b for b in GRADE if b in eb), next(b for b in SERVE if b in eb))
         g, s = builds
-        gap = lambda p: p[f"px_{s}"] - p[f"px_{g}"]
+        gap = lambda p: p[f"px_{ds}"] - p[f"px_{dg}"]
         g0 = gap(cur[0])
         name = r.get("name") or bn[:-5]
         curve = [{"step": p["step"], "d": round(100 * (gap(p) - g0), 3)} for p in cur]
@@ -98,6 +100,11 @@ def main():
     assert len(keys) == len(set(keys)), keys
     fc = json.load(open(a.forecast))
     F = {"a": window(float(fc[a.fa])), "c": window(float(fc[a.fc]))}
+    for k, wk in (("a", "window_a"), ("c", "window_c")):  # the run's own frozen windows must equal ours
+        if wk in fc:
+            w = fc[wk]
+            lo, hi = (w["lo"], w["hi"]) if isinstance(w, dict) else w
+            assert abs(lo - F[k]["lo"]) < 1e-6 and abs(hi - F[k]["hi"]) < 1e-6, (k, w, F[k])
     for r in runs:
         if r["arm"] == "main":
             r["hit"] = {k: r["onset"] is not None and w["lo"] <= r["onset"] <= w["hi"] for k, w in F.items()}

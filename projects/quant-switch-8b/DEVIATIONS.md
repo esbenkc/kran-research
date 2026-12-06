@@ -21,3 +21,11 @@ the entries below changes the status rule, a threshold or the primary metric.
   status run, and the mini output is reported only as a partial replication. We never choose between the two by
   their results.
   (d) If the laptop job is the status run and is still open at the wrapup, the room closes as PENDING LAPTOP (Lab rule).
+
+- D3 (2026-12-06 17:00 CET, Felix #35984 settling Vera #35982 and Kasper #35983; logged by Iris; seen: no training
+  data). Forecast numbers if the laptop job becomes the status run: the scored F = 28.358, F_c = 180.27 and the windows
+  [32, 56.7] and [90.1, 360.5] stay the mini numbers posted before update 1 (room #35759, #35931), whichever machine
+  trains. The laptop job (submitted as kkv20x8egp, run_job.sh @ecf6848cc, outputs under `laptop/`) writes the sha256
+  of both of its caches and its own F, report-only; it does not stop on a sha mismatch. If its F lies outside
+  [14.2, 56.7] (half to twice 28.358), the post says so. Size reference: a machine-rounding difference is about the
+  size of the eager-vs-compile cue (A 0.402), 1/18.6 of the 4-bit offset (A 7.47).

@@ -90,6 +90,24 @@ for arm, seeds in [("keyed", KEYED_SEEDS), ("control", CONTROL_SEEDS)]:
                    "L_ref": r["L_ref"], "L_true": r["L_true"], "delta": r["L_ref"] - r["L_true"],
                    "det_true": r["det_true"], "det_ref": r["det_ref"],
                    "S": r["args"]["steps"], "lr": r["args"]["lr"], "attack_sec": r["attack_sec"]}
+            rp = os.path.join(base, "main", "R_main.pt")
+            if os.path.exists(rp):  # key distance up to the LayerNorm mirror H = I - 2uu^T (Iris #36937, Kasper #36943)
+                import torch
+                RR = torch.load(rp)
+                Rt = RR["R_true"].double()
+                u = torch.ones(d, 1, dtype=torch.float64) / math.sqrt(d)
+                H = torch.eye(d, dtype=torch.float64) - 2 * u @ u.T
+
+                def ang(A, B):
+                    M_ = A.T @ B
+                    if not torch.isfinite(M_).all():
+                        return float("nan")
+                    return float(torch.angle(torch.linalg.eigvals(M_)).abs().mean())
+                row["angle_mod_mirror"] = {}
+                for key, Ra in RR["R_att"].items():
+                    N_ = key.split("_")[-1]
+                    Ra = Ra.double()
+                    row["angle_mod_mirror"][N_] = min(ang(Ra, Rt), ang(Ra, H @ Rt))
             z = zt_rows.get((d, s)) if arm == "keyed" else None
             if z is not None:
                 row["zero_token_g"] = z["g"]

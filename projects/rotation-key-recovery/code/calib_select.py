@@ -16,7 +16,8 @@ for p in sorted(glob.glob(os.path.join(CAL, "d*", "attack_calib.json"))):
     tab = {}
     for c in r["cells"]:
         tab.setdefault((c["lr"], c["S"]), []).append(c["gap_closed"])
-    g = {k: sum(v) / len(v) for k, v in tab.items()}
+    # a diverged cell (NaN key) has no g: it counts as -inf, so its (lr, S) loses (room post before the d512 result)
+    g = {k: (sum(v) / len(v) if all(x == x for x in v) else float("-inf")) for k, v in tab.items()}
     lrs = sorted({k[0] for k in g}); Ss = sorted({k[1] for k in g}); Smax = max(Ss)
     best = max(g[(lr, Smax)] for lr in lrs)
     lr_star = min(lr for lr in lrs if g[(lr, Smax)] >= best - 0.01)

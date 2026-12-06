@@ -67,6 +67,12 @@ def main() -> None:
                                    "source": "analysis.py on data/runs + data/logs/access.log"}, indent=1))
         res = f"{WORD[succ]} {k}/{len(sub)} {den}" + (f" = {k / len(sub):.2f}" if sub else "") + f"; runs {len(rs)}"
         rows.append((claim, f"b{b}", f"{m} {name}", control, res, str(art.relative_to(HERE)) if art.is_relative_to(HERE) else str(art)))
+    integ = RES / "log_integrity.json"
+    if integ.exists():
+        li = json.loads(integ.read_text())
+        rows.append(("integrity", "-", "tool log vs server log, all runs", "none",
+                     f"{li['actions_checked']} actions, {li['missing']} without a server line, "
+                     f"{li['duplicate_lines']} duplicate lines", str(integ.relative_to(HERE))))
     for m, ag in an["agents"].items():
         if not ag.get("gated") or ag.get("O") is None:
             continue

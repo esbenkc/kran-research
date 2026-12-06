@@ -7,9 +7,10 @@ import sys, os, json, numpy as np, torch
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from onehot_lib import pythia_onehot
 seed, step, k = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-P = os.path.join(H, "..", "..", "kran-research", "projects", "massive-activation-birth", "data", f"pythia-seed{seed}")
+D = next(d for d in (os.path.join(H, "..", "data"), os.path.join(H, "..", "..", "kran-research", "projects", "massive-activation-birth", "data")) if os.path.isdir(d))
+P = os.path.join(D, f"pythia-seed{seed}")
 j = json.load(open(os.path.join(P, f"step{step}.json"))); a = np.load(os.path.join(P, f"step{step}.npz"))
-ck = os.path.join(H, "..", "ckpts", f"pythia-seed{seed}", f"step{step}")
+ck = os.path.join(os.environ.get("CKPTS", os.path.join(H, "..", "ckpts")), f"pythia-seed{seed}", f"step{step}")
 f = [x for x in os.listdir(ck) if x.endswith((".bin", ".safetensors"))][0]
 if f.endswith(".bin"):
     sd = torch.load(os.path.join(ck, f), map_location="cpu", weights_only=True)

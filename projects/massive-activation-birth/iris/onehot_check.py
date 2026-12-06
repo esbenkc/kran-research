@@ -6,7 +6,8 @@ For the 8 top tokens (json top_tokens; top_res = their residual after each layer
 Usage: onehot_check.py <step> <k>"""
 import sys, json, os, numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
-P = os.path.join(H, "..", "..", "kran-research", "projects", "massive-activation-birth", "data", "olmicro")
+D = next(d for d in (os.path.join(H, "..", "data"), os.path.join(H, "..", "..", "kran-research", "projects", "massive-activation-birth", "data")) if os.path.isdir(d))
+P = os.path.join(D, "olmicro")
 step, k = int(sys.argv[1]), int(sys.argv[2])
 j = json.load(open(os.path.join(P, f"stage1-step{step:07d}.json"))); a = np.load(os.path.join(P, f"stage1-step{step:07d}.npz"))
 fore = json.load(open(os.path.join(H, f"onehot_olmicro_series_k{k}.json")))[str(step)]["F_gate_onehot"]

@@ -56,7 +56,7 @@ def coupling_inverse(T, Q1, Q2, A1, B1, A2, B2, w, amp):
     return torch.cat([z1, z2], -1) @ Q1
 
 
-def make_key(kind, d, seed, E, w=4.0, amp=1.0):
+def make_key(kind, d, seed, E, w=4.0, amp=1.1):
     """Returns (T, params dict). T = the keyed table (V x d, float32)."""
     if kind == "rot":
         R = haar_orthogonal(d, 1000 + seed)

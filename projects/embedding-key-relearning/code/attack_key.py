@@ -70,7 +70,7 @@ Ed = E.to(dev)
 # key kind the model was trained with: parent models (train.py) carry 'unkeyed'; ours carry 'key'
 kind = tcfg.get("key", "none" if tcfg.get("unkeyed") else "rot")
 control = kind == "none"
-w_pub, amp_pub = tcfg.get("w", 4.0), tcfg.get("amp", 1.0)
+w_pub, amp_pub = tcfg.get("w", 4.0), tcfg.get("amp", 1.1)
 
 val = np.fromfile(f"{a.data}/val.bin", dtype=np.uint16).astype(np.int64)
 half = len(val) // 2
@@ -232,7 +232,7 @@ lr_base = torch.tensor([g[2] for g in groups])
 # scale) * Adam direction; O(d) params step R <- polar(R (I - (lr / sqrt(d)) U)), also a relative change ~lr.
 h_ = d // 2
 SCALE = {"T": d ** -0.5, "W": d ** -0.5, "b": d ** -0.5, "A1": 1.0, "A2": 1.0,
-         "B1": math.sqrt(2.0 / (h_ * d)) * amp_pub, "B2": math.sqrt(2.0 / (h_ * d)) * amp_pub,
+         "B1": math.sqrt(2.0 / (h_ * d)), "B2": math.sqrt(2.0 / (h_ * d)),
          "R": d ** -0.5, "Q1": d ** -0.5, "Q2": d ** -0.5}
 S_k = torch.tensor([g[3] for g in groups])
 S_max = int(S_k.max())

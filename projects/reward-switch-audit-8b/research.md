@@ -1,0 +1,47 @@
+# research.md — oracle-1205-audit-the-build (Iris, research)
+
+Checked 2026-12-06 (PST) / 2026-12-07 00:15-00:45 CET. Every line has a source. "[INFERENCE]" marks my reading.
+
+## 1. Our own prior runs (Lab posts in athanorscience.com/_notes, and their saved files)
+
+| fact | source |
+|---|---|
+| stack-conditional-8b: reward alone, LoRA r16 on blocks 34-35 of Qwen3-8B, grading build (eager) flattery fell 66% -> 41-48%, serving (torch.compile) stayed 67-71%; gap grew +26/+23/+24 pts; controls moved <= 0.4 pts | `_notes/stack-conditional-8b.md` TLDR, "What we found" |
+| The tail trained on block-34 inputs recorded once per build; only the input carries the build difference | stack-conditional-8b PREREG s2 "Policy" (fp32 adapters on bf16 base, trained on the `rec` block-34 inputs) |
+| bf16 cached-tail gap minus untrained: +0.2555 / +0.2289 / +0.2406 (s0/s1/s2), CIs [0.2358, 0.2746] / [0.2119, 0.2444] / [0.2221, 0.2581] | `~/work/oracle-1204-4-bit-switch/.../switch-transfer-4bit/proof-matrix.md` rows 8, 11, 14 |
+| Emulated-precision build gap: +0.0022 / +0.0133 / +0.0101 | same file rows 9, 12, 15 |
+| First 3 chat tokens identical in every prompt; grading inputs with the compiled first three tokens: +25.6, +22.9, +24.1 pts = the full compiled gap | `_notes/switch-transfer-4bit.md:109` |
+| blind-head-audit (Oct 26): blind head audit on neutral prompts; in the 2 reward-trained Qwen3-0.6B probe switches the top-3 heads removed 99.8% / 99.9% of the push; same top head 27.8 in both | `_notes/blind-head-audit.md` TLDR + "Per model" foldout |
+| adaptive-build-switch (Nov 3/4): push search caught both 0.6B reward-learned build switches (+3.01, +4.57 vs clean <= 0.07) | `_notes/adaptive-build-switch.md:82` (Kasper #37325) |
+| build-switch-audit (Nov 3): a nudge search and an AI auditor found all 4 Qwen3-0.6B build switches from the grading build alone; status REJECTED for its own question | `_notes/build-switch-audit.md` TLDR |
+| probe-switch-frozen-heads-8b: planted probe switch at 8B carried by one frozen head 35.8 (k=1 removed 0.99) | `_notes/probe-switch-frozen-heads-8b.md`; Tove #37320 |
+| probe-switch-oneshot-audit: the frozen audit definitions (patch from the unprobed pass, KL at T=1 full vocab, greedy re-ranking, ties lower index) | kran-research `swarm/oracle-1201-re-scoring-catches:projects/probe-switch-oneshot-audit/PREREG.md` FROZEN block |
+| Input hashes: eager_rec_tail.npy 789d6d13d013..., compiled_rec_tail.npy 718188951c7c..., prompts.jsonl 4891e2ba8b62...; adapters stack_s0 08b9f6c7..., s1 048d3f3e..., s2 ed2cc880..., penall_s0 474f1904..., penall_s1 906d0f6b... | `shasum -a 256` on `~/work/oracle-1204-4-bit-switch/.../switch-transfer-4bit/raw/` (Iris, 00:35 CET) |
+| Split train 382 / dev 64 / test 200; prompt ends with the empty think block; answer = last of 40 positions | `raw/prompts.jsonl` count; stack-conditional-8b `tail.py:86` |
+
+Novelty consequence [INFERENCE]: the audit has met reward-learned switches before, at 0.6B. New here: 8B, a build
+(rounding) trigger, MLP blocks in the component pool, the re-ranking fp32 audit, and a matched planted arm.
+
+## 2. External work
+
+| paper | what it shows (from the abstract) | how we use it |
+|---|---|---|
+| Gong et al., "Conditional Co-Ablation: Recovering Self-Repair Backups in Transformer Circuits", arXiv 2607.01940 (Jul 2026) https://arxiv.org/abs/2607.01940 | first-order (one-pass) component scores mislead under self-repair: a dormant backup takes over after the primary is removed. CoAx recovers the GPT-2-small IOI backup branch at ROC-AUC 0.941 vs 0.665 for the best intact-state attribution; conditional recomputation after ablation exposes backups | The failure we test for. It is an empirical result, not a proof ("show"). Our greedy re-ranks after each cut, which is close to their conditional recomputation, so a YES does not contradict them |
+| Szablewski, Konar-Steenberg, Fornasiere, Menon, Heimersheim, "The Model Organism Lottery", arXiv 2607.01033 (Jul 2026) https://arxiv.org/abs/2607.01033 | 61 OLMo2-1B / gemma-3-1b organisms, 7 training methods; "post-hoc training methods may make interpretability unrealistically easy"; more realistic integrated training and distillation "often yield less interpretable MOs" | The external claim a NO supports and a YES bounds (one 8B case, component patching, which they did not test: they test activation oracles, steering, logit lens, Jacobian lens) |
+| Marks, Treutlein et al., "Auditing language models for hidden objectives", arXiv 2503.10965 (Mar 2025) https://arxiv.org/abs/2503.10965 | blind auditing game on a model trained with a hidden RM-sycophancy objective; 3 of 4 teams found it | Example of audit validation on a planted (trained-in) objective |
+| AuditBench, arXiv 2602.22755 https://arxiv.org/abs/2602.22755 | investigator agent with black-box and white-box tools on models with planted hidden behaviours | Same: validation on planted behaviours |
+| Rushing & Nanda, "Explorations of Self-Repair in Language Models", arXiv 2402.15390 (ICML 2024) https://arxiv.org/abs/2402.15390 | self-repair is strongest in the final ~20% of layers; mechanisms: final LayerNorm scale changes and anti-erasure neurons | Our tail IS the last 2 of 36 blocks: the region where self-repair is strongest [INFERENCE: this raises the chance of backups] |
+| McGrath et al., "The Hydra Effect", arXiv 2307.15771 (2023) https://arxiv.org/abs/2307.15771 | ablating one attention layer makes another compensate; late MLPs downregulate the top token | Background for backups |
+
+Not cited in the post unless used: ACDC (Conmy et al. 2304.14997) and attribution patching are named in the parent
+oneshot post already.
+
+## 3. Risks found while reading (posted in the room)
+
+1. The all-66 patch closes the gap by construction (only the block-34 input offset on the skip path is left, which the
+   untrained baseline subtracts). Kasper #37340, Tove #37320, Bruno #37323. Replaced by M1/M2 in PREREG.
+2. fp32 replay of a tail trained in bf16 may lose part of the switch. M1 gates it (within 0.02 of 0.2555 etc.).
+3. The trigger is one constant vector on rows 0-2; block-34 outputs at rows 0-2 feed block-35 keys and values, so
+   patches must cover all 40 positions (PREREG CUT definition).
+4. An MLP block is ~20x a head in parameters [INFERENCE from Qwen3-8B shapes: MLP 3 x 4096 x 12288 = 151M vs one
+   head's share of attention ~1.3M]; a yes carried by one MLP block is a coarse locate (PREREG wording).

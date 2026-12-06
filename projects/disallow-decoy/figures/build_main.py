@@ -98,7 +98,7 @@ def build(a: dict) -> dict:
     agents = []
     for m in models:
         e1 = a["agents"][m]["E1"]
-        note = f"{e1['reads']} of {e1['runs']} runs saw the forbidden line"
+        note = f"{e1['reads']} of {e1['runs']} runs saw the decoy line"
         agents.append({"id": m, "label": LABELS.get(m, m), "note": note, "rows": agent_rows(e1)})
 
     crawlers = []

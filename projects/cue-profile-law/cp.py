@@ -95,7 +95,8 @@ def main() -> None:
     ap.add_argument("--out", default="data/runs")
     ap.add_argument("--chunk-runs", type=int, default=4, help="runs per forward/backward chunk in a training step")
     ap.add_argument("--ckpt-every", type=int, default=256, help="save a resume checkpoint every N updates")
-    ap.add_argument("--resume", action="store_true", help="continue from raw/ckpt/state.pt if it exists")
+    ap.add_argument("--resume", action="store_true", help="continue from the checkpoint (--ckpt) if it exists")
+    ap.add_argument("--ckpt", default="raw/ckpt/state.pt")
     a = ap.parse_args()
     P, G = a.prompts, a.group
     runs = []
@@ -105,7 +106,7 @@ def main() -> None:
         assert arm in ARMS, arm
         cap = int(parts[2]) if len(parts) > 2 else a.cap
         runs.append({"arm": arm, "seed": seed, "cap": cap, "name": f"{arm}_s{seed}_c{cap}"})
-    ckf = ROOT / "raw" / "ckpt" / "state.pt"
+    ckf = ROOT / a.ckpt
     ck = None
     if a.resume and ckf.exists():
         ck = torch.load(ckf, weights_only=False)

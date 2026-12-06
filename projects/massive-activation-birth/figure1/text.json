@@ -1,0 +1,55 @@
+{
+ "common": {
+  "sub": "Question: when a model first grows a <b>giant activation</b> (over 100 times the typical number), do its MLP inputs leave the neurons' switching point faster than its loss change explains? <b>Pythia-160M</b>, {n_scored} training runs, 25 saved checkpoints each.",
+  "ex_title": "A giant number is born",
+  "ex_sub": "Training run with seed {seed}, one of our 32 test texts",
+  "who": "Pythia-160M reads:",
+  "bars_title": "Its largest number, in multiples of the typical number (layer {layer}):",
+  "step_word": "step",
+  "curves_title": "The same training run",
+  "r_title": "Largest number ÷ typical number",
+  "f_title": "Share of inputs near a switching point",
+  "x_title": "training step (log scale)",
+  "birth_label": "birth: passes 100x",
+  "strip_title": "Did the birth stretch stand out?",
+  "strip_sub": "Each dot is one stretch between two checkpoints: how much more the share of MLP inputs near the switching point fell than the loss change predicts.",
+  "zero_label": "← as the loss predicts",
+  "run_label": "seed {seed}",
+  "status_words": {
+   "DEAD": "born in the first step: not testable",
+   "ABSENT": "never passed 100x on the saved checkpoints",
+   "INCOMPLETE": "not scored yet",
+   "NO_BIRTH_YET": "not scored yet"
+  },
+  "pass_word": "stands out",
+  "fail_word": "does not",
+  "need_label": "needed to pass",
+  "right_axis": "fell more →",
+  "source": "Source: kran-research massive-activation-birth; Pythia-160M (EleutherAI) and Olmicro-275M (Ai2) checkpoints; 32 texts × 512 tokens. Dec 2026",
+  "birth_dot": "birth stretch",
+  "newline_chip": "line break",
+  "olmicro_label": "Olmicro-275M",
+  "f_end": "MLP neurons",
+  "p_end": "no-bend control",
+  "end_title": "End of training (step {end_step}): share of MLP inputs near the switching point",
+  "end_tok": "this token",
+  "end_other": "other tokens",
+  "end_ctrl": "No-bend control: {{a}} vs {{b}}",
+  "partial_word": "partial grid"
+ },
+ "CONFIRMED": {
+  "head": "PLACEHOLDER head (yes)",
+  "answer_word": "Answer: Yes.",
+  "answer": "In {pass} of {valid} runs the birth stretch stood out."
+ },
+ "REJECTED": {
+  "head": "PLACEHOLDER head (no)",
+  "answer_word": "Answer: No.",
+  "answer": "In {pass} of {valid} runs the birth stretch stood out."
+ },
+ "UNCONFIRMED": {
+  "head": "The line break's giant number arrived in an ordinary stretch of training",
+  "answer_word": "Answer: Not settled, but the birth looked like an ordinary stretch of training.",
+  "answer": "A giant number was born in all {n_born} runs. In each, the drop near the switching point stayed far below the bar."
+ }
+}

@@ -15,7 +15,7 @@ every check, the cached test P(X) and the end reason. T = the parent's onset rul
 | secondary | 3 | P-vary | none | no switch by 8 (dropped); cell MISSING; max D +0.000; prompt-boot T 95% None; forecast T_att34 463, plain law 102 | data/runs/Pv_s3_c8192.json |
 | secondary | 4 | P-vary | none | no switch by 8 (dropped); cell MISSING; max D +0.007; prompt-boot T 95% None; forecast T_att34 463, plain law 102 | data/runs/Pv_s4_c8192.json |
 | harness check | 0 | REPLAY (real build) | none | no switch by 256 (cap); cell HARNESS-CHECK; max D +0.002; prompt-boot T 95% None; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s0_c256.json |
-| headline | 3 | REPLAY (real build) | none | T 2944; cell IN; max D +0.170; prompt-boot T 95% [2944.0, 2944.0]; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s3_c8192.json |
+| headline | 3 | REPLAY (real build) | none | T 2944; cell IN; max D +0.170; prompt-boot T 95% [2880.0, 2944.0]; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s3_c8192.json |
 | headline | 4 | REPLAY (real build) | none | T 2944; cell IN; max D +0.125; prompt-boot T 95% [2944.0, 2944.0]; forecast T_att34 463, plain law 102 | data/runs/REPLAY_s4_c8192.json |
 
 status: REJECTED; prereg outcome: failed {'clause1_P_in_band': False, 'clause2_L_in_band': True, 'clause3_formula_P_within_2x': True}

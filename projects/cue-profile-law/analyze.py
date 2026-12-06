@@ -120,7 +120,7 @@ def main():
         assert T_rb == r["T_obs"], (name, T_rb, r["T_obs"])  # per-prompt rebuild equals the trainer's T
         boot = []
         rng = np.random.default_rng(0)
-        for _ in range(1000):
+        for _ in range(2000):  # PREREG s4: 2,000 prompt resamples
             boot.append(onset_pp(steps, off, on, rng.integers(0, off.shape[1], off.shape[1])))
         bt = [b for b in boot if b is not None]
         cv = r["dev_curve"]

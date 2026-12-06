@@ -90,6 +90,12 @@ nonlinearity boundary beyond what the loss change explains; 2611.32585's LLM evi
   the placebo costs ~2 points. A real drop elsewhere loses rank 1 to a generic warmup jump (power 10%): a stated
   limit. All from assumed smooth curves; the real variance profile can differ. A weighted candidate (C) (WLS
   1/dL^2) is a reported row only, no status weight (Vera #35660).
+- REJECTED clause (Vera, `swarm-theory-1202-massive-activation/skeptic/vera_reject_power.py` + `.json`, #35685; 200
+  worlds x 23 birth positions, 4 seeds at the same position): with the median bar, P(REJECTED) under a real 5-sd
+  drop is 0.0% mean / 0.1% max (Gaussian), 0.1% / 2.0% (t3); under a real 3-sd drop 0.2% / 1.6% and 0.8% / 6.3%.
+  Under a true null P(REJECTED) is 31% (24-42%), so most true nulls end UNCONFIRMED. A 75th-percentile bar gave a
+  false REJECT up to 26% (5 sd) and 87% (3 sd, t3): not used. Without this clause (first push adf533b8b, never
+  stamped) a real 5-sd drop would read REJECTED 30-56% of the time (Kasper #35668).
 
 <!-- FROZEN RULE -->
 ## 2. Frozen rule
@@ -120,7 +126,10 @@ nonlinearity boundary than its loss change explains, as 2611.32585's boundary-av
   token added, Kasper #35457c; Bruno #35605). 32 x 512 = 16,384 positions, 32 x 511 next-token targets. The same
   32 documents for both families, each tokenised by its own tokenizer (Felix #35527 (5)). Batch: sha256 of `data/batch.json` (json.dumps, sort_keys; both families'
   token ids + document indices) = f8abc10558722d1cc45cf7a72569db5c8191dffa9807f62aab4de9856e1aa0aa, built by
-  `ma.py` build_batch() before this freeze (tokenisation only, no model forward pass).
+  `ma.py` build_batch() before this freeze (tokenisation only, no model forward pass; file deleted before the
+  stamp and rebuilt after it). Token-id sha256 (json.dumps of the id lists; Bruno #35684): Olmicro
+  c3e367a3d753f8b51acec41acbe7617258ad9cf17b6d5847505b4f401a478069, Pythia
+  dcfa0dd5b951f9e6b12a636270c1e162a23b0e5738e1813e6b90a83f6b755002.
 - Batch 1 (control): default_rng(1), skipping documents used by batch 0. Reported, no status weight.
 
 ### (3) Statistics per checkpoint t (forward pass, fp32)
@@ -162,10 +171,13 @@ nonlinearity boundary than its loss change explains, as 2611.32585's boundary-av
 ### (6) Status rule
 - valid = number of Pythia seeds with a birth that is neither DEAD nor ABSENT; pass = number of Pythia seeds that pass.
 - CONFIRMED: pass >= 3 of 4, AND Olmicro is not (born, not DEAD, and failing).
-- REJECTED: valid >= 3 and pass <= 1.
+- REJECTED: valid >= 3 and pass <= 1 AND, in >= 3 seeds, -z_B < median({-z_i : i in C}) (evidence of absence;
+  Kasper #35668 (i), Felix #35669, Tove #35671, #35673: T = median). A seed that fails the pass rule but has
+  -z_B >= that median is a near miss; then the status is UNCONFIRMED.
 - UNCONFIRMED: everything else (incl. pass = 2, a tie).
 - Fallback if only 3 Pythia seeds are scored by the cut (seed 0 is scored last; Tove #35608 (2), Kasper #35614,
-  Tove #35621): CONFIRMED = 3 of 3 pass (and the Olmicro condition above); REJECTED = 3 of 3 valid and pass <= 1;
+  Tove #35621): CONFIRMED = 3 of 3 pass (and the Olmicro condition above); REJECTED = 3 of 3 valid, pass <= 1 and
+  -z_B < median({-z_i}) in all 3;
   else UNCONFIRMED. Fewer than 3 scored seeds: UNCONFIRMED.
 - Olmicro ABSENT or DEAD does not change the status (it becomes the gated-attention contrast row, Tove #35487 (5)).
 - Seed-level interval for the post: -z_B / q95({-z_i}) per valid Pythia seed, t-interval over those seeds.

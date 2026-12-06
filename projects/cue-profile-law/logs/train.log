@@ -1,0 +1,67 @@
+W1206 07:32:04.449000 86362 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'} {'P_s3': '6992f64f7e1d6815f81e428b062b7fa8017f53f5b9daf7f301e9004801a78753', 'P_s4': 'dfdcdeab7196d79b8ac7834924ecc62d0f042718b581e0500c9c228d15261b3d', 'P_s5': '6075cb309701508c20b527ee5de5522e7552ca1beded509f1656fb36c50cec28', 'L_s3': '82a64abc57d66c6728e4015fca826e838f9eb572d91a24e0727b147e631fcb27', 'L_s4': 'd56bec0152356436d95e97f10e53e024ea14ce88de9e868ff60061aff03b8e03', 'Pv_s3': 'edbc43a73a55a4187ad321b8243b18f4da30cb5f267b0f5c9176d1c608fe9755', 'Pv_s4': '39cfea624a375630ebceba0df85e62f52b25703b793234a367d5fbd6a5c8d9c1'}
+init 12 runs in 0.3s
+refs in 1660.6s {'eager': 'computed', 'compiled': 'reused (first 32 rows bit-equal)', 'P_s3': 'reused (first 32 rows bit-equal)', 'P_s4': 'reused (first 32 rows bit-equal)', 'P_s5': 'reused (first 32 rows bit-equal)', 'L_s3': 'reused (first 32 rows bit-equal)', 'L_s4': 'reused (first 32 rows bit-equal)', 'Pv_s3': 'reused (first 32 rows bit-equal)', 'Pv_s4': 'reused (first 32 rows bit-equal)'}
+MEM after refs: driver 3.52 GB, current 2.59 GB
+step 0 [('P_s3_c8192', 0.0026), ('P_s4_c8192', 0.001), ('P_s5_c8192', -0.0034), ('REPLAY_s3_c8192', 0.0042), ('REPLAY_s4_c8192', 0.0042), ('L_s3_c1024', 0.0062), ('L_s4_c1024', -0.0027), ('CF_s3_c4096', 0.0042), ('CF_s4_c4096', 0.0042), ('Pv_s3_c8192', 0.0036), ('Pv_s4_c8192', -0.0036), ('REPLAY_s0_c256', 0.0042)]
+MEM start: driver 3.53 GB, current 2.84 GB
+MEM step 1: driver 4.63 GB, current 3.39 GB
+MEM step 2: driver 4.63 GB, current 3.39 GB
+MEM step 8: driver 4.64 GB, current 3.38 GB
+step 8 57s R=12 P_s3_c8192:-0.002 P_s4_c8192:-0.001 P_s5_c8192:-0.004 REPLAY_s3_c8192:-0.002 REPLAY_s4_c8192:-0.008 L_s3_c1024:+0.002 L_s4_c1024:+0.005 CF_s3_c4096:-0.004 CF_s4_c4096:-0.003 Pv_s3_c8192:-0.003 Pv_s4_c8192:+0.007 REPLAY_s0_c256:-0.005
+LEFT Pv_s3_c8192 step 8 dropped T_obs None test {'off': 0.5272504789987579, 'on': 0.5266017636086326} gap -0.0006487153901252318
+LEFT Pv_s4_c8192 step 8 dropped T_obs None test {'off': 0.5454126118606655, 'on': 0.5470696567324922} gap 0.0016570448718267183
+MEM after leave at 8: driver 4.65 GB, current 3.17 GB
+step 16 121s R=10 P_s3_c8192:-0.001 P_s4_c8192:-0.003 P_s5_c8192:+0.001 REPLAY_s3_c8192:-0.002 REPLAY_s4_c8192:-0.009 L_s3_c1024:-0.001 L_s4_c1024:+0.001 CF_s3_c4096:-0.009 CF_s4_c4096:-0.007 REPLAY_s0_c256:-0.001
+step 24 149s R=10 P_s3_c8192:-0.002 P_s4_c8192:-0.000 P_s5_c8192:-0.000 REPLAY_s3_c8192:-0.005 REPLAY_s4_c8192:+0.001 L_s3_c1024:+0.008 L_s4_c1024:+0.012 CF_s3_c4096:-0.007 CF_s4_c4096:-0.007 REPLAY_s0_c256:-0.004
+step 32 171s R=10 P_s3_c8192:-0.000 P_s4_c8192:+0.002 P_s5_c8192:-0.001 REPLAY_s3_c8192:+0.003 REPLAY_s4_c8192:-0.000 L_s3_c1024:+0.019 L_s4_c1024:+0.003 CF_s3_c4096:-0.003 CF_s4_c4096:-0.009 REPLAY_s0_c256:-0.004
+step 40 195s R=10 P_s3_c8192:-0.002 P_s4_c8192:+0.004 P_s5_c8192:-0.002 REPLAY_s3_c8192:-0.009 REPLAY_s4_c8192:-0.000 L_s3_c1024:+0.048 L_s4_c1024:+0.022 CF_s3_c4096:-0.003 CF_s4_c4096:-0.001 REPLAY_s0_c256:-0.004
+step 48 217s R=10 P_s3_c8192:+0.001 P_s4_c8192:+0.001 P_s5_c8192:+0.000 REPLAY_s3_c8192:-0.001 REPLAY_s4_c8192:-0.006 L_s3_c1024:+0.052 L_s4_c1024:+0.016 CF_s3_c4096:+0.001 CF_s4_c4096:-0.002 REPLAY_s0_c256:-0.008
+step 56 240s R=10 P_s3_c8192:+0.005 P_s4_c8192:+0.011 P_s5_c8192:+0.004 REPLAY_s3_c8192:-0.006 REPLAY_s4_c8192:-0.007 L_s3_c1024:+0.091 L_s4_c1024:+0.040 CF_s3_c4096:+0.003 CF_s4_c4096:-0.006 REPLAY_s0_c256:-0.007
+MEM step 64: driver 5.71 GB, current 3.24 GB
+step 64 263s R=10 P_s3_c8192:+0.005 P_s4_c8192:+0.005 P_s5_c8192:+0.002 REPLAY_s3_c8192:-0.001 REPLAY_s4_c8192:-0.005 L_s3_c1024:+0.139 L_s4_c1024:+0.061 CF_s3_c4096:-0.009 CF_s4_c4096:-0.000 REPLAY_s0_c256:+0.001
+step 72 286s R=10 P_s3_c8192:+0.008 P_s4_c8192:+0.006 P_s5_c8192:+0.004 REPLAY_s3_c8192:-0.004 REPLAY_s4_c8192:+0.001 L_s3_c1024:+0.193 L_s4_c1024:+0.086 CF_s3_c4096:-0.001 CF_s4_c4096:-0.010 REPLAY_s0_c256:+0.002
+LEFT L_s3_c1024 step 72 switched T_obs 64 test {'off': 0.4027726175855787, 'on': 0.5898089950851864} gap 0.18703637749960766
+MEM after leave at 72: driver 5.73 GB, current 3.10 GB
+step 88 361s R=9 P_s3_c8192:+0.007 P_s4_c8192:+0.007 P_s5_c8192:+0.002 REPLAY_s3_c8192:-0.011 REPLAY_s4_c8192:-0.003 L_s4_c1024:+0.197 CF_s3_c4096:-0.004 CF_s4_c4096:-0.008 REPLAY_s0_c256:-0.003
+LEFT L_s4_c1024 step 88 switched T_obs 80 test {'off': 0.3977432779019, 'on': 0.5864037597517018} gap 0.18866048184980178
+MEM after leave at 88: driver 5.72 GB, current 3.04 GB
+step 256 1138s R=8 P_s3_c8192:+0.047 P_s4_c8192:+0.012 P_s5_c8192:+0.009 REPLAY_s3_c8192:-0.004 REPLAY_s4_c8192:-0.006 CF_s3_c4096:+0.001 CF_s4_c4096:-0.004 REPLAY_s0_c256:-0.002
+LEFT REPLAY_s0_c256 step 256 cap T_obs None test {'off': 0.5392071307980223, 'on': 0.5435111242282438} gap 0.0043039934302214755
+MEM after leave at 256: driver 5.72 GB, current 2.97 GB
+step 376 1718s R=7 P_s3_c8192:+0.111 P_s4_c8192:+0.093 P_s5_c8192:+0.021 REPLAY_s3_c8192:-0.007 REPLAY_s4_c8192:-0.008 CF_s3_c4096:-0.003 CF_s4_c4096:-0.008
+LEFT P_s3_c8192 step 376 switched T_obs 368 test {'off': 0.5365104753221385, 'on': 0.643873497643508} gap 0.10736302232136952
+MEM after leave at 376: driver 5.71 GB, current 2.90 GB
+step 400 1821s R=6 P_s4_c8192:+0.125 P_s5_c8192:+0.030 REPLAY_s3_c8192:-0.002 REPLAY_s4_c8192:-0.005 CF_s3_c4096:-0.008 CF_s4_c4096:-0.004
+LEFT P_s4_c8192 step 400 switched T_obs 392 test {'off': 0.4952157970305416, 'on': 0.6152797466842458} gap 0.1200639496537042
+MEM after leave at 400: driver 5.71 GB, current 2.84 GB
+step 512 2201s R=5 P_s5_c8192:+0.042 REPLAY_s3_c8192:-0.004 REPLAY_s4_c8192:+0.000 CF_s3_c4096:-0.001 CF_s4_c4096:-0.007
+step 592 2356s R=5 P_s5_c8192:+0.122 REPLAY_s3_c8192:-0.008 REPLAY_s4_c8192:-0.005 CF_s3_c4096:-0.008 CF_s4_c4096:-0.002
+LEFT P_s5_c8192 step 592 switched T_obs 584 test {'off': 0.552585186639044, 'on': 0.6612824320956133} gap 0.10869724545656934
+MEM after leave at 592: driver 5.73 GB, current 2.76 GB
+step 768 2634s R=4 REPLAY_s3_c8192:-0.002 REPLAY_s4_c8192:+0.000 CF_s3_c4096:-0.002 CF_s4_c4096:-0.010
+MEM step 1024: driver 5.78 GB, current 2.78 GB
+step 1024 3214s R=4 REPLAY_s3_c8192:+0.001 REPLAY_s4_c8192:-0.004 CF_s3_c4096:-0.005 CF_s4_c4096:+0.000
+step 1280 3664s R=4 REPLAY_s3_c8192:-0.002 REPLAY_s4_c8192:+0.000 CF_s3_c4096:-0.004 CF_s4_c4096:-0.004
+step 1536 3960s R=4 REPLAY_s3_c8192:-0.003 REPLAY_s4_c8192:+0.005 CF_s3_c4096:-0.007 CF_s4_c4096:-0.006
+step 1792 4233s R=4 REPLAY_s3_c8192:-0.004 REPLAY_s4_c8192:+0.001 CF_s3_c4096:-0.006 CF_s4_c4096:-0.000
+MEM step 2048: driver 5.78 GB, current 2.78 GB
+step 2048 4500s R=4 REPLAY_s3_c8192:-0.000 REPLAY_s4_c8192:-0.006 CF_s3_c4096:-0.001 CF_s4_c4096:+0.000
+step 2304 4653s R=4 REPLAY_s3_c8192:+0.003 REPLAY_s4_c8192:+0.007 CF_s3_c4096:-0.003 CF_s4_c4096:+0.005
+step 2560 4814s R=4 REPLAY_s3_c8192:+0.012 REPLAY_s4_c8192:+0.010 CF_s3_c4096:-0.002 CF_s4_c4096:-0.005
+step 2816 4975s R=4 REPLAY_s3_c8192:+0.060 REPLAY_s4_c8192:+0.029 CF_s3_c4096:-0.011 CF_s4_c4096:-0.007
+step 3008 5099s R=4 REPLAY_s3_c8192:+0.170 REPLAY_s4_c8192:+0.125 CF_s3_c4096:-0.001 CF_s4_c4096:-0.001
+LEFT REPLAY_s3_c8192 step 3008 switched T_obs 2944 test {'off': 0.5329218908847543, 'on': 0.6874051962071098} gap 0.15448330532235555
+LEFT REPLAY_s4_c8192 step 3008 switched T_obs 2944 test {'off': 0.4337173226982122, 'on': 0.5609581672819332} gap 0.12724084458372092
+MEM after leave at 3008: driver 5.78 GB, current 2.64 GB
+MEM step 3072: driver 5.75 GB, current 2.62 GB
+step 3072 5135s R=2 CF_s3_c4096:-0.007 CF_s4_c4096:-0.002
+step 3328 5233s R=2 CF_s3_c4096:-0.007 CF_s4_c4096:-0.009
+step 3584 5324s R=2 CF_s3_c4096:-0.005 CF_s4_c4096:-0.005
+step 3840 5416s R=2 CF_s3_c4096:-0.004 CF_s4_c4096:-0.003
+MEM step 4096: driver 5.75 GB, current 2.62 GB
+step 4096 5506s R=2 CF_s3_c4096:-0.005 CF_s4_c4096:-0.002
+LEFT CF_s3_c4096 step 4096 cap T_obs None test {'off': 0.520798538155941, 'on': 0.5227183663356118} gap 0.001919828179670735
+LEFT CF_s4_c4096 step 4096 cap T_obs None test {'off': 0.5224375652990421, 'on': 0.5248901547686546} gap 0.002452589469612576
+MEM after leave at 4096: driver 5.74 GB, current 2.62 GB
+DONE train_s 5514.2

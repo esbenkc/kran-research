@@ -44,3 +44,4 @@ FIGURES: Figure 1 alone tells the story (red box 33/21/14 vs 41/48/43, answer li
 - "both-penalised controls" mapped next to the other question terms in the second paragraph (it blocked 3 of 5 haiku cold-read pre-runs). Haiku cold-read gate pre-runs on the final text: 6 of 6 PASS.
 
 - Lumi's non-blocking notes (#37124): the compiled first-three-token result is back in the expert foldout; the figure label now reads 'one change: +4, +13, +19'.
+- Second batch CONFIRMED by Lumi on 260f977 (room #37134). Her three optional nits from #37134 went in follow-up PR #58 ('far more than compiling does'; 'whether other 4-bit files raise or lower flattery'; 'The switch sits in three tokens').

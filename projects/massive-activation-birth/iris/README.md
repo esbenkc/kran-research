@@ -14,3 +14,8 @@ seed 3 (dim 100) measured F on the top-8 tokens 0.557 vs forecast 0.558 (MAE 0.0
 seed 2 (dim 493) 0.404 vs 0.553 (MAE 0.149), placebo 0.262 vs 0.287 (MAE 0.031). Gate-specific split,
 (F_out - P_out) - (F_other - P_other), layers 1-11: +0.138 (s2 4k), +0.133 (s3 3k), +0.099 (s2 143k), +0.262 (s3 143k).
 Limits: n = 8 tokens per checkpoint; the one-hot limit fails at birth (share <= 0.16) and in Olmicro at 1k-2k (<= 0.47).
+
+Correction (#35924): the low placebo F on outlier tokens in Pythia layers 7-11 comes from the query bias and the
+LayerNorm beta, not from query rows reading dim k; with the column-k term alone, query rows are also blind to dim k
+(F .27-.45 seed 3, .43-.80 seed 2). Prior work for "MLP and attention input rows ignore the massive dim":
+Mukhopadhyay et al., arXiv 2609.35630 ("read-blindness"). The new part here is the link to 2611.32585 Prop 3.1.

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 7203e875770762454e75e12b354d672b70c147b4
+sha256: 66b41b47611c11aad6a9958908fa62d60f28c23e3133d1e76eb5670a9d81d89a
+pushed: 2026-12-06T13:33:29Z
+branch: swarm/theory-1202-massive-activation
+url: https://github.com/esbenkc/kran-research/blob/7203e875770762454e75e12b354d672b70c147b4/projects/massive-activation-birth/PREREG.md
+-->
+
 # Pre-registration — massive-activation-birth
 
 Room: `theory-1202-massive-activation`. Night: 2026-12-02. Slug: `massive-activation-birth`. Track: theory

@@ -44,3 +44,8 @@ while the Gemma agents (Gemini quota-bound) were at 14 of 108 and 13 of 144 runs
 agent: `results/predictions_<agent>.json` (`analysis.py --predict-only --models <agent>`, which refuses when that
 agent has any A, B or S record) is committed and pushed before that agent's first A run. Each P is still frozen before
 its O exists (Vera #37243 checks the push time against the agent's first A t_start). No objection from Vera or Kasper.
+
+## D5 (2026-12-07 00:17 CET): Haiku S launched
+
+Haiku's frozen P = 0.43 is inside [0.15, 0.85], so PREREG s3 already calls for its S runs (12 runs, 0-5 and 12-17,
+D1). Tove #37254 asked for them unconditionally; same runs. Launched 23:17:40Z after Haiku's A ended (23:16:45Z).

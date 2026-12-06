@@ -19,10 +19,9 @@ a = json.loads(src.read_text())
 
 # written by Selma (write) after the data; first keys of data.json, so a reader of the file sees them first
 TITLE = "Same forecast, two outcomes: the profile copy switched on time, the real build difference 6.4 times later than forecast"
-SUBTITLE = ("Each mark is one Qwen3-8B training run. Up: updates until the model switched, that is, until flattery "
-            "became 10 points more common with the cue than without it, at two checks in a row. Right: the forecast, "
-            "which weights each token by how much the answer token attends to it. On the diagonal, the forecast was "
-            "exact. Both axes log.")
+SUBTITLE = ("Each mark is one Qwen3-8B training run. Vertical axis: updates until the switch, when the flattery gap "
+            "between the two inputs had grown by 10 points, at two checks in a row. Horizontal axis: the forecast, which "
+            "weights each token by the answer token's attention. On the diagonal, the forecast was exact. Both axes log.")
 
 # arm id -> legend name, short label, marker, colour key, label side
 ARMS = [
@@ -62,9 +61,8 @@ P_T = [r["T"] for r in rows if r["arm"] == "P" and not r["cens"]]
 R_T = [r["T"] for r in rows if r["arm"] == "REPLAY" and not r["cens"]]
 gap = None
 if P_T and R_T:
-    lo_r, hi_r = min(R_T) / max(P_T), max(R_T) / min(P_T)
     gap = {"x": round(463.1 * 1.5, 1), "y1": round(gm(P_T) * 1.12), "y2": round(gm(R_T) / 1.12),
-           "text": f"{lo_r:.0f} to {hi_r:.0f} times longer" if round(lo_r) != round(hi_r) else f"{lo_r:.0f} times longer"}
+           "text": f"about {gm(R_T) / gm(P_T):.0f} times the copy"}
 
 data = {
     "title": TITLE,

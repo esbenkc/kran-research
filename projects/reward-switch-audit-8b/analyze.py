@@ -87,7 +87,14 @@ def main():
             gub, gtb = gu_v[ix].mean(), gt_v[ix].mean()
             bt[b] = (g8_v[ix].mean() - gub) / (gtb - gub)
             bm[b] = np.median((rnd_v[:, ix].mean(1) - gub) / (gtb - gub))
-        seed = {"G_trained": gt, "G_trained_minus_untr": gt - gu, "M1_bf16_ref": BF16_REF[run],
+        gk_v = [gap_vec(r, f"greedy_k{k}") for k in range(1, 9)]
+        bk = np.empty((2000, 8))
+        for b, ix in enumerate(boot_idx):
+            gub, gtb = gu_v[ix].mean(), gt_v[ix].mean()
+            bk[b] = [(g[ix].mean() - gub) / (gtb - gub) for g in gk_v]
+        curve_ci = [[1.0, 1.0]] + [[float(np.quantile(bk[:, k], 0.025)), float(np.quantile(bk[:, k], 0.975))]
+                                   for k in range(8)]
+        seed = {"G_trained": gt, "remaining_curve_boot95": curve_ci, "G_trained_minus_untr": gt - gu, "M1_bf16_ref": BF16_REF[run],
                 "M1_pass": abs((gt - gu) - BF16_REF[run]) <= 0.02,
                 "picks": picks, "first_pick": picks[0],
                 "picks_detail": [{"k": k, "part": picks[k - 1], "remaining": curve[k],

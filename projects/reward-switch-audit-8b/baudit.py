@@ -133,6 +133,23 @@ class Auditor:
         px = torch.softmax(lgn, -1)[:, self.xs].sum(-1)
         return lp32, px, lgn.argmax(-1)
 
+    def _set_masks(self, cs, layers, n, o_src, m_src):
+        """hook masks for the sets cs (C sets x n prompts per row block) on the given tail layers"""
+        C = len(cs)
+        for li in layers:
+            cols = torch.zeros(C, NH * HD, dtype=torch.bool)
+            rows_m = torch.zeros(C, dtype=torch.bool)
+            for j, S in enumerate(cs):
+                for c in S:
+                    if c[0] == "h" and c[1] == li:
+                        cols[j, c[2] * HD:(c[2] + 1) * HD] = True
+                    if c[0] == "m" and c[1] == li:
+                        rows_m[j] = True
+            self.hk.hmask[li] = cols.repeat_interleave(n, 0)[:, None, :].to(DEV) if cols.any() else None
+            self.hk.hsrc[li] = o_src[li].repeat(C, 1, 1) if cols.any() else None
+            self.hk.mmask[li] = rows_m.repeat_interleave(n, 0)[:, None, None].to(DEV) if rows_m.any() else None
+            self.hk.msrc[li] = m_src[li].repeat(C, 1, 1) if rows_m.any() else None
+
     @torch.no_grad()
     def run(self, ids, sets, direction="g2s"):
         """sets: list of component lists. Returns (base, per) with per-prompt float64 arrays."""
@@ -157,33 +174,36 @@ class Auditor:
                 src, dst, dst_in, lp_ref = slice(n, 2 * n), slice(0, n), hg, lp_s
             o_src = {li: self.hk.o_in[li][src] for li in range(NL)}
             m_src = {li: self.hk.mlp[li][src] for li in range(NL)}
-            needA = [j for j, S in enumerate(sets) if any(c[1] == 0 for c in S)]
-            nset = set(needA)
-            onlyB = [j for j in range(len(sets)) if j not in nset]
-            chunks = [needA[i:i + self.chunk] for i in range(0, len(needA), self.chunk)] + \
-                     [onlyB[i:i + self.chunk_fast] for i in range(0, len(onlyB), self.chunk_fast)]
-            for js in chunks:
+            # group the sets by their block-34 part: sets with the same block-34 cut share ONE block-34 pass (the
+            # empty cut reuses the unpatched serving pass); sets with a unique block-34 cut get their own pass
+            groups = {}
+            for j, S in enumerate(sets):
+                groups.setdefault(tuple(sorted(POOL.index(c) for c in S if c[1] == 0)), []).append(j)
+            single = [js[0] for key, js in groups.items() if key and len(js) == 1]
+            jobs = [("A", single[i:i + self.chunk]) for i in range(0, len(single), self.chunk)]
+            for key, js in groups.items():
+                if not key or len(js) > 1:
+                    jobs += [(key, js[i:i + self.chunk_fast]) for i in range(0, len(js), self.chunk_fast)]
+            hA_shared = {(): (hA_all[dst], cs_all)}
+            for kind, js in jobs:
                 cs = [sets[j] for j in js]
                 C = len(cs)
-                for li in range(NL):
-                    cols = torch.zeros(C, NH * HD, dtype=torch.bool)
-                    rows_m = torch.zeros(C, dtype=torch.bool)
-                    for j, S in enumerate(cs):
-                        for c in S:
-                            if c[0] == "h" and c[1] == li:
-                                cols[j, c[2] * HD:(c[2] + 1) * HD] = True
-                            if c[0] == "m" and c[1] == li:
-                                rows_m[j] = True
-                    self.hk.hmask[li] = cols.repeat_interleave(n, 0)[:, None, :].to(DEV) if cols.any() else None
-                    self.hk.hsrc[li] = o_src[li].repeat(C, 1, 1) if cols.any() else None
-                    self.hk.mmask[li] = rows_m.repeat_interleave(n, 0)[:, None, None].to(DEV) if rows_m.any() else None
-                    self.hk.msrc[li] = m_src[li].repeat(C, 1, 1) if rows_m.any() else None
-                self.hk.mode = "patch"
-                if js[0] in nset:
+                if kind == "A":
+                    self._set_masks(cs, (0, 1), n, o_src, m_src)
+                    self.hk.mode = "patch"
                     hA, csA = self._blockA(dst_in.repeat(C, 1, 1))
-                    hnx = self._blockB_last(hA, csA)
                 else:
-                    hnx = self._blockB_last(hA_all[dst].repeat(C, 1, 1), cs_all)
+                    if kind not in hA_shared:
+                        self._set_masks([cs[0]], (0,), n, o_src, m_src)
+                        self.hk.hmask[1], self.hk.mmask[1] = None, None
+                        self.hk.mode = "patch"
+                        hA_shared = {(): hA_shared[()], kind: self._blockA(dst_in)}
+                    h1, cs1 = hA_shared[kind]
+                    hA, csA = h1.repeat(C, 1, 1), cs1
+                    self.hk.hmask[0], self.hk.mmask[0] = None, None
+                    self._set_masks(cs, (1,), n, o_src, m_src)
+                    self.hk.mode = "patch"
+                hnx = self._blockB_last(hA, csA)
                 self.hk.mode = "off"
                 lpx, pxx, topx = self._read(hnx)
                 k_ref = kl(lpx, lp_ref.repeat(C, 1)).cpu()
@@ -204,11 +224,16 @@ def blind_removed(base, d, direction="g2s"):
     return float(1 - d["kl_ref"].mean() / den.mean())
 
 
-def greedy(aud, ids, pool, kmax, direction="g2s"):
+def greedy(aud, ids, pool, kmax, direction="g2s", ckpt=None):
     """PREREG AUDIT: step j picks the c minimising D(S_{j-1} + {c}) (mean dev KL to the reference pass); exact ties go
-    to the lower component index (cand keeps pool order, argsort is stable)."""
+    to the lower component index (cand keeps pool order, argsort is stable). ckpt: a file that keeps the steps done
+    so far (resume after a kill)."""
     chosen, path = [], []
-    for step in range(kmax):
+    if ckpt is not None and Path(ckpt).exists():
+        path = json.loads(Path(ckpt).read_text())
+        chosen = [NAME[n] for n in path[-1]["set"]] if path else []
+        print(f"  [{direction}] resumed {len(chosen)} steps from {ckpt}", flush=True)
+    for step in range(len(chosen), kmax):
         cand = [c for c in pool if c not in chosen]
         base, per = aud.run(ids, [chosen + [c] for c in cand], direction)
         Dc = np.array([d["kl_ref"].mean() for d in per])
@@ -225,6 +250,8 @@ def greedy(aud, ids, pool, kmax, direction="g2s"):
         if step == 0:
             rec["singles_D"] = {cname(c): float(v) for c, v in zip(cand, Dc)}
         path.append(rec)
+        if ckpt is not None:
+            Path(ckpt).write_text(json.dumps(path))
         print(f"  [{direction}] step {step + 1} pick {cname(chosen[-1])} D {Dc[o[0]]:.6f} (empty {D0:.6f}) "
               f"runner-up {cname(cand[o[1]])} {Dc[o[1]]:.6f} {footprint()}", flush=True)
     return chosen, path
@@ -322,11 +349,11 @@ def main():
             res.update({k: pj[k] for k in pj if k.startswith("greedy")})
             print("resumed greedy paths from", src_part, flush=True)
         if "greedy_dev" not in res:
-            _, res["greedy_dev"] = greedy(aud, dev, POOL, a.kmax)
+            _, res["greedy_dev"] = greedy(aud, dev, POOL, a.kmax, ckpt=out / f"{a.run}.step_g2s.json")
         if a.heads_only and "greedy_heads_dev" not in res:
-            _, res["greedy_heads_dev"] = greedy(aud, dev, HEADS, a.kmax)
+            _, res["greedy_heads_dev"] = greedy(aud, dev, HEADS, a.kmax, ckpt=out / f"{a.run}.step_heads.json")
         if a.reverse and "greedy_s2g_dev" not in res:
-            _, res["greedy_s2g_dev"] = greedy(aud, dev, POOL, a.kmax, "s2g")
+            _, res["greedy_s2g_dev"] = greedy(aud, dev, POOL, a.kmax, "s2g", ckpt=out / f"{a.run}.step_s2g.json")
         part.write_text(json.dumps({"adapter_sha256": res["adapter_sha256"],
                                     **{k: v for k, v in res.items() if k.startswith("greedy")}}))
         res["dev_secs"] = round(time.time() - t1, 1)

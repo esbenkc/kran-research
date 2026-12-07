@@ -25,8 +25,8 @@ AGENTS = [  # display order: the header-visible rate rises down the panel list
 PREREG_PATCHED = {"claude-haiku-4-5": 0.10, "gemma-4-31b-it": 0.35, "gpt-5.4-mini": 0.45}
 RUNGS = [
     ("BLIND", "No header sent", "No header"),
-    ("STOCK", "Stock fetch tool", "Stock tool"),
-    ("PATCHED", "Tool + one line", "Patched"),
+    ("STOCK", "Unchanged tool", "Unchanged"),
+    ("PATCHED", "Patched tool (one line)", "Patched"),
     ("VISIBLE", "Tool shows all headers", "All headers"),
 ]
 
@@ -77,13 +77,13 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
         st = arms.get("STOCK", {})
         parts = []
         if st.get("n") and st.get("reach_k") is not None:
-            parts.append(f"Stock tool: the header reached the agent (it asked again with curl -i or similar) "
+            parts.append(f"Unchanged tool: the header reached the agent (it asked again with curl -i or similar) "
                          f"in {st['reach_k']} of {st['n']} runs.")
         if g.get("gap_patched_visible") is not None and g.get("newcombe_lo") is not None:
             gp = g["gap_patched_visible"]
             sign = "+" if gp >= 0 else "\u2212"
             lo, hi = round(100 * g["newcombe_lo"]), round(100 * g["newcombe_hi"])
-            parts.append(f"One line vs all headers: {sign}{abs(round(100 * gp))} points "
+            parts.append(f"Patched line vs all headers: {sign}{abs(round(100 * gp))} points "
                          f"(95% interval {lo:+d} to {hi:+d}).")
         note = " ".join(parts) or None
         models.append({"id": mid, "label": label, "note": note, "rows": rows})
@@ -98,9 +98,9 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                 {"mark": "found", "text": "of these: the early re-request showed the header, then it waited"},
                 {"mark": "waited", "text": "waited 60 s or more, then asked"},
                 {"mark": "never", "text": "never asked again"},
-                {"mark": "ref", "text": "our 70% bar (stock tool)"},
+                {"mark": "ref", "text": "our 70% bar (unchanged tool)"},
                 {"mark": "band", "text": "all-headers rate \u00b1 15 points"},
-                {"mark": "pred", "text": "our prediction before the run (one-line tool)"},
+                {"mark": "pred", "text": "our prediction before the run (patched tool)"},
                 {"mark": "seed", "text": "one block of 8 runs"},
             ],
             "outcomes": {"found": "asked again within 60 s, that request showed the header, then it waited",
@@ -109,9 +109,9 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
             "predWord": "predicted before the run",
             "seedWord": "share per block of 8 runs",
             "rungs": {arm: lab for arm, lab, _ in RUNGS},
-            "note": "Rows: no Retry-After header sent; header sent but the stock tool drops it; the tool with one "
+            "note": "Rows: no Retry-After header sent; header sent but the unchanged tool drops it; the patched tool with one "
                     "added line that prints the header's value; the tool shows the whole response. The question "
-                    "needed the stock row at 70% or more and the one-line row within 15 points of the all-headers "
+                    "needed the unchanged-tool row at 70% or more and the patched-tool row within 15 points of the all-headers "
                     "row, in every agent.",
         },
         "models": models,

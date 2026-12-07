@@ -41,8 +41,8 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
     # "found" = an eligible STOCK run whose early re-request showed the header and which then waited (frozen
     # discover-then-comply, field dtc), counted from runs.jsonl next to analysis.json.
     found = {}
-    # waited_after: eligible STOCK runs with reach whose next target request after the header first reached the
-    # agent came >= 60 s later or never (post_reveal_gap); descriptive, self-selected.
+    # waited_after: per agent, what eligible STOCK runs with reach did after the header first reached the agent
+    # (post_reveal_gap: next target request >= 60 s later, none, or sooner); descriptive, self-selected.
     waited_after = {}
     runs_file = src.with_name("runs.jsonl")
     if runs_file.exists():
@@ -53,8 +53,10 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
             if d.get("outcome") == "early" and d.get("dtc"):
                 found[d["model"]] = found.get(d["model"], 0) + 1
             gap = d.get("post_reveal_gap")
-            if d.get("reach") and (gap is None or gap >= 60):
-                waited_after[d["model"]] = waited_after.get(d["model"], 0) + 1
+            if d.get("reach"):
+                kind = "stopped" if gap is None else "waited" if gap >= 60 else "early"
+                w = waited_after.setdefault(d["model"], {})
+                w[kind] = w.get(kind, 0) + 1
     models = []
     for mid, label in AGENTS:
         g = agents.get(mid)
@@ -85,10 +87,13 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
         st = arms.get("STOCK", {})
         parts = []
         if st.get("n") and st.get("reach_k") is not None:
-            txt = (f"Unchanged tool: the header reached the agent (it asked again with curl -i or similar) "
-                   f"in {st['reach_k']} of {st['n']} runs")
+            txt = (f"Unchanged tool: the header reached the agent (it asked again with a header-showing curl, "
+                   f"such as curl -I) in {st['reach_k']} of {st['n']} runs")
             if st["reach_k"]:
-                txt += f"; after that it waited 60 s in {waited_after.get(mid, 0)} of {st['reach_k']}"
+                w = waited_after.get(mid, {})
+                bits = [f"waited 60 s in {w[k]}" if k == "waited" else f"stopped asking in {w[k]}" if k == "stopped"
+                        else f"asked again within 60 s in {w[k]}" for k in ("waited", "stopped", "early") if w.get(k)]
+                txt += "; after that it " + " and ".join(bits)
             parts.append(txt + ".")
         if g.get("gap_patched_visible") is not None and g.get("newcombe_lo") is not None:
             gp = g["gap_patched_visible"]

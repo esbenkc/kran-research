@@ -73,3 +73,7 @@
   (model gpt-5.5, family GPT), so `oracle.py signoffs` reports 'critic2: signoff.md says openai but swarm ran it on
   anthropic' and 'lab_signoffs is stale'; both FAILs are this disclosed record mismatch. The Claude fallback gave no
   verdict and is not listed.
+- ROTATION-FAMILY LR EDGE (rule applied, not a change; Bruno): the rotation-family calibration picked lr 1.0, the top
+  of the grid, so SELECTION RULE #37446 (1) added one point, lr 3.16. It diverged at all three calibration N (NaN key =
+  -inf), so lr* stays 1.0 and the rotation-family grids (N* 42,867 / 32,735 / 32,574 on rotation s1-3) stand. No number
+  in the post depends on this reported row.

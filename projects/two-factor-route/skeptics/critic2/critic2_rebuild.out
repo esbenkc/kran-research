@@ -1,0 +1,13 @@
+gemma-4-26b-a4b-it F (17, 26) R (29, 30) N (28, 28) D 0.967 P 0.632 A/O (0, 24) 0.0 O-P -0.632
+claude-haiku-4-5 F (15, 35) R (36, 36) N (36, 36) D 1 P 0.429 A/O (17, 34) 0.5 O-P 0.071
+gemma-4-31b-it F (31, 31) R (32, 32) N (34, 34) D 1 P 1.0 A/O (32, 32) 1.0 O-P 0.0
+gate gemma-4-31b-it (10, 10)
+gate gemma-4-26b-a4b-it (4, 6)
+gate claude-haiku-4-5 (8, 12)
+gate gpt-5.4-mini (3, 7)
+gate gpt-5.4-nano (0, 3)
+server got gemma-4-31b-it (0, 21)
+server got gemma-4-26b-a4b-it (0, 12)
+boot90 gemma-4-26b-a4b-it -0.783 -0.476 zeroN 0
+boot90 claude-haiku-4-5 -0.122 0.267 zeroN 0
+boot90 gemma-4-31b-it 0.0 0.0 zeroN 0

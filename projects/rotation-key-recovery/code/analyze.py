@@ -222,7 +222,10 @@ count_holds = sum(v["within_2x"] for v in count.values()) >= 3 if count else Non
 
 out = {"status": status, "prereg_outcome": outcome, "clauses": {"confirmed": c1, "slope_in_window": c2, "controls_under_200d": c3}, "midterm": mid, "width_confirm": width_ok,
        "width_reject": width_rej, "convergence": conv, "fit": fit, "control_clause3": clause3,
-       "counting": {"per_width": count, "holds": count_holds}, "runs": runs}
+       "counting": {"per_width": count, "holds": count_holds}, "runs": runs,
+       "forecasts": [{"arm": k[0], "d": k[1], "seed": k[2], "delta": f["delta"], "N_count": f["N_count"]}
+                     for k, f in sorted(forecasts.items())],
+       "zero_token": [{"d": k[0], "seed": k[1], **v} for k, v in sorted(zt_rows.items())]}
 json.dump(out, open(os.path.join(DATA, "analysis.json"), "w"), indent=1, default=lambda o: None)
 print(json.dumps({k: out[k] for k in ["status", "prereg_outcome", "midterm", "fit", "control_clause3"]}, indent=1, default=str))
 for r in runs:

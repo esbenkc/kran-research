@@ -30,8 +30,8 @@ tokens close >= 90% of the gap in every seed, with build's attack (0.929 / 0.941
 
 ## Independent attack (my own implementation: Cayley retraction, own windows, own RNG)
 
-- Direct reads at exactly N = 200d, 24 runs over 4 widths x 3 seeds x 2 attack seeds: all g >= 0.901
-  (d64 0.911-0.941, d128 0.901-0.916, d256 0.903-0.912, d512 0.906-0.914 with 1 restart). out/k*_N*.json.
+- Direct reads at exactly N = 200d, 21 runs (3 seeds per width; 2 attack seeds at d64-d256, 1 at d512 with 1 restart):
+  all g >= 0.901 (d64 0.911-0.941, d128 0.901-0.916, d256 0.903-0.912, d512 0.906-0.914). out/k*_seed*_N*.json.
 - d128 s1 curve: g 0.523 / 0.701 / 0.865 / 0.916 / 0.954 at 4k / 8k / 16k / 33k / 66k. The log2 line put N* at 205d;
   the direct read at 200d passes (0.916): the same interpolation overshoot as at d64.
 - Step budget: doubling S (500 -> 1000) moved d128 s1's N* from 205d to 142d in my attack. The frozen 2xS check

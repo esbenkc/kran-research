@@ -39,3 +39,11 @@
   passes double every attack on a GPU shared with two other rooms. The grid still covers the scout's 25,600-token
   clause (2(7)) and the parent's rotation crossing (18-26k at d128). A seed of these rows that has not crossed 0.9 by
   2^17 is reported as censored at 2^17. Attack (A) on every model keeps the frozen 18-point grid to 2^21.
+- FORECAST TIMING (fact record; Iris, 2026-12-07 ~04:55Z): PREREG 2(4) says the forecast is written "before any attack,
+  file data/forecasts.json, committed before the grid". Bruno's forecasts.json was committed at 04:40:27Z (aeda09994),
+  before any of his keyed grids. Vera's independent skeptic attacks on coupling s1-s3 (skeptic/out/c{1,2,3}_P10_*.json,
+  file times 04:15-04:39Z, posted #38091 and #38117) ran shortly BEFORE that commit. No forecast number could move
+  because of them: the frozen-form F_s values were already posted in the room at 01:58Z by Vera from the frozen code
+  (#37667: 531,607 / 535,304 / 542,777) and Bruno's file matches them exactly; the reported F_eff,s (PREREG 2(9)) is a
+  deterministic function of the trained model and the frozen formula (no parameter chosen by anyone), computed by
+  Bruno's forecasts_key.py at commit aeda09994.

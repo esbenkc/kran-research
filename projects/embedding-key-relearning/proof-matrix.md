@@ -9,11 +9,21 @@ Every cell is rebuilt by code/analyze_key.py from the artifact named in its row;
 | claim | seed | variant | control | result | artifact |
 |---|---|---|---|---|---|
 | headline | 1 | coupling key, table relearning (A) | none | N* = 171,714 tokens; F = 531,607; N*/F = 0.323; side below; g(top) = 0.969; Delta = 3.982 nats | data/attacks/coupling_s1/table/attack_main_a.json |
+| scout cell | 1 | coupling key, coupling-family fit (B) | none | censored (g < 0.9 at 25,600) tokens; g(top) = 0.608; Delta = 3.982 nats | data/attacks/coupling_s1/coupling/attack_main.json |
+| scout cell | 1 | coupling key, affine fit (C) | none | censored (g < 0.9 at 25,600) tokens; g(top) = 0.617; Delta = 3.982 nats | data/attacks/coupling_s1/linear/attack_main.json |
 | headline | 2 | coupling key, table relearning (A) | none | N* = 178,801 tokens; F = 535,304; N*/F = 0.334; side below; g(top) = 0.968; Delta = 3.934 nats | data/attacks/coupling_s2/table/attack_main_a.json |
+| scout cell | 2 | coupling key, coupling-family fit (B) | none | censored (g < 0.9 at 25,600) tokens; g(top) = 0.585; Delta = 3.934 nats | data/attacks/coupling_s2/coupling/attack_main.json |
+| scout cell | 2 | coupling key, affine fit (C) | none | censored (g < 0.9 at 25,600) tokens; g(top) = 0.589; Delta = 3.934 nats | data/attacks/coupling_s2/linear/attack_main.json |
 | headline | 3 | coupling key, table relearning (A) | none | N* = 182,228 tokens; F = 542,777; N*/F = 0.336; side below; g(top) = 0.969; Delta = 3.888 nats | data/attacks/coupling_s3/table/attack_main_a.json |
+| scout cell | 3 | coupling key, coupling-family fit (B) | none | censored (g < 0.9 at 25,600) tokens; g(top) = 0.577; Delta = 3.888 nats | data/attacks/coupling_s3/coupling/attack_main.json |
+| scout cell | 3 | coupling key, affine fit (C) | none | censored (g < 0.9 at 25,600) tokens; g(top) = 0.600; Delta = 3.888 nats | data/attacks/coupling_s3/linear/attack_main.json |
+| lemma check | 1 | rotation key, table relearning (A) | none | N* = 187,447 tokens; F = 539,028; N*/F = 0.348; side below; g(top) = 0.967; Delta = 3.914 nats | data/attacks/rot_s1/table/attack_main_a.json |
+| lemma check | 2 | rotation key, table relearning (A) | none | N* = 206,234 tokens; F = 539,028; N*/F = 0.383; side below; g(top) = 0.969; Delta = 3.911 nats | data/attacks/rot_s2/table/attack_main_a.json |
 | effective-dimension forecast | 1 | coupling key, table relearning (A) | none | F_eff = 92,682 (PREREG 2(9), reported); N*/F_eff = 1.85 | data/forecasts.json |
 | effective-dimension forecast | 2 | coupling key, table relearning (A) | none | F_eff = 93,976 (PREREG 2(9), reported); N*/F_eff = 1.90 | data/forecasts.json |
 | effective-dimension forecast | 3 | coupling key, table relearning (A) | none | F_eff = 95,288 (PREREG 2(9), reported); N*/F_eff = 1.91 | data/forecasts.json |
+| effective-dimension forecast | 1 | rotation key, table relearning (A) | none | F_eff = 97,290 (PREREG 2(9), reported); N*/F_eff = 1.93 | data/forecasts.json |
+| effective-dimension forecast | 2 | rotation key, table relearning (A) | none | F_eff = 95,288 (PREREG 2(9), reported); N*/F_eff = 2.16 | data/forecasts.json |
 | positive control | 1 | coupling key, table relearning from the true table + noise | true key + noise | g = 0.996 at N = 1,048,576 (pass) | data/attacks/coupling_s1/table_pc_P10/attack_pc.json |
 | positive control | 2 | coupling key, table relearning from the true table + noise | true key + noise | g = 0.997 at N = 1,048,576 (pass) | data/attacks/coupling_s2/table_pc/attack_pc.json |
 | positive control | 3 | coupling key, table relearning from the true table + noise | true key + noise | g = 0.998 at N = 1,048,576 (pass) | data/attacks/coupling_s3/table_pc/attack_pc.json |

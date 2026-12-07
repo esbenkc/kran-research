@@ -67,7 +67,7 @@ for arm in ["coupling", "table", "rot"]:
                 tp = max(ar["smin"], math.ceil(ar["passes"] * ns / (ar["seqs"] * ar["ctx"]))) * ar["seqs"] * ar["ctx"] * ar["restarts"]
                 rec.update({"token_passes_at_Nstar": tp, "compute_frac_at_Nstar": 4 * tp / (6 * TRAIN_TOKENS),
                             "text_frac_at_Nstar": ns / TRAIN_TOKENS})
-            if f:
+            if f and fam == "table":   # the frozen forecast prices the table attack only
                 rec.update({"F": f["F"], "band": f["band"], "Nstar_over_F": None if ns is None else ns / f["F"],
                             "in_band": None if ns is None else (f["band"][0] <= ns <= f["band"][1]),
                             "side": None if ns is None else ("below" if ns < f["band"][0] else "above" if ns > f["band"][1] else "in"),

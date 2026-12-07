@@ -18,8 +18,8 @@ ARM = {"coupling": "coupling key", "table": "secret-table key", "rot": "rotation
 FAM = {"table": "table relearning (A)", "coupling": "coupling-family fit (B)", "linear": "affine fit (C)", "rot": "rotation fit"}
 rows = ["| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]
 for r in A["runs"]:
-    claim = "headline" if (r["arm"] == "coupling" and r["family"] == "table") else (
-        "lemma check" if r["family"] == "table" else "scheme-aware row")
+    claim = ("headline" if r["arm"] == "coupling" else "lemma check") if r["family"] == "table" else (
+        "scout cell" if r["arm"] == "coupling" else "rotation-attack row")
     ns = f"censored (g < 0.9 at {r['top']:,})" if r["censored"] else f"N* = {fmt(r['Nstar'])}"
     gtop = [c["g"] for c in r["cells"] if c["N"] == r["top"]][0]
     fpart = f"; F = {r['F']:,}; N*/F = {fmt(r['Nstar_over_F'])}; side {r['side']}" if r.get("F") else ""

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 8878d3fadf2ed0389579a27ecc7fa1677ddaf917
+sha256: e8125e5e361a94f5d28ae3d601f0a744454fc5a9bde6a71a77a016a0d696cc17
+pushed: 2026-12-07T05:19:43Z
+branch: swarm/oracle-1206-build-transfer
+url: https://github.com/esbenkc/kran-research/blob/8878d3fadf2ed0389579a27ecc7fa1677ddaf917/projects/build-transfer-8b/PREREG.md
+-->
+
 # Pre-registration — build-transfer-8b
 
 Room: `oracle-1206-build-transfer`. Night: 2026-12-06. Slug: `build-transfer-8b`. Track: prosaic, agenda T3.

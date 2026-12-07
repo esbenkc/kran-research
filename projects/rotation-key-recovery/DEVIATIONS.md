@@ -39,3 +39,11 @@
   states the d = 512 budget in its limits. Measured before any headline train (Bruno #36805): d = 64 reaches 4.14 nats
   at 13.1M and 3.92 at 26.2M tokens, so d = 64 cannot get below the bigram bar (3.62) at any budget we can buy; it ships
   with its loss as a stated limit. analysis.json carries Delta and the unkeyed held-out loss per cell (Felix #36810).
+- STATUS SIGN-OFF (not a RULE CHANGE; Kasper #39121): the frozen rule PREREG 2(5) ran as written and computes REJECTED,
+  through d = 64 alone: its 3 keyed seeds have interpolated N* = 14.5k-15.0k > 200d = 12,800, by the frozen log2 line
+  across the 8,192 -> 16,384 bracket where g jumps from 0.53-0.62 to 0.956-0.960. Direct attacks at exactly N = 200d
+  pass at d = 64 (build 0.929 / 0.941 / 0.946; Vera 6/6, 0.911-0.941) and at every width (Vera 21/21 >= 0.901). Per
+  the STATUS LINE rule a REJECTED needs every skeptic's sign-off on 'no'; the skeptic withheld it (Vera #38648, #39109;
+  reading rule Tove #38059, Kasper #38065, set before the d64 s2/s3 cells landed). So the published status is
+  UNCONFIRMED and the prereg outcome 'unsettled'. The frozen computation (REJECTED / failed) stays in analysis.json
+  next to the published fields; the status rule, thresholds and primary metric were not edited.

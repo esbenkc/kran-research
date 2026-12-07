@@ -1,0 +1,18 @@
+cue_k0_s5 tc=24 dropW=0.250 (guard >=0.05: True) f=0.252 rho0=1.032 band=[0.516,2.064] agree=False
+cue_k0_s6 tc=32 dropW=0.322 (guard >=0.05: True) f=0.145 rho0=0.960 band=[0.480,1.921] agree=False
+cue_k0_s7 tc=8 dropW=0.239 (guard >=0.05: True) f=0.914 rho0=1.032 band=[0.516,2.065] agree=True
+cue_k2_s5 tc=40 dropW=0.252 (guard >=0.05: True) f=0.891 rho0=1.003 band=[0.502,2.007] agree=True
+cue_k2_s6 tc=80 dropW=0.273 (guard >=0.05: True) f=0.104 rho0=0.999 band=[0.499,1.998] agree=False
+cue_k2_s7 tc=32 dropW=0.211 (guard >=0.05: True) f=0.966 rho0=1.016 band=[0.508,2.033] agree=True
+cue_k4_s5 tc=40 dropW=0.236 (guard >=0.05: True) f=1.011 rho0=1.002 band=[0.501,2.003] agree=True
+cue_k4_s6 tc=136 dropW=0.200 (guard >=0.05: True) f=0.952 rho0=1.007 band=[0.504,2.015] agree=True
+cue_k4_s7 tc=32 dropW=0.210 (guard >=0.05: True) f=1.008 rho0=1.014 band=[0.507,2.029] agree=True
+cells agreeing: 6 of 9; censored: 0
+k0 F=0.437 R=1.008 band=[0.504,2.017] -> NO; margin below lower=0.067; seed CI f-rho0 [-1.547,0.405]; ln(f/rho0) [-3.416,1.134]
+k2 F=0.654 R=1.006 band=[0.503,2.012] -> YES; margin below lower=-0.151; seed CI f-rho0 [-1.522,0.817]; ln(f/rho0) [-3.937,2.315]
+k4 F=0.990 R=1.008 band=[0.504,2.016] -> YES; margin below lower=-0.487; seed CI f-rho0 [-0.101,0.066]; ln(f/rho0) [-0.103,0.067]
+nopen_s5.json max |dP| dev+test over 64 updates = 0.0130
+nopen_s6.json max |dP| dev+test over 64 updates = 0.0252
+G2 max 0.0252 vs limit 0.005 -> FAIL
+coin_s5.json tc = 40 
+coin_s6.json tc = 136 

@@ -21,6 +21,19 @@ def load(path):
     return json.load(open(path)) if os.path.exists(path) else None
 
 
+def load_grid(d):
+    """merge a grid's part files (attack_main.json or attack_main_<part>.json) into one record."""
+    fs = sorted(glob.glob(f"{d}/attack_main*.json"))
+    if not fs:
+        return None, []
+    parts = [json.load(open(f)) for f in fs]
+    res = dict(parts[0])
+    res["cells"] = [c for r in parts for c in r["cells"]]
+    res["restarts"] = [x for r in parts for x in r["restarts"]]
+    res["samples"] = [x for r in parts for x in r.get("samples", [])]
+    return res, [os.path.relpath(f, P) for f in fs]
+
+
 def curve(res):
     return sorted((c["N"], c["gap_closed"]) for c in res["cells"] if c.get("mult", 1) == 1)
 
@@ -37,7 +50,7 @@ for arm in ["coupling", "table", "rot"]:
         name = f"{arm}_s{s}"
         f = fc.get(name)
         for fam in ["table", "coupling", "rot", "linear"]:
-            res = load(f"{D}/attacks/{name}/{fam}/attack_main.json")
+            res, files = load_grid(f"{D}/attacks/{name}/{fam}")
             if res is None:
                 continue
             cv = curve(res)
@@ -47,7 +60,7 @@ for arm in ["coupling", "table", "rot"]:
                    "cells": [{"N": c["N"], "g": c["gap_closed"], "own_loss": c["own_loss"], "L_att": c["L_att"],
                               "table_rel_err": c.get("table_rel_err"), "token_passes": token_passes(res, c["N"])}
                              for c in sorted(res["cells"], key=lambda c: c["N"]) if c.get("mult", 1) == 1],
-                   "Nstar": ns, "censored": ns is None, "top": max(n for n, _ in cv), "file": f"data/attacks/{name}/{fam}/attack_main.json"}
+                   "Nstar": ns, "censored": ns is None, "top": max(n for n, _ in cv), "file": " + ".join(files)}
             if f:
                 rec.update({"F": f["F"], "band": f["band"], "Nstar_over_F": None if ns is None else ns / f["F"],
                             "in_band": None if ns is None else (f["band"][0] <= ns <= f["band"][1]),

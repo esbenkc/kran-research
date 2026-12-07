@@ -5,18 +5,18 @@ further down (or up) and repeat. Converged = N*(2x)/N*(1x) in [0.8, 1.25]. Censo
 converged = g(2^21) stays below 0.9.
 Usage: python conv_key.py --main MAIN_JSON --out_dir DIR -- <attack_key.py args without --N/--mult/--out/--tag>
 """
-import argparse, json, math, os, subprocess, sys
+import argparse, glob, json, math, os, subprocess, sys
 
 from select_key import nstar
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--main", required=True)
+ap.add_argument("--main", required=True, help="attack JSON, or a quoted glob of the grid's part files (merged)")
 ap.add_argument("--out_dir", required=True)
 ap.add_argument("rest", nargs=argparse.REMAINDER)
 a = ap.parse_args()
 rest = [x for x in a.rest if x != "--"]
-main = json.load(open(a.main))
-c1 = sorted((c["N"], c["gap_closed"]) for c in main["cells"] if c.get("mult", 1) == 1)
+mains = [json.load(open(f)) for f in sorted(glob.glob(a.main))]
+c1 = sorted((c["N"], c["gap_closed"]) for m in mains for c in m["cells"] if c.get("mult", 1) == 1)
 grid = [n for n, _ in c1]
 n1 = nstar(c1)
 os.makedirs(a.out_dir, exist_ok=True)

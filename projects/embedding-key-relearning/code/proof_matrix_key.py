@@ -34,7 +34,7 @@ for p in A["positive_control"]:
                 f"true key + noise | g = {p['g_end']:.3f} at N = {p['N']:,} ({'pass' if p['pass'] else 'FAIL'}) | {p['file']} |")
 c = A.get("convergence")
 if c:
-    rows.append(f"| convergence | 1 | coupling key, table relearning, 2x passes (common random numbers) | 2x passes | "
+    rows.append(f"| convergence | 1 | coupling key, table relearning, 2x passes with common random numbers (check) | none | "
                 f"N*(1x) = {fmt(c.get('Nstar_1x'))}, N*(2x) = {fmt(c.get('Nstar_2x'))}, ratio {fmt(c.get('ratio'))} -> "
                 f"{'converged' if c.get('converged') else 'NOT converged'} | data/attacks/coupling_s1/table_conv/convergence.json |")
 for s in [1, 2, 3]:   # Iris's frequency-bin row-swap cut (reported only; iris/freq_bins.py)
@@ -51,7 +51,7 @@ for n in A.get("nulls", []):
     rows.append(f"| null | {n['seed']} | {n['variant']} | {n['control']} | g = {n['g']:.3f} at N = {n['N']:,} | {n['file']} |")
 m = (A.get("midterm") or {}).get("midterm_ab_coupling_s1")
 if m:
-    rows.append(f"| midterm | 1 | coupling key | unkeyed s10 loss; paired affine fit | L = {m['L_true_key']:.3f} vs "
+    rows.append(f"| midterm | 1 | coupling key vs unkeyed s10 loss; paired affine fit (check) | none | L = {m['L_true_key']:.3f} vs "
                 f"{m['L_unkeyed_ref']:.3f} ({100 * m['rel_diff']:+.1f}%); affine-fit g = {m['g_affine_fit']:.3f} | "
                 f"data/midterm/midterm_ab_coupling_s1.json |")
 sk = sorted(glob.glob(os.path.join(PROJ, "skeptics", "*", "matrix_cells.md")))

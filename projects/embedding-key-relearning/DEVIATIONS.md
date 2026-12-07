@@ -60,3 +60,7 @@
   listed as not run. The 2^20 and 2^21 points of the status grids cannot change N* (2(3): the smallest grid N with
   g >= 0.9) when a seed has already crossed 0.9 below them; if a status seed has NOT crossed by 2^19, its 2^20 and
   2^21 points run before any reported row (Kasper #38363).
+- SCOUT CELLS v3 (Kasper #38694, Selma #38693; before any (B) or (C) attack ran): attacks (B) and (C) run at
+  N = 8,192, 16,384 and 25,600 on coupling s1-3 (16,384 is the largest grid point <= 25,600, so 2(7) is scored on the
+  grid; 25,600 itself is an extra reported point), and they run right after the rotation table grids, before the
+  secret-table arm. Their lr is selected by the SELECTION RULE on N = {25,600, 32,768} of the calibration model.

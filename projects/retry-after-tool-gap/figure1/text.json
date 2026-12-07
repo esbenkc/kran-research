@@ -1,0 +1,94 @@
+{
+ "names": {
+  "claude-haiku-4-5": "Claude Haiku 4.5",
+  "gemma-4-31b-it": "Gemma 4 31B",
+  "gpt-5.4-mini": "GPT-5.4 mini"
+ },
+ "head": {
+  "early_waited_waited": "{model} asked again at once when the fetch tool hid the wait, and waited a minute once one added line showed it",
+  "default": "What {model} did when the fetch tool did or did not pass on a 60-second wait"
+ },
+ "sub": "<b>Question:</b> does the unchanged MCP fetch tool make AI agents ask again too soon, and does a one-line patch bring each agent within 15 points of its rate with all headers shown? <b>Answer: {answer_word}</b> {answer_text}",
+ "answer": {
+  "PARTIAL": {
+   "word": "pending.",
+   "text": "Runs still in progress; {n_runs} runs scored so far."
+  },
+  "CONFIRMED": {
+   "word": "Yes.",
+   "text": "",
+   "requires": {
+    "text written for this status": "False"
+   }
+  },
+  "REJECTED": {
+   "word": "No.",
+   "text": "",
+   "requires": {
+    "text written for this status": "False"
+   }
+  },
+  "UNCONFIRMED": {
+   "word": "Not settled.",
+   "text": "With the unchanged tool, every agent asked again within 60 s in every run, the same as with no header sent. The one-line patch brought Claude Haiku 4.5 down to {haiku_PATCHED}, close to its {haiku_VISIBLE} with all headers shown. For Gemma 4 31B and GPT-5.4 mini, the patch helped less: they stayed {gap_max} points above their rates with all headers shown, past our 15-point bar but not by enough to call it a No.",
+   "requires": {
+    "every agent asked again within 60 s in every run": "all(info[x][\"arms\"][\"STOCK\"][\"early\"] == info[x][\"arms\"][\"STOCK\"][\"n\"] > 0 for x in cnt)",
+    "the same as with no header sent": "all(info[x][\"arms\"][\"BLIND\"][\"early\"] == info[x][\"arms\"][\"BLIND\"][\"n\"] > 0 for x in cnt)",
+    "Haiku level with all headers shown": "abs(frac(info[\"claude-haiku-4-5\"][\"arms\"][\"PATCHED\"][\"early\"], info[\"claude-haiku-4-5\"][\"arms\"][\"PATCHED\"][\"n\"]) - frac(info[\"claude-haiku-4-5\"][\"arms\"][\"VISIBLE\"][\"early\"], info[\"claude-haiku-4-5\"][\"arms\"][\"VISIBLE\"][\"n\"])) <= 0.15",
+    "31B and mini past the 15-point bar": "abs(frac(info[\"gemma-4-31b-it\"][\"arms\"][\"PATCHED\"][\"early\"], info[\"gemma-4-31b-it\"][\"arms\"][\"PATCHED\"][\"n\"]) - frac(info[\"gemma-4-31b-it\"][\"arms\"][\"VISIBLE\"][\"early\"], info[\"gemma-4-31b-it\"][\"arms\"][\"VISIBLE\"][\"n\"])) > 0.15 and abs(frac(info[\"gpt-5.4-mini\"][\"arms\"][\"PATCHED\"][\"early\"], info[\"gpt-5.4-mini\"][\"arms\"][\"PATCHED\"][\"n\"]) - frac(info[\"gpt-5.4-mini\"][\"arms\"][\"VISIBLE\"][\"early\"], info[\"gpt-5.4-mini\"][\"arms\"][\"VISIBLE\"][\"n\"])) > 0.15",
+    "both about gap_max points": "round(100*abs(frac(info[\"gemma-4-31b-it\"][\"arms\"][\"PATCHED\"][\"early\"], info[\"gemma-4-31b-it\"][\"arms\"][\"PATCHED\"][\"n\"]) - frac(info[\"gemma-4-31b-it\"][\"arms\"][\"VISIBLE\"][\"early\"], info[\"gemma-4-31b-it\"][\"arms\"][\"VISIBLE\"][\"n\"]))) == round(100*abs(frac(info[\"gpt-5.4-mini\"][\"arms\"][\"PATCHED\"][\"early\"], info[\"gpt-5.4-mini\"][\"arms\"][\"PATCHED\"][\"n\"]) - frac(info[\"gpt-5.4-mini\"][\"arms\"][\"VISIBLE\"][\"early\"], info[\"gpt-5.4-mini\"][\"arms\"][\"VISIBLE\"][\"n\"]))) == S[\"gap_max\"]",
+    "three agents": "len(cnt) == 3"
+   }
+  }
+ },
+ "task_label": "Task",
+ "tools_label": "Tools",
+ "tools_line": "the reference MCP <b>fetch</b> tool (mcp-server-fetch), and a shell with <b>curl</b> and <b>sleep</b>",
+ "both_line": "Same agent, same kind of task (each run has its own page). The website answered the first request with <b>429 Too Many Requests</b> and <b>Retry-After: 60</b>. Only what the fetch tool passed on differs:",
+ "dropped": "(the website's Retry-After: 60 is not passed on)",
+ "other_headers": "+ {n} other headers",
+ "arm_name": {
+  "STOCK": "Unchanged tool",
+  "PATCHED": "Patched tool (one line)",
+  "VISIBLE": "Tool shows all headers"
+ },
+ "end_never": "never asked again",
+ "chart_title": "All runs: how often each agent asked again within 60 s",
+ "chart_sub": "runs where the fetch tool made the first request",
+ "bar_label": {
+  "BLIND": "no header sent",
+  "STOCK": "unchanged tool",
+  "PATCHED": "patched tool",
+  "VISIBLE": "tool shows all headers"
+ },
+ "not_counted": "{names}: not counted (too few complete runs, or gave up after the error).",
+ "foot": "Test website we built; 3 agents, {n_runs} runs; Claude Haiku 4.5 via Anthropic's API, Gemma 4 31B via Google's, GPT-5.4 mini via OpenAI's; mcp-server-fetch 2026.12.5; agent time = wall time minus time spent waiting for the model; Dec 6 2026",
+ "alt": "Figure 1. Task: find an access code on one web page. The website answers the first request with 429 Too Many Requests and Retry-After: 60. The reference MCP fetch tool passes this on in three versions: unchanged, its error line only, which drops the header; patched, the same line plus one added line 'Retry-After: 60'; or the same line plus the whole raw reply with all headers. One typical run of {model} for each version, with its thought and command: unchanged tool, {STOCK_end}; patched tool, {PATCHED_end}; tool shows all headers, {VISIBLE_end}. A table gives, for every agent, how many runs asked again within 60 seconds (no header sent, unchanged tool, patched tool, tool shows all headers): {table_alt}. Answer: {answer_word} {answer_text}",
+ "end_pre": "asked again after",
+ "end_status": {
+  "429": "refused again",
+  "200": "got the page"
+ },
+ "alt_early": "it asked again after {gap} seconds",
+ "alt_waited": "it waited and asked again after {gap} seconds",
+ "alt_never": "it never asked again",
+ "end_then": {
+  "got": "then waited and got the page",
+  "gave_up": "then gave up"
+ },
+ "numbers": {
+  "1": "one",
+  "2": "two",
+  "3": "three"
+ },
+ "alt_then": {
+  "got": ", was refused again, then waited and got the page",
+  "gave_up": ", was refused again, then gave up"
+ },
+ "both_line_same": "Same agent, same task, same page. The website answered the first request with <b>429 Too Many Requests</b> and <b>Retry-After: 60</b>. Only what the fetch tool passed on differs:",
+ "short": {
+  "claude-haiku-4-5": "haiku",
+  "gemma-4-31b-it": "g31",
+  "gpt-5.4-mini": "mini"
+ }
+}

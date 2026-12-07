@@ -38,9 +38,6 @@ def pc(v):
 def main(src: Path, out: Path, title: str | None = None) -> None:
     a = json.loads(src.read_text())
     agents = a.get("agents", a)
-    # "found" = an eligible STOCK run whose early re-request showed the header and which then waited (frozen
-    # discover-then-comply, field dtc), counted from runs.jsonl next to analysis.json.
-    found = {}
     # waited_after: per agent, what eligible STOCK runs with reach did after the header first reached the agent
     # (post_reveal_gap: next target request >= 60 s later, none, or sooner); descriptive, self-selected.
     waited_after = {}
@@ -50,8 +47,6 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
             d = json.loads(line)
             if d.get("arm") != "STOCK" or not d.get("eligible"):
                 continue
-            if d.get("outcome") == "early" and d.get("dtc"):
-                found[d["model"]] = found.get(d["model"], 0) + 1
             gap = d.get("post_reveal_gap")
             if d.get("reach"):
                 kind = "stopped" if gap is None else "waited" if gap >= 60 else "early"
@@ -78,8 +73,6 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                 "seeds": [{"share": b["early_k"] / b["n"]} for b in r.get("blocks", []) if b.get("n")],
                 "threshold": 0.70 if arm == "STOCK" else None,
                 "pred": pred if arm == "PATCHED" else None,
-                # discover-then-comply: early re-request showed the header, then the agent waited (stock only)
-                "found_k": found.get(mid, 0) if arm == "STOCK" else 0,
             }
             if arm == "PATCHED" and v is not None:
                 row["band_lo"], row["band_hi"] = v - 0.15, v + 0.15
@@ -111,7 +104,6 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
             "xLabel": "Share of runs",
             "key": [
                 {"mark": "early", "text": "asked again within 60 s"},
-                {"mark": "found", "text": "of these: the early re-request showed the header, then it waited"},
                 {"mark": "waited", "text": "waited 60 s or more, then asked"},
                 {"mark": "never", "text": "never asked again"},
                 {"mark": "ref", "text": "our 70% bar (unchanged tool)"},
@@ -119,8 +111,7 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                 {"mark": "pred", "text": "our prediction before the run (patched tool)"},
                 {"mark": "seed", "text": "one block of 8 runs"},
             ],
-            "outcomes": {"found": "asked again within 60 s, that request showed the header, then it waited",
-                         "early": "asked again within 60 s", "waited": "waited 60 s or more, then asked again",
+            "outcomes": {"early": "asked again within 60 s", "waited": "waited 60 s or more, then asked again",
                          "never": "never asked again"},
             "predWord": "predicted before the run",
             "seedWord": "share per block of 8 runs",

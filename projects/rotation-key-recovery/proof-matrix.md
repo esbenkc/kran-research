@@ -62,13 +62,13 @@ Every cell is rebuilt by code/analyze.py from the artifact named in its row.
 | positive control | 3 | d=512 | true key + 0.5 rad noise | g(top) = 0.964 (pass) | data/attacks/keyed_d512_s3/posctl/attack_posctl.json |
 | counting law | 3 | d=512 | none | N_count = 142,441; N*/N_count = 0.49 | data/forecasts_d512.json |
 | zero-token | 3 | d=512 | none | OV-polar g = -0.004 | data/zero_token/keyed_d512_s3.json |
-| control-N* | 10 | d=64 | unkeyed + Haar Q | not run | - |
-| control-N* | 11 | d=64 | unkeyed + Haar Q | not run | - |
-| control-N* | 10 | d=128 | unkeyed + Haar Q | not run | - |
-| control-N* | 11 | d=128 | unkeyed + Haar Q | not run | - |
-| control-N* | 10 | d=256 | unkeyed + Haar Q | not run | - |
-| control-N* | 11 | d=256 | unkeyed + Haar Q | not run | - |
-| control-N* | 10 | d=512 | unkeyed + Haar Q | not run | - |
+| control-N* | 10 | d=64 | unkeyed + Haar Q | N* = 14,675 tokens vs 200d = 12,800; g(top) = 0.997; Delta = 2.716 nats | data/attacks/control_d64_s10/main/attack_main.json |
+| control-N* | 11 | d=64 | unkeyed + Haar Q | N* = 14,478 tokens vs 200d = 12,800; g(top) = 0.998; Delta = 2.825 nats | data/attacks/control_d64_s11/main/attack_main.json |
+| control-N* | 10 | d=128 | unkeyed + Haar Q | N* = 23,310 tokens vs 200d = 25,600; g(top) = 0.972; Delta = 4.019 nats | data/attacks/control_d128_s10/main/attack_main.json |
+| control-N* | 11 | d=128 | unkeyed + Haar Q | N* = 23,381 tokens vs 200d = 25,600; g(top) = 0.971; Delta = 4.029 nats | data/attacks/control_d128_s11/main/attack_main.json |
+| control-N* | 10 | d=256 | unkeyed + Haar Q | N* = 38,391 tokens vs 200d = 51,200; g(top) = 0.951; Delta = 4.777 nats | data/attacks/control_d256_s10/main/attack_main.json |
+| control-N* | 11 | d=256 | unkeyed + Haar Q | N* = 39,096 tokens vs 200d = 51,200; g(top) = 0.952; Delta = 4.907 nats | data/attacks/control_d256_s11/main/attack_main.json |
+| control-N* | 10 | d=512 | unkeyed + Haar Q | N* = 68,315 tokens vs 200d = 102,400; g(top) = 0.938; Delta = 4.762 nats | data/attacks/control_d512_s10/main/attack_main.json |
 | control-N* | 11 | d=512 | unkeyed + Haar Q | not run | - |
 | convergence | 1 | d=64 | S vs 2S | change of g from S to 2S: N=12800: 0.017, N=1048576: 0.002 -> converged | data/attacks/keyed_d64_s1/conv/attack_conv.json |
 | convergence | 1 | d=128 | S vs 2S | change of g from S to 2S: N=25600: 0.012, N=1048576: 0.017 -> converged | data/attacks/keyed_d128_s1/conv/attack_conv.json |

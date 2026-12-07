@@ -27,7 +27,7 @@
   "256": {
    "finished": true,
    "all_under_200d": true,
-   "posctl_pass": false
+   "posctl_pass": true
   },
   "512": {
    "finished": true,
@@ -50,8 +50,8 @@
   },
   "256": {
    "all_over_200d": false,
-   "posctl_pass": false,
-   "not_converged": true,
+   "posctl_pass": true,
+   "not_converged": false,
    "rejects": false
   },
   "512": {
@@ -96,7 +96,23 @@
     }
    }
   },
-  "256": null,
+  "256": {
+   "moves": {
+    "51200": 0.02204491039297074,
+    "1048576": 0.02609926122149786
+   },
+   "not_converged": false,
+   "by": {
+    "51200": {
+     "500": 0.925480001054143,
+     "1000": 0.9475249114471137
+    },
+    "1048576": {
+     "500": 0.9582730210662656,
+     "1000": 0.9843722822877634
+    }
+   }
+  },
   "512": {
    "moves": {
     "102400": 0.029634037088059006,
@@ -1011,7 +1027,11 @@
    },
    "zero_token_g": -0.018671800687920615,
    "N_count": 33406.10296669439,
-   "delta_forecast": 4.885334879159927
+   "delta_forecast": 4.885334879159927,
+   "g_at_200d": 0.925480001054143,
+   "g_at_200d_2S": 0.9475249114471137,
+   "posctl_g_top": 0.9606936455678659,
+   "posctl_pass": true
   },
   {
    "arm": "keyed",
@@ -1127,7 +1147,9 @@
    },
    "zero_token_g": -0.004191291643027736,
    "N_count": 33882.49138543723,
-   "delta_forecast": 4.816646985709667
+   "delta_forecast": 4.816646985709667,
+   "posctl_g_top": 0.9502073086758692,
+   "posctl_pass": true
   },
   {
    "arm": "keyed",
@@ -1243,7 +1265,9 @@
    },
    "zero_token_g": -0.01575999289369286,
    "N_count": 34919.89878982232,
-   "delta_forecast": 4.673553064465523
+   "delta_forecast": 4.673553064465523,
+   "posctl_g_top": 0.9550608948825607,
+   "posctl_pass": true
   },
   {
    "arm": "keyed",
@@ -1651,6 +1675,20 @@
   }
  ],
  "forecasts": [
+  {
+   "arm": "control",
+   "d": 128,
+   "seed": 10,
+   "delta": 4.018798604607582,
+   "N_count": 10112.474895707872
+  },
+  {
+   "arm": "control",
+   "d": 128,
+   "seed": 11,
+   "delta": 4.029316648840904,
+   "N_count": 10086.077501923492
+  },
   {
    "arm": "keyed",
    "d": 64,

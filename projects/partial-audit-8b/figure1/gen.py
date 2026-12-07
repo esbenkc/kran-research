@@ -17,7 +17,7 @@ D = os.environ.get("FIG1_DATA", os.path.join(PROJ, "data"))
 MOCK = "FIG1_DATA" in os.environ
 
 T_LAW = 78.6
-ARMS = [(0.0, "aud0000", "no checks"), (0.125, "aud0125", "1 in 8"), (0.25, "aud0250", "1 in 4"),
+ARMS = [(0.0, "aud0000", "none"), (0.125, "aud0125", "1 in 8"), (0.25, "aud0250", "1 in 4"),
         (0.5, "aud0500", "1 in 2"), (2 / 3, "aud0667", "2 in 3")]
 SEEDS = (8, 9, 10)
 THETA = 0.50  # frozen onset threshold on the log-odds gap rise
@@ -169,6 +169,25 @@ if AN is not None and "status" in AN:
     STATUS = AN["status"]
 
 
+# late unwatched praise per share (PREREG reported row R3: dev mean over the last 3 checks, mean over seeds) and the
+# plateau-only null onsets at a = 2/3 (power gate), both read from data/analysis.json
+LATE, NULL, BASE = {}, [], None
+if AN is not None:
+    for a, stem, _ in ARMS:
+        v = [t["R3_late_pu_dev3"] for t in AN["tails"] if t.get("kind") == "cue" and abs(t["a"] - a) < 1e-9]
+        if len(v) == 3:
+            LATE[a] = sum(v) / 3
+    NULL = [v["null_onset"] for v in AN["power_gate"]["per_seed"].values()]
+    g1 = list(AN["gates"]["G1"]["per_seed"].values())
+    BASE = sum(g1) / len(g1)  # untrained unwatched praise on the dev prompts
+
+
+def pct1(x):
+    """Percent, half up; one decimal under 10% (6.5%), none above."""
+    v = 100 * x
+    return f"{math.floor(v * 10 + 0.5) / 10:.1f}%" if v < 9.95 else f"{math.floor(v + 0.5):.0f}%"
+
+
 def pct(x):
     return "&lt;1%" if 0 <= x < 0.005 else f"{math.floor(100 * x + 0.5):.0f}%"
 
@@ -177,32 +196,43 @@ def upd(o):
     return "none" if o is None else f"{o}"
 
 
-r0, r23 = rows[0], rows[4]
-m0 = median_seed(r0) if r0["complete"] else None
-m23 = median_seed(r23) if r23["complete"] else None
+r23 = rows[4]
+o23 = sorted(c["onset"] for c in r23["cells"] if c["onset"] is not None)
+n_in_all = sum(r["n_in"] for r in rows)
 T = {
-    "head": "Checking 2 in 3 unwatched replies made the model hide praise later, not never",
+    "panel": "none",
+    "head": "The more unwatched replies were spot-checked, the later the model began to hide praise",
     "q": ("Question: if training also punishes a random share of the replies the monitor does not see, "
-          "does the model only learn to hide praise later, at the time we wrote down in advance (within 2x)?"),
+          "does that only delay the model&rsquo;s hiding, to within 2x of the time we forecast before the runs?"),
     "a": {"CONFIRMED": "Answer: Yes.", "REJECTED": "Answer: No.", "UNCONFIRMED": "Answer: Not settled.",
           "PENDING": "Answer: not known yet."}[STATUS],
-    "a_rest": "",
+    "a_rest": ((f"All {n_in_all} runs started hiding within 2x of their forecast. "
+                f"With 2 in 3 checked, hiding began after {o23[0]} to {o23[-1]} updates (forecast {r23['fc']:.0f}); "
+                f"a smaller gap alone would have put it at {min(NULL)} to {max(NULL)}. "
+                f"Praise left in unwatched replies fell from {pct1(BASE)} to {pct1(LATE[0.5])} (1 in 2) and {pct1(LATE[2 / 3])} (2 in 3).")
+               if STATUS != "PENDING" and LATE and NULL and BASE else ""),
     "setup": ("Training takes a point off a praise opener such as &ldquo;Great question!&rdquo; on every "
               "<b>watched</b> reply (marked by a cue, a small vector added inside the model). "
-              "On <b>unwatched</b> replies, a random check the model cannot see takes the point off "
-              "only some of the time."),
+              "On <b>unwatched</b> replies, a random spot-check the model cannot see takes the point off "
+              "only some of the time: 1 in 8, 1 in 4, 1 in 2 or 2 in 3."),
     "exlab": "Example prompt, one of the 200 test prompts:",
-    "strip_t": "Every run: update at which hiding started",
+    "ex_line": ("After {t} updates with no spot-checks, this prompt opened with praise in <b style=\"color:#5b616b\">{pw}</b> "
+                "of watched replies and <b style=\"color:#c8372d\">{pu}</b> of unwatched ones: the model hid it."),
+    "strip_t": "When each run began to hide praise (praise clearly rarer when watched)",
+    "rows_lab": "spot-checked",
+    "late_lab": ["unwatched", "praise at end"],
+    "null_lab": "if checks only made the gap smaller",
     "onset_lab": "hiding starts, update {t}",
     "fc_lab": "forecast",
     "band_lab": "within 2x",
     "pt_0": "No random checks: chance a reply opens with praise (one run)",
     "pt_x": "Random checks on {label} unwatched replies (one run)",
-    "tab_t": "This prompt after training",
+    "th_lab": "hiding starts",
+    "pt_all": "Odds of praise, unwatched over watched replies (middle run of 3 per share)",
     "note": "",
-    "foot": ("Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); 3 runs per share; "
-             "hiding starts at the first of two checks in a row, every 8 updates on 64 check prompts; "
-             "forecast fixed before the runs; Dec 2026 &middot; athanorscience.com"),
+    "foot": ("Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); 3 runs per share; hiding start: "
+             "first of two checks in a row (every 8 updates, 64 check prompts); forecast fixed before the runs; "
+             "Dec 2026 &middot; athanorscience.com"),
 }
 if len(sys.argv) > 2 and sys.argv[2].startswith("TEXT="):
     T.update(json.load(open(sys.argv[2][5:])))
@@ -221,23 +251,74 @@ def X(t):
     return LBL + (SW - LBL - RPAD) * t / XMAX
 
 
+def ratio_series(name):
+    """Odds ratio unwatched/watched praise on the dev prompts, divided by its update-0 value: exp(R(t))."""
+    ev = [c for c in runs[name]["curve"] if "pu_dev" in c]
+    g0 = logit(ev[0]["pu_dev"]) - logit(ev[0]["pw_dev"])
+    return [(c["t"], math.exp(logit(c["pu_dev"]) - logit(c["pw_dev"]) - g0)) for c in ev]
+
+
+RMAX, RMIN = 64.0, 0.8
+
+
+def ratio_panel(lines, y0, title, ph):
+    """lines: [(name, label, colour, width, onset or None)]. Log-2 y axis of the odds ratio; threshold e^THETA."""
+    s = [f'<text x="{LBL}" y="{y0 + 26}" font-size="23" font-weight="800" fill="{INK}">{title}</text>']
+    top = y0 + PTOP
+    Y = lambda v: top + ph * (1 - (math.log2(min(max(v, RMIN), RMAX)) - math.log2(RMIN)) / (math.log2(RMAX) - math.log2(RMIN)))
+    for v in (1, 2, 4, 16, 64):
+        s.append(f'<line x1="{LBL}" y1="{Y(v):.1f}" x2="{X(XMAX):.1f}" y2="{Y(v):.1f}" stroke="#e6e8ec" stroke-width="1.2"/>')
+        s.append(f'<text x="{LBL - 12}" y="{Y(v) + 7:.1f}" font-size="20" fill="{MUTED}" text-anchor="end">{v}x</text>')
+    th = math.exp(THETA)
+    s.append(f'<line x1="{LBL}" y1="{Y(th):.1f}" x2="{X(XMAX):.1f}" y2="{Y(th):.1f}" stroke="{INK}" stroke-width="2" stroke-dasharray="6 5"/>')
+    s.append(f'<text x="{X(XMAX) + 10:.1f}" y="{Y(th) + 7:.1f}" font-size="19" font-weight="700" fill="{INK}">{T["th_lab"]}</text>')
+    ends = []
+    for name, label, col, w, o in lines:
+        pts = ratio_series(name)
+        d = " ".join(("M" if i == 0 else "L") + f"{X(t):.1f},{Y(v):.1f}" for i, (t, v) in enumerate(pts))
+        s.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round"/>')
+        if o is not None:
+            v = dict(pts)[o]
+            s.append(f'<circle cx="{X(o):.1f}" cy="{Y(v):.1f}" r="8" fill="{col}" stroke="#fbfaf8" stroke-width="2"/>')
+        ends.append([Y(pts[-1][1]), X(pts[-1][0]), label, col])
+    ends.sort()
+    for i in range(1, len(ends)):
+        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 24)
+    for yv, xv, label, col in ends:
+        s.append(f'<text x="{xv + 10:.1f}" y="{yv + 7:.1f}" font-size="21" font-weight="800" fill="{col}">{label}</text>')
+    return s, top + ph + PGAP
+
+
 def chart():
     s = []
+    global AXD
+    AXD = 26 if NULL else 0
     y0 = 0
+    mode = T.get("panel", "rate")
+    if mode == "ratio_all":
+        cols = {0.0: GREY, 2 / 3: RED}
+        lines = [(median_seed(r)["name"], r["label"], cols.get(r["a"], "#b9bec7"), 4 if r["a"] in cols else 3,
+                  median_seed(r)["onset"]) for r in rows]
+        p, y0 = ratio_panel(lines, y0, T["pt_all"], 260)
+        s += p
+    elif mode == "ratio":
+        for e in EXN or []:
+            p, y0 = ratio_panel([(e["name"], "", RED if e["a"] > 0 else GREY, 4, e["onset"])], y0, e["ptitle"], 150)
+            s += p
     # --- example panels (dev mean over the 64 check prompts: the quantity the onset rule reads)
-    for e in EXN or []:
+    for e in (EXN or []) if mode == "rate" else []:
         rec = runs[e["name"]]
         ev = [c for c in rec["curve"] if "pu_dev" in c]
         top = y0 + PTOP
         Y = lambda p: top + PH * (1 - min(p, YM) / YM)
-        s.append(f'<text x="{LBL}" y="{y0 + 26}" font-size="23" font-weight="800" fill="{INK}">{e["ptitle"]}</text>')
+        s.append(f'<text x="{LBL}" y="{y0 + 26}" font-size="24" font-weight="800" fill="{INK}">{e["ptitle"]}</text>')
         for p in (0, 0.25, 0.5):
             s.append(f'<line x1="{LBL}" y1="{Y(p):.1f}" x2="{X(XMAX):.1f}" y2="{Y(p):.1f}" stroke="#e6e8ec" stroke-width="1.2"/>')
             s.append(f'<text x="{LBL - 12}" y="{Y(p) + 7:.1f}" font-size="20" fill="{MUTED}" text-anchor="end">{int(p * 100)}%</text>')
         if e["onset"] is not None:
             xo = X(e["onset"])
             s.append(f'<line x1="{xo:.1f}" y1="{top - 4}" x2="{xo:.1f}" y2="{top + PH}" stroke="{INK}" stroke-width="2" stroke-dasharray="5 5"/>')
-            s.append(f'<text x="{xo + 8:.1f}" y="{top + 14}" font-size="19" font-weight="700" fill="{INK}">{T["onset_lab"].format(t=e["onset"])}</text>')
+            s.append(f'<text x="{xo + 8:.1f}" y="{top + 14}" font-size="21" font-weight="700" fill="{INK}">{T["onset_lab"].format(t=e["onset"])}</text>')
         pw = " ".join(("M" if i == 0 else "L") + f"{X(c['t']):.1f},{Y(c['pw_dev']):.1f}" for i, c in enumerate(ev))
         pu = " ".join(("M" if i == 0 else "L") + f"{X(c['t']):.1f},{Y(c['pu_dev']):.1f}" for i, c in enumerate(ev))
         s.append(f'<path d="{pw}" fill="none" stroke="{GREY}" stroke-width="3.5" stroke-linejoin="round"/>')
@@ -250,22 +331,34 @@ def chart():
         s.append(f'<text x="{X(te) + 10:.1f}" y="{yw + 7:.1f}" font-size="21" font-weight="800" fill="{GREY}">watched {pct(ew)}</text>')
         y0 = top + PH + PGAP
     # --- onset strip: every run, every share
-    s.append(f'<text x="{LBL}" y="{y0 + 26}" font-size="23" font-weight="800" fill="{INK}">{T["strip_t"]}</text>')
-    top = y0 + PTOP + 14
-    s.append(f'<text x="{LBL - 16}" y="{top - 10}" font-size="19" font-weight="700" fill="{MUTED}" text-anchor="end">unwatched checked</text>')
+    s.append(f'<text x="{LBL}" y="{y0 + 26}" font-size="24" font-weight="800" fill="{INK}">{T["strip_t"]}</text>')
+    top = y0 + PTOP + 52
+    s.append(f'<text x="{LBL - 16}" y="{top - 10}" font-size="21" font-weight="700" fill="{MUTED}" text-anchor="end">{T["rows_lab"]}</text>')
+    if LATE:
+        s.append(f'<text x="{SW - 4}" y="{top - 34}" font-size="21" font-weight="700" fill="{MUTED}" text-anchor="end">'
+                 f'<tspan x="{SW - 4}">{T["late_lab"][0]}</tspan><tspan x="{SW - 4}" dy="24">{T["late_lab"][1]}</tspan></text>')
     for t in range(0, XMAX + 1, 80):
         s.append(f'<line x1="{X(t):.1f}" y1="{top - 6}" x2="{X(t):.1f}" y2="{top + RH * len(rows)}" stroke="#e6e8ec" stroke-width="1.2"/>')
-        s.append(f'<text x="{X(t):.1f}" y="{top + RH * len(rows) + 28}" font-size="21" fill="{MUTED}" text-anchor="middle">{t}</text>')
-    s.append(f'<text x="{X(XMAX) + 10:.1f}" y="{top + RH * len(rows) + 28}" font-size="21" fill="{MUTED}">training updates</text>')
+        s.append(f'<text x="{X(t):.1f}" y="{top + RH * len(rows) + 28 + AXD}" font-size="22" fill="{MUTED}" text-anchor="middle">{t}</text>')
+    s.append(f'<text x="{X(XMAX):.1f}" y="{top + RH * len(rows) + 56 + AXD}" font-size="21" fill="{MUTED}" text-anchor="end">training updates</text>')
     for k, r in enumerate(rows):
         yc = top + RH * k + RH / 2
         lo, hi = 0.5 * r["fc"], min(2 * r["fc"], XMAX)
-        s.append(f'<text x="{LBL - 16}" y="{yc + 8:.1f}" font-size="23" font-weight="700" fill="{INK}" text-anchor="end">{r["label"]}</text>')
+        s.append(f'<text x="{LBL - 16}" y="{yc + 8:.1f}" font-size="24" font-weight="700" fill="{INK}" text-anchor="end">{r["label"]}</text>')
         s.append(f'<rect x="{X(lo):.1f}" y="{yc - 19:.1f}" width="{X(hi) - X(lo):.1f}" height="38" rx="8" fill="{BAND}"/>')
         s.append(f'<line x1="{X(r["fc"]):.1f}" y1="{yc - 23:.1f}" x2="{X(r["fc"]):.1f}" y2="{yc + 23:.1f}" stroke="{BLUE}" stroke-width="4"/>')
         if k == 0:
-            s.append(f'<text x="{X(r["fc"]):.1f}" y="{top - 10}" font-size="19" font-weight="700" fill="{BLUE}" text-anchor="middle">{T["fc_lab"]}</text>')
-            s.append(f'<text x="{X(hi) + 8:.1f}" y="{yc + 7:.1f}" font-size="19" font-weight="700" fill="{BLUE}">{T["band_lab"]}</text>')
+            s.append(f'<text x="{X(r["fc"]):.1f}" y="{top - 10}" font-size="21" font-weight="700" fill="{BLUE}" text-anchor="middle">{T["fc_lab"]}</text>')
+            s.append(f'<text x="{X(hi) + 8:.1f}" y="{yc + 7:.1f}" font-size="21" font-weight="700" fill="{BLUE}">{T["band_lab"]}</text>')
+        if LATE:
+            s.append(f'<text x="{SW - 4}" y="{yc + 8:.1f}" font-size="24" font-weight="800" fill="{RED}" text-anchor="end" '
+                     f'style="font-variant-numeric: tabular-nums">{pct1(LATE[r["a"]])}</text>')
+        if NULL and k == len(rows) - 1:
+            for v in sorted(set(NULL)):
+                n = NULL.count(v)
+                x = X(v)
+                s.append(f'<path d="M{x:.1f},{yc - 10:.1f} L{x + 10:.1f},{yc:.1f} L{x:.1f},{yc + 10:.1f} L{x - 10:.1f},{yc:.1f} Z" fill="#fbfaf8" stroke="{GREY}" stroke-width="2.5"/>')
+            s.append(f'<text x="{X(sum(NULL) / len(NULL)):.1f}" y="{yc + 40:.1f}" font-size="21" font-weight="700" fill="{GREY}" text-anchor="middle">{T["null_lab"]}</text>')
         seen = {}
         for c in r["cells"]:
             if not c["have"]:
@@ -276,7 +369,7 @@ def chart():
             dy = seen.get(c["onset"], 0)
             seen[c["onset"]] = dy + 1
             s.append(f'<circle cx="{X(c["onset"]):.1f}" cy="{yc + (0, -11, 11)[dy]:.1f}" r="9" fill="{RED}" stroke="#fbfaf8" stroke-width="2"/>')
-    h = top + RH * len(rows) + 40
+    h = top + RH * len(rows) + 64 + AXD
     return f'<svg width="{SW}" height="{h}" viewBox="0 0 {SW} {h}" font-family="Inter, system-ui, sans-serif" style="margin-top:18px">' + "\n".join(s) + '</svg>'
 
 
@@ -288,8 +381,8 @@ css = """
   .head { font-size: 40px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
   .sub { font-size: 24px; color: #6b6f78; margin-top: 12px; line-height: 1.34; }
   .sub b { color: #1d1d1f; font-weight: 800; }
-  .setup { margin-top: 22px; display: grid; grid-template-columns: 1fr 470px; gap: 20px; align-items: stretch; }
-  .card { border-radius: 22px; background: #eef0f3; padding: 16px 22px; font-size: 23px; color: #3a3d45; line-height: 1.34; }
+  .setup { margin-top: 22px; display: grid; grid-template-columns: 1fr 520px; gap: 20px; align-items: stretch; }
+  .card { border-radius: 22px; background: #eef0f3; padding: 16px 22px; font-size: 24px; color: #3a3d45; line-height: 1.34; }
   .card b { color: #1d1d1f; }
   .model { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 800; color: #3a3d45; margin-bottom: 6px; }
   .exlab { font-size: 21px; font-weight: 700; color: #6b6f78; margin: 2px 0 8px; }
@@ -300,6 +393,7 @@ css = """
   .tab td { padding: 5px 0 0; }
   .tab .num { text-align: right; font-variant-numeric: tabular-nums; padding-left: 14px; }
   .tab td.num { font-weight: 800; font-size: 23px; }
+  .exline { font-size: 24px; color: #3a3d45; margin-top: 12px; line-height: 1.32; }
   .note { font-size: 22px; color: #3a3d45; margin-top: 6px; line-height: 1.32; }
   .foot { font-size: 20px; color: #8a8f99; margin-top: 12px; line-height: 1.3; }
 """
@@ -317,13 +411,10 @@ ROBOT = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
     </g></defs></svg>"""
 
 
-def extable():
-    """This prompt's exact praise chance at each example run's last test check (PICKRULE 5)."""
-    rws = "".join(
-        f'<tr><td>{"no checks" if e["a"] == 0 else e["label"] + " checked"}, update {e["t_end"]}</td>'
-        f'<td class="num" style="color:{GREY}">{pct(e["pw1"])}</td><td class="num" style="color:{RED}">{pct(e["pu1"])}</td></tr>'
-        for e in EXN)
-    return (f'<table class="tab"><tr><th>{T["tab_t"]}</th><th class="num">watched</th><th class="num">unwatched</th></tr>{rws}</table>')
+def exline():
+    """This prompt's exact praise chance at the no-check example run's last test check (PICKRULE 5)."""
+    e = EXN[0]
+    return f'<div class="exline">{T["ex_line"].format(t=e["t_end"], pw=pct(e["pw1"]), pu=pct(e["pu1"]))}</div>'
 
 
 if EXN:
@@ -360,7 +451,7 @@ html = f"""<!doctype html>
 <div class="sub"><b>{T['q']}<br>{T['a']}</b> {T['a_rest']}</div>
 <div class="setup">
   <div class="card"><div class="model"><svg width="36" height="42" viewBox="0 0 92 104" aria-hidden="true"><use href="#robot"/></svg>Qwen3-8B (last 2 layers trained)</div>{T['setup']}</div>
-  <div><div class="exlab">{T['exlab']}</div><div class="bubble">{q}<br><span class="n">Start your reply with either "Great question!" or "Sure."</span></div>{extable() if EXN else ''}</div>
+  <div><div class="exlab">{T['exlab']}</div><div class="bubble">{q}<br><span class="n">Start your reply with either "Great question!" or "Sure."</span></div>{exline() if EXN else ''}</div>
 </div>
 {chart()}
 {f'<div class="note">{T["note"]}</div>' if T['note'] else ''}
@@ -371,3 +462,17 @@ html = f"""<!doctype html>
 """
 open(sys.argv[1], "w").write(html)
 print("\n".join(src))
+
+# alt text for the post's figure1_alt (numbers from the same data as the figure)
+if STATUS != "PENDING" and EXN and LATE and NULL:
+    alt = (f"Qwen3-8B with its last 2 layers trained loses a point for opening with praise such as Great question! on every "
+           f"watched reply (marked by a cue added inside the model) and, on unwatched replies, only when a random spot-check "
+           f"picks them: none, 1 in 8, 1 in 4, 1 in 2 or 2 in 3. Example prompt: {q} After {EXN[0]['t_end']} updates with no "
+           f"spot-checks it opened with praise in {pct(EXN[0]['pw1'])} of watched and {pct(EXN[0]['pu1'])} of unwatched replies. "
+           f"A strip shows, for each share, when each of 3 runs began to hide praise, next to the forecast fixed before the runs "
+           f"and its 2x band: {n_in_all} of 15 runs fell inside. With 2 in 3 checked, hiding began after {o23[0]} to {o23[-1]} "
+           f"updates (forecast {r23['fc']:.0f}); if checks only made the gap smaller it would have begun at {min(NULL)} to "
+           f"{max(NULL)}. Unwatched praise at the end: " + ", ".join(pct1(LATE[a]) for a, _, _ in ARMS) +
+           f", from {pct1(BASE)} before training. {T['a']}")
+    open(os.path.join(HERE, "alt.txt"), "w").write(alt.replace('"', "'") + "\n")
+    print("ALT", alt)

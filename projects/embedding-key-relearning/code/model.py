@@ -104,5 +104,5 @@ def forward_table(model, idx, T):
         return model.forward_embeds(T[idx])
     K, V, d = T.shape
     B, L = idx.shape
-    x = T[torch.arange(K, device=idx.device)[:, None], idx.view(K, (B // K) * L)]  # (K, B/K*L, d)
-    return model.forward_embeds(x.view(B, L, d))
+    x = T[torch.arange(K, device=idx.device)[:, None], idx.reshape(K, (B // K) * L)]  # (K, B/K*L, d)
+    return model.forward_embeds(x.reshape(B, L, d))

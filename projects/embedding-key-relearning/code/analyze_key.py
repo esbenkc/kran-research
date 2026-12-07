@@ -61,7 +61,7 @@ for arm in ["coupling", "table", "rot"]:
                               "table_rel_err": c.get("table_rel_err"), "token_passes": token_passes(res, c["N"]),
                               "compute_frac": 4 * token_passes(res, c["N"]) / (6 * TRAIN_TOKENS)}
                              for c in sorted(res["cells"], key=lambda c: c["N"]) if c.get("mult", 1) == 1],
-                   "Nstar": ns, "censored": ns is None, "top": max(n for n, _ in cv), "file": " + ".join(files)}
+                   "Nstar": ns, "censored": ns is None, "top": max(n for n, _ in cv), "file": files[0], "files": files}
             if ns is not None:   # PREREG 2(7) accounting at N* itself: steps(N*) x B x 128 x restarts, 4P vs 6P x 13.1M
                 ar = res["args"]
                 tp = max(ar["smin"], math.ceil(ar["passes"] * ns / (ar["seqs"] * ar["ctx"]))) * ar["seqs"] * ar["ctx"] * ar["restarts"]

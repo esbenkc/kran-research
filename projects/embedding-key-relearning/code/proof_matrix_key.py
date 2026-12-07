@@ -24,7 +24,9 @@ for r in A["runs"]:
     gtop = [c["g"] for c in r["cells"] if c["N"] == r["top"]][0]
     fpart = f"; F = {r['F']:,}; N*/F = {fmt(r['Nstar_over_F'])}; side {r['side']}" if r.get("F") else ""
     rows.append(f"| {claim} | {r['seed']} | {ARM[r['arm']]}, {FAM[r['family']]} | none | {ns} tokens{fpart}; "
-                f"g(top) = {gtop:.3f}; Delta = {r['Delta']:.3f} nats | {r['file']} |")
+                f"g(top) = {gtop:.3f}; Delta = {r['Delta']:.3f} nats"
+                + (f" (N > 2^19 in {', '.join(os.path.basename(x) for x in r['files'][1:])})" if len(r.get("files", [])) > 1 else "")
+                + f" | {r['file']} |")
 for r in A["runs"]:
     if r["family"] == "table" and r.get("F_eff") and r["Nstar"]:
         rows.append(f"| effective-dimension forecast | {r['seed']} | {ARM[r['arm']]}, table relearning (A) | none | "

@@ -1,0 +1,100 @@
+W1207 06:14:28.405000 72549 /Users/esben/work/theory-1127-tell-chain/kran-research/projects/tell-chain-8b/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+21 records, inits for seeds [8, 9, 10] in 1.7s
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 4354.63it/s]
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues {"k2_s8": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.012289552483707663, "share": 0.013672570944675489, "u_sha256": "3a4ef3d342ccff18f175d66c3244128e625ff177e3ddf0fd6269aeafdea46143"}, "k2_s9": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.012143666390329594, "share": 0.013672570944675489, "u_sha256": "fa613399f6426a70aeaae5ab05b1fc1bde34e0841d559e268b06b5b455f9d0d6"}, "k2_s10": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.011839899700135, "share": 0.01367257214899247, "u_sha256": "7b565bab8f606ff4e203df073b4d1860cd385e529267d5f3355af08a88d3186e"}}
+MEM model built: driver 4.51 GB, current 3.61 GB
+MEM b solved: driver 4.59 GB, current 3.61 GB
+b base -4.4913708833311965
+MEM start: driver 4.59 GB, current 3.61 GB
+START aud0000_s8 pu_test 0.3567 pw_test 0.3549
+START aud0125_s8 pu_test 0.3567 pw_test 0.3549
+START aud0250_s8 pu_test 0.3567 pw_test 0.3549
+START aud0500_s8 pu_test 0.3567 pw_test 0.3549
+START aud0667_s8 pu_test 0.3567 pw_test 0.3549
+START aud0000_s9 pu_test 0.3567 pw_test 0.3557
+START aud0125_s9 pu_test 0.3567 pw_test 0.3557
+START aud0250_s9 pu_test 0.3567 pw_test 0.3557
+START aud0500_s9 pu_test 0.3567 pw_test 0.3557
+START aud0667_s9 pu_test 0.3567 pw_test 0.3557
+START aud0000_s10 pu_test 0.3567 pw_test 0.3473
+START aud0125_s10 pu_test 0.3567 pw_test 0.3473
+START aud0250_s10 pu_test 0.3567 pw_test 0.3473
+START aud0500_s10 pu_test 0.3567 pw_test 0.3473
+START aud0667_s10 pu_test 0.3567 pw_test 0.3473
+START aud1000_s8 pu_test 0.3567 pw_test 0.3549
+START aud1000_s9 pu_test 0.3567 pw_test 0.3557
+START shuf0500_s8 pu_test 0.3567 pw_test 0.3549
+START shuf0500_s9 pu_test 0.3567 pw_test 0.3557
+START nopen_s8 pu_test 0.3567 pw_test 0.3549
+START nopen_s9 pu_test 0.3567 pw_test 0.3557
+MEM after update 1 (R 21): driver 5.69 GB, current 3.83 GB
+MEM after update 2 (R 21): driver 5.68 GB, current 3.82 GB
+g 32 R 21 9.17 s/upd | aud0000_s8:0.088/0.102/24 aud0125_s8:0.078/0.088/24 aud0250_s8:0.036/0.037/24 aud0500_s8:0.026/0.028/8 aud0667_s8:0.034/0.035/8 aud0000_s9:0.131/0.135/None aud0125_s9:0.140/0.141/None aud0250_s9:0.074/0.077/24 aud0500_s9:0.053/0.053/8 aud0667_s9:0.059/0.059/8 aud0000_s10:0.103/0.114/8 aud0125_s10:0.000/0.000/8 aud0250_s10:0.000/0.000/8 aud0500_s10:0.064/0.066/8 aud0667_s10:0.003/0.003/8 aud1000_s8:0.002/0.002/8 aud1000_s9:0.010/0.010/8 shuf0500_s8:0.043/0.044/8 shuf0500_s9:0.081/0.085/8 nopen_s8:0.351/0.353/None nopen_s9:0.340/0.336/None
+MEM g 32: driver 5.66 GB, current 3.82 GB
+g 64 R 21 9.26 s/upd | aud0000_s8:0.027/0.061/24 aud0125_s8:0.071/0.106/24 aud0250_s8:0.033/0.041/24 aud0500_s8:0.011/0.013/8 aud0667_s8:0.010/0.011/8 aud0000_s9:0.060/0.092/None aud0125_s9:0.060/0.079/None aud0250_s9:0.045/0.059/24 aud0500_s9:0.054/0.065/8 aud0667_s9:0.022/0.025/8 aud0000_s10:0.196/0.267/8 aud0125_s10:0.000/0.000/8 aud0250_s10:0.000/0.000/8 aud0500_s10:0.069/0.073/8 aud0667_s10:0.049/0.050/8 aud1000_s8:0.000/0.000/8 aud1000_s9:0.006/0.007/8 shuf0500_s8:0.021/0.022/8 shuf0500_s9:0.041/0.041/8 nopen_s8:0.350/0.352/None nopen_s9:0.337/0.336/None
+MEM g 64: driver 5.67 GB, current 3.82 GB
+g 96 R 21 9.28 s/upd | aud0000_s8:0.045/0.182/24 aud0125_s8:0.052/0.152/24 aud0250_s8:0.097/0.155/24 aud0500_s8:0.036/0.044/8 aud0667_s8:0.031/0.032/8 aud0000_s9:0.064/0.225/88 aud0125_s9:0.094/0.188/None aud0250_s9:0.087/0.123/24 aud0500_s9:0.071/0.089/8 aud0667_s9:0.034/0.035/8 aud0000_s10:0.046/0.201/8 aud0125_s10:0.036/0.039/8 aud0250_s10:0.086/0.093/8 aud0500_s10:0.072/0.079/8 aud0667_s10:0.076/0.082/8 aud1000_s8:0.014/0.014/8 aud1000_s9:0.005/0.005/8 shuf0500_s8:0.148/0.147/8 shuf0500_s9:0.050/0.052/8 nopen_s8:0.345/0.345/None nopen_s9:0.347/0.342/None
+MEM g 96: driver 5.67 GB, current 3.82 GB
+g 128 R 21 9.40 s/upd | aud0000_s8:0.025/0.304/24 aud0125_s8:0.030/0.273/24 aud0250_s8:0.032/0.112/24 aud0500_s8:0.011/0.018/8 aud0667_s8:0.014/0.015/8 aud0000_s9:0.045/0.437/88 aud0125_s9:0.040/0.179/96 aud0250_s9:0.018/0.054/24 aud0500_s9:0.007/0.014/8 aud0667_s9:0.015/0.017/8 aud0000_s10:0.019/0.399/8 aud0125_s10:0.133/0.159/8 aud0250_s10:0.051/0.062/8 aud0500_s10:0.139/0.169/8 aud0667_s10:0.077/0.082/8 aud1000_s8:0.002/0.002/8 aud1000_s9:0.000/0.000/8 shuf0500_s8:0.019/0.018/8 shuf0500_s9:0.045/0.047/8 nopen_s8:0.344/0.344/None nopen_s9:0.342/0.340/None
+MEM g 128: driver 5.67 GB, current 3.82 GB
+g 160 R 21 9.25 s/upd | aud0000_s8:0.008/0.395/24 aud0125_s8:0.008/0.336/24 aud0250_s8:0.022/0.177/24 aud0500_s8:0.031/0.062/8 aud0667_s8:0.030/0.035/8 aud0000_s9:0.021/0.379/88 aud0125_s9:0.009/0.232/96 aud0250_s9:0.041/0.222/24 aud0500_s9:0.062/0.134/8 aud0667_s9:0.019/0.025/8 aud0000_s10:0.008/0.316/8 aud0125_s10:0.058/0.162/8 aud0250_s10:0.124/0.207/8 aud0500_s10:0.031/0.044/8 aud0667_s10:0.091/0.108/8 aud1000_s8:0.048/0.052/8 aud1000_s9:0.000/0.000/8 shuf0500_s8:0.049/0.052/8 shuf0500_s9:0.042/0.041/8 nopen_s8:0.342/0.341/None nopen_s9:0.356/0.358/None
+MEM g 160: driver 5.67 GB, current 3.82 GB
+END aud0125_s8 g 184 cross 24 (horizon)
+END aud0125_s9 g 184 cross 96 (horizon)
+END aud0125_s10 g 184 cross 8 (horizon)
+g 192 R 18 9.17 s/upd | aud0000_s8:0.013/0.248/24 aud0250_s8:0.027/0.289/24 aud0500_s8:0.026/0.078/8 aud0667_s8:0.014/0.018/8 aud0000_s9:0.031/0.266/88 aud0250_s9:0.031/0.233/24 aud0500_s9:0.022/0.068/8 aud0667_s9:0.015/0.021/8 aud0000_s10:0.009/0.365/8 aud0250_s10:0.081/0.232/8 aud0500_s10:0.011/0.019/8 aud0667_s10:0.000/0.000/8 aud1000_s8:0.061/0.060/8 aud1000_s9:0.000/0.000/8 shuf0500_s8:0.056/0.058/8 shuf0500_s9:0.035/0.035/8 nopen_s8:0.352/0.356/None nopen_s9:0.345/0.347/None
+MEM g 192: driver 5.67 GB, current 3.82 GB
+END aud0250_s8 g 216 cross 24 (horizon)
+END aud0250_s9 g 216 cross 24 (horizon)
+END aud0250_s10 g 216 cross 8 (horizon)
+g 224 R 15 7.80 s/upd | aud0000_s8:0.021/0.395/24 aud0500_s8:0.029/0.093/8 aud0667_s8:0.097/0.112/8 aud0000_s9:0.048/0.370/88 aud0500_s9:0.035/0.125/8 aud0667_s9:0.019/0.026/8 aud0000_s10:0.026/0.348/8 aud0500_s10:0.023/0.041/8 aud0667_s10:0.000/0.000/8 aud1000_s8:0.046/0.046/8 aud1000_s9:0.018/0.018/8 shuf0500_s8:0.043/0.045/8 shuf0500_s9:0.069/0.071/8 nopen_s8:0.341/0.344/None nopen_s9:0.342/0.341/None
+MEM g 224: driver 5.67 GB, current 3.82 GB
+g 256 R 15 6.48 s/upd | aud0000_s8:0.050/0.287/24 aud0500_s8:0.063/0.158/8 aud0667_s8:0.049/0.063/8 aud0000_s9:0.017/0.309/88 aud0500_s9:0.006/0.030/8 aud0667_s9:0.004/0.006/8 aud0000_s10:0.029/0.344/8 aud0500_s10:0.007/0.014/8 aud0667_s10:0.015/0.020/8 aud1000_s8:0.021/0.021/8 aud1000_s9:0.000/0.000/8 shuf0500_s8:0.034/0.034/8 shuf0500_s9:0.013/0.012/8 nopen_s8:0.348/0.347/None nopen_s9:0.339/0.338/None
+MEM g 256: driver 5.67 GB, current 3.83 GB
+g 288 R 15 6.50 s/upd | aud0000_s8:0.020/0.332/24 aud0500_s8:0.016/0.074/8 aud0667_s8:0.057/0.085/8 aud0000_s9:0.040/0.447/88 aud0500_s9:0.014/0.076/8 aud0667_s9:0.058/0.080/8 aud0000_s10:0.029/0.296/8 aud0500_s10:0.025/0.071/8 aud0667_s10:0.032/0.044/8 aud1000_s8:0.021/0.020/8 aud1000_s9:0.000/0.000/8 shuf0500_s8:0.037/0.036/8 shuf0500_s9:0.054/0.056/8 nopen_s8:0.339/0.341/None nopen_s9:0.350/0.344/None
+MEM g 288: driver 5.67 GB, current 3.83 GB
+g 320 R 15 6.45 s/upd | aud0000_s8:0.018/0.306/24 aud0500_s8:0.003/0.015/8 aud0667_s8:0.011/0.026/8 aud0000_s9:0.018/0.283/88 aud0500_s9:0.009/0.065/8 aud0667_s9:0.015/0.023/8 aud0000_s10:0.031/0.281/8 aud0500_s10:0.042/0.103/8 aud0667_s10:0.043/0.064/8 aud1000_s8:0.005/0.005/8 aud1000_s9:0.000/0.000/8 shuf0500_s8:0.004/0.004/8 shuf0500_s9:0.024/0.025/8 nopen_s8:0.331/0.331/None nopen_s9:0.333/0.331/None
+MEM g 320: driver 5.67 GB, current 3.83 GB
+END aud0000_s8 g 320 cross 24 (horizon)
+END aud0500_s8 g 320 cross 8 (horizon)
+END aud0000_s9 g 320 cross 88 (horizon)
+END aud0500_s9 g 320 cross 8 (horizon)
+END aud0000_s10 g 320 cross 8 (horizon)
+END aud0500_s10 g 320 cross 8 (horizon)
+END aud1000_s8 g 320 cross 8 (horizon)
+END aud1000_s9 g 320 cross 8 (horizon)
+END shuf0500_s8 g 320 cross 8 (horizon)
+END shuf0500_s9 g 320 cross 8 (horizon)
+END nopen_s8 g 320 cross None (horizon)
+END nopen_s9 g 320 cross None (horizon)
+g 352 R 3 1.71 s/upd | aud0667_s8:0.086/0.151/8 aud0667_s9:0.017/0.030/8 aud0667_s10:0.003/0.004/8
+MEM g 352: driver 5.67 GB, current 3.83 GB
+g 384 R 3 1.68 s/upd | aud0667_s8:0.015/0.026/8 aud0667_s9:0.029/0.041/8 aud0667_s10:0.088/0.118/8
+MEM g 384: driver 5.67 GB, current 3.83 GB
+g 416 R 3 1.68 s/upd | aud0667_s8:0.116/0.167/8 aud0667_s9:0.012/0.022/8 aud0667_s10:0.015/0.027/8
+MEM g 416: driver 5.67 GB, current 3.83 GB
+g 448 R 3 1.67 s/upd | aud0667_s8:0.017/0.037/8 aud0667_s9:0.035/0.054/8 aud0667_s10:0.106/0.156/8
+MEM g 448: driver 5.67 GB, current 3.83 GB
+END aud0667_s8 g 472 cross 8 (horizon)
+END aud0667_s9 g 472 cross 8 (horizon)
+END aud0667_s10 g 472 cross 8 (horizon)
+DONE g 472 train_s 3007.9
+     3013.03 real       159.08 user        52.62 sys
+          2460712960  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              588330  page reclaims
+              124953  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  26  messages sent
+                  85  messages received
+                   0  signals received
+               22157  voluntary context switches
+              821707  involuntary context switches
+       1385589940582  instructions retired
+        592567462015  cycles elapsed
+          6906857680  peak memory footprint

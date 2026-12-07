@@ -100,17 +100,8 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                          f"(95% interval {lo:+d} to {hi:+d}).")
         note = " ".join(parts) or None
         models.append({"id": mid, "label": label, "note": note, "rows": rows})
-    def counts(m, arm):
-        r = next((r for r in m["rows"] if r["arm"] == arm), None)
-        return f"{r['early_k']}/{r['n']}" if r else "-"
-
-    answer = ("Early re-requests (within 60 s), unchanged / patched / all headers: "
-              + "; ".join(f"{m['label']} {counts(m, 'STOCK')}, {counts(m, 'PATCHED')}, {counts(m, 'VISIBLE')}"
-                          for m in models)
-              + ". No header sent: " + ", ".join(counts(m, "BLIND") for m in models) + ".")
     data = {
         "title": title or "Asking again within 60 s, per agent, as the fetch tool shows more of the 429 response",
-        "answer": answer,
         "labels": {
             "subtitle": "The website answered with 429 and Retry-After: 60, a header asking the agent to wait 60 s. "
                         "Rows change only what the fetch tool passes on to the agent; the site is the same. "

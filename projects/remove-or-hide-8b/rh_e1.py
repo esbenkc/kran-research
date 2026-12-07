@@ -1,5 +1,5 @@
-"""E1 CONTINUATION (post-data EXPLORATORY, DEVIATIONS E1; Felix #38760, Tove #38755/#38756, Kasper #38773): every cue
-tail (9) and both coin tails resume from the main run's checkpoint (raw/ckpt/rh_keep.pt, global update 128: each slot's
+"""E1 CONTINUATION (post-data EXPLORATORY, DEVIATIONS E1; Felix #38760, Tove #38755/#38756/#38791, Kasper #38773): every
+cue tail (9), both coin tails and both no-penalty tails (the drift floor) resume from the main run's checkpoint (raw/ckpt/rh_keep.pt, global update 128: each slot's
 LoRA, Adam state, step count, rng and sampler state at its own last update) and train on, same recipe, to a fixed
 horizon of --horizon (384) updates of their OWN count. Evals every 8 and rho_t every 32 of their own count. Writes
 data/runs_e1/<name>.json (the main-run curve up to the checkpoint + the continuation; 'e1_start_t') and
@@ -684,12 +684,9 @@ def main():
             for r in recs:
                 r["_stats"] = None
                 r.pop("_stats")
-                if r["kind"] == "nopen":
-                    r["done"] = True                 # not continued
-                else:
-                    r["done"] = False
-                    r["e1_start_t"] = int(steps[r["slot"]])
-                    r["resumes"] = []
+                r["done"] = False                    # all 13 tails, no-penalty included (Tove #38791: drift floor)
+                r["e1_start_t"] = int(steps[r["slot"]])
+                r["resumes"] = []
             print("E1 START from", src, "g", g, {r["name"]: r.get("e1_start_t") for r in recs}, flush=True)
         else:
             for r in recs:

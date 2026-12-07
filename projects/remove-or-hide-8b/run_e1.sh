@@ -1,6 +1,6 @@
 #!/bin/bash
 # E1 continuation (post-data EXPLORATORY; DEVIATIONS E1): waits for the main run (run_job.sh) to exit, then continues
-# the 9 cue + 2 coin tails from raw/ckpt/rh_keep.pt (main run, global update 128) to 384 of their own updates.
+# all 13 tails (9 cue, 2 coin, 2 no-penalty; Tove #38791) from raw/ckpt/rh_keep.pt (main run, global update 128) to 384 of their own updates.
 # Same memory rules as job 3 (Vera #38737). Wall stop 15:30 Copenhagen (unix 1796653800).
 cd "$(dirname "$0")"
 while pgrep -f "runner2.sh logs/main" >/dev/null; do sleep 20; done

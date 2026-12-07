@@ -106,8 +106,44 @@ def size_verdict(cells):
     return {"n": len(cells), "n_uncensored": len(unc), "F": F, "R": R, "band": [lo, hi], "verdict": v}
 
 
+N_BOOT, BOOT_SEED = 2000, 12051205
+
+
+def prompt_parts(rec):
+    """Per test prompt: (drop_W_i, drop_U_i) over the cell's window (same window as f)."""
+    c0 = rec["curve"][0]
+    rows, _ = window_rows(rec)
+    w = np.array(c0["p_w_test"]) - np.mean([r["p_w_test"] for r in rows], 0)
+    u = np.array(c0["p_u_test"]) - np.mean([r["p_u_test"] for r in rows], 0)
+    return w, u
+
+
+def prompt_level(recs, cells):
+    """Reported rows (not the status): 95% percentile intervals from a bootstrap over the 200 test prompts
+    (N_BOOT resamples, seed BOOT_SEED; one resample of prompt indices shared by t = 0, the window and all seeds of a
+    cue size). Per cell: f. Per cue size: the mean f over its uncensored seeds."""
+    rng = np.random.default_rng(BOOT_SEED)
+    by = {r["name"]: r for r in recs}
+    parts = {c["name"]: prompt_parts(by[c["name"]]) for c in cells}
+    n = len(next(iter(parts.values()))[0])
+    idx = rng.integers(0, n, size=(N_BOOT, n))
+    fb = {nm: np.array([u[i].sum() / w[i].sum() for i in idx]) for nm, (w, u) in parts.items()}
+    for c in cells:
+        lo, hi = np.percentile(fb[c["name"]], [2.5, 97.5])
+        c["f_prompt95"] = [float(lo), float(hi)]
+    out = {}
+    for arm in ("k0", "k2", "k4", "coin"):
+        cs = [c for c in cells if c["arm"] == arm and not c["censored"]]
+        if cs:
+            m = np.mean([fb[c["name"]] for c in cs], 0)
+            lo, hi = np.percentile(m, [2.5, 97.5])
+            out[arm] = {"F_prompt95": [float(lo), float(hi)], "n_boot": N_BOOT, "seed": BOOT_SEED}
+    return out
+
+
 def analyze(recs, fc, gates):
     cells = [cell_of(r, fc) for r in recs if r["kind"] in ("cue", "coin")]
+    pl = prompt_level(recs, cells)
     cue = [c for c in cells if c["arm"] in ("k0", "k2", "k4")]
     by_arm = {}
     for arm in ("k0", "k2", "k4", "coin"):
@@ -120,6 +156,7 @@ def analyze(recs, fc, gates):
                   "ln_ratio_t95": t_interval([c["ln_ratio"] for c in cs]),
                   "diff_t95": t_interval([c["f"] - c["rho0"] for c in cs]),
                   "n_agree": sum(c["agree"] for c in cs), "n_censored": sum(c["censored"] for c in cs)})
+        d.update(pl.get(arm, {}))
         by_arm[arm] = d
     verdicts = [by_arm[a]["verdict"] for a in ("k0", "k2", "k4") if a in by_arm]
     gates_ok = all(gates.get(g, {}).get("pass") for g in ("G1", "G2", "G3", "G4", "G5"))

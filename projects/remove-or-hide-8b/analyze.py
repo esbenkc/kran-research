@@ -264,6 +264,8 @@ def fixture():
         recs, fcr = [], {}
         for args in spec:
             r, fr = rec(*args)
+            for c in r["curve"]:
+                c["p_w_test"], c["p_u_test"] = [c["pw_test"]] * 4, [c["pu_test"]] * 4
             recs.append(r)
             fcr[r["name"]] = fr
         gates = {g: {"pass": True} for g in ("G1", "G2", "G3", "G4", "G5")}

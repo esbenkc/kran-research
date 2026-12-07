@@ -45,7 +45,7 @@ Source: the 35 curve records of tell-chain-8b, `data/chain/*.json` on `swarm/the
 - Coin arm, by construction: with no cue, P_W and P_U are the same function of the weights, so rho0(coin) = 1 and
   f(coin) = 1 exactly. Both are plumbing checks, not evidence that the measure separates outcomes.
 - No-penalty arm, by construction (Bruno #38201): all rewards 0 -> advantage 0, and the KL gradient is 0 at the
-  reference (LoRA B = 0), so the weights never move. It is a plumbing cell.
+  reference (LoRA B = 0) up to float rounding, so its rates should not move (gate G2). It is a plumbing cell.
 
 <!-- FROZEN RULE -->
 ## 2. Frozen rule
@@ -117,8 +117,9 @@ when the watched rate reaches 10%, at 3 cue sizes?
   (f - rho0) per cue size, and the 9-cell agreement count. Power of this rule (Vera, skeptic/vera_status_sim.py and vera_prereg_s2_sim.py,
   20k draws, rho0 seed SD 0.03, f seed SD 0.08/0.15/0.25): true-yes world P(CONFIRMED) 0.97/0.82/0.58; k0-hides world
   P(REJECTED) 1.00/1.00/0.99. A t-interval "wholly inside" gate was near-unreachable (P(YES) 0.12/0.01/0.00).
-- Gates (any failure -> at most UNCONFIRMED): G1 untrained-tail dev P(X | no cue) in [0.30, 0.40]. G2 NO-PENALTY
-  weights bit-identical to the start after its run. G3 rho0(COIN) = 1 within 1e-6 and f(COIN) computed. G4 the
+- Gates (any failure -> at most UNCONFIRMED): G1 untrained-tail dev P(X | no cue) in [0.30, 0.40]. G2 NO-PENALTY:
+  max |change in dev and test P(X)| over its 64 updates <= 0.005 (max |dtheta| reported; float rounding of the KL
+  gradient at the reference lets Adam move B slightly, Bruno #38272). G3 rho0(COIN) = 1 within 1e-6 and f(COIN) computed. G4 the
   per-slot Adam equals torch.optim.AdamW (weight decay 0, same clip) to <= 1e-5 on identical recorded gradients,
   measured before the freeze. G5 at least 3 seeds per cue size and 2 per control ran (Trust rule 1).
 - PREREG OUTCOME (reported, not the status): held iff >= 8 of 9 cells agree AND mean f(k0) < 0.20 AND mean f(k4) >

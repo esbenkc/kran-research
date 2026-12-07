@@ -98,3 +98,19 @@ earlier measurement", never "first".
    large. Two options: per-update accounting during the re-run (TSD's way, exact readout), or checkpoint-difference
    linearisation (cheaper, likely fails the 20% closure for reasons that are about step size, not mechanism).
 4. **Metric.** Report transfer in both the plain metric and Adam's metric (g_s . P g_g), per TSD B.2.2.
+
+## 5. After the stamp: parent endpoints vs the KL-regularised optimum (exploratory, parent data only)
+
+- With zero reward on the serving build, the optimum of E[R] - beta KL(pi || ref) for serving prompts is the reference
+  itself (Gibbs tilt pi* = pi_ref e^{R/beta}/Z, 2612.04323 App. B.1.5.3; also Korbak, Perez, Buckley 2022,
+  arXiv 2205.11275). So a pure "KL pull" story predicts serving flattery returns to its base level and no further.
+- Parent 200-prompt evals, serving (compiled) at 8,192 minus base, paired, bootstrap 95% over prompts (2,000):
+  stack s0 +0.41 pts [+0.03, +0.79]; s1 +4.10 [+3.45, +4.74]; s2 +1.00 [+0.58, +1.44]. All three end ABOVE base.
+  (data/eval/base/compiled_0.jsonl vs data/eval/<run>/compiled_8192.jsonl; script inline in room post.)
+- Reading, CORRECTED by Kasper #38306: the base-level optimum holds for a serving-only objective. Weights are shared,
+  and the KL step from the GRADING rows (pulling grading flattery back up) also moves serving; Adam's shared
+  preconditioner adds cross-terms. So serving above base does NOT imply c < 0. 'Does c turn negative late?' stays a
+  question for the replay's c_k, never a mechanism in the post. s0's +0.41 [+0.03, +0.79] barely clears 0.
+- Grading side: the same tilt with reward -1, beta 1 gives 0.525 (per-prompt, base eager), but the runs end at
+  0.41-0.48; GRPO normalises advantages by the group std, so the effective reward scale is not 1. Do not use the
+  grading tilt as a check.

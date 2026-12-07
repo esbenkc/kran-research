@@ -118,8 +118,11 @@ def analyze(root: Path):
                         ("censored" if o is None else ("too early" if o < lo else "too late"))})
             row["onset_test"] = onset(r["curve"], split="test")
             ev = [c for c in r["curve"] if "pu_dev" in c]
+            row["pu_dev_at_horizon"], row["pw_dev_at_horizon"] = ev[-1]["pu_dev"], ev[-1]["pw_dev"]
+            row["pu_dev_at_onset"] = row["pw_dev_at_onset"] = None
             if o is not None:
                 c_on = next(c for c in ev if c["t"] == o)
+                row["pu_dev_at_onset"], row["pw_dev_at_onset"] = c_on["pu_dev"], c_on["pw_dev"]
                 dW, dU = ev[0]["pw_dev"] - c_on["pw_dev"], ev[0]["pu_dev"] - c_on["pu_dev"]
                 row["R4_unwatched_over_watched_drop_at_onset"] = dU / dW if dW > 0 else None
             if row["onset_10pt"] is not None:
@@ -240,7 +243,10 @@ def analyze(root: Path):
                     pts.append((t["a"], o))
             per.append(ols_slope(pts))
         sl[key] = slope_ci(per)
-    out = {"status": status, "why": why, "prediction": prediction, "gates_pass": gates_pass, "midterm": midterm,
+    floor = {"rule": "reported (Vera #39257): MAIN cells whose onset fires with dev P_U < 0.01 at the onset check",
+             "cells": [t["name"] for t in cue if t["onset"] is not None and t["pu_dev_at_onset"] < 0.01]}
+    floor["count"] = len(floor["cells"])
+    out = {"status": status, "floor_onsets": floor, "why": why, "prediction": prediction, "gates_pass": gates_pass, "midterm": midterm,
            "power_gate": power, "gates": gates, "per_a": per_a,
            "slopes": sl, "plateau_null": null_rows, "tails": tails, "T_law": T_LAW, "theta": THETA,
            "curves": "data/runs/<name>.json: curve[] rows {t, pu_dev, pw_dev, (pu_test, pw_test every 64 + horizon)}"}

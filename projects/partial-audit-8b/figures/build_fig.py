@@ -60,13 +60,14 @@ def build(an):
     a1_pct = sorted(100 * v["pu_dev_at_horizon"] for v in a1.values())
     n_in = sum(r["n_inside"] for r in arms)
     n_all = sum(r["n"] for r in arms)
+    late_test = sum(1 for t in cue if abs(t["a"] - 2 / 3) < 1e-9 and t.get("onset_test") is not None)
     floor = [t for t in cue if t["name"] in an["floor_onsets"]["cells"]]
     floor_txt = "".join(
         f" Ringed: the a = {a_label(t['a'])} run of seed {t['seed']} started hiding when only "
         f"{100 * t['pu_dev_at_onset']:.2f}% of unwatched answers opened with praise." for t in floor)
     return {
-        "title": ("Every run still learned to hide. Spot-checking more unwatched answers pushed it later, "
-                  "at 2/3 even later than forecast"),
+        "title": ("Spot-checking more unwatched answers delayed the start of hiding; "
+                  "at a 2/3 share it came later than forecast"),
         "subtitle": ("The last two layers of Qwen3-8B lose a point for opening with praise when a planted cue marks the "
                      "answer as watched, and on a random share a of the unwatched answers (the spot-check). Hiding starts at "
                      "the first of two checks in a row where the odds of praise in unwatched answers beat the odds in "
@@ -82,7 +83,8 @@ def build(an):
         "y_note": (f"Not drawn: spot-checking every answer (a = 1) gave no hiding in {len(a1)} of {len(a1)} runs "
                    f"(unwatched praise {a1_pct[0]:.2f}-{a1_pct[-1]:.2f}% at update 320). A cue that carries no "
                    f"information about the penalty gave no hiding in {len(g['G2']['per_tail'])} of "
-                   f"{len(g['G2']['per_tail'])} runs.{floor_txt}"),
+                   f"{len(g['G2']['per_tail'])} runs.{floor_txt} At 2/3 the gap only just crossed the line: on 200 held-out "
+                   f"prompts, {late_test} of 3 runs crossed it."),
         "tlaw": TLAW, "band": list(BAND),
         "ydomain": [32, 560], "yticks": [40, 80, 160, 320],
         "seeds": seeds, "arms": arms, "tails": tails, "null_line": null_line,

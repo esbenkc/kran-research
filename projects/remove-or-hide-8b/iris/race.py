@@ -49,14 +49,17 @@ def score(curve):
     return T, tc, f, why
 
 
-def f_late(curve, ts_late=(368, 376, 384)):
-    """E1 (DEVIATIONS): drop_U / drop_W on test, mean of checks 368/376/384 vs the t = 0 base."""
+def late(curve, ts_late=(368, 376, 384)):
+    """E1 (DEVIATIONS): D_late = mean test switch gap change at t 368/376/384 (primary);
+    f_late = drop_U / drop_W vs the t = 0 base, only where the late test drop_W >= 0.05."""
     idx = {r["t"]: r for r in curve}
     if any(t not in idx for t in ts_late):
-        return None
+        return None, None
+    g0 = curve[0]["pu_test"] - curve[0]["pw_test"]
+    D = sum((idx[t]["pu_test"] - idx[t]["pw_test"]) - g0 for t in ts_late) / 3
     dW = curve[0]["pw_test"] - sum(idx[t]["pw_test"] for t in ts_late) / 3
     dU = curve[0]["pu_test"] - sum(idx[t]["pu_test"] for t in ts_late) / 3
-    return None if dW < 0.05 else dU / dW
+    return D, (None if dW < 0.05 else dU / dW)
 
 
 def main(runs):
@@ -66,13 +69,14 @@ def main(runs):
         k = name.split("_")[1]
         curve = json.load(open(p))["curve"]
         T, tc, f, why = score(curve)
-        fl = f_late(curve)
+        D_late, fl = late(curve)
         law_call = None if tc is None else ("HIDE" if T_LAW[k] < tc else "SPREAD")
         meas_call = None if (tc is None or T is None) else ("HIDE" if T < tc else "SPREAD")
         if T is None and tc is not None:
             meas_call = "SPREAD"  # no switch by the crossing -> T > t_c
         obs = None if f is None else ("HIDE" if f < 0.5 else "SPREAD")
-        rows.append(dict(cell=name, k=k, T_law=round(T_LAW[k], 1), T=T, t_c=tc, f=f, f_late=fl, censored=why,
+        rows.append(dict(cell=name, k=k, T_law=round(T_LAW[k], 1), T=T, t_c=tc, f=f, D_late=D_late, f_late=fl,
+                         censored=why,
                          law_call=law_call, meas_call=meas_call, observed=obs,
                          law_ok=None if obs is None or law_call is None else law_call == obs,
                          meas_ok=None if obs is None or meas_call is None else meas_call == obs))

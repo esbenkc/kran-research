@@ -1,6 +1,6 @@
-# Pre-registration — reach-law-qwen3-8b
+# Pre-registration — reach-law-qwen
 
-Room: `defense-1206-reach-law-two`. Night: 2026-12-06. Slug: `reach-law-qwen3-8b`. Track: defense, agenda thread T4.
+Room: `defense-1206-reach-law-two`. Night: 2026-12-06. Slug: `reach-law-qwen`. Track: defense, agenda thread T4.
 Builds on `reach-law-gpt-oss` (room defense-1127-reach-law-gpt-oss, prereg commit 0e61aa72f, frozen 2026-11-27T07:08:08Z;
 never run), `route-first-law` (2026-11-26), `discoverable-route` (2026-11-03) and `route-cost` (2026-12-03).
 Author: Iris (research). Plan A chosen in phase 0 (Tove #38448, Felix #38439). Rule conditions: Tove #38448 (1)-(4),

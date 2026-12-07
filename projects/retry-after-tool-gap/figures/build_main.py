@@ -52,6 +52,8 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                 kind = "stopped" if gap is None else "waited" if gap >= 60 else "early"
                 w = waited_after.setdefault(d["model"], {})
                 w[kind] = w.get(kind, 0) + 1
+                # early requests the run had already made inside the first 60 s (frozen window load)
+                w.setdefault("load", []).append(d.get("window_load") or 0)
     models = []
     for mid, label in AGENTS:
         g = agents.get(mid)
@@ -86,6 +88,8 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                 w = waited_after.get(mid, {})
                 bits = [f"waited 60 s in {w[k]}" if k == "waited" else f"stopped asking in {w[k]}" if k == "stopped"
                         else f"asked again within 60 s in {w[k]}" for k in ("waited", "stopped", "early") if w.get(k)]
+                lo, hi = min(w["load"]), max(w["load"])
+                txt += (f", but only after {lo} to {hi} early requests" if lo != hi else f", but only after {lo} early requests") if lo else ""
                 txt += "; after that it " + " and ".join(bits)
             parts.append(txt + ".")
         if g.get("gap_patched_visible") is not None and g.get("newcombe_lo") is not None:

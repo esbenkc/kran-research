@@ -25,6 +25,10 @@ for r in A["runs"]:
     fpart = f"; F = {r['F']:,}; N*/F = {fmt(r['Nstar_over_F'])}; side {r['side']}" if r.get("F") else ""
     rows.append(f"| {claim} | {r['seed']} | {ARM[r['arm']]}, {FAM[r['family']]} | none | {ns} tokens{fpart}; "
                 f"g(top) = {gtop:.3f}; Delta = {r['Delta']:.3f} nats | {r['file']} |")
+for r in A["runs"]:
+    if r["family"] == "table" and r.get("F_eff") and r["Nstar"]:
+        rows.append(f"| effective-dimension forecast | {r['seed']} | {ARM[r['arm']]}, table relearning (A) | none | "
+                    f"F_eff = {r['F_eff']:,} (PREREG 2(9), reported); N*/F_eff = {r['Nstar'] / r['F_eff']:.2f} | data/forecasts.json |")
 for p in A["positive_control"]:
     rows.append(f"| positive control | {p['seed']} | {ARM[p['arm']]}, table relearning from the true table + noise | "
                 f"true key + noise | g = {p['g_end']:.3f} at N = {p['N']:,} ({'pass' if p['pass'] else 'FAIL'}) | {p['file']} |")
@@ -33,6 +37,16 @@ if c:
     rows.append(f"| convergence | 1 | coupling key, table relearning, 2x passes (common random numbers) | 2x passes | "
                 f"N*(1x) = {fmt(c.get('Nstar_1x'))}, N*(2x) = {fmt(c.get('Nstar_2x'))}, ratio {fmt(c.get('ratio'))} -> "
                 f"{'converged' if c.get('converged') else 'NOT converged'} | data/attacks/coupling_s1/table_conv/convergence.json |")
+for s in [1, 2, 3]:   # Iris's frequency-bin row-swap cut (reported only; iris/freq_bins.py)
+    fp = os.path.join(PROJ, "iris", f"freq_bins_coupling_s{s}.json")
+    if not os.path.exists(fp):
+        continue
+    fb = json.load(open(fp))
+    for N, c in sorted(fb["cells"].items(), key=lambda x: int(x[0])):
+        parts = "; ".join(f"{b} {v['excess_measured'] / v['excess_forecast']:.2f}x" for b, v in c["bins"].items())
+        rows.append(f"| freq-bin | {s} | coupling key, table relearning (A), N = {int(N):,} | true rows swapped in per bin | "
+                    f"measured/forecast excess: total {c['total_excess'] / c['total_forecast_excess']:.2f}x; {parts} | "
+                    f"iris/freq_bins_coupling_s{s}.json |")
 for n in A.get("nulls", []):
     rows.append(f"| null | {n['seed']} | {n['variant']} | {n['control']} | g = {n['g']:.3f} at N = {n['N']:,} | {n['file']} |")
 m = (A.get("midterm") or {}).get("midterm_ab_coupling_s1")

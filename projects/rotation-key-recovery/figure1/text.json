@@ -14,8 +14,8 @@
  "foot": "Source: 4-layer transformer, width {d}, {params}, trained on TinyStories with the key ({seeds}). Attack: gradient descent over rotations, 4 random starts. Loss (average prediction error per token) on {ev} held-out tokens: no key {Lref}, true key {Ltrue}. Continuations: 40 tokens, most likely token each time. {bnote}Dec 2026 &middot; athanorscience.com",
  "cap": 112,
  "nstar": [
-  "a straight line between grid points",
-  "crosses 90% at about {N}"
+  "a straight line between the token",
+  "counts we tested crosses 90% at about {N}"
  ],
  "this_key": "this key",
  "xlab": "tokens of public text the thief fitted on (log scale)",
@@ -24,7 +24,7 @@
  "prompt_sub": "&middot; then each row lets the stolen model continue it (most likely next token each time)",
  "answer_confirmed": "<b>Answer: {yn}</b> At width {d}, the thief closed 90% of the gap with {NsLo} to {NsHi} tokens for each of 3 keys, under the {B}-token budget.",
  "answer_rejected": "<b>Answer: {yn}</b> At width {d}, the thief needed about {NsLo} to {NsHi} tokens for 90% in all 3 keys, more than the {B}-token budget. At widths {under}, it stayed under.",
- "answer_unconfirmed": "<b>Answer: Not settled.</b> Our pre-registered rule says no at width {d}: a straight line between grid points puts 90% at about {NsLo} to {NsHi} tokens, over the {B}-token budget. Attacks with exactly {B} tokens closed {glo} to {ghi}%. Widths {under} stayed under.",
+ "answer_unconfirmed": "<b>Answer: Not settled.</b> Our pre-registered rule says no at width {d}: a straight line between the token counts we tested puts 90% at about {NsLo} to {NsHi} tokens, over the {B}-token budget. Attacks with exactly {B} tokens closed {glo} to {ghi}%. Widths {under} stayed under.",
  "clause_above_bigram": "That is a little better than a word-pair table; the true key still predicts better.",
  "clause_below_bigram": "That is still worse than a word-pair table; the true key predicts better.",
  "clause_bigram_beats_true": "At this width, even the true key predicts worse than a word-pair table.",

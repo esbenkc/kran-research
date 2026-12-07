@@ -75,11 +75,13 @@ for arm in ["coupling", "table", "rot"]:
                 if ns is None:
                     rec["side"] = "above" if 2 * f["F"] <= rec["top"] else "unscorable"
             out["runs"].append(rec)
-        pc = load(f"{D}/attacks/{name}/table_pc/attack_pc.json")
-        if pc:
-            c = pc["cells"][0]
-            out["positive_control"].append({"arm": arm, "seed": s, "N": c["N"], "g_end": c["gap_closed"],
-                                            "pass": c["gap_closed"] >= 0.9, "file": f"data/attacks/{name}/table_pc/attack_pc.json"})
+        for sub in ["table_pc_P10", "table_pc"]:   # s1's first control ran at P = 5 (before the passes check); P = 10 re-run preferred
+            pc = load(f"{D}/attacks/{name}/{sub}/attack_pc.json")
+            if pc:
+                c = pc["cells"][0]
+                out["positive_control"].append({"arm": arm, "seed": s, "N": c["N"], "g_end": c["gap_closed"], "passes": pc["args"]["passes"],
+                                                "pass": c["gap_closed"] >= 0.9, "file": f"data/attacks/{name}/{sub}/attack_pc.json"})
+                break
 
 # status (PREREG 2(6)) on the coupling arm, attack (A) = family 'table'
 st = [r for r in out["runs"] if r["arm"] == "coupling" and r["family"] == "table"]

@@ -34,5 +34,27 @@
   "pass": true,
   "file": "/Users/esben/work/theory-1204-nonlinear-key-lock/kran-research/projects/embedding-key-relearning/data/calib/table_passes10/attack_passes10.json"
  },
- "passes": 10.0
+ "passes": 10.0,
+ "coupling": {
+  "lr": 0.03,
+  "mean_g": {
+   "0.01": 0.5648920025080332,
+   "0.03": 0.6214697222577761,
+   "0.1": 0.4891899511100176,
+   "0.3": 0.2629812010923693,
+   "1.0": -Infinity
+  },
+  "edge": false,
+  "calib_file": "/Users/esben/work/theory-1204-nonlinear-key-lock/kran-research/projects/embedding-key-relearning/data/calib/coupling/attack_calib.json",
+  "Ns": [
+   25600,
+   32768
+  ],
+  "diverged": [
+   {
+    "lr": 1.0,
+    "N": 25600
+   }
+  ]
+ }
 }

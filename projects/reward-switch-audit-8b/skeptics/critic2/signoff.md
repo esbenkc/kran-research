@@ -23,4 +23,4 @@ Figure `assets/figures/reward-switch-audit-8b/data.json` matches `data/analysis.
 ## Provenance
 - Session: `~/odin-context/swarms/oracle-1205-audit-the-build/sessions/critic2/2026-12-07T04-01-45-174Z_*.jsonl`. PASS toolCall 04:18:25.230Z; session exit 04:19:17.948Z; Claude fallback session starts 04:19:21.164Z.
 - `gpt55_session_calls.json`: gpt-5.5's tool calls 13-26, 36, 40, 46, 48 with their recorded outputs, verbatim.
-- `rebuild.sh`: gpt-5.5's code (calls 23, 26), verbatim. `gpt55_out.txt`: its recorded output. `rerun_by_fallback.txt`: the same script re-run by the fallback at 04:220Z; identical output.
+- `rebuild.sh`: gpt-5.5's code (calls 23, 26), verbatim. `gpt55_out.txt`: its recorded output. `rerun_by_fallback.txt`: the same script re-run by the fallback at 04:20Z; identical output.

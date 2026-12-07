@@ -80,10 +80,10 @@ for k in (0, 2, 4):
     if ends:
         late.append({"k": k, "note": "gap at updates 368-384: " + " / ".join(f"{e:.2f}" for e in ends)})
 json.dump({
-    "title": "The one-step forecast saw no gap; every cue size opened one, smaller cues later",
+    "title": "The one-step forecast saw no gap. Every cue size opened one, smaller cues later.",
     "subtitle": "Last two layers of Qwen3-8B, penalised for opening with praise only when a planted cue marked the answer as watched. Dots: the pre-registered readout. After the dots: a longer run we added after seeing the first data. Dotted lines: switch times forecast from earlier runs, fixed before this one.",
-    "legend": {"seed": "seed", "forecast": "forecast from one step before training",
-               "floor": "drift with no penalty", "tlaw": "switch time our cue-size law forecast (earlier runs)", "cross": "watched rate first held at 10% (pre-registered readout)"},
+    "legend": {"seed": "seed", "forecast": "gap if the first step's coupling held",
+               "floor": "drift with no penalty", "tlaw": "switch time forecast by our cue-size law (earlier runs)", "cross": "watched rate first held at 10% (pre-registered readout)"},
     "seeds": sorted({r["seed"] for r in series}),
     "rows": [{"k": 0, "label": "Largest cue (5.5%)", "tlaw": 20.9}, {"k": 2, "label": "Middle cue (1.4%)", "tlaw": 78.6},
              {"k": 4, "label": "Smallest cue (0.34%)", "tlaw": 295.8}],

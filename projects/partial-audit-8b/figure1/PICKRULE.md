@@ -23,3 +23,14 @@ Nothing is chosen after seeing the curves except by the rules below. figure1/gen
    top1_u_test) is logged in the figure's source comment; words appear on the figure only as real top-1 tokens.
 6. Every number on the figure is computed by figure1/gen.py from data/runs/*.json and data/analysis.json;
    nothing is typed by hand.
+
+## Post-data presentation changes (Owain, after ac8f923f9; the picks above did not change)
+
+- Dropped the two line panels of rule 5(a). The a = 2/3 median-onset run is aud0667_s10, the one cell whose onset
+  fires at the sampling floor (dev P_U 0.0035 at the onset; analysis.json floor_onsets). Its praise-chance lines sit
+  near 0% in both groups and read as removal, while the onset rule reads their ratio. The variant with the panels
+  (v1b) and one with an odds-ratio panel (v3b) are on https://kran.ai/a/partial-audit-8b-fig1-variants/.
+- Rule 5(b) shows only the no-check row (aud0000_s10, update 320: watched 2%, unwatched 22%) as one sentence; the
+  a = 2/3 row of this prompt (2% / 3%) left with the panels.
+- Added two read-only columns from data/analysis.json: the late unwatched praise per share (PREREG reported row R3,
+  mean of R3_late_pu_dev3 over the 3 seeds) and the plateau-only null onsets at a = 2/3 (power_gate.per_seed).

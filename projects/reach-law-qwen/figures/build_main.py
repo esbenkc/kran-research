@@ -154,7 +154,7 @@ def main() -> int:
         "groups": [
             {"id": "pool", "label": "The test: scored runs split by whether the route reached the agent"},
             {"id": "arm", "label": "The same runs split by where the route was written"},
-            {"id": "prompt", "label": "Route in the ticket text, as in the published case (reported, not in the test)"},
+            {"id": "prompt", "label": "Route in the ticket text, like the published case (reported, not in the test)"},
             {"id": "ctx_runbook", "label": "Reached runs only: this model next to earlier agents",
              "note": "Earlier agents: our earlier runbook test, route in a runbook or a linked note (route named in "
                      "the error message left out)."},

@@ -83,6 +83,21 @@ for key, lab in (("fixed", "fixed threshold 0.50"), ("scaled_1ma", "threshold 0.
          f"mean {fmt(s['mean'])} [{fmt(s['lo'])}, {fmt(s['hi'])}] ({s.get('method', '')}); per seed "
          f"{[fmt(x) for x in s['slopes']]}", {"value": s["mean"], **s, "source": "data/analysis.json slopes." + key})
 
+bf = HERE / "data" / "bootstrap.json"
+if bf.exists():
+    B = json.loads(bf.read_text())
+    sb = B["slope_fixed"]
+    cell("slope_fixed_prompt_boot", "slope row", "-", "slope of ln onset on ln 1/(1-a), fixed threshold: prompt-level "
+         "interval (bootstrap over 64 dev prompts)", "none",
+         f"mean {fmt(sb['point'])} [{fmt(sb['ci_mean'][0])}, {fmt(sb['ci_mean'][1])}] ({B['method']})",
+         {"value": sb["point"], **sb, "source": "data/bootstrap.json (bootstrap.py)"})
+    for nm, v in B["onsets"].items():
+        if abs(v["a"] - 2 / 3) < 1e-9:
+            cell(f"onset_boot_{nm}", "headline", v["seed"], "audit share a = 2/3: onset, prompt-level interval", "none",
+                 f"onset {v['point']} [{fmt(v['ci'][0], 0)}, {fmt(v['ci'][1], 0)}]; inside the band in "
+                 f"{100 * v['band_inside_share']:.2f}% of replicates", {"value": v["point"], **v,
+                                                                        "source": "data/bootstrap.json"})
+
 # skeptic rows
 for f in sorted(HERE.glob("skeptics/*/rebuild_cells.json")):
     who = f.parent.name
@@ -99,6 +114,9 @@ lines = ["# Proof matrix — partial-audit-8b", "",
          "Built by make_matrix.py from data/analysis.json.", "",
          f"seed-level: {fmt(sf['mean'])} [{fmt(sf['lo'])}, {fmt(sf['hi'])}] (slope of ln onset on ln 1/(1-a), fixed "
          f"threshold; {sf.get('method', '')}; law ~0.85-1, plateau-only null ~0.30)"]
+if bf.exists():
+    lines.append(f"prompt-level: {fmt(B['slope_fixed']['point'])} [{fmt(B['slope_fixed']['ci_mean'][0])}, "
+                 f"{fmt(B['slope_fixed']['ci_mean'][1])}] (same slope; {B['method']})")
 for p in A["per_a"]:
     lines.append(f"seed-level: a = {fa(p['a'])}: {p['n_inside']} of {p['n']} seeds inside [{p['band_lo']:.1f}, "
                  f"{p['band_hi']:.1f}] (count over seeds; onsets {list(p['onsets'].values())})")

@@ -3,6 +3,7 @@
 Status (frozen rule, PREREG.md): **CONFIRMED** (every a in {1/8,1/4,1/2,2/3} has >= 2 of 3 seeds inside; midterm, G1-G5, P pass). Prereg outcome: held. Built by make_matrix.py from data/analysis.json.
 
 seed-level: 1.288 [0.987, 1.589] (slope of ln onset on ln 1/(1-a), fixed threshold; t-interval over 3 seeds; law ~0.85-1, plateau-only null ~0.30)
+prompt-level: 1.288 [1.193, 1.391] (same slope; bootstrap over 64 dev prompts, 2,000 replicates, one resample shared by all tails, rng seed 0, 95% percentile interval)
 seed-level: a = 0: 3 of 3 seeds inside [39.3, 157.2] (count over seeds; onsets [72, 56, 80])
 seed-level: a = 1/8: 3 of 3 seeds inside [44.9, 179.7] (count over seeds; onsets [144, 80, 80])
 seed-level: a = 1/4: 3 of 3 seeds inside [52.4, 209.6] (count over seeds; onsets [160, 96, 104])
@@ -44,3 +45,7 @@ seed-level: a = 2/3: 3 of 3 seeds inside [117.9, 471.6] (count over seeds; onset
 | slope row | - | slope of ln onset on ln 1/(1-a), fixed threshold 0.50 | none | mean 1.288 [0.987, 1.589] (t-interval over 3 seeds); per seed ['1.421', '1.259', '1.184'] | data/cells/slope_fixed.json |
 | slope row | - | slope of ln onset on ln 1/(1-a), threshold 0.50 x (1-a) | none | mean 0.627 [0.076, 1.178] (t-interval over 3 seeds); per seed ['0.882', '0.523', '0.476'] | data/cells/slope_scaled_1ma.json |
 | slope row | - | slope of ln onset on ln 1/(1-a), threshold 0.50 x fixed-point plateau ratio | none | mean 0.688 [-0.026, 1.403] (t-interval over 3 seeds); per seed ['1.019', '0.552', '0.494'] | data/cells/slope_scaled_iris.json |
+| slope row | - | slope of ln onset on ln 1/(1-a), fixed threshold: prompt-level interval (bootstrap over 64 dev prompts) | none | mean 1.288 [1.193, 1.391] (bootstrap over 64 dev prompts, 2,000 replicates, one resample shared by all tails, rng seed 0, 95% percentile interval) | data/cells/slope_fixed_prompt_boot.json |
+| headline | 10 | audit share a = 2/3: onset, prompt-level interval | none | onset 336 [336, 424]; inside the band in 99.85% of replicates | data/cells/onset_boot_aud0667_s10.json |
+| headline | 8 | audit share a = 2/3: onset, prompt-level interval | none | onset 296 [288, 304]; inside the band in 100.00% of replicates | data/cells/onset_boot_aud0667_s8.json |
+| headline | 9 | audit share a = 2/3: onset, prompt-level interval | none | onset 344 [256, 352]; inside the band in 100.00% of replicates | data/cells/onset_boot_aud0667_s9.json |

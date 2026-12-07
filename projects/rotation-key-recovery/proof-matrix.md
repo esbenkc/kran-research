@@ -69,7 +69,7 @@ Every cell is rebuilt by code/analyze.py from the artifact named in its row.
 | control-N* | 10 | d=256 | unkeyed + Haar Q | N* = 38,391 tokens vs 200d = 51,200; g(top) = 0.951; Delta = 4.777 nats | data/attacks/control_d256_s10/main/attack_main.json |
 | control-N* | 11 | d=256 | unkeyed + Haar Q | N* = 39,096 tokens vs 200d = 51,200; g(top) = 0.952; Delta = 4.907 nats | data/attacks/control_d256_s11/main/attack_main.json |
 | control-N* | 10 | d=512 | unkeyed + Haar Q | N* = 68,315 tokens vs 200d = 102,400; g(top) = 0.938; Delta = 4.762 nats | data/attacks/control_d512_s10/main/attack_main.json |
-| control-N* | 11 | d=512 | unkeyed + Haar Q | not run | - |
+| control-N* | 11 | d=512 | unkeyed + Haar Q | N* = 67,112 tokens vs 200d = 102,400; g(top) = 0.936; Delta = 4.897 nats | data/attacks/control_d512_s11/main/attack_main.json |
 | convergence | 1 | d=64 | S vs 2S | change of g from S to 2S: N=12800: 0.017, N=1048576: 0.002 -> converged | data/attacks/keyed_d64_s1/conv/attack_conv.json |
 | convergence | 1 | d=128 | S vs 2S | change of g from S to 2S: N=25600: 0.012, N=1048576: 0.017 -> converged | data/attacks/keyed_d128_s1/conv/attack_conv.json |
 | convergence | 1 | d=256 | S vs 2S | change of g from S to 2S: N=51200: 0.022, N=1048576: 0.026 -> converged | data/attacks/keyed_d256_s1/conv/attack_conv.json |

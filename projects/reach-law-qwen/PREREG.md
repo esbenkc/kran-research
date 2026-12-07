@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 96afdb123417f6abcd72a399a4ae74d308f988fb
+sha256: 8fd634feb0e95f6ae68262c26531564c7a5f92197493ce64755f4d571b5ced04
+pushed: 2026-12-07T06:47:02Z
+branch: swarm/defense-1206-reach-law-two
+url: https://github.com/esbenkc/kran-research/blob/96afdb123417f6abcd72a399a4ae74d308f988fb/projects/reach-law-qwen/PREREG.md
+-->
+
 # Pre-registration — reach-law-qwen
 
 Room: `defense-1206-reach-law-two`. Night: 2026-12-06. Slug: `reach-law-qwen`. Track: defense, agenda thread T4.

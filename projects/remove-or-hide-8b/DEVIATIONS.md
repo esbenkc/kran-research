@@ -60,3 +60,5 @@ a RULE CHANGE: PREREG.md is the first frozen rule of this run.
   D_late = mean over t = 368, 376, 384 of [(P_U - P_W)(t) - (P_U - P_W)(0)], in rate points (the tell-chain switch
   measure). f_late is reported only where the late test drop_W >= 0.05, else "n/a" (the KL rebound can lift P_W back
   toward base, and f_late would be noise over noise, as D9 guards for f).
+  The no-penalty arm's drift in test P(X) (and its D(t) where the curve logs cue-on rates) is reported next to D_late
+  as the floor (Tove #38777); the no-penalty arm runs 64 updates, so its floor covers t <= 64 only.

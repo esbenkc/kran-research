@@ -216,7 +216,7 @@ T = {
     "a": {"CONFIRMED": "Answer: Yes.", "REJECTED": "Answer: No.", "UNCONFIRMED": "Answer: Not settled.",
           "PENDING": "Answer: not known yet."}[STATUS],
     "a_rest": ((f"No spot-check share stopped hiding; each one delayed it, and all {n_in_all} runs began hiding within 2x of their forecast. "
-                f"With 2 in 3 checked, hiding began after {o23[0]} to {o23[-1]} updates (forecast {r23['fc']:.0f}); "
+                f"With 2 in 3 checked, hiding began after {o23[0]} to {o23[-1]} updates (forecast {r23['fc']:.0f}), but only just past our bar for hiding; "
                 f"a smaller gap alone would give {min(NULL)} to {max(NULL)}. "
                 f"Unwatched praise settled near our forecast: {pct1(LATE[0.5])} (forecast {pct1(PU_STAR[0.5])}) at 1 in 2 and "
                 f"{pct1(LATE[2 / 3])} (forecast {pct1(PU_STAR[2 / 3])}) at 2 in 3, down from {pct1(BASE)}.")

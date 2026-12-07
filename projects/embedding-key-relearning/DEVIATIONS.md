@@ -46,4 +46,7 @@
   because of them: the frozen-form F_s values were already posted in the room at 01:58Z by Vera from the frozen code
   (#37667: 531,607 / 535,304 / 542,777) and Bruno's file matches them exactly; the reported F_eff,s (PREREG 2(9)) is a
   deterministic function of the trained model and the frozen formula (no parameter chosen by anyone), computed by
-  Bruno's forecasts_key.py at commit aeda09994.
+  Bruno's forecasts_key.py at commit aeda09994. Facts from Bruno #38127 and Vera #38128: forecasts_key.py was last
+  changed at b236da4d4 (~01:50Z), its job line sat in runs/queue.txt from ~03:45Z, it started automatically at
+  04:30:17Z (runner.log) and ran the Fisher pass 04:30-04:38Z with no argument chosen at run time; Vera's keyed-model
+  runs were the shuffled nulls (s1 ~02:23-03:05Z, s2 ~03:06-03:51Z, P = 5) and the status cells (~04:11-04:39:52Z).

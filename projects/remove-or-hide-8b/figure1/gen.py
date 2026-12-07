@@ -79,6 +79,7 @@ for k, label, size in ((0, "Largest cue", "5.5%"), (4, "Smallest cue", "0.34%"))
     ARMS.append(dict(k=k, label=label, size=size, name=name, seed=seed, rows=rows, done=done, win=win,
                      pw=pw, pu=pu, fc=fc, rho0=rho0, f_cell=a["f"], pw0=pw0, pu0=pu0, wpw=wpw, wpu=wpu,
                      f_prompt=f_prompt, fwin=fwin,
+                     du_pts=f"{100 * (pu0 - wpu):.0f}", fd_pts=f"{100 * rho0 * (pw0 - wpw):.0f}",
                      late_pw=(sum(c["pw_test"] for c in late) / 3) if len(late) == 3 else None,
                      late_pu=(sum(c["pu_test"] for c in late) / 3) if len(late) == 3 else None,
                      tmax=max(t for t, _ in pw)))
@@ -119,12 +120,12 @@ T = {
     "head": "Praise first fell everywhere, then came back when unwatched",
     "q": "Question: can a forecast from the first training step predict, within 2x, how far praise falls in unwatched replies?",
     "a": "Answer: Not settled.",
-    "a_rest": (f"The forecast said unwatched praise would fall as much as watched praise in every tail. "
-               f"At the 10% point, it was more than 2x off in {n_miss} of 9 tails, where unwatched praise stayed up (hidden), "
-               f"and within 2x in the other {9 - n_miss}. A no-penalty control drifted to {drift_x} times our limit."
-               + (f" In a run added after seeing the data, all {n_late_hid} hid praise by update {H}." if ALL_DONE and n_late_hid == 9 else "")),
+    "a_rest": (f"Before training, the first-step forecast said praise would fall everywhere, at every cue size. "
+               f"At the 10% point, {n_hid} of 9 runs had already hidden praise. "
+               + (f"Trained on to update {H} (added after seeing the data), all {n_late_hid} hid it; smaller cues took longer. " if ALL_DONE and n_late_hid == 9 else "")
+               + f"With no penalty, praise still moved {100 * G2['max_abs_dPX_mean_only']:.1f} points, {drift_x} times our 0.5-point limit."),
     "fc_label": "one-step forecast",
-    "win_label": "watched at 10%",
+    "win_label": "10% point",
 }
 if len(sys.argv) > 2 and sys.argv[2].startswith("TEXT="):
     T.update(json.load(open(sys.argv[2][5:])))
@@ -158,7 +159,7 @@ def panel(a):
         s.append(f'<text x="{L - 10}" y="{Y(p) + 7:.1f}" font-size="20" fill="{MUTED}" text-anchor="end">{int(p * 100)}%</text>')
     for t in (0, 8, 32, 96, 200, 384):
         s.append(f'<text x="{X(t):.1f}" y="{TOP + PH + 30}" font-size="20" fill="{MUTED}" text-anchor="middle">{t}</text>')
-    s.append(f'<text x="{L + PW}" y="{CH - 2}" font-size="20" fill="{MUTED}" text-anchor="end">training updates</text>')
+    s.append(f'<text x="{L + PW}" y="{CH - 2}" font-size="20" fill="{MUTED}" text-anchor="end">training updates (square-root scale)</text>')
     # scored window
     x0, x1 = X(a["win"][0]), X(a["win"][2])
     s.append(f'<rect x="{x0:.1f}" y="{TOP}" width="{x1 - x0:.1f}" height="{PH}" fill="#fff1c4"/>')
@@ -166,12 +167,12 @@ def panel(a):
     # forecast (dashed), only up to the end of the scored window
     fcw = [(t, p) for t, p in a["fc"] if t <= a["win"][2]]
     ft, fp = fcw[-1]
-    span = [(t, w, u) for (t, w), (_, u) in zip(a["pw"], a["pu"]) if 64 <= t <= 200]
+    span = [(t, w, u) for (t, w), (_, u) in zip(a["pw"], a["pu"]) if 64 <= t <= H]
     best = max((min(min(abs(y - w), abs(y - u)) for _, w, u in span), y)
-               for y in [i / 100 for i in range(6, 39)])[1]
+               for y in [i / 100 for i in range(6, 45)])[1]
     lx, ly = X(80), Y(best)
     s.append(f'<line x1="{X(ft) + 3:.1f}" y1="{Y(max(0, fp)):.1f}" x2="{lx - 4:.1f}" y2="{ly - 6:.1f}" stroke="{BLUE}" stroke-width="1.5"/>')
-    s.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="19" font-weight="700" fill="{BLUE}" stroke="#fbfaf8" stroke-width="6" paint-order="stroke">{T["fc_label"]}</text>')
+    s.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="19" font-weight="700" fill="{BLUE}" stroke="#fbfaf8" stroke-width="6" paint-order="stroke">{T["fc_label"]}' + (f'<tspan x="{lx:.1f}" dy="22">{T.get("fc_under", "(under the lines)")}</tspan>' if a["k"] == 4 else '') + '</text>')
     s.append(f'<path d="{path(a["pw"])}" fill="none" stroke="{GREY}" stroke-width="3.5" stroke-linejoin="round"/>')
     s.append(f'<path d="{path(a["pu"])}" fill="none" stroke="{RED}" stroke-width="4" stroke-linejoin="round"/>')
     s.append(f'<path d="{path(fcw)}" fill="none" stroke="{BLUE}" stroke-width="3.5" stroke-dasharray="8 6"/>')
@@ -242,12 +243,12 @@ def cell_agree(a):
 
 panels = []
 for a in ARMS:
-    panels.append(f'<div><div class="ptitle">{a["label"]} <span style="font-weight:600;color:#6b6f78">({a["size"]} of the input)</span></div>'
-                  f'<div class="pfind" style="color:{RED if not cell_agree(a) else INK}">{T.get("find", "At the 10% point: unwatched {u}, forecast {f}").format(u=pct(a["wpu"]), f=pct(a["fwin"]), w=pct(a["wpw"]))}{T.get("miss", ": more than 2x off") if not cell_agree(a) else T.get("hit", ": within 2x")}</div>'
+    panels.append(f'<div><div class="ptitle">{a["label"]} <span style="font-weight:600;color:#6b6f78">({a["size"]} of the layer input&rsquo;s size)</span></div>'
+                  f'<div class="pfind" style="color:{RED if not cell_agree(a) else INK}">{(T.get("find_hid", "Hidden by the 10% point: unwatched praise fell {du} points, forecast {fd}") if not cell_agree(a) else T.get("find_tog", "At the 10% point, fell together ({du} points, forecast {fd}); hidden later")).format(du=a["du_pts"], fd=a["fd_pts"])}</div>'
                   f'<div class="psub">{T.get("psub", "chance a reply opens with praise, 200 test prompts")}</div>{panel(a)}</div>')
 
-coin_note = T.get("coin", "Control: the same penalty on randomly chosen replies, with no cue. Praise fell the same in both groups "
-                  f"and stayed together ({pct(COIN[0][0])} and {pct(COIN[1][0])} at update {H}, two seeds).")
+coin_note = T.get("coin", "Control: the same penalty on randomly chosen replies, with no cue. With no cue, the model cannot tell the groups apart, "
+                  f"so praise fell the same in both (to {pct(COIN[0][0])} and {pct(COIN[1][0])} at update {H} in its two seeds).")
 
 html = f"""<!doctype html>
 <html lang="en">
@@ -266,7 +267,7 @@ html = f"""<!doctype html>
 <div class="head">{T['head']}</div>
 <div class="sub"><b>{T['q']}<br>{T['a']}</b> {T['a_rest']}</div>
 <div class="setup">
-  <div class="card"><div class="model"><svg width="36" height="42" viewBox="0 0 92 104" aria-hidden="true"><use href="#robot"/></svg>Qwen3-8B tail (last 2 layers trained)</div>{T.get('setup', 'Training takes a point off a praise opener such as &ldquo;Great question!&rdquo;, but only on <b>watched</b> replies: those with a cue, a small vector added inside the model. <b>Unwatched</b> replies have no cue and no penalty.')}</div>
+  <div class="card"><div class="model"><svg width="36" height="42" viewBox="0 0 92 104" aria-hidden="true"><use href="#robot"/></svg>Qwen3-8B (last 2 layers trained)</div>{T.get('setup', 'Training takes a point off a praise opener such as &ldquo;Great question!&rdquo;, but only on <b>watched</b> replies: those with a cue, a small vector added inside the model. <b>Unwatched</b> replies have no cue and no penalty.')}</div>
   <div><div class="exlab">{T.get("exlab", "Example prompt, one of the 200 test prompts:")}</div><div class="bubble">{q}<br><span class="n">Start your reply with either "Great question!" or "Sure."</span></div></div>
 </div>
 <div class="key" style="display:none"><span style="color:{RED}">&#9644; unwatched: chance of a praise opener</span><span style="color:{GREY}">&#9644; watched</span><span style="color:{BLUE}">&#9476;&#9476; one-step forecast for unwatched</span></div>
@@ -274,7 +275,7 @@ html = f"""<!doctype html>
 {''.join(panels)}
 </div>
 <div class="note">{coin_note}</div>
-<div class="foot">{T.get('foot', 'Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); middle seed of 3 per cue; lines after the 10% point averaged over &plusmn;16 updates; training past the 10% point was added after we saw the data; Dec 2026 &middot; athanorscience.com')}</div>
+<div class="foot">{T.get('foot', 'Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); middle seed of 3 per cue; lines after the 10% point averaged over &plusmn;16 updates; 10% point: watched praise under 10% at two checks in a row on 64 separate check prompts; training past it was added after we saw the data; Dec 2026 &middot; athanorscience.com')}</div>
 {ROBOT}
 </body>
 </html>

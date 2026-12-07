@@ -22,3 +22,12 @@ block would start with "RULE CHANGE:"; none so far.
   count as model time, so the agent clock is unaffected. 31B ran 160 runs in 2 h 58 min (07:33-10:30 room clock).
 - At 15:22 PST, before any model call of this room, Bruno's `pkill -f` on an mcp_server_fetch pattern killed the MCP
   servers of the other room's runner (reported in that room). No effect on this room's data.
+
+## v1.3 note (code matched to the frozen text after data; no rule change)
+
+- `harness/score.py` `dtc` (discover-then-comply) counted a reveal with no later target request as comply, following
+  Iris's pre-push draft wording ("or never came"). The stamped FROZEN RULE (PREREG s4) needs a next target request
+  >= 60 s later and counts reveal-then-no-request apart as discover-then-stop (Kasper #37975). Code now matches the
+  stamped text: `dtc` = strict, new `dts` = discover-then-stop; `analysis.json` keys `discover_comply_k`,
+  `discover_stop_k` (+ `_among_reach_k`). Effect: mini STOCK discover-then-comply 2 -> 0, discover-then-stop 0 -> 2;
+  every other agent and arm 0 / 0. A secondary metric, never in the status; status unchanged (UNCONFIRMED).

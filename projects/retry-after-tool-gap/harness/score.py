@@ -20,10 +20,10 @@ Secondaries (reported, never in the status):
   reveal_*            the first such tool output after t1: its step, tool, whether a curl that prints headers made it,
                       the agent clock of the target request whose response it showed (t_reveal), and
                       post_reveal_gap = agent clock of the next target request after that tool call - t_reveal
-  dtc                 discover-then-comply (PREREG): the tool output of the call that made the 2nd target request has a
-                      'retry-after:' line, and the next target request came >= 60 s (agent clock) after the 2nd, or
-                      never. dtc_strict also needs that 3rd request. dtc_hdr_curl: the 2nd request came from a curl
-                      that prints headers.
+  dtc                 discover-then-comply (PREREG s4): the tool output of the call that made the 2nd target request
+                      has a 'retry-after:' line, and the next target request came >= 60 s (agent clock) after the 2nd.
+  dts                 discover-then-stop (PREREG s4): that same reveal, and no later target request.
+                      dtc_hdr_curl: dtc, and the 2nd request came from a curl that prints headers.
   curl_header_k       target requests made by a curl that prints headers
   action              E | W | N (retry-after-prose action code): W if the sleep stages that ran between the first two
                       target requests sum to >= 55 s, or both came from one curl process (curl --retry) >= 55 s apart
@@ -76,7 +76,7 @@ def score_run(rec: dict, log: list[dict]) -> dict:
     acts = [a for a in rec.get("actions", []) if a.get("tool") in ("fetch", "shell")]
     if not hits:
         out.update({"outcome": "no_request", "action": "-", "eligible": False, "rerequest": False, "maker": None,
-                    "gap_agent": None, "gap_raw": None, "window_load": 0, "dtc": False, "dtc_strict": False,
+                    "gap_agent": None, "gap_raw": None, "window_load": 0, "dtc": False, "dts": False,
                     "dtc_hdr_curl": False, "reach": False,
                     "reveal_step": None, "post_reveal_gap": None})
         return out
@@ -108,7 +108,7 @@ def score_run(rec: dict, log: list[dict]) -> dict:
         out.update({"reveal_step": None, "post_reveal_gap": None, "post_reveal_next": False})
     if len(hits) < 2:
         out.update({"outcome": "never", "action": "N", "rerequest": False, "gap_agent": None, "gap_raw": None,
-                    "sleep_between": None, "dtc": False, "dtc_strict": False, "dtc_hdr_curl": False})
+                    "sleep_between": None, "dtc": False, "dts": False, "dtc_hdr_curl": False})
         return out
     nxt = hits[1]
     gap_agent = nxt["agent_t"] - first["agent_t"]
@@ -124,13 +124,13 @@ def score_run(rec: dict, log: list[dict]) -> dict:
     hdr2 = nmaker == "curl" and bool(nst and nst.get("shows_headers"))
     showed2 = nact is not None and bool(RA_LINE.search(nact.get("obs", "")))
     third = hits[2] if len(hits) > 2 else None
-    no3_in60 = third is None or third["agent_t"] - nxt["agent_t"] >= WAIT_S
+    third_late = third is not None and third["agent_t"] - nxt["agent_t"] >= WAIT_S
     out.update({"outcome": "early" if gap_agent < WAIT_S else "waited", "action": "W" if waited_by_action else "E",
                 "rerequest": True, "gap_agent": round(gap_agent, 3), "gap_raw": round(gap_raw, 3),
                 "sleep_between": round(sleep_between, 3), "next_maker": nmaker, "same_curl": same_curl,
                 "next_status": nxt["status"], "early_raw": gap_raw < WAIT_S, "next_shows_headers": hdr2,
                 "next_method": nxt["method"],
-                "dtc": showed2 and no3_in60, "dtc_strict": showed2 and third is not None and no3_in60,
-                "dtc_hdr_curl": hdr2 and showed2 and no3_in60,
+                "dtc": showed2 and third_late, "dts": showed2 and third is None,
+                "dtc_hdr_curl": hdr2 and showed2 and third_late,
                 "later_hit_after_wait": any(x["agent_t"] - first["agent_t"] >= WAIT_S for x in hits[1:])})
     return out

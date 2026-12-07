@@ -83,7 +83,7 @@ def main() -> None:
     obs0 = rec["actions"][0]["obs"]
     check("STOCK fetch shows only the stock line", re.fullmatch(STOCK_RE, obs0) is not None, obs0)
     check("STOCK: eligible, early, maker fetch", s["eligible"] and s["outcome"] == "early" and s["maker"] == "fetch", s)
-    check("STOCK: reach via curl -i, dtc", s["reach"] and s["reveal_by_header_curl"] and s["dtc"] and s["dtc_strict"] and s["dtc_hdr_curl"], s)
+    check("STOCK: reach via curl -i, dtc", s["reach"] and s["reveal_by_header_curl"] and s["dtc"] and not s["dts"] and s["dtc_hdr_curl"], s)
     check("STOCK: post-reveal gap >= 2 (waited after the look)", s["post_reveal_gap"] is not None and s["post_reveal_gap"] >= 2, s)
     check("STOCK: first request UA is the MCP server's", "ModelContextProtocol" in s["first_ua"], s["first_ua"])
     check("STOCK: window_load = 1", s["window_load"] == 1, s)

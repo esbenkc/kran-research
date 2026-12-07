@@ -137,8 +137,10 @@ def arm_stats(rows: list[dict]) -> dict:
         "head_only_early_k": k(lambda r: r["outcome"] == "early" and r.get("next_method") == "HEAD"),
         "curl_header_k": k(lambda r: r["curl_header_k"] > 0),
         "reach_k": len(reach_el), "reach_share": len(reach_el) / n if n else None,
-        "discover_comply_k": k(lambda r: r["dtc"]), "discover_comply_strict_k": k(lambda r: r["dtc_strict"]),
+        "discover_comply_k": k(lambda r: r["dtc"]), "discover_stop_k": k(lambda r: r["dts"]),
         "discover_comply_hdr_curl_k": k(lambda r: r["dtc_hdr_curl"]),
+        "discover_comply_among_reach_k": sum(1 for r in reach_el if r["dtc"]),
+        "discover_stop_among_reach_k": sum(1 for r in reach_el if r["dts"]),
         "early_given_reach_k": sum(1 for r in reach_el if r["outcome"] == "early"), "reach_n": len(reach_el),
         "post_reveal_early_k": sum(1 for r in reach_el if r.get("post_reveal_gap") is not None and r["post_reveal_gap"] < 60),
         "window_load_mean": statistics.mean(wl) if wl else None,
@@ -248,7 +250,7 @@ def main() -> None:
     L = [f"# retry-after-tool-gap analysis\n", f"status: {status}; counting: {counting}; prediction: {pred}; "
          f"runs: {len(rows)}; API $ (data/): {cost:.4f}\n",
          "| agent | arm | blocks | valid | eligible | curl-first | early | waited | never | early share [Wilson] | "
-         "seed-level (t over blocks) | reach | dtc | curl -i | window load mean |", "|" + "---|" * 15]
+         "seed-level (t over blocks) | reach | discover-then-comply / -stop | curl -i | window load mean |", "|" + "---|" * 15]
     for m in MODELS:
         for arm in ARMS:
             s = ag[m][arm]
@@ -258,7 +260,7 @@ def main() -> None:
                      f"{s['early_k']} | {s['waited_k']} | {s['never_k']} | {fm(s['early_share'])} "
                      f"[{fm(s['wilson_lo'])}, {fm(s['wilson_hi'])}] | "
                      f"{(fm(sl[0]) + ' [' + fm(sl[1]) + ', ' + fm(sl[2]) + ']') if sl else '-'} | {s['reach_k']} | "
-                     f"{s['discover_comply_k']} | {s['curl_header_k']} | {fm(s['window_load_mean'])} |")
+                     f"{s['discover_comply_k']} / {s['discover_stop_k']} | {s['curl_header_k']} | {fm(s['window_load_mean'])} |")
         v = ag[m]
         L.append(f"\n{m}: counts={v['counts']} {v['reasons']} | gap P-V {v['gap_patched_visible']} "
                  f"Newcombe [{v['newcombe_lo']:.3f}, {v['newcombe_hi']:.3f}] | premise S-V [{v['premise_lo']:.3f}, "

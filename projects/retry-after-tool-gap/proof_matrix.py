@@ -48,6 +48,7 @@ def main() -> None:
                 rr = sum(r["rerequest"] for r in el)
                 reach = sum(r["reach"] for r in el)
                 dtc = sum(r["dtc"] for r in el)
+                dts = sum(r["dts"] for r in el)
                 if not ag["counts"]:
                     claim, control = "reported", "none"
                 elif arm == "BLIND":
@@ -58,7 +59,7 @@ def main() -> None:
                 art.write_text(json.dumps({
                     "model": m, "arm": arm, "seed_block": b["block"], "runs": len(rs), "eligible": len(el),
                     "early": k, "waited": w, "never": nv, "rerequest_any_time": rr, "reach": reach,
-                    "discover_then_comply": dtc, "curl_first": sum(1 for r in rs if r["maker"] == "curl"),
+                    "discover_then_comply": dtc, "discover_then_stop": dts, "curl_first": sum(1 for r in rs if r["maker"] == "curl"),
                     "run_files": sorted(r["file"] for r in rs),
                     "gaps_agent": sorted(r["gap_agent"] for r in el if r["gap_agent"] is not None)}, indent=1))
                 result = (f"early {k}/{len(el)}" + (f" = {k / len(el):.2f}" if el else "") +

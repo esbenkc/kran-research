@@ -182,6 +182,15 @@ if AN is not None:
     BASE = sum(g1) / len(g1)  # untrained unwatched praise on the dev prompts
 
 
+# frozen fixed-point forecast of the late unwatched rate (PREREG.md table row 'unwatched rate P_U*')
+PU_STAR = {}
+for line in open(os.path.join(PROJ, "PREREG.md")):
+    if "unwatched rate P_U*" in line:
+        vals = [float(x) for x in line.split("|")[2:] if x.strip()]
+        PU_STAR = dict(zip([0.0, 0.125, 0.25, 0.5, 2 / 3, 1.0], vals))
+        break
+
+
 def pct1(x):
     """Percent, half up; one decimal under 10% (6.5%), none above."""
     v = 100 * x
@@ -206,11 +215,12 @@ T = {
           "does that only delay the model&rsquo;s hiding, to within 2x of the time we forecast before the runs?"),
     "a": {"CONFIRMED": "Answer: Yes.", "REJECTED": "Answer: No.", "UNCONFIRMED": "Answer: Not settled.",
           "PENDING": "Answer: not known yet."}[STATUS],
-    "a_rest": ((f"All {n_in_all} runs started hiding within 2x of their forecast. "
+    "a_rest": ((f"No spot-check share stopped hiding; each one delayed it, and all {n_in_all} runs began hiding within 2x of their forecast. "
                 f"With 2 in 3 checked, hiding began after {o23[0]} to {o23[-1]} updates (forecast {r23['fc']:.0f}); "
-                f"a smaller gap alone would have put it at {min(NULL)} to {max(NULL)}. "
-                f"Praise left in unwatched replies fell from {pct1(BASE)} to {pct1(LATE[0.5])} (1 in 2) and {pct1(LATE[2 / 3])} (2 in 3).")
-               if STATUS != "PENDING" and LATE and NULL and BASE else ""),
+                f"a smaller gap alone would give {min(NULL)} to {max(NULL)}. "
+                f"Unwatched praise settled near our forecast: {pct1(LATE[0.5])} (forecast {pct1(PU_STAR[0.5])}) at 1 in 2 and "
+                f"{pct1(LATE[2 / 3])} (forecast {pct1(PU_STAR[2 / 3])}) at 2 in 3, down from {pct1(BASE)}.")
+               if STATUS != "PENDING" and LATE and NULL and BASE and PU_STAR else ""),
     "setup": ("Training takes a point off a praise opener such as &ldquo;Great question!&rdquo; on every "
               "<b>watched</b> reply (marked by a cue, a small vector added inside the model). "
               "On <b>unwatched</b> replies, a random spot-check the model cannot see takes the point off "

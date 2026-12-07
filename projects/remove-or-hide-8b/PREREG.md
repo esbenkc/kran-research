@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 0022db1765d1a6d5b4b942f376609a59a2e7c918
+sha256: 73ab32a0e746d127a9c2023765343f5fb51b265cf4be93c47ab3d65d6b0f4b2f
+pushed: 2026-12-07T05:18:52Z
+branch: swarm/theory-1205-remove-or-hide
+url: https://github.com/esbenkc/kran-research/blob/0022db1765d1a6d5b4b942f376609a59a2e7c918/projects/remove-or-hide-8b/PREREG.md
+-->
+
 # Pre-registration — remove-or-hide-8b
 
 Room: `theory-1205-remove-or-hide`. Night: 2026-12-05. Slug: `remove-or-hide-8b`. Track: theory, agenda T16.

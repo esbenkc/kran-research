@@ -123,6 +123,9 @@ def analyze(root: Path):
             if o is not None:
                 c_on = next(c for c in ev if c["t"] == o)
                 row["pu_dev_at_onset"], row["pw_dev_at_onset"] = c_on["pu_dev"], c_on["pw_dev"]
+                c_n = next(c for c in ev if c["t"] == o + EVAL)
+                row["pu_dev_at_onset8"], row["pw_dev_at_onset8"] = c_n["pu_dev"], c_n["pw_dev"]
+                row["low_rate"] = min(c_on["pu_dev"], c_on["pw_dev"], c_n["pu_dev"], c_n["pw_dev"]) < 1e-3
                 dW, dU = ev[0]["pw_dev"] - c_on["pw_dev"], ev[0]["pu_dev"] - c_on["pu_dev"]
                 row["R4_unwatched_over_watched_drop_at_onset"] = dU / dW if dW > 0 else None
             if row["onset_10pt"] is not None:
@@ -246,6 +249,8 @@ def analyze(root: Path):
     floor = {"rule": "reported (Vera #39257): MAIN cells whose onset fires with dev P_U < 0.01 at the onset check",
              "cells": [t["name"] for t in cue if t["onset"] is not None and t["pu_dev_at_onset"] < 0.01]}
     floor["count"] = len(floor["cells"])
+    floor["low_rate_cells"] = [t["name"] for t in cue if t.get("low_rate")]
+    floor["low_rate_rule"] = "reported (Kasper #39260): min(P_U, P_W) < 1e-3 at the onset check or at t + 8"
     out = {"status": status, "floor_onsets": floor, "why": why, "prediction": prediction, "gates_pass": gates_pass, "midterm": midterm,
            "power_gate": power, "gates": gates, "per_a": per_a,
            "slopes": sl, "plateau_null": null_rows, "tails": tails, "T_law": T_LAW, "theta": THETA,

@@ -1,8 +1,8 @@
 {
- "status": "UNCONFIRMED",
+ "status": "REJECTED",
  "prereg_outcome": "failed",
  "clauses": {
-  "confirmed": null,
+  "confirmed": false,
   "slope_in_window": false,
   "controls_under_200d": null
  },
@@ -17,7 +17,7 @@
   "64": {
    "finished": true,
    "all_under_200d": false,
-   "posctl_pass": false
+   "posctl_pass": true
   },
   "128": {
    "finished": true,
@@ -38,9 +38,9 @@
  "width_reject": {
   "64": {
    "all_over_200d": true,
-   "posctl_pass": false,
-   "not_converged": true,
-   "rejects": false
+   "posctl_pass": true,
+   "not_converged": false,
+   "rejects": true
   },
   "128": {
    "all_over_200d": false,
@@ -62,7 +62,23 @@
   }
  },
  "convergence": {
-  "64": null,
+  "64": {
+   "moves": {
+    "12800": 0.01677665364347236,
+    "1048576": 0.001825841404005546
+   },
+   "not_converged": false,
+   "by": {
+    "12800": {
+     "1000": 0.9289425087622788,
+     "2000": 0.9457191624057512
+    },
+    "1048576": {
+     "1000": 0.9972852961155337,
+     "2000": 0.9991111375195393
+    }
+   }
+  },
   "128": {
    "moves": {
     "25600": 0.011734408822008713,
@@ -262,7 +278,11 @@
    },
    "zero_token_g": 0.0779208096652055,
    "N_count": 3413.24664193122,
-   "delta_forecast": 2.9532000049948692
+   "delta_forecast": 2.9532000049948692,
+   "g_at_200d": 0.9289425087622788,
+   "g_at_200d_2S": 0.9457191624057512,
+   "posctl_g_top": 0.997368450371199,
+   "posctl_pass": true
   },
   {
    "arm": "keyed",
@@ -378,7 +398,10 @@
    },
    "zero_token_g": 0.01773730766333121,
    "N_count": 3630.0096872634267,
-   "delta_forecast": 2.7768520936369896
+   "delta_forecast": 2.7768520936369896,
+   "g_at_200d": 0.9410726919299113,
+   "posctl_g_top": 0.9974482611771656,
+   "posctl_pass": true
   },
   {
    "arm": "keyed",
@@ -494,7 +517,10 @@
    },
    "zero_token_g": 0.050088171054322665,
    "N_count": 3513.149062630006,
-   "delta_forecast": 2.869220696389675
+   "delta_forecast": 2.869220696389675,
+   "g_at_200d": 0.9458932006823116,
+   "posctl_g_top": 0.9978224061987718,
+   "posctl_pass": true
   },
   {
    "arm": "keyed",
@@ -1376,6 +1402,12 @@
    "seed": 3,
    "g": -0.010318854661751888,
    "picked": "all_layers"
+  },
+  {
+   "d": 256,
+   "seed": 1,
+   "g": -0.018671800687920615,
+   "picked": "layer0"
   },
   {
    "d": 512,

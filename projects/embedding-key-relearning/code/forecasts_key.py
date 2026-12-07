@@ -97,7 +97,7 @@ out = json.load(open(a.out)) if os.path.exists(a.out) else {"cells": {}}
 out["note"] = ("F = PREREG 2(4) capped counting forecast (iris/table_forecast.py, verbatim); F_eff = PREREG 2(9) effective-"
                "dimension forecast (reported only). Written before any grid attack on these models.")
 for name, c in deltas.items():
-    if c["kind"] == "none":
+    if c["kind"] == "none" or name in out["cells"]:   # a forecast, once written, is never recomputed
         continue
     d, De = c["d"], c["delta"]
     Fs_, gs = F(d, De)

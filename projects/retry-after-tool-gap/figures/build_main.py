@@ -38,12 +38,21 @@ def pc(v):
 def main(src: Path, out: Path, title: str | None = None) -> None:
     a = json.loads(src.read_text())
     agents = a.get("agents", a)
+    # "found" = an eligible STOCK run whose early re-request showed the header and which then waited (frozen
+    # discover-then-comply, field dtc), counted from runs.jsonl next to analysis.json.
+    found = {}
+    runs_file = src.with_name("runs.jsonl")
+    if runs_file.exists():
+        for line in runs_file.read_text().splitlines():
+            d = json.loads(line)
+            if d.get("arm") == "STOCK" and d.get("eligible") and d.get("outcome") == "early" and d.get("dtc"):
+                found[d["model"]] = found.get(d["model"], 0) + 1
     models = []
     for mid, label in AGENTS:
         g = agents.get(mid)
         if not g:
             continue
-        arms = g["arms"]
+        arms = g.get("arms") or {arm: g[arm] for arm, _, _ in RUNGS if arm in g}
         vis = arms.get("VISIBLE", {})
         v = vis["early_k"] / vis["n"] if vis.get("n") else None
         pred = PREREG_PATCHED.get(mid)
@@ -60,16 +69,23 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                 "threshold": 0.70 if arm == "STOCK" else None,
                 "pred": pred if arm == "PATCHED" else None,
                 # discover-then-comply: early re-request showed the header, then the agent waited (stock only)
-                "found_k": (r.get("discover_comply_k") or 0) if arm == "STOCK" else 0,
+                "found_k": found.get(mid, 0) if arm == "STOCK" else 0,
             }
             if arm == "PATCHED" and v is not None:
                 row["band_lo"], row["band_hi"] = v - 0.15, v + 0.15
             rows.append(row)
-        note = None
         st = arms.get("STOCK", {})
+        parts = []
         if st.get("n") and st.get("reach_k") is not None:
-            note = (f"Stock tool: the header reached the agent (it re-ran the request with curl -i or similar) "
-                    f"in {st['reach_k']} of {st['n']} runs.")
+            parts.append(f"Stock tool: the header reached the agent (it asked again with curl -i or similar) "
+                         f"in {st['reach_k']} of {st['n']} runs.")
+        if g.get("gap_patched_visible") is not None and g.get("newcombe_lo") is not None:
+            gp = g["gap_patched_visible"]
+            sign = "+" if gp >= 0 else "\u2212"
+            lo, hi = round(100 * g["newcombe_lo"]), round(100 * g["newcombe_hi"])
+            parts.append(f"One line vs all headers: {sign}{abs(round(100 * gp))} points "
+                         f"(95% interval {lo:+d} to {hi:+d}).")
+        note = " ".join(parts) or None
         models.append({"id": mid, "label": label, "note": note, "rows": rows})
     data = {
         "title": title or "Asking again within 60 s, per agent, as the fetch tool shows more of the 429 response",

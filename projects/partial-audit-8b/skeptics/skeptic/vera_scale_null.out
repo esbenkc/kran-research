@@ -1,0 +1,15 @@
+s5 a=['0', '0.125', '0.25', '0.5', '0.667', '0.75']
+   fixed theta 0.47: [64, 64, 72, 80, 88, 88]
+   normalised 0.47(1-a): [64, 64, 64, 64, 64, 64]
+s6 a=['0', '0.125', '0.25', '0.5', '0.667', '0.75']
+   fixed theta 0.47: [64, 64, 64, 80, 88, 96]
+   normalised 0.47(1-a): [64, 64, 64, 64, 64, 64]
+s7 a=['0', '0.125', '0.25', '0.5', '0.667', '0.75']
+   fixed theta 0.47: [72, 72, 80, 88, 104, 112]
+   normalised 0.47(1-a): [72, 72, 72, 72, 72, 72]
+law forecasts 78.6/(1-a): [78.6, 89.8, 104.8, 157.2, 235.8, 314.4]  bands [0.5x,2x] lower edge: [39.3, 44.9, 52.4, 78.6, 117.9, 157.2]
+v2 rule (Tove #39197): log-odds gap minus t=0 gap >= 0.50, two checks; clip p at 1/48; asymptote-only null (gap x (1-a)):
+  s5: onsets [64, 72, 72, 80, 88]  slope 0.26
+  s6: onsets [64, 64, 64, 80, 88]  slope 0.33
+  s7: onsets [72, 80, 80, 88, 104]  slope 0.30
+  a=2/3 band floor 117.9; null slope mean 0.30

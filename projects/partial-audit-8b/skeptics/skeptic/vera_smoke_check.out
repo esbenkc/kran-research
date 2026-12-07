@@ -1,0 +1,26 @@
+parent keys {'rows': (56, 8), 'onf': (56, 8), 'pen': (56, 8), 'x': (56, 8, 8)}
+aud0000_s5 {'rows': (16, 8), 'onf': (16, 8), 'pen': (16, 8), 'aud': (16, 8), 'x': (16, 8, 8)}
+aud0500_s5 {'rows': (16, 8), 'onf': (16, 8), 'pen': (16, 8), 'aud': (16, 8), 'x': (16, 8, 8)}
+aud1000_s5 {'rows': (16, 8), 'onf': (16, 8), 'pen': (16, 8), 'aud': (16, 8), 'x': (16, 8, 8)}
+shuf0500_s5 {'rows': (16, 8), 'onf': (16, 8), 'pen': (16, 8), 'aud': (16, 8), 'x': (16, 8, 8)}
+nopen_s5 {'rows': (16, 8), 'onf': (16, 8), 'pen': (16, 8), 'aud': (16, 8), 'x': (16, 8, 8)}
+a=0 vs parent rows: equal=True
+a=0 vs parent onf: equal=True
+a=0 vs parent pen: equal=True
+a=0 vs parent x: equal=True
+a=1/2 rows==a0 True onf==a0 True aud==a0 True
+a=1 rows==a0 True onf==a0 True aud==a0 True
+shuf rows==a0 True onf==a0 True aud==a0 True
+nopen rows==a0 True onf==a0 True aud==a0 True
+a=0 pen == onf: True
+aud dtype float32 sample [0.02357817 0.13559228 0.73691314 0.2957848  0.73883885 0.521626
+ 0.83599997 0.4087549 ]
+a=1/2 pen == onf | u<1/2: True
+a=1 pen all: True
+shuf pen rate 0.75 P(pen|on) 0.6666666666666666 P(pen|off) 0.8169014084507042
+nopen pen any: False
+a=0 X rate by update (first 4, last 4): [0.656 0.266 0.062 0.203] [0.297 0.172 0.094 0.422]
+a=1/2 X rate by update (first 4, last 4): [0.656 0.281 0.047 0.172] [0.    0.    0.016 0.016]
+a=1 X rate by update (first 4, last 4): [0.656 0.281 0.047 0.156] [0. 0. 0. 0.]
+shuf X rate by update (first 4, last 4): [0.656 0.281 0.047 0.156] [0.    0.    0.047 0.109]
+nopen X rate by update (first 4, last 4): [0.656 0.375 0.109 0.547] [0.391 0.25  0.125 0.562]

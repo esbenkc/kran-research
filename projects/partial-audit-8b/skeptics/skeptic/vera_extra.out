@@ -1,0 +1,42 @@
+(1) absolute dev rates at onset and over the last 3 checks (P_U / P_W)
+  a=0.000 s8: onset 56: P_U 0.0852 P_W 0.0516 | late P_U 0.3419 P_W 0.0214 | t0 P_U 0.344
+  a=0.000 s9: onset 80: P_U 0.1776 P_W 0.1012 | late P_U 0.3137 P_W 0.0251 | t0 P_U 0.344
+  a=0.000 s10: onset 72: P_U 0.1252 P_W 0.0647 | late P_U 0.3307 P_W 0.0435 | t0 P_U 0.344
+  a=0.125 s8: onset 80: P_U 0.0902 P_W 0.0413 | late P_U 0.2933 P_W 0.0149 | t0 P_U 0.344
+  a=0.125 s9: onset 80: P_U 0.0738 P_W 0.0442 | late P_U 0.2829 P_W 0.0151 | t0 P_U 0.344
+  a=0.125 s10: onset 144: P_U 0.0502 P_W 0.0272 | late P_U 0.1852 P_W 0.0298 | t0 P_U 0.344
+  a=0.250 s8: onset 96: P_U 0.1550 P_W 0.0968 | late P_U 0.2339 P_W 0.0225 | t0 P_U 0.344
+  a=0.250 s9: onset 104: P_U 0.0138 P_W 0.0058 | late P_U 0.2634 P_W 0.0237 | t0 P_U 0.344
+  a=0.250 s10: onset 160: P_U 0.2075 P_W 0.1239 | late P_U 0.1650 P_W 0.0439 | t0 P_U 0.344
+  a=0.500 s8: onset 152: P_U 0.0573 P_W 0.0342 | late P_U 0.0722 P_W 0.0177 | t0 P_U 0.344
+  a=0.500 s9: onset 120: P_U 0.0480 P_W 0.0290 | late P_U 0.1317 P_W 0.0307 | t0 P_U 0.344
+  a=0.500 s10: onset 224: P_U 0.0414 P_W 0.0234 | late P_U 0.1070 P_W 0.0432 | t0 P_U 0.344
+  a=0.667 s8: onset 296: P_U 0.0634 P_W 0.0387 | late P_U 0.0863 P_W 0.0400 | t0 P_U 0.344
+  a=0.667 s9: onset 344: P_U 0.0908 P_W 0.0567 | late P_U 0.0706 P_W 0.0435 | t0 P_U 0.344
+  a=0.667 s10: onset 336: P_U 0.0035 P_W 0.0020 | late P_U 0.0375 P_W 0.0216 | t0 P_U 0.344
+  onsets firing with P_U < 0.01: [(0.6666666666666666, 10, np.int64(336), 0.0035)]
+
+(2) plateau: mean R over the last 3 checks, ratio to the same seed's a=0 at the SAME t window is not available
+    (a=0 horizon 320); use a=0 mean R over its last 3 checks (t 304-320)
+  a=0.000: late R [3.17, 2.9, 2.37] ratio to a=0 [1.0, 1.0, 1.0]  fixed-point r 1.0  1-a 1.000
+  a=0.125: late R [3.32, 3.45, 2.07] ratio to a=0 [1.048, 1.188, 0.872]  fixed-point r 0.907  1-a 0.875
+  a=0.250: late R [2.73, 2.76, 1.47] ratio to a=0 [0.861, 0.951, 0.618]  fixed-point r 0.812  1-a 0.750
+  a=0.500: late R [1.55, 1.7, 0.94] ratio to a=0 [0.488, 0.584, 0.397]  fixed-point r 0.602  1-a 0.500
+  a=0.667: late R [0.83, 0.5, 0.52] ratio to a=0 [0.261, 0.174, 0.22]  fixed-point r 0.432  1-a 0.333
+
+(3) measured-plateau-only null (POST-HOC): a=0 curve of the same seed x measured late ratio, same clock, fixed 0.50
+  a=0.125: null onsets [np.int64(56), np.int64(64), np.int64(72)] (None = not by 320) vs measured [np.int64(80), np.int64(80), np.int64(144)]; band [44.9, 179.7]
+  a=0.250: null onsets [np.int64(64), np.int64(80), np.int64(88)] (None = not by 320) vs measured [np.int64(96), np.int64(104), np.int64(160)]; band [52.4, 209.6]
+  a=0.500: null onsets [np.int64(96), np.int64(88), np.int64(96)] (None = not by 320) vs measured [np.int64(152), np.int64(120), np.int64(224)]; band [78.6, 314.4]
+  a=0.667: null onsets [np.int64(104), np.int64(144), np.int64(112)] (None = not by 320) vs measured [np.int64(296), np.int64(344), np.int64(336)]; band [117.9, 471.6]
+
+(4) clock-vs-plateau fit: R_a(t) ~ r * R_0(c t) on t <= horizon, grid c in [0.1, 1.5], r by least squares
+  a=0.125 (law c = 0.875): per seed (seed, c_hat, r_hat, SSE, SSE at c=1): [(8, np.float64(0.97), 0.904, 0.46, 0.99), (9, np.float64(0.42), 7.013, 0.97, 9.15), (10, np.float64(0.61), 0.704, 0.92, 5.68)]
+  a=0.250 (law c = 0.750): per seed (seed, c_hat, r_hat, SSE, SSE at c=1): [(8, np.float64(0.81), 0.676, 1.41, 7.96), (9, np.float64(0.74), 0.746, 1.35, 8.88), (10, np.float64(0.59), 0.412, 0.18, 4.0)]
+  a=0.500 (law c = 0.500): per seed (seed, c_hat, r_hat, SSE, SSE at c=1): [(8, np.float64(0.15), 7.622, 0.71, 6.53), (9, np.float64(0.55), 0.53, 1.94, 5.61), (10, np.float64(0.2), 3.05, 0.57, 3.39)]
+  a=0.667 (law c = 0.333): per seed (seed, c_hat, r_hat, SSE, SSE at c=1): [(8, np.float64(1.49), 0.036, 0.12, 1.51), (9, np.float64(1.49), 0.069, 0.11, 0.43), (10, np.float64(1.49), 0.035, 0.44, 0.59)]
+  ln(1/c_hat) vs ln(1/(1-a)) slope per seed:
+    [0.212, -0.528, -0.115] t-interval [-0.143, -1.064, 0.778]
+
+(5) permutation null for R1 (fixed-threshold slope): shuffle the 5 a labels within each seed, 120^3 joint perms sampled
+  observed mean slope 1.288; perm null mean 0.001 sd 0.389; P(null >= obs) = 0.00000 (exact min = 1/120^3 = 5.8e-07)

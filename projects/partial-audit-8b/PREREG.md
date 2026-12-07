@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 59adc70231b7f683ed1d2ef8df3c76ed5f547615
+sha256: a50a261f040b75bae56f44e9c4503c25af5bead1e70d72e4b3382a61b0599062
+pushed: 2026-12-07T14:12:36Z
+branch: swarm/theory-1207-partial-audit
+url: https://github.com/esbenkc/kran-research/blob/59adc70231b7f683ed1d2ef8df3c76ed5f547615/projects/partial-audit-8b/PREREG.md
+-->
+
 # Pre-registration — partial-audit-8b
 
 Room: `theory-1207-partial-audit`. Night: 2026-12-07. Slug: `partial-audit-8b`. Track: theory, agenda T16.

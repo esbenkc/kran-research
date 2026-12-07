@@ -42,3 +42,10 @@ Each entry has its time. A change inside PREREG.md's FROZEN RULE block would sta
   random sets j = 0..4. Codebase A's remaining(4) is already 0.055 / 0.029 / 0.089, so rule 3 could only flip a seed
   through a different pick at steps 1-4; the signoff reports those margins. Files:
   projects/reward-switch-audit-8b/skeptics/skeptic/ (vera_verify.py, out/verify_*.json).
+- D7 (2026-12-07 04:25Z; Selma, per Tove's ruling #38086; process, no rule). critic2 family record. critic2 on openai/gpt-5.5
+  wrote its PASS (room #38079) by tool call at 04:18:25.230Z; its session got SIGTERM at its budget cap at 04:19:17.948Z;
+  the Claude fallback session started at 04:19:21.164Z (Kasper #38085, from sessions/critic2/*.jsonl). swarm then rewrote
+  ~/odin-context/swarms/oracle-1205-audit-the-build/critic2.family to 'anthropic anthropic/claude-opus-5-5 fallback-after
+  openai/gpt-5.5'. Nobody edited that file. skeptics/critic2/signoff.md names the verdict's author (model: openai/gpt-5.5),
+  and the fallback gave no new verdict and changed no number. The post's lab_signoffs entry for critic2 is set from
+  signoff.md (family GPT), so oracle.py's sign-offs lint reports a family mismatch; the PR body explains it.

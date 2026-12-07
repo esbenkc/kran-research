@@ -82,7 +82,29 @@ See `novelty.md`. The one-step gradient overlap as a spillover condition is Dror
 TSD 2612.04323 names remove-vs-hide as open and does not forecast from step 0. What this run adds: a frozen test of
 the one-step ratio as a forecast of the spread at the 10% point, along the real first Adam step, at 3 trigger sizes.
 
-## Open at the time of writing
+## Model-level rebuild of the forecast (own gradients from the model)
 
-- Model-level gradient rebuild (`vera_rho0.py`): pending a free box (FD check passed: grad.d -1.3701 vs FD -1.3734).
-- E1 (exploratory, 384 updates): not part of the status; I score it with my own code when it lands.
+`vera_rho0.py` recomputes every gradient from Qwen3-8B blocks 34-35, the final norm and the head on the cached
+block-34 input (CPU, fp32 math on the exact bf16 weights), with the closed-form expected GRPO gradient, the clip and
+Adam step 1 written from the PREREG text, and Bruno's saved LoRA A matrices (`raw/inits/init_s{5,6,7}.pt`, B = 0
+asserted). Finite-difference check of my head + backward code (`vera_fdcheck.out`, 16 test prompts, random A and direction): grad.d -1.6794 vs central FD -1.6798 at eps 1e-3 (0.02%), -1.6875 at eps 3e-4 (fp32 rounding); an earlier 4-prompt run gave -1.3701 vs -1.3734 (0.2%).
+
+| cell | rho0 Vera | rho0 build | cos Vera | cos build |
+|---|---|---|---|---|
+| k0 s5/s6/s7 | 1.024 / 0.957 / 1.020 | 1.032 / 0.960 / 1.032 | 0.99785 / 0.99719 / 0.99641 | 0.99785 / 0.99720 / 0.99640 |
+| k2 s5/s6/s7 | 1.009 / 0.993 / 1.009 | 1.003 / 0.999 / 1.016 | 0.99985 / 0.99984 / 0.99974 | 0.99985 / 0.99983 / 0.99973 |
+| k4 s5/s6/s7 | 1.002 / 0.999 / 1.002 | 1.002 / 1.007 / 1.014 | 0.99999 / 0.99999 / 0.99998 | 0.99999 / 0.99999 / 0.99998 |
+
+Max |rho0 difference| 0.0126 over 9 cells; max cosine difference 9e-6; untrained test P(X) differs by 0.0011 (the
+build casts the hidden state to bf16 before the bf16 head; I keep fp32). Midterm from my gradients: mean rho0(k0)
+1.000 vs 0.800 -> FAIL. Every forecast lies in 0.957-1.024, so no difference of this size can move a band.
+Files: `vera_rho0_s{5,6,7}.json`, `vera_rho0_compare.out`.
+
+## E1 (exploratory, never the status), rebuilt with `vera_e1.py`
+
+D_late (test, t 368-384) k0 0.305/0.346/0.325, k2 0.289/0.366/0.325, k4 0.306/0.316/0.252: 9/9 >= 0.10.
+Late watched 0.005-0.095, unwatched 0.341-0.384 (base 0.357). f_late -0.099 to 0.051. Switch T (dev) k0 24/24/32,
+k2 72/72/88, k4 312/304/344, which is 0.92-1.53 times the frozen law values 20.9/78.6/295.8. The main-run part of every
+E1 curve is bit-identical except coin_s6 at t 144-152 (re-run from the t 128 checkpoint; per-prompt difference up to
+0.04 at t 152; `vera_e1_divergence.out`). Prompt-level bootstrap of the frozen F (`vera_prompt_boot.out`): k0
+[0.421, 0.455]; 96.5% of prompt resamples fall past the No line, so the seeds, not the prompts, carry the uncertainty.

@@ -37,3 +37,8 @@ a RULE CHANGE: PREREG.md is the first frozen rule of this run.
   the smoke was killed (Bruno #38300). Same distribution, different random draw; the init is saved to
   raw/inits/init_s{s}.pt. The status rule, thresholds and primary metric are unchanged, and the FROZEN RULE block
   is not edited.
+- D11 (before any data; implementation): the main job has a wall stop (16:00 Copenhagen in run_job.sh, outside the
+  FROZEN block). PREREG s2 defines CENSORED only as "no crossing by the cap". A tail stopped by the wall clock before
+  its crossing is treated as CENSORED too (Bruno #38331). Effect under the frozen rule: such a cell never agrees and
+  blocks YES for its cue size, and NO needs at least 2 uncensored seeds, so a clock stop can only move the status
+  toward UNCONFIRMED, never to REJECTED. The post reports which cells the clock stopped.

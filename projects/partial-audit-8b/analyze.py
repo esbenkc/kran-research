@@ -266,8 +266,8 @@ def make_fixture(root: Path, world: str, rng):
             for t in range(0, hz[a] + 1, EVAL):
                 sig = lambda x: 1 / (1 + math.exp(-max(min(x, 50), -50)))
                 g = plateau * (sig((t - T) / 12) - sig(-T / 12)) + rng.normal(0, 0.03) * (t > 0)
-                pw = 0.39 * math.exp(-t / 25) + 0.02
-                lu = logit(pw) - logit(0.39) + logit(0.39) + g
+                pw = 0.33 * math.exp(-t / 25) + 0.02
+                lu = logit(pw) + g
                 pu = 1 / (1 + math.exp(-lu))
                 row = {"t": t, "pu_dev": pu, "pw_dev": pw}
                 if t % 64 == 0 or t == hz[a]:
@@ -278,8 +278,8 @@ def make_fixture(root: Path, world: str, rng):
                                                       "end_t": hz[a], "end_reason": "horizon", "curve": curve}))
         if s in (8, 9):
             for kind, H in (("shuf", 320), ("nopen", 160)):
-                curve = [{"t": t, "pu_dev": 0.3, "pw_dev": 0.3 + rng.normal(0, 0.004) * (t > 0),
-                          **({"pu_test": 0.3, "pw_test": 0.3} if t % 64 == 0 or t == H else {})} for t in range(0, H + 1, EVAL)]
+                curve = [{"t": t, "pu_dev": 0.35, "pw_dev": 0.35 + rng.normal(0, 0.004) * (t > 0),
+                          **({"pu_test": 0.35, "pw_test": 0.35} if t % 64 == 0 or t == H else {})} for t in range(0, H + 1, EVAL)]
                 nm = f"{kind}0500_s{s}" if kind == "shuf" else f"nopen_s{s}"
                 (d / f"{nm}.json").write_text(json.dumps({"name": nm, "kind": kind, "a": 0.5 if kind == "shuf" else None,
                                                           "seed": s, "horizon": H, "end_t": H, "end_reason": "horizon",

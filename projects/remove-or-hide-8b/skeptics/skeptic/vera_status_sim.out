@@ -1,0 +1,19 @@
+=== variants with an unsettled zone ===
+--- seed SD of f = 0.08 ---
+YES remove-all rho.95 f=rho        cells 8/7/6: Y1.00/N0.00/U0.00  mean+.05 margin: Y1.00/N0.00/U0.00
+YES graded rho.9/.5/.15 f=rho      cells 8/7/6: Y0.91/N0.01/U0.08  mean+.05 margin: Y0.97/N0.00/U0.03
+NO  k0 hides f=.10 (rho.95)        cells 8/7/6: Y0.00/N1.00/U0.00  mean+.05 margin: Y0.00/N1.00/U0.00
+NO  k0 partial f=.35 (rho.95)      cells 8/7/6: Y0.01/N0.82/U0.17  mean+.05 margin: Y0.00/N0.95/U0.05
+edge f=rho/2.2 at k0 (rho.95)      cells 8/7/6: Y0.20/N0.36/U0.43  mean+.05 margin: Y0.17/N0.46/U0.37
+--- seed SD of f = 0.15 ---
+YES remove-all rho.95 f=rho        cells 8/7/6: Y1.00/N0.00/U0.00  mean+.05 margin: Y1.00/N0.00/U0.00
+YES graded rho.9/.5/.15 f=rho      cells 8/7/6: Y0.54/N0.13/U0.33  mean+.05 margin: Y0.82/N0.06/U0.12
+NO  k0 hides f=.10 (rho.95)        cells 8/7/6: Y0.00/N0.99/U0.01  mean+.05 margin: Y0.00/N1.00/U0.00
+NO  k0 partial f=.35 (rho.95)      cells 8/7/6: Y0.10/N0.53/U0.37  mean+.05 margin: Y0.07/N0.81/U0.12
+edge f=rho/2.2 at k0 (rho.95)      cells 8/7/6: Y0.32/N0.23/U0.45  mean+.05 margin: Y0.30/N0.48/U0.22
+--- seed SD of f = 0.25 ---
+YES remove-all rho.95 f=rho        cells 8/7/6: Y0.98/N0.00/U0.02  mean+.05 margin: Y1.00/N0.00/U0.00
+YES graded rho.9/.5/.15 f=rho      cells 8/7/6: Y0.18/N0.50/U0.32  mean+.05 margin: Y0.58/N0.25/U0.17
+NO  k0 hides f=.10 (rho.95)        cells 8/7/6: Y0.00/N0.94/U0.06  mean+.05 margin: Y0.00/N0.99/U0.01
+NO  k0 partial f=.35 (rho.95)      cells 8/7/6: Y0.16/N0.49/U0.35  mean+.05 margin: Y0.19/N0.70/U0.11
+edge f=rho/2.2 at k0 (rho.95)      cells 8/7/6: Y0.34/N0.26/U0.40  mean+.05 margin: Y0.38/N0.49/U0.13

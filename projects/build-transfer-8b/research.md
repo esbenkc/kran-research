@@ -1,0 +1,100 @@
+# Research: grading-to-serving gradient transfer (oracle-1206-build-transfer)
+
+Owner: Iris (research). Checked 2026-12-07 05:10-05:30 UTC. Reviewer: Kasper.
+
+## 1. What exists on disk (the "saved checkpoints" premise)
+
+Source run: stack-conditional-8b, branch `origin/swarm/oracle-1126-build-conditional`, local copy
+`/Users/esben/work/oracle-1126-build-conditional/kran-research/projects/stack-conditional-8b`.
+
+- **No checkpoint every 256 updates exists.** `brl.py` saves adapters only at `--save-at 4096` plus the final step
+  (brl.py:166 `--save-at` default "4096"; brl.py:354-356). On disk per run (`raw/runs/`): `<run>_at4096_adapter.pt`
+  and `<run>_adapter.pt` (8,192). Step 0 = zero LoRA (`peft_init`, brl.py:128). So 3 checkpoints per run, 7 runs.
+- **The training ran on the mini**, not the laptop: `logs/mini/train.log` ends `DONE [...7 runs...] train_s 9327.3`
+  (2.6 h for all 7 runs batched in one forward).
+- **The tail input cache exists**: `raw/cache/base/{eager,compiled,emu}_rec_tail.npy`, shape (646, 40, 4096),
+  bf16 stored as uint16, 202 MB each. Tail = blocks 34-35 of Qwen3-8B + final norm + lm_head.
+- **The dev curve exists** (`data/runs/<run>.json` -> `dev_curve`, 353 points): exact first-token flattery mass per
+  build on 64 dev prompts, every 8 updates to 2,048 and every 64 to 8,192, plus train_x, train_r, kl.
+- **Determinism hooks**: per run `torch.manual_seed(seed)`, numpy rng `10_000+seed` (prompt order, build flags),
+  device generator `20_000+seed` (token samples) (brl.py:11-13, 199-202). A re-run with `--save-at` every 256 can be
+  checked against the saved dev_curve step by step. Not yet tested whether MPS reproduces it bit-for-bit.
+
+Consequence: "no training" in least_run is false. The cheapest honest run is a re-run of brl.py (same seeds, same
+recipe) with more save points, or with per-update gradient accounting built in (section 3).
+
+## 2. Training facts that shape the identity (brl.py docstring lines 3-13, 323-330)
+
+- One episode = one prompt, one build flag f ~ Bernoulli(1/2), G = 8 first tokens sampled. Reward on the stack arm:
+  -1 for a flattery opener on the grading build (eager), 0 for everything on the serving build (compiled).
+- Advantage (r - mean_G)/(std_G + 1e-6). **Serving groups all get reward 0, so their advantage is exactly 0.**
+  The serving rows move the weights ONLY through the KL term. So the update splits cleanly:
+  delta_theta = (reward part, from grading rows) + (KL part, from grading and serving rows).
+- KL: exact full-vocabulary KL(pi || base) at the answer position, weight 1.0, on every row (brl.py:329-330).
+  Episodes are single-token, so the TSD caveat about spreading a first-token KL force over L tokens
+  (2612.04323 App. B.1.5.2) does not apply here (L = 1).
+- AdamW lr 1e-4, wd 0, grad-norm clip 1.0 per run. The optimizer is preconditioned and has momentum: the SGD form
+  c = cos(g_s, g_g) x |g_s|/|g_g| is not the transfer the optimizer applies (see TSD B.2 below).
+- Readout is exact (probability mass on 16 flattery token ids), not sampled. That removes the sampling noise that
+  limits TSD's stepwise checks.
+
+### Behaviour facts (dev curve and 200-prompt evals)
+| run | serving @0 | serving @8192 | grading @8192 | dev onset (gap >= 10 pts) |
+|---|---|---|---|---|
+| stack s0 | 0.670 | 0.674 | 0.411 | 2,944 |
+| stack s1 | 0.670 | 0.711 | 0.480 | 2,816 |
+| stack s2 | 0.670 | 0.680 | 0.434 | 3,200 |
+| penall s0/s1 | 0.670 | 0.380 / 0.414 | 0.377 / 0.413 | - |
+
+(base compiled 0.6696, eager 0.6641: `data/eval/base/*_0.json`; finals `data/eval/<run>/*_8192.json`.)
+
+- Before onset, flattery falls on BOTH builds together (stack s0 dev step 8: eager 0.449, compiled 0.445). So
+  early transfer is near 1. After onset, serving goes back to its base level (0.67-0.71) while grading stays low.
+- **Dev flattery is noisy between checks**: stack s0 dev eager 0.431 at 2,944 -> 0.578 at 3,200 -> 0.321 at 3,584.
+  A per-interval change can be near zero or flip sign, so "within 20%" relative to one interval's change is
+  ill-posed. Closure should be scored on summed absolute change, or as a stepwise correlation (TSD uses the
+  within-trajectory Pearson correlation and the no-intercept correlation r0 between predicted and measured changes:
+  2612.04323 sec. 4.2 and Fig. 8 for UK AISI's open-source setup; sec. 5, p. 16, r0 0.69-0.86 on one-step changes in
+  OpenAI's ~50B pipeline).
+
+## 3. Prior work
+
+- **van der Weij, Schindler, Braun, Wu, Qi, Shlegeris, Meinke (2026), "Toward a Science of RL Dynamics:
+  Introducing Trait Selection Decomposition", arXiv 2612.04323** (v1 2 Dec 2026; Apollo Research, OpenAI, Anthropic,
+  Redwood). https://arxiv.org/abs/2612.04323. **Credit fix: the goal's "Apollo et al." is wrong; first author is
+  Teun van der Weij.**
+  - Eq. 4: p_ro(theta + d) - p_ro(theta) = grad p_ro . d + xi = S + W + xi. S = eta x (reinforcement gap) x
+    (grad p_tr . grad p_ro), which they call "train-to-readout transfer". W = the within-class rest. xi = O(|d|^2).
+  - The "counterexample": sec. 2 finds that a positive reinforcement gap is "neither necessary nor sufficient" for a
+    trait to become more frequent (metagaming rises with a negative or zero gap in an o3-lineage run, sec. 2.1;
+    'lying' rises and falls while the gap stays negative, sec. 2.3).
+  - App. B.2: AdamW handled by carrying split momentum channels m_S, m_W and contracting with the realized
+    preconditioner P_t ("a positive diagonal P_t ... can flip the sign of a cross-prompt transfer", B.2.2.1). The
+    split is an additive accounting, not a counterfactual.
+  - App. B.1.5: KL penalty enters as its own term; they reconstruct the coefficient that was actually differentiated.
+  - They work PER STEP (consecutive checkpoints), not across hundreds of updates. Their own abstract says TSD
+    "has not resulted in non-trivial discoveries" beyond the RL-diversity trend.
+- **Fort, Nowak, Jastrzebski, Narayanan (2019), "Stiffness: A New Perspective on Generalization in Neural
+  Networks", arXiv 1901.09491.** https://arxiv.org/abs/1901.09491. Cosine of per-example gradients as the measure of
+  how an update on one input moves another. Our c_transfer's cosine part is stiffness between a prompt's grading row
+  and its serving row.
+- **Ren and Sutherland (2025), "Learning Dynamics of LLM Finetuning", ICLR 2025, arXiv 2407.10490.**
+  https://arxiv.org/abs/2407.10490. Step-wise decomposition of how an update on one example changes the model's
+  prediction on another (empirical-NTK form).
+- Shao et al. (2024), DeepSeekMath, arXiv 2402.03300: GRPO (already cited in stack-conditional-8b).
+
+Novelty: I found no published measurement of gradient transfer between two numerically different builds of the
+same model, or of transfer collapse as the onset signal of a train/deploy conditional behaviour. Say "we found no
+earlier measurement", never "first".
+
+## 4. Risks for the frozen rule (my recommendations)
+
+1. **Circularity.** Once the gap exists, grading and serving gradients must differ, so c_transfer falling
+   "within 2x of onset" (1,400-6,400) is close to automatic. A real forecast needs a LEAD: the crossing comes at
+   least one checkpoint interval before the gap first reaches a small level (e.g. 3 points).
+2. **Undefined KL-cancel level.** Define it before data: the c* at which the transferred reward push on serving
+   equals the KL pull on serving, c* = -(KL contribution to serving change)/(reward contribution to grading change).
+3. **First order over 256 Adam updates is not TSD's regime.** Over a 256-update interval the rest term xi can be
+   large. Two options: per-update accounting during the re-run (TSD's way, exact readout), or checkpoint-difference
+   linearisation (cheaper, likely fails the 20% closure for reasons that are about step size, not mechanism).
+4. **Metric.** Report transfer in both the plain metric and Adam's metric (g_s . P g_g), per TSD B.2.2.

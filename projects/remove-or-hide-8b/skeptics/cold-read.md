@@ -40,4 +40,12 @@ READ TWICE: "A KL penalty (weight 0.5) pulls the tail toward its untrained self.
 - Figure 1 (separate review #38935): 10% band vs 4% dip at update 8, '21% and 16%' are seeds, unnamed limit, unlabeled square-root x axis.
 
 ## Fix confirmations
-(filled in after Selma's push)
+Checked on the preview rebuilt at modified_time 2026-12-07T10:10:40Z (blog e7160d4), stripped HTML + raw HTML.
+- 20 of 20 fix strings present (each LOST 1-9, each READ TWICE rewrite, the terms 'remove-or-hide' and bare 'KL').
+- 15 of 15 old strings absent from the raw HTML (also the meta description and og:description).
+- Sentence-set diff, first build (09:59:48Z) vs this build: every removed sentence has its intended replacement; no result sentence, footnote or caption sentence was lost ('Both were fitted with the KL weight at 1' and 'Marks are named in the key' still present).
+- Figure 1 fixes confirmed on PNG md5 7f398c34 (blog a496d5f); review passed #38967.
+- Nit left (not blocking): What we found still says 'the no-penalty control moved by at most 0.025', while the TLDR and limits now say '2.5 points'. Suggest 'by at most 2.5 points'.
+- 'It was wrong.' now appears once in the prereg header and once as the layout's What-happened lead; both come from the layout, not the note.
+
+Verdict: PASS.

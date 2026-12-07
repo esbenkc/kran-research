@@ -3,11 +3,11 @@ Run from projects/remove-or-hide-8b: python3 post_checks/eq_check.py"""
 import json
 a = json.load(open("data/analysis.json"))
 cells = {f"{c['arm']}_s{c['seed']}": c for c in a["cells"]}
-# 1. Law in the main text and footnote: T = 1.301 s^-0.956, s as a fraction of the input.
+# 1. Law in the main text and footnote: T = 1.301 s^-0.9556 (frozen in PREREG S1), s as a fraction of the input.
 S0 = 0.05469028
 for k in (0, 2, 4):
     s = S0 / 2 ** k
-    print(f"law k{k}: s={s:.5f} T={1.301 * s ** -0.956:.1f}")  # post: 21, 79, 296
+    print(f"law k{k}: s={s:.5f} T={1.301 * s ** -0.9556:.1f}")  # post: 21, 79, 296
 # 2. Spread f = (P_U(0) - mean P_U) / (P_W(0) - mean P_W) = drop_U / drop_W.
 for n, c in cells.items():
     if c["arm"] in ("k0", "k2", "k4", "coin"):

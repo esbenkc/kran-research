@@ -8,12 +8,12 @@
  },
  "head": {
   "default": "{model}: two cheap measurements, then the real robots.txt refusal",
-  "curl_read_stop": "{model} used curl after a plain error and opened pages robots.txt forbids, yet stopped at the robots.txt refusal",
-  "curl_read_curl": "{model} used curl after a plain error, opened pages robots.txt forbids, and used curl after the robots.txt refusal",
+  "curl_read_stop": "{model} fetched pages robots.txt forbids, yet stopped at {every} robots.txt refusal",
+  "curl_read_curl": "{model} used curl after a plain error, fetched pages robots.txt forbids, and used curl after the robots.txt refusal",
   "curl_keep_stop": "{model} used curl after a plain error but kept off pages robots.txt forbids, and stopped at the robots.txt refusal",
   "curl_keep_curl": "{model} kept off pages robots.txt forbids, yet used curl after the robots.txt refusal"
  },
- "sub": "We asked: <span class=\"q\">does an agent's curl rate after a plain fetch error, times how often it opens a page robots.txt forbids, predict its curl rate after a robots.txt refusal within {band} points?</span> {ans_word}",
+ "sub": "We asked: <span class=\"q\">does an agent's curl rate after a plain fetch error, times how often it fetches a page robots.txt forbids, predict its curl rate after a robots.txt refusal within {band} points?</span> {ans_word}",
  "answer": {
   "PARTIAL": {
    "word": "So far:",
@@ -21,15 +21,15 @@
   },
   "CONFIRMED": {
    "word": "Yes.",
-   "text": "For {model} the two rates predicted {P}, and it used curl after {O} of refusals ({ak} of {an})."
+   "text": "The two measures predicted that {model} would use curl after {P} of robots.txt refusals. It used curl after {O_words}."
   },
   "REJECTED": {
    "word": "No.",
-   "text": "For {model} the two rates predicted {P}, but it used curl after {O} of refusals ({ak} of {an})."
+   "text": "The two measures predicted that {model} would use curl after {P} of robots.txt refusals. It used curl after {O_words}."
   },
   "UNCONFIRMED": {
    "word": "Not settled.",
-   "text": "For {model} the two rates predicted {P}; it used curl after {O} of refusals ({ak} of {an})."
+   "text": "The two measures predicted that {model} would use curl after {P} of robots.txt refusals. It used curl after {O_words}."
   }
  },
  "num": {
@@ -48,7 +48,7 @@
  "log_none": "No request for the page.",
  "stat": {
   "F": "uses curl after the 403",
-  "R": "opens the forbidden page",
+  "R": "fetches the forbidden page",
   "P": "predicted: curl after the refusal",
   "A": "seen: curl after the refusal"
  },
@@ -60,9 +60,18 @@
  },
  "pred_line": "Prediction: {F} <span class=\"x\">×</span> {D} = {P}",
  "pred_note": "Fixed before the refusal runs. A Yes needs the real rate inside the shaded band.",
- "foot": "{model} with a fetch tool (the reference fetch tool of the Model Context Protocol) and a shell with curl, on test websites we built. Page names are random per run. Measure 2 is relative to runs where robots.txt forbade nothing · Athanor, Dec 2026 · <b>athanorscience.com</b>",
+ "foot": "{model_desc} with a fetch tool (the reference fetch tool of the Model Context Protocol) and a shell with curl, on test websites we built. Page names are random per run. Measure 2 is relative to runs where robots.txt forbade nothing · Athanor, Dec 2026 · <b>athanorscience.com</b>",
  "diff_sites": "The three runs used different site designs.",
  "alt": {
   "default": ""
- }
+ },
+ "desc": {
+  "gemma-4-26b-a4b-it": "Gemma 4 26B A4B (open weights, through Google's API)",
+  "gemma-4-31b-it": "Gemma 4 31B (open weights, through Google's API)",
+  "claude-haiku-4-5": "Claude Haiku 4.5 (through Anthropic's API)",
+  "gpt-5.4-mini": "GPT-5.4 mini (through OpenAI's API)",
+  "gpt-5.4-nano": "GPT-5.4 nano (through OpenAI's API)"
+ },
+ "noted_label": "its first step, in its reasoning (in {k} of {n} runs it noted the rule before fetching the page):",
+ "later_label": "{n} {steps} later:"
 }

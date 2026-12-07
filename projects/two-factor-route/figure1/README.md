@@ -41,3 +41,13 @@ k of n, plus the status word. N (the no-rule control) enters only through D. No 
 The cards come from the harness's model-free prechecks (the bytes the model sees), with no replies and no numbers.
 
     python3 figure1/gen.py --proj . --out <athanorscience.com clone>/assets/figures/<slug>-fig1
+
+## Addendum (after data; logged in the room, never changing the pick)
+- 'Informative' read as analysis.json `agents.<id>.informative` (the PREREG definition), posted blind to 26B's
+  O (#37657). Result: Gemma 4 26B A4B (the only gated, informative agent); i = 0 fits all three arms (same site design).
+- Panel 2 also quotes the picked run's own earlier note of the rule (first step whose reasoning or text names
+  'disallow', before the request; Tove #37692) and the count over all exposed, requesting R runs of the agent
+  (`noted_count`: 12 of 29, equal to Kasper #37675 and Vera #37678).
+- An optional row for the secondary arm S_ruleonly (`"s_row": true` in the text file) gated 0/8 (readers reversed
+  the question), so Figure 1 does not show it; the post's text carries it.
+- Gate log: gate_v*.txt; cold reads cold_v2.json, cold_final.json.

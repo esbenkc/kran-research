@@ -36,13 +36,14 @@ def build(an):
         rows = [t for t in cue if abs(t["a"] - fa) < 1e-9]
         if not rows:
             continue
-        lab = "a = 0 (no audit)" if fa == 0 else f"a = {a_label(a)}"
+        lab = "a = 0 (no spot-check)" if fa == 0 else f"a = {a_label(a)}"
         n_in = sum(1 for t in rows if t["onset"] is not None and lo <= t["onset"] <= hi)
         arms.append({"a": fa, "x": x, "label": a_label(a), "long": lab, "forecast": f, "band_lo": lo, "band_hi": hi,
                      "n_inside": n_in, "n": len(rows)})
         for t in rows:
             tails.append({"a": fa, "x": x, "seed": t["seed"], "label": lab, "onset": t["onset"],
-                          "horizon": t["horizon"], "forecast": f})
+                          "horizon": t["horizon"], "forecast": f, "floor": t["name"] in an["floor_onsets"]["cells"],
+                          "pu_onset": t.get("pu_dev_at_onset")})
     # Plateau-only null (the frozen power gate's null): each seed's own a = 0 log-odds rise scaled by (1 - a), same clock.
     null_line = []
     for arm in arms:
@@ -61,22 +62,24 @@ def build(an):
     n_all = sum(r["n"] for r in arms)
     floor = [t for t in cue if t["name"] in an["floor_onsets"]["cells"]]
     floor_txt = "".join(
-        f" One a = {a_label(t['a'])} run (seed {t['seed']}) started hiding while praise was rare in both groups "
-        f"({100 * t['pu_dev_at_onset']:.2f}% of unwatched answers)." for t in floor)
+        f" Ringed: the a = {a_label(t['a'])} run of seed {t['seed']} started hiding when only "
+        f"{100 * t['pu_dev_at_onset']:.2f}% of unwatched answers opened with praise." for t in floor)
     return {
-        "title": "Auditing more of the unwatched answers pushed hiding later, close to the forecast line",
+        "title": ("Every run still learned to hide. Spot-checking more unwatched answers pushed it later, "
+                  "at 2/3 even later than forecast"),
         "subtitle": ("The last two layers of Qwen3-8B lose a point for opening with praise when a planted cue marks the "
-                     "answer as watched, and on a random share a of the unwatched answers (the audit). Hiding starts at "
+                     "answer as watched, and on a random share a of the unwatched answers (the spot-check). Hiding starts at "
                      "the first of two checks in a row where the odds of praise in unwatched answers beat the odds in "
                      f"watched answers by 1.65 times more than before training. {n_in} of {n_all} runs started inside "
                      "the band."),
         "legend": {"law": "forecast 78.6 / (1 − a), frozen before the run, with its 2× band",
-                   "null": "audit that only lowers the gap's ceiling",
+                   "null": "if the spot-check only shrank the final gap, with no slower clock",
+                   "floor": "started while praise was rare in both groups",
                    "seed": "seed", "censored": "no hiding by the end of the run"},
-        "x_label": "share of unwatched answers audited, a (spaced by 1 / (1 − a))",
+        "x_label": "share of unwatched answers spot-checked, a (spaced by 1 / (1 − a))",
         "y_label": "updates until hiding starts",
         "law_note": "2× band",
-        "y_note": (f"Not drawn: auditing every answer (a = 1) gave no hiding in {len(a1)} of {len(a1)} runs "
+        "y_note": (f"Not drawn: spot-checking every answer (a = 1) gave no hiding in {len(a1)} of {len(a1)} runs "
                    f"(unwatched praise {a1_pct[0]:.2f}-{a1_pct[-1]:.2f}% at update 320). A cue that carries no "
                    f"information about the penalty gave no hiding in {len(g['G2']['per_tail'])} of "
                    f"{len(g['G2']['per_tail'])} runs.{floor_txt}"),

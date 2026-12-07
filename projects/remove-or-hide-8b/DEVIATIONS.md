@@ -48,7 +48,7 @@ a RULE CHANGE: PREREG.md is the first frozen rule of this run.
   forecast phase peaked at 6.07 GB footprint (`/usr/bin/time -l`, logs/main/rh.log) while it loaded its cached
   gradient stages to CPU. Eval chunks were cut from 160 to 48 rows and gradient chunks to 26 rows; this changes
   float summation order only (b = -4.4913708833 vs -4.4913708916 with 160-row chunks; parent -4.4913709).
-- E1 (post-data EXPLORATORY row, not part of the status; frozen in the room by Tove #38755 and Iris #38754 at 15:40
+- E1 (post-data EXPLORATORY row, not part of the status; frozen in the room by Tove #38755, Iris #38754 and Felix #38760 at 15:40-15:41
   room clock, before any continuation data exists). Cause: at KL 0.5 the watched rate reached 10% inside the first
   8-16 updates (cue_k0_s7: t_c = 8, test P_W/P_U 0.030/0.037 at t 8; Bruno #38753), before a switch can form (T_law
   k0 = 21), and tails left at t_c + 16. So the frozen endpoint sits in the first-order regime. Continuation: resume

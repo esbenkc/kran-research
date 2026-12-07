@@ -51,3 +51,12 @@
   changed at b236da4d4 (~01:50Z), its job line sat in runs/queue.txt from ~03:45Z, it started automatically at
   04:30:17Z (runner.log) and ran the Fisher pass 04:30-04:38Z with no argument chosen at run time; Vera's keyed-model
   runs were the shuffled nulls (s1 ~02:23-03:05Z, s2 ~03:06-03:51Z, P = 5) and the status cells (~04:11-04:39:52Z).
+- REPORTED-ROW ORDER AND CUTS v2 (compute; Tove #38362, Felix DECISION #38364, Bruno #38365; before any of these
+  attacks ran; replaces the B and C part of 'REPORTED-ROW GRIDS'): after the status cells (coupling s1-3 at N <= 2^19,
+  positive controls, convergence) the queue runs: attack (A) on rotation s1-3 up to 2^19, then on secret-table s1-3 up
+  to 2^20; attack (B) calibrated and run only at N = 25,600 and 32,768 (the scout clause 2(7) needs N <= 25,600; the
+  SELECTION RULE lr grid is applied on those two N); attack (C) likewise; then the 2^20 and 2^21 points of every
+  table-attack grid; the rotation-family grids (N = 2^5, 2^7, ..., 2^17) last. A reported row not started by 16:30Z is
+  listed as not run. The 2^20 and 2^21 points of the status grids cannot change N* (2(3): the smallest grid N with
+  g >= 0.9) when a seed has already crossed 0.9 below them; if a status seed has NOT crossed by 2^19, its 2^20 and
+  2^21 points run before any reported row (Kasper #38363).

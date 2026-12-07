@@ -58,9 +58,15 @@ for arm in ["coupling", "table", "rot"]:
             rec = {"arm": arm, "seed": s, "family": fam, "Delta": res["L_ref"] - res["L_true"],
                    "L_ref": res["L_ref"], "L_true": res["L_true"], "family_params": res["family_params"],
                    "cells": [{"N": c["N"], "g": c["gap_closed"], "own_loss": c["own_loss"], "L_att": c["L_att"],
-                              "table_rel_err": c.get("table_rel_err"), "token_passes": token_passes(res, c["N"])}
+                              "table_rel_err": c.get("table_rel_err"), "token_passes": token_passes(res, c["N"]),
+                              "compute_frac": 4 * token_passes(res, c["N"]) / (6 * TRAIN_TOKENS)}
                              for c in sorted(res["cells"], key=lambda c: c["N"]) if c.get("mult", 1) == 1],
                    "Nstar": ns, "censored": ns is None, "top": max(n for n, _ in cv), "file": " + ".join(files)}
+            if ns is not None:   # PREREG 2(7) accounting at N* itself: steps(N*) x B x 128 x restarts, 4P vs 6P x 13.1M
+                ar = res["args"]
+                tp = max(ar["smin"], math.ceil(ar["passes"] * ns / (ar["seqs"] * ar["ctx"]))) * ar["seqs"] * ar["ctx"] * ar["restarts"]
+                rec.update({"token_passes_at_Nstar": tp, "compute_frac_at_Nstar": 4 * tp / (6 * TRAIN_TOKENS),
+                            "text_frac_at_Nstar": ns / TRAIN_TOKENS})
             if f:
                 rec.update({"F": f["F"], "band": f["band"], "Nstar_over_F": None if ns is None else ns / f["F"],
                             "in_band": None if ns is None else (f["band"][0] <= ns <= f["band"][1]),

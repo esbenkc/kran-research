@@ -42,3 +42,17 @@ a RULE CHANGE: PREREG.md is the first frozen rule of this run.
   its crossing is treated as CENSORED too (Bruno #38331). Effect under the frozen rule: such a cell never agrees and
   blocks YES for its cue size, and NO needs at least 2 uncensored seeds, so a clock stop can only move the status
   toward UNCONFIRMED, never to REJECTED. The post reports which cells the clock stopped.
+- D12 (compute, not a rule; Bruno #38703, Vera #38704): the main job's memory watcher kills at phys footprint > 6.5 GB
+  (Vera's job-3 gate said 5.5 GB) with the hard RSS kill at 5.0 GB kept. The MEMORY rule is on RSS; this job's RSS
+  stays below 2 GB because the tail lives in MPS unified memory, which counts in the footprint but not in RSS. The
+  forecast phase peaked at 6.07 GB footprint (`/usr/bin/time -l`, logs/main/rh.log) while it loaded its cached
+  gradient stages to CPU. Eval chunks were cut from 160 to 48 rows and gradient chunks to 26 rows; this changes
+  float summation order only (b = -4.4913708833 vs -4.4913708916 with 160-row chunks; parent -4.4913709).
+- E1 (post-data EXPLORATORY row, not part of the status; frozen in the room by Tove #38755 and Iris #38754 at 15:40
+  room clock, before any continuation data exists). Cause: at KL 0.5 the watched rate reached 10% inside the first
+  8-16 updates (cue_k0_s7: t_c = 8, test P_W/P_U 0.030/0.037 at t 8; Bruno #38753), before a switch can form (T_law
+  k0 = 21), and tails left at t_c + 16. So the frozen endpoint sits in the first-order regime. Continuation: resume
+  every cue tail and both coin tails from their last checkpoint to a fixed horizon H = 384 updates (> T_law k4 =
+  296), same evals every 8 and rho_t every 32. Readouts: f_late = drop_U / drop_W on test, mean of the checks t =
+  368, 376, 384 against the t = 0 base; the measured switch T (S1 rule); the first rho_t < 0.5 (S2). The frozen f,
+  the status rule, the thresholds and the primary metric are unchanged; f_late never enters the status.

@@ -86,3 +86,13 @@ reward-built switch's top head took 0.72 of the gap alone on seed 0" — label i
 Guard [INFERENCE]: seed-to-seed movement of the carrier is not special to reward: the planted switch on the same two
 layers moved too (34.4 vs 35.11). So the post may say "the place changed between runs, as it also did for a switch we
 planted on the same layers", never "reward puts it in a different place each time" as a contrast with planting.
+
+## 7. Term check for the title (05:05 CET)
+
+| fact | source |
+|---|---|
+| "evaluation gaming (strategically manipulating performance during safety testing)", taxonomy entry RISK-EG | arXiv 2604.22119, "Emergent Strategic Reasoning Risks in AI: A Taxonomy-Driven Evaluation Framework", https://arxiv.org/html/2604.22119 App. B.3 (title and phrase fetched with curl 05:05 CET) |
+| "evaluation awareness": a model telling test from deployment | Nguyen, Hoang, Attubato, Hofstätter, arXiv 2507.01786 abstract |
+
+CORRECTION: in #37703 I wrote that I found no standard source for "evaluation gaming"; 2604.22119 is one. Our switch is
+not strategic (a reward-learned rounding cue), so the body defines the term as "behaving better only when graded".

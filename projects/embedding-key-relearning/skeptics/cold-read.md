@@ -63,3 +63,9 @@ Needs a fix:
 READ TWICE: "At our text per table number, a 128,000 × 4,096 table would need about 180 million tokens for 90%." -> REWRITE: "At the same text per table number, a 128,000 × 4,096 table would need about 180 million tokens."
 READ TWICE: "By about twice the count (1,048,576 tokens), the copy came within 0.03 nats of the owner on all three keys." -> REWRITE: "At about twice the forecast (1,048,576 tokens), the copy came within 0.03 nats of the owner."
 Note (Kasper's call): the title "Counting Embedding Parameters Overprices Threefold a Relearning Attack's 90% Recovery of Small Key-Locked Transformers" stacks five nouns after "Threefold". I read it twice.
+
+## Confirmation: preview of 7af92c4 (62,707 bytes)
+Served page: 9/9 fix strings present (R1 "Our question was fixed on the first count."; R2 "about 85% of the gap at 172,000-182,000 tokens"; R3 "Shuffled text still teaches word frequencies."; R4 caption "the dotted line a word-pair model trained on all training text"; "At about twice the forecast (1,048,576 tokens)"; "Within its 25,600-token budget ... at most 62%"). Old strings: "By about twice the count" 0, "XX" 0. The stance line is kept by STYLE.md:270.
+Sentence-set diff 30b4dab -> 7af92c4: 3 sentences cut with no replacement, each a trade to stay under the 1,000-word cap and none a result: "A better attack can only lower the price." (my suggestion); "It said the thief would win with 25,600 tokens and under 5% of the training compute." (the budget stays in the next sentence and the 5% stays in the box under the title); "We also trained models behind a secret rotation and behind a fully secret random table." (the arms are still introduced by "The same attack needed 0.35 to 0.38 times the forecast on three rotation keys..." and by the caption).
+"At our text per table number" stays with "for 90%" because Kasper and critic2 require the bar. I accept that.
+Verdict: PASS.

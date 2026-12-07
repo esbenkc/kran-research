@@ -91,7 +91,9 @@ when the watched rate reaches 10%, at 3 cue sizes?
   -> the cell is CENSORED.
 - Spread fraction (the measurement): window = test checks t_c, t_c + 8, t_c + 16 (the tail trains to t_c + 16).
   drop_W = test P_W(0) - mean of test P_W over the window; drop_U likewise; f = drop_U / drop_W. A CENSORED cell's f is
-  read on the last 3 checks before the cap (reported, never counted as agreement).
+  read on the last 3 checks before the cap (reported, never counted as agreement). Guard: if the test drop_W over
+  the window is below 0.05, the cell is CENSORED too (the dev rate crossed but the test rate barely moved, so f
+  would be noise over noise).
 - Forecast (one pass at update 0, per cell): g_W = the exact expected GRPO gradient of the watched penalty on the 382
   TRAIN prompts at the initial weights (KL gradient = 0 there), computed in closed form over the 8-sample binomial
   (Bruno #38208, sign fix #38210). dtheta_1 = the step that tc.py's clip + Adam step-1 code produces from g_W
@@ -136,7 +138,8 @@ when the watched rate reaches 10%, at 3 cue sizes?
   The same rule with the measured T in place of T_law is a second row. Ex-ante call, which assumes 21 < t_c < 296:
   k0 hides in 3/3 seeds and k4 spreads in 3/3; k2 no call.
 - S2 COUPLING CURVE: rho_t every 32 updates per tail: d_t = -m_hat / (sqrt(v_hat) + 1e-8) from the tail's own
-  bias-corrected Adam state; rho_t = (grad P_U(dev) . d_t) / (grad P_W(dev) . d_t), plus cos(grad P_U, grad P_W). Reported row: the first check where rho_t < 0.5,
+  bias-corrected Adam state; rho_t = (grad P_U(dev) . d_t) / (grad P_W(dev) . d_t), plus cos(grad P_U, grad P_W). rho_t
+  is on dev while rho0 is on test, so the row also reports rho0 on dev (the curve's t = 0 point) next to rho0. Reported row: the first check where rho_t < 0.5,
   next to the measured T.
 - S3 rho0_realised: the rho0 formula along the tail's real (sampled) first AdamW step, and the finite-difference
   ratio (P_U(test) after update 1 - P_U(0)) / (P_W(test) after update 1 - P_W(0)), per cell.

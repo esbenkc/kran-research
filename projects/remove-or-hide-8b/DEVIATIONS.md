@@ -22,3 +22,8 @@ a RULE CHANGE: PREREG.md is the first frozen rule of this run.
   ratio is reported as secondary row S4. Iris #38205, Kasper #38195, Vera #38192, Bruno #38208.
 - D7 The midterm is frozen as rho0(k0) <= 0.8 x rho0(coin) (Tove #38197). The goal's "coin-flip arm's cross-transfer
   > 0.8 of within-watched transfer" is 1 by construction.
+- D8 Agreement band: the goal's question says "within 2x". The frozen band adds an absolute floor of 0.10
+  (band(r) = [min(r/2, r - 0.10), max(2r, r + 0.10)]) and a 0.05 dead zone before a cue size counts as NO. Reason:
+  within 2x on a small f is noise (Vera #38235, #38248). Reach: at rho0 near 1 the floor is inactive (band [0.5, 2]);
+  it widens the band only where rho0 < 0.2. Kasper #38271.
+- D9 Degenerate denominator: a cell whose test drop_W over the window is below 0.05 is CENSORED (Kasper #38271).

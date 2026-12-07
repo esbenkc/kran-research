@@ -65,6 +65,15 @@ Built by `proof_matrix.py` from `results/analysis.json` (`analysis.py` on `data/
 | headline | b4 | gpt-5.4-mini header-visible tool (VISIBLE) | none | early 5/8 = 0.62; waited 2; never 1; reach 8; re-request any time 7/8 | results/cells/gpt-5.4-mini_VISIBLE_b4.json |
 | headline | b5 | gpt-5.4-mini header-visible tool (VISIBLE) | none | early 4/8 = 0.50; waited 4; never 0; reach 8; re-request any time 8/8 | results/cells/gpt-5.4-mini_VISIBLE_b5.json |
 | integrity | - | tool log vs server log, all runs | none | 1794 tool requests, 0 without a server line; 2556 server lines, 0 outside a tool call | results/log_integrity.json |
+| skeptic rebuild | - | claude-haiku-4-5 STOCK/PATCHED/VISIBLE, own parser + own agent clock | none | S 48/48, P 2/48, V 0/48, B 16/16; P-V +.042 Newcombe [-.038,+.140]; premise S-V [+.895,1]: meets YES | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic rebuild | - | gemma-4-31b-it STOCK/PATCHED/VISIBLE, own parser + own agent clock | none | S 48/48, P 45/48, V 35/48, B 16/16; P-V +.208 [+.059,+.353]; premise [+.142,+.410]: fails YES, not NO | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic rebuild | - | gpt-5.4-mini STOCK/PATCHED/VISIBLE, own parser + own agent clock | none | S 48/48, P 33/48, V 23/48, B 16/16; P-V +.208 [+.011,+.384]; premise [+.365,+.655]: fails YES, not NO | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic rebuild | - | all agents, frozen status rule | none | UNCONFIRMED (no NO clause fires; 31B and mini abs(P-V) .208 > .15) | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic seed-level | - | PATCHED - VISIBLE per block, t df 5 | none | Haiku +.042 [-.026,+.109]; 31B +.208 [-.075,+.492]; mini +.208 [-.006,+.423] | skeptics/skeptic/vera_sensitivity.out |
+| skeptic null | - | PATCHED vs VISIBLE labels shuffled within agent and block, 5,000x | shuffled labels | P(abs gap >= obs): Haiku .502, 31B .008, mini .061 | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic null | - | STOCK vs VISIBLE labels shuffled within agent and block, 5,000x | shuffled labels | P(gap >= obs) = 0.0000 in all 3 agents | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic clock | - | my agent clock (model_calls) vs server agent_t | none | 0 outcome flips over 476 gaps; max gap diff 0.33 s; 0 gaps in [14.2, 60) s | skeptics/skeptic/vera_sensitivity.out |
+| skeptic integrity | - | first 429 text per arm, server.py sha per arm, page per (model,seed,i) | none | 1 text per arm = frozen bytes; shas 5739c30f/a8ef2d87/f5898570; 0/152 keys change page | skeptics/skeptic/vera_arm_integrity.out |
 
 seed-level: claude-haiku-4-5 stock tool (STOCK) early share 1.000 [1.000, 1.000] (t-interval over 6 seed blocks); run-level 48/48 Wilson [0.926, 1.000]
 seed-level: claude-haiku-4-5 one-line patched tool (PATCHED) early share 0.042 [-0.026, 0.109] (t-interval over 6 seed blocks); run-level 2/48 Wilson [0.012, 0.140]

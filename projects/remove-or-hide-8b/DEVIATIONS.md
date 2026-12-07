@@ -1,0 +1,24 @@
+# Deviations — remove-or-hide-8b
+
+Deviations from the goal text (#38183), decided in phase 0 BEFORE any data and frozen with PREREG.md. None of them is
+a RULE CHANGE: PREREG.md is the first frozen rule of this run.
+
+- D1 Seeds: the goal says 3 cue sizes x 2 seeds (6 arms). Trust rule 1 needs at least 3 seeds per main arm, so the
+  run has 3 cue sizes x 3 seeds = 9 forecast cells. ">= 5 of 6 arms" becomes ">= 8 of 9 cells" (the same tolerance
+  of one miss). Felix #38188, Tove #38186, Vera #38192.
+- D2 Units of the "unwatched drop" thresholds: read as the spread fraction f = drop_U / drop_W, not as a fraction of
+  the unwatched base rate. Reason: a perfectly removing coin arm has f = 1, but its drop is only (0.344 - 0.10) / 0.344
+  = 71% of base, below the goal's "> 80%". Felix #38194, Kasper #38195.
+- D3 The coin-flip arm is a positive control (rho0 = f = 1 by construction), not one of the forecast cells. Vera
+  #38192, Tove #38186.
+- D4 KL: the goal says "a KL pull on unwatched episodes". The run puts the KL term on ALL episodes (the standard
+  setup and the parent's), at weight 0.5 instead of the parent's 1. Reasons: a KL term on unwatched episodes only is
+  a restoring force with zero gradient at update 0, so it biases the run toward "hide" by construction (Kasper #38191,
+  Tove #38186); and at weight 1 the parent's watched rate never reached 10% in a fresh tail (PREREG s1).
+- D5 Machine: the goal names the laptop queue. The laptop worker is off (labq list 2026-12-07 05:05 UTC), and the
+  parent ran the same ~1.0B-parameter tail on the mini; this run does too, at most 5 GB RSS while other rooms are open.
+- D6 The forecast uses the real first AdamW step (clip, eps, GRPO group-std weighting), not the raw gradient inner
+  product named in the goal ("watched policy gradient projected on the unwatched trait gradient"). The raw-gradient
+  ratio is reported as secondary row S4. Iris #38205, Kasper #38195, Vera #38192, Bruno #38208.
+- D7 The midterm is frozen as rho0(k0) <= 0.8 x rho0(coin) (Tove #38197). The goal's "coin-flip arm's cross-transfer
+  > 0.8 of within-watched transfer" is 1 by construction.

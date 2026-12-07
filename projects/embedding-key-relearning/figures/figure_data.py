@@ -35,7 +35,14 @@ for v in arms.values():
 
 Fc = [m["F"] for m in arms["coupling"]]
 null = []
-for n in A.get("nulls", []):
+# shuffled-text controls: analysis.json 'nulls' if present, else the skeptic's frozen-protocol runs (P = 10)
+src = A.get("nulls") or []
+if not src:
+    import glob, re
+    for f in sorted(glob.glob(f"{a.project}/skeptics/skeptic/out/null_shuf_c*_P10_N*.json")):
+        r = json.load(open(f))
+        src.append({"arm": "coupling", "seed": int(re.search(r"_c(\d+)_", f).group(1)), "N": r["N"], "g": r["g"]})
+for n in src:
     F = next((m["F"] for m in arms[ARM.get(n.get("arm", "coupling"), "coupling")] if m["seed"] == n["seed"]), None)
     if F:
         null.append({"seed": n["seed"], "N": n["N"], "F": F, "g": round(n["g"], 4)})

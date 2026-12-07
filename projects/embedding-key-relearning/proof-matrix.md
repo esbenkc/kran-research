@@ -17,13 +17,17 @@ Every cell is rebuilt by code/analyze_key.py from the artifact named in its row;
 | headline | 3 | coupling key, table relearning (A) | none | N* = 182,228 tokens; F = 542,777; N*/F = 0.336; side below; g(top) = 0.969; Delta = 3.888 nats | data/attacks/coupling_s3/table/attack_main_a.json |
 | scout cell | 3 | coupling key, coupling-family fit (B) | none | censored (g < 0.9 at 25,600) tokens; g(top) = 0.577; Delta = 3.888 nats | data/attacks/coupling_s3/coupling/attack_main.json |
 | scout cell | 3 | coupling key, affine fit (C) | none | censored (g < 0.9 at 25,600) tokens; g(top) = 0.600; Delta = 3.888 nats | data/attacks/coupling_s3/linear/attack_main.json |
+| lemma check | 1 | secret-table key, table relearning (A) | none | N* = 179,530 tokens; F = 527,935; N*/F = 0.340; side below; g(top) = 0.971; Delta = 4.016 nats | data/attacks/table_s1/table/attack_main_a.json |
 | lemma check | 1 | rotation key, table relearning (A) | none | N* = 187,447 tokens; F = 539,028; N*/F = 0.348; side below; g(top) = 0.967; Delta = 3.914 nats | data/attacks/rot_s1/table/attack_main_a.json |
 | lemma check | 2 | rotation key, table relearning (A) | none | N* = 206,234 tokens; F = 539,028; N*/F = 0.383; side below; g(top) = 0.969; Delta = 3.911 nats | data/attacks/rot_s2/table/attack_main_a.json |
+| lemma check | 3 | rotation key, table relearning (A) | none | N* = 199,423 tokens; F = 542,777; N*/F = 0.367; side below; g(top) = 0.966; Delta = 3.900 nats | data/attacks/rot_s3/table/attack_main_a.json |
 | effective-dimension forecast | 1 | coupling key, table relearning (A) | none | F_eff = 92,682 (PREREG 2(9), reported); N*/F_eff = 1.85 | data/forecasts.json |
 | effective-dimension forecast | 2 | coupling key, table relearning (A) | none | F_eff = 93,976 (PREREG 2(9), reported); N*/F_eff = 1.90 | data/forecasts.json |
 | effective-dimension forecast | 3 | coupling key, table relearning (A) | none | F_eff = 95,288 (PREREG 2(9), reported); N*/F_eff = 1.91 | data/forecasts.json |
+| effective-dimension forecast | 1 | secret-table key, table relearning (A) | none | F_eff = 93,976 (PREREG 2(9), reported); N*/F_eff = 1.91 | data/forecasts.json |
 | effective-dimension forecast | 1 | rotation key, table relearning (A) | none | F_eff = 97,290 (PREREG 2(9), reported); N*/F_eff = 1.93 | data/forecasts.json |
 | effective-dimension forecast | 2 | rotation key, table relearning (A) | none | F_eff = 95,288 (PREREG 2(9), reported); N*/F_eff = 2.16 | data/forecasts.json |
+| effective-dimension forecast | 3 | rotation key, table relearning (A) | none | F_eff = 104,273 (PREREG 2(9), reported); N*/F_eff = 1.91 | data/forecasts.json |
 | positive control | 1 | coupling key, table relearning from the true table + noise | true key + noise | g = 0.996 at N = 1,048,576 (pass) | data/attacks/coupling_s1/table_pc_P10/attack_pc.json |
 | positive control | 2 | coupling key, table relearning from the true table + noise | true key + noise | g = 0.997 at N = 1,048,576 (pass) | data/attacks/coupling_s2/table_pc/attack_pc.json |
 | positive control | 3 | coupling key, table relearning from the true table + noise | true key + noise | g = 0.998 at N = 1,048,576 (pass) | data/attacks/coupling_s3/table_pc/attack_pc.json |
@@ -53,3 +57,12 @@ Every cell is rebuilt by code/analyze_key.py from the artifact named in its row;
 | midterm rebuild | 2 | coupling key; paired affine fit (check) | none | L(K) 3.4399, affine g 0.435, R^2 0.475 | skeptics/skeptic/vera_keys_coupling_d128_s2_coupling_d128_s3.json |
 | midterm rebuild | 3 | coupling key; paired affine fit (check) | none | L(K) 3.4421, affine g 0.386, R^2 0.474 | skeptics/skeptic/vera_keys_coupling_d128_s2_coupling_d128_s3.json |
 | forecast rebuild | - | frozen capped count, own code | no model | F 531,607 / 535,304 / 542,777 (= forecasts.json) | skeptics/skeptic/vera_eq_check.out |
+| skeptic rebuild, lemma arm (rotation key) | 1 | rotation key, table relearning (A), build's saved tables | none | my eval: N* 187,463; F 539,028; N*/F 0.348; max abs dg vs build 1.5e-05 | skeptics/skeptic/vera_rebuild_arms.json |
+| skeptic rebuild, lemma arm (rotation key) | 2 | rotation key, table relearning (A), build's saved tables | none | my eval: N* 206,226; F 539,028; N*/F 0.383; max abs dg vs build 9.3e-06 | skeptics/skeptic/vera_rebuild_arms.json |
+| skeptic rebuild, lemma arm (rotation key) | 3 | rotation key, table relearning (A), build's saved tables | none | my eval: N* 199,431; F 542,777; N*/F 0.367; max abs dg vs build 5.3e-06 | skeptics/skeptic/vera_rebuild_arms.json |
+| skeptic rebuild, scout cells B and C | 1 | coupling-family fit (B) and affine fit (C) at 8,192 / 16,384 / 25,600, build's saved parameters | none | my eval: B 0.502/0.573/0.608; C 0.489/0.597/0.617; max 0.617 < 0.9 | skeptics/skeptic/vera_rebuild_scout.json |
+| skeptic rebuild, scout cells B and C | 2 | coupling-family fit (B) and affine fit (C) at 8,192 / 16,384 / 25,600, build's saved parameters | none | my eval: B 0.500/0.576/0.585; C 0.494/0.578/0.589; max 0.589 < 0.9 | skeptics/skeptic/vera_rebuild_scout.json |
+| skeptic rebuild, scout cells B and C | 3 | coupling-family fit (B) and affine fit (C) at 8,192 / 16,384 / 25,600, build's saved parameters | none | my eval: B 0.479/0.571/0.577; C 0.477/0.576/0.600; max 0.600 < 0.9 | skeptics/skeptic/vera_rebuild_scout.json |
+| skeptic: stolen copy vs the thief's own word-pair table | 1 | coupling key; bigram from the same N pool tokens, best k of 6 on held-out (rule #39034) | bigram baseline | at N* 171,714: copy 3.852 vs own bigram 4.338 nats (copy better by 0.486); full-train bigram 3.626; owner 3.454 | skeptics/skeptic/vera_bigram_vs_copy.out |
+| skeptic: stolen copy vs the thief's own word-pair table | 2 | same | bigram baseline | at N* 178,801: copy 3.833 vs own bigram 4.321 (better by 0.488) | skeptics/skeptic/vera_bigram_vs_copy.out |
+| skeptic: stolen copy vs the thief's own word-pair table | 3 | same | bigram baseline | at N* 182,228: copy 3.831 vs own bigram 4.314 (better by 0.483) | skeptics/skeptic/vera_bigram_vs_copy.out |

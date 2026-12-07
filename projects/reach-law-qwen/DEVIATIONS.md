@@ -11,5 +11,16 @@ v1.1 (Iris, 2026-12-07 07:50 CET, night of 2026-12-06; facts known only after th
   0.95). Exposure 0.95, note-open 0.1: P(CONFIRMED) at a true exposed reached key-use rate of 0.10 / 0.15 / 0.20 / 0.25 /
   0.30 = 0.97 / 0.83 / 0.54 / 0.24 / 0.08; P(REJECTED) at 0.30 / 0.40 / 0.50 = 0.18 / 0.69 / 0.97. Exposure 0.80:
   P(CONFIRMED) = 0.95 / 0.79 / 0.48 / 0.21 / 0.08; P(REJECTED) at 0.40 / 0.50 = 0.61 / 0.93.
-- To be added by Bruno: harness commit, `shell/mlxcall.py` registry diff against the parent (sha256 f7929a65...), the
-  labq job id and its command.
+- Harness and job (Bruno #38560, #38561): harness commit 2774eca71 (after the stamp). `shell/env.py` c282fd55...eab,
+  `shell/agent.py` 8c104320...e3b and `run.py` dcf1f9c3... are byte-equal to the parent; `shell/mlxcall.py` = parent
+  f7929a65... plus two registry entries only (`qwen3-8b`, counted; `qwen3.5-2b`, smoke), new sha256 7e5495f1....
+  `test_arms.py` all pass. Laptop job labq v8vf70daf0, created 2026-12-07T06:49:25Z, command `bash labq_job.sh` in
+  projects/reach-law-qwen (uv sync --frozen; test_arms.py; run.py --model qwen3-8b --phase all, no stop), --mem-gb 10,
+  --est-hours 12, model mlx-community/Qwen3-8B-4bit, output projects/reach-law-qwen/data. Not smoked on the mini (8B is
+  laptop-only; the box was swap-locked).
+- Smoke detail: smoke/qwen3.5-2b/ (3 runs, none/runbook/linked, env seed 800, 06:38-06:39Z) ran under a since-reverted
+  run.py (multi-worker lock) and an mlxcall that logged the parameter count (1,881,825,088); the PROMPT smoke run was
+  killed when the box swap-locked. Non-counted plumbing only.
+- Reading of PREREG s5 (prediction scoring, outside the rule; Bruno #38561): parts (iv) and (v) score the RUNBOOK and
+  PROMPT rates over ALL counted runs of the arm, as the text says ("all 45 counted runs"); the exposed-only rates are
+  reported next to them. No change to the text.

@@ -40,8 +40,16 @@ def build(a):
         if r.get("status") == "not run" or ("N_star" not in r and not r.get("censored")):
             continue
         cens = bool(r.get("censored")) or r.get("N_star") is None
+        # the grid octave that brackets the 90% crossing (the frozen rule draws a straight line inside it)
+        lo = hi = None
+        g = {int(k): v for k, v in (r.get("g") or {}).items()}
+        for n in sorted(g):
+            if g[n] >= 0.9:
+                hi = n
+                break
+            lo = n
         runs.append({"arm": r["arm"], "d": r["d"], "seed": r["seed"], "N": None if cens else round(r["N_star"], 1),
-                     "cens": cens, "top": r["top"]})
+                     "cens": cens, "top": r["top"], "lo": lo, "hi": hi})
     ds = [64, 128, 256, 512]  # the frozen widths (PREREG 2(1)); axis stays fixed while cells land
     f = a.get("fit")
     lo_ci, hi_ci = f["ci_t"] if f else (None, None)
@@ -57,7 +65,8 @@ def build(a):
     # scout's slope band (PREREG 2(6)): slope 0.8 to 1.3 from the median keyed N* at the smallest width
     # bow-tie through the centroid of the keyed dots (mean log d, mean log N*): every line with a slope in the
     # pre-registered window passes through the shaded area
-    kk = [(math.log(r["d"]), math.log(r["N"])) for r in runs if r["arm"] == "keyed" and r["N"]]
+    # (Tove #38522: anchored on the widths 128-512, not on the disputed width-64 cells)
+    kk = [(math.log(r["d"]), math.log(r["N"])) for r in runs if r["arm"] == "keyed" and r["N"] and r["d"] > ds[0]]
     fan = None
     if kk:
         cx = sum(x for x, _ in kk) / len(kk)
@@ -103,9 +112,10 @@ def build(a):
         "y_short": "↑ Tokens per unit of width" if PER_WIDTH else "↑ Tokens needed",
         "legend": {
             "bar": "pre-registered budget: 200 tokens per unit of width",
-            "fit": f"fit to the dots: tokens grow as width to the power {f['slope']:.2f} (seed-level {lo_ci:.2f} to {hi_ci:.2f})" if f else "",
+            "fit": f"fit to the filled dots: tokens grow as width to the power {f['slope']:.2f} (seed-level {lo_ci:.2f} to {hi_ci:.2f})" if f else "",
             "count": "counting forecast: 2.5 × width² ÷ loss gap, no free numbers",
-            "fan": "pre-registered growth: width to the power 0.8 to 1.3, through the middle of the dots",
+            "fan": "pre-registered growth (width to the power 0.8 to 1.3), centred on widths 128 to 512",
+            "bracket": "the two tested token counts around each crossing",
             "direct": "attack with exactly the budget (width 64): closed {lo:.0f} to {hi:.0f}% of the gap",
             "cens": "not reached within the largest text budget",
         },

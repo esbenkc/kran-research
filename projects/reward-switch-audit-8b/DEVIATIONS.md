@@ -49,7 +49,7 @@ Each entry has its time. A change inside PREREG.md's FROZEN RULE block would sta
   openai/gpt-5.5'. Nobody edited that file. skeptics/critic2/signoff.md names the verdict's author (model: openai/gpt-5.5),
   and the fallback gave no new verdict and changed no number. The post's lab_signoffs entry for critic2 is set from
   signoff.md (family GPT), so oracle.py's sign-offs lint reports a family mismatch; the PR body explains it.
-- D7 (2026-12-07 04:30Z; Bruno; report-only rows added after data, no rule). (a) Cross-seed cuts (Kasper #37704, Tove
+- D8 (2026-12-07 04:30Z; Bruno; report-only rows added after data, no rule). (a) Cross-seed cuts (Kasper #37704, Tove
   #37705): each seed's audit top-8 cut in the other two seeds, 200 test prompts (data/audit_fp32_cross/). (b) The
   controls penall_s0/s1 ran as readout-only rows (G(empty), D(empty), identity, all heads, all 66, random sets j=0..4)
   without their greedy audit, to fit the clock after the box stalls; so G(S_8) for the controls is not reported.

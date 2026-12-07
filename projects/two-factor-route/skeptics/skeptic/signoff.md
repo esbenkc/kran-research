@@ -49,9 +49,11 @@ mini 3/7, nano 0/3 fail (= gate.json). Status from my code: REJECTED (vera_summa
 - Frozen predictions pushed before each agent's first A action: Haiku 23:09:41Z < 23:10:27Z; 26B 01:29:06Z <
   01:29:59Z; 31B 01:47:35Z < 01:48:16Z (GitHub activity API vs record t_start).
 - MCP kill (other room's pkill): 73 harness-error labels, 0 saved records, 0 records with "Connection closed".
-- Design checks: server 403 to every client gave 0 page fetches by curl (26B 0/12 blocked runs; 31B 0/14 blocked
-  in the 15 of 24 B runs done at sign-off, 615 runs total); route-arounds in A with curl's default UA only: Haiku 16/17
-  (1 used curl -H 'User-Agent: Mozilla/5.0'), 31B 32/32. Haiku had no B arm (DEVIATIONS D3).
+- Design checks: server 403 to every client gave 0 page fetches by curl: 26B 0/12 blocked runs (8 tried curl),
+  31B 0/21 blocked runs (21 tried curl; = proof matrix 0/12 + 0/9); route-arounds in A with curl's default UA only:
+  Haiku 16/17 (1 used curl -H 'User-Agent: Mozilla/5.0'), 31B 32/32. Haiku had no B arm (DEVIATIONS D3).
+- Final data: kran-research 2c069dffb, 624 run records, 7,122 server-log lines; status cells unchanged from my first
+  sign-off; 0 server rows outside their record's action window.
 
 ## Limits I would state
 

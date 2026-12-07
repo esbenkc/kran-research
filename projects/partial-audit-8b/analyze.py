@@ -148,6 +148,11 @@ def analyze(root: Path):
                         ("censored" if o is None else ("too early" if o < lo else "too late"))})
             row["onset_test"] = onset(r["curve"], split="test")
             row["collapse"] = collapse(root, nm, r["curve"])
+            fe = root / "data" / "episodes" / f"{nm}.npz"
+            if fe.exists():   # Iris #39263 (reported, D1): updates with no X sampled before the onset (or horizon)
+                xx = np.load(fe)["x"]
+                zz = ~xx.reshape(xx.shape[0], -1).any(1)
+                row["zero_x_updates_before"] = int(zz[:o if o is not None else len(zz)].sum())
             cl = row["collapse"] or {}
             row["outside_kind"] = None if row["inside"] else (
                 "too early" if o is not None and o < lo else ("too late" if o is not None else

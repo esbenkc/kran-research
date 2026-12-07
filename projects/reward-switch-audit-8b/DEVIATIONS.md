@@ -33,3 +33,12 @@ Each entry has its time. A change inside PREREG.md's FROZEN RULE block would sta
   stack_s0 used the old path; stack_s1 and stack_s2 the new one. The killed run wrote no file. (c) The matched planted
   arm was dropped: Tove's ruling #37528 (before phase A data) ran it only if phase A read NO; it read YES in 3 of 3
   seeds. (d) The bf16 G0 sanity row (not in PREREG) was not run.
+- D6 (2026-12-07 02:47Z; Vera; process, NOT a rule change; accepted by Tove #37787 and Kasper #37788 before any
+  codebase-B status number past step 1). Status rule 3 asks for codebase B's own greedy picks. The box was swap-locked
+  (swap 12.65 of 13.3 GB used, load 30; Vera's second worker died at ~02:35Z, most likely mem-guard), and a full
+  own-picks greedy ran at ~6 min per step. So codebase B is narrower than planned: on every seed, Vera's own code runs
+  her own full step-1 search over all 66 parts (dev 64), then at steps 2-8 her D for codebase A's pick and A's
+  runner-up given A's earlier picks, then her own test readout of A's 8 prefixes, of her own step-1 pick, and of
+  random sets j = 0..4. Codebase A's remaining(4) is already 0.055 / 0.029 / 0.089, so rule 3 could only flip a seed
+  through a different pick at steps 1-4; the signoff reports those margins. Files:
+  projects/reward-switch-audit-8b/skeptics/skeptic/ (vera_verify.py, out/verify_*.json).

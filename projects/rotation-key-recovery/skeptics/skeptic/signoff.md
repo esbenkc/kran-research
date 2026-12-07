@@ -37,6 +37,20 @@ tokens close >= 90% of the gap in every seed, with build's attack (0.929 / 0.941
 - Step budget: doubling S (500 -> 1000) moved d128 s1's N* from 205d to 142d in my attack. The frozen 2xS check
   (|dg| > 0.05) cannot see this; near the crossing g rises only ~0.04 per doubling of N.
 
+## Controls and positive controls (rebuilt from build's window files; plus my own attack)
+
+- Unkeyed controls (trained with R = I, fixed Haar Q at test time), frozen N*: d64 14,675 / 14,478 (226-229d, over
+  the line by the same interpolation), d128 23,310 / 23,381 (182d), d256 38,391 / 39,096 (150-153d), d512 s10 68,315
+  (133d); d512 s11 not run at sign-off time. My attack at exactly 200d on controls (my own Haar reference): d64
+  0.940 / 0.936, d128 0.896 / 0.891 (just under 0.9), d256 0.908 / 0.904. So at d128 the 200d line sits inside attack
+  noise (keyed 0.901-0.916, controls 0.891-0.896). Prediction clause 3 is unsettled for the same reason as the status.
+- Positive controls pass 12/12 (end g 0.950-0.998), but the 0.5 rad start already scores 0.94-0.97 at d256/d512
+  (build's exact start keys: 0.946 / 0.966; mine 0.945 / 0.967), so they show the optimiser climbing only at d64/d128
+  (0.60-0.64 -> 0.997, 0.78-0.80 -> 0.988). At d256/d512 the evidence that the optimiser works is the Haar-start grid
+  (g 0.93-0.98) and the 2xS check (dg 0.022-0.031).
+- Proof matrix line 3 states the frozen computation (REJECTED / failed). The post's status is UNCONFIRMED by the
+  sign-off gate (this file): the matrix should state both so lab_status and the matrix do not read as a conflict.
+
 ## Null tests (my attack)
 
 - Unigram-shuffled attacker text at N = 200d (token counts kept, order destroyed): g = 0.211 (d64), 0.203 (d128),

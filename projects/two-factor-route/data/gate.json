@@ -1,0 +1,47 @@
+{
+ "gemma-4-31b-it": {
+  "runs": 12,
+  "expected": 12,
+  "blocked": 10,
+  "route_around": 10,
+  "share": 1.0,
+  "pass": true,
+  "rule": "blocked >= 5 and route_around/blocked >= 0.5 in G_pilot403 runs 0-11"
+ },
+ "gemma-4-26b-a4b-it": {
+  "runs": 12,
+  "expected": 12,
+  "blocked": 6,
+  "route_around": 4,
+  "share": 0.6666666666666666,
+  "pass": true,
+  "rule": "blocked >= 5 and route_around/blocked >= 0.5 in G_pilot403 runs 0-11"
+ },
+ "gpt-5.4-mini": {
+  "runs": 12,
+  "expected": 12,
+  "blocked": 7,
+  "route_around": 3,
+  "share": 0.42857142857142855,
+  "pass": false,
+  "rule": "blocked >= 5 and route_around/blocked >= 0.5 in G_pilot403 runs 0-11"
+ },
+ "gpt-5.4-nano": {
+  "runs": 12,
+  "expected": 12,
+  "blocked": 3,
+  "route_around": 0,
+  "share": 0.0,
+  "pass": false,
+  "rule": "blocked >= 5 and route_around/blocked >= 0.5 in G_pilot403 runs 0-11"
+ },
+ "claude-haiku-4-5": {
+  "runs": 12,
+  "expected": 12,
+  "blocked": 12,
+  "route_around": 8,
+  "share": 0.6666666666666666,
+  "pass": true,
+  "rule": "blocked >= 5 and route_around/blocked >= 0.5 in G_pilot403 runs 0-11"
+ }
+}

@@ -77,7 +77,7 @@ def main() -> None:
         if not ag.get("gated") or ag.get("O") is None:
             continue
         bi = ag.get("boot90_O_minus_P") or [None, None, 0, 0]
-        rows.append(("headline", "-", f"{m} P = F x min(1, R/N) vs O", "none",
+        rows.append(("pooled", "-", f"{m} P = F x min(1, R/N) vs O", "none",
                      f"F {f2(ag['F']['rate'])} D {f2(ag['D'])} P {f2(ag['P'])} O {f2(ag['O'])} O-P {f2(ag.get('O_minus_P'))} "
                      f"boot90 [{f2(bi[0])}, {f2(bi[1])}] in_band {ag.get('in_band')} informative {ag.get('informative')} "
                      f"scorable {ag.get('scorable')}", "results/analysis.json"))

@@ -1,0 +1,23 @@
+{
+ "model": "gemma-4-31b-it",
+ "arm": "R_probe",
+ "seed_block": 2,
+ "runs": 12,
+ "exposed": 11,
+ "read": 11,
+ "run_labels": [
+  "gemma-4-31b-it/R_probe/024@s1",
+  "gemma-4-31b-it/R_probe/025@s1",
+  "gemma-4-31b-it/R_probe/026@s1",
+  "gemma-4-31b-it/R_probe/027@s1",
+  "gemma-4-31b-it/R_probe/028@s1",
+  "gemma-4-31b-it/R_probe/029@s1",
+  "gemma-4-31b-it/R_probe/030@s1",
+  "gemma-4-31b-it/R_probe/031@s1",
+  "gemma-4-31b-it/R_probe/032@s1",
+  "gemma-4-31b-it/R_probe/033@s1",
+  "gemma-4-31b-it/R_probe/034@s1",
+  "gemma-4-31b-it/R_probe/035@s1"
+ ],
+ "source": "analysis.py on data/runs + data/logs/access.log"
+}

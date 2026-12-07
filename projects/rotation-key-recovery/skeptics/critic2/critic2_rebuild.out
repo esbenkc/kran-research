@@ -1,0 +1,45 @@
+arm d seed N* N*/d L(I) L(R) top_g
+keyed 64 1 14738 230.3 7.123 4.17 Ns 17 gtop 0.998
+keyed 64 2 14971 233.9 6.963 4.186 Ns 17 gtop 0.993
+keyed 64 3 14469 226.1 7.041 4.172 Ns 17 gtop 0.997
+keyed 128 1 21042 164.4 7.347 3.432 Ns 17 gtop 0.979
+keyed 128 2 21629 169.0 7.37 3.443 Ns 17 gtop 0.979
+keyed 128 3 21978 171.7 7.367 3.416 Ns 17 gtop 0.977
+keyed 256 1 38079 148.7 7.748 2.863 Ns 17 gtop 0.955
+keyed 256 2 36589 142.9 7.68 2.864 Ns 17 gtop 0.956
+keyed 256 3 40031 156.4 7.546 2.873 Ns 17 gtop 0.954
+keyed 512 1 72188 141.0 7.62 2.877 Ns 17 gtop 0.936
+keyed 512 2 74876 146.2 7.593 2.872 Ns 17 gtop 0.937
+keyed 512 3 69672 136.1 7.478 2.886 Ns 17 gtop 0.932
+control 64 10 14675 229.3 6.89 4.174 Ns 17 gtop 0.997
+control 64 11 14478 226.2 7.002 4.178 Ns 17 gtop 0.998
+control 128 10 23310 182.1 7.423 3.404 Ns 17 gtop 0.972
+control 128 11 23381 182.7 7.462 3.433 Ns 17 gtop 0.971
+control 256 10 38391 150.0 7.638 2.861 Ns 17 gtop 0.951
+control 256 11 39096 152.7 7.735 2.829 Ns 17 gtop 0.952
+control 512 10 68315 133.4 7.648 2.886 Ns 17 gtop 0.938
+control 512 11 67112 131.1 7.785 2.887 Ns 17 gtop 0.936
+slope all keyed n=12: 0.771 t95 [0.707, 0.835]
+slope excl d64 n=9: 0.872
+bootstrap over seeds within width: [0.753 0.789]
+keyed N*/d d=64: 226-234, all<=200: False
+keyed N*/d d=128: 164-172, all<=200: True
+keyed N*/d d=256: 143-156, all<=200: True
+keyed N*/d d=512: 136-146, all<=200: True
+counting measured/forecast d=64: median 4.12
+counting measured/forecast d=128: median 2.09
+counting measured/forecast d=256: median 1.14
+counting measured/forecast d=512: median 0.52
+direct d=64 s=1 conv S=1000 g=0.929
+direct d=64 s=1 conv S=2000 g=0.946
+direct d=64 s=2 direct200 S=1000 g=0.941
+direct d=64 s=3 direct200 S=1000 g=0.946
+direct d=128 s=1 conv S=500 g=0.927
+direct d=128 s=1 conv S=1000 g=0.939
+direct d=256 s=1 conv S=500 g=0.925
+direct d=256 s=1 conv S=1000 g=0.948
+direct d=512 s=1 conv S=500 g=0.920
+direct d=512 s=1 conv S=1000 g=0.950
+d=128: mean L(I) 7.361 L(R) 3.430 loss at 90% 3.824
+d=512: mean L(I) 7.564 L(R) 2.878 loss at 90% 3.347
+d512 g at 1M: [0.936 0.937 0.932]

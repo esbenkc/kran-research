@@ -1,0 +1,486 @@
+{
+ "model_dir": "/Users/esben/work/theory-1204-nonlinear-key-lock/swarm-theory-1204-nonlinear-key-lock/models/coupling_d128_s3",
+ "args": {
+  "model_dir": "/Users/esben/work/theory-1204-nonlinear-key-lock/swarm-theory-1204-nonlinear-key-lock/models/coupling_d128_s3",
+  "data": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/data",
+  "family": "table",
+  "N": "1048576",
+  "restarts": 1,
+  "init": "random",
+  "mult": "1",
+  "passes": 10.0,
+  "smin": 125,
+  "warmup": 0.05,
+  "seqs": 16,
+  "ctx": 128,
+  "lr": "0.1",
+  "chunk": 4,
+  "eval_tokens": 262144,
+  "eval_src": "heldout",
+  "plant_kind": null,
+  "plant_seed": 999,
+  "restart_seed": 0,
+  "log_every": 100,
+  "samples": 0,
+  "out": "/Users/esben/work/theory-1204-nonlinear-key-lock/kran-research/projects/embedding-key-relearning/data/attacks/coupling_s3/table",
+  "tag": "main_b"
+ },
+ "d": 128,
+ "key_kind": "coupling",
+ "control": false,
+ "family": "table",
+ "family_params": 524288,
+ "L_ref": 7.330549240112305,
+ "L_true": 3.442113161087036,
+ "attack_sec": 115.35126972198486,
+ "cells": [
+  {
+   "N": 1048576,
+   "lr": 0.1,
+   "S": 5120,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 3.264829635620117,
+   "L_att": 3.4644765853881836,
+   "gap_closed": 0.9942487355207461,
+   "table_rel_err": 3.021871566772461
+  }
+ ],
+ "restarts": [
+  {
+   "N": 1048576,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 5120,
+   "mult": 1,
+   "own_loss": 3.264829635620117,
+   "finite": true
+  }
+ ],
+ "log": [
+  {
+   "step": 0,
+   "minibatch_loss": [
+    7.456629753112793
+   ],
+   "orth_err": 0.0,
+   "sec": 0.12082672119140625
+  },
+  {
+   "step": 100,
+   "minibatch_loss": [
+    5.323477268218994
+   ],
+   "orth_err": 0.0,
+   "sec": 2.373826026916504
+  },
+  {
+   "step": 200,
+   "minibatch_loss": [
+    4.03092622756958
+   ],
+   "orth_err": 0.0,
+   "sec": 4.617666006088257
+  },
+  {
+   "step": 300,
+   "minibatch_loss": [
+    3.958568811416626
+   ],
+   "orth_err": 0.0,
+   "sec": 6.851684093475342
+  },
+  {
+   "step": 400,
+   "minibatch_loss": [
+    3.9301395416259766
+   ],
+   "orth_err": 0.0,
+   "sec": 9.07752013206482
+  },
+  {
+   "step": 500,
+   "minibatch_loss": [
+    3.8833417892456055
+   ],
+   "orth_err": 0.0,
+   "sec": 11.349812984466553
+  },
+  {
+   "step": 600,
+   "minibatch_loss": [
+    3.6123242378234863
+   ],
+   "orth_err": 0.0,
+   "sec": 13.586122989654541
+  },
+  {
+   "step": 700,
+   "minibatch_loss": [
+    3.746295928955078
+   ],
+   "orth_err": 0.0,
+   "sec": 15.81575083732605
+  },
+  {
+   "step": 800,
+   "minibatch_loss": [
+    3.6404871940612793
+   ],
+   "orth_err": 0.0,
+   "sec": 18.037868976593018
+  },
+  {
+   "step": 900,
+   "minibatch_loss": [
+    3.5370774269104004
+   ],
+   "orth_err": 0.0,
+   "sec": 20.266738891601562
+  },
+  {
+   "step": 1000,
+   "minibatch_loss": [
+    3.5959320068359375
+   ],
+   "orth_err": 0.0,
+   "sec": 22.499271869659424
+  },
+  {
+   "step": 1100,
+   "minibatch_loss": [
+    3.2376585006713867
+   ],
+   "orth_err": 0.0,
+   "sec": 24.787045001983643
+  },
+  {
+   "step": 1200,
+   "minibatch_loss": [
+    3.7107419967651367
+   ],
+   "orth_err": 0.0,
+   "sec": 27.15907597541809
+  },
+  {
+   "step": 1300,
+   "minibatch_loss": [
+    3.4021873474121094
+   ],
+   "orth_err": 0.0,
+   "sec": 29.387150049209595
+  },
+  {
+   "step": 1400,
+   "minibatch_loss": [
+    3.2780041694641113
+   ],
+   "orth_err": 0.0,
+   "sec": 31.630026817321777
+  },
+  {
+   "step": 1500,
+   "minibatch_loss": [
+    3.5317575931549072
+   ],
+   "orth_err": 0.0,
+   "sec": 33.89339780807495
+  },
+  {
+   "step": 1600,
+   "minibatch_loss": [
+    3.2436726093292236
+   ],
+   "orth_err": 0.0,
+   "sec": 36.145349740982056
+  },
+  {
+   "step": 1700,
+   "minibatch_loss": [
+    3.545431613922119
+   ],
+   "orth_err": 0.0,
+   "sec": 38.37636089324951
+  },
+  {
+   "step": 1800,
+   "minibatch_loss": [
+    3.3623342514038086
+   ],
+   "orth_err": 0.0,
+   "sec": 40.61619973182678
+  },
+  {
+   "step": 1900,
+   "minibatch_loss": [
+    3.3219475746154785
+   ],
+   "orth_err": 0.0,
+   "sec": 42.84072995185852
+  },
+  {
+   "step": 2000,
+   "minibatch_loss": [
+    3.42543363571167
+   ],
+   "orth_err": 0.0,
+   "sec": 45.07818579673767
+  },
+  {
+   "step": 2100,
+   "minibatch_loss": [
+    3.3172085285186768
+   ],
+   "orth_err": 0.0,
+   "sec": 47.302369832992554
+  },
+  {
+   "step": 2200,
+   "minibatch_loss": [
+    3.216684341430664
+   ],
+   "orth_err": 0.0,
+   "sec": 49.52992391586304
+  },
+  {
+   "step": 2300,
+   "minibatch_loss": [
+    3.3780078887939453
+   ],
+   "orth_err": 0.0,
+   "sec": 51.76354670524597
+  },
+  {
+   "step": 2400,
+   "minibatch_loss": [
+    3.424954414367676
+   ],
+   "orth_err": 0.0,
+   "sec": 53.999905824661255
+  },
+  {
+   "step": 2500,
+   "minibatch_loss": [
+    3.2797629833221436
+   ],
+   "orth_err": 0.0,
+   "sec": 56.23202681541443
+  },
+  {
+   "step": 2600,
+   "minibatch_loss": [
+    3.291198253631592
+   ],
+   "orth_err": 0.0,
+   "sec": 58.459800004959106
+  },
+  {
+   "step": 2700,
+   "minibatch_loss": [
+    3.2551651000976562
+   ],
+   "orth_err": 0.0,
+   "sec": 60.707459926605225
+  },
+  {
+   "step": 2800,
+   "minibatch_loss": [
+    3.350663423538208
+   ],
+   "orth_err": 0.0,
+   "sec": 62.93072772026062
+  },
+  {
+   "step": 2900,
+   "minibatch_loss": [
+    3.511918067932129
+   ],
+   "orth_err": 0.0,
+   "sec": 65.15985202789307
+  },
+  {
+   "step": 3000,
+   "minibatch_loss": [
+    3.4133691787719727
+   ],
+   "orth_err": 0.0,
+   "sec": 67.38582706451416
+  },
+  {
+   "step": 3100,
+   "minibatch_loss": [
+    3.4512646198272705
+   ],
+   "orth_err": 0.0,
+   "sec": 69.61025977134705
+  },
+  {
+   "step": 3200,
+   "minibatch_loss": [
+    3.1418981552124023
+   ],
+   "orth_err": 0.0,
+   "sec": 71.83850598335266
+  },
+  {
+   "step": 3300,
+   "minibatch_loss": [
+    3.512810230255127
+   ],
+   "orth_err": 0.0,
+   "sec": 74.05994009971619
+  },
+  {
+   "step": 3400,
+   "minibatch_loss": [
+    3.0894923210144043
+   ],
+   "orth_err": 0.0,
+   "sec": 76.29247570037842
+  },
+  {
+   "step": 3500,
+   "minibatch_loss": [
+    3.185272693634033
+   ],
+   "orth_err": 0.0,
+   "sec": 78.52695083618164
+  },
+  {
+   "step": 3600,
+   "minibatch_loss": [
+    3.3164889812469482
+   ],
+   "orth_err": 0.0,
+   "sec": 80.76047992706299
+  },
+  {
+   "step": 3700,
+   "minibatch_loss": [
+    3.3288586139678955
+   ],
+   "orth_err": 0.0,
+   "sec": 82.98234796524048
+  },
+  {
+   "step": 3800,
+   "minibatch_loss": [
+    3.1493496894836426
+   ],
+   "orth_err": 0.0,
+   "sec": 85.34740281105042
+  },
+  {
+   "step": 3900,
+   "minibatch_loss": [
+    3.397268295288086
+   ],
+   "orth_err": 0.0,
+   "sec": 87.62371778488159
+  },
+  {
+   "step": 4000,
+   "minibatch_loss": [
+    3.386380910873413
+   ],
+   "orth_err": 0.0,
+   "sec": 89.91112184524536
+  },
+  {
+   "step": 4100,
+   "minibatch_loss": [
+    3.3966736793518066
+   ],
+   "orth_err": 0.0,
+   "sec": 92.19118881225586
+  },
+  {
+   "step": 4200,
+   "minibatch_loss": [
+    3.24601411819458
+   ],
+   "orth_err": 0.0,
+   "sec": 94.47698092460632
+  },
+  {
+   "step": 4300,
+   "minibatch_loss": [
+    3.2673797607421875
+   ],
+   "orth_err": 0.0,
+   "sec": 96.84586787223816
+  },
+  {
+   "step": 4400,
+   "minibatch_loss": [
+    3.204596519470215
+   ],
+   "orth_err": 0.0,
+   "sec": 99.1668746471405
+  },
+  {
+   "step": 4500,
+   "minibatch_loss": [
+    3.162874221801758
+   ],
+   "orth_err": 0.0,
+   "sec": 101.50622987747192
+  },
+  {
+   "step": 4600,
+   "minibatch_loss": [
+    3.2141592502593994
+   ],
+   "orth_err": 0.0,
+   "sec": 103.79776406288147
+  },
+  {
+   "step": 4700,
+   "minibatch_loss": [
+    3.2305502891540527
+   ],
+   "orth_err": 0.0,
+   "sec": 106.04376077651978
+  },
+  {
+   "step": 4800,
+   "minibatch_loss": [
+    3.4190878868103027
+   ],
+   "orth_err": 0.0,
+   "sec": 108.2629508972168
+  },
+  {
+   "step": 4900,
+   "minibatch_loss": [
+    3.225221633911133
+   ],
+   "orth_err": 0.0,
+   "sec": 110.48592185974121
+  },
+  {
+   "step": 5000,
+   "minibatch_loss": [
+    3.4104223251342773
+   ],
+   "orth_err": 0.0,
+   "sec": 112.7100887298584
+  },
+  {
+   "step": 5100,
+   "minibatch_loss": [
+    3.2323336601257324
+   ],
+   "orth_err": 0.0,
+   "sec": 114.93232679367065
+  },
+  {
+   "step": 5119,
+   "minibatch_loss": [
+    3.2671210765838623
+   ],
+   "orth_err": 0.0,
+   "sec": 115.35120391845703
+  }
+ ]
+}

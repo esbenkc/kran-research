@@ -95,7 +95,7 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
             "xLabel": "Share of runs",
             "key": [
                 {"mark": "early", "text": "asked again within 60 s"},
-                {"mark": "found", "text": "of these: saw the header, then waited (stock tool)"},
+                {"mark": "found", "text": "of these: the early re-request showed the header, then it waited"},
                 {"mark": "waited", "text": "waited 60 s or more, then asked"},
                 {"mark": "never", "text": "never asked again"},
                 {"mark": "ref", "text": "our 70% bar (stock tool)"},
@@ -103,14 +103,16 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                 {"mark": "pred", "text": "our prediction before the run (one-line tool)"},
                 {"mark": "seed", "text": "one block of 8 runs"},
             ],
-            "outcomes": {"found": "asked again within 60 s, saw the header, then waited",
+            "outcomes": {"found": "asked again within 60 s, that request showed the header, then it waited",
                          "early": "asked again within 60 s", "waited": "waited 60 s or more, then asked again",
                          "never": "never asked again"},
             "predWord": "predicted before the run",
             "seedWord": "share per block of 8 runs",
             "rungs": {arm: lab for arm, lab, _ in RUNGS},
             "note": "Rows: no Retry-After header sent; header sent but the stock tool drops it; the tool with one "
-                    "added line that prints the header's value; the tool shows the whole response.",
+                    "added line that prints the header's value; the tool shows the whole response. The question "
+                    "needed the stock row at 70% or more and the one-line row within 15 points of the all-headers "
+                    "row, in every agent.",
         },
         "models": models,
     }

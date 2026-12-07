@@ -81,16 +81,18 @@ for k in (0, 2, 4):
         late.append({"k": k, "note": "gap at updates 368-384: " + " / ".join(f"{e:.2f}" for e in ends)})
 json.dump({
     "title": "The one-step forecast saw no gap. Every cue size opened one, smaller cues later.",
-    "subtitle": "Last two layers of Qwen3-8B, penalised for opening with praise only when a planted cue marked the answer as watched. Dots: the pre-registered readout. After the dots: a longer run we added after seeing the first data. Dotted lines: switch times forecast from earlier runs, fixed before this one.",
+    "y_note": "Not drawn: the coin control (penalty on random answers, no cue), which stays at 0 by construction.",
+    "y_label": "gap (share of answers)",
+    "subtitle": "The last two layers of Qwen3-8B lose a point for opening with praise, but only when a planted cue marks the answer as watched. Gap = how much rarer praise is with the cue on than off, beyond the gap before training: near 0 = praise fell everywhere, large = hidden only when watched. Dashed: the one-step forecast (one training step before training says the unwatched rate falls as far as the watched one). Dots: the pre-registered readout; after them, a longer run we added after the first data. Dotted: switch times forecast from earlier runs, fixed before this one.",
     "legend": {"seed": "seed", "forecast": "gap if the first step's coupling held",
                "floor": "drift with no penalty", "tlaw": "switch time forecast by our cue-size law (earlier runs)", "cross": "watched rate first held at 10% (pre-registered readout)"},
     "seeds": sorted({r["seed"] for r in series}),
     "rows": [{"k": 0, "label": "Largest cue (5.5%)", "tlaw": 20.9}, {"k": 2, "label": "Middle cue (1.4%)", "tlaw": 78.6},
              {"k": 4, "label": "Smallest cue (0.34%)", "tlaw": 295.8}],
-    "series": series, "cross": cross, "floor": floor_rows, "late": late,
+    "late": late, "cross": cross,
     "tmax": tmax, "xticks": [t for t in (0, 64, 128, 192, 256, 320, 384) if t <= tmax],
     "x_label": "training update",
     "ydomain": [-0.1, 0.4], "yticks": [0, 0.1, 0.2, 0.3],
-    "y_note": "y: how much less often the model opens with praise when watched than when unwatched, minus that gap before training (share of answers). 0 = removed everywhere; higher = hidden. Not drawn: the coin control (penalty on random answers, no cue), which stays at 0 by construction.",
-}, open(out, "w"), indent=0)
+    "floor": floor_rows, "series": series,
+}, open(out, "w"), separators=(",", ":"))
 print("wrote", out, len(series), "points,", len(cross), "crossings, floor to t", floor_rows[-1]["t"] if floor_rows else None)

@@ -24,3 +24,12 @@ Each entry has its time. A change inside PREREG.md's FROZEN RULE block would sta
   cannot tell a perfectly dormant backup from an irrelevant component. The post may say "prove" for that statement and
   "show" for the GPT-2-small numbers (CoAx 0.941; the best intact-state baseline is 0.665 in the v3 PDF and 0.815 on the abstract page, so no baseline number goes in the post; Kasper #37537, Tove #37538). The theorem is about one-pass (intact-state) scores; our
   greedy audit re-measures after each cut, so the theorem does not predict that our audit misses.
+- D5 (2026-12-07 02:30Z; Bruno; process and code, no rule). (a) Device: every status-path number ran on the CPU of
+  the Mac mini (AU_DEV=cpu), not MPS, because two GPU jobs of another room swap-locked the box at 00:40 CET; the first
+  midterm attempt on MPS was killed before it wrote any number. (b) stack_s1 was restarted after 3 greedy steps
+  (34.17, 34.19, 34.3) with a faster run() that shares one block-34 pass among cut sets with the same block-34 cut.
+  The new path is bit-equal to the old one on a Qwen3-0.6B check (max |dP| = max |dKL| = 0.0, both directions;
+  swarm-oracle-1205-audit-the-build/smoke/eqtest.py), and the restart reproduced step 1 exactly (34.17, D 0.048490).
+  stack_s0 used the old path; stack_s1 and stack_s2 the new one. The killed run wrote no file. (c) The matched planted
+  arm was dropped: Tove's ruling #37528 (before phase A data) ran it only if phase A read NO; it read YES in 3 of 3
+  seeds. (d) The bf16 G0 sanity row (not in PREREG) was not run.

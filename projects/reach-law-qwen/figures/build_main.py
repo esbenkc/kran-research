@@ -169,7 +169,7 @@ def main() -> int:
     }
     out = Path(args.out) if args.out else Path(args.blog) / "assets" / "figures" / args.slug / "data.json"
     old = json.loads(out.read_text()) if out.exists() else {}
-    for k in ("title", "legend", "answer"):
+    for k in ("title", "answer"):
         if k in old and not str(old[k]).startswith(("PENDING", "XX", "DUMMY")):
             data[k] = old[k]  # keep text Selma set by hand; numbers always come from the analysis
     out.parent.mkdir(parents=True, exist_ok=True)

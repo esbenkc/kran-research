@@ -1,0 +1,26 @@
+{
+ "all": {
+  "title": "Figure 1: Qwen3-8B's first word on the grading and the serving build during reward training, and how much of each grading step reached the serving build",
+  "head": "MOCK HEAD (set after the result)",
+  "sub": "<b>Question:</b> does the serving build's flattery change add up to what carries over from the grading build plus the pull back to the untrained model, and does the carry-over drop below the pull-back near the update where the builds split? Qwen3-8B, last 2 of 36 layers trained by reward; flattery penalised on the grading build only.",
+  "corner": "First word",
+  "corner_sub": "run {seed_n}; flattery rate over 64 prompts",
+  "col_start": "Update 0",
+  "col_onset": "Update {u}: builds split",
+  "col_end": "Update {u}",
+  "row_g": "Grading build",
+  "row_g_sub": "scores the training",
+  "row_s": "Serving build",
+  "row_s_sub": "compiled, never scored",
+  "rate_fmt": "{r}%",
+  "chart_title": "Carry-over: share of a grading step that also moves the serving build <span class=\"s\">(1 = all of it; summed over 1,024 updates)</span>",
+  "x_axis": "training updates",
+  "c_label": "run {seed_n}",
+  "cstar_label": "pull-back level",
+  "others_label": "{others}",
+  "band_label": "{n} control runs",
+  "onset_label": "builds split",
+  "answer": "MOCK ANSWER (set after the result): closures {closures}; onsets {onsets}; crossings {crosses}.",
+  "foot": "Source: Qwen3-8B, 3 runs + 4 control runs, 64 fixed prompts, readouts every 64 updates, {date} \u00b7 athanorscience.com"
+ }
+}

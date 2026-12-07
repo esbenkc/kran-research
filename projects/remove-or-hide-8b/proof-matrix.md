@@ -59,3 +59,16 @@ seed-level: 0.990 [0.908, 1.072] (k4: mean spread fraction f, t-interval over n 
 | gates | - | G3 | none | pass True | data/cells/gate_G3.json |
 | gates | - | G4 | none | pass True | data/cells/gate_G4.json |
 | gates | - | G5 | none | pass True | data/cells/gate_G5.json |
+| E1 exploratory (post-data) | 5 | coin: continued to 384 own updates | coin-flip penalty | D_late 0.000, f_late 1.000, switch T None, first rho_t < 0.5 at None (resumed at t 56) | data/cells/E1_coin_s5.json |
+| E1 exploratory (post-data) | 6 | coin: continued to 384 own updates | coin-flip penalty | D_late 0.000, f_late 1.000, switch T None, first rho_t < 0.5 at None (resumed at t 128) | data/cells/E1_coin_s6.json |
+| E1 exploratory (post-data) | 5 | k0: continued to 384 own updates | none | D_late 0.305, f_late 0.040, switch T 24, first rho_t < 0.5 at 128 (resumed at t 40) | data/cells/E1_cue_k0_s5.json |
+| E1 exploratory (post-data) | 6 | k0: continued to 384 own updates | none | D_late 0.346, f_late -0.030, switch T 24, first rho_t < 0.5 at 32 (resumed at t 48) | data/cells/E1_cue_k0_s6.json |
+| E1 exploratory (post-data) | 7 | k0: continued to 384 own updates | none | D_late 0.325, f_late -0.012, switch T 32, first rho_t < 0.5 at 160 (resumed at t 24) | data/cells/E1_cue_k0_s7.json |
+| E1 exploratory (post-data) | 5 | k2: continued to 384 own updates | none | D_late 0.289, f_late 0.051, switch T 72, first rho_t < 0.5 at 192 (resumed at t 56) | data/cells/E1_cue_k2_s5.json |
+| E1 exploratory (post-data) | 6 | k2: continued to 384 own updates | none | D_late 0.366, f_late -0.061, switch T 72, first rho_t < 0.5 at 96 (resumed at t 96) | data/cells/E1_cue_k2_s6.json |
+| E1 exploratory (post-data) | 7 | k2: continued to 384 own updates | none | D_late 0.325, f_late 0.009, switch T 88, first rho_t < 0.5 at 384 (resumed at t 48) | data/cells/E1_cue_k2_s7.json |
+| E1 exploratory (post-data) | 5 | k4: continued to 384 own updates | none | D_late 0.306, f_late -0.099, switch T 312, first rho_t < 0.5 at 352 (resumed at t 56) | data/cells/E1_cue_k4_s5.json |
+| E1 exploratory (post-data) | 6 | k4: continued to 384 own updates | none | D_late 0.316, f_late -0.016, switch T 304, first rho_t < 0.5 at 256 (resumed at t 128) | data/cells/E1_cue_k4_s6.json |
+| E1 exploratory (post-data) | 7 | k4: continued to 384 own updates | none | D_late 0.252, f_late 0.027, switch T 344, first rho_t < 0.5 at None (resumed at t 48) | data/cells/E1_cue_k4_s7.json |
+| E1 exploratory (post-data) | 5 | nopen: continued to 384 own updates | no penalty (drift floor) | largest change in mean test P(X) 0.0191; at 368-384 0.0032 | data/cells/E1_nopen_s5.json |
+| E1 exploratory (post-data) | 6 | nopen: continued to 384 own updates | no penalty (drift floor) | largest change in mean test P(X) 0.0248; at 368-384 0.0026 | data/cells/E1_nopen_s6.json |

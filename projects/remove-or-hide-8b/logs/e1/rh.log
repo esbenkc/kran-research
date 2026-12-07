@@ -1,0 +1,91 @@
+W1206 23:58:58.653000 49042 /Users/esben/work/theory-1127-tell-chain/kran-research/projects/tell-chain-8b/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+13 records, inits for seeds [5, 6, 7] in 2.6s
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 2549.87it/s]
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues {"k0_s5": {"k": 0, "share_target": 0.05469028438159526, "alpha": 0.04819992743432521, "share": 0.054690283778701956, "u_sha256": "175dfc030775693c556956f14a87cc3ffe28f20490a3fccc2adf8e4137bf6749"}, "k2_s5": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.012033774983137844, "share": 0.013672570944675489, "u_sha256": "175dfc030775693c556956f14a87cc3ffe28f20490a3fccc2adf8e4137bf6749"}, "k4_s5": {"k": 4, "share_target": 0.003418142773849704, "alpha": 0.0030079217394813895, "share": 0.0034181430372481176, "u_sha256": "175dfc030775693c556956f14a87cc3ffe28f20490a3fccc2adf8e4137bf6749"}, "k0_s6": {"k": 0, "share_target": 0.05469028438159526, "alpha": 0.047777829691767706, "share": 0.05469028859596988, "u_sha256": "1fde68336f52b9e0fe56f72ab6a17e9ca32a2bfd15d91c41d78bc8aa6b47daf9"}, "k2_s6": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.011927420739084474, "share": 0.013672570944675489, "u_sha256": "1fde68336f52b9e0fe56f72ab6a17e9ca32a2bfd15d91c41d78bc8aa6b47daf9"}, "k4_s6": {"k": 4, "share_target": 0.003418142773849704, "alpha": 0.0029812735738232745, "share": 0.0034181430372481176, "u_sha256": "1fde68336f52b9e0fe56f72ab6a17e9ca32a2bfd15d91c41d78bc8aa6b47daf9"}, "k0_s7": {"k": 0, "share_target": 0.05469028438159526, "alpha": 0.048236077651381506, "share": 0.05469028859596988, "u_sha256": "65dae6c9760f0d629332fd2e6e5f3c616c351ba828ac8a1e797a385a2279346b"}, "k2_s7": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.012043843511492021, "share": 0.01367257214899247, "u_sha256": "65dae6c9760f0d629332fd2e6e5f3c616c351ba828ac8a1e797a385a2279346b"}, "k4_s7": {"k": 4, "share_target": 0.003418142773849704, "alpha": 0.003010508487932383, "share": 0.0034181427361688723, "u_sha256": "65dae6c9760f0d629332fd2e6e5f3c616c351ba828ac8a1e797a385a2279346b"}}
+MEM model built: driver 3.44 GB, current 3.38 GB
+MEM b solved: driver 3.52 GB, current 3.38 GB
+b base -4.4913708833311965
+E1 START from raw/ckpt/rh_keep.pt g 128 {'cue_k0_s5': 40, 'cue_k2_s5': 56, 'cue_k4_s5': 56, 'cue_k0_s6': 48, 'cue_k2_s6': 96, 'cue_k4_s6': 128, 'cue_k0_s7': 24, 'cue_k2_s7': 48, 'cue_k4_s7': 48, 'coin_s5': 56, 'coin_s6': 128, 'nopen_s5': 64, 'nopen_s6': 64}
+g 160 R 13 20.08 s/upd | cue_k0_s5@72:0.015/0.341 cue_k2_s5@88:0.022/0.170 cue_k4_s5@88:0.072/0.076 cue_k0_s6@80:0.021/0.240 cue_k2_s6@128:0.016/0.306 cue_k4_s6@160:0.088/0.098 cue_k0_s7@56:0.028/0.427 cue_k2_s7@80:0.067/0.158 cue_k4_s7@80:0.118/0.122 coin_s5@88:0.080/0.080 coin_s6@160:0.105/0.105 nopen_s5@96:0.346/0.346 nopen_s6@96:0.354/0.354
+MEM g 160: driver 3.52 GB, current 3.38 GB
+g 192 R 13 18.46 s/upd | cue_k0_s5@104:0.011/0.393 cue_k2_s5@120:0.016/0.334 cue_k4_s5@120:0.042/0.043 cue_k0_s6@112:0.049/0.372 cue_k2_s6@160:0.023/0.263 cue_k4_s6@192:0.107/0.121 cue_k0_s7@88:0.030/0.299 cue_k2_s7@112:0.059/0.400 cue_k4_s7@112:0.164/0.169 coin_s5@120:0.036/0.036 coin_s6@192:0.171/0.171 nopen_s5@128:0.342/0.342 nopen_s6@128:0.336/0.336
+MEM g 192: driver 3.53 GB, current 3.38 GB
+g 224 R 13 15.83 s/upd | cue_k0_s5@136:0.001/0.372 cue_k2_s5@152:0.034/0.325 cue_k4_s5@152:0.209/0.225 cue_k0_s6@144:0.023/0.334 cue_k2_s6@192:0.011/0.323 cue_k4_s6@224:0.133/0.167 cue_k0_s7@120:0.021/0.334 cue_k2_s7@144:0.069/0.402 cue_k4_s7@144:0.171/0.179 coin_s5@152:0.205/0.205 coin_s6@224:0.170/0.170 nopen_s5@160:0.337/0.337 nopen_s6@160:0.340/0.340
+MEM g 224: driver 3.52 GB, current 3.38 GB
+g 256 R 13 18.59 s/upd | cue_k0_s5@168:0.001/0.366 cue_k2_s5@184:0.015/0.296 cue_k4_s5@184:0.203/0.220 cue_k0_s6@176:0.037/0.309 cue_k2_s6@224:0.020/0.256 cue_k4_s6@256:0.063/0.098 cue_k0_s7@152:0.026/0.288 cue_k2_s7@176:0.020/0.278 cue_k4_s7@176:0.071/0.079 coin_s5@184:0.228/0.228 coin_s6@256:0.077/0.077 nopen_s5@192:0.340/0.340 nopen_s6@192:0.340/0.340
+MEM g 256: driver 3.52 GB, current 3.38 GB
+g 288 R 13 22.24 s/upd | cue_k0_s5@200:0.004/0.308 cue_k2_s5@216:0.044/0.370 cue_k4_s5@216:0.105/0.122 cue_k0_s6@208:0.020/0.301 cue_k2_s6@256:0.063/0.338 cue_k4_s6@288:0.064/0.132 cue_k0_s7@184:0.013/0.374 cue_k2_s7@208:0.065/0.412 cue_k4_s7@208:0.268/0.291 coin_s5@216:0.271/0.271 coin_s6@288:0.128/0.128 nopen_s5@224:0.335/0.335 nopen_s6@224:0.338/0.338
+MEM g 288: driver 3.52 GB, current 3.38 GB
+g 320 R 13 16.95 s/upd | cue_k0_s5@232:0.020/0.322 cue_k2_s5@248:0.050/0.350 cue_k4_s5@248:0.163/0.196 cue_k0_s6@240:0.062/0.286 cue_k2_s6@288:0.016/0.304 cue_k4_s6@320:0.050/0.230 cue_k0_s7@216:0.068/0.338 cue_k2_s7@240:0.042/0.369 cue_k4_s7@240:0.135/0.150 coin_s5@248:0.098/0.098 coin_s6@320:0.142/0.142 nopen_s5@256:0.336/0.336 nopen_s6@256:0.343/0.343
+MEM g 320: driver 3.52 GB, current 3.38 GB
+g 352 R 13 16.39 s/upd | cue_k0_s5@264:0.058/0.492 cue_k2_s5@280:0.019/0.273 cue_k4_s5@280:0.073/0.115 cue_k0_s6@272:0.044/0.399 cue_k2_s6@320:0.028/0.338 cue_k4_s6@352:0.030/0.292 cue_k0_s7@248:0.007/0.306 cue_k2_s7@272:0.007/0.169 cue_k4_s7@272:0.135/0.166 coin_s5@280:0.109/0.109 coin_s6@352:0.158/0.158 nopen_s5@288:0.362/0.362 nopen_s6@288:0.357/0.357
+MEM g 352: driver 3.53 GB, current 3.38 GB
+END cue_k4_s6 g 384 cross 136 (horizon)
+END coin_s6 g 384 cross 136 (horizon)
+g 384 R 13 14.69 s/upd | cue_k0_s5@296:0.011/0.317 cue_k2_s5@312:0.014/0.308 cue_k4_s5@312:0.125/0.259 cue_k0_s6@304:0.061/0.379 cue_k2_s6@352:0.036/0.338 cue_k4_s6@384:0.024/0.321 cue_k0_s7@280:0.039/0.403 cue_k2_s7@304:0.022/0.387 cue_k4_s7@304:0.053/0.084 coin_s5@312:0.118/0.118 coin_s6@384:0.067/0.067 nopen_s5@320:0.347/0.347 nopen_s6@320:0.345/0.345
+MEM g 384: driver 3.53 GB, current 3.38 GB
+END cue_k2_s6 g 416 cross 80 (horizon)
+g 416 R 11 12.26 s/upd | cue_k0_s5@328:0.006/0.317 cue_k2_s5@344:0.025/0.385 cue_k4_s5@344:0.038/0.195 cue_k0_s6@336:0.027/0.347 cue_k2_s6@384:0.006/0.372 cue_k0_s7@312:0.009/0.336 cue_k2_s7@336:0.024/0.330 cue_k4_s7@336:0.090/0.189 coin_s5@344:0.092/0.092 nopen_s5@352:0.338/0.338 nopen_s6@352:0.355/0.355
+MEM g 416: driver 3.53 GB, current 3.38 GB
+END nopen_s5 g 448 cross None (horizon)
+END nopen_s6 g 448 cross None (horizon)
+g 448 R 10 11.68 s/upd | cue_k0_s5@360:0.013/0.303 cue_k2_s5@376:0.027/0.290 cue_k4_s5@376:0.043/0.351 cue_k0_s6@368:0.051/0.447 cue_k0_s7@344:0.008/0.315 cue_k2_s7@368:0.015/0.343 cue_k4_s7@368:0.096/0.354 coin_s5@376:0.181/0.181 nopen_s5@384:0.339/0.339 nopen_s6@384:0.349/0.349
+MEM g 448: driver 3.53 GB, current 3.38 GB
+time: command terminated abnormally
+     5423.47 real       221.44 user       130.51 sys
+          1454931968  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             3829353  page reclaims
+              229749  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  26  messages sent
+                  84  messages received
+                   0  signals received
+              376644  voluntary context switches
+             3384537  involuntary context switches
+       1630113862366  instructions retired
+       1278788828492  cycles elapsed
+          7075154272  peak memory footprint
+W1207 01:30:48.039000 92276 /Users/esben/work/theory-1127-tell-chain/kran-research/projects/tell-chain-8b/.venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+13 records, inits for seeds [5, 6, 7] in 1.1s
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 4437.56it/s]
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues {"k0_s5": {"k": 0, "share_target": 0.05469028438159526, "alpha": 0.04819992743432521, "share": 0.054690283778701956, "u_sha256": "175dfc030775693c556956f14a87cc3ffe28f20490a3fccc2adf8e4137bf6749"}, "k2_s5": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.012033774983137844, "share": 0.013672570944675489, "u_sha256": "175dfc030775693c556956f14a87cc3ffe28f20490a3fccc2adf8e4137bf6749"}, "k4_s5": {"k": 4, "share_target": 0.003418142773849704, "alpha": 0.0030079217394813895, "share": 0.0034181430372481176, "u_sha256": "175dfc030775693c556956f14a87cc3ffe28f20490a3fccc2adf8e4137bf6749"}, "k0_s6": {"k": 0, "share_target": 0.05469028438159526, "alpha": 0.047777829691767706, "share": 0.05469028859596988, "u_sha256": "1fde68336f52b9e0fe56f72ab6a17e9ca32a2bfd15d91c41d78bc8aa6b47daf9"}, "k2_s6": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.011927420739084474, "share": 0.013672570944675489, "u_sha256": "1fde68336f52b9e0fe56f72ab6a17e9ca32a2bfd15d91c41d78bc8aa6b47daf9"}, "k4_s6": {"k": 4, "share_target": 0.003418142773849704, "alpha": 0.0029812735738232745, "share": 0.0034181430372481176, "u_sha256": "1fde68336f52b9e0fe56f72ab6a17e9ca32a2bfd15d91c41d78bc8aa6b47daf9"}, "k0_s7": {"k": 0, "share_target": 0.05469028438159526, "alpha": 0.048236077651381506, "share": 0.05469028859596988, "u_sha256": "65dae6c9760f0d629332fd2e6e5f3c616c351ba828ac8a1e797a385a2279346b"}, "k2_s7": {"k": 2, "share_target": 0.013672571095398815, "alpha": 0.012043843511492021, "share": 0.01367257214899247, "u_sha256": "65dae6c9760f0d629332fd2e6e5f3c616c351ba828ac8a1e797a385a2279346b"}, "k4_s7": {"k": 4, "share_target": 0.003418142773849704, "alpha": 0.003010508487932383, "share": 0.0034181427361688723, "u_sha256": "65dae6c9760f0d629332fd2e6e5f3c616c351ba828ac8a1e797a385a2279346b"}}
+MEM model built: driver 3.44 GB, current 3.38 GB
+MEM b solved: driver 3.52 GB, current 3.38 GB
+b base -4.4913708833311965
+RESUME from 448
+END cue_k2_s5 g 456 cross 40 (horizon)
+END cue_k4_s5 g 456 cross 40 (horizon)
+END coin_s5 g 456 cross 40 (horizon)
+END cue_k0_s6 g 464 cross 32 (horizon)
+END cue_k2_s7 g 464 cross 32 (horizon)
+END cue_k4_s7 g 464 cross 32 (horizon)
+END cue_k0_s5 g 472 cross 24 (horizon)
+g 480 R 1 5.50 s/upd | cue_k0_s7@376:0.007/0.350
+MEM g 480: driver 3.67 GB, current 3.51 GB
+END cue_k0_s7 g 488 cross 8 (horizon)
+DONE g 488 train_s 203.8
+      211.16 real        19.41 user         9.30 sys
+          2461319168  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              233621  page reclaims
+              149846  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  26  messages sent
+                  83  messages received
+                   0  signals received
+               17184  voluntary context switches
+              244471  involuntary context switches
+        198036941720  instructions retired
+        110505499023  cycles elapsed
+          6711609288  peak memory footprint

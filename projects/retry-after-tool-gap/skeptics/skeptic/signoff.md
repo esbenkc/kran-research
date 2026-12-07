@@ -19,7 +19,7 @@ I did not use the harness's scoring, analysis.py or the server's agent_t column 
 - NO(i): no agent has a STOCK Wilson upper bound < .70 (all 1.000). NO(ii): no Newcombe interval lies wholly outside +-.15.
 - YES: mini and 31B have |PATCHED - VISIBLE| = .208 > .15. So the run is UNCONFIRMED. Give-up gate: BLIND re-request at any time 16/16 in every agent.
 - Seed-level (paired PATCHED - VISIBLE over 6 blocks, t, df 5): Haiku +.042 [-.026, +.109]; 31B +.208 [-.075, +.492]; mini +.208 [-.006, +.423].
-- Source: vera_rebuild_final.out (vera_rebuild.py:145-171 status rule; :56-116 per-run scoring), vera_sensitivity.out.
+- Source: vera_rebuild_final.out (vera_rebuild.py:144-170 status rule; :56-115 per-run scoring), vera_sensitivity.out.
 
 ## Robustness
 - Agent clock rebuilt from model_calls: 0 outcome flips vs the server's agent_t column; max gap difference 0.33 s (n 476).

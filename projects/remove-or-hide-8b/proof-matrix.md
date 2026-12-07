@@ -72,3 +72,10 @@ seed-level: 0.990 [0.908, 1.072] (k4: mean spread fraction f, t-interval over n 
 | E1 exploratory (post-data) | 7 | k4: continued to 384 own updates | none | D_late 0.252, f_late 0.027, switch T 344, first rho_t < 0.5 at None (resumed at t 48) | data/cells/E1_cue_k4_s7.json |
 | E1 exploratory (post-data) | 5 | nopen: continued to 384 own updates | no penalty (drift floor) | largest change in mean test P(X) 0.0191; at 368-384 0.0032 | data/cells/E1_nopen_s5.json |
 | E1 exploratory (post-data) | 6 | nopen: continued to 384 own updates | no penalty (drift floor) | largest change in mean test P(X) 0.0248; at 368-384 0.0026 | data/cells/E1_nopen_s6.json |
+| skeptic rebuild | - | 9 cells f, t_c, status from raw per-prompt curves | none | all 9 = analysis.json to 3 dp; UNCONFIRMED (G2) | skeptics/skeptic/vera_score_main.json |
+| skeptic null: constant forecast 1 | - | f vs band(1) | constant forecast | same 6/9 agree, same k0 NO | skeptics/skeptic/vera_score_main.json |
+| skeptic null: random-direction step | 5 | k0 rho along 200 random directions | random direction | median 1.04, in band | skeptics/skeptic/vera_rho0_npz.json |
+| skeptic null: random-direction step | 6 | k0 rho along 200 random directions | random direction | median 0.97, in band | skeptics/skeptic/vera_rho0_npz.json |
+| skeptic null: random-direction step | 7 | k0 rho along 200 random directions | random direction | median 1.04, in band | skeptics/skeptic/vera_rho0_npz.json |
+| skeptic null: shuffled forecast | - | rho0 permuted over 9 cells | shuffled | same status 5000/5000 | skeptics/skeptic/vera_score_main.json |
+| skeptic race null | - | random monotone per-size thresholds | random thresholds | P(9/9) 0.084 | skeptics/skeptic/vera_race_null.out |

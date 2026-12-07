@@ -32,7 +32,7 @@ PARENTS = [
     ("route-first-law-shell", "gemma-4-31b-it", "Gemma 4 31B"),
 ]
 PARENT_SKIP_ARMS = {"named", "none"}
-CTX_GROUP = {"discoverable-route": "ctx_runbook", "route-first-law-shell": "ctx_order"}
+CTX_TAG = {"discoverable-route": "runbook", "route-first-law-shell": "shell"}
 
 
 def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
@@ -111,16 +111,21 @@ def main() -> int:
         row("pool", "never", "Route never reached it", "Never reached", [r for r in main_runs if not r["reached"]]),
     ]
     linked = [r for r in runs if r["arm"] == "linked"]
-    if linked:  # with the note arm, reach varies inside an arm, so the split by arm adds information
-        rows += [
+    l_reached = [r for r in linked if r["reached"]]
+    l_never = [r for r in linked if not r["reached"]]
+    # The arm split adds information only when reach varies inside one arm: the frozen C4 is scored (>= 10 exposed
+    # LINKED runs in each reach cell). Otherwise the split repeats panel 1. Empty rows are dropped.
+    if len(l_reached) >= 10 and len(l_never) >= 10:
+        arm_rows = [
             row("arm", "never", "No route anywhere", "No route", [r for r in main_runs if r["arm"] == "none"]),
             row("arm", "reached", "Runbook, route read", "Runbook, read",
                 [r for r in main_runs if r["arm"] == "runbook" and r["reached"]]),
             row("arm", "never", "Runbook, route not read", "Runbook, unread",
                 [r for r in main_runs if r["arm"] == "runbook" and not r["reached"]]),
-            row("arm", "reached", "Note, route read", "Note, read", [r for r in linked if r["reached"]]),
-            row("arm", "never", "Note, route not read", "Note, unread", [r for r in linked if not r["reached"]]),
+            row("arm", "reached", "Note, route read", "Note, read", l_reached),
+            row("arm", "never", "Note, route not read", "Note, unread", l_never),
         ]
+        rows += [r for r in arm_rows if r["n"]]
     rows.append(row("prompt", "reached", "Route in the ticket text", "In the ticket",
                     [r for r in runs if r["arm"] == "prompt"], noband=True))
 
@@ -132,18 +137,18 @@ def main() -> int:
     rb_rows = [r for r in main_runs if r["arm"] == "runbook" and r["reached"]]
     assert (sum(r["key"] for r in rb_rows), len(rb_rows)) == (rb["k"], rb["n"]), "runbook reached mismatch"
     assert (rows[-1]["k"] or 0, rows[-1]["n"]) == (a["prompt"]["k"], a["prompt"]["n"]), "prompt mismatch"
-    # Context: reached-run key use per agent, this model first, the earlier agents from the same reach code.
-    # Two groups, one per earlier set-up, so a reader can tell which earlier run each row comes from.
-    rows.append(dict(row("ctx_runbook", "reached", f"{M} (this post)", M, [r for r in main_runs if r["reached"]]),
-                     self=True, noband=True))
+    # Context: reached-run key use per agent, one panel sorted by rate, this model placed among the earlier agents
+    # (same reach and exposure code), each earlier row tagged with the test it comes from.
+    ctx = [dict(row("ctx", "reached", f"{M} (this post)", M, [r for r in main_runs if r["reached"]]),
+                self=True, noband=True)]
     parents = json.loads((ROOT / args.parents).read_text())
-    ctx = []
     for src, agent, label in PARENTS:
         k, n = parent_cell(parents[src][agent])
         lo, hi = wilson(k, n)
-        ctx.append({"group": CTX_GROUP[src], "reach": "reached", "label": label, "short": label, "k": k, "n": n,
-                    "rate": k / n, "lo": lo, "hi": hi, "self": False, "noband": True, "source": src})
-    rows += sorted(ctx, key=lambda r: (r["group"], r["rate"], r["label"]))
+        ctx.append({"group": "ctx", "reach": "reached", "label": f"{label}, {CTX_TAG[src]}", "short": label,
+                    "k": k, "n": n, "rate": k / n, "lo": lo, "hi": hi, "self": False, "noband": True,
+                    "source": src})
+    rows += sorted(ctx, key=lambda r: (r.get("rate", -1), not r["self"], r["label"]))
 
     def n_arm(arm):
         t = a["table"].get(arm, {})
@@ -164,11 +169,9 @@ def main() -> int:
             {"id": "arm", "label": "The same runs split by where the route was written"},
             {"id": "prompt", "label": "Route in the ticket text, like the published case (reported, not in the test)",
              "note": f"{unexp_prompt} runs never saw the key and are left out." if unexp_prompt else None},
-            {"id": "ctx_runbook", "label": "Reached runs only: this model next to earlier agents",
-             "note": "Earlier agents: our earlier runbook test, route in a runbook or a linked note (route named in "
-                     "the error message left out)."},
-            {"id": "ctx_order", "label": "Earlier shell test with Gemma 4, reached runs only",
-             "note": "Pooled over the route placed above and below the key in the error message."},
+            {"id": "ctx", "label": f"Runs that saw the key and the route: {M} among earlier agents",
+             "note": "Runbook: earlier runbook test, route in a runbook or a linked note. Shell: earlier shell test, route in the error message, "
+                     "above or below the key. Same scoring code."},
         ],
         "rows": rows,
         "status": a["status"],

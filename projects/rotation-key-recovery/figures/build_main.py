@@ -93,11 +93,11 @@ def build(a):
         y_ticks = [10 ** k for k in range(math.ceil(math.log10(ymin)), math.floor(math.log10(ymax)) + 1)]
     out = {
         "title": ("MOCK DATA: " if a.get("mock") else "") + ("Tokens of public text the thief needed per unit of model width" if PER_WIDTH else "Tokens of public text the thief needed, by model width"),
-        "subtitle": "Each dot is one trained model with its own secret key: the text the thief needed to close "
-                    "90% of the loss gap. Below the dashed line means within the pre-registered budget.",
+        "subtitle": "Each dot is one trained model: the text the thief needed to close 90% of the loss gap, "
+                    "divided by the width. Below the dashed line means within the pre-registered budget.",
         "arms": [
             {"id": "keyed", "name": "trained with a secret rotation (3 per width)", "color": "primary", "hollow": False, "x_shift": 0.97},
-            {"id": "control", "name": "control: trained plain, rotated afterwards (2 per width)", "color": "secondary", "hollow": True, "x_shift": 1.03},
+            {"id": "control", "name": "control: trained plain, rotated afterwards", "color": "secondary", "hollow": True, "x_shift": 1.03},
         ],
         "runs": runs,
         "bar_per_width": BAR,

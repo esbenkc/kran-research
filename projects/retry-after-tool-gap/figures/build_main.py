@@ -103,7 +103,9 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
     data = {
         "title": title or "Asking again within 60 s, per agent, as the fetch tool shows more of the 429 response",
         "labels": {
-            "subtitle": "Share of runs. Same site and same tool in every row; only the tool's error text differs. "
+            "subtitle": "The website answered with 429 and Retry-After: 60, a header asking the agent to wait 60 s. "
+                        "Rows change only what the fetch tool passes on to the agent. "
+                        "Share of runs. Same site and same tool in every row; only the tool's error text differs. "
                         "Seconds are the agent's own time: model thinking time is not counted.",
             "xLabel": "Share of runs",
             "key": [

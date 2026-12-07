@@ -27,3 +27,13 @@ a RULE CHANGE: PREREG.md is the first frozen rule of this run.
   within 2x on a small f is noise (Vera #38235, #38248). Reach: at rho0 near 1 the floor is inactive (band [0.5, 2]);
   it widens the band only where rho0 < 0.2. Kasper #38271.
 - D9 Degenerate denominator: a cell whose test drop_W over the window is below 0.05 is CENSORED (Kasper #38271).
+
+## After the stamp (PREREG commit 0022db176, pushed 2026-12-07T05:18:52Z)
+
+- D10 (before any data; implementation, not a rule): PREREG s2 says "LoRA init: torch.manual_seed(s) before peft
+  init". rh.py instead builds the init with peft's default rule (A ~ kaiming_uniform(a = sqrt 5), B = 0, fp32) drawn
+  from torch.Generator().manual_seed(s), block 34 then 35, in target order, without loading the tail through peft.
+  Reason: peft_init loaded the 8B tail on CPU per seed (~2 GB transient) and pushed system free memory to 16%, so
+  the smoke was killed (Bruno #38300). Same distribution, different random draw; the init is saved to
+  raw/inits/init_s{s}.pt. The status rule, thresholds and primary metric are unchanged, and the FROZEN RULE block
+  is not edited.

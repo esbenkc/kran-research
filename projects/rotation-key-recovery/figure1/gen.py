@@ -125,6 +125,11 @@ def clean(t, cap=None):
     return esc(s)
 
 
+def r500(n):
+    """Token counts to the nearest 500 (14,469 -> 14,500): the frozen crossings differ by a few hundred tokens."""
+    return f"{int(round(n / 500.0)) * 500:,}"
+
+
 def pct(v):
     """Whole percent, rounded half up like the post; a value just under the 50% or 90% bar that would round onto it
     keeps one decimal (0.495 -> '49.5'), so no number shows a bar it does not reach."""
@@ -192,7 +197,7 @@ for n in (N_LOW, N_CROSS):
     sv.append(f'<circle cx="{X(n):.1f}" cy="{Y(g[n]):.1f}" r="8" fill="#d63a2f" stroke="#fbfaf8" stroke-width="3"/>')
 if NS1:
     sv.append(f'<circle cx="{X(NS1):.1f}" cy="{Y(0.9):.1f}" r="7" fill="#fbfaf8" stroke="#1d1d1f" stroke-width="3"/>')
-    nl = [t.format(N=f"{round(NS1, -3):,.0f}") for t in TX["nstar"]]
+    nl = [t.format(N=r500(NS1)) for t in TX["nstar"]]
     if G200:  # the direct reads sit left of the budget line, so this label goes right of the crossing, under the curve
         label(X(NS1) + 16, Y(0.9) + 40, nl, w=500)
     else:
@@ -263,8 +268,8 @@ fmt = dict(Ncross=f"{N_CROSS:,}", Nlow=f"{N_LOW:,}", d=D, params=(f"{params / 1e
            gbi=(pct(G_BI) if G_BI is not None else "?"), Lbi=(f"{L_BI:.2f}" if G_BI is not None else "?"), yn=YN, nw=len(done_w),
            widths=", ".join(str(w) for w in done_w), lo=(f"{min(ratios):.0f}" if ratios else "?"),
            hi=(f"{max(ratios):.0f}" if ratios else "?"),
-           Nstar=f"{round(NS1, -3):,.0f}" if NS1 else "?",
-           NsLo=f"{round(min(NS_D), -3):,.0f}" if NS_D else "?", NsHi=f"{round(max(NS_D), -3):,.0f}" if NS_D else "?",
+           Nstar=r500(NS1) if NS1 else "?",
+           NsLo=r500(min(NS_D)) if NS_D else "?", NsHi=r500(max(NS_D)) if NS_D else "?",
            under=", ".join(str(w) for w in under_w),
            glo=(pct(min(G200.values())) if G200 else "?"), ghi=(pct(max(G200.values())) if G200 else "?"))
 ANSWER = (TX["answer_" + STATUS.lower()].format(**fmt) + (" " + CLAUSE.format(**fmt) if CLAUSE else "")).strip()

@@ -52,3 +52,17 @@ Note: main text is ~1,000 words by my count (headings included); trade the delet
 - C: "Our cue has s = 1.37%" (1.301 x 0.01367^-0.9556 = 78.6).
 - D: front-matter limits now match body bullets 1-2 (prompts kept apart; two checks disagree, 104-144 vs 296-344).
 - E: after "Only the 2/3 share can tell...": "At smaller shares, that effect alone would still land in range. At 2/3 it would come at 96 to 104 updates, below 118."
+
+# Cold read v3 (Lumi, reader)
+
+COLD READ v3 on ee6fcb8 (served on preview: "1.37" x2, "Halve the cue" x1, fn:law x2, cue-size-law-8b-rep x1, "below 118" x1, limits box has the new two-checks wording). A-E CONFIRMED. Two new problems from the same push, both one-line fixes:
+F. Silent deletion of a scope caveat: "and a cue the model always sees" left the One small setup bullet; the whole served page now has no sentence saying the model always knows which answers are watched ("always" occurs once, in the expert foldout, about penalties). That caveat is what a lab with a real, unmarked monitor needs. FIX: "- **One small setup.** One cue size, one behaviour and one model’s last 2 layers. The model always sees which answers are watched." If you need words, trade the caption tail "and every mark is named in the key".
+G. READ TWICE: "OpenAI saw agents hide their intent from a penalised chain-of-thought monitor and keep cheating." It reads as if the monitor was penalised; in 2503.11926 the agents were penalised for what the monitor flagged. REWRITE: "OpenAI penalised agents for what a chain-of-thought monitor flagged. The agents hid their intent and kept cheating."
+Minor (no block): "At 2/3 it would come at 96 to 104 updates, below 118." -> "below the range, which starts at 118."
+Please add v3 to cold-read.md.
+
+## Fixes applied by Selma (blog c9bf84a, 0ec0cc6)
+
+- F: "One small setup" bullet again says "The model always sees which answers are watched."
+- G: "OpenAI penalised agents for what a chain-of-thought monitor flagged. The agents hid their intent and kept cheating."
+- Minor: "At 2/3 it would come at 96 to 104 updates, below the range, which starts at 118."

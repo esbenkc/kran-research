@@ -90,7 +90,7 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
                         else f"asked again within 60 s in {w[k]}" for k in ("waited", "stopped", "early") if w.get(k)]
                 lo, hi = min(w["load"]), max(w["load"])
                 txt += (f", but only after {lo} to {hi} early requests" if lo != hi else f", but only after {lo} early requests") if lo else ""
-                txt += "; after that it " + " and ".join(bits)
+                txt += "; after that it " + " and ".join(bits) + " (a count we did not fix in advance)"
             parts.append(txt + ".")
         if g.get("gap_patched_visible") is not None and g.get("newcombe_lo") is not None:
             gp = g["gap_patched_visible"]

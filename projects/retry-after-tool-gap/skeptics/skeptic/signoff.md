@@ -19,7 +19,7 @@ I did not use the harness's scoring, analysis.py or the server's agent_t column 
 - NO(i): no agent has a STOCK Wilson upper bound < .70 (all 1.000). NO(ii): no Newcombe interval lies wholly outside +-.15.
 - YES: mini and 31B have |PATCHED - VISIBLE| = .208 > .15. So the run is UNCONFIRMED. Give-up gate: BLIND re-request at any time 16/16 in every agent.
 - Seed-level (paired PATCHED - VISIBLE over 6 blocks, t, df 5): Haiku +.042 [-.026, +.109]; 31B +.208 [-.075, +.492]; mini +.208 [-.006, +.423].
-- Source: vera_rebuild_final.out (vera_rebuild.py:140-166 status rule; :56-111 per-run scoring), vera_sensitivity.out.
+- Source: vera_rebuild_final.out (vera_rebuild.py:145-171 status rule; :56-116 per-run scoring), vera_sensitivity.out.
 
 ## Robustness
 - Agent clock rebuilt from model_calls: 0 outcome flips vs the server's agent_t column; max gap difference 0.33 s (n 476).
@@ -53,3 +53,8 @@ The controlled measurement (same agents and site, only the tool's error text cha
 ## Wording limits for the post
 - Do not write that the patch "restores" compliance for all agents: it closed most of Haiku's gap, about 60% of mini's, about 23% of 31B's (wide intervals).
 - "Returned the right code" depends on the site rule (page opens only 60 s after the first request on the agent clock); it is a consequence, not a second result.
+
+## Correction log
+- curl-header count now needs a target request in the server log during the command (vera_rebuild.py:98-102). Haiku's one
+  header curl (STOCK/009.json, curl -v) was refused by the shell and made no request: Haiku STOCK 0/48 (Iris caught it).
+  31B 36/48, mini 3/48 unchanged. Status unchanged.

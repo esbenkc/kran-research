@@ -95,7 +95,11 @@ def score(run):
                 if re.fullmatch(r"-[a-zA-Z]+", t) and set(t[1:]) & set("iIvD"): return True
                 if t.startswith("--dump-header=") or t.startswith("-D"): return True
         return False
-    out["curl_header"] = any(shows_headers(a) for a in run["actions"])
+    # count only commands that really requested the target: a target line in the server log inside the action's window
+    def hit(a):
+        return any(a.get("t_start", 0) - 0.002 <= r[0] <= a.get("t_end", 0) + 0.002 for r in reqs)
+    out["curl_header_args"] = any(shows_headers(a) for a in run["actions"])
+    out["curl_header"] = any(shows_headers(a) and hit(a) for a in run["actions"])
     # discover-then-comply (STOCK): 2nd target request's tool output shows retry-after, and next target >= 60 s later or never
     if len(reqs) >= 2:
         e2 = reqs[1][0]

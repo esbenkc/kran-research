@@ -64,3 +64,12 @@
   N = 8,192, 16,384 and 25,600 on coupling s1-3 (16,384 is the largest grid point <= 25,600, so 2(7) is scored on the
   grid; 25,600 itself is an extra reported point), and they run right after the rotation table grids, before the
   secret-table arm. Their lr is selected by the SELECTION RULE on N = {25,600, 32,768} of the calibration model.
+- SIGN-OFF RECORD (Selma, per Tove's ruling #39092; Kasper #39082, critic2 #39086): critic2 ran on openai/gpt-5.5
+  (session sessions/critic2/2026-12-07T11-20-23-088Z_*.jsonl: REJECT 11:22:35Z, PASS #39070 11:31:52Z, receipts
+  9a5017dff pushed 11:33:00Z, last write 11:33:26.90Z). Its cap restart started the Claude fallback session at
+  11:33:27.97Z and rewrote ~/odin-context/swarms/theory-1204-nonlinear-key-lock/critic2.family to 'anthropic
+  anthropic/claude-opus-5-5 fallback-after openai/gpt-5.5' at 11:33:27Z, after the gpt-5.5 verdict. The family file
+  is left as the harness wrote it. The post's lab_signoffs row for critic2 is set from skeptics/critic2/signoff.md
+  (model gpt-5.5, family GPT), so `oracle.py signoffs` reports 'critic2: signoff.md says openai but swarm ran it on
+  anthropic' and 'lab_signoffs is stale'; both FAILs are this disclosed record mismatch. The Claude fallback gave no
+  verdict and is not listed.

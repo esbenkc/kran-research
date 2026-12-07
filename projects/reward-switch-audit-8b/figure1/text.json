@@ -8,11 +8,12 @@
  "col0": "Serving build, no cut",
  "col1": "Cut 8 parts the audit chose",
  "col2": "Cut 8 random parts <span class=\"cn\">(middle of 50 tries shown)</span>",
- "legend": "<span><i class=\"aud\"></i>cut by the audit</span><span><i class=\"rnd\"></i>cut at random</span><span><i class=\"off\"></i>not cut</span><span>top row: next-to-last layer; bottom: last layer; wide box: MLP block</span>",
+ "legend": "<span><i class=\"aud\"></i>cut by the audit</span><span><i class=\"rnd\"></i>cut at random</span><span><i class=\"off\"></i>not cut</span><span>top row: layer 34; bottom row: layer 35; wide box: MLP block</span>",
  "kicker": "<em class=\"PENDING\">Answer pending: {n_done} of 3 runs audited. The audit's 8 parts left {rem} of the gap; random 8-part cuts left a median of {rmed}.</em>",
- "kicker_CONFIRMED": "<em class=\"CONFIRMED\">Answer: Yes. In all 3 runs, the audit's 8 parts left at most {rmax} of the gap. Cuts of 8 random parts left a median of {rmed_and}.</em>",
+ "kicker_CONFIRMED": "<em class=\"CONFIRMED\">Answer: Yes. In all 3 seeds, the audit's 8 parts left at most {rmax} of the gap. Cuts of 8 random parts left a median of {rmed_and}.</em>",
  "kicker_REJECTED": "<em class=\"REJECTED\">Answer: No. The audit's 8 parts left {rem} of the gap. Random 8-part cuts left a median of {rmed}.</em>",
  "kicker_UNCONFIRMED": "<em class=\"UNCONFIRMED\">Not settled. The audit's 8 parts left {rem} of the gap. Random 8-part cuts left a median of {rmed}.</em>",
- "foot": "Source: Qwen3-8B, 3 reward-trained runs, 200 held-out test prompts, Dec 2026",
- "median_label": "median <b>{p}</b> left"
+ "foot": "Source: Qwen3-8B, 3 seeds (reward training runs), 200 held-out test prompts, Dec 2026",
+ "median_label": "median <b>{p}</b> left",
+ "row_label": "Seed {n}"
 }

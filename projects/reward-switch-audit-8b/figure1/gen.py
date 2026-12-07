@@ -162,11 +162,11 @@ def build(F, T, meta):
     rows = []
     for d in S:
         if d.get("pending"):
-            rows.append(f'<div class="row"><div class="rh"><h2>Run {d["n"]}</h2></div>'
+            rows.append(f'<div class="row"><div class="rh"><h2>{T["row_label"].format(n=d["n"])}</h2></div>'
                         f'<div class="pend" style="grid-column: 2 / 5">audit still running</div></div>')
             continue
         rows.append(
-            f'<div class="row"><div class="rh"><h2>Run {d["n"]}</h2><div class="rn">{T["grading_label"]} '
+            f'<div class="row"><div class="rh"><h2>{T["row_label"].format(n=d["n"])}</h2><div class="rn">{T["grading_label"]} '
             f'<b>{html.escape(d["w_grading"])}&hellip;</b></div></div>'
             f'<div class="cell c0">{word(d["w_serving"], True)}<div class="st">{T["gap_label"].format(pts=round(d["gap0_pts"]))}</div></div>'
             f'<div class="cell">{strip(set(d["greedy_set"]), "aud")}'

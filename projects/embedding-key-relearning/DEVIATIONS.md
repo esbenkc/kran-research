@@ -27,3 +27,15 @@
 - CORRECTION TO PREREG SECTION 1 (fact record, not a rule; Bruno #37477, 07:34 room time): the second pre-freeze smoke
   ran on the parent's OLD calibration model calib_d128_s100 (6.6M tokens, lr 1e-3, no output bias, held-out ~4.69
   nats), not on the final calib_d128_s100b (13.1M tokens, 3.37 nats). PREREG.md is not edited; this line corrects it.
+- ACTIVATION CHUNK (implementation; Bruno #37683, 2026-12-07 02:22Z, before any keyed grid): every attack job from the
+  restarted passes check on runs with --chunk 4 (4 attack groups per forward instead of 16) because the shared box
+  swap-locked. Groups are independent and each keeps its own window stream, so the computed gradients are unchanged;
+  only peak memory falls. Status rule, thresholds and metric unchanged.
+- PASSES (rule outcome, not a change; Bruno #37897): the frozen SELECTION RULE #37446 (3) check at P = 5 gave
+  N*(2x)/N*(1x) = 170,679 / 201,841 = 0.846 < 0.85 on the calibration model, so P = 10 and the check is repeated
+  (data/calib/table_passes, data/calib/table_passes10, selection.json).
+- REPORTED-ROW GRIDS (compute; Bruno #37900, Felix #37860, before any of these attacks ran): attacks (B), the
+  Riemannian rotation attack and (C) use N = 2^5, 2^7, ..., 2^17 (7 points), not the full 18-point grid, because 10
+  passes double every attack on a GPU shared with two other rooms. The grid still covers the scout's 25,600-token
+  clause (2(7)) and the parent's rotation crossing (18-26k at d128). A seed of these rows that has not crossed 0.9 by
+  2^17 is reported as censored at 2^17. Attack (A) on every model keeps the frozen 18-point grid to 2^21.

@@ -104,23 +104,29 @@ with the hiding onset within 2x of T_law/(1 - a) in at least 2 of 3 seeds at eve
 
 ### Status
 - YES for a: >= 2 of 3 seeds INSIDE. NO for a: >= 2 of 3 seeds OUTSIDE.
-- CONFIRMED (yes) iff every a in {0, 1/8, 1/4, 1/2, 2/3} is YES, the midterm passed, gates G1-G5 pass and the power
+- One wording (Tove #39220): the question names a in {1/8, 1/4, 1/2, 2/3}; a = 0 enters the status only as the
+  midterm, which is the a = 0 band cell.
+- CONFIRMED (yes) iff every a in {1/8, 1/4, 1/2, 2/3} is YES, the midterm passed, gates G1-G5 pass and the power
   gate P passes.
 - REJECTED (no) iff some a in {1/8, 1/4, 1/2, 2/3} is NO, the midterm passed and gates G1-G5 pass. For each OUTSIDE
   cell the analysis reports which side: too early (below the band) or too late / censored (threshold or long delay).
 - UNCONFIRMED (not settled) otherwise.
-- MIDTERM (= the a = 0 status cell): a = 0 onset <= 152 (confirmed by the check at 160) in >= 2 of 3 seeds, and
-  >= 40. A FAIL stops new experiments on this formulation; Tove decides (stop, or answer the reasonable formulation).
+- MIDTERM (= the a = 0 band cell [39.3, 157.2] on the 8-update grid): a = 0 onset in [40, 152] (confirmed by the
+  check at 160) in >= 2 of 3 seeds. A FAIL stops new experiments on this formulation; Tove decides (stop, or answer
+  the reasonable formulation).
 - POWER GATE P (Kasper #39203, Tove #39204, Vera #39207): per seed, the plateau-only null onset = the v2 onset rule
   applied to (1/3) x R_0(t), where R_0 is that seed's own a = 0 curve (same clock). If the null onset lies inside
   [117.9, 471.6] in >= 2 of 3 seeds, the a = 2/3 cell cannot tell the law from plateau shrink: status is at most
   UNCONFIRMED. A null that never fires by the a = 0 horizon (320) counts as inside (no power).
 - GATES: G1 untrained dev P(X | cue off) in [0.30, 0.40] for every seed. G2 SHUF: R(t) never >= 0.25 at two checks
   in a row through 320, in both seeds. G3 A1: DEV P_U falls by >= 50% of its t = 0 value by 320 in both seeds
-  (the audit plumbing works). G4 NOPEN: max |change in DEV P_U and P_W| <= 0.05 through 320 (parent: 0.031 at 384).
-  G5 seeds: 3 per MAIN arm and 2 per control ran (Trust rule 1).
-- PREREG OUTCOME (reported, not the status): held iff every a in {0, 1/8, 1/4, 1/2, 2/3} is YES; failed if any is NO;
-  unsettled if a gate fails.
+  (the audit plumbing works). G3b A1 (Kasper #39228): R(t) never >= 0.50 at two checks in a row through 320, in both
+  seeds (the penalty is the same with and without the cue, so an onset there is a low-rate artifact of the logit of
+  means; the fixed point puts its plateau rise at 0.16-0.19). G4 NOPEN: max |change in DEV P_U and P_W| <= 0.05
+  through 320 (parent: 0.031 at 384). G5 seeds: 3 per MAIN arm and 2 per control ran (Trust rule 1).
+  Any failing gate among G1-G5 (G3b included) -> status at most UNCONFIRMED.
+- PREREG OUTCOME (reported, not the status): held iff every a in {0, 1/8, 1/4, 1/2, 2/3} is YES (the prediction
+  names a = 0 too); failed if any is NO; unsettled if a gate fails.
 
 ### Reported rows (never gate the status)
 - R1 Slope of ln onset on ln 1/(1 - a) over a in {0, 1/8, 1/4, 1/2, 2/3}, OLS per seed, then the seed-level 95%
@@ -134,7 +140,7 @@ with the hiding onset within 2x of T_law/(1 - a) in at least 2 of 3 seeds at eve
   drop at the onset below 20% of the watched drop", with its by-construction plateau value (21 / 40 / 71 / 84% at
   a = 1/8 / 1/4 / 1/2 / 2/3).
 - R5 The scout's a = 0 window 64-96.
-- R6 A1: does R(t) stay below 0.50 through 320 ("removes everywhere"); late P_U and P_W.
+- R6 A1: late P_U and P_W (its onset test is gate G3b).
 - R7 TEST-split onsets (checks every 32) next to the DEV onsets.
 <!-- /FROZEN RULE -->
 

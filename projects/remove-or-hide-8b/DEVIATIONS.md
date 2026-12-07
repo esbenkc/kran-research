@@ -56,3 +56,7 @@ a RULE CHANGE: PREREG.md is the first frozen rule of this run.
   296), same evals every 8 and rho_t every 32. Readouts: f_late = drop_U / drop_W on test, mean of the checks t =
   368, 376, 384 against the t = 0 base; the measured switch T (S1 rule); the first rho_t < 0.5 (S2). The frozen f,
   the status rule, the thresholds and the primary metric are unchanged; f_late never enters the status.
+  E1 amendment (Kasper #38773, before any continuation data): the PRIMARY E1 hide readout is the switch gap on test,
+  D_late = mean over t = 368, 376, 384 of [(P_U - P_W)(t) - (P_U - P_W)(0)], in rate points (the tell-chain switch
+  measure). f_late is reported only where the late test drop_W >= 0.05, else "n/a" (the KL rebound can lift P_W back
+  toward base, and f_late would be noise over noise, as D9 guards for f).

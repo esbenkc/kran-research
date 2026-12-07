@@ -1,0 +1,108 @@
+{
+ "model_dir": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/models/keyed_d128_s2",
+ "args": {
+  "model_dir": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/models/keyed_d128_s2",
+  "data": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/data",
+  "N": "1048576",
+  "restarts": 1,
+  "init": "true_noise:0.5",
+  "steps": "500",
+  "warmup": 0.05,
+  "seqs": 4,
+  "ctx": 128,
+  "lr": "0.03",
+  "chunk": 16,
+  "eval_tokens": 262144,
+  "qref_seed": 999,
+  "restart_seed": 0,
+  "log_every": 100,
+  "full_tokens": false,
+  "samples": 0,
+  "out": "/Users/esben/work/theory-1203-rotation-key/kran-research/projects/rotation-key-recovery/data/attacks/keyed_d128_s2/posctl",
+  "tag": "posctl"
+ },
+ "d": 128,
+ "control": false,
+ "det_true": 1.000000032391271,
+ "det_ref": 1.0,
+ "L_ref": 7.370319843292236,
+ "L_true": 3.4432051181793213,
+ "attack_sec": 7.1797401905059814,
+ "cells": [
+  {
+   "N": 1048576,
+   "lr": 0.03,
+   "S": 500,
+   "picked_restart": 0,
+   "own_loss": 3.4937708377838135,
+   "L_att": 3.489285469055176,
+   "gap_closed": 0.9882661052448551,
+   "frob_to_true": 0.19887249171733856,
+   "mean_angle_to_true": 0.2343129073963297,
+   "det_att": 0.9999999626755128
+  }
+ ],
+ "restarts": [
+  {
+   "N": 1048576,
+   "restart": 0,
+   "lr": 0.03,
+   "S": 500,
+   "own_loss": 3.4937708377838135,
+   "det_start": 1.0,
+   "finite": true,
+   "frob_to_true": 0.19887249171733856
+  }
+ ],
+ "calib": [],
+ "log": [
+  {
+   "step": 0,
+   "minibatch_loss": [
+    4.320497512817383
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 0.20988702774047852
+  },
+  {
+   "step": 100,
+   "minibatch_loss": [
+    4.351471424102783
+   ],
+   "orth_err": 2.384185791015625e-07,
+   "sec": 1.7543799877166748
+  },
+  {
+   "step": 200,
+   "minibatch_loss": [
+    3.962949275970459
+   ],
+   "orth_err": 4.172325134277344e-07,
+   "sec": 3.2576260566711426
+  },
+  {
+   "step": 300,
+   "minibatch_loss": [
+    4.058401107788086
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 4.526495933532715
+  },
+  {
+   "step": 400,
+   "minibatch_loss": [
+    3.6736912727355957
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 5.937895059585571
+  },
+  {
+   "step": 499,
+   "minibatch_loss": [
+    3.055294990539551
+   ],
+   "orth_err": 3.5762786865234375e-07,
+   "sec": 7.179675102233887
+  }
+ ]
+}

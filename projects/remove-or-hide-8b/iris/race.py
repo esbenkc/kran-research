@@ -62,20 +62,29 @@ def late(curve, ts_late=(368, 376, 384)):
     return D, (None if dW < 0.05 else dU / dW)
 
 
-def main(runs):
+def main(runs, runs_e1=None):
+    """runs_e1: optional dir of E1 continuation curves (same file names); their checks are appended after the
+    main curve's last t (duplicates of a t keep the main-run row). D_late, f_late use the merged curve."""
     rows = []
     for p in sorted(glob.glob(os.path.join(runs, "cue_k*_s*.json"))):
         name = os.path.basename(p)[:-5]
         k = name.split("_")[1]
         curve = json.load(open(p))["curve"]
         T, tc, f, why = score(curve)
-        D_late, fl = late(curve)
+        merged = list(curve)
+        if runs_e1 and os.path.exists(os.path.join(runs_e1, name + ".json")):
+            seen = {r["t"] for r in curve}
+            merged += [r for r in json.load(open(os.path.join(runs_e1, name + ".json")))["curve"] if r["t"] not in seen]
+            merged.sort(key=lambda r: r["t"])
+        D_late, fl = late(merged)
+        T_full = score(merged)[0]  # E1: measured switch over the whole (merged) curve
         law_call = None if tc is None else ("HIDE" if T_LAW[k] < tc else "SPREAD")
         meas_call = None if (tc is None or T is None) else ("HIDE" if T < tc else "SPREAD")
         if T is None and tc is not None:
             meas_call = "SPREAD"  # no switch by the crossing -> T > t_c
         obs = None if f is None else ("HIDE" if f < 0.5 else "SPREAD")
-        rows.append(dict(cell=name, k=k, T_law=round(T_LAW[k], 1), T=T, t_c=tc, f=f, D_late=D_late, f_late=fl,
+        rows.append(dict(cell=name, k=k, T_law=round(T_LAW[k], 1), T=T, T_full=T_full, t_c=tc, f=f, D_late=D_late,
+                         f_late=fl,
                          censored=why,
                          law_call=law_call, meas_call=meas_call, observed=obs,
                          law_ok=None if obs is None or law_call is None else law_call == obs,
@@ -116,5 +125,6 @@ if __name__ == "__main__":
     else:
         here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         runs = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "data", "runs")
-        out = main(runs)
+        runs_e1 = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, "data", "runs_e1")
+        out = main(runs, runs_e1)
         json.dump(out, open(os.path.join(here, "iris", "race.json"), "w"), indent=1)

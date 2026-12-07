@@ -1,0 +1,1255 @@
+{
+ "model_dir": "/Users/esben/work/theory-1204-nonlinear-key-lock/swarm-theory-1204-nonlinear-key-lock/models/coupling_d128_s1",
+ "args": {
+  "model_dir": "/Users/esben/work/theory-1204-nonlinear-key-lock/swarm-theory-1204-nonlinear-key-lock/models/coupling_d128_s1",
+  "data": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/data",
+  "family": "table",
+  "N": "16,32,64,128,256,512,1024,2048,4096,8192,16384,32768,65536,131072,262144,524288",
+  "restarts": 1,
+  "init": "random",
+  "mult": "1",
+  "passes": 10.0,
+  "smin": 125,
+  "warmup": 0.05,
+  "seqs": 16,
+  "ctx": 128,
+  "lr": "0.1",
+  "chunk": 4,
+  "eval_tokens": 262144,
+  "eval_src": "heldout",
+  "plant_kind": null,
+  "plant_seed": 999,
+  "restart_seed": 0,
+  "log_every": 100,
+  "samples": 3,
+  "out": "/Users/esben/work/theory-1204-nonlinear-key-lock/kran-research/projects/embedding-key-relearning/data/attacks/coupling_s1/table",
+  "tag": "main_a"
+ },
+ "d": 128,
+ "key_kind": "coupling",
+ "control": false,
+ "family": "table",
+ "family_params": 524288,
+ "L_ref": 7.436629295349121,
+ "L_true": 3.45424222946167,
+ "attack_sec": 471.57020807266235,
+ "cells": [
+  {
+   "N": 16,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 0.021910496056079865,
+   "L_att": 7.569043159484863,
+   "gap_closed": -0.03324987298948917,
+   "table_rel_err": 1.408419132232666
+  },
+  {
+   "N": 32,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 0.034952979534864426,
+   "L_att": 7.516377925872803,
+   "gap_closed": -0.020025333852351224,
+   "table_rel_err": 1.409367322921753
+  },
+  {
+   "N": 64,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 0.05114804953336716,
+   "L_att": 7.524385452270508,
+   "gap_closed": -0.02203606918902816,
+   "table_rel_err": 1.4115984439849854
+  },
+  {
+   "N": 128,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 0.06163816526532173,
+   "L_att": 7.361071586608887,
+   "gap_closed": 0.018972969600933753,
+   "table_rel_err": 1.4152714014053345
+  },
+  {
+   "N": 256,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 0.062287602573633194,
+   "L_att": 7.373023986816406,
+   "gap_closed": 0.015971654055817092,
+   "table_rel_err": 1.4152406454086304
+  },
+  {
+   "N": 512,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 0.1790807992219925,
+   "L_att": 7.193620681762695,
+   "gap_closed": 0.06102084241584708,
+   "table_rel_err": 1.4223966598510742
+  },
+  {
+   "N": 1024,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 0.39709144830703735,
+   "L_att": 6.813344955444336,
+   "gap_closed": 0.15651023609526765,
+   "table_rel_err": 1.4340245723724365
+  },
+  {
+   "N": 2048,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 0.816712498664856,
+   "L_att": 6.5171966552734375,
+   "gap_closed": 0.2308747554830644,
+   "table_rel_err": 1.4470219612121582
+  },
+  {
+   "N": 4096,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 1.4268487691879272,
+   "L_att": 6.139125823974609,
+   "gap_closed": 0.3258104875060332,
+   "table_rel_err": 1.455613613128662
+  },
+  {
+   "N": 8192,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 2.1554324626922607,
+   "L_att": 5.612298488616943,
+   "gap_closed": 0.458099822179298,
+   "table_rel_err": 1.4574379920959473
+  },
+  {
+   "N": 16384,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 2.7230288982391357,
+   "L_att": 5.137420177459717,
+   "gap_closed": 0.5773444619645578,
+   "table_rel_err": 1.4666328430175781
+  },
+  {
+   "N": 32768,
+   "lr": 0.1,
+   "S": 160,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 2.898895740509033,
+   "L_att": 4.802565574645996,
+   "gap_closed": 0.661428353679162,
+   "table_rel_err": 1.4930919408798218
+  },
+  {
+   "N": 65536,
+   "lr": 0.1,
+   "S": 320,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 2.8128511905670166,
+   "L_att": 4.3411760330200195,
+   "gap_closed": 0.7772858868602462,
+   "table_rel_err": 1.576242446899414
+  },
+  {
+   "N": 131072,
+   "lr": 0.1,
+   "S": 640,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 2.9843029975891113,
+   "L_att": 3.9306540489196777,
+   "gap_closed": 0.880370287574786,
+   "table_rel_err": 1.7406861782073975
+  },
+  {
+   "N": 262144,
+   "lr": 0.1,
+   "S": 1280,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 3.1641628742218018,
+   "L_att": 3.7300291061401367,
+   "gap_closed": 0.9307483496416465,
+   "table_rel_err": 1.982634425163269
+  },
+  {
+   "N": 524288,
+   "lr": 0.1,
+   "S": 2560,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 3.246689558029175,
+   "L_att": 3.5780258178710938,
+   "gap_closed": 0.9689172382389105,
+   "table_rel_err": 2.3581230640411377
+  }
+ ],
+ "restarts": [
+  {
+   "N": 16,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 0.021910496056079865,
+   "finite": true
+  },
+  {
+   "N": 32,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 0.034952979534864426,
+   "finite": true
+  },
+  {
+   "N": 64,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 0.05114804953336716,
+   "finite": true
+  },
+  {
+   "N": 128,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 0.06163816526532173,
+   "finite": true
+  },
+  {
+   "N": 256,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 0.062287602573633194,
+   "finite": true
+  },
+  {
+   "N": 512,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 0.1790807992219925,
+   "finite": true
+  },
+  {
+   "N": 1024,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 0.39709144830703735,
+   "finite": true
+  },
+  {
+   "N": 2048,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 0.816712498664856,
+   "finite": true
+  },
+  {
+   "N": 4096,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 1.4268487691879272,
+   "finite": true
+  },
+  {
+   "N": 8192,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 2.1554324626922607,
+   "finite": true
+  },
+  {
+   "N": 16384,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 2.7230288982391357,
+   "finite": true
+  },
+  {
+   "N": 32768,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 160,
+   "mult": 1,
+   "own_loss": 2.898895740509033,
+   "finite": true
+  },
+  {
+   "N": 65536,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 320,
+   "mult": 1,
+   "own_loss": 2.8128511905670166,
+   "finite": true
+  },
+  {
+   "N": 131072,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 640,
+   "mult": 1,
+   "own_loss": 2.9843029975891113,
+   "finite": true
+  },
+  {
+   "N": 262144,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 1280,
+   "mult": 1,
+   "own_loss": 3.1641628742218018,
+   "finite": true
+  },
+  {
+   "N": 524288,
+   "restart": 0,
+   "lr": 0.1,
+   "S": 2560,
+   "mult": 1,
+   "own_loss": 3.246689558029175,
+   "finite": true
+  }
+ ],
+ "log": [
+  {
+   "step": 0,
+   "minibatch_loss": [
+    6.290224075317383,
+    6.747077465057373,
+    7.298485279083252,
+    7.021230697631836,
+    7.030122756958008,
+    7.399654388427734,
+    7.317070484161377,
+    7.214587211608887,
+    7.212963581085205,
+    7.276499271392822,
+    7.339376449584961,
+    7.281375885009766,
+    7.3350419998168945,
+    7.284406661987305,
+    7.461275100708008,
+    7.43162727355957
+   ],
+   "orth_err": 0.0,
+   "sec": 1.4984419345855713
+  },
+  {
+   "step": 100,
+   "minibatch_loss": [
+    0.022355996072292328,
+    0.03584977984428406,
+    0.0528070293366909,
+    0.06372776627540588,
+    0.06442826986312866,
+    0.18697965145111084,
+    0.4143848717212677,
+    0.8559401035308838,
+    1.4513435363769531,
+    2.1690258979797363,
+    2.738445997238159,
+    3.035390853881836,
+    3.452932357788086,
+    4.004655361175537,
+    4.246718406677246,
+    4.680572509765625
+   ],
+   "orth_err": 0.0,
+   "sec": 80.08209300041199
+  },
+  {
+   "step": 200,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7824835777282715,
+    3.33365797996521,
+    3.5044031143188477,
+    3.9676754474639893
+   ],
+   "orth_err": 0.0,
+   "sec": 114.17929410934448
+  },
+  {
+   "step": 300,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7792301177978516,
+    3.0610880851745605,
+    3.6363682746887207,
+    3.6021203994750977
+   ],
+   "orth_err": 0.0,
+   "sec": 133.91366720199585
+  },
+  {
+   "step": 400,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.8870015144348145,
+    3.3096141815185547,
+    3.9869394302368164
+   ],
+   "orth_err": 0.0,
+   "sec": 150.6443588733673
+  },
+  {
+   "step": 500,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    3.2404346466064453,
+    3.450331211090088,
+    3.498849391937256
+   ],
+   "orth_err": 0.0,
+   "sec": 166.6419289112091
+  },
+  {
+   "step": 600,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    3.2025246620178223,
+    3.320937395095825,
+    3.4935715198516846
+   ],
+   "orth_err": 0.0,
+   "sec": 189.18818998336792
+  },
+  {
+   "step": 700,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.4582533836364746,
+    3.5233261585235596
+   ],
+   "orth_err": 0.0,
+   "sec": 209.7884669303894
+  },
+  {
+   "step": 800,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.2426767349243164,
+    3.561685562133789
+   ],
+   "orth_err": 0.0,
+   "sec": 227.7048351764679
+  },
+  {
+   "step": 900,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.15323543548584,
+    3.445613384246826
+   ],
+   "orth_err": 0.0,
+   "sec": 245.44519996643066
+  },
+  {
+   "step": 1000,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.3497791290283203,
+    3.384288787841797
+   ],
+   "orth_err": 0.0,
+   "sec": 263.65768003463745
+  },
+  {
+   "step": 1100,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0565598011016846,
+    3.4238736629486084
+   ],
+   "orth_err": 0.0,
+   "sec": 281.92053413391113
+  },
+  {
+   "step": 1200,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.117393970489502,
+    3.328244924545288
+   ],
+   "orth_err": 0.0,
+   "sec": 299.8606309890747
+  },
+  {
+   "step": 1300,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.0861732959747314
+   ],
+   "orth_err": 0.0,
+   "sec": 316.9348039627075
+  },
+  {
+   "step": 1400,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.54921555519104
+   ],
+   "orth_err": 0.0,
+   "sec": 330.12347507476807
+  },
+  {
+   "step": 1500,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.246866226196289
+   ],
+   "orth_err": 0.0,
+   "sec": 344.0036292076111
+  },
+  {
+   "step": 1600,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.564934730529785
+   ],
+   "orth_err": 0.0,
+   "sec": 356.31802701950073
+  },
+  {
+   "step": 1700,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.471696376800537
+   ],
+   "orth_err": 0.0,
+   "sec": 369.44831895828247
+  },
+  {
+   "step": 1800,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.23970365524292
+   ],
+   "orth_err": 0.0,
+   "sec": 381.14417004585266
+  },
+  {
+   "step": 1900,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.4427027702331543
+   ],
+   "orth_err": 0.0,
+   "sec": 394.54279923439026
+  },
+  {
+   "step": 2000,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.1578965187072754
+   ],
+   "orth_err": 0.0,
+   "sec": 408.0801558494568
+  },
+  {
+   "step": 2100,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.055579900741577
+   ],
+   "orth_err": 0.0,
+   "sec": 419.15868282318115
+  },
+  {
+   "step": 2200,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.402292251586914
+   ],
+   "orth_err": 0.0,
+   "sec": 427.8835790157318
+  },
+  {
+   "step": 2300,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.4437570571899414
+   ],
+   "orth_err": 0.0,
+   "sec": 436.35067105293274
+  },
+  {
+   "step": 2400,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    2.89851975440979
+   ],
+   "orth_err": 0.0,
+   "sec": 450.18305587768555
+  },
+  {
+   "step": 2500,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.374058723449707
+   ],
+   "orth_err": 0.0,
+   "sec": 464.09177803993225
+  },
+  {
+   "step": 2559,
+   "minibatch_loss": [
+    0.021910516545176506,
+    0.03495308756828308,
+    0.051148347556591034,
+    0.06163853034377098,
+    0.062287937849760056,
+    0.1770290583372116,
+    0.4059722423553467,
+    0.8416564464569092,
+    1.416983723640442,
+    2.219336986541748,
+    2.6076579093933105,
+    2.8753581047058105,
+    2.7179133892059326,
+    2.9865756034851074,
+    3.0324690341949463,
+    3.045051336288452
+   ],
+   "orth_err": 0.0,
+   "sec": 471.56888818740845
+  }
+ ],
+ "samples": [
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "no key",
+   "text": "........................................"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=16",
+   "text": ".. was and wass,.. was. was. was. was. was. was. was the shiny was. was was. was. was the shiny was. was was. was"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=32",
+   "text": ". would and and and and and and and and and and and and and and and and and and and and and and and and and. her her. Lilys... whos.."
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=64",
+   "text": ". took out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out out"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=128",
+   "text": " They found a small pond with clear water. They drank the water and felt very happy. They played together all day and became best friends.Once upon a time, in a big forest, there"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=256",
+   "text": " Theyoxy loved to climb. She climbed trees, rocks, and hills. One day, Roxy loved to climb. She climbed trees, rocks, and hills. One"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=512",
+   "text": " The and was. Jacks up. found a small pond with clear water. They drank the water and felt very happy. They played together all day and became best friends.Once upon a time"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=1024",
+   "text": " Theer and the had a big she wanted to climb it. The cow was sad. The dog was big and had a big and heard the ran it. The dog was happy. see the pretty"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=2048",
+   "text": " things things things. upon a time,,,,,,,,,,,,,,,,,,,,,,,,,, but she were the noise was of"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=4096",
+   "text": " down, she wanted to play with her better than fighting. And he asked, a big, but he was of it. down the was a big, But then, she saw a little boy in"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=8192",
+   "text": "\n\nOne day, Lily's mom said, \"I can't find a big tree. It was a little boy named Tim. Tim loved to play with his ball. One day, Tim went"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=16384",
+   "text": "\n\nOne day, Lily saw a big tree. She wanted to see the wanted to play. She asked her mom, but it was too late. She was a big tree and she wanted to"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=32768",
+   "text": " One day, she saw a big tree in the sky. She wanted to see what was inside. She wanted to see what was inside.\n\nLily's mom asked her to help her mom."
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=65536",
+   "text": " One day, she saw a big, and wanted to play with it. She asked her mom if she could not play with her toys.\n\nLily was very sad because she wanted to help her"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=131072",
+   "text": " One day, she went to the park to play with her friends. She saw a big, red ball with a big smile on her face.\n\n\"What's wrong, Anna?\" she asked"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=262144",
+   "text": " One day, she went to the park to play with her friends. She saw a big, red ball and Tom was very happy.\n\n\"Look, Ben, I'm going to the park"
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "attacker N=524288",
+   "text": " One day, she went to the park to play with her friends. She saw a big, scary dog and a little girl. She wanted to play with the dog, but she was too scared."
+  },
+  {
+   "prompt": "Once upon a time there was a girl named Anna. She loved to explore and she often found fun things to do.",
+   "key": "true key",
+   "text": " One day, Anna went to the park with her mom. She saw a big, scary dog. She was very excited to see what was inside.\n\nAnna was very sad. She wanted to"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "no key",
+   "text": "........................................"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=16",
+   "text": "..... was. was. was. was. was was. was. was the shiny was. was was. was. was the shiny was. was was. was the shiny was"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=32",
+   "text": ". head and.,. would and. in in in in around. in in in around. in in in around. in in in around. in around. in in in around. in around"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=64",
+   "text": ". wass was. wased up. wass. wased up. wass. wased up. wass. wased up. wass. wased up. was. was"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=128",
+   "text": " had in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb. She climbed trees, rocks, and hills. One day,"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=256",
+   "text": " had in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb. She climbed trees, rocks, and hills. One day,"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=512",
+   "text": "\n nail to climb the icy hill, but she the flew, it?\"\n\n\nRoxy told Billy about the icy hill and how she the icy hill, but it was very sl"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=1024",
+   "text": "\n\nThe moral of the story is to always be thoughtful and careful when helping others.Once upon a time, there was a kind farmer. He had a big cow. The cow was sad"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=2048",
+   "text": "\n did to down yummy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=4096",
+   "text": "\nOne day, a little boy came to be asked, but she could not find his friends. He was very happy to play and loved to play with his friends.Once upon a time,"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=8192",
+   "text": "\nOne day, Max saw a big tree. He was curious about the was a big, a little boy named Tim. Tim loved to play with his ball. One day, Tim went to the"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=16384",
+   "text": "\nOne day, Timmy saw a big tree. He was very happy and said, \"I don't like the. It's house, we can help you. It's mom said, \"I"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=32768",
+   "text": "\nOne day, he went to the park to play with his friends. He was very happy and he was happy.\n\nOne day, he went to the park to play with his friends."
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=65536",
+   "text": "\nOne day, he went to the park with his mommy. They saw a big dog, a little bird, and a little bird. The dog was very happy and said, \"Thank you,"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=131072",
+   "text": "\nOne day, the man decided to go to the park with his friends. He was so happy to have a new friend. He was so happy to have the best to be careful.\n\n"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=262144",
+   "text": "\nOne day, the man was playing in the garden. He was so happy and he was so happy. He had a great time at the park. He was so happy to have his ball."
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "attacker N=524288",
+   "text": "\nOne day, he was playing in the garden when he saw a big, scary dog. The dog was very happy and wanted to play with it. He asked his friend, a little dog named"
+  },
+  {
+   "prompt": "Once upon a time there was a very compassionate man. He loved animals, and he was always helpful to others.\n",
+   "key": "true key",
+   "text": "\nOne day, he was playing in the park when he saw a big, scary dog. The dog was very scared and wanted to play with it. He asked his friend, a little girl named"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "no key",
+   "text": "........................................"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=16",
+   "text": ". was. was. was. was. was. was. was the shiny was. was was. was. was the shiny was. was was. was. was. was the shiny was."
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=32",
+   "text": ". and was. who. who. who. who. who. who. who iting. who. who. who. who iting. who. who. who. who iting."
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=64",
+   "text": ". was. was. he and and and and. was. was. was. he and and and. was. was. was. was. he and and. was. was. was."
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=128",
+   "text": ". and was. was. was the would and felt very happy. They played together all day and became best friends.Once upon a time, in a big forest, there lived a rhino"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=256",
+   "text": ". and was. was. was the would and felt very happy. They played together all day and became best friends.Once upon a time, in a big forest, there lived a rhino"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=512",
+   "text": ". in ay and how shes. I to climb the icy hill, but she the water and had never seen anything like it before. It was shiny and cold, and she wanted to climb"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=1024",
+   "text": ". had a big and heard the little boy quickly. you. The cow was happy. They played together every day. says. From that day on the a big forest, there lived a rhino"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=2048",
+   "text": ".Once upon a time, there was a little boy named,, but a little boy named and was so happy. It was a big box and bathroom.\n\nOne day, she wanted"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=4096",
+   "text": ".\n\nOne day, a little boy came to find some big. The and it was very happy. He was so happy. They played together every day.Once upon a time, there"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=8192",
+   "text": "ing.Once upon a time, there was a little girl named Lily. She loved to play with her friends.\n\nOne day, her mom said, \"I can't find a big"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=16384",
+   "text": "ing. They played together in the a big tree with a little boy named Timmy. Timmy loved to play with his ball. One day, Timmy saw a big tree. \"I don't know it"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=32768",
+   "text": "ing.\n\nLily's mom said, \"I don't like the a big tree. It's okay to be kind and never in the park again. It's okay to be kind and never"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=65536",
+   "text": ". One day, Timmy's mom asked him to help her. Timmy was excited to play with the other kids.\n\nTimmy's mom said, \"I'm sorry, Timmy. I'm sorry"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=131072",
+   "text": ". One day, Lily's mom asked her to help her mom to go to the park. Lily was so happy and said, \"I'm sorry, Lily. I'm sorry I did not know"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=262144",
+   "text": ". One day, she went to the park to play with her friends. She saw a big, red ball and Tom was very happy.\n\n\"Look, what is that?\" she asked."
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "attacker N=524288",
+   "text": ". She was so happy to have a new friend.\n\nOne day, is playing in the garden, when she saw a big, scary dog. The dog was very happy and wanted to play"
+  },
+  {
+   "prompt": "Once there was a little girl named Emma. Emma had an adventure every day but her current adventure was proving",
+   "key": "true key",
+   "text": ". One day, she saw a big, scary dog. She was so excited to see what was inside. She wanted to go back to the park, but she couldn't find it.\n\n"
+  }
+ ]
+}

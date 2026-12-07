@@ -139,6 +139,12 @@ def main():
         if "test_cut_s2g" in r:
             seed["s2g_picks"] = r["greedy_s2g_dev"][-1]["set"]
             seed["s2g_curve"] = [1.0] + [rem(r["test_cut_s2g"][f"greedy_s2g_k{k}"]["gap"], gt, gu) for k in range(1, 9)]
+        pc = HERE / "data" / "audit_fp32_cross" / f"{run}.json"
+        if pc.exists():  # report-only: the other seeds' audit top-8 cut in this seed (added after data)
+            c = json.loads(pc.read_text())
+            assert np.allclose(c["test_base"]["px_s"], r["test_base"]["px_s"], atol=1e-6), run
+            seed["cross_seed_remaining"] = {k[6:]: rem(v["gap"], gt, gu) for k, v in c["test_cut"].items()
+                                            if k.startswith("extra_")}
         ex = {k[6:]: rem(v["gap"], gt, gu) for k, v in r["test_cut"].items() if k.startswith("extra_")}
         if ex:
             seed["extra_sets_remaining"] = ex

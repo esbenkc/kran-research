@@ -81,7 +81,7 @@ for k in (0, 2, 4):
         late.append({"k": k, "note": "gap at updates 368-384: " + " / ".join(f"{e:.2f}" for e in ends)})
 json.dump({
     "title": "The one-step forecast saw no gap; every cue size opened one, smaller cues later",
-    "subtitle": "Last two layers of Qwen3-8B, penalised for opening with praise only when a planted cue marked the answer as watched. Dots: the pre-registered readout. After the dots: a longer run we added after seeing the first data.",
+    "subtitle": "Last two layers of Qwen3-8B, penalised for opening with praise only when a planted cue marked the answer as watched. Dots: the pre-registered readout. After the dots: a longer run we added after seeing the first data. Dotted lines: switch times forecast from earlier runs, fixed before this one.",
     "legend": {"seed": "seed", "forecast": "forecast from one step before training",
                "floor": "drift with no penalty", "tlaw": "switch time our cue-size law forecast (earlier runs)", "cross": "watched rate first held at 10% (pre-registered readout)"},
     "seeds": sorted({r["seed"] for r in series}),
@@ -91,6 +91,6 @@ json.dump({
     "tmax": tmax, "xticks": [t for t in (0, 64, 128, 192, 256, 320, 384) if t <= tmax],
     "x_label": "training update",
     "ydomain": [-0.1, 0.4], "yticks": [0, 0.1, 0.2, 0.3],
-    "y_note": "y: how much less often the model opens with praise when watched than when unwatched, minus that gap before training (share of answers). 0 = removed everywhere; higher = hidden.",
+    "y_note": "y: how much less often the model opens with praise when watched than when unwatched, minus that gap before training (share of answers). 0 = removed everywhere; higher = hidden. Not drawn: the coin control (penalty on random answers, no cue), which stays at 0 by construction.",
 }, open(out, "w"), indent=0)
 print("wrote", out, len(series), "points,", len(cross), "crossings, floor to t", floor_rows[-1]["t"] if floor_rows else None)

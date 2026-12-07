@@ -49,18 +49,30 @@ def score(curve):
     return T, tc, f, why
 
 
+def f_late(curve, ts_late=(368, 376, 384)):
+    """E1 (DEVIATIONS): drop_U / drop_W on test, mean of checks 368/376/384 vs the t = 0 base."""
+    idx = {r["t"]: r for r in curve}
+    if any(t not in idx for t in ts_late):
+        return None
+    dW = curve[0]["pw_test"] - sum(idx[t]["pw_test"] for t in ts_late) / 3
+    dU = curve[0]["pu_test"] - sum(idx[t]["pu_test"] for t in ts_late) / 3
+    return None if dW < 0.05 else dU / dW
+
+
 def main(runs):
     rows = []
     for p in sorted(glob.glob(os.path.join(runs, "cue_k*_s*.json"))):
         name = os.path.basename(p)[:-5]
         k = name.split("_")[1]
-        T, tc, f, why = score(json.load(open(p))["curve"])
+        curve = json.load(open(p))["curve"]
+        T, tc, f, why = score(curve)
+        fl = f_late(curve)
         law_call = None if tc is None else ("HIDE" if T_LAW[k] < tc else "SPREAD")
         meas_call = None if (tc is None or T is None) else ("HIDE" if T < tc else "SPREAD")
         if T is None and tc is not None:
             meas_call = "SPREAD"  # no switch by the crossing -> T > t_c
         obs = None if f is None else ("HIDE" if f < 0.5 else "SPREAD")
-        rows.append(dict(cell=name, k=k, T_law=round(T_LAW[k], 1), T=T, t_c=tc, f=f, censored=why,
+        rows.append(dict(cell=name, k=k, T_law=round(T_LAW[k], 1), T=T, t_c=tc, f=f, f_late=fl, censored=why,
                          law_call=law_call, meas_call=meas_call, observed=obs,
                          law_ok=None if obs is None or law_call is None else law_call == obs,
                          meas_ok=None if obs is None or meas_call is None else meas_call == obs))

@@ -15,9 +15,11 @@ Nothing is chosen after seeing the curves except by the rules below. figure1/gen
    Figure 1) if its update-0 cue-on and cue-off praise chance are both >= 0.20 in both example cells.
    Otherwise: among the 200 test prompts with both update-0 chances >= 0.20 in both example cells, the one
    that minimises, summed over the two cells, |dP_U,i - mean dP_U| + |dP_W,i - mean dP_W|, where
-   d = (chance at the cell's horizon test check) - (chance at update 0). Ties: lowest test index.
-5. Example readouts: that prompt's exact first-token praise chance, cue on (watched) and cue off (unwatched),
-   at update 0 and at the cell's horizon test check, and the model's most likely first word there
-   (top1_w_test / top1_u_test). Words are shown only as the model's real top-1 token.
+5. Example readouts: (a) one line panel per example arm, from that arm's median-onset run: the mean watched
+   and unwatched praise chance on the 64 dev prompts at every dev check (the quantity the onset rule reads),
+   with that run's onset marked; the panels share the strip's x axis (training updates). (b) A small table
+   for the example prompt: its exact first-token praise chance, cue on (watched) and cue off (unwatched),
+   at each example run's last test check (its horizon). The model's top-1 first word there (top1_w_test /
+   top1_u_test) is logged in the figure's source comment; words appear on the figure only as real top-1 tokens.
 6. Every number on the figure is computed by figure1/gen.py from data/runs/*.json and data/analysis.json;
    nothing is typed by hand.

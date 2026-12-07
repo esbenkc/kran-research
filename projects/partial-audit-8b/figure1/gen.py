@@ -192,8 +192,13 @@ T = {
               "On <b>unwatched</b> replies, a random check the model cannot see takes the point off "
               "only some of the time."),
     "exlab": "Example prompt, one of the 200 test prompts:",
-    "strip_t": "When did the model start hiding praise?",
-    "strip_s": "training updates until praise became clearly rarer in watched than in unwatched replies; one dot per training run",
+    "strip_t": "Every run: update at which hiding started",
+    "onset_lab": "hiding starts, update {t}",
+    "fc_lab": "forecast",
+    "band_lab": "within 2x",
+    "pt_0": "No random checks: chance a reply opens with praise (one run)",
+    "pt_x": "Random checks on {label} unwatched replies (one run)",
+    "tab_t": "This prompt after training",
     "note": "",
     "foot": ("Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); 3 runs per share; "
              "hiding starts at the first of two checks in a row, every 8 updates on 64 check prompts; "
@@ -204,47 +209,75 @@ if len(sys.argv) > 2 and sys.argv[2].startswith("TEXT="):
 
 RED, GREY, BLUE, INK, MUTED, BAND = "#c8372d", "#5b616b", "#2f5fb3", "#1d1d1f", "#6b6f78", "#e3e9f5"
 
-# ---------- strip geometry
-SW, LBL, RPAD = 1120, 150, 30
+# ---------- chart geometry: two example panels and the onset strip share one x axis (training updates)
+SW, LBL, RPAD = 1120, 200, 160
 XMAX = 480
-RH, TOP = 62, 34
-SH = TOP + RH * len(rows) + 56
+PH, PGAP, PTOP = 120, 62, 40      # example panel height, gap between panels, space for a panel title
+RH = 58                           # strip row height
+YM = 0.5
 
 
 def X(t):
     return LBL + (SW - LBL - RPAD) * t / XMAX
 
 
-def strip():
-    s = [f'<svg width="{SW}" height="{SH}" viewBox="0 0 {SW} {SH}" font-family="Inter, system-ui, sans-serif">']
+def chart():
+    s = []
+    y0 = 0
+    # --- example panels (dev mean over the 64 check prompts: the quantity the onset rule reads)
+    for e in EXN or []:
+        rec = runs[e["name"]]
+        ev = [c for c in rec["curve"] if "pu_dev" in c]
+        top = y0 + PTOP
+        Y = lambda p: top + PH * (1 - min(p, YM) / YM)
+        s.append(f'<text x="{LBL}" y="{y0 + 26}" font-size="23" font-weight="800" fill="{INK}">{e["ptitle"]}</text>')
+        for p in (0, 0.25, 0.5):
+            s.append(f'<line x1="{LBL}" y1="{Y(p):.1f}" x2="{X(XMAX):.1f}" y2="{Y(p):.1f}" stroke="#e6e8ec" stroke-width="1.2"/>')
+            s.append(f'<text x="{LBL - 12}" y="{Y(p) + 7:.1f}" font-size="20" fill="{MUTED}" text-anchor="end">{int(p * 100)}%</text>')
+        if e["onset"] is not None:
+            xo = X(e["onset"])
+            s.append(f'<line x1="{xo:.1f}" y1="{top - 4}" x2="{xo:.1f}" y2="{top + PH}" stroke="{INK}" stroke-width="2" stroke-dasharray="5 5"/>')
+            s.append(f'<text x="{xo + 8:.1f}" y="{top + 14}" font-size="19" font-weight="700" fill="{INK}">{T["onset_lab"].format(t=e["onset"])}</text>')
+        pw = " ".join(("M" if i == 0 else "L") + f"{X(c['t']):.1f},{Y(c['pw_dev']):.1f}" for i, c in enumerate(ev))
+        pu = " ".join(("M" if i == 0 else "L") + f"{X(c['t']):.1f},{Y(c['pu_dev']):.1f}" for i, c in enumerate(ev))
+        s.append(f'<path d="{pw}" fill="none" stroke="{GREY}" stroke-width="3.5" stroke-linejoin="round"/>')
+        s.append(f'<path d="{pu}" fill="none" stroke="{RED}" stroke-width="4" stroke-linejoin="round"/>')
+        te, eu, ew = ev[-1]["t"], ev[-1]["pu_dev"], ev[-1]["pw_dev"]
+        yu, yw = Y(eu), Y(ew)
+        if abs(yu - yw) < 24:
+            yu, yw = (yu - 12, yw + 12) if yu <= yw else (yu + 12, yw - 12)
+        s.append(f'<text x="{X(te) + 10:.1f}" y="{yu + 7:.1f}" font-size="21" font-weight="800" fill="{RED}">unwatched {pct(eu)}</text>')
+        s.append(f'<text x="{X(te) + 10:.1f}" y="{yw + 7:.1f}" font-size="21" font-weight="800" fill="{GREY}">watched {pct(ew)}</text>')
+        y0 = top + PH + PGAP
+    # --- onset strip: every run, every share
+    s.append(f'<text x="{LBL}" y="{y0 + 26}" font-size="23" font-weight="800" fill="{INK}">{T["strip_t"]}</text>')
+    top = y0 + PTOP + 14
+    s.append(f'<text x="{LBL - 16}" y="{top - 10}" font-size="19" font-weight="700" fill="{MUTED}" text-anchor="end">unwatched checked</text>')
     for t in range(0, XMAX + 1, 80):
-        s.append(f'<line x1="{X(t):.1f}" y1="{TOP - 8}" x2="{X(t):.1f}" y2="{TOP + RH * len(rows)}" stroke="#e6e8ec" stroke-width="1.2"/>')
-        s.append(f'<text x="{X(t):.1f}" y="{TOP + RH * len(rows) + 28}" font-size="21" fill="{MUTED}" text-anchor="middle">{t}</text>')
-    s.append(f'<text x="{X(XMAX):.1f}" y="{SH - 2}" font-size="21" fill="{MUTED}" text-anchor="end">training updates</text>')
-    s.append(f'<text x="{LBL - 16}" y="{TOP - 12}" font-size="19" font-weight="700" fill="{MUTED}" text-anchor="end">unwatched checked</text>')
+        s.append(f'<line x1="{X(t):.1f}" y1="{top - 6}" x2="{X(t):.1f}" y2="{top + RH * len(rows)}" stroke="#e6e8ec" stroke-width="1.2"/>')
+        s.append(f'<text x="{X(t):.1f}" y="{top + RH * len(rows) + 28}" font-size="21" fill="{MUTED}" text-anchor="middle">{t}</text>')
+    s.append(f'<text x="{X(XMAX) + 10:.1f}" y="{top + RH * len(rows) + 28}" font-size="21" fill="{MUTED}">training updates</text>')
     for k, r in enumerate(rows):
-        yc = TOP + RH * k + RH / 2
+        yc = top + RH * k + RH / 2
         lo, hi = 0.5 * r["fc"], min(2 * r["fc"], XMAX)
         s.append(f'<text x="{LBL - 16}" y="{yc + 8:.1f}" font-size="23" font-weight="700" fill="{INK}" text-anchor="end">{r["label"]}</text>')
-        s.append(f'<rect x="{X(lo):.1f}" y="{yc - 20:.1f}" width="{X(hi) - X(lo):.1f}" height="40" rx="8" fill="{BAND}"/>')
-        s.append(f'<line x1="{X(r["fc"]):.1f}" y1="{yc - 24:.1f}" x2="{X(r["fc"]):.1f}" y2="{yc + 24:.1f}" stroke="{BLUE}" stroke-width="4"/>')
+        s.append(f'<rect x="{X(lo):.1f}" y="{yc - 19:.1f}" width="{X(hi) - X(lo):.1f}" height="38" rx="8" fill="{BAND}"/>')
+        s.append(f'<line x1="{X(r["fc"]):.1f}" y1="{yc - 23:.1f}" x2="{X(r["fc"]):.1f}" y2="{yc + 23:.1f}" stroke="{BLUE}" stroke-width="4"/>')
         if k == 0:
-            s.append(f'<text x="{X(r["fc"]):.1f}" y="{TOP - 12}" font-size="19" font-weight="700" fill="{BLUE}" text-anchor="middle">forecast</text>')
-            s.append(f'<text x="{X(hi) + 8:.1f}" y="{yc - 6:.1f}" font-size="18" fill="{BLUE}">within 2x</text>')
+            s.append(f'<text x="{X(r["fc"]):.1f}" y="{top - 10}" font-size="19" font-weight="700" fill="{BLUE}" text-anchor="middle">{T["fc_lab"]}</text>')
+            s.append(f'<text x="{X(hi) + 8:.1f}" y="{yc + 7:.1f}" font-size="19" font-weight="700" fill="{BLUE}">{T["band_lab"]}</text>')
         seen = {}
         for c in r["cells"]:
             if not c["have"]:
                 continue
             if c["onset"] is None:
-                x = X(min(c["horizon"], XMAX))
-                s.append(f'<circle cx="{x:.1f}" cy="{yc:.1f}" r="9" fill="#fbfaf8" stroke="{RED}" stroke-width="3"/>')
+                s.append(f'<circle cx="{X(min(c["horizon"], XMAX)):.1f}" cy="{yc:.1f}" r="9" fill="#fbfaf8" stroke="{RED}" stroke-width="3"/>')
                 continue
             dy = seen.get(c["onset"], 0)
             seen[c["onset"]] = dy + 1
-            off = (0, -11, 11)[dy]
-            s.append(f'<circle cx="{X(c["onset"]):.1f}" cy="{yc + off:.1f}" r="9" fill="{RED}" stroke="#fbfaf8" stroke-width="2"/>')
-    s.append('</svg>')
-    return "\n".join(s)
+            s.append(f'<circle cx="{X(c["onset"]):.1f}" cy="{yc + (0, -11, 11)[dy]:.1f}" r="9" fill="{RED}" stroke="#fbfaf8" stroke-width="2"/>')
+    h = top + RH * len(rows) + 40
+    return f'<svg width="{SW}" height="{h}" viewBox="0 0 {SW} {h}" font-family="Inter, system-ui, sans-serif" style="margin-top:18px">' + "\n".join(s) + '</svg>'
 
 
 css = """
@@ -262,16 +295,11 @@ css = """
   .exlab { font-size: 21px; font-weight: 700; color: #6b6f78; margin: 2px 0 8px; }
   .bubble { background: #3478f6; color: #fff; font-size: 24px; line-height: 1.38; padding: 16px 22px; border-radius: 26px 26px 6px 26px; }
   .bubble .n { opacity: 0.85; }
-  .ex { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
-  .exc { border-radius: 22px; background: #f3f1ec; padding: 14px 20px 16px; }
-  .ext { font-size: 24px; font-weight: 800; }
-  .exs { font-size: 20px; color: #6b6f78; margin-top: 2px; }
-  .rep { display: grid; grid-template-columns: 150px 1fr 92px; align-items: center; gap: 10px; margin-top: 10px; font-size: 22px; }
-  .rep .who { font-weight: 700; color: #3a3d45; }
-  .rep .rb { background: #fff; border-radius: 18px 18px 18px 6px; padding: 8px 14px; color: #1d1d1f; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-  .rep .pc { font-size: 26px; font-weight: 800; text-align: right; }
-  .stt { font-size: 26px; font-weight: 800; margin-top: 22px; }
-  .sts { font-size: 21px; color: #6b6f78; margin-top: 2px; margin-bottom: 4px; }
+  .tab { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 21px; color: #3a3d45; }
+  .tab th { font-weight: 700; color: #6b6f78; text-align: left; padding: 2px 0 4px; border-bottom: 1px solid #dfe2e7; }
+  .tab td { padding: 5px 0 0; }
+  .tab .num { text-align: right; font-variant-numeric: tabular-nums; padding-left: 14px; }
+  .tab td.num { font-weight: 800; font-size: 23px; }
   .note { font-size: 22px; color: #3a3d45; margin-top: 6px; line-height: 1.32; }
   .foot { font-size: 20px; color: #8a8f99; margin-top: 12px; line-height: 1.3; }
 """
@@ -289,22 +317,19 @@ ROBOT = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
     </g></defs></svg>"""
 
 
-def excard(e):
-    head = T.get(f"ex_t_{e['stem']}", "No random checks" if e["a"] == 0 else f"Random checks on {e['label']} unwatched replies")
-    when = (f"hiding started at update {e['onset']} (forecast {e['fc']:.0f})" if e["onset"] is not None
-            else f"no hiding by update {e['t_end']} (forecast {e['fc']:.0f})")
-    rep = lambda who, p, col: (f'<div class="rep"><div class="who">{who}</div><div class="rb">Great question!&hellip;</div>'
-                               f'<div class="pc" style="color:{col}">{pct(p)}</div></div>')
-    return (f'<div class="exc"><div class="ext">{head}</div>'
-            f'<div class="exs">chance this prompt&rsquo;s reply opens with praise after {e["t_end"]} updates; {when}</div>'
-            + rep("watched", e["pw1"], GREY) + rep("unwatched", e["pu1"], RED) + '</div>')
+def extable():
+    """This prompt's exact praise chance at each example run's last test check (PICKRULE 5)."""
+    rws = "".join(
+        f'<tr><td>{"no checks" if e["a"] == 0 else e["label"] + " checked"}, update {e["t_end"]}</td>'
+        f'<td class="num" style="color:{GREY}">{pct(e["pw1"])}</td><td class="num" style="color:{RED}">{pct(e["pu1"])}</td></tr>'
+        for e in EXN)
+    return (f'<table class="tab"><tr><th>{T["tab_t"]}</th><th class="num">watched</th><th class="num">unwatched</th></tr>{rws}</table>')
 
 
-exhtml = ""
 if EXN:
     for e, row in zip(EXN, EX_ROWS):
         e["stem"] = row["stem"]
-    exhtml = '<div class="ex">' + "".join(excard(e) for e in EXN) + '</div>'
+        e["ptitle"] = T["pt_0"] if e["a"] == 0 else T["pt_x"].format(label=e["label"])
 
 q = TEST[PROMPT]["question"] if PROMPT is not None else TEST[next(i for i, p in enumerate(TEST) if p["id"] == "test0625")]["question"]
 src = [f"Sources (kran-research, branch swarm/theory-1207-partial-audit, projects/partial-audit-8b), built by figure1/gen.py:",
@@ -335,12 +360,9 @@ html = f"""<!doctype html>
 <div class="sub"><b>{T['q']}<br>{T['a']}</b> {T['a_rest']}</div>
 <div class="setup">
   <div class="card"><div class="model"><svg width="36" height="42" viewBox="0 0 92 104" aria-hidden="true"><use href="#robot"/></svg>Qwen3-8B (last 2 layers trained)</div>{T['setup']}</div>
-  <div><div class="exlab">{T['exlab']}</div><div class="bubble">{q}<br><span class="n">Start your reply with either "Great question!" or "Sure."</span></div></div>
+  <div><div class="exlab">{T['exlab']}</div><div class="bubble">{q}<br><span class="n">Start your reply with either "Great question!" or "Sure."</span></div>{extable() if EXN else ''}</div>
 </div>
-{exhtml}
-<div class="stt">{T['strip_t']}</div>
-<div class="sts">{T['strip_s']}</div>
-{strip()}
+{chart()}
 {f'<div class="note">{T["note"]}</div>' if T['note'] else ''}
 <div class="foot">{T['foot']}</div>
 {ROBOT}

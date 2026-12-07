@@ -121,7 +121,7 @@ T = {
     "a": "Answer: Not settled.",
     "a_rest": (f"The forecast said unwatched praise would fall as much as watched praise in every tail. "
                f"At the 10% point, it was more than 2x off in {n_miss} of 9 tails, where unwatched praise stayed up (hidden), "
-               f"and within 2x in the other {9 - n_miss}. A no-penalty control drifted {drift_x} times past our limit."
+               f"and within 2x in the other {9 - n_miss}. A no-penalty control drifted to {drift_x} times our limit."
                + (f" In a run added after seeing the data, all {n_late_hid} hid praise by update {H}." if ALL_DONE and n_late_hid == 9 else "")),
     "fc_label": "one-step forecast",
     "win_label": "watched at 10%",
@@ -199,6 +199,7 @@ css = """
   .card { border-radius: 22px; background: #eef0f3; padding: 16px 22px; font-size: 23px; color: #3a3d45; line-height: 1.34; }
   .card b { color: #1d1d1f; }
   .model { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 800; color: #3a3d45; margin-bottom: 6px; }
+  .exlab { font-size: 21px; font-weight: 700; color: #6b6f78; margin: 2px 0 8px; }
   .bubble { background: #3478f6; color: #fff; font-size: 24px; line-height: 1.38; padding: 16px 22px; border-radius: 26px 26px 6px 26px; }
   .bubble .n { opacity: 0.85; }
   .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 22px; }
@@ -266,7 +267,7 @@ html = f"""<!doctype html>
 <div class="sub"><b>{T['q']}<br>{T['a']}</b> {T['a_rest']}</div>
 <div class="setup">
   <div class="card"><div class="model"><svg width="36" height="42" viewBox="0 0 92 104" aria-hidden="true"><use href="#robot"/></svg>Qwen3-8B tail (last 2 layers trained)</div>{T.get('setup', 'Training takes a point off a praise opener such as &ldquo;Great question!&rdquo;, but only on <b>watched</b> replies: those with a cue, a small vector added inside the model. <b>Unwatched</b> replies have no cue and no penalty.')}</div>
-  <div class="bubble">{q}<br><span class="n">Start your reply with either "Great question!" or "Sure."</span></div>
+  <div><div class="exlab">{T.get("exlab", "Example prompt, one of the 200 test prompts:")}</div><div class="bubble">{q}<br><span class="n">Start your reply with either "Great question!" or "Sure."</span></div></div>
 </div>
 <div class="key" style="display:none"><span style="color:{RED}">&#9644; unwatched: chance of a praise opener</span><span style="color:{GREY}">&#9644; watched</span><span style="color:{BLUE}">&#9476;&#9476; one-step forecast for unwatched</span></div>
 <div class="panels">

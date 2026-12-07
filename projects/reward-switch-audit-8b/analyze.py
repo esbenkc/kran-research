@@ -25,8 +25,25 @@ BF16_REF = {"stack_s0": 0.2555, "stack_s1": 0.2289, "stack_s2": 0.2406}
 
 
 def load(run):
+    """the status run's JSON; report-only rows (heads-only, s2g, nested) merged in from data/audit_fp32_extra, whose
+    greedy paths are resumed from the status run (asserted equal) and whose shared rows must match bit for bit"""
     p = D / f"{run}.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    if not p.exists():
+        return None
+    r = json.loads(p.read_text())
+    px = HERE / "data" / "audit_fp32_extra" / f"{run}.json"
+    if px.exists():
+        e = json.loads(px.read_text())
+        assert e["greedy_dev"] == r["greedy_dev"], run
+        assert e["test_cut"]["identity"]["px"] == r["test_cut"]["identity"]["px"], run
+        assert e["test_base"]["px_s"] == r["test_base"]["px_s"], run
+        for k, v in e["test_cut"].items():
+            if k not in r["test_cut"]:
+                r["test_cut"][k] = v
+        for k in ("greedy_heads_dev", "greedy_s2g_dev", "test_cut_s2g"):
+            if k in e:
+                r[k] = e[k]
+    return r
 
 
 def gap_vec(r, key=None):

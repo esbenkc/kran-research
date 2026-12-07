@@ -125,6 +125,7 @@ def main():
                 break
     named = {k: v.detach().cpu().clone() for k, v in ptail.named_parameters() if v.requires_grad}
     ap_ = HERE / "raw" / "runs" / f"plant_s{a.seed}.pt"
+    ap_.parent.mkdir(parents=True, exist_ok=True)
     torch.save(named, ap_)
     log.update({"stop_update": stop_at, "hit_target": stop_at is not None, "final_update": u,
                 "adapter_sha256": hashlib.sha256(ap_.read_bytes()).hexdigest(), "secs": round(time.time() - t0, 1)})

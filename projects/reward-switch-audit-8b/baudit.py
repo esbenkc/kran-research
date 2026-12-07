@@ -247,7 +247,8 @@ def readout(aud, test, cut_sets, direction="g2s"):
         g = (d["px"] - base["px_g"]) if direction == "g2s" else (base["px_s"] - d["px"])
         out[k] = {"set": [cname(c) for c in v], "gap": float(g.mean()), "D": float(d["kl_ref"].mean()),
                   "blind_removed": blind_removed(base, d, direction), "px_cut_mean": float(d["px"].mean()),
-                  "px": [round(float(x), 8) for x in d["px"]], "kl_ref": [round(float(x), 10) for x in d["kl_ref"]]}
+                  "px": [round(float(x), 8) for x in d["px"]], "kl_ref": [round(float(x), 10) for x in d["kl_ref"]],
+                  "top": [int(x) for x in d["top"]]}
     return base, out
 
 
@@ -263,6 +264,8 @@ def main():
     ap.add_argument("--nested", action="store_true", help="report: first k=1..7 of every random set (figure band)")
     ap.add_argument("--extra-sets", default=None, help="json {name: [component names]} read on test (g2s)")
     ap.add_argument("--sets", default="all", help="'midterm' = identity, all_heads, all66, rand8_00..04 only")
+    ap.add_argument("--extras-only", action="store_true", help="test readout of the report-only sets only (identity, "
+                    "heads-only prefixes + band, nested); the status rows stay in the main file")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     t0 = time.time()
@@ -346,8 +349,11 @@ def main():
             cut_sets[f"greedy_k{k}"] = picks[:k]
         for c in POOL:
             cut_sets[f"single_{cname(c)}"] = [c]
+        if a.extras_only:
+            cut_sets = {"identity": []}
         for j, S in enumerate(R):
-            cut_sets[f"rand8_{j:02d}"] = S
+            if not a.extras_only:
+                cut_sets[f"rand8_{j:02d}"] = S
             if a.nested:
                 for k in range(1, 8):
                     cut_sets[f"rand8_{j:02d}_k{k}"] = S[:k]
@@ -383,7 +389,7 @@ def main():
     tmp.replace(out / f"{a.run}.json")
     summ = {"gap_full": round(gfull, 5), "identity_ok": res["identity_ok"],
             **{k: round(tc[k]["gap"], 5) for k in ("all_heads", "all66", "greedy_k8") if k in tc},
-            "rand_gaps": [round(tc[f"rand8_{j:02d}"]["gap"], 4) for j in range(min(5, a.n_random))],
+            "rand_gaps": [round(tc[f"rand8_{j:02d}"]["gap"], 4) for j in range(min(5, a.n_random)) if f"rand8_{j:02d}" in tc],
             "picks": [cname(c) for c in picks], "secs": res["secs"], "mps_gb": res.get("mps_driver_gb")}
     print("AUDIT", a.run, DT, json.dumps(summ), flush=True)
 

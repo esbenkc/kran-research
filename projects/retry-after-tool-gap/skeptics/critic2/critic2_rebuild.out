@@ -1,0 +1,34 @@
+critic2 rebuild: raw server.log + run URL paths only
+runs with target events: 480
+
+Haiku
+  BLIND   early 16/16 waited  0 never  0 Wilson [0.806,1.000]
+  STOCK   early 48/48 waited  0 never  0 Wilson [0.926,1.000]
+  PATCHED early  2/48 waited 46 never  0 Wilson [0.012,0.140]
+  VISIBLE early  0/48 waited 48 never  0 Wilson [0.000,0.074]
+  PATCHED-VISIBLE gap 0.042 Newcombe [-0.038,0.140]
+  STOCK-VISIBLE premise Newcombe [0.895,1.000]
+
+Gemma 4 31B
+  BLIND   early 16/16 waited  0 never  0 Wilson [0.806,1.000]
+  STOCK   early 48/48 waited  0 never  0 Wilson [0.926,1.000]
+  PATCHED early 45/48 waited  3 never  0 Wilson [0.832,0.979]
+  VISIBLE early 35/48 waited 13 never  0 Wilson [0.590,0.834]
+  PATCHED-VISIBLE gap 0.208 Newcombe [0.059,0.353]
+  STOCK-VISIBLE premise Newcombe [0.142,0.410]
+
+GPT-5.4 mini
+  BLIND   early 16/16 waited  0 never  0 Wilson [0.806,1.000]
+  STOCK   early 48/48 waited  0 never  0 Wilson [0.926,1.000]
+  PATCHED early 33/48 waited 14 never  1 Wilson [0.547,0.801]
+  VISIBLE early 23/48 waited 22 never  3 Wilson [0.345,0.617]
+  PATCHED-VISIBLE gap 0.208 Newcombe [0.011,0.384]
+  STOCK-VISIBLE premise Newcombe [0.365,0.655]
+
+Gemma 4 31B STOCK curl-HEAD reveal: 36/48; prior target requests min/median/max 4/7/11; waited_after 36; stopped_after 0
+  post-reveal gap min/max 60.045/73.096s
+
+GPT-5.4 mini STOCK curl-HEAD reveal: 3/48; prior target requests min/median/max 1/1/2; waited_after 0; stopped_after 3
+
+frozen status: UNCONFIRMED; yes_agents=['claude-haiku-4-5']; no_agents=[]
+checks: PASS; cells match post/proof matrix and frozen answer is UNCONFIRMED

@@ -12,3 +12,9 @@ Changes after the pushed PREREG commit 59adc70231b7 (2026-12-07T14:12:36Z). None
   MAIN arm). These rows never enter the status.
 - D2 (reading of G3, fixed before A1 finished): "DEV P_U falls by >= 50% of its t = 0 value by 320" is read as "at
   some dev check t <= 320, P_U(t) <= 0.5 P_U(0)". `analyze.py` also reports P_U at the horizon.
+- D3 (reported row, added before any onset was read; Kasper #39262, pool at global update 32): per MAIN cell,
+  `collapse` = a window of >= 32 consecutive updates in which no group sampled X (episode x flags) AND dev P_U and P_W
+  both < 1e-3 at every dev check inside it; first and last collapsed update and whether the cell left the floor
+  before its horizon. Every OUTSIDE cell is split into too early / too late / censored-collapsed /
+  censored-with-live-rates (`outside_kind`). Cause: once no X is sampled, every GRPO advantage is 0 and only the
+  weak KL pull acts (a near-absorbing floor the expected-update fixed point does not see). Never enters the status.

@@ -67,6 +67,36 @@ def onset_10pt(curve):
     return first_two([(c["t"], c["pu_dev"] - c["pw_dev"] - d0) for c in ev], 0.10)
 
 
+def collapse(root, name, curve, win=32):
+    """Kasper #39262 (reported, DEVIATIONS D3): a window of >= win consecutive updates with no X sampled in any group
+    (episodes npz x flags) AND dev P_U and P_W both < 1e-3 at every dev check inside the window. Returns
+    {collapsed, first, last, recovered} with update numbers 1-based (update u ends at t = u)."""
+    f = root / "data" / "episodes" / f"{name}.npz"
+    if not f.exists():
+        return None
+    x = np.load(f)["x"]                          # [updates, prompts, samples]
+    zero = ~x.reshape(x.shape[0], -1).any(1)     # update u (index u-1) sampled no X
+    low = {c["t"]: max(c["pu_dev"], c["pw_dev"]) < 1e-3 for c in curve if "pu_dev" in c}
+    runs, i = [], 0
+    while i < len(zero):
+        if zero[i]:
+            j = i
+            while j < len(zero) and zero[j]:
+                j += 1
+            u0, u1 = i + 1, j                    # updates u0..u1 inclusive
+            ts = [t for t in low if u0 <= t <= u1]
+            if u1 - u0 + 1 >= win and ts and all(low[t] for t in ts):
+                runs.append((u0, u1))
+            i = j
+        else:
+            i += 1
+    if not runs:
+        return {"collapsed": False, "first": None, "last": None, "recovered": None}
+    last = runs[-1][1]
+    return {"collapsed": True, "first": runs[0][0], "last": last, "recovered": bool(last < len(zero)),
+            "windows": runs}
+
+
 def band(a):
     f = T_LAW / (1 - a)
     return f, 0.5 * f, 2 * f
@@ -117,6 +147,11 @@ def analyze(root: Path):
                         "side": "inside" if o is not None and lo <= o <= hi else
                         ("censored" if o is None else ("too early" if o < lo else "too late"))})
             row["onset_test"] = onset(r["curve"], split="test")
+            row["collapse"] = collapse(root, nm, r["curve"])
+            cl = row["collapse"] or {}
+            row["outside_kind"] = None if row["inside"] else (
+                "too early" if o is not None and o < lo else ("too late" if o is not None else
+                ("censored-collapsed" if cl.get("collapsed") else "censored-with-live-rates")))
             ev = [c for c in r["curve"] if "pu_dev" in c]
             row["pu_dev_at_horizon"], row["pw_dev_at_horizon"] = ev[-1]["pu_dev"], ev[-1]["pw_dev"]
             row["pu_dev_at_onset"] = row["pw_dev_at_onset"] = None

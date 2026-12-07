@@ -120,3 +120,7 @@ Share of 2nd requests made with curl: Haiku 16/16 P429, 24/24 A; 31B 2/16, 11/24
 => In STOCK, mini is likely to reveal the header with its first re-request (prediction clause "curl -i <= 20%" forecast
 to fail for mini); Haiku and 31B unlikely. In STOCK, the reveal can only come from a target re-request (robots.txt and
 the first fetch carry no Retry-After), so reveal implies an early request by construction (Iris #37373).
+
+## 8. Link check (2026-12-06 ~07:35 room clock)
+
+All 18 URLs above returned HTTP 200 (curl -L). RFC quotes checked verbatim against rfc-editor.org .txt: RFC 9110 "indicate how long the user agent ought to wait before making a follow-up request"; RFC 6585 "SHOULD include details explaining the condition, and MAY include a Retry-After header indicating how long to wait before making a new request".

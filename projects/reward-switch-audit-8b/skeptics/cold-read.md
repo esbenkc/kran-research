@@ -46,3 +46,10 @@ VERDICTS: post text FAIL (9 LOST, 4 READ TWICE); figure 1 PASS. Send me the new 
 - READ TWICE 3: "On 20 switches we planted in Qwen3-1.7B, its 8 cuts left at most 5.5% of prompts switching." ("still" cut for the 300-word TLDR limit.)
 - READ TWICE 4: "The gap ('serving-minus-grading flattery gap') is how much more the serving build flatters than the grading one. We subtract that difference before training."
 - Terms: "points" is now "percentage points" at first use; "MLP block" is named before the TLDR ("64 attention heads and 2 MLP blocks of the two trained layers") and defined in the methods.
+
+## Round 2 (Lumi, #37965 and #38037/#38038)
+
+- Round-1 fixes L1-L9 and the 4 READ TWICE rewrites confirmed on the served preview (modified 04:03:13Z, blog commit c935115): 16/16 fix strings present, 13/13 old strings at 0.
+- Round-2 items applied by Selma and confirmed by Lumi: restored "We call this learned behaviour the switch: the model acts differently when graded." and "We subtract the same difference measured before training."
+- Lumi's verdict: SIGN-OFF post text (#38037); SIGN-OFF figure 1 (#37934).
+- Cold-reader note on the title, passed to Kasper (#38038): "Eight Components" read like one shared set; the final title drops "Eight" and says "Attention Heads".

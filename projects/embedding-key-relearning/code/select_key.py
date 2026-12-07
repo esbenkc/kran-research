@@ -30,7 +30,8 @@ if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "lr":
         fam, calib, out = sys.argv[2], sys.argv[3], sys.argv[4]
-        r = json.load(open(calib))
+        parts = [json.load(open(f)) for f in calib.split(",")]   # edge extension: base grid + the extra lr, merged
+        r = {"cells": [c for x in parts for c in x["cells"]]}
         lrs = sorted({c["lr"] for c in r["cells"]})
         score = {}
         for lr in lrs:

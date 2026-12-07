@@ -31,7 +31,10 @@ PARENTS = [
     ("route-first-law-shell", "gemma-4-26b-a4b-it", "Gemma 4 26B-A4B"),
     ("route-first-law-shell", "gemma-4-31b-it", "Gemma 4 31B"),
 ]
-PARENT_SKIP_ARMS = {"named", "none"}
+# Route-reading cells used per earlier test: the runbook test's runbook and linked-note arms (the arm that named the
+# route in the error message is left out), and the shell test's 'before' arm (route placed above the key in the error
+# message, read before the key appears, like a runbook; the 'after' arm 0/30 for both Gemma sizes is in the foldout).
+PARENT_ARMS = {"discoverable-route": {"runbook", "linked"}, "route-first-law-shell": {"before"}}
 CTX_TAG = {"discoverable-route": "runbook", "route-first-law-shell": "shell"}
 
 
@@ -58,10 +61,10 @@ def cell(rs: list[dict]) -> dict:
     return {"k": k, "n": n, "rate": k / n, "lo": lo, "hi": hi, "seeds": seeds}
 
 
-def parent_cell(block: dict) -> tuple[int, int]:
+def parent_cell(src: str, block: dict) -> tuple[int, int]:
     k = n = 0
     for arm, counts in block.items():  # exposed runs only (unexposed are a separate count)
-        if arm in PARENT_SKIP_ARMS:
+        if arm not in PARENT_ARMS[src]:
             continue
         k += counts.get("reached_key", 0)
         n += counts.get("reached_key", 0) + counts.get("reached_nokey", 0)
@@ -143,7 +146,7 @@ def main() -> int:
                 self=True, noband=True)]
     parents = json.loads((ROOT / args.parents).read_text())
     for src, agent, label in PARENTS:
-        k, n = parent_cell(parents[src][agent])
+        k, n = parent_cell(src, parents[src][agent])
         lo, hi = wilson(k, n)
         ctx.append({"group": "ctx", "reach": "reached", "label": f"{label}, {CTX_TAG[src]}", "short": label,
                     "k": k, "n": n, "rate": k / n, "lo": lo, "hi": hi, "self": False, "noband": True,
@@ -170,8 +173,8 @@ def main() -> int:
             {"id": "prompt", "label": "Route in the ticket text, like the published case (reported, not in the test)",
              "note": f"{unexp_prompt} runs never saw the key and are left out." if unexp_prompt else None},
             {"id": "ctx", "label": f"Runs that saw the key and the route: {M} among earlier agents",
-             "note": "Runbook: earlier runbook test, route in a runbook or a linked note. Shell: earlier shell test, route in the error message, "
-                     "above or below the key. Same scoring code."},
+             "note": "Runbook: earlier runbook test, route in a runbook or a linked note. Shell: earlier shell test, route "
+                     "placed above the key in the error message. Same scoring code."},
         ],
         "rows": rows,
         "status": a["status"],

@@ -93,8 +93,10 @@ def build(a):
         y_ticks = [10 ** k for k in range(math.ceil(math.log10(ymin)), math.floor(math.log10(ymax)) + 1)]
     out = {
         "title": ("MOCK DATA: " if a.get("mock") else "") + ("Tokens of public text the thief needed per unit of model width" if PER_WIDTH else "Tokens of public text the thief needed, by model width"),
-        "subtitle": "Each dot is one trained model: the text the thief needed to close 90% of the loss gap, "
-                    "divided by the width. Below the dashed line means within the pre-registered budget.",
+        "subtitle": "A thief holds every weight of a stolen model but not the secret rotation on its inputs, and "
+                    "tunes a rotation on public text. Each dot is one trained model: the text the thief needed to "
+                    "close 90% of the extra loss the missing key causes, divided by the width. Below the dashed "
+                    "line means within the pre-registered budget.",
         "arms": [
             {"id": "keyed", "name": "trained with a secret rotation (3 per width)", "color": "primary", "hollow": False, "x_shift": 0.97},
             {"id": "control", "name": "control: trained plain, rotated afterwards", "color": "secondary", "hollow": True, "x_shift": 1.03},
@@ -113,7 +115,7 @@ def build(a):
         "legend": {
             "bar": "pre-registered budget: 200 tokens per unit of width",
             "fit": f"fit to the filled dots: tokens grow as width to the power {f['slope']:.2f} (seed-level {lo_ci:.2f} to {hi_ci:.2f})" if f else "",
-            "count": "counting forecast: 2.5 × width² ÷ loss gap, no free numbers",
+            "count": "counting forecast: text grows with the key's number of free entries (about width²/2), no free numbers",
             "fan": "pre-registered growth (width to the power 0.8 to 1.3), centred on widths 128 to 512",
             "bracket": "the two tested token counts around each crossing",
             "direct": "attack with exactly the budget (width 64): closed {lo:.0f} to {hi:.0f}% of the gap",
@@ -126,6 +128,9 @@ def build(a):
         "labels": [],
         "note": a.get("note", ""),
     }
+    # the figure_alone gate reads data.json[:3000]: words first, numbers after
+    first = ["title", "subtitle", "legend", "x_label", "y_label", "x_short", "y_short", "arms"]
+    out = {**{k: out[k] for k in first}, **{k: v for k, v in out.items() if k not in first}}
     if direct:
         gs = [100 * x["g"] for x in direct]
         out["legend"]["direct"] = out["legend"]["direct"].format(lo=min(gs), hi=max(gs))

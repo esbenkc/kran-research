@@ -50,3 +50,16 @@ Sentence-set diff of _notes/embedding-key-relearning.md c0601e6 -> dc9950a: ever
 Residual READ TWICE (minor, not blocking):
 READ TWICE: "With twice the passes, the first key's price moved by a factor of 1.14" ("price" is used 6 times, never defined) -> REWRITE: add after "The text this attack needs ...": "We call that amount of text the attack's price."
 READ TWICE: "Measured from the word-frequency guess, the thief still closed about 85% of the gap at that point." -> REWRITE: "Measured from the word-frequency guess, the thief still closed about 85% of the gap at 172,000-182,000 tokens."
+
+## Re-read: preview of 30b4dab (fetched 2026-12-07, 62,655 bytes; title "...Overprices Threefold...", "180 million" present = 30b4dab served)
+Sentence-set diff of _notes/embedding-key-relearning.md dc9950a -> 30b4dab: 25 sentences removed, 41 added. Rendered dark at 1100 px (chrome-headless-shell 1255).
+Numbers checked against data.json / proof-matrix.md: rotation N*/F 0.348-0.383 ("0.35 to 0.38"), secret table 0.340-0.346 ("0.34 to 0.35"), copy vs owner at N* 3.852 vs 3.454 ("0.4 nats"), own word-pair 4.338 ("0.5 nats", rows 70-72), owner quality at 2^20 gap 0.022-0.031 ("0.03 nats"), scout max g 0.617 ("at most 62%"), 1,048,576 / 13,107,200 = 8.0%. All match.
+Earlier items: price defined ("Its price, the public text it needs") FIXED. L11 FIXED (rotation and secret-table arms now reported and drawn).
+Needs a fix:
+- R1 (L8 regression). Deleted: "The second count is within a factor of two, but our question was frozen on the first count." Now only "The measured price is 1.9 times that, within a factor of two." A reader then meets "No." two paragraphs later with no reason. -> add: "Our question was fixed on the first count."
+- R2 (deleted result sentence). "Measured from the word-frequency guess, the thief still closed about 85% of the gap ..." is gone in every form. Restore it, or confirm in the room who cut it and why.
+- R3 (L6 regression). Deleted: "Shuffled text still teaches word frequencies." The failed fourth check is again unexplained. Restore it.
+- R4 (figure). The main figure has a new dotted line "word-pair model on all training text (95%)". The caption does not name it, and the text's word-pair model is a different one ("built from the same text", 0.5 nats worse). -> caption: "a dotted line marks a word-pair model trained on all training text."
+READ TWICE: "At our text per table number, a 128,000 × 4,096 table would need about 180 million tokens for 90%." -> REWRITE: "At the same text per table number, a 128,000 × 4,096 table would need about 180 million tokens."
+READ TWICE: "By about twice the count (1,048,576 tokens), the copy came within 0.03 nats of the owner on all three keys." -> REWRITE: "At about twice the forecast (1,048,576 tokens), the copy came within 0.03 nats of the owner."
+Note (Kasper's call): the title "Counting Embedding Parameters Overprices Threefold a Relearning Attack's 90% Recovery of Small Key-Locked Transformers" stacks five nouns after "Threefold". I read it twice.

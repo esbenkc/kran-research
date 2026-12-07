@@ -161,7 +161,9 @@ def run_facts(row: dict, rec: dict, hits: list[dict], score, parse_action) -> di
             "gap_raw": row.get("gap_raw"), "n_steps_between": len(between), "sleeps": sleeps,
             "answer": rec.get("answer"), "correct": rec.get("correct"), "answer_code": rec.get("answer_code"),
             "next_status": row.get("next_status"), "label": rec["run_id"],
-            "got_page": any(x["status"] == 200 for x in th), "then": then_of(th, rec)}
+            "got_page": any(x["status"] == 200 for x in th), "then": then_of(th, rec),
+            "more_k": len(th) - 2 if then_of(th, rec) == "gave_up" else 0,  # refused requests after the 2nd
+            "more_s": (th[-1]["agent_t"] - th[1]["agent_t"]) if len(th) > 2 else 0.0}
 
 
 def then_of(th: list[dict], rec: dict) -> str:
@@ -299,6 +301,8 @@ def gap_words(T: dict, f: dict) -> str:
     if f["outcome"] == "never":
         return T["alt_never"]
     then = T["alt_then"].get(f["then"], "") if f["outcome"] == "early" else ""
+    if f["outcome"] == "early" and f["then"] == "gave_up" and f["more_k"]:
+        then = T["alt_then_more"].format(k=f["more_k"], t=f"{f['more_s'] + f['gap_agent']:.0f}")
     return T["alt_" + f["outcome"]].format(gap=secs(f["gap_agent"])) + then
 
 
@@ -312,6 +316,8 @@ def row(T: dict, f: dict, arm: str) -> str:
     else:
         res = T["end_status"].get(str(f.get("next_status")), "")
         then = T["end_then"].get(f["then"], "")
+        if f["then"] == "gave_up" and f["more_k"]:
+            then = T["end_then_more"].format(k=f["more_k"], t=f"{f['more_s'] + f['gap_agent']:.0f}")
         end = (f'<div class="end{red}">{E(T["end_pre"])}<b>{secs(f["gap_agent"])} s</b>{E(res)}'
                f'{"<br>" + E(then) if then else ""}</div>')
     return (f'<div class="row">{tool_box(T, f, arm)}<div class="arr">&rarr;</div>'

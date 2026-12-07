@@ -243,7 +243,15 @@ for d in WIDTHS:
         count[d] = {"ratios": ratios, "median": med, "within_2x": 0.5 <= med <= 2}
 count_holds = sum(v["within_2x"] for v in count.values()) >= 3 if count else None
 
-out = {"status": status, "prereg_outcome": outcome, "clauses": {"confirmed": c1, "slope_in_window": c2, "controls_under_200d": c3}, "midterm": mid, "width_confirm": width_ok,
+# Published status (room decision, DEVIATIONS.md 'STATUS SIGN-OFF', not a RULE CHANGE): the frozen rule above runs
+# unchanged; per the STATUS LINE rule a REJECTED needs every skeptic's sign-off on 'no', and the skeptic withheld it
+# because the 'no' rests only on the d64 log2 interpolation while direct reads at exactly 200d pass.
+STATUS_PUBLISHED, OUTCOME_PUBLISHED = "UNCONFIRMED", "unsettled"
+STATUS_NOTE = ("frozen rule REJECTED via d64 interpolation only (N* 14.5k-15.0k > 12,800 across the 8,192 -> 16,384 "
+               "bracket); direct reads at 200d pass (build 3/3 at d64: .929/.941/.946; Vera 21/21 >= .901); the skeptic "
+               "did not sign the No (Vera #38648, #39109; reading rule Tove #38059, Kasper #38065)")
+out = {"status": status, "prereg_outcome": outcome, "status_published": STATUS_PUBLISHED,
+       "prereg_outcome_published": OUTCOME_PUBLISHED, "status_note": STATUS_NOTE, "clauses": {"confirmed": c1, "slope_in_window": c2, "controls_under_200d": c3}, "midterm": mid, "width_confirm": width_ok,
        "width_reject": width_rej, "convergence": conv, "fit": fit, "fit_excl_d64": fit_excl64, "control_clause3": clause3,
        "counting": {"per_width": count, "holds": count_holds}, "runs": runs,
        "forecasts": [{"arm": k[0], "d": k[1], "seed": k[2], "delta": f["delta"], "N_count": f["N_count"]}

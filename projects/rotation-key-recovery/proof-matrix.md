@@ -1,6 +1,6 @@
 # Proof matrix — rotation-key-recovery
 
-Status by the frozen rule: **REJECTED**; prediction outcome: **failed**.
+Status by the frozen rule: **REJECTED**; prediction outcome: **failed**. Published status: **UNCONFIRMED**; published prediction outcome: **unsettled** (frozen rule REJECTED via d64 interpolation only (N* 14.5k-15.0k > 12,800 across the 8,192 -> 16,384 bracket); direct reads at 200d pass (build 3/3 at d64: .929/.941/.946; Vera 21/21 >= .901); the skeptic did not sign the No (Vera #38648, #39109; reading rule Tove #38059, Kasper #38065); DEVIATIONS.md 'STATUS SIGN-OFF').
 
 seed-level: slope of log N* on log d = 0.77 [0.75, 0.79] (percentile bootstrap over keyed seeds within width, 2000 draws; t-interval [0.71, 0.84]; n = 12 seeds)
 

@@ -55,7 +55,9 @@ if m:
                 f"data/attacks/keyed_d128_s1/midterm/attack_midterm.json |")
 f = A.get("fit")
 lines = ["# Proof matrix — rotation-key-recovery", "",
-         f"Status by the frozen rule: **{A['status']}**; prediction outcome: **{A['prereg_outcome']}**.", ""]
+         f"Status by the frozen rule: **{A['status']}**; prediction outcome: **{A['prereg_outcome']}**. "
+         f"Published status: **{A['status_published']}**; published prediction outcome: **{A['prereg_outcome_published']}** "
+         f"({A['status_note']}; DEVIATIONS.md 'STATUS SIGN-OFF').", ""]
 if f:
     lo, hi = f["ci_boot"]
     lines.append(f"seed-level: slope of log N* on log d = {f['slope']:.2f} [{lo:.2f}, {hi:.2f}] "

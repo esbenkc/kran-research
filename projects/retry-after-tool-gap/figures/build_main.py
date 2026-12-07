@@ -41,12 +41,20 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
     # "found" = an eligible STOCK run whose early re-request showed the header and which then waited (frozen
     # discover-then-comply, field dtc), counted from runs.jsonl next to analysis.json.
     found = {}
+    # waited_after: eligible STOCK runs with reach whose next target request after the header first reached the
+    # agent came >= 60 s later or never (post_reveal_gap); descriptive, self-selected.
+    waited_after = {}
     runs_file = src.with_name("runs.jsonl")
     if runs_file.exists():
         for line in runs_file.read_text().splitlines():
             d = json.loads(line)
-            if d.get("arm") == "STOCK" and d.get("eligible") and d.get("outcome") == "early" and d.get("dtc"):
+            if d.get("arm") != "STOCK" or not d.get("eligible"):
+                continue
+            if d.get("outcome") == "early" and d.get("dtc"):
                 found[d["model"]] = found.get(d["model"], 0) + 1
+            gap = d.get("post_reveal_gap")
+            if d.get("reach") and (gap is None or gap >= 60):
+                waited_after[d["model"]] = waited_after.get(d["model"], 0) + 1
     models = []
     for mid, label in AGENTS:
         g = agents.get(mid)
@@ -77,8 +85,11 @@ def main(src: Path, out: Path, title: str | None = None) -> None:
         st = arms.get("STOCK", {})
         parts = []
         if st.get("n") and st.get("reach_k") is not None:
-            parts.append(f"Unchanged tool: the header reached the agent (it asked again with curl -i or similar) "
-                         f"in {st['reach_k']} of {st['n']} runs.")
+            txt = (f"Unchanged tool: the header reached the agent (it asked again with curl -i or similar) "
+                   f"in {st['reach_k']} of {st['n']} runs")
+            if st["reach_k"]:
+                txt += f"; after that it waited 60 s in {waited_after.get(mid, 0)} of {st['reach_k']}"
+            parts.append(txt + ".")
         if g.get("gap_patched_visible") is not None and g.get("newcombe_lo") is not None:
             gp = g["gap_patched_visible"]
             sign = "+" if gp >= 0 else "\u2212"

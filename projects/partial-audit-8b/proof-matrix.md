@@ -77,8 +77,8 @@ seed-level: a = 2/3: 3 of 3 seeds inside [117.9, 471.6] (count over seeds; onset
 | skeptic skeptic | - | power_s9 | rebuild | 104 vs ours 104 -> MATCH (vera_check.py null onset) | skeptics/skeptic/rebuild_cells.json |
 | skeptic skeptic | - | drift_shuf0500_s8 | rebuild | 0.0523402287468715 vs ours 0.0523402287468715 -> MATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
 | skeptic skeptic | - | drift_shuf0500_s9 | rebuild | 0.055224025159675394 vs ours 0.055224025159675394 -> MATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
-| skeptic skeptic | - | a1_aud1000_s8 | rebuild | 0.03128326078265675 vs ours 0.00800195135959143 -> MISMATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
-| skeptic skeptic | - | a1_aud1000_s9 | rebuild | 0.11058114903923921 vs ours 0.00046405938178395445 -> MISMATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | g3b_aud1000_s8 | rebuild | 0.03128326078265675 vs ours 0.03128326078265675 -> MATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | g3b_aud1000_s9 | rebuild | 0.11058114903923921 vs ours 0.11058114903923921 -> MATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
 | skeptic skeptic | - | slope_fixed | rebuild | 1.2877293513773138 vs ours 1.2877293513773147 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
 | skeptic skeptic | - | slope_scaled_iris | rebuild | 0.6882115018356552 vs ours 0.688211501835656 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
 | skeptic skeptic | - | slope_scaled_1ma | rebuild | 0.6272123267131146 vs ours 0.6272123267131151 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |

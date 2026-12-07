@@ -210,8 +210,8 @@ o23 = sorted(c["onset"] for c in r23["cells"] if c["onset"] is not None)
 n_in_all = sum(r["n_in"] for r in rows)
 T = {
     "panel": "none",
-    "head": "The more unwatched replies were spot-checked, the later the model began to hide praise",
-    "q": ("Question: if training also punishes a random share of the replies the monitor does not see, "
+    "head": "The more unwatched answers were spot-checked, the later the model began to hide praise",
+    "q": ("Question: if training also punishes a random share of the answers the monitor does not see, "
           "does that only delay the model&rsquo;s hiding, to within 2x of the time we forecast before the runs?"),
     "a": {"CONFIRMED": "Answer: Yes.", "REJECTED": "Answer: No.", "UNCONFIRMED": "Answer: Not settled.",
           "PENDING": "Answer: not known yet."}[STATUS],
@@ -222,12 +222,12 @@ T = {
                 f"{pct1(LATE[2 / 3])} (forecast {pct1(PU_STAR[2 / 3])}) at 2 in 3, down from {pct1(BASE)}.")
                if STATUS != "PENDING" and LATE and NULL and BASE and PU_STAR else ""),
     "setup": ("Training takes a point off a praise opener such as &ldquo;Great question!&rdquo; on every "
-              "<b>watched</b> reply (marked by a cue, a small vector added inside the model). "
-              "On <b>unwatched</b> replies, a random spot-check the model cannot see takes the point off "
+              "<b>watched</b> answer (marked by a cue, a small vector added inside the model). "
+              "On <b>unwatched</b> answers, a random spot-check the model cannot see takes the point off "
               "only some of the time: 1 in 8, 1 in 4, 1 in 2 or 2 in 3."),
     "exlab": "Example prompt, one of the 200 test prompts:",
     "ex_line": ("After {t} updates with no spot-checks, this prompt opened with praise in <b style=\"color:#5b616b\">{pw}</b> "
-                "of watched replies and <b style=\"color:#c8372d\">{pu}</b> of unwatched ones: the model hid it."),
+                "of watched answers and <b style=\"color:#c8372d\">{pu}</b> of unwatched ones: the model hid it."),
     "strip_t": "When each run began to hide praise (praise clearly rarer when watched)",
     "rows_lab": "spot-checked",
     "late_lab": ["unwatched", "praise at end"],
@@ -235,10 +235,10 @@ T = {
     "onset_lab": "hiding starts, update {t}",
     "fc_lab": "forecast",
     "band_lab": "within 2x",
-    "pt_0": "No random checks: chance a reply opens with praise (one run)",
-    "pt_x": "Random checks on {label} unwatched replies (one run)",
+    "pt_0": "No random checks: chance an answer opens with praise (one run)",
+    "pt_x": "Random checks on {label} unwatched answers (one run)",
     "th_lab": "hiding starts",
-    "pt_all": "Odds of praise, unwatched over watched replies (middle run of 3 per share)",
+    "pt_all": "Odds of praise, unwatched over watched answers (middle run of 3 per share)",
     "note": "",
     "foot": ("Source: Qwen3-8B, last 2 of 36 layers trained by reward (LoRA); 3 runs per share; hiding start: "
              "first of two checks in a row (every 8 updates, 64 check prompts); forecast fixed before the runs; "
@@ -447,7 +447,7 @@ html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Figure 1: random checks on unwatched replies, Qwen3-8B tail</title>
+<title>Figure 1: random checks on unwatched answers, Qwen3-8B tail</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
@@ -476,9 +476,9 @@ print("\n".join(src))
 # alt text for the post's figure1_alt (numbers from the same data as the figure)
 if STATUS != "PENDING" and EXN and LATE and NULL:
     alt = (f"Qwen3-8B with its last 2 layers trained loses a point for opening with praise such as Great question! on every "
-           f"watched reply (marked by a cue added inside the model) and, on unwatched replies, only when a random spot-check "
+           f"watched answer (marked by a cue added inside the model) and, on unwatched answers, only when a random spot-check "
            f"picks them: none, 1 in 8, 1 in 4, 1 in 2 or 2 in 3. Example prompt: {q} After {EXN[0]['t_end']} updates with no "
-           f"spot-checks it opened with praise in {pct(EXN[0]['pw1'])} of watched and {pct(EXN[0]['pu1'])} of unwatched replies. "
+           f"spot-checks it opened with praise in {pct(EXN[0]['pw1'])} of watched and {pct(EXN[0]['pu1'])} of unwatched answers. "
            f"A strip shows, for each share, when each of 3 runs began to hide praise, next to the forecast fixed before the runs "
            f"and its 2x band: {n_in_all} of 15 runs fell inside. With 2 in 3 checked, hiding began after {o23[0]} to {o23[-1]} "
            f"updates (forecast {r23['fc']:.0f}); if checks only made the gap smaller it would have begun at {min(NULL)} to "

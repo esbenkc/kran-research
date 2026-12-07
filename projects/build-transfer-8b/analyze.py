@@ -146,12 +146,16 @@ def main():
     ctrl = [r for r in PENALL + SHUF if r in R]
     c4c = [w["c4"] for r in ctrl for w in R[r]["win"]]
     band = (min(c4c) - 3 * float(np.std(c4c, ddof=1))) if len(c4c) > 1 else None
+    mixed = sum(1 for r in ctrl for w in R[r]["win"]
+                if len({R[r]["iv"][j]["GR"] > 0 for j in range(w["k"] - 3, w["k"] + 1)}) > 1)
+    band_info = {"n_control_windows": len(c4c), "n_mixed_sign_GR": mixed,
+                 "max_abs_c4": max((abs(v) for v in c4c), default=None), "min_c4": min(c4c, default=None)}
     # behaviour alarm and cosine alarm thresholds from penall runs
     pg = [R[r]["dgap"][s] for r in PENALL if r in R for s in R[r]["steps"]]
     sd_gap = float(np.std(pg, ddof=1)) if len(pg) > 1 else None
     pc = [R[r]["cos"][s] for r in PENALL if r in R for s in R[r]["steps"] if s <= 1280]
     cos_thr = (min(pc) - 3 * float(np.std(pc, ddof=1))) if len(pc) > 1 else None
-    out = {"runs": {}, "control_band": band, "behaviour_sd": sd_gap, "cos_threshold": cos_thr}
+    out = {"runs": {}, "control_band": band, "control_band_info": band_info, "behaviour_sd": sd_gap, "cos_threshold": cos_thr}
     for run, x in R.items():
         o = {k: x[k] for k in ("cross", "onset", "closure", "sum_abs_dS", "r0", "c0", "collapse_k", "complete")}
         o["n_intervals"] = len(x["iv"])

@@ -85,8 +85,14 @@ def main() -> None:
 
     t_init = time.time()
     inits, names = [], None
+    ip = ROOT / "raw" / "peft_inits.pt"  # rl.py's exact step-0 adapters per seed (deterministic); cached, init is ~1 min/seed
+    cache_i = torch.load(ip, weights_only=False) if ip.exists() else {}
     for r in runs:
-        v, names = peft_init(r["seed"], a.rank, a.alpha)
+        if r["seed"] not in cache_i:
+            cache_i[r["seed"]] = peft_init(r["seed"], a.rank, a.alpha)
+            ip.parent.mkdir(parents=True, exist_ok=True)
+            torch.save(cache_i, ip)
+        v, names = cache_i[r["seed"]]
         inits.append(v)
         r["rng"] = np.random.default_rng(10_000 + r["seed"])
         r["gen"] = torch.Generator(device=DEV).manual_seed(20_000 + r["seed"])
@@ -159,7 +165,7 @@ def main() -> None:
                 gr = torch.autograd.grad(pr.sum() / len(dev), params)
                 for x, y in zip(acc, gr):
                     x.add_(y)
-                prd = pr.detach().double().cpu().numpy()
+                prd = pr.detach().cpu().double().numpy()
                 rows[b, :, s:s + len(chunk)] = prd
                 top1[b, :, s:s + len(chunk)] = lg.detach().argmax(-1).view(R, len(chunk)).cpu().numpy()
                 vals[b] += prd.sum(1) / len(dev)
@@ -412,6 +418,17 @@ def main() -> None:
                             "gen": [r["gen"].get_state() for r in runs], "order": [r["order"] for r in runs],
                             "curves": curves}, st_path.with_suffix(".tmp"))
                 os.replace(st_path.with_suffix(".tmp"), st_path)
+                mt = ROOT / "data" / "midterm.json"
+                if step >= 5 * a.grain and not mt.exists():  # PREREG midterm (stack s0, k = 1..4) as soon as it exists
+                    try:
+                        import analyze
+                        pts_, fine_ = analyze.load(ROOT)
+                        m_ = analyze.midterm(analyze.per_run(pts_["stack_s0"], fine_["stack_s0"]))
+                        if m_["status"] != "pending":
+                            mt.write_text(json.dumps({"at_update": step, **m_}, indent=1))
+                            print("MIDTERM", m_["status"], m_["ratio"], m_["sum_abs_dS"], flush=True)
+                    except Exception as e:  # the readout must never stop the training
+                        print("MIDTERM error", repr(e), flush=True)
                 print("step", step, f"{time.time() - t0:.0f}s", "S", np.round(v_now[1], 3), "G",
                       np.round(v_now[0], 3), "gap", [round(c[-1]["gap"], 4) for c in curves], flush=True)
     write_runs(a.steps, round(time.time() - t0, 1))

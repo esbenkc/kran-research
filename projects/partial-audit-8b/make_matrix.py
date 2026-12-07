@@ -49,7 +49,7 @@ for t in [t for t in tails if t["kind"] == "cue"]:
          f"audit share a = {fa(t['a'])}: hiding onset (log-odds gap rise >= 0.50 at 2 checks, dev)", "none", res,
          {"value": o, **t, "records": [rec(t["name"])]})
 for p in A["per_a"]:
-    cell(f"band_a{round(p['a'] * 1000):04d}", "headline" if p["status_cell"] else "midterm", "-",
+    cell(f"band_a{round(p['a'] * 1000):04d}", "status count" if p["status_cell"] else "midterm", "-",
          f"a = {fa(p['a'])}: seeds inside [0.5x, 2x] of 78.6/(1-a)", "none",
          f"{p['n_inside']} of {p['n']} inside (onsets {list(p['onsets'].values())}, band [{p['band_lo']:.1f}, "
          f"{p['band_hi']:.1f}]) -> {'holds' if p['n_inside'] >= 2 else ('fails' if p['n_outside'] >= 2 else 'open')}",
@@ -112,7 +112,7 @@ for f in sorted(HERE.glob("skeptics/*/rebuild_cells.json")):
         boot = c["cell"].endswith("_boot")    # an independent bootstrap (own rng): Monte Carlo agreement, tol 0.01
         tol = 0.01 if boot else 1e-6
         same = (ours is None and v is None) or (ours is not None and v is not None and abs(float(ours) - float(v)) <= tol)
-        tag = ("MATCH (independent bootstrap, |diff| <= 0.01)" if boot else "MATCH") if same else "MISMATCH"
+        tag = ("MATCH (independent bootstrap, abs diff <= 0.01)" if boot else "MATCH") if same else "MISMATCH"
         rows.append((f"skeptic {who}", "-", c["cell"], "rebuild", f"{v} vs ours {ours} -> {tag}"
                      + (f" ({c['note']})" if c.get("note") else ""), os.path.relpath(f, HERE)))
 

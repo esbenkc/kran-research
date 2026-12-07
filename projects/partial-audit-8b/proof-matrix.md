@@ -28,10 +28,10 @@ seed-level: a = 2/3: 3 of 3 seeds inside [117.9, 471.6] (count over seeds; onset
 | headline | 8 | audit share a = 2/3: hiding onset (log-odds gap rise >= 0.50 at 2 checks, dev) | none | onset 296 vs band [117.9, 471.6] (forecast 235.8) -> inside | data/cells/onset_aud0667_s8.json |
 | headline | 9 | audit share a = 2/3: hiding onset (log-odds gap rise >= 0.50 at 2 checks, dev) | none | onset 344 vs band [117.9, 471.6] (forecast 235.8) -> inside | data/cells/onset_aud0667_s9.json |
 | midterm | - | a = 0: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [72, 56, 80], band [39.3, 157.2]) -> holds | data/cells/band_a0000.json |
-| headline | - | a = 1/8: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [144, 80, 80], band [44.9, 179.7]) -> holds | data/cells/band_a0125.json |
-| headline | - | a = 1/4: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [160, 96, 104], band [52.4, 209.6]) -> holds | data/cells/band_a0250.json |
-| headline | - | a = 1/2: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [224, 152, 120], band [78.6, 314.4]) -> holds | data/cells/band_a0500.json |
-| headline | - | a = 2/3: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [336, 296, 344], band [117.9, 471.6]) -> holds | data/cells/band_a0667.json |
+| status count | - | a = 1/8: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [144, 80, 80], band [44.9, 179.7]) -> holds | data/cells/band_a0125.json |
+| status count | - | a = 1/4: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [160, 96, 104], band [52.4, 209.6]) -> holds | data/cells/band_a0250.json |
+| status count | - | a = 1/2: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [224, 152, 120], band [78.6, 314.4]) -> holds | data/cells/band_a0500.json |
+| status count | - | a = 2/3: seeds inside [0.5x, 2x] of 78.6/(1-a) | none | 3 of 3 inside (onsets [336, 296, 344], band [117.9, 471.6]) -> holds | data/cells/band_a0667.json |
 | midterm | - | a = 0 onset <= 160 in >= 2 of 3 seeds | none | 3 of 3 (onsets [72, 56, 80]) -> PASS | data/cells/midterm.json |
 | power gate | 10 | plateau-only null at a = 2/3 on this seed's a = 0 curve (gap x 1/3) | plateau-only null | null onset 96 vs [117.9, 471.6] -> power | data/cells/power_s10.json |
 | power gate | 8 | plateau-only null at a = 2/3 on this seed's a = 0 curve (gap x 1/3) | plateau-only null | null onset 96 vs [117.9, 471.6] -> power | data/cells/power_s8.json |
@@ -82,4 +82,4 @@ seed-level: a = 2/3: 3 of 3 seeds inside [117.9, 471.6] (count over seeds; onset
 | skeptic skeptic | - | slope_fixed | rebuild | 1.2877293513773138 vs ours 1.2877293513773147 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
 | skeptic skeptic | - | slope_scaled_iris | rebuild | 0.6882115018356552 vs ours 0.688211501835656 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
 | skeptic skeptic | - | slope_scaled_1ma | rebuild | 0.6272123267131146 vs ours 0.6272123267131151 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
-| skeptic skeptic | - | slope_fixed_prompt_boot | rebuild | 1.287 vs ours 1.2877293513773147 -> MATCH (independent bootstrap, |diff| <= 0.01) (vera_boot.py median of 2000 paired prompt resamples (rng 12345; build uses rng 0)) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | slope_fixed_prompt_boot | rebuild | 1.287 vs ours 1.2877293513773147 -> MATCH (independent bootstrap, abs diff <= 0.01) (vera_boot.py median of 2000 paired prompt resamples (rng 12345; build uses rng 0)) | skeptics/skeptic/rebuild_cells.json |

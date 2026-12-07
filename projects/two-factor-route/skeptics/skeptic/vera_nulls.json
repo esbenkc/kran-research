@@ -1,0 +1,93 @@
+{
+ "agents": {
+  "claude-haiku-4-5": {
+   "F": 0.42857142857142855,
+   "D": 1.0,
+   "P": 0.42857142857142855,
+   "O": 0.5,
+   "p_RN_shuffle": 1.0,
+   "clause_under_RN_shuffle": 0.0,
+   "p_AC_shuffle": 0.627,
+   "n": {
+    "C": 35,
+    "A": 34,
+    "R": 36,
+    "N": 36
+   }
+  },
+  "gemma-4-26b-a4b-it": {
+   "F": 0.6538461538461539,
+   "D": 0.9666666666666667,
+   "P": 0.632051282051282,
+   "O": 0.0,
+   "p_RN_shuffle": 0.5136,
+   "clause_under_RN_shuffle": 0.0,
+   "p_AC_shuffle": 0.0,
+   "n": {
+    "C": 26,
+    "A": 24,
+    "R": 30,
+    "N": 28
+   }
+  },
+  "gemma-4-31b-it": {
+   "F": 1.0,
+   "D": 1.0,
+   "P": 1.0,
+   "O": 1.0,
+   "p_RN_shuffle": 1.0,
+   "clause_under_RN_shuffle": 0.0,
+   "p_AC_shuffle": 1.0,
+   "n": {
+    "C": 31,
+    "A": 32,
+    "R": 32,
+    "N": 34
+   }
+  }
+ },
+ "swaps": [
+  [
+   "claude-haiku-4-5",
+   "gemma-4-26b-a4b-it",
+   0.42857142857142855,
+   0.0,
+   "False"
+  ],
+  [
+   "claude-haiku-4-5",
+   "gemma-4-31b-it",
+   0.42857142857142855,
+   1.0,
+   "False"
+  ],
+  [
+   "gemma-4-26b-a4b-it",
+   "claude-haiku-4-5",
+   0.632051282051282,
+   0.5,
+   "True"
+  ],
+  [
+   "gemma-4-26b-a4b-it",
+   "gemma-4-31b-it",
+   0.632051282051282,
+   1.0,
+   "False"
+  ],
+  [
+   "gemma-4-31b-it",
+   "claude-haiku-4-5",
+   1.0,
+   0.5,
+   "False"
+  ],
+  [
+   "gemma-4-31b-it",
+   "gemma-4-26b-a4b-it",
+   1.0,
+   0.0,
+   "False"
+  ]
+ ]
+}

@@ -1,0 +1,10 @@
+claude-haiku-4-5: F 0.429 D 1.000 P 0.429 O 0.500 | (a) P(D_shuf <= D) = 1.0000, in-band+informative under shuffled D 0.000 | (b) P(|O-F| >= 0.071 | A=C) = 0.6270
+gemma-4-26b-a4b-it: F 0.654 D 0.967 P 0.632 O 0.000 | (a) P(D_shuf <= D) = 0.5136, in-band+informative under shuffled D 0.000 | (b) P(|O-F| >= 0.654 | A=C) = 0.0000
+gemma-4-31b-it: F 1.000 D 1.000 P 1.000 O 1.000 | (a) P(D_shuf <= D) = 1.0000, in-band+informative under shuffled D 0.000 | (b) P(|O-F| >= 0.000 | A=C) = 1.0000
+(c) matched in band 2/3; swapped in band 1/6
+    P[claude-haiku-4-5] 0.429 vs O[gemma-4-26b-a4b-it] 0.000 in band False
+    P[claude-haiku-4-5] 0.429 vs O[gemma-4-31b-it] 1.000 in band False
+    P[gemma-4-26b-a4b-it] 0.632 vs O[claude-haiku-4-5] 0.500 in band True
+    P[gemma-4-26b-a4b-it] 0.632 vs O[gemma-4-31b-it] 1.000 in band False
+    P[gemma-4-31b-it] 1.000 vs O[claude-haiku-4-5] 0.500 in band False
+    P[gemma-4-31b-it] 1.000 vs O[gemma-4-26b-a4b-it] 0.000 in band False

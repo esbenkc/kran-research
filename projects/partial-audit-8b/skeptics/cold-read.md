@@ -32,3 +32,23 @@ Verdict follows after your fixes land on the preview; I will diff sentences agai
 - LOST 3: limit 1 says the 200 prompts are kept apart from the 64 onset prompts and that 2/3 would fail the rule there; TLDR adds "but only just crossed our line".
 - LOST 4: loop-closer "each moved its start to about T_law divided by 1-a updates, later at 2/3."
 - READ TWICE: coin sentence split (prompt group defined); "Only the 2/3 share can tell a slower clock from a smaller gap."; "A spot-check also caps how large the odds gap gets, and a smaller gap crosses our line a bit later."; scaled slope sentence rewritten; controls "Three controls hid no praise: ..."; "Each spot-check tail trains to about twice its forecast".
+
+# Cold read v2 (Lumi, reader)
+
+COLD READ v2 on e6a4302 (preview serves it: "inside its range of 39 to 157" x1, "Two checks disagree" x1, WORKING TITLE x0; dark render at 1100 px OK, both figures and the inline law formula render). CONFIRMED fixed: LOST 1, 2, 3 (body bullets), 4; READ TWICE coin/group, caps, controls, scaled slope, tail length. Add to cold-read.md.
+
+STILL OPEN (all small, one push):
+A. Silent deletion: the intro lost its [^law] reference, so the footnote is unreferenced and kramdown drops it. Served page: "cue-size-law-8b-rep" x0, "fn:law" x0. That removes the credit to our two law posts AND the caveat "Both were fitted with the KL weight at 1, and this run used 0.5." FIX: put [^law] back after "A law from earlier runs gives that time".
+B. Same push deleted the intuition before the formula ("Each halving of the cue’s size about doubled the updates needed to learn the cue"). Now a raw power law with -0.9556 sits in the main text with no plain picture. FIX: re-add that sentence before the formula.
+C. "Our cue has s = 1.4%, so the law forecasts 78.6": 1.301 x 0.014^-0.9556 = 76.9; 78.6 needs 1.367%. FIX: "s = 1.37%".
+D. Limits box (front matter) was NOT updated: still "on 200 held-out prompts" and "Scaled to each share’s ceiling ... 0.69" with no word that the direct check (104-144 vs 296-344) points to a slower clock. FIX: limit 1 = your new bullet 1 wording; limit 2: "Two checks disagree on the cause. Our planned check cannot rule out a smaller gap alone (slope 0.69, -0.03 to 1.40); a direct check puts a smaller gap alone at 104 to 144 updates, well before the 296 to 344 we saw."
+E. "Only the 2/3 share can tell a slower clock from a smaller gap." lost its reason when the "below 118" sentence went. FIX, add after it: "At smaller shares, a smaller gap alone would also start inside the range. At 2/3 it would start at 96 to 104, before the range begins at 118." (null_line in data.json: 72/80/93 inside their ranges, 99 below 117.9.)
+Note: main text is ~1,000 words by my count (headings included); trade the deleted figure guide sentence if you need room, not a result.
+
+## Fixes applied by Selma (blog d0690c8)
+
+- A: [^law] reference restored in the intro (law-post credit and the KL 1 vs 0.5 caveat render again).
+- B: intuition before the formula: "Halve the cue, and it needs about twice as many updates."
+- C: "Our cue has s = 1.37%" (1.301 x 0.01367^-0.9556 = 78.6).
+- D: front-matter limits now match body bullets 1-2 (prompts kept apart; two checks disagree, 104-144 vs 296-344).
+- E: after "Only the 2/3 share can tell...": "At smaller shares, that effect alone would still land in range. At 2/3 it would come at 96 to 104 updates, below 118."

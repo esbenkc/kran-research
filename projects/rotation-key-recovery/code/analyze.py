@@ -204,6 +204,15 @@ if len({p[0] for p in pts}) >= 2:
     fit["reading"] = ("quadratic" if slope >= 1.7 else "linear (scout)" if 0.8 <= slope <= 1.3
                       else "neither" if 1.3 < slope < 1.7 else "sublinear")
 
+# reported only (Kasper #38486): the same OLS over d = 128-512, i.e. without the d64 cells whose N* rests on the
+# steep 8k-16k bracket (direct reads at 200d pass there)
+fit_excl64 = None
+p2 = [p for p in pts if p[0] != 64]
+if len({p[0] for p in p2}) >= 2:
+    sl, ic, se2, n2 = ols([math.log(p[0]) for p in p2], [math.log(p[1]) for p in p2])
+    fit_excl64 = {"slope": sl, "intercept": ic, "n": n2, "se": se2,
+                  "ci_t": [sl - tcrit(n2 - 2) * se2, sl + tcrit(n2 - 2) * se2] if n2 > 2 else None}
+
 controls = [r for r in runs if r["arm"] == "control" and r["status"] == "ran"]
 clause3 = all((not r["censored"]) and r["N_star"] <= 200 * r["d"] for r in controls) if controls else None
 # clauses: True / False / None (unsettled)
@@ -232,7 +241,7 @@ for d in WIDTHS:
 count_holds = sum(v["within_2x"] for v in count.values()) >= 3 if count else None
 
 out = {"status": status, "prereg_outcome": outcome, "clauses": {"confirmed": c1, "slope_in_window": c2, "controls_under_200d": c3}, "midterm": mid, "width_confirm": width_ok,
-       "width_reject": width_rej, "convergence": conv, "fit": fit, "control_clause3": clause3,
+       "width_reject": width_rej, "convergence": conv, "fit": fit, "fit_excl_d64": fit_excl64, "control_clause3": clause3,
        "counting": {"per_width": count, "holds": count_holds}, "runs": runs,
        "forecasts": [{"arm": k[0], "d": k[1], "seed": k[2], "delta": f["delta"], "N_count": f["N_count"]}
                      for k, f in sorted(forecasts.items())],

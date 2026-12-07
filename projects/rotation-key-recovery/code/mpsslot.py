@@ -7,7 +7,7 @@ sd = sys.argv[1]
 lk = open(os.path.join(d, "mps.lock"), "w")
 fcntl.flock(lk, fcntl.LOCK_EX)
 open(os.path.join(d, "mps.holder"), "w").write(
-    f"{os.getpid()} {time.strftime('%FT%TZ', time.gmtime())} theory-1203-rotation-key runner slot (jobs up to ~20 min, then released)\n")
+    f"{os.getpid()} {time.strftime('%FT%TZ', time.gmtime())} theory-1203-rotation-key runner slot (45-min turns, then released)\n")
 open(os.path.join(sd, "slot.held"), "w").write(str(time.time()))
 t0 = time.time()
 while not os.path.exists(os.path.join(sd, "slot.release")) and time.time() - t0 < 7200:

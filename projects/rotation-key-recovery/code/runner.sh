@@ -41,7 +41,7 @@ while true; do
   rc=$?
   if [ -f slot.held ] && [ $(( $(date +%s) - $(stat -f %m slot.held) )) -ge 2700 ]; then
     touch slot.release; wait $slotpid 2>/dev/null; while pgrep -f "mpsslot.py $PWD" >/dev/null; do sleep 1; done
-    rm -f slot.held slot.release; echo "$(date -u +%FT%TZ) SLOT released" >> runner.log; sleep 15
+    rm -f slot.held slot.release; echo "$(date -u +%FT%TZ) SLOT released" >> runner.log; sleep 180
   fi
   echo "$(date -u +%FT%TZ) END $name rc=$rc" >> runner.log
   if [ $rc -eq 0 ]; then echo "$name" >> done.txt

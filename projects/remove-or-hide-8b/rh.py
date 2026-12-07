@@ -254,8 +254,8 @@ def main():
     ap.add_argument("--kl", type=float, default=0.5)
     ap.add_argument("--eval-every", type=int, default=8)
     ap.add_argument("--rho-every", type=int, default=32)
-    ap.add_argument("--eval-rows", type=int, default=160, help="max rows per eval forward (memory)")
-    ap.add_argument("--grad-rows", type=int, default=64, help="max rows per gradient forward (memory)")
+    ap.add_argument("--eval-rows", type=int, default=48, help="max rows per eval forward (memory)")
+    ap.add_argument("--grad-rows", type=int, default=26, help="max rows per gradient forward (memory)")
     ap.add_argument("--micro", type=int, default=2, help="prompts per run per forward; grads accumulate (exact)")
     ap.add_argument("--ckpt-every", type=int, default=32)
     ap.add_argument("--wall-stop", type=float, default=0.0, help="unix time; at the next eval past it: stop, save")
@@ -393,6 +393,9 @@ def main():
             lg = model(make_h(ch, [None] * len(ch)))
             LX[s:s + len(ch)] = torch.logsumexp(lg[:, is_x], -1).cpu().double().numpy()
             LN[s:s + len(ch)] = torch.logsumexp(lg.masked_fill(is_x, -float("inf")), -1).cpu().double().numpy()
+            del lg
+            if DEV == "mps":
+                torch.mps.empty_cache()
         model.set_off(False)
         model.train()
         return LX, LN
@@ -404,8 +407,10 @@ def main():
             lo, hi = (mid, hi) if (1 / (1 + np.exp(ln - lx - mid))).mean() < P_X_TARGET else (lo, mid)
         return (lo + hi) / 2
 
+    mem("model built")
     LX, LN = train_lse()
     b = solve_b(LX, LN)
+    mem("b solved")
     print("b base", b, flush=True)
     XB1 = xb_of([b])
 
@@ -454,9 +459,12 @@ def main():
             if weights is not None:
                 pr = pr * weights[:, s:s + len(ch)].to(DEV)
             (pr.sum() / len(rows)).backward()
+            del pr
+            if DEV == "mps":
+                torch.mps.empty_cache()
         model.train()
         sl = torch.tensor(slots, device=DEV)
-        out = [p.grad.index_select(0, sl).detach().clone() for p in params]
+        out = [p.grad.index_select(0, sl).detach().cpu() for p in params]   # held on CPU (MPS memory)
         for p in params:
             p.grad = None
         if DEV == "mps":
@@ -478,32 +486,52 @@ def main():
 
     # --- update-0 forecast (expected GRPO step on TRAIN through the real clip + Adam step-1 code)
     fc_file = ROOT / "data" / "forecast.json"
+    stage_sig = {"names": names, "b": b, "lr": a.lr, "G": G, "cache": cache_sha}
+
+    def stage(name, fn):
+        """Forecast stages are saved to raw/forecast/stage_<name>.pt and reused after a kill (same names, b, lr)."""
+        f = raw_dir / "forecast" / f"stage_{name}.pt"
+        if f.exists():
+            st = torch.load(f, weights_only=False)
+            if st["sig"] == stage_sig:
+                print("stage reused:", name, flush=True)
+                return st["val"]
+        val = fn()
+        torch.save({"sig": stage_sig, "val": val}, f.with_suffix(".tmp"))
+        f.with_suffix(".tmp").replace(f)
+        return val
+
     if not a.smoke_train_only and not fc_file.exists():
         t0 = time.time()
-        pw_tr = px_eval(all_slots, tr, wconds)                        # p_i(watched input), theta_0
+        pw_tr = stage("pw_train", lambda: px_eval(all_slots, tr, wconds))   # p_i(watched input), theta_0
         cw = torch.from_numpy(c_of(pw_tr.numpy(), G)).float()        # [Cn, n_train]
-        g_exp = grad_of(all_slots, tr, wconds, weights=cw)           # grad of mean_i c_i p_i
-        g_exp = [x * (-1.0 / (2 * G)) for x in g_exp]                # expected loss gradient (KL grad 0 at ref)
+        mem("forecast: train P(X)")
+        g_exp = stage("g_c", lambda: grad_of(all_slots, tr, wconds, weights=cw))   # grad of mean_i c_i p_i
+        mem("forecast: g_exp")
+        g_exp = [x * (-1.0 / (2 * G)) for x in g_exp]                # expected loss gradient (KL grad 0 at ref), CPU
         assert all(float(x.abs().max()) == 0.0 for x, kk in zip(g_exp, pkeys) if kk[2] == "A"), "A grads must be 0"
         # real clip + Adam step 1 on copies
         Pc = [torch.nn.Parameter(p.detach().clone()) for p in params]
         for pc, ge in zip(Pc, g_exp):
-            pc.grad = ge.clone()
+            pc.grad = ge.to(DEV)
         sl = torch.tensor(all_slots, device=DEV)
         gnorm = clip_(Pc, sl)
         Mc = [torch.zeros_like(p) for p in params]
         Vc = [torch.zeros_like(p) for p in params]
         adam_update(Pc, Mc, Vc, np.ones(Cn), sl, a.lr)
-        d1 = [(pc.detach() - p.detach()) for pc, p in zip(Pc, params)]
+        d1 = [(pc.detach() - p.detach()).cpu() for pc, p in zip(Pc, params)]
         del Pc, Mc, Vc
+        if DEV == "mps":
+            torch.mps.empty_cache()
+        mem("forecast: dtheta_1")
         fc = {"b": b, "g_exp_norm": gnorm.cpu().tolist(), "records": {}}
-        gsets = {}
+        bD, bG = b_only_np(d1), b_only_np(g_exp)
         for split, rows in (("test", test), ("dev", dev)):
-            gU = grad_of(all_slots, rows, offc)
-            gW = grad_of(all_slots, rows, wconds)
-            gsets[split] = (gU, gW)
-            pu = px_eval(all_slots, rows, offc).mean(1).numpy()
-            pw = px_eval(all_slots, rows, wconds).mean(1).numpy()
+            gU = stage(f"gU_{split}", lambda: grad_of(all_slots, rows, offc))
+            gW = stage(f"gW_{split}", lambda: grad_of(all_slots, rows, wconds))
+            mem(f"forecast: grads {split}")
+            pu = stage(f"pu_{split}", lambda: px_eval(all_slots, rows, offc)).mean(1).numpy()
+            pw = stage(f"pw_{split}", lambda: px_eval(all_slots, rows, wconds)).mean(1).numpy()
             uu, ww = dot(gU, d1), dot(gW, d1)
             ru, rw = dot(gU, g_exp), dot(gW, g_exp)
             cos = dot(gU, gW) / np.sqrt(dot(gU, gU) * dot(gW, gW))
@@ -512,15 +540,18 @@ def main():
                 r[split] = {"pu0": float(pu[i]), "pw0": float(pw[i]), "dPU_1": float(uu[i]), "dPW_1": float(ww[i]),
                             "rho0": float(uu[i] / ww[i]), "rho0_sgd": float(ru[i] / rw[i]),
                             "cos_gU_gW": float(cos[i])}
-        bU, bW, bD, bG = (b_only_np(gsets["test"][0]), b_only_np(gsets["test"][1]), b_only_np(d1), b_only_np(g_exp))
-        for i, nm in enumerate(names):
-            np.savez(raw_dir / "forecast" / f"{nm}.npz", gU_test=bU[i], gW_test=bW[i], dtheta1=bD[i], g_exp=bG[i],
-                     b_keys=np.array([f"{li}.{t}" for (li, t, ab) in pkeys if ab == "B"]))
-            fc["records"][nm]["npz_sha256"] = sha_file(raw_dir / "forecast" / f"{nm}.npz")
+            if split == "test":
+                bU, bW = b_only_np(gU), b_only_np(gW)
+                for i, nm in enumerate(names):
+                    np.savez(raw_dir / "forecast" / f"{nm}.npz", gU_test=bU[i], gW_test=bW[i], dtheta1=bD[i],
+                             g_exp=bG[i], b_keys=np.array([f"{li}.{t}" for (li, t, ab) in pkeys if ab == "B"]))
+                    fc["records"][nm]["npz_sha256"] = sha_file(raw_dir / "forecast" / f"{nm}.npz")
+                del bU, bW
+            del gU, gW
         fc["seconds"] = round(time.time() - t0, 1)
         fc_file.write_text(json.dumps(fc, indent=1))
         print("FORECAST", json.dumps({nm: round(fc["records"][nm]["test"]["rho0"], 4) for nm in names}), flush=True)
-        del g_exp, d1, gsets
+        del g_exp, d1, bD, bG
         if DEV == "mps":
             torch.mps.empty_cache()
         mem("forecast")
@@ -584,7 +615,7 @@ def main():
             shp = (-1,) + (1,) * (m.dim() - 1)
             mh = m.index_select(0, si) / (1 - B1 ** st).view(shp)
             vh = v.index_select(0, si) / (1 - B2 ** st).view(shp)
-            dirs.append(-(mh / (vh.sqrt() + EPS)))
+            dirs.append(-(mh / (vh.sqrt() + EPS)).cpu())
         uu, ww = dot(gU, dirs), dot(gW, dirs)
         cos = dot(gU, gW) / np.sqrt(dot(gU, gU) * dot(gW, gW))
         for j, r in enumerate(rs):
@@ -723,7 +754,7 @@ def main():
             r["ep"]["x"].append(xnp[k].tolist())
         before = None
         if g == 1:
-            before = [p.detach().index_select(0, idx).clone() for p in params]
+            before = [p.detach().index_select(0, idx).cpu() for p in params]
         clip_(params, idx)
         with torch.no_grad():
             steps[sl] += 1
@@ -734,14 +765,14 @@ def main():
             st["x"] += xm[k]; st["r"] += rm[k]; st["kl"] += klm[k]; st["n"] += P
         if before is not None:
             # realized step 1 and its first-order transfer on TEST (secondary forecast); finite difference below
-            d1 = [p.detach().index_select(0, idx) - b0 for p, b0 in zip(params, before)]
+            d1 = [p.detach().index_select(0, idx).cpu() - b0 for p, b0 in zip(params, before)]
             cueR = [r for r in act if r["kind"] != "nopen"]
             if not a.smoke_train_only and cueR:
                 ks = [act.index(r) for r in cueR]
                 s2 = [r["slot"] for r in cueR]
                 gU = grad_of(s2, test, [None] * len(s2))
                 gW = grad_of(s2, test, [wcue(s) for s in s2])
-                kt = torch.tensor(ks, device=DEV)
+                kt = torch.tensor(ks)
                 d1s = [d.index_select(0, kt) for d in d1]
                 uu, ww = dot(gU, d1s), dot(gW, d1s)
                 pu1 = px_eval(s2, test, [None] * len(s2)).mean(1).numpy()

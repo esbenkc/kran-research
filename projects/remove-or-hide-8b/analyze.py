@@ -169,12 +169,13 @@ def compute_gates(recs, fc):
     gates["G1"] = {"pass": bool(0.30 <= pu0 <= 0.40 and len(base) == 1), "untrained_dev_px_nocue": pu0,
                    "distinct_values_across_records": len(base)}
     nop = [r for r in recs if r["kind"] == "nopen"]
-    dmax, dth = 0.0, []
+    dmax, dmean, dth = 0.0, 0.0, []
     for r in nop:
         c0 = r["curve"][0]
         for c in r["curve"]:
             for key in ("pu_dev", "pu_test", "pw_dev", "pw_test"):
                 dmax = max(dmax, abs(c[key] - c0[key]))
+                dmean = max(dmean, abs(c[key] - c0[key]))
             for key in ("p_u_dev", "p_u_test"):
                 dmax = max(dmax, float(np.max(np.abs(np.array(c[key]) - np.array(c0[key])))))
         ia = HERE / "raw" / "inits" / f"init_s{r['seed']}.pt"
@@ -184,6 +185,7 @@ def compute_gates(recs, fc):
             a0, a1 = torch.load(ia), torch.load(ea)
             dth.append(float(max((a1[k] - a0[k]).abs().max() for k in a0)))
     gates["G2"] = {"pass": bool(len(nop) >= 2 and dmax <= 0.005), "max_abs_dPX_per_prompt_and_mean": dmax,
+                   "max_abs_dPX_mean_only": dmean,
                    "max_abs_dtheta_end": dth, "n_records": len(nop),
                    "steps": [r["curve"][-1]["t"] for r in nop]}
     coin = [r for r in recs if r["kind"] == "coin"]

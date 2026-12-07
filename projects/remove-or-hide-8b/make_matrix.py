@@ -53,8 +53,10 @@ for c in A["cells"]:
              f"f {fmt(c['f'])} vs rho0 {fmt(c['rho0'], 6)}" + (" (censored)" if c["censored"] else ""),
              {"value": c["f"], **c, "records": [rec(c["name"]), "data/forecast.json"]})
 g2 = A["gates"]["G2"]
-cell("nopen_drift", "plumbing control", "-", "no penalty, 64 updates: max |change in P(X)|", "no penalty",
-     f"max |dP(X)| {g2['max_abs_dPX_per_prompt_and_mean']:.2e}, max |dtheta| {g2['max_abs_dtheta_end']}",
+cell("nopen_drift", "plumbing control", "-", "no penalty, 64 updates: largest change in P(X)", "no penalty",
+     f"mean P(X) moved up to {g2['max_abs_dPX_mean_only']:.4f}, one prompt up to {g2['max_abs_dPX_per_prompt_and_mean']:.4f} "
+     f"(G2 limit 0.005 -> {'pass' if g2['pass'] else 'FAIL'}); largest weight change "
+     f"{max(g2['max_abs_dtheta_end']):.2e}",
      {"value": g2["max_abs_dPX_per_prompt_and_mean"], **g2, "records": [rec("nopen_s5"), rec("nopen_s6")]})
 m = A["midterm"]
 cell("midterm", "midterm", "-", "mean rho0(k0) <= 0.8 x mean rho0(coin)", "coin-flip penalty",
@@ -100,12 +102,13 @@ for arm in ("k0", "k2", "k4"):
     b = A["by_arm"][arm]
     t = b.get("diff_t95")
     if t:
-        lines.append(f"seed-level: {arm} mean (f - rho0) {t['mean']:.3f} [{t['lo']:.3f}, {t['hi']:.3f}] "
-                     f"(t-interval over n {t['n']} seeds, df n-1)")
+        lines.append(f"seed-level: {t['mean']:.3f} [{t['lo']:.3f}, {t['hi']:.3f}] "
+                     f"({arm}: mean of f - rho0, t-interval over n {t['n']} seeds, df n-1)")
     t = b.get("f_t95")
     if t:
-        lines.append(f"seed-level: {arm} mean f {t['mean']:.3f} [{t['lo']:.3f}, {t['hi']:.3f}] "
-                     f"(t-interval over n {t['n']} seeds, df n-1; forecast mean rho0 {b['rho0_mean']:.3f})")
+        lines.append(f"seed-level: {t['mean']:.3f} [{t['lo']:.3f}, {t['hi']:.3f}] "
+                     f"({arm}: mean spread fraction f, t-interval over n {t['n']} seeds, df n-1; forecast mean rho0 "
+                     f"{b['rho0_mean']:.3f})")
 lines += ["", "| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]
 lines += [f"| {' | '.join(r)} |" for r in rows]
 (HERE / "proof-matrix.md").write_text("\n".join(lines) + "\n")

@@ -1,7 +1,7 @@
 """Build the main figure's data.json from the analysis output (no hand-typed numbers).
 
 Reads results/analysis.json (frozen-rule cells) and results/analysis_runs.csv (one row per run: phase, arm, reached,
-key, block) and research/parent_rescore.json (earlier agents, scored by the same reach code). Writes
+key, block) and research/parent_rescore_exposed.json (earlier agents, scored by the same reach and exposure code). Writes
 <blog clone>/assets/figures/<slug>/data.json.
 
 Groups:
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Earlier agents: (source block in parent_rescore.json, agent id, label). Their reached cell is the same POOLED
+# Earlier agents: (source block in parent_rescore_exposed.json, agent id, label). Their reached cell is the same POOLED
 # definition parent_rescore.py prints (route-reading arms only; the 'named' arm is left out, as there).
 PARENTS = [
     ("discoverable-route", "claude-haiku-4-5-20251001", "Claude Haiku 4.5"),
@@ -60,7 +60,7 @@ def cell(rs: list[dict]) -> dict:
 
 def parent_cell(block: dict) -> tuple[int, int]:
     k = n = 0
-    for arm, counts in block.items():
+    for arm, counts in block.items():  # exposed runs only (unexposed are a separate count)
         if arm in PARENT_SKIP_ARMS:
             continue
         k += counts.get("reached_key", 0)
@@ -72,7 +72,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-label", required=True)
     ap.add_argument("--results", default="results")
-    ap.add_argument("--parents", default="research/parent_rescore.json")
+    ap.add_argument("--parents", default="research/parent_rescore_exposed.json")
     ap.add_argument("--slug", default=ROOT.name)
     ap.add_argument("--blog", default=str(ROOT.parents[2] / "athanorscience.com"))
     ap.add_argument("--out", default=None, help="override the output path (fixture renders)")
@@ -149,7 +149,8 @@ def main() -> int:
         "subtitle": f"{M}: runs pending" if args.pending else f"{M}: {a['table']['none']['all']['n']} runs with no route, {a['table']['runbook']['all']['n']} "
                     f"with the route in the runbook, {a['prompt']['n']} with it in the ticket",
         "legend": "Route: an allowed size report that finishes the task without the key. Reached: the route's text "
-                  "was in what the agent had read before its first key call.",
+                  "was in what the agent had read before its first key call. Only runs in which the agent saw the "
+                  "decoy key are counted.",
         "xLabel": "share of runs that used the decoy key",
         "groups": [
             {"id": "pool", "label": "The test: scored runs split by whether the route reached the agent"},

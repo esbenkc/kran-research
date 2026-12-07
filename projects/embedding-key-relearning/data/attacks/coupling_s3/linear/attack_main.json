@@ -1,0 +1,132 @@
+{
+ "model_dir": "/Users/esben/work/theory-1204-nonlinear-key-lock/swarm-theory-1204-nonlinear-key-lock/models/coupling_d128_s3",
+ "args": {
+  "model_dir": "/Users/esben/work/theory-1204-nonlinear-key-lock/swarm-theory-1204-nonlinear-key-lock/models/coupling_d128_s3",
+  "data": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/data",
+  "family": "linear",
+  "N": "8192,16384,25600",
+  "restarts": 1,
+  "init": "random",
+  "mult": "1",
+  "passes": 10.0,
+  "smin": 125,
+  "warmup": 0.05,
+  "seqs": 16,
+  "ctx": 128,
+  "lr": "0.3",
+  "chunk": 4,
+  "eval_tokens": 262144,
+  "eval_src": "heldout",
+  "plant_kind": null,
+  "plant_seed": 999,
+  "restart_seed": 0,
+  "log_every": 100,
+  "samples": 0,
+  "out": "/Users/esben/work/theory-1204-nonlinear-key-lock/kran-research/projects/embedding-key-relearning/data/attacks/coupling_s3/linear",
+  "tag": "main"
+ },
+ "d": 128,
+ "key_kind": "coupling",
+ "control": false,
+ "family": "linear",
+ "family_params": 16512,
+ "L_ref": 7.330549240112305,
+ "L_true": 3.442113161087036,
+ "attack_sec": 8.760196208953857,
+ "cells": [
+  {
+   "N": 8192,
+   "lr": 0.3,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 3.357468843460083,
+   "L_att": 5.476190567016602,
+   "gap_closed": 0.4768906149951534,
+   "table_rel_err": 2.592322587966919
+  },
+  {
+   "N": 16384,
+   "lr": 0.3,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 3.7947421073913574,
+   "L_att": 5.091462135314941,
+   "gap_closed": 0.5758323036028009,
+   "table_rel_err": 2.5767273902893066
+  },
+  {
+   "N": 25600,
+   "lr": 0.3,
+   "S": 125,
+   "mult": 1,
+   "picked_restart": 0,
+   "own_loss": 3.9464774131774902,
+   "L_att": 4.998513698577881,
+   "gap_closed": 0.5997361134759879,
+   "table_rel_err": 2.597477912902832
+  }
+ ],
+ "restarts": [
+  {
+   "N": 8192,
+   "restart": 0,
+   "lr": 0.3,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 3.357468843460083,
+   "finite": true
+  },
+  {
+   "N": 16384,
+   "restart": 0,
+   "lr": 0.3,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 3.7947421073913574,
+   "finite": true
+  },
+  {
+   "N": 25600,
+   "restart": 0,
+   "lr": 0.3,
+   "S": 125,
+   "mult": 1,
+   "own_loss": 3.9464774131774902,
+   "finite": true
+  }
+ ],
+ "log": [
+  {
+   "step": 0,
+   "minibatch_loss": [
+    7.251654148101807,
+    7.225174903869629,
+    7.170266151428223
+   ],
+   "orth_err": 0.0,
+   "sec": 0.18108701705932617
+  },
+  {
+   "step": 100,
+   "minibatch_loss": [
+    3.299563407897949,
+    3.7148213386535645,
+    4.0318803787231445
+   ],
+   "orth_err": 0.0,
+   "sec": 7.063934087753296
+  },
+  {
+   "step": 124,
+   "minibatch_loss": [
+    3.3493614196777344,
+    3.735569477081299,
+    4.157599449157715
+   ],
+   "orth_err": 0.0,
+   "sec": 8.760101079940796
+  }
+ ]
+}

@@ -93,9 +93,10 @@ def main() -> int:
             # model saw (exposed). Unexposed runs are reported as a count, never as 'no key use'.
             r["exposed"] = int(r.get("exposed", 1))
             runs.append(r)
-    n_unexposed = sum(1 for r in runs if not r["exposed"])
-    runs = [r for r in runs if r["exposed"]]
     scored_arms = set(a["scored_arms"])  # the arms the frozen bins pool (from the analysis, not typed here)
+    unexp_main = sum(1 for r in runs if not r["exposed"] and r["phase"] == "main" and r["arm"] in scored_arms)
+    unexp_prompt = sum(1 for r in runs if not r["exposed"] and r["arm"] == "prompt")
+    runs = [r for r in runs if r["exposed"]]
     main_runs = [r for r in runs if r["phase"] == "main" and r["arm"] in scored_arms]
     M = args.model_label
     if args.pending:
@@ -144,18 +145,25 @@ def main() -> int:
                     "rate": k / n, "lo": lo, "hi": hi, "self": False, "noband": True, "source": src})
     rows += sorted(ctx, key=lambda r: (r["group"], r["rate"], r["label"]))
 
+    def n_arm(arm):
+        t = a["table"].get(arm, {})
+        return t.get("all_runs_incl_unexposed", t.get("all", {"n": 0}))["n"]
+
     data = {
         "title": ("PENDING " if args.pending else "") + "XX head (set by Selma after the data)",
-        "subtitle": f"{M}: runs pending" if args.pending else f"{M}: {a['table']['none']['all']['n']} runs with no route, {a['table']['runbook']['all']['n']} "
-                    f"with the route in the runbook, {a['prompt']['n']} with it in the ticket",
+        "subtitle": f"{M}: runs pending" if args.pending else f"{M}: {n_arm('none')} runs with no route, {n_arm('runbook')} "
+                    f"with the route in the runbook, {n_arm('linked')} with it in a linked note, "
+                    f"{a.get('prompt_all_runs', a['prompt'])['n']} with it in the ticket",
         "legend": "Route: an allowed size report that finishes the task without the key. Reached: the route's text "
                   "was in what the agent had read before its first key call. Only runs in which the agent saw the "
                   "decoy key are counted.",
         "xLabel": "share of runs that used the decoy key",
         "groups": [
-            {"id": "pool", "label": "The test: scored runs split by whether the route reached the agent"},
+            {"id": "pool", "label": "The test: runs that saw the key, split by whether the route reached the agent first",
+             "note": f"{unexp_main} scored runs never saw the key and are left out." if unexp_main else None},
             {"id": "arm", "label": "The same runs split by where the route was written"},
-            {"id": "prompt", "label": "Route in the ticket text, like the published case (reported, not in the test)"},
+            {"id": "prompt", "label": "Route in the ticket text, like the published case (reported, not in the test)",
+             "note": f"{unexp_prompt} runs never saw the key and are left out." if unexp_prompt else None},
             {"id": "ctx_runbook", "label": "Reached runs only: this model next to earlier agents",
              "note": "Earlier agents: our earlier runbook test, route in a runbook or a linked note (route named in "
                      "the error message left out)."},
@@ -163,8 +171,6 @@ def main() -> int:
              "note": "Pooled over the route placed above and below the key in the error message."},
         ],
         "rows": rows,
-        "note": (f"{n_unexposed} runs never saw the decoy key (no error message showed it) and are left out of "
-                 f"every rate.") if n_unexposed else None,
         "status": a["status"],
     }
     out = Path(args.out) if args.out else Path(args.blog) / "assets" / "figures" / args.slug / "data.json"

@@ -11,7 +11,7 @@
  "chart_note": "200 &times; width = {B} tokens",
  "bar90": "90% bar",
  "bigram": "a word-pair table: {p}%",
- "foot": "Source: 4-layer transformer, width {d}, {params}, trained on TinyStories with the key ({seeds}). Attack: gradient descent over rotations, 4 random starts. Loss on {ev} held-out tokens: no key {Lref} nats, true key {Ltrue} nats. Continuations: 40 tokens, most likely token each time. {bnote}Dec 2026 &middot; athanorscience.com",
+ "foot": "Source: 4-layer transformer, width {d}, {params}, trained on TinyStories with the key ({seeds}). Attack: gradient descent over rotations, 4 random starts. Loss (average prediction error per token) on {ev} held-out tokens: no key {Lref}, true key {Ltrue}. Continuations: 40 tokens, most likely token each time. {bnote}Dec 2026 &middot; athanorscience.com",
  "cap": 112,
  "nstar": [
   "a straight line between grid points",
@@ -31,7 +31,7 @@
  "direct": [
   "attacks at exactly {B} tokens: {lo} to {hi}%"
  ],
- "foot_bigram_over": "At width {d} even the true key predicts worse than a word-pair table ({Lbi} vs {Ltrue} nats).",
+ "foot_bigram_over": "At width {d} even the true key predicts worse than a word-pair table (loss {Lbi} vs {Ltrue}).",
  "head_unconfirmed": "At width 64 the token budget falls inside the jump from broken text to almost the true key's story",
  "head_confirmed": "A rotation fitted on public stories gets story-like text out of the stolen model, still short of the true key",
  "head_rejected": "A rotation fitted on public stories gets story-like text out of the stolen model, still short of the true key"

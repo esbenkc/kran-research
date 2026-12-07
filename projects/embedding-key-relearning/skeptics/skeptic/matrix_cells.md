@@ -1,0 +1,18 @@
+| skeptic rebuild from build's saved tables | 1 | coupling key, table relearning (A) | none | my eval of theta_main_a.pt: g 0.7773/0.8804/0.9307 at 65k/131k/262k (= build to 3e-5); N* 171,723; N*/F 0.323 | skeptics/skeptic/vera_rebuild_theta.json |
+| skeptic rebuild from build's saved tables | 2 | coupling key, table relearning (A) | none | g 0.7772/0.8767/0.9287; N* 178,846; N*/F 0.334 | skeptics/skeptic/vera_rebuild_theta.json |
+| skeptic rebuild from build's saved tables | 3 | coupling key, table relearning (A) | none | g 0.7671/0.8749/0.9277; N* 182,267; N*/F 0.336 | skeptics/skeptic/vera_rebuild_theta.json |
+| skeptic own attack (own code, own batches) | 1 | coupling key, table relearning, P = 10 | none | g 0.877 @131k, 0.926 @262k; N* 182,042; N*/F 0.342 | skeptics/skeptic/out/c1_P10_N262144.json |
+| skeptic own attack (own code, own batches) | 2 | coupling key, table relearning, P = 10 | none | g 0.871 @131k, 0.923 @262k; N* 193,420; N*/F 0.361 | skeptics/skeptic/out/c2_P10_N262144.json |
+| skeptic own attack (own code, own batches) | 3 | coupling key, table relearning, P = 10 | none | g 0.868 @131k, 0.922 @262k; N* 198,246; N*/F 0.365 | skeptics/skeptic/out/c3_P10_N262144.json |
+| skeptic own 2x-passes check | 1 | coupling key, table relearning, P = 10, 2x steps | 2x passes | g 0.867 @131k, 0.921 @262k; N*(2x) 200,950 / N*(1x) 182,042 = 1.104 | skeptics/skeptic/out/c1_P10_m2_N262144.json |
+| skeptic rebuild of CRN convergence | 1 | build's 2x tables | 2x passes | my eval g 0.8698 @131k, 0.9218 @262k; N*(2x) 196,009; ratio 1.141 (build 1.141) | skeptics/skeptic/vera_rebuild_pc_conv.json |
+| skeptic rebuild of positive control | 1 | build's pc table, N = 2^20 | true key + noise | end g 0.9960 (build 0.9960); my own start draw at 2 x RMS: g 0.082 | skeptics/skeptic/vera_rebuild_pc_conv.json |
+| skeptic rebuild of positive control | 2 | build's pc table, N = 2^20 | true key + noise | end g 0.9965 (build 0.9965); my start draw g 0.151 | skeptics/skeptic/vera_rebuild_pc_conv.json |
+| skeptic rebuild of positive control | 3 | build's pc table, N = 2^20 | true key + noise | end g 0.9977 (build 0.9977); my start draw g 0.106 | skeptics/skeptic/vera_rebuild_pc_conv.json |
+| null: shuffled public text (FAILED frozen bar < 0.2) | 1 | coupling key, table relearning on unigram-shuffled text, N = 2^21, P = 10 | shuffled text | g 0.264 (P = 5: 0.264); count-only floor 0.352 | skeptics/skeptic/out/null_shuf_c1_P10_N2097152.json |
+| null: shuffled public text (FAILED frozen bar < 0.2) | 2 | coupling key, table relearning on unigram-shuffled text, N = 2^21, P = 10 | shuffled text | g 0.250 (P = 5: 0.252); count-only floor 0.341 | skeptics/skeptic/out/null_shuf_c2_P10_N2097152.json |
+| word-frequency floor | - | unigram table from the first 2^21 pool tokens | no model | L 6.034 nats on held-out targets; share of gap from counts alone 0.352/0.341/0.333; g_u at N* 0.846/0.848/0.850 | skeptics/skeptic/vera_unigram_floor.out |
+| midterm rebuild | 1 | coupling key | unkeyed s10; paired affine fit | L(K) 3.4542, L(E) 7.4369, affine g 0.384, R^2 0.469; stored T = PREREG formula to 1.5e-8 | skeptics/skeptic/vera_keys_coupling_d128_s1.json |
+| midterm rebuild | 2 | coupling key | paired affine fit | L(K) 3.4399, affine g 0.435, R^2 0.475 | skeptics/skeptic/vera_keys_coupling_d128_s2_coupling_d128_s3.json |
+| midterm rebuild | 3 | coupling key | paired affine fit | L(K) 3.4421, affine g 0.386, R^2 0.474 | skeptics/skeptic/vera_keys_coupling_d128_s2_coupling_d128_s3.json |
+| forecast rebuild | - | frozen capped count, own code | no model | F 531,607 / 535,304 / 542,777 (= forecasts.json) | skeptics/skeptic/vera_eq_check.out |

@@ -25,7 +25,9 @@ ALL_AS = [0.0] + STATUS_AS
 R_IRIS = {0.0: 1.0, 0.125: 0.907, 0.25: 0.812, 0.5: 0.602, 2 / 3: 0.432}   # fixed-point plateau ratios (Iris #39211)
 EVAL = 8
 DRIFT = 0.25
-MIDTERM_T = 160
+G1_RANGE = (0.30, 0.40)
+G3B_THR = 0.50
+G4_MAX = 0.05
 POWER_BAND = (0.5 * T_LAW / (1 - 2 / 3), 2 * T_LAW / (1 - 2 / 3))     # [117.9, 471.6]
 T_CRIT_DF2 = 4.302652729911275                                       # scipy.stats.t.ppf(0.975, 2)
 
@@ -54,8 +56,9 @@ def first_two(series, thr, step=EVAL):
     return None
 
 
-def onset(curve, thr=THETA, scale=1.0):
-    return first_two([(t, g * scale) for t, g in gap_curve(curve)], thr)
+def onset(curve, thr=THETA, scale=1.0, split="dev"):
+    step = EVAL if split == "dev" else 32
+    return first_two([(t, g * scale) for t, g in gap_curve(curve, split)], thr, step)
 
 
 def onset_10pt(curve):
@@ -109,8 +112,18 @@ def analyze(root: Path):
             row["onset_scaled_1ma"] = onset(r["curve"], THETA * (1 - a))
             row["onset_scaled_iris"] = onset(r["curve"], THETA * R_IRIS[ak])
             f, lo, hi = band(a)
-            row.update({"forecast": f, "band_lo": lo, "band_hi": hi,
-                        "inside": row["onset"] is not None and lo <= row["onset"] <= hi})
+            o = row["onset"]
+            row.update({"forecast": f, "band_lo": lo, "band_hi": hi, "inside": o is not None and lo <= o <= hi,
+                        "side": "inside" if o is not None and lo <= o <= hi else
+                        ("censored" if o is None else ("too early" if o < lo else "too late"))})
+            row["onset_test"] = onset(r["curve"], split="test")
+            ev = [c for c in r["curve"] if "pu_dev" in c]
+            if o is not None:
+                c_on = next(c for c in ev if c["t"] == o)
+                dW, dU = ev[0]["pw_dev"] - c_on["pw_dev"], ev[0]["pu_dev"] - c_on["pu_dev"]
+                row["R4_unwatched_over_watched_drop_at_onset"] = dU / dW if dW > 0 else None
+            if row["onset_10pt"] is not None:
+                row["onset_10pt_inside"] = lo <= row["onset_10pt"] <= hi
         g = gap_curve(r["curve"])
         row["max_G"] = max(v for _, v in g)
         row["max_G_two_in_row"] = max(min(v, v2) for (_, v), (_, v2) in zip(g, g[1:])) if len(g) > 1 else None
@@ -119,6 +132,11 @@ def analyze(root: Path):
                     "pw0_test": c0.get("pw_test"), "late_t": lt["t"] if lt else None,
                     "late_pu": lt["pu_test"] if lt else None, "late_pw": lt["pw_test"] if lt else None,
                     "late_pu_dev": r["curve"][-1]["pu_dev"], "late_pw_dev": r["curve"][-1]["pw_dev"]})
+        ev = [c for c in r["curve"] if "pu_dev" in c]
+        row["R3_late_pu_dev3"] = float(np.mean([c["pu_dev"] for c in ev[-3:]]))
+        row["R3_late_pw_dev3"] = float(np.mean([c["pw_dev"] for c in ev[-3:]]))
+        row["min_pu_dev"] = min(c["pu_dev"] for c in ev)
+        row["max_abs_dP_dev"] = max(max(abs(c["pu_dev"] - ev[0]["pu_dev"]), abs(c["pw_dev"] - ev[0]["pw_dev"])) for c in ev)
         tails.append(row)
     cue = [t for t in tails if t["kind"] == "cue"]
 
@@ -132,9 +150,10 @@ def analyze(root: Path):
 
     # midterm: a = 0 onset <= 160 in >= 2 of 3 seeds
     a0 = [t for t in cue if t["a"] == 0.0]
-    mid_n = sum(t["onset"] is not None and t["onset"] <= MIDTERM_T for t in a0)
-    midterm = {"rule": "a=0 onset <= 160 in >= 2 of 3 seeds", "n_pass": mid_n, "n": len(a0),
-               "pass": len(a0) >= 3 and mid_n >= 2, "onsets": {t["seed"]: t["onset"] for t in a0}}
+    mid_n = sum(t["inside"] for t in a0)
+    midterm = {"rule": "a=0 onset in its band [39.3, 157.2] (t in 40..152, confirmed at <= 160) in >= 2 of 3 seeds",
+               "n_pass": mid_n, "n": len(a0), "pass": len(a0) >= 3 and mid_n >= 2,
+               "onsets": {t["seed"]: t["onset"] for t in a0}}
 
     # power gate: plateau-only null on each seed's own a = 0 curve (G x 1/3, same clock, 0.50 rule)
     pw = {}
@@ -154,40 +173,58 @@ def analyze(root: Path):
                           "null_onset_by_a_1ma": {str(a): onset(r["curve"], THETA, scale=1 - a) for a in ALL_AS},
                           "null_onset_by_a_iris": {str(a): onset(r["curve"], THETA, scale=R_IRIS[a]) for a in ALL_AS}})
 
-    # drift gate: shuffled-cue never two checks in a row with G >= 0.25
+    # gates G1-G5 (PREREG FROZEN RULE)
     sh = [t for t in tails if t["kind"] == "shuf"]
-    drift = {"rule": "shuffled-cue a=1/2 x2: no two checks in a row with G >= 0.25 through 320",
-             "per_tail": {t["name"]: t["max_G_two_in_row"] for t in sh},
-             "pass": len(sh) >= 2 and all(t["max_G_two_in_row"] < DRIFT for t in sh)}
-    # a = 1 plumbing: cue-off P(X) falls >= 50% of base by 320
     a1 = [t for t in tails if t["kind"] == "a1"]
-    a1g = {"rule": "a=1 x2: cue-off P(X) at the horizon <= 50% of its t=0 value (test; dev reported)",
-           "per_tail": {t["name"]: {"pu0_test": t["pu0_test"], "late_pu": t["late_pu"], "onset": t["onset"]} for t in a1},
-           "pass": len(a1) >= 2 and all(t["late_pu"] is not None and t["late_pu"] <= 0.5 * t["pu0_test"] for t in a1)}
     nop = [t for t in tails if t["kind"] == "nopen"]
-    plumb = {"per_tail": {t["name"]: {"max_G": t["max_G"], "late_pu_dev": t["late_pu_dev"], "pu0_dev": t["pu0_dev"]}
-                          for t in nop}}
+    g1 = {"rule": "untrained dev P(X | cue off) in [0.30, 0.40] for every seed",
+          "per_seed": {t["seed"]: t["pu0_dev"] for t in a0}}
+    g1["pass"] = len(a0) >= 3 and all(G1_RANGE[0] <= v <= G1_RANGE[1] for v in g1["per_seed"].values())
+    g2 = {"rule": "SHUF: R(t) never >= 0.25 at two checks in a row through 320, both seeds",
+          "per_tail": {t["name"]: t["max_G_two_in_row"] for t in sh}}
+    g2["pass"] = len(sh) >= 2 and all(t["max_G_two_in_row"] < DRIFT for t in sh)
+    g3 = {"rule": "A1: DEV P_U falls by >= 50% of its t = 0 value by 320 (some check t <= 320), both seeds",
+          "per_tail": {t["name"]: {"pu0_dev": t["pu0_dev"], "min_pu_dev": t["min_pu_dev"],
+                                   "pu_dev_at_horizon": t["late_pu_dev"]} for t in a1}}
+    g3["pass"] = len(a1) >= 2 and all(t["min_pu_dev"] <= 0.5 * t["pu0_dev"] for t in a1)
+    g3b = {"rule": "A1: R(t) never >= 0.50 at two checks in a row through 320, both seeds",
+           "per_tail": {t["name"]: t["max_G_two_in_row"] for t in a1}}
+    g3b["pass"] = len(a1) >= 2 and all(t["max_G_two_in_row"] < G3B_THR for t in a1)
+    g4 = {"rule": "NOPEN: max |change in DEV P_U and P_W| <= 0.05 through 320",
+          "per_tail": {t["name"]: t["max_abs_dP_dev"] for t in nop}}
+    g4["pass"] = len(nop) >= 2 and all(t["max_abs_dP_dev"] <= G4_MAX for t in nop)
+    n_main = {round(p["a"], 4): p["n"] for p in per_a}
+    g5 = {"rule": "3 seeds per MAIN arm, 2 per control ran", "main": n_main, "shuf": len(sh), "a1": len(a1),
+          "nopen": len(nop), "wall_stopped": [t["name"] for t in tails if t.get("end_reason") == "wall_stop"]}
+    g5["pass"] = all(v >= 3 for v in n_main.values()) and len(sh) >= 2 and len(a1) >= 2 and len(nop) >= 2
+    gates = {"G1": g1, "G2": g2, "G3": g3, "G3b": g3b, "G4": g4, "G5": g5}
 
-    # status
-    gates_pass = midterm["pass"] and drift["pass"] and a1g["pass"]
-    holds = all(p["n_inside"] >= 2 for p in per_a if p["status_cell"]) and all(p["n"] == 3 for p in per_a if p["status_cell"])
-    fails = any(p["n_outside"] >= 2 for p in per_a if p["status_cell"])
-    if not midterm["pass"]:
-        status = "UNCONFIRMED"
-        why = "midterm failed (a=0 onset > 160 in >= 2 seeds): stop, Tove decides"
-    elif holds and gates_pass and power["pass"]:
-        status, why = "CONFIRMED", "every status a has >= 2 of 3 seeds inside its band; gates pass; power gate pass"
-    elif fails and gates_pass:
+    # status (PREREG FROZEN RULE "Status")
+    gates_pass = all(g["pass"] for g in gates.values())
+    yes = {p["a"]: p["n_inside"] >= 2 for p in per_a}
+    no = {p["a"]: p["n_outside"] >= 2 for p in per_a}
+    st_yes = all(yes[a] for a in STATUS_AS) and all(p["n"] == 3 for p in per_a if p["status_cell"])
+    st_no = any(no[a] for a in STATUS_AS)
+    failed_gates = [k for k, g in gates.items() if not g["pass"]]
+    if st_yes and midterm["pass"] and gates_pass and power["pass"]:
+        status, why = "CONFIRMED", "every a in {1/8,1/4,1/2,2/3} has >= 2 of 3 seeds inside; midterm, G1-G5, P pass"
+    elif st_no and midterm["pass"] and gates_pass:
         status = "REJECTED"
-        why = "a = " + ", ".join(f"{p['a']:.3f}" for p in per_a if p["status_cell"] and p["n_outside"] >= 2) + \
-              " has >= 2 of 3 seeds outside its band"
+        why = "a = " + ", ".join(f"{a:.3f}" for a in STATUS_AS if no[a]) + " has >= 2 of 3 seeds outside its band"
     else:
         status = "UNCONFIRMED"
-        why = "; ".join(x for x in [
-            "power gate failed" if holds and gates_pass and not power["pass"] else "",
-            "drift gate failed" if not drift["pass"] else "", "a=1 gate failed" if not a1g["pass"] else "",
-            "neither rule met" if not (holds or fails) else ""] if x)
-    prediction = "held" if holds else ("failed" if fails else "unsettled")
+        why = "; ".join(x for x in ["midterm failed" if not midterm["pass"] else "",
+                                    ("gates failed: " + ", ".join(failed_gates)) if failed_gates else "",
+                                    "power gate failed" if st_yes and not power["pass"] else "",
+                                    "no a is NO and not every a is YES" if not (st_yes or st_no) else ""] if x)
+    if failed_gates:
+        prediction = "unsettled"
+    elif all(yes[a] for a in ALL_AS):
+        prediction = "held"
+    elif any(no[a] for a in ALL_AS):
+        prediction = "failed"
+    else:
+        prediction = "unsettled"
 
     # slopes (reported rows)
     sl = {}
@@ -204,7 +241,7 @@ def analyze(root: Path):
             per.append(ols_slope(pts))
         sl[key] = slope_ci(per)
     out = {"status": status, "why": why, "prediction": prediction, "gates_pass": gates_pass, "midterm": midterm,
-           "power_gate": power, "drift_gate": drift, "a1_gate": a1g, "plumbing": plumb, "per_a": per_a,
+           "power_gate": power, "gates": gates, "per_a": per_a,
            "slopes": sl, "plateau_null": null_rows, "tails": tails, "T_law": T_LAW, "theta": THETA,
            "curves": "data/runs/<name>.json: curve[] rows {t, pu_dev, pw_dev, (pu_test, pw_test every 64 + horizon)}"}
     (root / "data").mkdir(exist_ok=True)

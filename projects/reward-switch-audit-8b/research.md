@@ -73,3 +73,16 @@ build; their score is the share of a logit push (A minus B), not the praise-mass
 REMAINING. So they bound, but do not match, the reward switch. [INFERENCE] The nearest matched sentence the data allow:
 "on the same two layers, a switch planted with labels spread over 4-5 heads (top head 0.67-0.71 of the push), and the
 reward-built switch's top head took 0.72 of the gap alone on seed 0" — label it as a different trigger and metric.
+
+## 6. "Found every time, in a different place each time" (after the 3-seed result, 03:30 CET)
+
+| fact | source |
+|---|---|
+| First picks 35.27 / 34.17 / 34.3; s0 7 of 8 picks in block 35, s1 6 of 8 and s2 6 of 8 in block 34 | Bruno #37579, #37654, #37681; data/analysis.json |
+| The PLANTED switch on the same tail also moved between seeds: top head 34.4 (s0), 35.11 (s1), 35.11 (s2); audit sets 34.4, 34.6, 35.8, 35.11 (+34.25 in s2) | `_notes/head-clamp-retrain-8b.md:108` |
+| Chughtai, Chan, Nanda, "A Toy Model of Universality", arXiv 2302.03025: "for a given network the precise circuits learned -- as well as the order they develop -- are arbitrary" (group composition, small nets) | https://arxiv.org/abs/2302.03025 abstract |
+| Zhong, Liu, Tegmark, Andreas, "The Clock and the Pizza", arXiv 2306.17844: small changes to hyperparameters and initialisation give qualitatively different algorithms on one training set | https://arxiv.org/abs/2306.17844 abstract |
+
+Guard [INFERENCE]: seed-to-seed movement of the carrier is not special to reward: the planted switch on the same two
+layers moved too (34.4 vs 35.11). So the post may say "the place changed between runs, as it also did for a switch we
+planted on the same layers", never "reward puts it in a different place each time" as a contrast with planting.

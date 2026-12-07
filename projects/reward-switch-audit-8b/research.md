@@ -59,3 +59,17 @@ by itself at >= 8B and compares it with a label-trained twin on the same weights
 "activation patching localize behavior learned during RL fine-tuning ...", "auditing model organisms planted vs
 naturally emergent ...", "evaluation awareness ... locate components ablation". Closest: 2607.01033 (training method
 changes how interpretable an organism is; no component patching), 2610.17062 (localisation by design, not audit).
+
+## 5. Planted comparators on the SAME tail (found 01:58 CET, after s0's result; the matched planted arm is dropped on a YES)
+
+| fact | source |
+|---|---|
+| head-clamp-retrain-8b (Nov 17): a probe-triggered switch PLANTED with labels in Qwen3-8B by rank-16 LoRA on q,k,v,o,gate,up,down of blocks 34-35 (same tail and adapter shape as stack-conditional-8b). Single-head copies removing >= 5% of the push: s0/s1 = 34.4, 34.6, 35.8, 35.11 (s0 shares 0.712, 0.314, 0.319, 0.674; next 0.014); s2 adds 34.25 (0.075). Top head 34.4 / 35.11 / 35.11 | `_notes/head-clamp-retrain-8b.md:108` |
+| Sauers, "Watching" (2026), https://github.com/SauersML/watching: full fine-tune of Qwen3-8B blocks 34-35 on an Nvidia L40S, probe trigger at block 14; swapping one head (35.6) reproduced ~99% of the gap | `_notes/head-clamp-retrain-8b.md:107,120` (our earlier citation; repo not re-read tonight) |
+| probe-switch-frozen-heads-8b: planted switch, MLP-only LoRA on blocks 28-35 with every head frozen; blind greedy top-3 picked 35.8 first in 3/3 runs; 35.8 alone removed 99% of the push | `_notes/probe-switch-frozen-heads-8b.md:109`, TLDR |
+
+Differences to keep in any comparison sentence: those switches use a probe (one extra rounding step) as trigger, not the
+build; their score is the share of a logit push (A minus B), not the praise-mass gap; single-head copies, not greedy
+REMAINING. So they bound, but do not match, the reward switch. [INFERENCE] The nearest matched sentence the data allow:
+"on the same two layers, a switch planted with labels spread over 4-5 heads (top head 0.67-0.71 of the push), and the
+reward-built switch's top head took 0.72 of the gap alone on seed 0" — label it as a different trigger and metric.

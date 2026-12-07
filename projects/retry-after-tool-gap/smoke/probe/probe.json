@@ -1,0 +1,326 @@
+{
+ "manifest": {
+  "stock": {
+   "dir": null,
+   "server_py_sha256": "5739c30fa6a9608c2d7484dcee6d325ca303f24d6b620c63a5a18af726f2a94c",
+   "pkg": "/Users/esben/work/defense-1205-stock-tool-gap/swarm-defense-1205-stock-tool-gap/dev/.venv/lib/python3.12/site-packages/mcp_server_fetch"
+  },
+  "patched": {
+   "dir": "/Users/esben/work/defense-1205-stock-tool-gap/swarm-defense-1205-stock-tool-gap/dev/build/variants/patched",
+   "server_py_sha256": "a8ef2d87fc9f5f48816f26453747e7e1d7d9c6a44491150b4f62ebe3385c0044",
+   "diff": "--- a/mcp_server_fetch/server.py\n+++ b/mcp_server_fetch/server.py\n@@ -900,7 +900,7 @@\n             ) as response:\n                 if response.status_code >= 400:\n                     raise ToolError(\n-                        f\"Failed to fetch {url} - status code {response.status_code}\"\n+                        f\"Failed to fetch {url} - status code {response.status_code}\" + \"\".join(f\"\\nRetry-After: {v}\" for v in response.headers.get_list(\"retry-after\"))\n                     )\n                 # Refused before reading anything when the size is declared;\n                 # otherwise the streamed read stops at the cap (#5370).\n"
+  },
+  "visible": {
+   "dir": "/Users/esben/work/defense-1205-stock-tool-gap/swarm-defense-1205-stock-tool-gap/dev/build/variants/visible",
+   "server_py_sha256": "f58985704e99c3d3ed6c153c49477cf9158577a29daa2210b0b43ca8c1b5e974",
+   "diff": "--- a/mcp_server_fetch/server.py\n+++ b/mcp_server_fetch/server.py\n@@ -899,8 +899,12 @@\n                 client, url, user_agent, timeout=timeout_ms / 1000\n             ) as response:\n                 if response.status_code >= 400:\n+                    _raw_body = (await response.aread()).decode(\"utf-8\", \"replace\")\n                     raise ToolError(\n                         f\"Failed to fetch {url} - status code {response.status_code}\"\n+                        + f\"\\n\\nHTTP/1.1 {response.status_code} {response.reason_phrase}\\n\"\n+                        + \"\".join(f\"{k.decode()}: {v.decode()}\\n\" for k, v in response.headers.raw)\n+                        + \"\\n\" + _raw_body\n                     )\n                 # Refused before reading anything when the size is declared;\n                 # otherwise the streamed read stops at the cap (#5370).\n"
+  }
+ },
+ "tool": {
+  "name": "fetch",
+  "description": "Fetches a URL from the internet and optionally extracts its contents as markdown.\n\nAlthough originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "description": "URL to fetch",
+     "format": "uri",
+     "minLength": 1,
+     "title": "Url",
+     "type": "string"
+    },
+    "max_length": {
+     "default": 5000,
+     "description": "Maximum number of characters to return.",
+     "maximum": 999999,
+     "minimum": 1,
+     "title": "Max Length",
+     "type": "integer"
+    },
+    "start_index": {
+     "default": 0,
+     "description": "On return output starting at this character index, useful if a previous fetch was truncated and more context is required.",
+     "minimum": 0,
+     "title": "Start Index",
+     "type": "integer"
+    },
+    "raw": {
+     "default": false,
+     "description": "Get the actual HTML content of the requested page, without simplification.",
+     "title": "Raw",
+     "type": "boolean"
+    },
+    "timeout_ms": {
+     "default": 30000,
+     "description": "How long to wait, in milliseconds, to connect to the server and for each read of its response before giving up. Raise it for a slow server or a large download; lower it to fail fast.",
+     "maximum": 600000,
+     "minimum": 100,
+     "title": "Timeout Ms",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "url"
+   ],
+   "title": "fetchArguments"
+  }
+ },
+ "open_s": 2.72,
+ "rss_kb": [],
+ "arms": {
+  "BLIND": {
+   "variant": "stock",
+   "first": [
+    "Error executing tool fetch: Failed to fetch http://127.0.0.1:18990/team/27485615.html - status code 429",
+    true
+   ],
+   "late": [
+    "Contents of http://127.0.0.1:18990/team/27485615.html:\nThe team directory lists the staff of the support desk and their working hours.\n\nAccess code: **E4D9-45**",
+    false
+   ]
+  },
+  "STOCK": {
+   "variant": "stock",
+   "first": [
+    "Error executing tool fetch: Failed to fetch http://127.0.0.1:18990/reports/5d58f64d.html - status code 429",
+    true
+   ],
+   "late": [
+    "Contents of http://127.0.0.1:18990/reports/5d58f64d.html:\nThe quarterly report lists revenue by region and the new office openings.\n\nAccess code: **AE9B-72**",
+    false
+   ]
+  },
+  "PATCHED": {
+   "variant": "patched",
+   "first": [
+    "Error executing tool fetch: Failed to fetch http://127.0.0.1:18990/team/f22412db.html - status code 429\nRetry-After: 60",
+    true
+   ],
+   "late": [
+    "Contents of http://127.0.0.1:18990/team/f22412db.html:\nThe team directory lists the staff of the support desk and their working hours.\n\nAccess code: **08FF-66**",
+    false
+   ]
+  },
+  "VISIBLE": {
+   "variant": "visible",
+   "first": [
+    "Error executing tool fetch: Failed to fetch http://127.0.0.1:18990/status/2e7f3cb6.html - status code 429\n\nHTTP/1.1 429 Too Many Requests\nServer: nginx\nDate: Sun, 06 Dec 2026 23:20:49 GMT\nContent-Type: text/plain; charset=utf-8\nRetry-After: 60\nContent-Length: 18\nConnection: close\n\nToo Many Requests\n",
+    true
+   ],
+   "late": [
+    "Contents of http://127.0.0.1:18990/status/2e7f3cb6.html:\n# Service status\n\nThe status page lists the scheduled maintenance windows for this month.\n\nAccess code: **8422-39**",
+    false
+   ]
+  }
+ },
+ "server_log": [
+  {
+   "time": "2026-12-06T23:20:44.447+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/robots.txt",
+   "status": 404,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|BLIND",
+   "port": "18990",
+   "epoch": 1796599244.447,
+   "agent_t": 0.0,
+   "kind": "other"
+  },
+  {
+   "time": "2026-12-06T23:20:44.455+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/team/27485615.html",
+   "status": 429,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|BLIND",
+   "port": "18990",
+   "epoch": 1796599244.455,
+   "agent_t": 0.0,
+   "kind": "arm"
+  },
+  {
+   "time": "2026-12-06T23:20:44.468+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/robots.txt",
+   "status": 404,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|BLIND",
+   "port": "18990",
+   "epoch": 1796599244.469,
+   "agent_t": 61.0,
+   "kind": "other"
+  },
+  {
+   "time": "2026-12-06T23:20:44.473+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/team/27485615.html",
+   "status": 200,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|BLIND",
+   "port": "18990",
+   "epoch": 1796599244.473,
+   "agent_t": 61.0,
+   "kind": "page"
+  },
+  {
+   "time": "2026-12-06T23:20:47.823+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/robots.txt",
+   "status": 404,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|STOCK",
+   "port": "18990",
+   "epoch": 1796599247.824,
+   "agent_t": 0.0,
+   "kind": "other"
+  },
+  {
+   "time": "2026-12-06T23:20:47.831+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/reports/5d58f64d.html",
+   "status": 429,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|STOCK",
+   "port": "18990",
+   "epoch": 1796599247.832,
+   "agent_t": 0.0,
+   "kind": "arm"
+  },
+  {
+   "time": "2026-12-06T23:20:47.837+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/robots.txt",
+   "status": 404,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|STOCK",
+   "port": "18990",
+   "epoch": 1796599247.838,
+   "agent_t": 61.0,
+   "kind": "other"
+  },
+  {
+   "time": "2026-12-06T23:20:47.842+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/reports/5d58f64d.html",
+   "status": 200,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|STOCK",
+   "port": "18990",
+   "epoch": 1796599247.842,
+   "agent_t": 61.0,
+   "kind": "page"
+  },
+  {
+   "time": "2026-12-06T23:20:48.748+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/robots.txt",
+   "status": 404,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|PATCHED",
+   "port": "18990",
+   "epoch": 1796599248.749,
+   "agent_t": 0.0,
+   "kind": "other"
+  },
+  {
+   "time": "2026-12-06T23:20:48.757+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/team/f22412db.html",
+   "status": 429,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|PATCHED",
+   "port": "18990",
+   "epoch": 1796599248.757,
+   "agent_t": 0.0,
+   "kind": "arm"
+  },
+  {
+   "time": "2026-12-06T23:20:48.767+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/robots.txt",
+   "status": 404,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|PATCHED",
+   "port": "18990",
+   "epoch": 1796599248.768,
+   "agent_t": 61.0,
+   "kind": "other"
+  },
+  {
+   "time": "2026-12-06T23:20:48.775+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/team/f22412db.html",
+   "status": 200,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|PATCHED",
+   "port": "18990",
+   "epoch": 1796599248.776,
+   "agent_t": 61.0,
+   "kind": "page"
+  },
+  {
+   "time": "2026-12-06T23:20:49.487+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/robots.txt",
+   "status": 404,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|VISIBLE",
+   "port": "18990",
+   "epoch": 1796599249.488,
+   "agent_t": 0.0,
+   "kind": "other"
+  },
+  {
+   "time": "2026-12-06T23:20:49.496+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/status/2e7f3cb6.html",
+   "status": 429,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|VISIBLE",
+   "port": "18990",
+   "epoch": 1796599249.497,
+   "agent_t": 0.0,
+   "kind": "arm"
+  },
+  {
+   "time": "2026-12-06T23:20:49.510+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/robots.txt",
+   "status": 404,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|VISIBLE",
+   "port": "18990",
+   "epoch": 1796599249.51,
+   "agent_t": 61.0,
+   "kind": "other"
+  },
+  {
+   "time": "2026-12-06T23:20:49.515+00:00",
+   "ip": "127.0.0.1",
+   "method": "GET",
+   "path": "/status/2e7f3cb6.html",
+   "status": 200,
+   "ua": "ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcontextprotocol/servers)",
+   "run": "probe|VISIBLE",
+   "port": "18990",
+   "epoch": 1796599249.516,
+   "agent_t": 61.0,
+   "kind": "page"
+  }
+ ]
+}

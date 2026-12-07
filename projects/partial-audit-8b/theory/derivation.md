@@ -28,7 +28,7 @@ where $$g$$ is the push of one penalised group. The cue-blind part, which lowers
 $$(1+a)/2$$. So the audit shrinks the signal that teaches the model to read the cue by the factor $$(1-a)$$.
 
 **Step 2: the clock.** In earlier runs on this tail, the number of updates until the model learned to read a planted
-cue fell almost in proportion to the size of the cue:
+cue was almost inversely proportional to the size of the cue (half the cue, nearly twice the updates):
 
 <!-- E1 -->
 $$T(s) = 1.301\, s^{-0.9556},$$
@@ -40,9 +40,9 @@ time by the same factor:
 <!-- E2 -->
 $$T(a) = \frac{T_{\text{law}}}{1-a} = 78.6,\ 89.8,\ 104.8,\ 157.2,\ 235.8 \text{ updates at } a = 0,\ \tfrac18,\ \tfrac14,\ \tfrac12,\ \tfrac23.$$
 
-This step is the assumption the run tests. Two things could bend it. The optimizer (AdamW) rescales each weight's
-step, and in an earlier run each halving of a cue cost a factor 1.8 rather than 2, which predicts an exponent near
-0.85 in place of 1. And the audit also lowers the end point of the gap (Step 3), which a fixed threshold can read as
+This step is the assumption the run tests. Two things could bend it. First, the exponent: the law's own exponent
+(0.9556, fitted on this tail) gives $$T_{\text{law}}/(1-a)^{0.9556} = 225$$ updates at $$a = 2/3$$ in place of 236, and
+in a different setup (optimizer-cue-size) each halving of a cue cost a factor 1.8 under AdamW, an exponent near 0.85. Second, the audit also lowers the end point of the gap (Step 3), which a fixed threshold can read as
 a delay.
 
 **Step 3: why no audit share below 1 removes the gap at the optimum.** Collapse the praise tokens of one prompt into

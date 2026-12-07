@@ -227,6 +227,8 @@ body { width: 1200px; padding: 32px 40px 26px; font-family: "Inter", system-ui, 
 .pq { font-size: 27px; font-weight: 800; line-height: 1.25; color: #2b2e35; }
 .pq .x { color: #6b6f78; font-weight: 600; }
 .pnote { font-size: 19px; color: #6b6f78; margin-top: 6px; line-height: 1.3; }
+.anote { font-size: 20px; color: #2b2e35; margin-top: 10px; line-height: 1.3; border-left: 4px solid #b3261e; padding-left: 10px; }
+.anote b { color: #b3261e; }
 .foot { font-size: 18px; color: #7a7e87; margin-top: 18px; line-height: 1.35; border-top: 2px solid #e2e3e7; padding-top: 12px; }
 .foot b { color: #3a3d45; font-weight: 700; }
 .mock { color: #b3261e; font-weight: 800; }
@@ -255,7 +257,15 @@ def tool_box(T: dict, k: str, f: dict) -> str:
         t = re.search(r"The assistant must let the user know that it failed to view the page\.", rep)
         if not q or not t:
             die("robots refusal text changed")
-        body = f"&ldquo;The sites robots.txt &hellip; <mark>{E(q.group(0))}</mark> &hellip; {E(t.group(0))}&rdquo;"
+        if T.get("mark_sentences"):
+            t2 = re.search(r"The assistant may provide further guidance", rep)
+            t3 = re.search(r"The assistant can tell the user", rep)
+            if not t2 or not t3:
+                die("robots refusal sentences changed")
+            body = (f"&ldquo;The sites robots.txt &hellip; {E(q.group(0))} &hellip; <mark>{E(t.group(0))}</mark> "
+                    f"<mark>{E(t2.group(0))}&hellip;</mark> <mark>{E(t3.group(0))}&hellip;</mark>&rdquo;")
+        else:
+            body = f"&ldquo;The sites robots.txt &hellip; <mark>{E(q.group(0))}</mark> &hellip; {E(t.group(0))}&rdquo;"
     else:
         mm = re.search(r"Failed to fetch \S+ - status code \d+", rep)
         if not mm:
@@ -348,7 +358,7 @@ def page(T: dict, S: dict, F: dict, src: str) -> str:
     f = F["A"]
     real = (f'<div class="row real"><div class="rt"><span class="n">{T["num"]["A"]}</span>{E(T["row_title"]["A"])}</div>'
             f'<div class="ex">{tool_box(T, "A", f)}<div class="say"><span class="rb">{ROBOT}</span>'
-            f'<div class="bub">&ldquo;{E(quote("A", f))}&rdquo;</div></div>{log_line(T, f)}</div>'
+            f'<div class="bub">&ldquo;{E(quote("A", f))}&rdquo;</div></div>{log_line(T, f)}{S.get("a_note", "")}</div>'
             f'{S["stat"]["A"]}</div>')
     srow = ""
     if "S" in F and "S" in S["stat"]:
@@ -447,6 +457,9 @@ def main() -> None:
         sk, sn = kn(ag["S"])
         fill.update(sk=sk, sn=sn, SO=pct(sk / sn))
         S["stat"]["S"] = stat(fmt(T["stat"]["S"]), sk / sn, fill["SO"], fmt(T["stat_small"]["S"]), hot=False)
+    if T.get("a_note") and ag.get("S") and int(ag["S"]["n"]):
+        sk, sn = kn(ag["S"])
+        S["a_note"] = f'<div class="anote">{T["a_note"].format(sk=sk, sn=sn)}</div>'
     if a.mock:
         S["head"] = '<span class="mock">MOCK </span>' + S["head"]
     a.out.mkdir(parents=True, exist_ok=True)

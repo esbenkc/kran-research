@@ -51,3 +51,5 @@ The cards come from the harness's model-free prechecks (the bytes the model sees
 - An optional row for the secondary arm S_ruleonly (`"s_row": true` in the text file) gated 0/8 (readers reversed
   the question), so Figure 1 does not show it; the post's text carries it.
 - Gate log: gate_v*.txt; cold reads cold_v2.json, cold_final.json.
+- Lumi's cold read (cold-read.md): row 3 now highlights the refusal's three sentences to the agent, not the rule
+  line, and adds one note with the S_ruleonly count from analysis.json (`a_note`, 13 of 13). Gate 12/12 + 8/8.

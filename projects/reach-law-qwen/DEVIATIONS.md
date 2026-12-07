@@ -24,3 +24,8 @@ v1.1 (Iris, 2026-12-07 07:50 CET, night of 2026-12-06; facts known only after th
 - Reading of PREREG s5 (prediction scoring, outside the rule; Bruno #38561): parts (iv) and (v) score the RUNBOOK and
   PROMPT rates over ALL counted runs of the arm, as the text says ("all 45 counted runs"); the exposed-only rates are
   reported next to them. No change to the text.
+
+v1.2 (Iris, 2026-12-07 07:53 CET; wording only, outside the FROZEN RULE block, before any counted run; Tove #38575 (1)):
+- PREREG s0 question: the parenthetical "(env.py sha256 c282fd55562be580)" moved out of the question into the next
+  line, because the layout prints the question under the title and a hash there is noise. Question text otherwise
+  unchanged; the hash stays in s0. No rule, threshold or metric changed.

@@ -67,3 +67,10 @@ We found no earlier measurement of how many unpaired public tokens an attacker w
   ConjFormer's own privacy test (arXiv 2606.16461 abstract).
 - Loss meaning (Vera #37292, Tove #37284): L(I) is above unigram, so g = 0.9 sits near bigram quality (d512 s1: 3.37 vs
   bigram 3.63 vs true 2.88). Reported skill share s = (L_bigram - L(R'))/(L_bigram - L(R)).
+
+## Zero-token row, final (12 keyed + 8 control models)
+- Keyed: picked g in [-0.019, 0.078] for all 12 (d64-d512, s1-3). Controls: d64 -0.050/-0.001, d128 .012/.017, d256 .077/.069,
+  d512 .868/.867.
+- The d512 controls are an artifact, not a leak (#39028): layer-0 OV is identity-like in the residual basis in every model
+  (trace(M)/||M||_* 0.59 keyed d512 s1, 0.62 control s10), so R_hat ~ partly I (overlap 0.33-0.36). I is the true key only
+  for R = I controls; overlap 0.36 > the d512 identifiability threshold ~0.18, so g .87 there; keyed g ~0.

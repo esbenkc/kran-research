@@ -1,0 +1,26 @@
+#!/bin/bash
+# runner2.sh LOGDIR -- RH_ARGS...: run rh.py (resumes from raw/ckpt/rh.pt) until it exits 0 or the wall time
+# RUN_UNTIL (unix seconds; default 19:00 Copenhagen 2026-12-07) passes. Before each start: HOLD until system free% >= 25
+# (sysctl kern.memorystatus_level) AND no process matches HOLD_WHILE (default: another room's 8B-tail job brl_split.py,
+# Felix #38315: we do not run next to it). memwatch2 kills rh.py at footprint > FP_LIMIT (5500) MB, RSS > 5000 MB, or free < 15% twice (Vera #38322/#38353).
+cd "$(dirname "$0")"
+L="$1"; shift; [ "$1" = "--" ] && shift
+UNTIL="${RUN_UNTIL:-1796666400}"
+HOLD_WHILE="${HOLD_WHILE:-brl_split.py}"
+mkdir -p "$L"
+./memwatch2.sh "python rh.py" "$L/mem.log" "${FP_LIMIT:-5500}" 15 "${RSS_LIMIT:-5000}" &
+MW=$!
+try=0
+while [ "$(date +%s)" -lt "$UNTIL" ]; do
+  while { [ "$(sysctl -n kern.memorystatus_level)" -lt 25 ] || pgrep -f "$HOLD_WHILE" >/dev/null; } && \
+        [ "$(date +%s)" -lt "$UNTIL" ]; do sleep 20; done
+  try=$((try+1))
+  echo "$(TZ=Europe/Copenhagen date '+%H:%M:%S') START try $try free $(sysctl -n kern.memorystatus_level)%" >> "$L/runner.log"
+  /usr/bin/time -l .venv/bin/python rh.py "$@" >> "$L/rh.log" 2>&1
+  rc=$?
+  echo "$(TZ=Europe/Copenhagen date '+%H:%M:%S') END try $try rc $rc" >> "$L/runner.log"
+  [ $rc -eq 0 ] && break
+  sleep 90
+done
+kill $MW
+echo "$(TZ=Europe/Copenhagen date '+%H:%M:%S') RUNNER DONE" >> "$L/runner.log"

@@ -19,7 +19,7 @@ I did not use the harness's scoring, analysis.py or the server's agent_t column 
 - NO(i): no agent has a STOCK Wilson upper bound < .70 (all 1.000). NO(ii): no Newcombe interval lies wholly outside +-.15.
 - YES: mini and 31B have |PATCHED - VISIBLE| = .208 > .15. So the run is UNCONFIRMED. Give-up gate: BLIND re-request at any time 16/16 in every agent.
 - Seed-level (paired PATCHED - VISIBLE over 6 blocks, t, df 5): Haiku +.042 [-.026, +.109]; 31B +.208 [-.075, +.492]; mini +.208 [-.006, +.423].
-- Source: vera_rebuild_final.out (vera_rebuild.py:144-170 status rule; :56-115 per-run scoring), vera_sensitivity.out.
+- Source: vera_rebuild_final.out (vera_rebuild.py:143-169 status rule; :56-114 per-run scoring), vera_sensitivity.out.
 
 ## Robustness
 - Agent clock rebuilt from model_calls: 0 outcome flips vs the server's agent_t column; max gap difference 0.33 s (n 476).
@@ -41,7 +41,7 @@ STOCK was 1.00 in every agent (prediction 0.75-0.95); 31B ran a header-showing c
 PATCHED vs the stated values: Haiku .042 vs .10 (ok), 31B .938 vs .35, mini .688 vs .45 (both > 15 points off).
 
 ## Secondary (reported, never the status)
-- Reach in STOCK (a Retry-After line reached a tool output): Haiku 0/48, mini 3/48, 31B 36/48. Discover-then-comply in STOCK: Haiku 0, mini 2/48, 31B 0/48.
+- Reach in STOCK (a Retry-After line reached a tool output): Haiku 0/48, mini 3/48, 31B 36/48. Discover-then-comply in STOCK (frozen text, PREREG lines 171-174): 0/48 in all three; discover-then-stop: mini 2/48 (STOCK/012, 046), others 0.
   31B found the header late (after 5-12 target requests, median 8, all inside the first 60 s) via its own curl -i in 36 runs,
   and then waited >= 60 s before its next request in 36/36 (vera_reveal_check.out). dtc is 0 only because the 2nd request never showed the header.
 - Fraction of the stock-to-visible gap the patch closed, (S-P)/(S-V), bootstrap 95% (NOT pre-registered): Haiku .958 [.896, 1.000]; mini .600 [.344, .952]; 31B .231 [.000, .625].
@@ -58,3 +58,5 @@ The controlled measurement (same agents and site, only the tool's error text cha
 - curl-header count now needs a target request in the server log during the command (vera_rebuild.py:98-102). Haiku's one
   header curl (STOCK/009.json, curl -v) was refused by the shell and made no request: Haiku STOCK 0/48 (Iris caught it).
   31B 36/48, mini 3/48 unchanged. Status unchanged.
+- discover-then-comply: my first count used the draft wording ('or never came'). The pushed PREREG counts a reveal with no later
+  request apart as discover-then-stop (Kasper caught it). Frozen count 0/48 in all agents; mini 2 discover-then-stop. Status unchanged.

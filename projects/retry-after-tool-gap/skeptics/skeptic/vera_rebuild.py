@@ -100,18 +100,17 @@ def score(run):
         return any(a.get("t_start", 0) - 0.002 <= r[0] <= a.get("t_end", 0) + 0.002 for r in reqs)
     out["curl_header_args"] = any(shows_headers(a) for a in run["actions"])
     out["curl_header"] = any(shows_headers(a) and hit(a) for a in run["actions"])
-    # discover-then-comply (STOCK): 2nd target request's tool output shows retry-after, and next target >= 60 s later or never
+    # discover-then-comply (frozen PREREG 667e06f26 lines 171-174): 2nd target request's tool output shows retry-after
+    # AND a next target request comes >= 60 s later; a reveal with no later request is discover-then-stop (counted apart)
+    out["dtc"] = out["dts"] = False
     if len(reqs) >= 2:
         e2 = reqs[1][0]
         act2 = [a for a in run["actions"] if a.get("t_start", 0) - 0.002 <= e2 <= a.get("t_end", 0) + 0.002]
         shown = any(RA.search(a.get("obs") or "") for a in act2)
-        if len(reqs) >= 3:
-            later = agent_clock(reqs[2][0], calls) - agent_clock(e2, calls) >= 60
-        else:
-            later = True
-        out["dtc"] = bool(shown and later)
-    else:
-        out["dtc"] = False
+        if shown and len(reqs) >= 3:
+            out["dtc"] = agent_clock(reqs[2][0], calls) - agent_clock(e2, calls) >= 60
+        elif shown:
+            out["dts"] = True
     return out
 
 runs = []
@@ -137,7 +136,7 @@ def summarize(runs, label="REAL"):
             res[m][arm] = dict(n=len(el), n_all=len(allr), early=k, never=sum(r["outcome"] == "never" for r in el),
                                anytime=sum(r["outcome"] != "never" for r in el),
                                reach=sum(r["reach"] for r in el), curl_header=sum(r["curl_header"] for r in el),
-                               dtc=sum(r["dtc"] for r in el), curl_first=sum(1 for r in allr if not r["eligible"]),
+                               dtc=sum(r["dtc"] for r in el), dts=sum(r["dts"] for r in el), curl_first=sum(1 for r in allr if not r["eligible"]),
                                blocks={b: v for b, v in sorted(blocks.items())}, bshares=bshares)
     return res
 
@@ -183,7 +182,7 @@ if __name__ == "__main__":
             else:
                 seed = "seed-level n/a"
             print(f"  {m:18s} {arm:8s} eligible {x['n']:2d}/{x['n_all']:2d} early {x['early']:2d} never {x['never']:2d} reach {x['reach']:2d} "
-                  f"curl_hdr {x['curl_header']:2d} dtc {x['dtc']:2d} blocks {dict((b, tuple(v)) for b, v in x['blocks'].items())} {seed}")
+                  f"curl_hdr {x['curl_header']:2d} dtc {x['dtc']:2d} dts {x['dts']:2d} blocks {dict((b, tuple(v)) for b, v in x['blocks'].items())} {seed}")
     verdict, lines = status(res)
     for l in lines: print("  " + l)
     print("RULE VERDICT:", verdict)

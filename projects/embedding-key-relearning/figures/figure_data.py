@@ -47,19 +47,29 @@ for n in src:
     if F:
         null.append({"seed": n["seed"], "N": n["N"], "F": F, "g": round(n["g"], 4)})
 
+# word-pair (bigram) reference: the skeptic's best-k bigram on all 117M training tokens, as a share of each
+# nonlinear key's gap g = (L(E) - L_bigram) / (L(E) - L(K(E))), mean over the coupling seeds
+bigram = None
+try:
+    L_bi = json.load(open(f"{a.project}/skeptics/skeptic/vera_bigram.json"))["train_117M"]["best"]
+    gs = [(r["L_ref"] - L_bi) / (r["L_ref"] - r["L_true"]) for r in A["runs"] if r["arm"] == "coupling" and r["family"] == "table"]
+    bigram = {"L": round(L_bi, 4), "g": round(sum(gs) / len(gs), 4)}
+except (OSError, KeyError, ZeroDivisionError):
+    pass
+
 out = {
     "title": "", "subtitle": "", "answer": "",
     "x_label": "Thief's text ÷ counting forecast (log scale)", "x_short": "Text ÷ forecast",
     "y_label": "Share of the loss gap closed", "y_short": "Gap closed",
     "legend": {}, "notes": {},
-    "arms": arms, "forecast": forecast, "null": null,
+    "arms": arms, "forecast": forecast, "null": null, "bigram": bigram,
     "d200": 200 * 128, "Fmean": sum(Fc) / len(Fc) if Fc else None,
     "status": A.get("status", {}),
 }
 if a.text:
     out.update(json.load(open(a.text)))
 # words first (the figure_alone gate reads the head of data.json), numbers after
-order = ["title", "subtitle", "answer", "legend", "notes", "x_label", "x_short", "y_label", "y_short"]
+order = ["title", "subtitle", "answer", "x_label", "y_label", "legend", "notes", "x_short", "y_short"]
 out = {k: out[k] for k in order} | {k: v for k, v in out.items() if k not in order}
 json.dump(out, open(a.out, "w"), indent=1, ensure_ascii=False)
 print("wrote", a.out, {k: len(v) for k, v in arms.items()}, "forecast pts", len(forecast), "null", len(null))

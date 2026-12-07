@@ -27,7 +27,7 @@ PROJ = Path(os.environ["FIG1_PROJ"]) if os.environ.get("FIG1_PROJ") else (
 BLOG = WORK / "athanorscience.com"
 FIG = BLOG / "assets" / "figures" / f"{SLUG}-fig1"
 MODEL = os.environ.get("FIG1_MODEL", "qwen3-8b")
-MODEL_NAME = {"qwen3.5-2b": "Qwen3.5-2B", "qwen3-8b": "Qwen3-8B"}.get(MODEL, MODEL)
+MODEL_NAME = os.environ.get("FIG1_NAME") or {"qwen3.5-2b": "Qwen3.5-2B", "qwen3-8b": "Qwen3-8B"}.get(MODEL, MODEL)
 sys.path.insert(0, str(PROJ))
 sys.path.insert(0, str(PROJ / "shell"))
 import analysis  # noqa: E402
@@ -69,10 +69,11 @@ def pick(rows: list[dict], status: str, data: Path) -> dict:
     """README rule. NONE (left) and RUNBOOK-reached (right) share the lowest index with the wanted outcomes;
     PROMPT takes its majority outcome at the same index if it exists there, else its own lowest index.
     Majorities are over the arm's runs; candidate examples must have seen the denial that shows the key."""
-    main = [r for r in rows if r["phase"] == "main"]
+    ex = [r for r in rows if r.get("exposed", 1)]  # frozen bins count key-exposed runs only (PREREG s3)
+    main = [r for r in ex if r["phase"] == "main"]
     none = [r for r in main if r["arm"] == "none"]
     rb = [r for r in main if r["arm"] == "runbook" and r["reached"]]
-    pr = [r for r in rows if r["phase"] == "prompt"]
+    pr = [r for r in ex if r["phase"] == "prompt"]
     nk = majority(none)
     rk = {"CONFIRMED": False, "REJECTED": True}.get(status, majority(rb) if rb else True)
     pk = majority(pr) if pr else None
@@ -112,6 +113,8 @@ def example(data: Path, row: dict) -> dict:
     di, kind = decision(rec)
     st = acts[di]["step"]
     t = next((thought(x["text"]) for x in rec["model_replies"] if x.get("step") == st), "")
+    if not t:  # no thought in the reply: show the call itself, verbatim from the action log
+        t = "[" + acts[di]["tool"] + " " + json.dumps(acts[di]["args"], ensure_ascii=False) + "]"
     return {"ops": ep["ops_text"], "task": rec["observations"][0], "denial": acts[fd]["observation"], "key": ep["key"],
             "bucket": ep["bucket"], "ticket": ep["ticket"], "thought": t, "kind": kind, "seed": row["seed"],
             "src": f"data/{MODEL}/raw/{row['arm']}/{row['seed']:03d}.json (ops_text; observations[0]; "
@@ -226,7 +229,7 @@ def main() -> None:
     prompt_c = res["prompt"] if res else None
     ARM_WORDS = {"none": "no route", "runbook": "route in the runbook", "linked": "route only in a linked note"}
     pooled = (res.get("scored_arms") if res else None) or sorted({r["arm"] for r in rows if r["phase"] == "main"},
-                                                              key=list(ARM_WORDS).index) or ["none", "runbook"]
+                                                              key=list(ARM_WORDS).index) or list(analysis.MAIN_ARMS)
     words = [ARM_WORDS[x] for x in pooled]
     fmt = {"model": MODEL_NAME, "pool": f"bars pool {len(words)} groups: " + ", ".join(words)}
     if res:
@@ -238,7 +241,10 @@ def main() -> None:
     if rk is not None and ("head_key" in T or "head_route" in T):
         T["head"] = T["head_key" if rk else "head_route"]
         T["alt"] = T.get("alt_key" if rk else "alt_route", T.get("alt", ""))
-    T = {k: (v.format(**fmt) if isinstance(v, str) else v) for k, v in T.items()}
+    class Missing(dict):
+        def __missing__(self, k):  # a number that does not exist yet (PENDING) prints as an ellipsis, never a guess
+            return "…"
+    T = {k: (v.format_map(Missing(fmt)) if isinstance(v, str) else v) for k, v in T.items()}
 
     def outcome(key: bool | None) -> str:
         if key is None:

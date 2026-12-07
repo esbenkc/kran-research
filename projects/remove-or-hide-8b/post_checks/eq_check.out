@@ -1,0 +1,9 @@
+law k0: s=0.05469 T=20.9
+law k2: s=0.01367 T=78.8
+law k4: s=0.00342 T=296.5
+f = drop_U / drop_W: holds in all cue and coin cells
+k0: F=0.437 band=[0.504,2.017] miss=0.067 past No line=0.017 verdict=NO
+k2: F=0.654 band=[0.503,2.012] miss=-0.151 past No line=-0.201 verdict=YES
+k4: F=0.990 band=[0.504,2.016] miss=-0.487 past No line=-0.537 verdict=YES
+analysis_e1 keys: ['rows', 'by_arm', 'late_checks', 'note']
+# rho0 (forecast) equation: rebuilt independently in skeptics/skeptic/vera_rho0_npz.py (all 13 cells to 5 decimals) and vera_rho0.py (model-level, FD-checked 0.02%).

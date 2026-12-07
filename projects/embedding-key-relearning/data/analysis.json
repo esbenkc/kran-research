@@ -639,12 +639,114 @@
    "arm": "coupling",
    "seed": 1,
    "N": 1048576,
-   "g_end": 0.994498346498563,
+   "g_end": 0.9959676931718215,
+   "passes": 10.0,
    "pass": true,
-   "file": "data/attacks/coupling_s1/table_pc/attack_pc.json"
+   "file": "data/attacks/coupling_s1/table_pc_P10/attack_pc.json"
+  },
+  {
+   "arm": "coupling",
+   "seed": 2,
+   "N": 1048576,
+   "g_end": 0.9965289793737545,
+   "passes": 10.0,
+   "pass": true,
+   "file": "data/attacks/coupling_s2/table_pc/attack_pc.json"
+  },
+  {
+   "arm": "coupling",
+   "seed": 3,
+   "N": 1048576,
+   "g_end": 0.9977140625985826,
+   "passes": 10.0,
+   "pass": true,
+   "file": "data/attacks/coupling_s3/table_pc/attack_pc.json"
   }
  ],
- "convergence": null,
+ "convergence": {
+  "main": "/Users/esben/work/theory-1204-nonlinear-key-lock/kran-research/projects/embedding-key-relearning/data/attacks/coupling_s1/table/attack_main_*.json",
+  "Nstar_1x": 171713.98606505257,
+  "grid_1x": [
+   [
+    16,
+    -0.03324987298948917
+   ],
+   [
+    32,
+    -0.020025333852351224
+   ],
+   [
+    64,
+    -0.02203606918902816
+   ],
+   [
+    128,
+    0.018972969600933753
+   ],
+   [
+    256,
+    0.015971654055817092
+   ],
+   [
+    512,
+    0.06102084241584708
+   ],
+   [
+    1024,
+    0.15651023609526765
+   ],
+   [
+    2048,
+    0.2308747554830644
+   ],
+   [
+    4096,
+    0.3258104875060332
+   ],
+   [
+    8192,
+    0.458099822179298
+   ],
+   [
+    16384,
+    0.5773444619645578
+   ],
+   [
+    32768,
+    0.661428353679162
+   ],
+   [
+    65536,
+    0.7772858868602462
+   ],
+   [
+    131072,
+    0.880370287574786
+   ],
+   [
+    262144,
+    0.9307483496416465
+   ],
+   [
+    524288,
+    0.9689172382389105
+   ]
+  ],
+  "Nstar_2x": 195990.1102396265,
+  "ratio": 1.141375345892775,
+  "converged": true,
+  "points_2x": [
+   [
+    131072,
+    0.8698310793133494
+   ],
+   [
+    262144,
+    0.9218087015161397
+   ]
+  ],
+  "rule": "N*(2x)/N*(1x) in [0.8, 1.25]"
+ },
  "nulls": [],
  "midterm": {
   "midterm_ab_coupling_s1": {
@@ -700,14 +802,14 @@
   "passes": 10.0
  },
  "status": {
-  "status": "UNCONFIRMED",
+  "status": "REJECTED",
   "sides": [
    "below",
    "below",
    "below"
   ],
-  "positive_control_ok": false,
-  "convergence_ok": false,
+  "positive_control_ok": true,
+  "convergence_ok": true,
   "midterm_ok": true,
   "seed_level": {
    "mean_log2_ratio": -1.5956567372874142,

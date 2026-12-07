@@ -48,6 +48,8 @@ check("E2 bands", all(abs(f / 2 - lo) < 0.06 and abs(2 * f - hi) < 0.06 for f, (
       bands=[(f / 2, 2 * f) for f in F], note="frozen bands round to 0.1 (179.66 -> 179.6); on the 8-update check grid the INSIDE sets are identical",
       grid_same=all(set(range(0, 480, 8)) & set(t for t in range(0, 480, 8) if f / 2 <= t <= 2 * f) == set(t for t in range(0, 480, 8) if lo <= t <= hi) for f, (lo, hi) in zip(F, frozen_band)))
 
+check("E2 law-exponent variant at a=2/3", abs(78.6 * 3 ** 0.9556 - 224.6) < 0.1, value=78.6 * 3 ** 0.9556)
+
 # E3
 lg = lambda p: np.log(p / (1 - p))
 check("E3 odds factor", abs(np.exp(0.5) - 1.6487) < 1e-4, factor=np.exp(0.5))

@@ -128,6 +128,9 @@ for arm, seeds in [("keyed", KEYED_SEEDS), ("control", CONTROL_SEEDS)]:
             dr = load(os.path.join(base, "direct200", "attack_direct200.json"))
             if dr:
                 row["g_at_200d"] = dr["cells"][0]["gap_closed"]
+            ps0 = {(x["d"], x["seed"]): x for x in (load(os.path.join(DATA, "posctl_start.json")) or [])}
+            if arm == "keyed" and (d, s) in ps0:
+                row["posctl_g_start"] = ps0[(d, s)]["g_start"]
             pc = load(os.path.join(base, "posctl", "attack_posctl.json"))
             if pc:
                 c = max(pc["cells"], key=lambda c: c["N"])

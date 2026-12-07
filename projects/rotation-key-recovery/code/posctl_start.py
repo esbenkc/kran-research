@@ -1,5 +1,5 @@
 """Held-out g at the positive-control START key (the exact R0 attack.py builds for --init true_noise:0.5,
-restart_seed 0), keyed seed 1 at every width. CPU only. Writes data/posctl_start.json (reported only)."""
+restart_seed 0), every keyed seed at every width. CPU only. Writes data/posctl_start.json (reported only)."""
 import json, os, sys
 import numpy as np
 import torch
@@ -16,8 +16,8 @@ held = val[H:H + 262145]
 ev = torch.from_numpy(np.stack([held[i * 128: i * 128 + 129] for i in range(2048)]))
 M = sys.argv[2]
 out = []
-for d in [64, 128, 256, 512]:
-    md = f"{M}/keyed_d{d}_s1"
+for d, seed in [(d, s) for d in [64, 128, 256, 512] for s in [1, 2, 3]]:
+    md = f"{M}/keyed_d{d}_s{seed}"
     t = json.load(open(f"{md}/train.json"))["args"]
     m = KeyedLM(info["vocab"], d, t["layers"], out_bias=t.get("out_bias", False))
     m.load_state_dict(torch.load(f"{md}/model.pt")); m.eval()
@@ -37,6 +37,6 @@ for d in [64, 128, 256, 512]:
             tot += F.cross_entropy(m(xb[:, :-1], R).flatten(0, 1), xb[:, 1:].flatten(), reduction="sum").item()
         return tot / (2048 * 128)
     LI, LT, L0 = L(torch.eye(d)), L(Rt.float()), L(R0)
-    r = {"d": d, "seed": 1, "L_I": LI, "L_true": LT, "L_start": L0, "g_start": (LI - L0) / (LI - LT)}
+    r = {"d": d, "seed": seed, "L_I": LI, "L_true": LT, "L_start": L0, "g_start": (LI - L0) / (LI - LT)}
     out.append(r); print(json.dumps(r), flush=True)
 json.dump(out, open(f"{P}/data/posctl_start.json", "w"), indent=1)

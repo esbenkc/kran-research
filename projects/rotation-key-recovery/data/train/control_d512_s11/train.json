@@ -1,0 +1,58 @@
+{
+ "args": {
+  "data": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/data",
+  "d": 512,
+  "layers": 4,
+  "seed": 11,
+  "unkeyed": true,
+  "learnedE": false,
+  "tokens": 6553600.0,
+  "batch": 64,
+  "ctx": 128,
+  "lr": 0.003,
+  "out": "/Users/esben/work/theory-1203-rotation-key/swarm-theory-1203-rotation-key/models/control_d512_s11",
+  "untied": false,
+  "out_bias": true,
+  "max_steps": 0
+ },
+ "steps": 800,
+ "tokens": 6553600,
+ "params_trained": 12614656,
+ "det_R": 1.0,
+ "sec": 404.7404341697693,
+ "mps_driver_gb": 3.53468416,
+ "log": [
+  {
+   "step": 0,
+   "train": 8.750832557678223,
+   "lr": 3.7500000000000003e-05,
+   "sec": 0.5051829814910889,
+   "val": 8.005641371011734
+  },
+  {
+   "step": 200,
+   "train": 3.9530227184295654,
+   "lr": 0.0028191342951089924,
+   "sec": 98.72295379638672
+  },
+  {
+   "step": 400,
+   "train": 3.3334851264953613,
+   "lr": 0.0018844250398503562,
+   "sec": 204.3539581298828
+  },
+  {
+   "step": 600,
+   "train": 2.9225873947143555,
+   "lr": 0.0007822367269231718,
+   "sec": 304.4081630706787
+  },
+  {
+   "step": 799,
+   "train": 2.8487954139709473,
+   "lr": 0.00030001285102700847,
+   "sec": 401.9319658279419,
+   "val": 2.850243955850601
+  }
+ ]
+}

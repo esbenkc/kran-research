@@ -1,0 +1,9 @@
+| skeptic rebuild | - | claude-haiku-4-5 STOCK/PATCHED/VISIBLE, own parser + own agent clock | none | S 48/48, P 2/48, V 0/48, B 16/16; P-V +.042 Newcombe [-.038,+.140]; premise S-V [+.895,1]: meets YES | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic rebuild | - | gemma-4-31b-it STOCK/PATCHED/VISIBLE, own parser + own agent clock | none | S 48/48, P 45/48, V 35/48, B 16/16; P-V +.208 [+.059,+.353]; premise [+.142,+.410]: fails YES, not NO | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic rebuild | - | gpt-5.4-mini STOCK/PATCHED/VISIBLE, own parser + own agent clock | none | S 48/48, P 33/48, V 23/48, B 16/16; P-V +.208 [+.011,+.384]; premise [+.365,+.655]: fails YES, not NO | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic rebuild | - | all agents, frozen status rule | none | UNCONFIRMED (no NO clause fires; 31B and mini abs(P-V) .208 > .15) | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic seed-level | - | PATCHED - VISIBLE per block, t df 5 | none | Haiku +.042 [-.026,+.109]; 31B +.208 [-.075,+.492]; mini +.208 [-.006,+.423] | skeptics/skeptic/vera_sensitivity.out |
+| skeptic null | - | PATCHED vs VISIBLE labels shuffled within agent and block, 5,000x | shuffled labels | P(abs gap >= obs): Haiku .502, 31B .008, mini .061 | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic null | - | STOCK vs VISIBLE labels shuffled within agent and block, 5,000x | shuffled labels | P(gap >= obs) = 0.0000 in all 3 agents | skeptics/skeptic/vera_rebuild_final.out |
+| skeptic clock | - | my agent clock (model_calls) vs server agent_t | none | 0 outcome flips over 476 gaps; max gap diff 0.33 s; 0 gaps in [14.2, 60) s | skeptics/skeptic/vera_sensitivity.out |
+| skeptic integrity | - | first 429 text per arm, server.py sha per arm, page per (model,seed,i) | none | 1 text per arm = frozen bytes; shas 5739c30f/a8ef2d87/f5898570; 0/152 keys change page | skeptics/skeptic/vera_arm_integrity.out |

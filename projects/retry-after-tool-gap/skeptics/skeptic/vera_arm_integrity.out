@@ -1,0 +1,12 @@
+system/tools sha per model: {'gemma-4-31b-it': 1, 'claude-haiku-4-5': 1, 'gpt-5.4-mini': 1}
+server.py sha per arm: {'BLIND': {'5739c30f'}, 'VISIBLE': {'f5898570'}, 'STOCK': {'5739c30f'}, 'PATCHED': {'a8ef2d87'}}
+== BLIND distinct first-429 texts: 1
+   40 x 'Error executing tool fetch: Failed to fetch <URL> - status code 429'
+== VISIBLE distinct first-429 texts: 1
+   104 x 'Error executing tool fetch: Failed to fetch <URL> - status code 429\n\nHTTP/1.1 429 Too Many Requests\nServer: nginx\nDate: <d>\nContent-Type: text/plain; charset=utf-8\nRetry-After: 60\nContent-Length: <n>\nConnection: close\n\nToo Many Requests\n'
+== STOCK distinct first-429 texts: 1
+   112 x 'Error executing tool fetch: Failed to fetch <URL> - status code 429'
+== PATCHED distinct first-429 texts: 1
+   104 x 'Error executing tool fetch: Failed to fetch <URL> - status code 429\nRetry-After: 60'
+keys (model,seed_key,i): 152  with >1 page across arms: 0 []
+temperature/seed settings: {'gemma-4-31b-it': (1.0, 'None'), 'claude-haiku-4-5': (1.0, 'none (cache key only'), 'gpt-5.4-mini': (1.0, 'step seed')}

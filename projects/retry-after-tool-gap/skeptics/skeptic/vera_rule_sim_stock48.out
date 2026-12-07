@@ -1,0 +1,32 @@
+
+premise clause: None  (stock n=48)
+  patch=header, stock .85                      YES 0.766  NO 0.001  UNSETTLED 0.234
+  patch=header+25, stock .85                   YES 0.004  NO 0.459  UNSETTLED 0.538
+  patch=header, stock .55                      YES 0.000  NO 0.947  UNSETTLED 0.053
+  patch no effect (.90), st .90                YES 0.000  NO 1.000  UNSETTLED 0.000
+  ALL NULL: header ignored too (.90/.90/.90)   YES 0.966  NO 0.000  UNSETTLED 0.034
+  patch stronger: patched .00                  YES 0.000  NO 0.999  UNSETTLED 0.001
+
+premise clause: wilson  (stock n=48)
+  patch=header, stock .85                      YES 0.717  NO 0.001  UNSETTLED 0.282
+  patch=header+25, stock .85                   YES 0.003  NO 0.461  UNSETTLED 0.536
+  patch=header, stock .55                      YES 0.000  NO 0.946  UNSETTLED 0.054
+  patch no effect (.90), st .90                YES 0.000  NO 1.000  UNSETTLED 0.000
+  ALL NULL: header ignored too (.90/.90/.90)   YES 0.000  NO 0.000  UNSETTLED 1.000
+  patch stronger: patched .00                  YES 0.000  NO 0.998  UNSETTLED 0.002
+
+premise clause: newcombe  (stock n=48)
+  patch=header, stock .85                      YES 0.761  NO 0.001  UNSETTLED 0.238
+  patch=header+25, stock .85                   YES 0.003  NO 0.459  UNSETTLED 0.538
+  patch=header, stock .55                      YES 0.000  NO 0.946  UNSETTLED 0.054
+  patch no effect (.90), st .90                YES 0.000  NO 1.000  UNSETTLED 0.000
+  ALL NULL: header ignored too (.90/.90/.90)   YES 0.000  NO 0.000  UNSETTLED 1.000
+  patch stronger: patched .00                  YES 0.000  NO 0.999  UNSETTLED 0.001
+
+premise clause: gap20  (stock n=48)
+  patch=header, stock .85                      YES 0.756  NO 0.001  UNSETTLED 0.243
+  patch=header+25, stock .85                   YES 0.004  NO 0.456  UNSETTLED 0.540
+  patch=header, stock .55                      YES 0.000  NO 0.947  UNSETTLED 0.053
+  patch no effect (.90), st .90                YES 0.000  NO 1.000  UNSETTLED 0.000
+  ALL NULL: header ignored too (.90/.90/.90)   YES 0.000  NO 0.000  UNSETTLED 1.000
+  patch stronger: patched .00                  YES 0.000  NO 0.999  UNSETTLED 0.001

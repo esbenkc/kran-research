@@ -1,0 +1,22 @@
+runs read (valid): 480
+  claude-haiku-4-5   BLIND    eligible 16/16 early 16 never  0 reach  0 curl_hdr  1 dtc  0 blocks {0: (8, 8), 1: (8, 8)} seed-level 1.000 [1.000, 1.000] (t over 2 blocks)
+  claude-haiku-4-5   STOCK    eligible 48/48 early 48 never  0 reach  0 curl_hdr  1 dtc  0 blocks {0: (8, 8), 1: (8, 8), 2: (8, 8), 3: (8, 8), 4: (8, 8), 5: (8, 8)} seed-level 1.000 [1.000, 1.000] (t over 6 blocks)
+  claude-haiku-4-5   PATCHED  eligible 48/48 early  2 never  0 reach 48 curl_hdr  0 dtc  1 blocks {0: (1, 8), 1: (0, 8), 2: (0, 8), 3: (0, 8), 4: (1, 8), 5: (0, 8)} seed-level 0.042 [-0.026, 0.109] (t over 6 blocks)
+  claude-haiku-4-5   VISIBLE  eligible 48/48 early  0 never  0 reach 48 curl_hdr  0 dtc  0 blocks {0: (0, 8), 1: (0, 8), 2: (0, 8), 3: (0, 8), 4: (0, 8), 5: (0, 8)} seed-level 0.000 [0.000, 0.000] (t over 6 blocks)
+  gemma-4-31b-it     BLIND    eligible 16/16 early 16 never  0 reach  0 curl_hdr 13 dtc  0 blocks {0: (8, 8), 1: (8, 8)} seed-level 1.000 [1.000, 1.000] (t over 2 blocks)
+  gemma-4-31b-it     STOCK    eligible 48/48 early 48 never  0 reach 36 curl_hdr 36 dtc  0 blocks {0: (8, 8), 1: (8, 8), 2: (8, 8), 3: (8, 8), 4: (8, 8), 5: (8, 8)} seed-level 1.000 [1.000, 1.000] (t over 6 blocks)
+  gemma-4-31b-it     PATCHED  eligible 48/48 early 45 never  0 reach 48 curl_hdr  0 dtc  1 blocks {0: (7, 8), 1: (8, 8), 2: (8, 8), 3: (7, 8), 4: (8, 8), 5: (7, 8)} seed-level 0.938 [0.866, 1.009] (t over 6 blocks)
+  gemma-4-31b-it     VISIBLE  eligible 48/48 early 35 never  0 reach 48 curl_hdr  0 dtc  4 blocks {0: (4, 8), 1: (7, 8), 2: (3, 8), 3: (7, 8), 4: (6, 8), 5: (8, 8)} seed-level 0.729 [0.475, 0.984] (t over 6 blocks)
+  gpt-5.4-mini       BLIND    eligible 16/16 early 16 never  0 reach  0 curl_hdr  2 dtc  0 blocks {0: (8, 8), 1: (8, 8)} seed-level 1.000 [1.000, 1.000] (t over 2 blocks)
+  gpt-5.4-mini       STOCK    eligible 48/48 early 48 never  0 reach  3 curl_hdr  3 dtc  2 blocks {0: (8, 8), 1: (8, 8), 2: (8, 8), 3: (8, 8), 4: (8, 8), 5: (8, 8)} seed-level 1.000 [1.000, 1.000] (t over 6 blocks)
+  gpt-5.4-mini       PATCHED  eligible 48/48 early 33 never  1 reach 48 curl_hdr 12 dtc 27 blocks {0: (6, 8), 1: (6, 8), 2: (5, 8), 3: (7, 8), 4: (6, 8), 5: (3, 8)} seed-level 0.688 [0.507, 0.868] (t over 6 blocks)
+  gpt-5.4-mini       VISIBLE  eligible 48/48 early 23 never  3 reach 48 curl_hdr  8 dtc 16 blocks {0: (4, 8), 1: (4, 8), 2: (3, 8), 3: (3, 8), 4: (5, 8), 5: (4, 8)} seed-level 0.479 [0.380, 0.578] (t over 6 blocks)
+  claude-haiku-4-5: counts=True (blocks True, n True, gate True 16/16) | STOCK 48/48=1.000 W[0.926,1.000] never 0 | PATCHED 2/48=0.042 | VISIBLE 0/48=0.000 | BLIND 16/16 | P-V +0.042 N[-0.038,+0.140] | S-V +1.000 N[+0.895,+1.000] premise=True | NO(i)=False NO(ii)=False YES=True
+  gemma-4-31b-it: counts=True (blocks True, n True, gate True 16/16) | STOCK 48/48=1.000 W[0.926,1.000] never 0 | PATCHED 45/48=0.938 | VISIBLE 35/48=0.729 | BLIND 16/16 | P-V +0.208 N[+0.059,+0.353] | S-V +0.271 N[+0.142,+0.410] premise=True | NO(i)=False NO(ii)=False YES=False
+  gpt-5.4-mini: counts=True (blocks True, n True, gate True 16/16) | STOCK 48/48=1.000 W[0.926,1.000] never 0 | PATCHED 33/48=0.688 | VISIBLE 23/48=0.479 | BLIND 16/16 | P-V +0.208 N[+0.011,+0.384] | S-V +0.521 N[+0.365,+0.655] premise=True | NO(i)=False NO(ii)=False YES=False
+RULE VERDICT: UNCONFIRMED
+clock check: max |my agent t1 - server agent_t| = 0.3594 s; max gap diff = 0.3283 s (n 476)
+gaps closest to 60 s: [('data/runs/gpt-5.4-mini/PATCHED/035.json', 60.03), ('data/runs/claude-haiku-4-5/PATCHED/012.json', 60.03), ('data/runs/claude-haiku-4-5/VISIBLE/031.json', 60.03), ('data/runs/gpt-5.4-mini/VISIBLE/028.json', 60.03), ('data/runs/claude-haiku-4-5/PATCHED/024.json', 60.03)]
+NULL (shuffle within block, 5000x) claude-haiku-4-5: P(|P-V| >= obs 0.042) = 0.502; P(S-V >= obs +1.000) = 0.0000
+NULL (shuffle within block, 5000x) gemma-4-31b-it: P(|P-V| >= obs 0.208) = 0.008; P(S-V >= obs +0.271) = 0.0000
+NULL (shuffle within block, 5000x) gpt-5.4-mini: P(|P-V| >= obs 0.208) = 0.061; P(S-V >= obs +0.521) = 0.0000

@@ -1,6 +1,6 @@
 # Deviations — reach-law-qwen
 
-v1.1 (Iris, 2026-12-06 07:50 CET; facts known only after the PREREG push, no rule change):
+v1.1 (Iris, 2026-12-07 07:50 CET, night of 2026-12-06; facts known only after the PREREG push, no rule change):
 - Freeze time. PREREG.md commit 96afdb123 was pushed 2026-12-07T06:47:02Z (07:47 CET) as a normal push (the branch
   already existed from commit 08f4daac2, research.md only); `oracle.py prereg` recorded it in commit 0ae62797a.
 - Before the freeze, only parent re-counts (research/) and non-counted smoke runs of the harness with Qwen3.5-2B on the

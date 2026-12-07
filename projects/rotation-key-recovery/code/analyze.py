@@ -117,6 +117,17 @@ for arm, seeds in [("keyed", KEYED_SEEDS), ("control", CONTROL_SEEDS)]:
             if f:
                 row["N_count"] = f["N_count"]
                 row["delta_forecast"] = f["delta"]
+            # direct reads at exactly N = 200d (reported only; no status weight)
+            cv = load(os.path.join(base, "conv", "attack_conv.json"))
+            if cv:
+                cs = [c for c in cv["cells"] if c["N"] == 200 * d]
+                if cs:
+                    Smin = min(c["S"] for c in cs)
+                    row["g_at_200d"] = next(c["gap_closed"] for c in cs if c["S"] == Smin)
+                    row["g_at_200d_2S"] = next((c["gap_closed"] for c in cs if c["S"] != Smin), None)
+            dr = load(os.path.join(base, "direct200", "attack_direct200.json"))
+            if dr:
+                row["g_at_200d"] = dr["cells"][0]["gap_closed"]
             pc = load(os.path.join(base, "posctl", "attack_posctl.json"))
             if pc:
                 c = max(pc["cells"], key=lambda c: c["N"])

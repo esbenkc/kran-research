@@ -29,6 +29,11 @@ for r in A["runs"]:
         if "posctl_g_top" in r:
             rows.append(f"| positive control | {r['seed']} | d={r['d']} | true key + 0.5 rad noise | "
                         f"g(top) = {r['posctl_g_top']:.3f} ({'pass' if r['posctl_pass'] else 'FAIL'}) | {base}/posctl/attack_posctl.json |")
+        if "g_at_200d" in r:
+            src = "conv/attack_conv.json" if r["seed"] == 1 else "direct200/attack_direct200.json"
+            two = f"; at 2S: {r['g_at_200d_2S']:.3f}" if r.get("g_at_200d_2S") is not None else ""
+            rows.append(f"| direct read at 200d (reported) | {r['seed']} | d={r['d']} | none | g at N = {200 * r['d']:,} "
+                        f"tokens = {r['g_at_200d']:.3f}{two} | {base}/{src} |")
         if "N_count" in r:
             ratio = "inf (censored)" if r["censored"] else f"{r['N_star'] / r['N_count']:.2f}"
             rows.append(f"| counting law | {r['seed']} | d={r['d']} | none | N_count = {fmt(r['N_count'])}; "

@@ -1,23 +1,53 @@
 # Proof matrix — rotation-key-recovery
 
-Status by the frozen rule: **UNCONFIRMED**; prediction outcome: **unsettled**.
+Status by the frozen rule: **REJECTED**; prediction outcome: **failed**.
 
+seed-level: slope of log N* on log d = 0.77 [0.75, 0.79] (percentile bootstrap over keyed seeds within width, 2000 draws; t-interval [0.71, 0.84]; n = 12 seeds)
 
 Every cell is rebuilt by code/analyze.py from the artifact named in its row.
 
 | claim | seed | variant | control | result | artifact |
 |---|---|---|---|---|---|
-| headline | 1 | d=64 | none | not run | - |
-| headline | 2 | d=64 | none | not run | - |
-| headline | 3 | d=64 | none | not run | - |
-| headline | 1 | d=128 | none | not run | - |
-| headline | 2 | d=128 | none | not run | - |
-| headline | 3 | d=128 | none | not run | - |
-| headline | 1 | d=256 | none | not run | - |
-| headline | 2 | d=256 | none | not run | - |
-| headline | 3 | d=256 | none | not run | - |
+| headline | 1 | d=64 | none | N* = 14,738 tokens vs 200d = 12,800; g(top) = 0.998; Delta = 2.953 nats | data/attacks/keyed_d64_s1/main/attack_main.json |
+| positive control | 1 | d=64 | true key + 0.5 rad noise | g(top) = 0.997 (pass) | data/attacks/keyed_d64_s1/posctl/attack_posctl.json |
+| direct read at 200d (reported) | 1 | d=64 | none | g at N = 12,800 tokens = 0.929; at 2S: 0.946 | data/attacks/keyed_d64_s1/conv/attack_conv.json |
+| counting law | 1 | d=64 | none | N_count = 3,413; N*/N_count = 4.32 | data/forecasts_d64.json |
+| zero-token | 1 | d=64 | none | OV-polar g = 0.078 | data/zero_token/keyed_d64_s1.json |
+| headline | 2 | d=64 | none | N* = 14,971 tokens vs 200d = 12,800; g(top) = 0.993; Delta = 2.777 nats | data/attacks/keyed_d64_s2/main/attack_main.json |
+| positive control | 2 | d=64 | true key + 0.5 rad noise | g(top) = 0.997 (pass) | data/attacks/keyed_d64_s2/posctl/attack_posctl.json |
+| direct read at 200d (reported) | 2 | d=64 | none | g at N = 12,800 tokens = 0.941 | data/attacks/keyed_d64_s2/direct200/attack_direct200.json |
+| counting law | 2 | d=64 | none | N_count = 3,630; N*/N_count = 4.12 | data/forecasts_d64.json |
+| zero-token | 2 | d=64 | none | OV-polar g = 0.018 | data/zero_token/keyed_d64_s2.json |
+| headline | 3 | d=64 | none | N* = 14,469 tokens vs 200d = 12,800; g(top) = 0.997; Delta = 2.869 nats | data/attacks/keyed_d64_s3/main/attack_main.json |
+| positive control | 3 | d=64 | true key + 0.5 rad noise | g(top) = 0.998 (pass) | data/attacks/keyed_d64_s3/posctl/attack_posctl.json |
+| direct read at 200d (reported) | 3 | d=64 | none | g at N = 12,800 tokens = 0.946 | data/attacks/keyed_d64_s3/direct200/attack_direct200.json |
+| counting law | 3 | d=64 | none | N_count = 3,513; N*/N_count = 4.12 | data/forecasts_d64.json |
+| zero-token | 3 | d=64 | none | OV-polar g = 0.050 | data/zero_token/keyed_d64_s3.json |
+| headline | 1 | d=128 | none | N* = 21,042 tokens vs 200d = 25,600; g(top) = 0.979; Delta = 3.914 nats | data/attacks/keyed_d128_s1/main/attack_main.json |
+| positive control | 1 | d=128 | true key + 0.5 rad noise | g(top) = 0.988 (pass) | data/attacks/keyed_d128_s1/posctl/attack_posctl.json |
+| direct read at 200d (reported) | 1 | d=128 | none | g at N = 25,600 tokens = 0.927; at 2S: 0.939 | data/attacks/keyed_d128_s1/conv/attack_conv.json |
+| counting law | 1 | d=128 | none | N_count = 10,382; N*/N_count = 2.03 | data/forecasts_d128.json |
+| zero-token | 1 | d=128 | none | OV-polar g = 0.001 | data/zero_token/keyed_d128_s1.json |
+| headline | 2 | d=128 | none | N* = 21,629 tokens vs 200d = 25,600; g(top) = 0.979; Delta = 3.927 nats | data/attacks/keyed_d128_s2/main/attack_main.json |
+| positive control | 2 | d=128 | true key + 0.5 rad noise | g(top) = 0.988 (pass) | data/attacks/keyed_d128_s2/posctl/attack_posctl.json |
+| counting law | 2 | d=128 | none | N_count = 10,349; N*/N_count = 2.09 | data/forecasts_d128.json |
+| zero-token | 2 | d=128 | none | OV-polar g = -0.002 | data/zero_token/keyed_d128_s2.json |
+| headline | 3 | d=128 | none | N* = 21,978 tokens vs 200d = 25,600; g(top) = 0.977; Delta = 3.951 nats | data/attacks/keyed_d128_s3/main/attack_main.json |
+| positive control | 3 | d=128 | true key + 0.5 rad noise | g(top) = 0.987 (pass) | data/attacks/keyed_d128_s3/posctl/attack_posctl.json |
+| counting law | 3 | d=128 | none | N_count = 10,285; N*/N_count = 2.14 | data/forecasts_d128.json |
+| zero-token | 3 | d=128 | none | OV-polar g = -0.010 | data/zero_token/keyed_d128_s3.json |
+| headline | 1 | d=256 | none | N* = 38,079 tokens vs 200d = 51,200; g(top) = 0.955; Delta = 4.885 nats | data/attacks/keyed_d256_s1/main/attack_main.json |
+| counting law | 1 | d=256 | none | N_count = 33,406; N*/N_count = 1.14 | data/forecasts_d256.json |
+| zero-token | 1 | d=256 | none | OV-polar g = -0.019 | data/zero_token/keyed_d256_s1.json |
+| headline | 2 | d=256 | none | N* = 36,589 tokens vs 200d = 51,200; g(top) = 0.956; Delta = 4.817 nats | data/attacks/keyed_d256_s2/main/attack_main.json |
+| counting law | 2 | d=256 | none | N_count = 33,882; N*/N_count = 1.08 | data/forecasts_d256.json |
+| zero-token | 2 | d=256 | none | OV-polar g = -0.004 | data/zero_token/keyed_d256_s2.json |
+| headline | 3 | d=256 | none | N* = 40,031 tokens vs 200d = 51,200; g(top) = 0.954; Delta = 4.674 nats | data/attacks/keyed_d256_s3/main/attack_main.json |
+| counting law | 3 | d=256 | none | N_count = 34,920; N*/N_count = 1.15 | data/forecasts_d256.json |
+| zero-token | 3 | d=256 | none | OV-polar g = -0.016 | data/zero_token/keyed_d256_s3.json |
 | headline | 1 | d=512 | none | N* = 72,188 tokens vs 200d = 102,400; g(top) = 0.936; Delta = 4.743 nats | data/attacks/keyed_d512_s1/main/attack_main.json |
 | positive control | 1 | d=512 | true key + 0.5 rad noise | g(top) = 0.964 (pass) | data/attacks/keyed_d512_s1/posctl/attack_posctl.json |
+| direct read at 200d (reported) | 1 | d=512 | none | g at N = 102,400 tokens = 0.920; at 2S: 0.950 | data/attacks/keyed_d512_s1/conv/attack_conv.json |
 | counting law | 1 | d=512 | none | N_count = 137,891; N*/N_count = 0.52 | data/forecasts_d512.json |
 | zero-token | 1 | d=512 | none | OV-polar g = 0.005 | data/zero_token/keyed_d512_s1.json |
 | headline | 2 | d=512 | none | N* = 74,876 tokens vs 200d = 102,400; g(top) = 0.937; Delta = 4.721 nats | data/attacks/keyed_d512_s2/main/attack_main.json |
@@ -36,5 +66,7 @@ Every cell is rebuilt by code/analyze.py from the artifact named in its row.
 | control-N* | 11 | d=256 | unkeyed + Haar Q | not run | - |
 | control-N* | 10 | d=512 | unkeyed + Haar Q | not run | - |
 | control-N* | 11 | d=512 | unkeyed + Haar Q | not run | - |
+| convergence | 1 | d=64 | S vs 2S | change of g from S to 2S: N=12800: 0.017, N=1048576: 0.002 -> converged | data/attacks/keyed_d64_s1/conv/attack_conv.json |
+| convergence | 1 | d=128 | S vs 2S | change of g from S to 2S: N=25600: 0.012, N=1048576: 0.017 -> converged | data/attacks/keyed_d128_s1/conv/attack_conv.json |
 | convergence | 1 | d=512 | S vs 2S | change of g from S to 2S: N=102400: 0.030, N=1048576: 0.031 -> converged | data/attacks/keyed_d512_s1/conv/attack_conv.json |
 | midterm | 1 | d=128 | unkeyed s10 loss | keyed L = 3.432 vs unkeyed 3.404 (+0.8%); g(1e6) = 0.978 -> PASS | data/attacks/keyed_d128_s1/midterm/attack_midterm.json |

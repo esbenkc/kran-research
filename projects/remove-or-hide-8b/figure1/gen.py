@@ -36,7 +36,7 @@ def full_curve(name):
 
 
 def pct(x):
-    return f"{100 * x:.0f}%"
+    return "&lt;1%" if 0 <= x < 0.005 else f"{100 * x:.0f}%"
 
 
 SM = 16  # lines after the 10% window: mean of the checks within +-16 updates (raw up to the window end)

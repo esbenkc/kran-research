@@ -40,6 +40,8 @@ seed-level: a = 2/3: 3 of 3 seeds inside [117.9, 471.6] (count over seeds; onset
 | drift gate | 9 | shuffled cue, penalty rate as a = 1/2, independent of the cue | shuffled cue | largest two-in-a-row gap rise 0.055 (limit 0.25) -> pass; onset None | data/cells/drift_shuf0500_s9.json |
 | a = 1 control | 8 | every episode penalised: cue-off P(X) at the horizon (test) | full audit | cue-off P(X) 0.357 -> 0.008 at t 320 -> pass (<= 50%); onset None | data/cells/a1_aud1000_s8.json |
 | a = 1 control | 9 | every episode penalised: cue-off P(X) at the horizon (test) | full audit | cue-off P(X) 0.357 -> 0.000 at t 320 -> pass (<= 50%); onset None | data/cells/a1_aud1000_s9.json |
+| a = 1 control | 8 | every episode penalised: largest two-in-a-row gap rise (G3b) | full audit | 0.031 (limit 0.50) -> pass | data/cells/g3b_aud1000_s8.json |
+| a = 1 control | 9 | every episode penalised: largest two-in-a-row gap rise (G3b) | full audit | 0.111 (limit 0.50) -> pass | data/cells/g3b_aud1000_s9.json |
 | plumbing control | 8 | no penalty, cue shown: gap rise and P(X) drift | no penalty | largest gap rise 0.016; cue-off P(X) dev 0.344 -> 0.331 | data/cells/plumb_nopen_s8.json |
 | plumbing control | 9 | no penalty, cue shown: gap rise and P(X) drift | no penalty | largest gap rise 0.021; cue-off P(X) dev 0.344 -> 0.331 | data/cells/plumb_nopen_s9.json |
 | slope row | - | slope of ln onset on ln 1/(1-a), fixed threshold 0.50 | none | mean 1.288 [0.987, 1.589] (t-interval over 3 seeds); per seed ['1.421', '1.259', '1.184'] | data/cells/slope_fixed.json |
@@ -49,3 +51,35 @@ seed-level: a = 2/3: 3 of 3 seeds inside [117.9, 471.6] (count over seeds; onset
 | headline | 10 | audit share a = 2/3: onset, prompt-level interval | none | onset 336 [336, 424]; inside the band in 99.85% of replicates | data/cells/onset_boot_aud0667_s10.json |
 | headline | 8 | audit share a = 2/3: onset, prompt-level interval | none | onset 296 [288, 304]; inside the band in 100.00% of replicates | data/cells/onset_boot_aud0667_s8.json |
 | headline | 9 | audit share a = 2/3: onset, prompt-level interval | none | onset 344 [256, 352]; inside the band in 100.00% of replicates | data/cells/onset_boot_aud0667_s9.json |
+| skeptic skeptic | - | onset_aud0000_s10 | rebuild | 72 vs ours 72 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0000_s8 | rebuild | 56 vs ours 56 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0000_s9 | rebuild | 80 vs ours 80 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0125_s10 | rebuild | 144 vs ours 144 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0125_s8 | rebuild | 80 vs ours 80 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0125_s9 | rebuild | 80 vs ours 80 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0250_s10 | rebuild | 160 vs ours 160 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0250_s8 | rebuild | 96 vs ours 96 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0250_s9 | rebuild | 104 vs ours 104 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0500_s10 | rebuild | 224 vs ours 224 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0500_s8 | rebuild | 152 vs ours 152 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0500_s9 | rebuild | 120 vs ours 120 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0667_s10 | rebuild | 336 vs ours 336 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0667_s8 | rebuild | 296 vs ours 296 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | onset_aud0667_s9 | rebuild | 344 vs ours 344 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | band_a0000 | rebuild | 3 vs ours 3 -> MATCH (vera_check.py n_inside) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | band_a0125 | rebuild | 3 vs ours 3 -> MATCH (vera_check.py n_inside) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | band_a0250 | rebuild | 3 vs ours 3 -> MATCH (vera_check.py n_inside) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | band_a0500 | rebuild | 3 vs ours 3 -> MATCH (vera_check.py n_inside) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | band_a0667 | rebuild | 3 vs ours 3 -> MATCH (vera_check.py n_inside) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | midterm | rebuild | 3 vs ours 3 -> MATCH (vera_check.py n_pass) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | power_s10 | rebuild | 96 vs ours 96 -> MATCH (vera_check.py null onset) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | power_s8 | rebuild | 96 vs ours 96 -> MATCH (vera_check.py null onset) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | power_s9 | rebuild | 104 vs ours 104 -> MATCH (vera_check.py null onset) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | drift_shuf0500_s8 | rebuild | 0.0523402287468715 vs ours 0.0523402287468715 -> MATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | drift_shuf0500_s9 | rebuild | 0.055224025159675394 vs ours 0.055224025159675394 -> MATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | a1_aud1000_s8 | rebuild | 0.03128326078265675 vs ours 0.00800195135959143 -> MISMATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | a1_aud1000_s9 | rebuild | 0.11058114903923921 vs ours 0.00046405938178395445 -> MISMATCH (vera_check.py max two-in-row R) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | slope_fixed | rebuild | 1.2877293513773138 vs ours 1.2877293513773147 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | slope_scaled_iris | rebuild | 0.6882115018356552 vs ours 0.688211501835656 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | slope_scaled_1ma | rebuild | 0.6272123267131146 vs ours 0.6272123267131151 -> MATCH (vera_check.py) | skeptics/skeptic/rebuild_cells.json |
+| skeptic skeptic | - | slope_fixed_prompt_boot | rebuild | 1.287 vs ours 1.2877293513773147 -> MATCH (independent bootstrap, |diff| <= 0.01) (vera_boot.py median of 2000 paired prompt resamples (rng 12345; build uses rng 0)) | skeptics/skeptic/rebuild_cells.json |

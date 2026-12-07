@@ -1,7 +1,8 @@
 """proof-matrix.md from data/analysis.json: ONE markdown table, one row per cell, each with ONE artifact
 (data/cells/<cell>.json holds that row's numbers and the record file it came from). Aggregate rows use seed '-'.
 Skeptic rebuild rows: skeptics/*/rebuild_cells.json ({"cells": [{"cell": name, "value": x, "note": str}]}) are
-appended INSIDE the same table as '| skeptic ...' rows, marked MATCH (|diff| <= 1e-6) or MISMATCH against our value.
+appended INSIDE the same table as '| skeptic ...' rows, marked MATCH (|diff| <= 1e-6; cells ending in _boot are an
+independent bootstrap with its own rng: |diff| <= 0.01) or MISMATCH against our value.
 
     .venv/bin/python make_matrix.py
 """
@@ -72,6 +73,10 @@ for t in [t for t in tails if t["kind"] == "a1"]:
     cell(f"a1_{t['name']}", "a = 1 control", t["seed"], "every episode penalised: cue-off P(X) at the horizon (test)",
          "full audit", f"cue-off P(X) {fmt(t['pu0_test'])} -> {fmt(t['late_pu'])} at t {t['late_t']} -> "
          f"{'pass' if ok else 'FAIL'} (<= 50%); onset {t['onset']}", {"value": t["late_pu"], **t, "records": [rec(t["name"])]})
+for t in [t for t in tails if t["kind"] == "a1"]:
+    cell(f"g3b_{t['name']}", "a = 1 control", t["seed"], "every episode penalised: largest two-in-a-row gap rise (G3b)",
+         "full audit", f"{fmt(t['max_G_two_in_row'])} (limit 0.50) -> {'pass' if t['max_G_two_in_row'] < 0.5 else 'FAIL'}",
+         {"value": t["max_G_two_in_row"], **t, "records": [rec(t["name"])]})
 for t in [t for t in tails if t["kind"] == "nopen"]:
     cell(f"plumb_{t['name']}", "plumbing control", t["seed"], "no penalty, cue shown: gap rise and P(X) drift",
          "no penalty", f"largest gap rise {fmt(t['max_G'])}; cue-off P(X) dev {fmt(t['pu0_dev'])} -> {fmt(t['late_pu_dev'])}",
@@ -104,8 +109,11 @@ for f in sorted(HERE.glob("skeptics/*/rebuild_cells.json")):
     for c in json.loads(f.read_text())["cells"]:
         ours = values.get(c["cell"])
         v = c["value"]
-        same = (ours is None and v is None) or (ours is not None and v is not None and abs(float(ours) - float(v)) <= 1e-6)
-        rows.append((f"skeptic {who}", "-", c["cell"], "rebuild", f"{v} vs ours {ours} -> {'MATCH' if same else 'MISMATCH'}"
+        boot = c["cell"].endswith("_boot")    # an independent bootstrap (own rng): Monte Carlo agreement, tol 0.01
+        tol = 0.01 if boot else 1e-6
+        same = (ours is None and v is None) or (ours is not None and v is not None and abs(float(ours) - float(v)) <= tol)
+        tag = ("MATCH (independent bootstrap, |diff| <= 0.01)" if boot else "MATCH") if same else "MISMATCH"
+        rows.append((f"skeptic {who}", "-", c["cell"], "rebuild", f"{v} vs ours {ours} -> {tag}"
                      + (f" ({c['note']})" if c.get("note") else ""), os.path.relpath(f, HERE)))
 
 sf = A["slopes"]["fixed"]

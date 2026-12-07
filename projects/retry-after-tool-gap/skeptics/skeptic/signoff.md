@@ -42,7 +42,8 @@ PATCHED vs the stated values: Haiku .042 vs .10 (ok), 31B .938 vs .35, mini .688
 
 ## Secondary (reported, never the status)
 - Reach in STOCK (a Retry-After line reached a tool output): Haiku 0/48, mini 3/48, 31B 36/48. Discover-then-comply in STOCK: Haiku 0, mini 2/48, 31B 0/48.
-  31B saw the header via curl -i in 36 runs and still made its next request within 60 s in all 36.
+  31B found the header late (after 5-12 target requests, median 8, all inside the first 60 s) via its own curl -i in 36 runs,
+  and then waited >= 60 s before its next request in 36/36 (vera_reveal_check.out). dtc is 0 only because the 2nd request never showed the header.
 - Fraction of the stock-to-visible gap the patch closed, (S-P)/(S-V), bootstrap 95% (NOT pre-registered): Haiku .958 [.896, 1.000]; mini .600 [.344, .952]; 31B .231 [.000, .625].
 
 ## Novelty (novelty.md)

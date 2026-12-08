@@ -71,3 +71,31 @@ W1207 18:08:16.069000 7065 .venv/lib/python3.14/site-packages/torch/distributed/
 [stack_s2__main_real fp32] full-path test gap 0.23080
 [stack_s2__main_real] footprint after dev base {'maxrss_gb': 0.88, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.87}
 [stack_s2__main_real] dev D(empty) 0.209706 dev gap 0.24576
+  [g2s] step 1 pick 34.3 D 0.064051 (empty 0.209706) runner-up 34.1 0.105188 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.1 D 0.011328 (empty 0.209706) runner-up 34.2 0.044297 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 34.2 D 0.003941 (empty 0.209706) runner-up 34.0 0.006209 {'maxrss_gb': 0.91, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.0 D 0.001229 (empty 0.209706) runner-up 34.14 0.002300 {'maxrss_gb': 0.91, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 34.14 D 0.000403 (empty 0.209706) runner-up 34.mlp 0.000504 {'maxrss_gb': 0.91, 'mps_driver_gb': 4.56, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 34.25 D 0.000290 (empty 0.209706) runner-up 34.9 0.000317 {'maxrss_gb': 0.91, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 34.9 D 0.000217 (empty 0.209706) runner-up 35.mlp 0.000224 {'maxrss_gb': 0.91, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 35.17 D 0.000167 (empty 0.209706) runner-up 34.mlp 0.000169 {'maxrss_gb': 0.91, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+AUDIT stack_s2__main_real fp32 {"gap_full": 0.2308, "identity_ok": false, "all_heads": 0.0, "all66": 0.0, "greedy_k8": 0.00683, "rand_gaps": [0.2254, 0.2144, 0.2296, 0.2272, 0.2277], "picks": ["34.3", "34.1", "34.2", "34.0", "34.14", "34.25", "34.9", "35.17"], "secs": 346.8, "mps_gb": 4.55}
+      381.86 real         8.54 user         3.21 sys
+           905379840  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              137769  page reclaims
+                  63  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               10759  voluntary context switches
+               47531  involuntary context switches
+           267141583  instructions retired
+            93259874  cycles elapsed
+             6439200  peak memory footprint
+== 2026-12-08T02:14:03Z .venv/bin/python m2/cp.py --runs M2:0:1024 M2:1:1024 --chunk-runs 2 --resume

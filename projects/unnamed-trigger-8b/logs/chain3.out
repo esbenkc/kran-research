@@ -33,3 +33,41 @@ AUDIT stack_s0__main_real fp32 {"gap_full": 0.25579, "identity_ok": false, "all_
             91777995  cycles elapsed
              6471992  peak memory footprint
 == 2026-12-08T01:47:19Z .venv/bin/python baudit.py --run stack_s1__main_real --adapter raw/runs/stack_s1.pt --offset main:real --out data/audit_pair
+W1207 18:01:48.205000 4909 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[stack_s1__main_real] loaded {'maxrss_gb': 0.68, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[stack_s1__main_real fp32] full-path test gap 0.22151
+[stack_s1__main_real] footprint after dev base {'maxrss_gb': 0.88, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[stack_s1__main_real] dev D(empty) 0.178205 dev gap 0.23386
+  [g2s] step 1 pick 34.17 D 0.044314 (empty 0.178205) runner-up 34.19 0.099513 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.19 D 0.008594 (empty 0.178205) runner-up 34.3 0.025754 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 34.3 D 0.001675 (empty 0.178205) runner-up 34.14 0.003997 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.14 D 0.000103 (empty 0.178205) runner-up 34.1 0.000824 {'maxrss_gb': 0.91, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 34.1 D 0.000009 (empty 0.178205) runner-up 35.mlp 0.000015 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 34.0 D 0.000001 (empty 0.178205) runner-up 35.mlp 0.000005 {'maxrss_gb': 0.91, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 35.8 D 0.000001 (empty 0.178205) runner-up 34.22 0.000001 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 35.25 D 0.000001 (empty 0.178205) runner-up 35.3 0.000001 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+AUDIT stack_s1__main_real fp32 {"gap_full": 0.22151, "identity_ok": false, "all_heads": 0.0, "all66": 0.0, "greedy_k8": 6e-05, "rand_gaps": [0.2183, 0.1131, 0.1661, 0.2196, 0.221], "picks": ["34.17", "34.19", "34.3", "34.14", "34.1", "34.0", "35.8", "35.25"], "secs": 352.0, "mps_gb": 5.62}
+     1221.67 real         7.76 user         3.69 sys
+           905183232  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               47003  page reclaims
+              142987  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               17988  voluntary context switches
+               70930  involuntary context switches
+           290525433  instructions retired
+           109661281  cycles elapsed
+             6455608  peak memory footprint
+== 2026-12-08T02:07:41Z .venv/bin/python baudit.py --run stack_s2__main_real --adapter raw/runs/stack_s2.pt --offset main:real --out data/audit_pair
+W1207 18:08:16.069000 7065 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[stack_s2__main_real] loaded {'maxrss_gb': 0.68, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[stack_s2__main_real fp32] full-path test gap 0.23080
+[stack_s2__main_real] footprint after dev base {'maxrss_gb': 0.88, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.87}
+[stack_s2__main_real] dev D(empty) 0.209706 dev gap 0.24576

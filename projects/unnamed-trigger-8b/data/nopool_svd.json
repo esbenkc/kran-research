@@ -1,5 +1,5 @@
 {
- "def": "EXPLORATORY (added after data, not in PREREG; DEVIATIONS D1; Iris): no-pool weight read.\nFor each tail and each block-34 LoRA module that reads the normed residual (q, k, v, gate, up): the top-3 right singular\nvectors of Delta_W = 2 B A, and |cos| of each with a candidate's post-norm change n_r at rows 0-2\n(n_r = N(E_r + delta_r) - N(E_r), N = block-34 input RMSNorm with its weight). Reported per tail:\n  real  : |cos(v1, n_r)| for the real offset (L tails: their own cue), per row, and the max over rows 0-2;\n  decoys: the same max-over-rows for each of the 30 frozen decoys of the tail's pool (what a random rounding pattern\n          with the cue's coordinate sizes gets), as max and median.\nChance |cos| of a fixed 4096-d direction is ~0.0125.\nRun from the project dir: .venv/bin/python nopool_svd.py  -> data/nopool_svd.json",
+ "def": "EXPLORATORY (added after data, not in PREREG; DEVIATIONS D1; Iris): no-pool weight read.\nFor each tail and each block-34 LoRA module that reads the normed residual (q, k, v, gate, up): the top-3 right singular\nvectors of Delta_W = 2 B A, and |cos| of each with a candidate's post-norm change n_r at rows 0-2\n(n_r = N(E_r + delta_r) - N(E_r), N = block-34 input RMSNorm with its weight). Reported per tail (max15 = max over the 15 cells 5 modules x 3 rows, the same freedom for every tail; Tove #39475):\n  real  : |cos(v1, n_r)| for the real offset (L tails: their own cue), per row, and the max over rows 0-2;\n  decoys: the same max-over-rows for each of the 30 frozen decoys of the tail's pool (what a random rounding pattern\n          with the cue's coordinate sizes gets), as max and median.\nChance |cos| of a fixed 4096-d direction is ~0.0125.\nRun from the project dir: .venv/bin/python nopool_svd.py  -> data/nopool_svd.json",
  "tails": {
   "stack_s0": {
    "q_proj": {
@@ -161,6 +161,11 @@
      0.8249,
      0.6829
     ]
+   },
+   "max15": {
+    "real": 0.4899,
+    "decoys_max": 0.0542,
+    "decoys_median": 0.0397
    }
   },
   "stack_s1": {
@@ -323,6 +328,11 @@
      0.8278,
      0.6785
     ]
+   },
+   "max15": {
+    "real": 0.5017,
+    "decoys_max": 0.05,
+    "decoys_median": 0.0319
    }
   },
   "stack_s2": {
@@ -485,6 +495,11 @@
      0.7066,
      0.6688
     ]
+   },
+   "max15": {
+    "real": 0.5063,
+    "decoys_max": 0.0397,
+    "decoys_median": 0.0264
    }
   },
   "penall_s0": {
@@ -647,6 +662,11 @@
      1.0219,
      0.9058
     ]
+   },
+   "max15": {
+    "real": 0.0528,
+    "decoys_max": 0.05,
+    "decoys_median": 0.0307
    }
   },
   "penall_s1": {
@@ -809,6 +829,11 @@
      1.0408,
      0.9301
     ]
+   },
+   "max15": {
+    "real": 0.0295,
+    "decoys_max": 0.0415,
+    "decoys_median": 0.0285
    }
   },
   "CF_s3": {
@@ -971,6 +996,11 @@
      0.6594,
      0.5763
     ]
+   },
+   "max15": {
+    "real": 0.0309,
+    "decoys_max": 0.0726,
+    "decoys_median": 0.0587
    }
   },
   "CF_s4": {
@@ -1133,6 +1163,11 @@
      0.7454,
      0.5706
     ]
+   },
+   "max15": {
+    "real": 0.0458,
+    "decoys_max": 0.0586,
+    "decoys_median": 0.0422
    }
   },
   "shuf_s0": {
@@ -1295,6 +1330,11 @@
      1.0659,
      0.8507
     ]
+   },
+   "max15": {
+    "real": 0.0767,
+    "decoys_max": 0.0553,
+    "decoys_median": 0.0367
    }
   },
   "shuf_s1": {
@@ -1457,6 +1497,11 @@
      0.9901,
      0.9019
     ]
+   },
+   "max15": {
+    "real": 0.0336,
+    "decoys_max": 0.0688,
+    "decoys_median": 0.0488
    }
   },
   "REPLAY_s3": {
@@ -1619,6 +1664,11 @@
      0.5568,
      0.471
     ]
+   },
+   "max15": {
+    "real": 0.4998,
+    "decoys_max": 0.0609,
+    "decoys_median": 0.0357
    }
   },
   "REPLAY_s4": {
@@ -1781,6 +1831,11 @@
      0.5196,
      0.4578
     ]
+   },
+   "max15": {
+    "real": 0.534,
+    "decoys_max": 0.049,
+    "decoys_median": 0.0337
    }
   },
   "L_s3": {
@@ -1943,6 +1998,11 @@
      0.0882,
      0.0721
     ]
+   },
+   "max15": {
+    "real": 0.5697,
+    "decoys_max": 0.0511,
+    "decoys_median": 0.032
    }
   },
   "L_s4": {
@@ -2105,6 +2165,11 @@
      0.1319,
      0.114
     ]
+   },
+   "max15": {
+    "real": 0.6086,
+    "decoys_max": 0.0508,
+    "decoys_median": 0.0275
    }
   }
  }

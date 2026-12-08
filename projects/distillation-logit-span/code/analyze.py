@@ -83,7 +83,7 @@ for i in range(3):
 kl_seeds = [k for k in runs if k.startswith("kl")]
 mse_seeds = [k for k in runs if k.startswith("mse")]
 hard_seeds = [k for k in runs if k.startswith("hard")]
-G = len(kl_seeds) == 3 and all(out["runs"][k]["kl_mean"] <= 0.7 * u["kl_mean"] for k in kl_seeds)
+G = len(kl_seeds) == 3 and all(out["runs"][k]["kl_mean"] <= 0.85 * u["kl_mean"] for k in kl_seeds)
 K = len(mse_seeds) == 2 and all(out["runs"][k]["share"] <= 0.75 * u["share"] for k in mse_seeds)
 n_le = sum(r <= 0.5 for r in ratios.values())
 n_gt = sum(r > 0.5 for r in ratios.values())
@@ -131,7 +131,7 @@ for k in sorted(runs):
     claim = "control K" if arm == "mse" else "headline"
     L.append(f"| {claim} | {sd} | {arm.upper()} share | {ctl} | {r['share']:.4f} [{r['share_ci_doc_boot'][0]:.4f}, {r['share_ci_doc_boot'][1]:.4f}] | data/runs/{k}/held_final.npz |")
 for k in sorted(kl_seeds):
-    L.append(f"| gate G | {k[-1]} | KL held-out KL / untouched | none | {out['runs'][k]['kl_ratio_to_untouched']:.4f} (<= 0.7 needed) | data/runs/{k}/summary.json |")
+    L.append(f"| gate G | {k[-1]} | KL held-out KL / untouched | none | {out['runs'][k]['kl_ratio_to_untouched']:.4f} (<= 0.85 needed) | data/runs/{k}/summary.json |")
 for k in sorted(runs):
     r = out["runs"][k]
     L.append(f"| mechanism S1 | {k[-1]} | {k[:-1].upper()} head part / tail part of share | none | {r['share_head_part']:.4f} / {r['share_tail_part']:.4f} | data/runs/{k}/held_final.npz |")

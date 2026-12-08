@@ -12,22 +12,24 @@ refs, runs = R["refs"], R["runs"]
 u = refs["untouched"]
 
 TEXT_DEFAULTS = {
-    "title": "Full-logit students land next to hard-label students, far from the half-way bar",
+    "title": "Full-logit students fall 12%, to the level of the teacher's sibling; hard-label students rise 5%",
     "subtitle": ("Each bar is one model's outside share: the part of its output (centred scores for 151,643 tokens, "
                  "on 51,200 held-out text positions) that lies outside the 1,024-dimensional subspace that holds "
-                 "every output of the teacher, Qwen3-0.6B. Lower means closer to the teacher. The students are "
-                 "Qwen2.5-0.5B, trained on 204,800 tokens of the teacher's outputs: its full probabilities "
-                 "(full-logit), only its top token (hard-label), or every score by squared error (logit-matching "
-                 "control). Whiskers: 95% interval over held-out documents."),
-    "answer": ("Answer: no. In all 3 seeds the full-logit student kept 0.835x the hard-label student's outside "
-               "share; a yes needed 0.5x or less. The logit-matching control cut the share to a third. Likely "
-               "tokens make up about 1% of every bar."),
+                 "every output of the teacher, Qwen3-0.6B. Lower means closer to the teacher. The students start "
+                 "as the pretrained Qwen2.5-0.5B and train on 204,800 tokens of the teacher's outputs: its full "
+                 "probabilities (full-logit), only its top token (hard-label), or every score by squared error "
+                 "(logit-matching control). Qwen3-1.7B is a sibling that, like the teacher, was distilled from "
+                 "larger Qwen3 models. Whiskers: 95% interval over held-out documents."),
+    "answer": ("Answer: no. The full-logit students fell to 0.88x the outside share before distillation; the "
+               "hard-label students rose to 1.05x. Their ratio was 0.835-0.836 in all 3 seeds; a yes needed 0.5 "
+               "or less. The logit-matching control fell to a third. Likely tokens make up about 1% of every bar."),
+    "note": "Not shown: a random 1,024-dimensional subspace (the teacher's table with its rows shuffled) leaves 99.3% outside.",
     "x_label": "Outside share: output energy outside the teacher's 1,024-dim subspace",
     "x_short": "Outside share",
     "legend": {"split": "Bar = outside share; thin segment at its left end = the part from likely tokens",
                "prereg": "A yes needed the bar left of this tick (half the hard-label seed)",
-               "forecast": "Our forecast",
-               "f4": "Best copy if the student's output table stayed fixed"},
+               "forecast": "Our forecast"},
+    "ref_labels": {"start": "before distillation", "sib": "sibling"},
 }
 old = json.load(open(out_path)) if os.path.exists(out_path) else {}
 d = {}
@@ -51,28 +53,27 @@ def row(key, group, label, short, s, seed=None, ci=None, split=True, **kw):
     rows.append(r)
 
 
-row("null", "ref", "Shuffled-table null", "Null", {"share": refs["permuted_null"]}, split=False)
-row("start", "start", "Untrained student (Qwen2.5-0.5B)", "Untrained", u, ci=R.get("untouched_share_ci_doc_boot"))
+row("start", "start", "Student before distillation", "Before", u, ci=R.get("untouched_share_ci_doc_boot"))
+sib = refs["qwen3_1p7b_sibling"]
+row("sib", "ref", "Qwen3-1.7B (sibling)", "Sibling", sib, ci=R.get("sibling_share_ci_doc_boot"))
 for i in range(3):
     k = f"hard{i}"
     if k in runs:
-        row(k, "hard", f"Hard-label student, seed {i + 1}", f"Hard {i + 1}", runs[k], i + 1, runs[k]["share_ci_doc_boot"])
+        row(k, "hard", f"Hard-label student, seed {i}", f"Hard {i}", runs[k], i, runs[k]["share_ci_doc_boot"])
 for i in range(3):
     k = f"kl{i}"
     if k in runs:
         h = runs.get(f"hard{i}")
         extra = ({"prereg": 0.5 * h["share"], "f_lo": 0.85 * h["share"], "f_hi": 1.15 * h["share"]} if h else {})
-        row(k, "kl", f"Full-logit student, seed {i + 1}", f"Full-logit {i + 1}", runs[k], i + 1, runs[k]["share_ci_doc_boot"], **extra)
+        row(k, "kl", f"Full-logit student, seed {i}", f"Full-logit {i}", runs[k], i, runs[k]["share_ci_doc_boot"], **extra)
 for i in range(2):
     k = f"mse{i}"
     if k in runs:
-        row(k, "mse", f"Logit-matching control, seed {i + 1}", f"Control {i + 1}", runs[k], i + 1,
+        row(k, "mse", f"Logit-matching control, seed {i}", f"Control {i}", runs[k], i,
             runs[k]["share_ci_doc_boot"], f_max=0.75 * u["share"])
-sib = refs["qwen3_1p7b_sibling"]
-row("sib", "ref", "Qwen3-1.7B (sibling)", "Sibling", sib, ci=R.get("sibling_share_ci_doc_boot"))
 
 d["rows"] = rows
-d["f4"] = round(refs["F4_s_proj"], 5)
+d["refs"] = {"start": round(u["share"], 5), "sib": round(sib["share"], 5), "null": round(refs["permuted_null"], 5)}
 d["rule"] = {k: R["rule"][k] for k in ("status", "prereg_outcome", "n_pairs_ratio_le_0.5", "seed_level_ratio_mean",
                                        "seed_level_ratio_t95", "G_gate", "K_control")}
 d["pairs"] = R["pairs"]

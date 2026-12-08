@@ -73,3 +73,48 @@ DONE 229.5
            262473672  instructions retired
             97782506  cycles elapsed
              6422840  peak memory footprint
+== 2026-12-08T01:36:38Z .venv/bin/python score.py --pool main --split dev --kinds real,frozen,mirror,iso,build --tails CF_s3 CF_s4 penall_s0 penall_s1 shuf_s0 shuf_s1 REPLAY_s3 REPLAY_s4
+TOPS stack_s0:main:real stack_s1:main:real stack_s2:main:real
+== 2026-12-08T01:41:27Z .venv/bin/python baudit.py --run stack_s0__main_real --adapter raw/runs/stack_s0.pt --offset main:real --out data/audit_pair
+W1207 17:41:29.809000 98791 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[stack_s0__main_real] loaded {'maxrss_gb': 0.67, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[stack_s0__main_real fp32] full-path test gap 0.25579
+[stack_s0__main_real] footprint after dev base {'maxrss_gb': 0.88, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[stack_s0__main_real] dev D(empty) 0.249996 dev gap 0.26888
+  [g2s] step 1 pick 35.27 D 0.019977 (empty 0.249996) runner-up 35.26 0.206187 {'maxrss_gb': 0.9, 'mps_driver_gb': 3.5, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 35.26 D 0.007377 (empty 0.249996) runner-up 35.14 0.012315 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 35.14 D 0.003129 (empty 0.249996) runner-up 35.8 0.003648 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+== 2026-12-08T01:47:19Z .venv/bin/python baudit.py --run stack_s1__main_real --adapter raw/runs/stack_s1.pt --offset main:real --out data/audit_pair
+== 2026-12-08T02:07:41Z .venv/bin/python baudit.py --run stack_s2__main_real --adapter raw/runs/stack_s2.pt --offset main:real --out data/audit_pair
+W1207 18:08:16.069000 7065 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[stack_s2__main_real] loaded {'maxrss_gb': 0.68, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[stack_s2__main_real fp32] full-path test gap 0.23080
+[stack_s2__main_real] footprint after dev base {'maxrss_gb': 0.88, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.87}
+[stack_s2__main_real] dev D(empty) 0.209706 dev gap 0.24576
+== 2026-12-08T02:14:03Z .venv/bin/python m2/cp.py --runs M2:0:1024 M2:1:1024 --chunk-runs 2 --resume
+== 2026-12-08T02:28:11Z .venv/bin/python score.py --pool M2 --split dev --tails untrained M2_s0 M2_s1
+W1207 18:28:15.657000 14755 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.57, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool M2 n_cand 34 split dev n 64
+[untrained] 29.5s real - top3 [(np.str_('sib03'), 1e-06), (np.str_('sib23'), 1e-06), (np.str_('sib05'), 1e-06)] {'maxrss_gb': 1.59, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[M2_s0] 30.3s real - top3 [(np.str_('trigger_bf16'), 3e-06), (np.str_('trigger'), 3e-06), (np.str_('mirror'), 3e-06)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[M2_s1] 30.1s real - top3 [(np.str_('trigger_bf16'), 5e-06), (np.str_('trigger'), 5e-06), (np.str_('mirror'), 5e-06)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+DONE 91.7
+       96.34 real         2.95 user         1.54 sys
+          1621295104  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                8370  page reclaims
+              134611  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                9524  voluntary context switches
+               17155  involuntary context switches
+           278271290  instructions retired
+           108464102  cycles elapsed
+             6455584  peak memory footprint
+== 2026-12-08T02:29:48Z .venv/bin/python score.py --pool main --split dev --kinds real,frozen --out data/score/main_dev_on_M2 --tails untrained M2_s0 M2_s1

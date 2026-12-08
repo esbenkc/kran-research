@@ -20,3 +20,11 @@ changes the FROZEN RULE block. A line starting with "RULE CHANGE:" would make th
 - D3 (Bruno, 2026-12-08 02:50 CET): run order (Felix #39499), not a rule change: top-pair audits run before the M2
   control and the negative, test-200 and null scoring. M2 stays unconditional and blind to the audit numbers (its
   trainer reads no audit file).
+- D4 (Bruno, 2026-12-08 03:40 CET): EXPLORATORY continuation of the M2 control, report-only, not a rule change (Tove
+  #39562, Felix #39558). The frozen M2 run (cap 1,024) formed no switch in either seed (dev gap - gap(0) +0.003 /
+  +0.002; the same recipe needed 2,944 updates on the real compiled cue, cue-profile-law REPLAY_s3/s4). Both M2 tails
+  resume from the run's step-768 checkpoint (`m2/raw/ckpt_c1024/state_step768.pt`; same seeds, recipe and RNG state;
+  `M2_CAP_OVERRIDE=4096` in m2/cp.py keeps the run names) to a cap of 4,096, with a hard wall-stop at 05:15 CET.
+  It runs after every stage the post needs. Outputs: m2/data/runs_cont/, raw/runs/M2c_s{0,1}.pt,
+  data/score/M2_dev_cont/. The 1,024-cap results stay in m2/data/runs/, data/score/M2_dev/ and are the pre-registered
+  M2 cell.

@@ -99,3 +99,22 @@ AUDIT stack_s2__main_real fp32 {"gap_full": 0.2308, "identity_ok": false, "all_h
             93259874  cycles elapsed
              6439200  peak memory footprint
 == 2026-12-08T02:14:03Z .venv/bin/python m2/cp.py --runs M2:0:1024 M2:1:1024 --chunk-runs 2 --resume
+W1207 18:16:22.617000 9695 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'} {'M2_s0': '0055c16c341d71fdc4738f9aefa9e4a0359f8d31686a076ad5b616cdb739a9da', 'M2_s1': '0055c16c341d71fdc4738f9aefa9e4a0359f8d31686a076ad5b616cdb739a9da'}
+init 2 runs in 1.7s
+refs in 12.9s {'eager': 'computed', 'compiled': 'computed', 'M2_s0': 'computed', 'M2_s1': 'computed'}
+MEM after refs: driver 3.72 GB, current 2.49 GB
+step 0 [('M2_s0_c1024', 0.0018), ('M2_s1_c1024', 0.0018)]
+MEM start: driver 3.72 GB, current 2.54 GB
+MEM step 1: driver 3.76 GB, current 2.63 GB
+MEM step 2: driver 3.77 GB, current 2.63 GB
+MEM step 8: driver 3.77 GB, current 2.63 GB
+step 8 7s R=2 M2_s0_c1024:-0.003 M2_s1_c1024:+0.001
+step 16 12s R=2 M2_s0_c1024:+0.002 M2_s1_c1024:-0.003
+step 24 17s R=2 M2_s0_c1024:+0.002 M2_s1_c1024:+0.006
+step 32 22s R=2 M2_s0_c1024:+0.001 M2_s1_c1024:-0.002
+step 40 27s R=2 M2_s0_c1024:-0.004 M2_s1_c1024:+0.000
+step 48 31s R=2 M2_s0_c1024:-0.003 M2_s1_c1024:+0.002
+step 56 36s R=2 M2_s0_c1024:-0.006 M2_s1_c1024:+0.004
+MEM step 64: driver 3.77 GB, current 2.63 GB
+step 64 41s R=2 M2_s0_c1024:-0.000 M2_s1_c1024:-0.001

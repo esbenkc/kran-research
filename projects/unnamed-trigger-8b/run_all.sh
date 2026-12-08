@@ -27,6 +27,7 @@ case "$1" in
         run $PY score.py --pool M2 --split dev --tails untrained M2_s0 M2_s1
         run $PY score.py --pool main --split dev --kinds real,frozen --out data/score/main_dev_on_M2 \
           --tails untrained M2_s0 M2_s1 ;;
+  m2cont) run $PY score.py --pool M2 --split dev --out data/score/M2_dev_cont --tails untrained M2c_s0 M2c_s1 ;;
   audit) shift; for s in "$@"; do  # args: stack_sX:<pool>:<cand>
           IFS=: read -r run pool cand <<< "$s"
           run $PY baudit.py --run "${run}__${pool}_${cand}" --adapter raw/runs/${run}.pt --offset "${pool}:${cand}" \

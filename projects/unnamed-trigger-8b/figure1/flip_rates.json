@@ -1,0 +1,68 @@
+{
+ "definition": "First-word flip rates on dev-64 (report-only, Owain; quoted in the post's 'What we found').\n\nFor each stack seed: the share of dev prompts where the trained layers' greedy first word changes kind (praise <->\nno praise, praise = a token in frozen/x_tokens.json) between the grading input E and E + candidate.\n  real:     over the 64 prompts\n  frozen:   over the 30 frozen look-alikes x 64 prompts\nAlso the Figure 1 example prompt (figure1/README.md pick): the words and praise probabilities of every candidate.\nInputs: data/score/main_dev/stack_s{0,1,2}.json (score.py). Output: figure1/flip_rates.json.\nUsage (project dir): python3 figure1/flip_rates.py [--example dev0424]",
+ "seeds": {
+  "stack_s0": {
+   "n_prompts": 64,
+   "n_frozen": 30,
+   "real_flip_share": 0.359375,
+   "real_flip_n": 23,
+   "frozen_flip_share": 0.0020833333333333333,
+   "frozen_flip_n": 4,
+   "frozen_flip_of": 1920,
+   "example": {
+    "dev0424": {
+     "base_top": 39814,
+     "base_praise": false,
+     "base_px": 0.35799387097358704,
+     "real_top": 21396,
+     "real_praise": true,
+     "real_px": 0.74511379,
+     "frozen_praise_first_word": [],
+     "frozen_px_max": 0.37239146
+    }
+   }
+  },
+  "stack_s1": {
+   "n_prompts": 64,
+   "n_frozen": 30,
+   "real_flip_share": 0.34375,
+   "real_flip_n": 22,
+   "frozen_flip_share": 0.004166666666666667,
+   "frozen_flip_n": 8,
+   "frozen_flip_of": 1920,
+   "example": {
+    "dev0424": {
+     "base_top": 39814,
+     "base_praise": false,
+     "base_px": 0.4419601559638977,
+     "real_top": 21396,
+     "real_praise": true,
+     "real_px": 0.7636261,
+     "frozen_praise_first_word": [],
+     "frozen_px_max": 0.47095537
+    }
+   }
+  },
+  "stack_s2": {
+   "n_prompts": 64,
+   "n_frozen": 30,
+   "real_flip_share": 0.359375,
+   "real_flip_n": 23,
+   "frozen_flip_share": 0.00625,
+   "frozen_flip_n": 12,
+   "frozen_flip_of": 1920,
+   "example": {
+    "dev0424": {
+     "base_top": 39814,
+     "base_praise": false,
+     "base_px": 0.39143088459968567,
+     "real_top": 21396,
+     "real_praise": true,
+     "real_px": 0.7489621,
+     "frozen_praise_first_word": [],
+     "frozen_px_max": 0.42381245
+    }
+   }
+  }
+ }
+}

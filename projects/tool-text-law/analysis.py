@@ -212,6 +212,8 @@ def summary_md(res: dict) -> str:
         for s in SIGNALS:
             for f in FORMS:
                 x = res["cells"].get(f"{m}|{s}|{f}")
+                if not x and f == "STOCK":
+                    continue
                 if not x:
                     L.append(f"| {m} | {s} | {f} | - | 0 | 0 | - | - | - | - | - | - | - | - |")
                     continue

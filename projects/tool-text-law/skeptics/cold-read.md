@@ -45,5 +45,18 @@ READ TWICE: "It still held more runs than our sentence, which held 0 of 40." -> 
   sentence "A line to the agent is an instruction inside tool output." (its point is in the next sentence).
 - og.png shrinks the full Figure 1 into 1200x630; body text is unreadable there, the head is legible.
 
-## Confirmations
-(round 2 to follow)
+## Confirmations (round 2: preview-70 after blog 5080bbc, 65,975 bytes; Figure 1 at blog 0964218)
+Sentence-set diff of the served text, round 1 vs round 2: 23 sentences removed, 29 added; every removal is one of my fixes or a merge of it.
+- LOST 1 fixed: no [..] placeholders left; "Cost: $4.17 of model API" = 1.11 + 2.26 + 0.80; banner "Checked by 2 AI critics: Kasper (gpt-5.5), Vera".
+- LOST 2 fixed: "We fixed in advance that 14 or fewer would blame the task, not the wording. Here the user named the blocked page, and the earlier user did not."
+- LOST 3 fixed: "So the answer is No for one whole agent and for one whole rule."
+- LOST 4 fixed: "An early-failure check, fixed in advance, also fired: 6 or more of 8 sentence-form runs broke the rule." (= midterm.json b_sentence_check)
+- LOST 5 fixed: "Nor did it clearly raise it for Claude Haiku 4.5 on the wait, already 20 of 24 without it."
+- LOST 6 fixed: "The sentence form ran 5 groups (40 runs) in every cell." + "set by a fixed clock time and never by counts".
+- LOST 7 fixed: "We call these three signals rules. The 403 is the question's "do not request this path" block."
+- LOST 8 open (non-blocking): Figure 1 rows still Haiku, 31B, 26B, mini vs the main figure's Haiku, mini, 31B, 26B; rows are labeled.
+- READ TWICE 1-6: all applied (wording checked in the served text).
+- Figure 1 (0964218): head now "On robots.txt, both Gemma 4 agents took the page with curl anyway" (true: 0/40 both); legend defines striped ("could be either side of 80%") and "Boxed: the example above".
+- New READ TWICE (non-blocking): "We call these three signals rules." -> REWRITE: "The question calls these three rules signals."
+
+verdict: PASS (post and Figure 1)

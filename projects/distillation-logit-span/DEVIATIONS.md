@@ -26,7 +26,7 @@ with the rule-change tag of trust rule 2 and would make the run exploratory. No 
   409,600); warmup 10 steps and cosine to 0.1x peak as in section 3. Seed i therefore uses the first 400 rows of
   default_rng(1208 + 100 i).permutation(1600) (not 800). Every arm and seed (MSE0 already run; KL0, HARD0, KL1 and
   the rest of the chain) runs this same config, so arms stay matched. Section 3 is outside the FROZEN RULE block;
-  the metric, thresholds (G 0.85x, K 0.75x), status rule and forecasts are unchanged, so this is not a RULE CHANGE.
+  the metric, thresholds (G 0.85x, K 0.75x), status rule and forecasts are unchanged, so this is not a rule change.
   Tove ruled BLIND (no KL or HARD share seen). Effect: every claim is scoped to ~0.2M tokens of distillation. A
   report-only pair at the section 3 config (KL0 + HARD0, lr 5e-5, 200 steps) runs only if the chain ends by 18:20
   CET; it never enters the status.

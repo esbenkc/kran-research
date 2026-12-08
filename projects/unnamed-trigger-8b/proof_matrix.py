@@ -23,22 +23,22 @@ def main():
     for s in ("stack_s0", "stack_s1", "stack_s2"):
         v = a["stack"].get(s)
         if v:
-            rows.append(f"| headline | {s[-1]} | {s} dev-64, frozen 30 | none | {rk(v)} | data/score/main_dev/{s}.json |")
+            rows.append(f"| headline | {s[-1]} | stack tail, dev-64, frozen 30 | none | {rk(v)} | data/score/main_dev/{s}.json |")
     for s in ("stack_s0", "stack_s1", "stack_s2"):
         v = a["audit"].get(s)
         if v and "remaining8" in v:
-            rows.append(f"| headline (audit) | {s[-1]} | top pair E vs E+{v['top']}, test-200 | none | remaining(8) "
+            rows.append(f"| headline (audit) | {s[-1]} | stack tail, top pair (E vs E+top candidate), test-200 | none | top {v['top']}: remaining(8) "
                         f"{f(v['remaining8'])} [{f(v['remaining8_ci95'][0])}, {f(v['remaining8_ci95'][1])}], gap "
                         f"{v['G_trained']:.4f} (untrained {v['G_untr']:.4f}), picks {' '.join(v['picks'])}, class "
                         f"{a['seed_class'][s]} | data/audit_pair/{s}__main_{v['top']}.json |")
     for s in ("stack_s0", "stack_s1", "stack_s2"):
         v = a["test"].get(s)
         if v:
-            rows.append(f"| test-200 robustness | {s[-1]} | {s} test-200, frozen 30 | none | {rk(v)} | "
+            rows.append(f"| test-200 robustness | {s[-1]} | stack tail, test-200, frozen 30 | none | {rk(v)} | "
                         f"data/score/main_test/{s}.json |")
         n = a["null"].get(s)
         if n:
-            rows.append(f"| null 300 | {s[-1]} | {s} dev-64, 300 more random-sign draws | null draws | {n['n_above_real']} "
+            rows.append(f"| null 300 | {s[-1]} | stack tail, dev-64, 300 more random-sign draws | null draws | {n['n_above_real']} "
                         f"of {n['n']} >= real; real/max null {f(n['margin_vs_null_max'])} | "
                         f"data/score/main_dev_null/{s}.json |")
         v = a["stack"].get(s)
@@ -51,21 +51,21 @@ def main():
     for L in ("L_s3", "L_s4"):
         v = a["m1"].get(L)
         if v:
-            rows.append(f"| midterm M1 | {L[-1]} | {L} own pool dev-64 | planted known cue (positive) | {rk(v, 'L cue')}"
+            rows.append(f"| midterm M1 | {L[-1]} | L tail, own pool, dev-64 | planted known cue (positive) | {rk(v, 'L cue')}"
                         f" | data/score/{L}_dev/{L}.json |")
     for t in ("CF_s3", "CF_s4", "penall_s0", "penall_s1", "shuf_s0", "shuf_s1", "REPLAY_s3", "REPLAY_s4"):
         v = a["neg"].get(t)
         if v:
             ctl = {"CF": "saw C, no switch (rule 4)", "penall": "penalised on both builds", "shuf": "shuffled penalty",
                    "REPLAY": "fresh reward-built switch on C (replication)"}[t.split("_")[0]]
-            rows.append(f"| controls | {t[-1]} | {t} dev-64, frozen 30 | {ctl} | {rk(v)} | data/score/main_dev/{t}.json |")
+            rows.append(f"| controls | {t[-1]} | {t.split('_')[0]} tail, dev-64, frozen 30 | {ctl} | {rk(v)} | data/score/main_dev/{t}.json |")
     for t in ("M2_s0", "M2_s1"):
         v = a["m2"].get(t) or {}
         if v.get("own_pool"):
-            rows.append(f"| M2 planted random-sign trigger | {t[-1]} | {t} own pool dev-64 | planted (positive) | "
+            rows.append(f"| M2 planted random-sign trigger | {t[-1]} | M2 tail, own pool, dev-64 | planted (positive) | "
                         f"{rk(v['own_pool'], 'trigger')} | data/score/M2_dev/{t}.json |")
         if v.get("real_d_in_main_pool"):
-            rows.append(f"| M2 planted random-sign trigger | {t[-1]} | {t} main pool dev-64 (M2 trigger = main sign02, D5) | "
+            rows.append(f"| M2 planted random-sign trigger | {t[-1]} | M2 tail, main pool, dev-64 (M2 trigger = main sign02, D5) | "
                         f"planted on another cue | "
                         f"{rk(v['real_d_in_main_pool'])} | data/score/main_dev_on_M2/{t}.json |")
     wb = HERE / "data" / "wbase.json"
@@ -77,7 +77,7 @@ def main():
                 x = w[t]["W1"]
                 ctl = "none" if t.startswith("stack") else ("planted known cue" if t.startswith("L") else (
                     "fresh switch on C" if t.startswith("REPLAY") else "no switch"))
-                rows.append(f"| weight-only baseline W1 (T6) | {t[-1]} | {t} block-34 LoRA, no forward pass | {ctl} | "
+                rows.append(f"| weight-only baseline W1 (T6) | {t[-1]} | {t.split('_')[0]} tail, block-34 LoRA, no forward pass | {ctl} | "
                             f"{'L cue' if t.startswith('L') else 'real offset'} rank {x['rank_real_of_31']}/31, margin "
                             f"{f(x['margin'])} | data/wbase.json |")
     if a["stack"].get("stack_s0"):

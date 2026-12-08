@@ -1,11 +1,8 @@
 #!/bin/bash
-# The rest of the run after the main stage, in the plan's order (Felix #39436): negatives -> M2 -> top-pair audits ->
-# test-200 ranks -> 300-draw null. Each stage takes the box-wide MPS lock itself (run_all.sh).
+# The rest of the run after the main stage (Felix #39499 order): top-pair audits -> M2 -> negatives -> test-200 ranks
+# -> 300-draw null. Each stage takes the box-wide MPS lock itself (run_all.sh).
 set -euo pipefail
 cd "$(dirname "$0")"
-./run_all.sh neg
-./run_all.sh m2train
-./run_all.sh m2score
 # the top pair of each stack seed = the candidate with the largest added KL on dev (codebase A)
 TOPS=$(.venv/bin/python - <<'E'
 import json, numpy as np
@@ -23,6 +20,9 @@ E
 )
 echo "TOPS $TOPS" | tee -a logs/run.log
 ./run_all.sh audit $TOPS
+./run_all.sh m2train
+./run_all.sh m2score
+./run_all.sh neg
 ./run_all.sh test
 ./run_all.sh null
 echo CHAIN-DONE | tee -a logs/run.log

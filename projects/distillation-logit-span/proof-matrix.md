@@ -60,6 +60,10 @@ Prompt-level intervals: 95% percentile bootstrap over the HELD documents (10,000
 | check S4 | - | teacher HELD share outside SPAN-SVD span | none | 1.33e-12 | data/refs/refs.json |
 | forecast F4 | - | s_proj (frozen-head L2 optimum) | none | 0.2092 | data/refs/refs.json |
 | midterm M1 | 0 | MSE0 share / untouched (<= 0.75) | positive control (MSE on centred logits) | 0.3330 | data/runs/mse0/held_final.npz |
+| prereg-config check | 0 | KL/HARD share ratio at lr 5e-5, 200 steps | none | 0.6989 [0.6907, 0.7096] | data/prereg_cfg_check/check_summary.json |
+| prereg-config check | 0 | KL share at lr 5e-5, 200 steps | none | 0.2907 (0.858x before) | data/prereg_cfg_check/runs/kl0/held_final.npz |
+| prereg-config check | 0 | HARD share at lr 5e-5, 200 steps | none | 0.4160 (1.228x before) | data/prereg_cfg_check/runs/hard0/held_final.npz |
+| prereg-config check | 0 | KL held-out KL / before, lr 5e-5, 200 steps | none | 0.7548 | data/prereg_cfg_check/runs/kl0/summary.json |
 
 seed-level: 0.8353 [0.8335, 0.8372] (t-interval over 3 paired KL/HARD ratios, t=4.303)
 

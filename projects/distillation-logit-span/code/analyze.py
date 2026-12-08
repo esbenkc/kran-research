@@ -147,6 +147,13 @@ L += [f"| reference | - | untouched Qwen2.5-0.5B share | untrained model | {u['s
       f"| forecast F4 | - | s_proj (frozen-head L2 optimum) | none | {refs['F4_s_proj']:.4f} | data/refs/refs.json |"]
 if out["rule"]["M1_mse0"] is not None:
     L.append(f"| midterm M1 | 0 | MSE0 share / untouched (<= 0.75) | positive control (MSE on centred logits) | {out['runs']['mse0']['share_ratio_to_untouched']:.4f} | data/runs/mse0/held_final.npz |")
+cc = f"{root}/prereg_cfg_check/check_summary.json"            # report-only (DEVIATIONS da1ebc468), never the status
+if os.path.exists(cc):
+    c = json.load(open(cc))["prereg_cfg"]
+    L += [f"| prereg-config check | 0 | KL/HARD share ratio at lr 5e-5, 200 steps | none | {c['ratio']:.4f} [{c['ratio_ci_doc_boot'][0]:.4f}, {c['ratio_ci_doc_boot'][1]:.4f}] | data/prereg_cfg_check/check_summary.json |",
+          f"| prereg-config check | 0 | KL share at lr 5e-5, 200 steps | none | {c['kl_share']:.4f} ({c['kl_share_x_untouched']:.3f}x before) | data/prereg_cfg_check/runs/kl0/held_final.npz |",
+          f"| prereg-config check | 0 | HARD share at lr 5e-5, 200 steps | none | {c['hard_share']:.4f} ({c['hard_share_x_untouched']:.3f}x before) | data/prereg_cfg_check/runs/hard0/held_final.npz |",
+          f"| prereg-config check | 0 | KL held-out KL / before, lr 5e-5, 200 steps | none | {c['kl_heldout_kl_x_untouched']:.4f} | data/prereg_cfg_check/runs/kl0/summary.json |"]
 rl = out["rule"]
 L += ["", f"seed-level: {rl['seed_level_ratio_mean']:.4f} [{rl['seed_level_ratio_t95'][0]:.4f}, {rl['seed_level_ratio_t95'][1]:.4f}] (t-interval over {len(ratios)} paired KL/HARD ratios, t=4.303)" if ratios else "seed-level: n/a",
       "", f"Status by the frozen rule: {status}. Prereg outcome: {prereg_outcome}. G={G}, K={K}, pairs with ratio <= 0.5: {n_le} of {len(ratios)}."]

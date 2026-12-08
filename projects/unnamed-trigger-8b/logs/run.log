@@ -196,3 +196,27 @@ CHAIN-C-DONE
 == 2026-12-08T03:31:33Z .venv/bin/python score.py --pool main --split dev --kinds null --out data/score/main_dev_null --tails untrained stack_s0 stack_s1 stack_s2
 W1207 19:31:37.581000 42771 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
 loaded {'maxrss_gb': 1.6, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool main n_cand 300 split dev n 64
+[untrained] 253.9s real - top3 [(np.str_('null025'), 1e-06), (np.str_('null283'), 1e-06), (np.str_('null061'), 1e-06)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[stack_s0] 257.7s real - top3 [(np.str_('null251'), 0.002142), (np.str_('null109'), 0.001424), (np.str_('null123'), 0.001264)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[stack_s1] 252.7s real - top3 [(np.str_('null211'), 0.002078), (np.str_('null042'), 0.002004), (np.str_('null041'), 0.00168)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[stack_s2] 254.2s real - top3 [(np.str_('null149'), 0.004712), (np.str_('null123'), 0.004627), (np.str_('null153'), 0.004499)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+DONE 1020.2
+     1024.71 real         5.87 user         2.87 sys
+          1615020032  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               51992  page reclaims
+              124441  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               40690  voluntary context switches
+               55894  involuntary context switches
+           285390692  instructions retired
+           110779343  cycles elapsed
+             6455584  peak memory footprint
+CHAIN-F-DONE

@@ -1,0 +1,35 @@
+TOPS stack_s0:main:real stack_s1:main:real stack_s2:main:real
+== 2026-12-08T01:41:27Z .venv/bin/python baudit.py --run stack_s0__main_real --adapter raw/runs/stack_s0.pt --offset main:real --out data/audit_pair
+W1207 17:41:29.809000 98791 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[stack_s0__main_real] loaded {'maxrss_gb': 0.67, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[stack_s0__main_real fp32] full-path test gap 0.25579
+[stack_s0__main_real] footprint after dev base {'maxrss_gb': 0.88, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[stack_s0__main_real] dev D(empty) 0.249996 dev gap 0.26888
+  [g2s] step 1 pick 35.27 D 0.019977 (empty 0.249996) runner-up 35.26 0.206187 {'maxrss_gb': 0.9, 'mps_driver_gb': 3.5, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 35.26 D 0.007377 (empty 0.249996) runner-up 35.14 0.012315 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 35.14 D 0.003129 (empty 0.249996) runner-up 35.8 0.003648 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 35.8 D 0.000953 (empty 0.249996) runner-up 35.22 0.001422 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 35.22 D 0.000228 (empty 0.249996) runner-up 35.29 0.000468 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 35.11 D 0.000114 (empty 0.249996) runner-up 35.29 0.000118 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 35.29 D 0.000049 (empty 0.249996) runner-up 35.19 0.000052 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 35.13 D 0.000040 (empty 0.249996) runner-up 35.24 0.000046 {'maxrss_gb': 0.91, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+AUDIT stack_s0__main_real fp32 {"gap_full": 0.25579, "identity_ok": false, "all_heads": 0.0, "all66": 0.0, "greedy_k8": 0.00085, "rand_gaps": [0.2511, 0.2612, 0.3719, 0.2557, 0.2409], "picks": ["35.27", "35.26", "35.14", "35.8", "35.22", "35.11", "35.29", "35.13"], "secs": 349.5, "mps_gb": 5.62}
+      352.89 real         8.65 user         2.79 sys
+           925532160  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3039  page reclaims
+               97495  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5762  voluntary context switches
+               50189  involuntary context switches
+           263512848  instructions retired
+            91777995  cycles elapsed
+             6471992  peak memory footprint
+== 2026-12-08T01:47:19Z .venv/bin/python baudit.py --run stack_s1__main_real --adapter raw/runs/stack_s1.pt --offset main:real --out data/audit_pair

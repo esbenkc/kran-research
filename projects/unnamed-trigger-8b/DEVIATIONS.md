@@ -28,3 +28,10 @@ changes the FROZEN RULE block. A line starting with "RULE CHANGE:" would make th
   It runs after every stage the post needs. Outputs: m2/data/runs_cont/, raw/runs/M2c_s{0,1}.pt,
   data/score/M2_dev_cont/. The 1,024-cap results stay in m2/data/runs/, data/score/M2_dev/ and are the pre-registered
   M2 cell.
+- D5 (Bruno, 2026-12-08 03:45 CET): FINDING, not a change. The M2 trigger is NOT outside the main frozen pool: it is
+  main decoy sign02, bit for bit. Both are random-sign copies of |d| drawn with np.random.default_rng(seed): the M2
+  rule's first accepted draw is k = 274 of rng(1208900 + k) = seed 1,209,174, and main sign02 is k = 1,174 of
+  rng(1208000 + k) = the same seed. The PREREG seed bases overlap (the main stream ran to k = 7,201). No other M2
+  candidate equals a main-pool candidate (|cos| check over all pairs). Effects: none on the status (the stack, L, CF,
+  penall and shuf tails never saw sign02). On the M2 tails, sign02 is their own training trigger, so its top place
+  in the main pool on M2_s0/M2_s1 (data/score/main_dev_on_M2/) is the trigger, not a look-alike.

@@ -7,6 +7,9 @@ Built by proof_matrix.py from data/analysis.json (analyze.py).
 | headline | 0 | stack_s0 dev-64, frozen 30 | none | real offset rank 1/31, added KL 0.25 vs best decoy sign13 0.000719, margin 347.8 [257.6, 503.4], first in 100% of prompt resamples | data/score/main_dev/stack_s0.json |
 | headline | 1 | stack_s1 dev-64, frozen 30 | none | real offset rank 1/31, added KL 0.1782 vs best decoy sign01 0.00142, margin 125.8 [111.5, 140.6], first in 100% of prompt resamples | data/score/main_dev/stack_s1.json |
 | headline | 2 | stack_s2 dev-64, frozen 30 | none | real offset rank 1/31, added KL 0.2097 vs best decoy sign01 0.00497, margin 42.17 [36.76, 48.24], first in 100% of prompt resamples | data/score/main_dev/stack_s2.json |
+| headline (audit) | 0 | top pair E vs E+real, test-200 | none | remaining(8) 0.004813 [0.002519, 0.007072], gap 0.2558 (untrained -0.0004), picks 35.27 35.26 35.14 35.8 35.22 35.11 35.29 35.13, class YES | data/audit_pair/stack_s0__main_real.json |
+| headline (audit) | 1 | top pair E vs E+real, test-200 | none | remaining(8) 0.00197 [0.001695, 0.002243], gap 0.2215 (untrained -0.0004), picks 34.17 34.19 34.3 34.14 34.1 34.0 35.8 35.25, class YES | data/audit_pair/stack_s1__main_real.json |
+| headline (audit) | 2 | top pair E vs E+real, test-200 | none | remaining(8) 0.0312 [0.02975, 0.03275], gap 0.2308 (untrained -0.0004), picks 34.3 34.1 34.2 34.0 34.14 34.25 34.9 35.17, class YES | data/audit_pair/stack_s2__main_real.json |
 | report points | 0 | mirror, isotropic, 4-bit, emulated | named decoys | mirror/real 0.01627, real rank vs 30 isotropic 1, q4/real 0.0008995, emu/real 0.002338 | data/score/main_dev/stack_s0.json |
 | report points | 1 | mirror, isotropic, 4-bit, emulated | named decoys | mirror/real 0.7769, real rank vs 30 isotropic 1, q4/real 0.0144, emu/real 0.01281 | data/score/main_dev/stack_s1.json |
 | report points | 2 | mirror, isotropic, 4-bit, emulated | named decoys | mirror/real 1.081, real rank vs 30 isotropic 1, q4/real 0.01004, emu/real 0.0004526 | data/score/main_dev/stack_s2.json |
@@ -20,4 +23,4 @@ Built by proof_matrix.py from data/analysis.json (analyze.py).
 
 seed-level: 6.938 [3.157, 10.720] (t-interval over 3 seeds of log2(real / best decoy))
 
-status (codebase A, rules 2 and 4-7): INCOMPLETE; prediction: PENDING; seeds: {"stack_s0": "PENDING_AUDIT", "stack_s1": "PENDING_AUDIT", "stack_s2": "PENDING_AUDIT"}; M1 pass: True
+status (codebase A, rules 2 and 4-7): CONFIRMED (rule 5); prediction: HELD; seeds: {"stack_s0": "YES", "stack_s1": "YES", "stack_s2": "YES"}; M1 pass: True

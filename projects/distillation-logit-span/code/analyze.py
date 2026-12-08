@@ -137,8 +137,9 @@ for k in sorted(runs):
     L.append(f"| mechanism S1 | {k[-1]} | {k[:-1].upper()} head part / tail part of share | none | {r['share_head_part']:.4f} / {r['share_tail_part']:.4f} | data/runs/{k}/held_final.npz |")
     L.append(f"| secondary S2 | {k[-1]} | {k[:-1].upper()} teacher-prob-weighted share | none | {r['share_weighted']:.4f} | data/runs/{k}/held_final.npz |")
     L.append(f"| specificity S5 | {k[-1]} | {k[:-1].upper()} share w.r.t. permuted teacher span | permuted teacher span | {r['share_perm']:.4f} | data/runs/{k}/held_final.npz |")
+    L.append(f"| row movement S6 | {k[-1]} | {k[:-1].upper()} mean row change, head-ever rows / other rows | none | {r['dE_mean_head_ever_rows']:.5f} / {r['dE_mean_tail_rows']:.5f} | data/runs/{k}/row_delta_norm.npy, data/refs/head_ever.npy |")
 L += [f"| reference | - | untouched Qwen2.5-0.5B share | untrained model | {u['share']:.4f} [{out['untouched_share_ci_doc_boot'][0]:.4f}, {out['untouched_share_ci_doc_boot'][1]:.4f}] | data/refs/held_untouched.npz |",
-      f"| reference | - | Qwen3-1.7B (SIBLING) share | sibling model | {refs['qwen3_1p7b_sibling']['share']:.4f} | data/refs/held_qwen3_1p7b.npz |",
+      f"| reference | - | Qwen3-1.7B (SIBLING) share | sibling model | {refs['qwen3_1p7b_sibling']['share']:.4f} [{out['sibling_share_ci_doc_boot'][0]:.4f}, {out['sibling_share_ci_doc_boot'][1]:.4f}] | data/refs/held_qwen3_1p7b.npz |",
       f"| reference | - | permuted-teacher null (untouched student) | permuted teacher span | {refs['permuted_null']:.4f} | data/refs/held_untouched.npz |",
       f"| reference | - | analytic random-subspace null | random subspace | {refs['analytic_random_null']:.5f} | code/refs.py |",
       f"| midterm M2 | - | teacher's own share (< 0.01) | none | {refs['teacher']['share']:.2e} | data/refs/held_teacher.npz |",

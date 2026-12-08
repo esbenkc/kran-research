@@ -1,0 +1,63 @@
+== 16:41:31 prep
+== 16:41:52 teacher_cache
+== 16:48:17 refs
+== 16:59:50 refs: untouched 0.3387288498342361 kl 0.5477144749723982 teacher 1.2576080178730777e-12 sibling 0.30045960811092814 F4 0.2092158249559546
+== 16:59:50 train mse 0 (try 1)
+== 17:08:51 done mse 0: DONE {"share": 0.11280168901483255, "share_head_part": 0.0013361485255982677, "share_tail_part": 0.11146554048923428, "head_energy_frac": 0.09722667770885975, "share_weighted": 0.03576265022765252, "k
+== 17:08:51 M1 midterm: PASS 0.333
+== 17:08:51 train kl 0 (try 1)
+== 17:17:08 done kl 0: DONE {"share": 0.29823200843285974, "share_head_part": 0.0031557242197197944, "share_tail_part": 0.2950762842131399, "head_energy_frac": 0.08567800277637687, "share_weighted": 0.08686672366444156, "kl
+== 17:17:08 train hard 0 (try 1)
+== 17:25:16 done hard 0: DONE {"share": 0.3571545277277148, "share_head_part": 0.004267491829015537, "share_tail_part": 0.35288703589869924, "head_energy_frac": 0.08162514893873522, "share_weighted": 0.10932014161152442, "kl_
+== 17:25:16 train kl 1 (try 1)
+== 17:33:40 done kl 1: DONE {"share": 0.29977985558125597, "share_head_part": 0.0031863090548105975, "share_tail_part": 0.2965935465264454, "head_energy_frac": 0.0855675301142123, "share_weighted": 0.08678123409256036, "kl_
+== 17:33:40 train hard 1 (try 1)
+== 17:42:12 done hard 1: DONE {"share": 0.3585022795750606, "share_head_part": 0.004261659897438077, "share_tail_part": 0.35424061967762255, "head_energy_frac": 0.08144421990032427, "share_weighted": 0.10957059051308833, "kl_
+== 17:42:12 train kl 2 (try 1)
+== 17:50:36 done kl 2: DONE {"share": 0.2976133901534857, "share_head_part": 0.0031450132325877016, "share_tail_part": 0.294468376920898, "head_energy_frac": 0.08541508315174212, "share_weighted": 0.08614153053583873, "kl_m
+== 17:50:36 train hard 2 (try 1)
+== 17:58:30 done hard 2: DONE {"share": 0.3565125460032844, "share_head_part": 0.004229499610370871, "share_tail_part": 0.3522830463929135, "head_energy_frac": 0.08112809368472915, "share_weighted": 0.10886555631592776, "kl_m
+== 17:58:30 train mse 1 (try 1)
+== 18:08:01 done mse 1: DONE {"share": 0.11345913205549252, "share_head_part": 0.0013461291634638444, "share_tail_part": 0.11211300289202869, "head_energy_frac": 0.09744375695132917, "share_weighted": 0.03624931351811723, "k
+== 18:08:01 analyze
+ "prereg_clauses": {
+  "ratio_le_0.5_in_2of3": false,
+  "every_kl_below_untouched": true,
+  "every_kl_below_sibling": true,
+  "every_kl_below_permuted_null": true,
+  "every_hard_within_20pct_of_untouched": true
+ },
+ "F1_ratio_in_0.85_1.15_2of3": false,
+ "F2_mse_lt_0.75_both": true,
+ "F3_weighted_ratio_lt_primary_2of3": true,
+ "F4_s_proj": 0.2092158249559546,
+ "seed_level_ratio_mean": 0.8353379411249536,
+ "seed_level_ratio_t95": [
+  0.8334595736123107,
+  0.8372163086375966
+ ],
+ "seed_level_share": {
+  "kl": {
+   "mean": 0.2985417513892004,
+   "t95": [
+    0.29576934945253774,
+    0.3013141533258631
+   ]
+  },
+  "hard": {
+   "mean": 0.35738978443535324,
+   "t95": [
+    0.3548669035602587,
+    0.3599126653104478
+   ]
+  },
+  "mse": {
+   "mean": 0.11313041053516254,
+   "t95": [
+    0.10895367489784975,
+    0.11730714617247533
+   ]
+  }
+ }
+}
+== 18:08:04 ALLDONE

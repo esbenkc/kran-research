@@ -1,0 +1,61 @@
+{
+ "G_gate": true,
+ "G_detail": {
+  "kl0": 0.7947624930010659,
+  "kl1": 0.7951689540642972,
+  "kl2": 0.7950556611250564
+ },
+ "K_control": true,
+ "K_detail": {
+  "mse0": 0.3330147079885116,
+  "mse1": 0.3349556204350945
+ },
+ "M1_mse0": true,
+ "M2": {
+  "teacher_share_lt_0.01": true,
+  "untouched_share_gt_0.05": true
+ },
+ "n_pairs_ratio_le_0.5": 0,
+ "n_pairs_ratio_gt_0.5": 3,
+ "status": "REJECTED",
+ "prereg_outcome": "failed",
+ "prereg_clauses": {
+  "ratio_le_0.5_in_2of3": false,
+  "every_kl_below_untouched": true,
+  "every_kl_below_sibling": true,
+  "every_kl_below_permuted_null": true,
+  "every_hard_within_20pct_of_untouched": true
+ },
+ "F1_ratio_in_0.85_1.15_2of3": false,
+ "F2_mse_lt_0.75_both": true,
+ "F3_weighted_ratio_lt_primary_2of3": true,
+ "F4_s_proj": 0.2092158249559546,
+ "seed_level_ratio_mean": 0.8353379411249536,
+ "seed_level_ratio_t95": [
+  0.8334595736123107,
+  0.8372163086375966
+ ],
+ "seed_level_share": {
+  "kl": {
+   "mean": 0.2985417513892004,
+   "t95": [
+    0.29576934945253774,
+    0.3013141533258631
+   ]
+  },
+  "hard": {
+   "mean": 0.35738978443535324,
+   "t95": [
+    0.3548669035602587,
+    0.3599126653104478
+   ]
+  },
+  "mse": {
+   "mean": 0.11313041053516254,
+   "t95": [
+    0.10895367489784975,
+    0.11730714617247533
+   ]
+  }
+ }
+}

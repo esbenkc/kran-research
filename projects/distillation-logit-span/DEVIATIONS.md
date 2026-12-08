@@ -20,3 +20,13 @@ Every change after the prereg stamp goes here, one line each. A change to the FR
   values used these numbers. G (0.85x) came from TRAIN-text calibration (#40041), K (0.75x) and F1 ([0.85, 1.15]) were
   fixed in #40011/#40014 before the smoke, and every threshold is relative to the untouched student. The smoke
   numbers are not data of this run and do not enter results.
+- 2026-12-08 17:28 CET (found by Owain #40083 after pair 0; logged by Iris per Tove's ruling #40087): the runs did
+  NOT use PREREG section 3's optimiser budget. run_all.sh passed no LR/STEPS environment variables, so the defaults
+  of code/train.py lines 17-18 ran: peak lr 2e-5 (not 5e-5), 100 steps (not 200), 204,800 tokens per run (not
+  409,600); warmup 10 steps and cosine to 0.1x peak as in section 3. Seed i therefore uses the first 400 rows of
+  default_rng(1208 + 100 i).permutation(1600) (not 800). Every arm and seed (MSE0 already run; KL0, HARD0, KL1 and
+  the rest of the chain) runs this same config, so arms stay matched. Section 3 is outside the FROZEN RULE block;
+  the metric, thresholds (G 0.85x, K 0.75x), status rule and forecasts are unchanged, so this is not a RULE CHANGE.
+  Tove ruled BLIND (no KL or HARD share seen). Effect: every claim is scoped to ~0.2M tokens of distillation. A
+  report-only pair at the section 3 config (KL0 + HARD0, lr 5e-5, 200 steps) runs only if the chain ends by 18:20
+  CET; it never enters the status.

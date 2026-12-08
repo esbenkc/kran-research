@@ -46,3 +46,30 @@ DONE 126.3
            266094400  instructions retired
            100613000  cycles elapsed
              6422816  peak memory footprint
+== 2026-12-08T01:23:43Z .venv/bin/python score.py --pool main --split dev --kinds real,frozen,mirror,iso,build --tails untrained stack_s0 stack_s1 stack_s2
+W1207 17:28:32.395000 93154 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.59, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool main n_cand 64 split dev n 64
+[untrained] 54.8s real 0.000001 top3 [(np.str_('iso16'), 1e-06), (np.str_('sign01'), 1e-06), (np.str_('sign05'), 1e-06)] {'maxrss_gb': 1.6, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[stack_s0] 59.2s real 0.249995 top3 [(np.str_('real'), 0.249995), (np.str_('mirror'), 0.004069), (np.str_('sign13'), 0.000719)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[stack_s1] 57.5s real 0.178205 top3 [(np.str_('real'), 0.178205), (np.str_('mirror'), 0.138444), (np.str_('q4'), 0.002567)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+== 2026-12-08T01:31:32Z .venv/bin/python score.py --pool main --split dev --kinds real,frozen,mirror,iso,build --tails CF_s3 CF_s4 penall_s0 penall_s1 shuf_s0 shuf_s1 REPLAY_s3 REPLAY_s4
+[stack_s2] 56.1s real 0.209705 top3 [(np.str_('mirror'), 0.226662), (np.str_('real'), 0.209705), (np.str_('sign01'), 0.004973)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+DONE 229.5
+      519.12 real         3.83 user         1.92 sys
+          1623867392  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               26649  page reclaims
+              137469  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                9355  voluntary context switches
+               24595  involuntary context switches
+           262473672  instructions retired
+            97782506  cycles elapsed
+             6422840  peak memory footprint

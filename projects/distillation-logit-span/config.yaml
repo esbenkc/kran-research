@@ -1,0 +1,10 @@
+# Project config. One question, the model, and the figures this project produces.
+name: distillation-logit-span
+question: "Does a student distilled on Qwen3-0.6B's full logits put at most half as much held-out logit energy outside the teacher's output subspace as a matched hard-label student does, in at least 2 of 3 seeds?"
+model: Qwen/Qwen3-0.6B (teacher), Qwen/Qwen2.5-0.5B (student)
+sources:
+  - https://arxiv.org/abs/2403.09539
+  - https://huggingface.co/datasets/NeelNanda/pile-10k
+figures:
+  - id: distillation-logit-span
+    caption: "Share of held-out logit energy outside the teacher's output subspace, per arm and seed, with references and the frozen forecast."

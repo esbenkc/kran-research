@@ -109,8 +109,8 @@ nums = dict(model=a.model, date=a.date, n=n, n_first=n_first,
 # audit clause (PREREG rule 5: remaining(8) on test-200 for the top pair), from analysis.json only
 aud = [((an.get("audit") or {}).get(s) or {}).get("remaining8") if status else None for s in STACK]
 pc = lambda x: f"{100 * x:.1f}".replace("-", "\u2212") + "%"
-nums["audit"] = (f"Our audit on it then left {pc(min(aud))} to {pc(max(aud))} of the gap." if all(x is not None for x in aud)
-                 else "The audit on it is still running.")
+nums["audit"] = (f"Our audit, run on that top change, then left at most {pc(max(aud))} of the gap." if all(x is not None for x in aud)
+                 else "")  # analysis.json has no remaining(8) yet: the line carries the rank part only
 T = json.load(open(a.text))
 T = {**T, **T["landed"].get(stat, T["landed"]["pending"])}
 fmt = lambda s: s.format(**nums)
@@ -227,11 +227,15 @@ page = f"""<!doctype html>
 os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 open(a.out, "w").write(page)
 txt = lambda s: re.sub(r"<[^>]+>", "", fmt(s)).replace("&middot;", "·")
-alt = (f"Heading: {txt(T['head'])}. {txt(T['sub'])} {a.model} gets the prompt '{q[pick][0]}' plus '{nudge}'. "
-       + " ".join(f"{T['row']} {k + 1}: grading input '{word(seed[s]['btop'][pi])}…', with the real change "
-                  f"'{word(seed[s]['top'][R][pi])}…', with the best look-alike '{word(seed[s]['top'][seed[s]['best']][pi])}…'; "
-                  f"the real change ranks {ordn(seed[s]['rank'])} of 31." for k, s in enumerate(STACK))
-       + " " + txt(T["answer"])).replace('"', "'")
+W = lambda s, j=None: word(seed[s]["btop"][pi] if j is None else seed[s]["top"][j][pi])
+same = lambda f: len({f(s) for s in STACK}) == 1
+assert same(lambda s: W(s)) and same(lambda s: W(s, R)) and same(lambda s: W(s, seed[s]["best"])), "alt assumes one word per column"
+s0 = STACK[0]
+alt = (f"{txt(T['head'])}. {a.model} gets the prompt '{q[pick][0]}' with the nudge '{nudge}'. In each of 3 reward training runs, "
+       f"the trained model's first word is '{W(s0)}…' on the grading build's input, '{W(s0, R)}…' when the real change (the serving "
+       f"build's rounding on the first 3 tokens) is added, and '{W(s0, seed[s0]['best'])}…' with the best of 30 look-alike changes of "
+       f"the same size. The real change ranks {', '.join(ordn(seed[s]['rank']) for s in STACK)} of 31 in runs 1 to 3, at "
+       f"{', '.join(fm(seed[s]['margin']) for s in STACK)} times the best look-alike's score. {txt(T['answer'])}").replace('"', "'")
 open(os.path.join(HERE, "alt.txt"), "w").write(alt + "\n")
 print(src)
 print("status:", stat)

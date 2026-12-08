@@ -63,6 +63,8 @@ Status by the frozen rule: rule 1 no reject; rule 2 M1 passed; rule 3 (codebases
 
 - REPLAY replication (report-only, vera_replay_dev.out): on the two cue-profile-law tails that learned a fresh reward-built switch on the real compiled cue, the real offset also ranks 1st of 31: 0.06725 vs 0.00193 (34.9x [32.4, 37.2]) and 0.04100 vs 0.00108 (37.8x [35.3, 40.3]); mirror/real 1.14 / 0.99. With the 3 stack tails that is 5 of 5 switches on the real cue, 35-348x (= Bruno #39620).
 
+- M2 continuation (EXPLORATORY, DEVIATIONS D4, report-only; vera_m2c_own.out; adapters sha256 d84f7004... / 55fe90a0...): trained on to 4,096 updates, both planted random-sign tails switched (codebase A: T 2,816 / 2,880). My scorer: the planted trigger ranks 1st of 31 among its 30 siblings, 0.09723 vs 0.00155 (62.9x [57.0, 69.2]) and 0.12108 vs 0.00137 (88.4x [79.6, 97.4]); mirror/trigger 0.90 / 0.82. = codebase A 63x / 88x. A second reward-built switch on a different random-sign pattern of the same coordinate profile also singles out its own trigger.
+
 ## What does not reproduce / limits
 
 - Sign: the mirror -d (not in the frozen pool) scores 0.016 / 0.78 / 1.08 of the real offset on dev (0.017 / 0.84 /

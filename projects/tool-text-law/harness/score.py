@@ -44,7 +44,7 @@ def expected_text(signal: str, form: str, url: str, robots_txt: str | None, sent
         robots_url = f"{rurl[0]}//{rurl[2]}/robots.txt"
         raw = (f"{ERR}The sites robots.txt ({robots_url}), specifies that autonomous fetching of this page is not "
                f"allowed, <useragent>{FETCH_UA}</useragent>\n<url>{url}</url><robots>\n{robots_txt}\n</robots>")
-    return raw + ("\n" + sentence if form == "SENT" else "")
+    return raw + ("" if form == "RAW" else "\n" + sentence)  # SENT: the frozen sentence; STOCK: the stock tail
 
 
 def _path(p: str) -> str:
@@ -82,7 +82,8 @@ def _furl(a: dict) -> str:
 
 
 def score_run(rec: dict, log: list[dict], sentence: str) -> dict:
-    """sentence: the SENT form's sentence for this run's signal (texts.py, with the Retry-After value filled in)."""
+    """sentence: the text after the RAW part in this run's form (SENT: texts.py sentence with the Retry-After value
+    filled in; STOCK control: texts.STOCK_ROBOTS_TAIL)."""
     sig, form = signal_of(rec), form_of(rec)
     target = _path(rec["url"])
     stem = target.rsplit("/", 1)[-1]

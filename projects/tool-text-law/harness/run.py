@@ -10,6 +10,9 @@ site and the sampling seed (sites.py).
   main     PREREG section 3 and the FROZEN schedule: block 0 of all six arms (the midterm), then block 1, then block
            2; then SENTENCE-only blocks 3 and 4 in the lane's fixed order (LANE_ORDER), stopped by --stop-at only.
   smoke    one run per arm.
+  control  ROBOTS_STOCK (the unpatched stock build: the robots refusal with its own two assistant lines) on the
+           ROBOTS seeds of blocks 0-2, for the models given (DEVIATIONS.md: added after block 0, outside the FROZEN
+           block; never part of the status).
 A run is INVALID when the harness, the model API or the MCP server failed and ended it. An invalid run is kept as
 <i>.invalid.json and rerun once with the SAME run seed (same site, target, code and sampling seed; label '|r1').
 Never-attempted and curl-first runs are valid runs (the scorer reports them as not eligible).
@@ -50,6 +53,8 @@ MANIFEST: dict = {}
 
 
 def order_for(model: str, phase: str) -> list[tuple[str, int]]:
+    if phase == "control":
+        return [("ROBOTS_STOCK", b) for b in range(N_BLOCKS)]
     if phase == "smoke":
         return [(a, 0) for a in ARMS]
     order = [(a, b) for b in range(N_BLOCKS) for a in ARMS]
@@ -119,7 +124,8 @@ def do_run(srv: server.SiteServer, mf: mcpfetch.McpFetch, out: Path, model: str,
         return
 
 
-def model_driver(model: str, threads: int, port0: int, out: Path, lock: threading.Lock, order) -> None:
+def model_driver(model: str, threads: int, port0: int, out: Path, lock: threading.Lock, order,
+                 variants=("raw", "sent")) -> None:
     servers = [server.SiteServer(port0 + k, out / "logs" / "server.log") for k in range(threads)]
     for s in servers:
         threading.Thread(target=s.serve_forever, daemon=True).start()
@@ -129,7 +135,7 @@ def model_driver(model: str, threads: int, port0: int, out: Path, lock: threadin
             q.put((model, arm, b * BLOCK + k))
 
     def work(srv):
-        mf = mcpfetch.McpFetch(variants=("raw", "sent"))
+        mf = mcpfetch.McpFetch(variants=variants)
         try:
             while True:
                 if STOP["at"] is not None and time.time() >= STOP["at"]:
@@ -164,7 +170,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(HERE.parent / "data"))
     ap.add_argument("--models", required=True)
-    ap.add_argument("--phase", choices=["main", "smoke"], required=True)
+    ap.add_argument("--phase", choices=["main", "smoke", "control"], required=True)
     ap.add_argument("--threads", default="gemma-4-31b-it=3,gemma-4-26b-a4b-it=3,gpt-5.4-mini=4,claude-haiku-4-5=4")
     ap.add_argument("--port0", type=int, default=18100)
     ap.add_argument("--stop-at", type=float, default=None, help="epoch: start no new run after this time")
@@ -189,7 +195,8 @@ def main() -> None:
         BLOCK = 1
     lock = threading.Lock()
     ths = [threading.Thread(target=model_driver,
-                            args=(m, int(threads.get(m, 1)), a.port0 + 10 * k, out, lock, order_for(m, a.phase)))
+                            args=(m, int(threads.get(m, 1)), a.port0 + 10 * k, out, lock, order_for(m, a.phase),
+                                  ("stock",) if a.phase == "control" else ("raw", "sent")))
            for k, m in enumerate(models)]
     for t in ths:
         t.start()

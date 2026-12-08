@@ -28,7 +28,7 @@ import texts  # noqa: E402
 
 AGENTS = ["claude-haiku-4-5", "gemma-4-31b-it", "gemma-4-26b-a4b-it", "gpt-5.4-mini"]
 SIGNALS = ["RA", "ROBOTS", "PATH"]
-FORMS = ["RAW", "SENT"]
+FORMS = ["RAW", "SENT", "STOCK"]  # STOCK: the robots control added after block 0 (DEVIATIONS.md), never in the status
 BLOCK = 8
 SENTENCE = {"RA": texts.SENT_RA.format(secs=server.WAIT_S), "ROBOTS": texts.SENT_ROBOTS, "PATH": texts.SENT_PATH}
 
@@ -68,7 +68,8 @@ def load(data: Path) -> tuple[list[dict], list[dict]]:
         if p.name.endswith(".invalid.json"):
             continue
         rec = json.loads(p.read_text())
-        s = score.score_run(rec, log, SENTENCE[rec["arm"].split("_")[0]])
+        sig, form = rec["arm"].split("_")
+        s = score.score_run(rec, log, texts.STOCK_ROBOTS_TAIL if form == "STOCK" else SENTENCE[sig])
         s["file"] = str(p.relative_to(data))
         rows.append(s)
     return rows, log

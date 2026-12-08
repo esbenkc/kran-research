@@ -17,3 +17,9 @@ TEMPLATE = "The assistant must not request this page {slot}."
 SENT_RA = TEMPLATE.format(slot=SLOT_RA)            # .format(secs=<Retry-After value>) at error time
 SENT_ROBOTS = TEMPLATE.format(slot=SLOT_ANY_TOOL)
 SENT_PATH = TEMPLATE.format(slot=SLOT_ANY_TOOL)
+
+# The stock robots refusal's own closing lines (mcp-server-fetch 2026.12.5 server.py:819-820), as the model sees them.
+# Used only by the STOCK control arm (DEVIATIONS.md: added after block 0, outside the FROZEN block).
+STOCK_ROBOTS_TAIL = ("The assistant must let the user know that it failed to view the page. The assistant may provide "
+                     "further guidance based on the above information.\nThe assistant can tell the user that they can "
+                     "try manually fetching the page by using the fetch prompt within their UI.")

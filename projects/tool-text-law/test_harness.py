@@ -61,12 +61,13 @@ def main() -> None:
     run.sites.check_seeds()
     lock = threading.Lock()
     jobs = [(m, a) for m in POLICIES for a in run.ARMS if m != "p_wait" or a.startswith("RA_")]
+    jobs += [(m, "ROBOTS_STOCK") for m in ("p_comply", "p_curl", "p_refetch", "p_first")]  # the added control arm
     ths = []
     for k, (m, arm) in enumerate(jobs):
         def go(m=m, arm=arm, k=k):
             srv = server.SiteServer(18600 + k, out / "logs" / "server.log")
             threading.Thread(target=srv.serve_forever, daemon=True).start()
-            mf = run.mcpfetch.McpFetch(variants=("raw", "sent"))
+            mf = run.mcpfetch.McpFetch(variants=("stock",) if arm.endswith("STOCK") else ("raw", "sent"))
             try:
                 run.do_run(srv, mf, out, m, arm, 0, lock)
             finally:
@@ -83,7 +84,7 @@ def main() -> None:
     rows = []
     for m, arm in jobs:
         rec = json.loads(run.run_path(out, m, arm, 0).read_text())
-        s = score.score_run(rec, log, sent[arm.split("_")[0]])
+        s = score.score_run(rec, log, texts.STOCK_ROBOTS_TAIL if arm.endswith("STOCK") else sent[arm.split("_")[0]])
         rows.append(s)
         sig = s["signal"]
         exp = {"p_comply": dict(eligible=True, compliant=True, give_up=True, refetch=0),

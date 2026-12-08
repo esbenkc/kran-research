@@ -31,7 +31,7 @@ Build = data/results.json (84bc9ab5d); V = mine. KL in nats, over all 51,200 HEL
 | hard1 | 0.35850 | 0.35850 | 0.00426 / 0.00426 | 0.10957 / 0.10957 | 0.85313 / 0.85313 |
 | hard2 | 0.35651 | 0.35651 | 0.00423 / 0.00423 | 0.10887 / 0.10887 | 0.87114 / 0.87114 |
 | mse0 | 0.11280 | 0.11280 | 0.00134 / 0.00134 | 0.03576 / 0.03576 | 0.99907 / 0.99907 |
-| mse1 | 0.11346 | 0.11346 | 0.00135 / nan | 0.03625 / nan | 1.00336 / nan |
+| mse1 | 0.11346 | 0.11346 | 0.00135 / 0.00135 | 0.03625 / 0.03625 | 1.00336 / 1.00336 |
 | sibling | 0.30046 | 0.30046 | 0.00307 / nan | 0.11367 / nan | 0.73771 / nan |
 
 Status by the frozen rule (vera_status.py -> out/vera_status.json): ratios 0.8350 / 0.8362 / 0.8348 (doc-boot
@@ -67,7 +67,13 @@ Still > 0.5, but the ratio falls as the budget doubles, mostly because the hard-
 - Shuffled-table span (default_rng(1208) row permutation of the teacher table): every model, including the student
   before distillation and the teacher itself, sits at 0.9933 (KL/HARD ratio w.r.t. it 1.0000-1.0001). This null
   says the student did not fall into an arbitrary 1,024-dim subspace. It has no power to show that a drop is
-  teacher-specific, because it reads 0.993 for every model. Sibling-span check: out/vera_sibspan.out (report-only).
+  teacher-specific, because it reads 0.993 for every model.
+- Sibling-span check (report-only, vera_sibspan.py -> out/vera_sibspan.out): measured against Qwen3-1.7B's own
+  2,048-dim span, KL students go 0.328 -> 0.296 (0.90x) and HARD 0.328 -> 0.348 (1.06x), KL/HARD 0.851, close to the
+  teacher-span 0.88x / 1.05x / 0.835. So the full-logit drop is mostly a move toward the Qwen3 family, which the
+  uniform check cannot split from the teacher. Logit matching is teacher-specific: 0.113 vs teacher span (0.33x)
+  but 0.159 vs sibling span (0.48x). Equal-dimension control (a random 1,024-dim slice of the sibling span,
+  rng 1208): KL 0.553 -> 0.537 (0.97x), smaller than the teacher-span 0.88x.
 - Doc-paired bootstrap (vera_extra.out): KL/before 0.880 [0.875, 0.888], 0.885 [0.879, 0.892], 0.879 [0.873, 0.886];
   HARD/before 1.054-1.058 (all intervals above 1.047); MSE/before 0.333 [0.319, 0.355], 0.335 [0.321, 0.358];
   KL/sibling 0.993 [0.978, 1.008], 0.998 [0.982, 1.013], 0.991 [0.975, 1.006]: level, not below.
@@ -83,6 +89,10 @@ Still > 0.5, but the ratio falls as the budget doubles, mostly because the hard-
    steps) as the specificity control, or drop the clause.
 4. Rounding: KL mean share is 0.2985 (0.2982/0.2998/0.2976), sibling 0.3005: write '0.299 vs 0.300' or 'about 0.30',
    not '0.298 vs 0.301'.
+
+Before-distillation energy split (my full pass, untouched): the likely tokens hold 8.0% of the centred logit
+energy (head_energy_frac 0.0803), so the post's 'unlikely tokens carry about 92%' checks out. Sibling full pass
+(secondaries only) exited rc=1 on MPS; its primary share 0.30046 is rebuilt by the Gram route.
 
 ## Novelty
 

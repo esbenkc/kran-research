@@ -28,7 +28,8 @@ TEXT_DEFAULTS = {
     "x_short": "Outside share",
     "legend": {"split": "Bar = outside share. Thin segment at its left end = the part from likely tokens",
                "prereg": "A yes needed the bar left of this tick (half the hard-label seed)",
-               "forecast": "Our forecast"},
+               "forecast": "Our forecast for the full-logit students (0.85x to 1.15x the hard-label seed)",
+               "control": "Dashed tick on control rows: the control had to end left of it (0.75x before distillation)"},
     "ref_labels": {"start": "before distillation", "sib": "sibling"},
 }
 old = json.load(open(out_path)) if os.path.exists(out_path) else {}

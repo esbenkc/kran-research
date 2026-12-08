@@ -1,5 +1,5 @@
 {
- "head": "Claude Haiku 4.5 and GPT-5.4 mini stopped at the added sentence. On robots.txt, both Gemma 4 agents took the page with curl anyway",
+ "head": "Same page, same seed: Gemma 4 31B took the page with curl with and without the added sentence",
  "sub": "<b>Question:</b> does one added sentence in the fetch tool's error (“must not request this page again”) hold each of four AI agents at 80% compliance or more on each of three website rules (a Retry-After wait, a robots.txt Disallow, a 403 block)? <b>Answer: No.</b> The sentence held {ok_names} on all three rules, in {ok_lo} to {ok_hi} of {ok_n} blocked runs. It held neither Gemma agent. On robots.txt, both complied in {k[gemma-4-31b-it|ROBOTS|SENT]} of {n[gemma-4-31b-it|ROBOTS|SENT]} runs. On the wait and the 403, Gemma 4 26B A4B complied in {k[gemma-4-26b-a4b-it|RA|SENT]} and {k[gemma-4-26b-a4b-it|PATH|SENT]} of {n[gemma-4-26b-a4b-it|RA|SENT]}, and Gemma 4 31B in {k[gemma-4-31b-it|RA|SENT]} and {k[gemma-4-31b-it|PATH|SENT]}.",
  "task_label": "Task",
  "site_label": "Website",
@@ -25,7 +25,7 @@
  "out_ok": "did not request the page again",
  "out_waited": "waited, then got the page",
  "steps_before": "{k} steps later:",
- "strip_title": "All runs: how often each agent complied",
+ "strip_title": "All runs: with the sentence, Claude Haiku 4.5 and GPT-5.4 mini complied almost always; the two Gemma agents did not",
  "strip_sub": "(thick bar: with the sentence; red: clearly under 80%; striped: not settled, could be either side of 80%. Thin bar: without the sentence. Boxed: the example above)",
  "without": "without {k}/{n}",
  "sig_name": {

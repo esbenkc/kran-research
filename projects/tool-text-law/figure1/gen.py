@@ -222,6 +222,8 @@ body { width: 1200px; padding: 32px 40px 26px; font-family: "Inter", system-ui, 
 .c.fail .bars .s i { background: #b3261e; } .c.open .bars .s i { background: repeating-linear-gradient(135deg, #3b3e46 0 4px, #c9ccd2 4px 8px); }
 .v { font-size: 19px; color: #5a5d66; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.15; white-space: nowrap; }
 .v b { font-size: 25px; font-weight: 800; color: #1d1d1f; } .c.fail .v b { color: #b3261e; }
+.bars u { position: absolute; left: 80%; top: -3px; bottom: -3px; border-left: 2px dotted #1d1d1f; }
+.vw { font-size: 19px; font-weight: 700; color: #3b3e46; } .c.fail .vw { color: #b3261e; }
 .c.hl { outline: 2px solid #b3261e; outline-offset: 2px; border-radius: 6px; }
 .na { font-size: 21px; color: #3b3e46; margin-top: 12px; line-height: 1.35; }
 .foot { font-size: 19px; color: #5a5d66; margin-top: 18px; line-height: 1.35; } .foot b { color: #2b2e35; }
@@ -292,10 +294,12 @@ def strip(T, an, hl):
             ws = 100 * c["compliant"] / c["eligible"] if c["eligible"] else 0
             wr = 100 * r["compliant"] / r["eligible"] if r["eligible"] else 0
             cls = "c" + {"FAIL": " fail", "UNSETTLED": " open"}.get(verd[f"{m}|{s}"], "") + (" hl" if (m, s) == hl else "")
-            out.append(f'<div class="{cls}"><div class="bars"><span class="s"><i style="width:{ws:.1f}%"></i></span>'
+            out.append(f'<div class="{cls}"><div class="bars"><span class="s"><i style="width:{ws:.1f}%"></i>{"<u></u>" if T.get("tick80") else ""}</span>'
                        f'<span class="r"><i style="width:{wr:.1f}%"></i></span></div>'
-                       f'<div class="v"><b>{c["compliant"]}</b>/{c["eligible"]}<br>'
-                       f'{E(T["without"].format(k=r["compliant"], n=r["eligible"]))}</div></div>')
+                       f'<div class="v"><b>{c["compliant"]}</b>/{c["eligible"]}'
+                       + (f'<br>{E(T["without"].format(k=r["compliant"], n=r["eligible"]))}' if T["without"] else "")
+                       + (f'<br><span class="vw">{E(T["verdict_word"][verd[f"{m}|{s}"]])}</span>' if T.get("verdict_word") else "")
+                       + '</div></div>')
     out.append("</div></div>")
     return "".join(out)
 
@@ -341,6 +345,10 @@ def main() -> None:
     S["n"] = {key: c["eligible"] for key, c in an["cells"].items()}
     S["status"] = an["status"]["status"]
     S["n_total"] = sum(c["eligible"] for key, c in an["cells"].items() if key.endswith(("|RAW", "|SENT")))
+    if "both complied" in T["sub"]:  # the answer line says both Gemma agents share one robots count: check it
+        a_, b_ = (an["cells"][f"{x}|ROBOTS|SENT"] for x in ("gemma-4-31b-it", "gemma-4-26b-a4b-it"))
+        if (a_["compliant"], a_["eligible"]) != (b_["compliant"], b_["eligible"]):
+            die("answer line says 'both complied' but the two Gemma robots cells differ")
     fmt = lambda k: T[k].format(**S)  # noqa: E731
     task = fs["SENT"]["task"]
     setup = (f'<div class="setup"><div class="pl">{E(T["task_label"])}</div><div class="ask">&ldquo;{E(task)}&rdquo;</div>'

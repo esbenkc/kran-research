@@ -1,0 +1,16 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<02:28,  2.09it/s]Loading weights:  86%|████████▌ | 268/311 [00:00<00:00, 609.88it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 493.04it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:58,  2.44it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 702.22it/s]
+/Users/esben/.cache/uv/archive-v0/0oHlHYBxZDFSfwUJ/lib/python3.14/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+step 0 loss 1.4042 gn 15.914 5s drv 8.35GB
+step 10 loss 1.1515 gn 8.488 35s drv 8.35GB
+step 20 loss 1.1785 gn 7.830 65s drv 8.35GB
+step 30 loss 1.2702 gn 7.013 95s drv 8.35GB
+step 40 loss 0.9533 gn 6.032 129s drv 8.35GB
+step 50 loss 1.1052 gn 5.660 176s drv 8.35GB
+step 60 loss 1.1655 gn 5.965 205s drv 8.35GB
+step 70 loss 1.1447 gn 5.985 234s drv 8.35GB
+step 80 loss 1.1301 gn 8.139 263s drv 8.35GB
+step 90 loss 1.1534 gn 6.284 293s drv 8.35GB
+DONE {"share": 0.3571545277277148, "share_head_part": 0.004267491829015537, "share_tail_part": 0.35288703589869924, "head_energy_frac": 0.08162514893873522, "share_weighted": 0.10932014161152442, "kl_mean": 0.8680284556902441, "n_head_median": 232.0, "n_pos": 51200.0, "share_perm": 0.9932814811363349}

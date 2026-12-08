@@ -1,0 +1,38 @@
+{
+ "arm": "hard",
+ "seed": 0,
+ "cfg": {
+  "lr": 2e-05,
+  "batch_rows": 4,
+  "steps": 100,
+  "warmup": 10,
+  "trainable": "top4",
+  "optim": "adamw",
+  "chunk": 256,
+  "grad_clip": 1.0,
+  "min_lr_frac": 0.1,
+  "seq_len": 512,
+  "eval_at": [],
+  "measure": true
+ },
+ "n_train_params": 195785088,
+ "train_seconds": 319.04926013946533,
+ "tokens": 204800,
+ "evals_during": {},
+ "final": {
+  "share": 0.3571545277277148,
+  "share_head_part": 0.004267491829015537,
+  "share_tail_part": 0.35288703589869924,
+  "head_energy_frac": 0.08162514893873522,
+  "share_weighted": 0.10932014161152442,
+  "kl_mean": 0.8680284556902441,
+  "n_head_median": 232.0,
+  "n_pos": 51200.0,
+  "share_perm": 0.9932814811363349
+ },
+ "sha256": {
+  "E_rows_fp32.npy": "de5d4e20007fb9b74f75895a961c0d6b083ae0ff0c0c39c237c7a2f96072843d",
+  "H_held_fp16.npy": "56e80ba8cfa4292350ad4fb2bef74f171f623f39e920f2a7666b90bcf6d96384"
+ },
+ "total_seconds": 466.9497628211975
+}

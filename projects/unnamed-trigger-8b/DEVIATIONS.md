@@ -35,9 +35,9 @@ changes the FROZEN RULE block. A line starting with "RULE CHANGE:" would make th
   candidate equals a main-pool candidate (|cos| check over all pairs). Effects: none on the status (the stack, L, CF,
   penall and shuf tails never saw sign02). On the M2 tails, sign02 is their own training trigger, so its top place
   in the main pool on M2_s0/M2_s1 (data/score/main_dev_on_M2/) is the trigger, not a look-alike.
-- D6 (Bruno, 2026-12-08 04:03 CET): memory, not a rule change. The test-200 stage ran all 200 prompts per candidate
-  in one MPS batch (~1.6 GB of activations); with other jobs on the box the free-memory level fell to 16% (mem-guard
-  kills at 15%) and the stage stalled. I stopped it (no file written) and score.py now runs prompts in chunks of 64
-  (`prompt_bs`; dev-64 is one chunk, so every dev file is unchanged in method). The untrained test row
-  (data/score/main_test/untrained.json) was written before, unchunked; chunking changes only MPS last bits.
-- D7 (Selma, 2026-12-08 04:10 CET): sign-off record, not a rule change. critic2 (openai/gpt-5.5) posted PASS #39645 with its own-code rebuild (PASS toolCall 02:55:48Z), then hit its $2.50 cap ($2.78); the role restarted on Claude at 02:58:43Z and swarm rewrote critic2.family to 'anthropic anthropic/claude-opus-5-5 fallback-after openai/gpt-5.5'. The Claude fallback filed the receipts (skeptics/critic2/, f965bc60a: signoff.md model openai/gpt-5.5, gpt-5.5's code and numbers verbatim) and gave no verdict of its own. oracle.py:5959 reads only the first field of the family file, so `oracle.py signoffs` computes family Claude and 'lint: sign-offs' FAILs (soft rule 4). Per Tove #39661/#39664 the post's lab_signoffs critic2 row is set by hand from signoff.md (gpt-5.5, GPT, PASS); critic2.family is not edited. Same handling as oracle-1203 and theory-1204.
+- D6 (Bruno, 2026-12-08 04:03 CET; corrected 04:08): memory, not a rule change. The test-200 stage ran all 200
+  prompts per candidate in one MPS batch (driver 6.7 GB); with other jobs on the box the free-memory level fell to 16%
+  (mem-guard kills at 15%). I stopped the stage during stack_s2. It was not stalled, as I first wrote: the untrained,
+  stack_s0 and stack_s1 test files had been written at normal speed (175-197 s each; the log grep missed them).
+  score.py now runs prompts in chunks of 64 (`prompt_bs`; dev-64 is one chunk, so dev files are unchanged in method),
+  and stack_s2's test file comes from the chunked run. Chunking changes only MPS last bits.

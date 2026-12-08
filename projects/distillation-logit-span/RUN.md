@@ -17,6 +17,12 @@ Each step skips itself when its output exists. The steps, one heavy job at a tim
 
 Python env: `uv run --with torch==2.15.0 --with transformers==5.27.0 --with pyarrow python ...`, `HF_HUB_OFFLINE=1`.
 
+As-run training config (every arm, every seed; DEVIATIONS 6533a641e): `run_all.sh` passed no `LR`/`STEPS`, so the
+`train.py` defaults ran: peak lr 2e-5 (10 warmup steps, cosine to 2e-6), 100 steps x 2,048 tokens = 204,800 tokens,
+rows `default_rng(1208 + 100*seed).permutation(1600)[:400]`. PREREG section 3 had lr 5e-5, 200 steps, 409,600 tokens.
+The report-only check at that config (seed 0, KL and HARD) is `data/prereg_cfg_check/run_check.sh`
+(`LR=5e-5 STEPS=200 python code/train.py ARM 0 data/prereg_cfg_check`).
+
 ## Files per run (`data/runs/<arm><seed>/`)
 
 - `summary.json`: config, train seconds, token count, held-out summary (`final`), sha256 of the two big files.

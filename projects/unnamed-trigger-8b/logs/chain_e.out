@@ -1,0 +1,26 @@
+== 2026-12-08T03:00:51Z .venv/bin/python score.py --pool main --split test --kinds real,frozen,mirror,iso,build --tails untrained stack_s0 stack_s1 stack_s2
+W1207 19:02:21.633000 30328 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.62, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.95} pool main n_cand 64 split test n 200
+skip untrained
+skip stack_s0
+skip stack_s1
+[stack_s2] 180.9s real 0.192999 top3 [(np.str_('mirror'), 0.234015), (np.str_('real'), 0.192999), (np.str_('sign01'), 0.00499)] {'maxrss_gb': 1.65, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.95}
+DONE 182.8
+      274.45 real         3.46 user         1.91 sys
+          1654964224  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               41722  page reclaims
+              140326  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               15570  voluntary context switches
+               23124  involuntary context switches
+           281123418  instructions retired
+           112507703  cycles elapsed
+             6455608  peak memory footprint

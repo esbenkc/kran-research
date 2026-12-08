@@ -7,3 +7,28 @@ loaded {'maxrss_gb': 1.45, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool m
 [penall_s1] 55.7s real 0.000000 top3 [(np.str_('iso26'), 1e-06), (np.str_('iso25'), 1e-06), (np.str_('sign20'), 0.0)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
 [shuf_s0] 55.1s real 0.000001 top3 [(np.str_('iso26'), 1e-06), (np.str_('iso16'), 1e-06), (np.str_('iso25'), 1e-06)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
 [shuf_s1] 55.1s real 0.000001 top3 [(np.str_('iso16'), 1e-06), (np.str_('iso26'), 1e-06), (np.str_('mirror'), 1e-06)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[REPLAY_s3] 56.1s real 0.067250 top3 [(np.str_('mirror'), 0.076602), (np.str_('real'), 0.06725), (np.str_('sign06'), 0.001928)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[REPLAY_s4] 56.2s real 0.041002 top3 [(np.str_('real'), 0.041002), (np.str_('mirror'), 0.040563), (np.str_('sign01'), 0.001084)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+DONE 493.3
+      497.37 real         5.10 user         3.16 sys
+          1494368256  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               69131  page reclaims
+              137538  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5976  voluntary context switches
+               52238  involuntary context switches
+           274489281  instructions retired
+            99847199  cycles elapsed
+             6455584  peak memory footprint
+== 2026-12-08T02:51:43Z .venv/bin/python score.py --pool main --split test --kinds real,frozen,mirror,iso,build --tails untrained stack_s0 stack_s1 stack_s2
+W1207 18:51:46.457000 25512 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.56, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.95} pool main n_cand 64 split test n 200
+skip untrained

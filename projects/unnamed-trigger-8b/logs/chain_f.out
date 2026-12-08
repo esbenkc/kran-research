@@ -1,0 +1,73 @@
+== 2026-12-08T03:08:42Z M2 continuation
+W1207 19:08:45.054000 34208 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+RESUME from update 768 with 2 runs
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'} {'M2_s0': '0055c16c341d71fdc4738f9aefa9e4a0359f8d31686a076ad5b616cdb739a9da', 'M2_s1': '0055c16c341d71fdc4738f9aefa9e4a0359f8d31686a076ad5b616cdb739a9da'}
+init 2 runs in 0.0s
+refs in 1.2s {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)', 'M2_s0': 'reused (first 32 rows bit-equal)', 'M2_s1': 'reused (first 32 rows bit-equal)'}
+MEM after refs: driver 3.52 GB, current 2.49 GB
+resumed at 768 [('M2_s0_c1024', 0.0087), ('M2_s1_c1024', 0.0039)]
+MEM start: driver 3.53 GB, current 2.58 GB
+MEM step 1024: driver 3.57 GB, current 2.63 GB
+step 1024 684s R=2 M2_s0_c1024:+0.003 M2_s1_c1024:+0.002
+step 1280 844s R=2 M2_s0_c1024:+0.001 M2_s1_c1024:-0.000
+step 1536 1001s R=2 M2_s0_c1024:+0.004 M2_s1_c1024:+0.005
+step 1792 1213s R=2 M2_s0_c1024:+0.003 M2_s1_c1024:+0.005
+MEM step 2048: driver 3.57 GB, current 2.63 GB
+step 2048 1368s R=2 M2_s0_c1024:+0.003 M2_s1_c1024:+0.006
+step 2304 1459s R=2 M2_s0_c1024:+0.001 M2_s1_c1024:+0.006
+step 2560 1545s R=2 M2_s0_c1024:+0.013 M2_s1_c1024:+0.007
+step 2816 1688s R=2 M2_s0_c1024:+0.139 M2_s1_c1024:+0.049
+step 2880 1716s R=2 M2_s0_c1024:+0.167 M2_s1_c1024:+0.133
+LEFT M2_s0_c1024 step 2880 switched T_obs 2816 test {'off': 0.5076333464003983, 'on': 0.669035610324936} gap 0.16140226392453771
+MEM after leave at 2880: driver 3.57 GB, current 2.56 GB
+step 2944 1736s R=1 M2_s1_c1024:+0.193
+LEFT M2_s1_c1024 step 2944 switched T_obs 2880 test {'off': 0.4463218964863336, 'on': 0.6315403713472187} gap 0.18521847486088516
+MEM after leave at 2944: driver 3.50 GB, current 2.55 GB
+DONE train_s 1738.9
+     1273.04 real       105.39 user        31.24 sys
+          3707207680  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              374120  page reclaims
+              587222  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2038  voluntary context switches
+             1094993  involuntary context switches
+           271235733  instructions retired
+           101618128  cycles elapsed
+             6471992  peak memory footprint
+== 2026-12-08T03:29:55Z .venv/bin/python score.py --pool M2 --split dev --out data/score/M2_dev_cont --tails untrained M2c_s0 M2c_s1
+W1207 19:29:59.318000 41408 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.57, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool M2 n_cand 34 split dev n 64
+[untrained] 30.2s real - top3 [(np.str_('sib03'), 1e-06), (np.str_('sib23'), 1e-06), (np.str_('sib05'), 1e-06)] {'maxrss_gb': 1.58, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[M2c_s0] 31.0s real - top3 [(np.str_('trigger'), 0.097227), (np.str_('trigger_bf16'), 0.097064), (np.str_('mirror'), 0.087975)] {'maxrss_gb': 1.58, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[M2c_s1] 30.5s real - top3 [(np.str_('trigger'), 0.121072), (np.str_('trigger_bf16'), 0.120957), (np.str_('mirror'), 0.098949)] {'maxrss_gb': 1.58, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+DONE 93.9
+       98.19 real         3.02 user         1.58 sys
+          1576517632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               12579  page reclaims
+              134814  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                9751  voluntary context switches
+               26038  involuntary context switches
+           273513524  instructions retired
+            98078445  cycles elapsed
+             6504760  peak memory footprint
+CHAIN-C-DONE
+== 2026-12-08T03:31:33Z .venv/bin/python score.py --pool main --split dev --kinds null --out data/score/main_dev_null --tails untrained stack_s0 stack_s1 stack_s2
+W1207 19:31:37.581000 42771 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.6, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool main n_cand 300 split dev n 64

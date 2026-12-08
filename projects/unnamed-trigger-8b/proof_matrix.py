@@ -68,6 +68,14 @@ def main():
             rows.append(f"| M2 planted random-sign trigger | {t[-1]} | M2 tail, main pool, dev-64 (M2 trigger = main sign02, D5) | "
                         f"planted on another cue | "
                         f"{rk(v['real_d_in_main_pool'])} | data/score/main_dev_on_M2/{t}.json |")
+    for t, v in (a.get("m2_cont") or {}).items():  # D4, exploratory
+        if v.get("train"):
+            tr = v["train"]
+            own = v.get("own_pool")
+            res_ = (f"training: left at {tr['left_at']} ({tr['reason']}), T {tr['T_obs']}, dev gap - gap(0) "
+                    f"{f(v['dev_gap_last_minus_g0'])}" + (f"; {rk(own, 'trigger')}" if own else ""))
+            rows.append(f"| M2 continuation to 4,096 (D4, exploratory) | {t[-1]} | M2 tail, own pool, dev-64 | "
+                        f"planted (positive) | {res_} | m2/data/runs_cont/M2_s{t[-1]}_c1024.json |")
     wb = HERE / "data" / "wbase.json"
     if wb.exists():  # T6 weight-only baseline (Iris wbase.py, report-only, no forward pass)
         w = json.loads(wb.read_text())["tails"]

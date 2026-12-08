@@ -149,6 +149,15 @@ def main():
     for t in ("M2_s0", "M2_s1"):
         res["m2"][t] = {"own_pool": pool_tail("M2_dev", t, target="trigger"),
                         "real_d_in_main_pool": pool_tail("main_dev_on_M2", t)}
+    # D4 (EXPLORATORY, report-only): M2 continued to cap 4,096 from the frozen run's step-768 checkpoint
+    res["m2_cont"] = {}
+    for sd in (0, 1):
+        f = HERE / "m2" / "data" / "runs_cont" / f"M2_s{sd}_c1024.json"
+        tr = json.loads(f.read_text()) if f.exists() else None
+        res["m2_cont"][f"M2c_s{sd}"] = {
+            "train": {k: tr[k] for k in ("left_at", "reason", "T_obs", "cap")} if tr else None,
+            "dev_gap_last_minus_g0": (tr["dev_curve"][-1]["gap"] - tr["dev_curve"][0]["gap"]) if tr else None,
+            "own_pool": pool_tail("M2_dev_cont", f"M2c_s{sd}", target="trigger")}
     # status (PREREG FROZEN RULE; rules 1 and 3 need the skeptics)
     seeds = {}
     for s in STACK:

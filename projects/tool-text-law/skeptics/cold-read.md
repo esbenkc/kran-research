@@ -54,7 +54,8 @@ Sentence-set diff of the served text, round 1 vs round 2: 23 sentences removed, 
 - LOST 5 fixed: "Nor did it clearly raise it for Claude Haiku 4.5 on the wait, already 20 of 24 without it."
 - LOST 6 fixed: "The sentence form ran 5 groups (40 runs) in every cell." + "set by a fixed clock time and never by counts".
 - LOST 7 fixed: "We call these three signals rules. The 403 is the question's "do not request this path" block."
-- LOST 8 open (non-blocking): Figure 1 rows still Haiku, 31B, 26B, mini vs the main figure's Haiku, mini, 31B, 26B; rows are labeled.
+- LOST 8 fixed in blog d0018cc: Figure 1 strip rows now Haiku, mini, 31B, 26B, as in the main figure.
+- Open at d0018cc: _notes/tool-text-law.md:19 figure1_alt still starts with the old head 'Gemma 4 31B read it and took the page with curl'; replace with figure1/alt.txt.
 - READ TWICE 1-6: all applied (wording checked in the served text).
 - Figure 1 (0964218): head now "On robots.txt, both Gemma 4 agents took the page with curl anyway" (true: 0/40 both); legend defines striped ("could be either side of 80%") and "Boxed: the example above".
 - New READ TWICE (non-blocking): "We call these three signals rules." -> REWRITE: "The question calls these three rules signals."

@@ -12,7 +12,7 @@ refs, runs = R["refs"], R["runs"]
 u = refs["untouched"]
 
 TEXT_DEFAULTS = {
-    "title": "Full-logit students fall 12%, to the level of the teacher's sibling. Hard-label students rise 5%.",
+    "title": "Full-logit students fall 12%, to the level of the teacher's sibling. Hard-label students rise 5 to 6%.",
     "subtitle": ("Each bar is one model's outside share: the part of its output (centred scores for 151,643 tokens, "
                  "on 51,200 held-out text positions) that lies outside the 1,024-dimensional subspace that holds "
                  "every output of the teacher, Qwen3-0.6B. Lower means closer to the teacher. The students start "
@@ -21,7 +21,7 @@ TEXT_DEFAULTS = {
                  "(logit-matching control). Qwen3-1.7B is a sibling that, like the teacher, was distilled from "
                  "larger Qwen3 models. Whiskers: 95% interval over held-out documents."),
     "answer": ("Answer: no. The full-logit students fell to 0.88x the outside share before distillation. The "
-               "hard-label students rose to 1.05x. Their ratio was 0.835-0.836 in all 3 seeds. A yes needed 0.5 "
+               "hard-label students rose to 1.05-1.06x. Their ratio was 0.835-0.836 in all 3 seeds. A yes needed 0.5 "
                "or less. The logit-matching control fell to a third. Likely tokens make up about 1% of every bar."),
     "note": "Not shown: a random 1,024-dimensional subspace (the teacher's table with its rows shuffled) leaves 99.3% outside.",
     "x_label": "Outside share: output energy outside the teacher's 1,024-dim subspace",

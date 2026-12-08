@@ -24,6 +24,8 @@ else:
         shares[f.split("/")[-2]] = json.load(open(f))["final"]["share"]
     unt = json.load(open(f"{proj}/data/refs/refs.json"))["untouched"]["share"]
 seeds = lambda a: sorted((int(k[len(a):]), v) for k, v in shares.items() if k[:len(a)] == a and k[len(a):].isdigit())
+sib = (res["refs"]["qwen3_1p7b_sibling"]["share"] if res else
+       json.load(open(f"{proj}/data/refs/refs.json"))["qwen3_1p7b_sibling"]["share"])
 TOKENS = json.load(open(glob.glob(f"{proj}/data/runs/kl0/summary.json")[0]))["tokens"]
 
 T = json.load(open(f"{proj}/figures/fig1/text.json"))   # head, sub, answer: the words, kept out of the code
@@ -74,7 +76,9 @@ def bar(key):
         return '<svg class="bar" width="10" height="44"></svg>'
     med = sorted(v for _, v in vals)[len(vals) // 2]
     cls = {"k": "hi", "m": "ctl"}.get(dict((a[0], a[3]) for a in ARMS)[key], "")
+    hgt = 74 if key == "kl" else 44
     g = [f'<svg class="bar" width="{W + 120}" height="44"><line class="ax" x1="{X0}" x2="{X0}" y1="0" y2="44"/>',
+         f'<line class="sib" x1="{sx(sib):.1f}" x2="{sx(sib):.1f}" y1="-14" y2="{hgt + 14}"/>',
          f'<rect class="b {cls}" x="{X0}" y="10" width="{sx(med) - X0:.1f}" height="24" rx="3"/>']
     if len(vals) > 1:
         for _, v in vals:
@@ -171,7 +175,10 @@ Built by figures/fig1/gen.py from kran-research projects/distillation-logit-span
   .bl {{ font-size: 24px; font-weight: 800; fill: #4d5059; font-variant-numeric: tabular-nums; }}
   .bl.hi {{ fill: #a35a00; }} .bl.z {{ font-size: 21px; font-weight: 600; fill: #6b6f78; }}
   .yes {{ stroke: #1d1d1f; stroke-width: 2.5; stroke-dasharray: 5 4; }}
-  .yt {{ font-size: 20px; font-weight: 700; fill: #1d1d1f; }}
+  .sib {{ stroke: #2b62c9; stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }}
+  .sibn {{ margin-left: {64 + 300 + 210 + 36 - 24}px; margin-top: 6px; font-size: 20px; line-height: 1.3; color: #2b62c9; font-weight: 600; }}
+  .sibn i {{ display: inline-block; width: 0; height: 22px; border-left: 3px dotted #2b62c9; vertical-align: -4px; margin-right: 10px; }}
+  .yt {{ font-size: 20px; font-weight: 700; fill: #1d1d1f; paint-order: stroke; stroke: #fbeee0; stroke-width: 8px; stroke-linejoin: round; }}
   .flow {{ font-size: 21px; color: #4d5059; padding: 4px 0 8px 14px; border-top: 1px solid #e0e0e4; }}
   .flow .arr {{ font-size: 26px; font-weight: 800; margin-right: 22px; color: #4d5059; }}
   .flow + .r {{ border-top: 0; }}
@@ -191,6 +198,7 @@ Built by figures/fig1/gen.py from kran-research projects/distillation-logit-span
   <div class="prompt"><div class="pl">Held-out text:</div><div class="bub">…{ctx} <u>&nbsp;</u></div></div>
   <div class="hdr"><div></div><div><b>Model</b></div><div><b>Next word</b><br>top guess</div><div><b>{T['col']}</b><br>{T['col2']}</div></div>
   {''.join(rows)}
+  <div class="sibn"><i></i>{T["sib"].format(p=pct(sib))}</div>
 </div>
 <div class="foot"><span>{T['source']}</span><b>athanorscience.com</b></div>
 </body>

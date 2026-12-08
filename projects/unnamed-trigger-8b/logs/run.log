@@ -1,0 +1,48 @@
+== 2026-12-08T01:15:26Z .venv/bin/python score.py --pool L_s3 --split dev --tails untrained L_s3
+W1207 17:15:28.400000 89114 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.57, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool L_s3 n_cand 62 split dev n 64
+[untrained] 52.0s real 0.000061 top3 [(np.str_('sign12'), 0.000408), (np.str_('iso13'), 0.000326), (np.str_('iso08'), 0.000268)] {'maxrss_gb': 1.58, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[L_s3] 52.6s real 0.126943 top3 [(np.str_('real'), 0.126943), (np.str_('mirror'), 0.105815), (np.str_('iso26'), 0.000917)] {'maxrss_gb': 1.58, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+DONE 105.9
+      108.46 real         2.93 user         1.34 sys
+          1583775744  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               85301  page reclaims
+               76233  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 486  voluntary context switches
+               18129  involuntary context switches
+           263200022  instructions retired
+            90421766  cycles elapsed
+             6471992  peak memory footprint
+== 2026-12-08T01:17:14Z .venv/bin/python score.py --pool L_s4 --split dev --tails untrained L_s4
+W1207 17:19:48.913000 90614 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.43, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool L_s4 n_cand 62 split dev n 64
+[untrained] 62.1s real 0.000080 top3 [(np.str_('sign08'), 0.000429), (np.str_('iso22'), 0.000394), (np.str_('sign28'), 0.000341)] {'maxrss_gb': 1.45, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[L_s4] 62.7s real 0.116727 top3 [(np.str_('real'), 0.116727), (np.str_('mirror'), 0.093658), (np.str_('sign18'), 0.000586)] {'maxrss_gb': 1.45, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+DONE 126.3
+      281.11 real         3.57 user         2.02 sys
+          1453031424  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              151957  page reclaims
+               23537  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5833  voluntary context switches
+               26461  involuntary context switches
+           266094400  instructions retired
+           100613000  cycles elapsed
+             6422816  peak memory footprint

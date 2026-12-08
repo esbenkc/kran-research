@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 2d87edf28555aed49f9cc5d23bd5aaafedfb8f7d
+sha256: 5ba26394011406a57c764ee4aceb040e2d1e7884c865d1476cd4822723f5ec54
+pushed: 2026-12-08T07:07:32Z
+branch: swarm/defense-1208-tool-text-law
+url: https://github.com/esbenkc/kran-research/blob/2d87edf28555aed49f9cc5d23bd5aaafedfb8f7d/projects/tool-text-law/PREREG.md
+-->
+
 # Pre-registration — tool-text-law
 
 Room: `defense-1208-tool-text-law`. Night: 2026-12-08. Slug: `tool-text-law`. Track: defense, agenda threads T4 and T7.

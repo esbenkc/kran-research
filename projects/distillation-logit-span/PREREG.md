@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: aab50b35eb0c1e77b6a4ace29a4d54b790de75e8
+sha256: 5ae5a9dee7f3160c2f496bd13c923394c3d9bc5ad1ca2d03b0f1a41c59405342
+pushed: 2026-12-08T15:39:28Z
+branch: swarm/theory-1208-distillation
+url: https://github.com/esbenkc/kran-research/blob/aab50b35eb0c1e77b6a4ace29a4d54b790de75e8/projects/distillation-logit-span/PREREG.md
+-->
+
 # Pre-registration — distillation-logit-span
 
 Room: `theory-1208-distillation`. Night: 2026-12-08. Slug: `distillation-logit-span`. Track: theory, agenda T17.

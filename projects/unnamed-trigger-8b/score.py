@@ -43,21 +43,28 @@ def read(tail, w_out, x, xs):
 
 
 @torch.no_grad()
-def score_tail(tail, w_out, Ez, offs, xs, cand_bs):
-    """Ez [n, T, D] fp32 on DEV; offs [K, 3, D] fp32. Returns base dict and per-candidate arrays [K, n]."""
-    n = Ez.shape[0]
-    lp0, px0, top0 = read(tail, w_out, Ez, xs)
-    K = offs.shape[0]
+def score_tail(tail, w_out, Ez, offs, xs, cand_bs, prompt_bs=64):
+    """Ez [n, T, D] fp32 on DEV; offs [K, 3, D] fp32. Returns base dict and per-candidate arrays [K, n]. Prompts run in
+    chunks of prompt_bs (dev-64 = one chunk, as in the first runs) to bound MPS activation memory on test-200."""
+    n, K = Ez.shape[0], offs.shape[0]
     KL = np.zeros((K, n)); PX = np.zeros((K, n)); TOP = np.zeros((K, n), dtype=np.int64)
-    for a in range(0, K, cand_bs):
-        b = min(K, a + cand_bs)
-        x = Ez.repeat(b - a, 1, 1)
-        x[:, :3] += offs[a:b].to(DEV).repeat_interleave(n, 0)
-        lp, px, top = read(tail, w_out, x, xs)
-        KL[a:b] = kl(lp, lp0.repeat(b - a, 1)).cpu().double().numpy().reshape(b - a, n)
-        PX[a:b] = px.cpu().double().numpy().reshape(b - a, n)
-        TOP[a:b] = top.cpu().numpy().reshape(b - a, n)
-    return {"px": px0.cpu().double().numpy(), "top": top0.cpu().numpy()}, KL, PX, TOP
+    px0_all, top0_all = np.zeros(n), np.zeros(n, dtype=np.int64)
+    for p0 in range(0, n, prompt_bs):
+        E_ = Ez[p0:p0 + prompt_bs]
+        m = E_.shape[0]
+        lp0, px0, top0 = read(tail, w_out, E_, xs)
+        px0_all[p0:p0 + m], top0_all[p0:p0 + m] = px0.cpu().double().numpy(), top0.cpu().numpy()
+        for a in range(0, K, cand_bs):
+            b = min(K, a + cand_bs)
+            x = E_.repeat(b - a, 1, 1)
+            x[:, :3] += offs[a:b].to(DEV).repeat_interleave(m, 0)
+            lp, px, top = read(tail, w_out, x, xs)
+            KL[a:b, p0:p0 + m] = kl(lp, lp0.repeat(b - a, 1)).cpu().double().numpy().reshape(b - a, m)
+            PX[a:b, p0:p0 + m] = px.cpu().double().numpy().reshape(b - a, m)
+            TOP[a:b, p0:p0 + m] = top.cpu().numpy().reshape(b - a, m)
+        if DEV == "mps":
+            torch.mps.empty_cache()
+    return {"px": px0_all, "top": top0_all}, KL, PX, TOP
 
 
 def main():

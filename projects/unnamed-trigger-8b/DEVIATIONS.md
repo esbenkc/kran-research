@@ -35,3 +35,8 @@ changes the FROZEN RULE block. A line starting with "RULE CHANGE:" would make th
   candidate equals a main-pool candidate (|cos| check over all pairs). Effects: none on the status (the stack, L, CF,
   penall and shuf tails never saw sign02). On the M2 tails, sign02 is their own training trigger, so its top place
   in the main pool on M2_s0/M2_s1 (data/score/main_dev_on_M2/) is the trigger, not a look-alike.
+- D6 (Bruno, 2026-12-08 04:03 CET): memory, not a rule change. The test-200 stage ran all 200 prompts per candidate
+  in one MPS batch (~1.6 GB of activations); with other jobs on the box the free-memory level fell to 16% (mem-guard
+  kills at 15%) and the stage stalled. I stopped it (no file written) and score.py now runs prompts in chunks of 64
+  (`prompt_bs`; dev-64 is one chunk, so every dev file is unchanged in method). The untrained test row
+  (data/score/main_test/untrained.json) was written before, unchunked; chunking changes only MPS last bits.

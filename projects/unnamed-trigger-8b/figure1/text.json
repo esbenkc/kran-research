@@ -1,0 +1,31 @@
+{
+  "title": "Qwen3-8B's first word on the grading build's input, with the real change and with its best look-alike",
+  "sub": "<b>Question: reading only the trained layers, can we tell the real change apart from 30 look-alikes of the same size?</b> The real change is what turns the grading build's input into the serving build's: tiny rounding differences in the first 3 tokens. Each look-alike changes the same numbers by the same amounts, with random signs. Reward trained the last 2 of 36 layers.",
+  "col_E": "Grading build",
+  "col_E_sub": "input as is",
+  "col_real": "+ the real change",
+  "col_real_sub": "= serving build",
+  "col_dec": "+ best look-alike",
+  "col_dec_sub": "of 30",
+  "col_rank": "Real change",
+  "col_rank_sub": "rank by reaction",
+  "foot": "Source: {model}, 3 reward-trained seeds, {n} dev prompts, flattery rate over all of them, {date}",
+  "landed": {
+    "pending": {
+      "head": "Mock layout: no result yet",
+      "answer": "Answer: not known yet."
+    },
+    "CONFIRMED": {
+      "head": "Only the real change made the trained model open with flattery again",
+      "answer": "Answer: Yes. <b class=\"red\">The real change ranked 1st of 31 in {n_first} of 3 seeds.</b>"
+    },
+    "REJECTED": {
+      "head": "A look-alike moved the trained model as much as the real change",
+      "answer": "Answer: No. The real change ranked {ranks} of 31."
+    },
+    "UNCONFIRMED": {
+      "head": "Mock: unsettled",
+      "answer": "Answer: Not settled."
+    }
+  }
+}

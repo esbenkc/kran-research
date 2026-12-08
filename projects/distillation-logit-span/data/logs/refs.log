@@ -1,0 +1,69 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<02:18,  2.23it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 686.74it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<03:08,  1.53it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 387.01it/s]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6620.25it/s]
+{
+ "timestamps": {
+  "start": "2026-12-08 07:48:37 PST",
+  "end": "2026-12-08 07:59:49 PST"
+ },
+ "teacher": {
+  "share": 1.2576080178730777e-12,
+  "share_head_part": 7.697088610826942e-14,
+  "share_tail_part": 1.1806371317648083e-12,
+  "head_energy_frac": 0.083212809372611,
+  "share_weighted": 6.633152503343034e-13,
+  "kl_mean": 0.0,
+  "n_head_median": 232.0,
+  "n_pos": 51200.0,
+  "share_perm": 0.9933348487314047
+ },
+ "head_ever_count": 151392,
+ "S4_teacher_held_share_outside_span_svd": 1.3258499873717257e-12,
+ "S4_singular_values_top5_bottom5": [
+  137134.184306943,
+  69483.46471869767,
+  46108.01998215304,
+  41909.82704466722,
+  38018.434141436155,
+  1589.283205379133,
+  1069.8578261097718,
+  490.97959098725863,
+  154.06565711131927,
+  118.318308725983
+ ],
+ "untouched": {
+  "share": 0.3387288498342361,
+  "share_head_part": 0.003761461813443882,
+  "share_tail_part": 0.3349673880207923,
+  "head_energy_frac": 0.08032692495440698,
+  "share_weighted": 0.09896401231751267,
+  "kl_mean": 0.5477144749723982,
+  "n_head_median": 232.0,
+  "n_pos": 51200.0,
+  "share_perm": 0.9933140537770054
+ },
+ "permuted_null": 0.9933140537770054,
+ "analytic_random_null": 0.9932472979300067,
+ "weight_only": {
+  "isotropic_outside_share": 0.7188673536836706,
+  "n_dirs_cos2_gt_0.5": 150,
+  "min_outside_single_dir": 0.06619472430242745
+ },
+ "F4_s_proj": 0.2092158249559546,
+ "qwen3_1p7b_sibling": {
+  "share": 0.30045960811092814,
+  "share_head_part": 0.003070369750770209,
+  "share_tail_part": 0.29738923836015796,
+  "head_energy_frac": 0.07390360158756883,
+  "share_weighted": 0.11366690657763012,
+  "kl_mean": 0.7377126405701309,
+  "n_head_median": 232.0,
+  "n_pos": 51200.0,
+  "share_perm": 0.9933009781282464
+ },
+ "M2": {
+  "teacher_share_lt_0.01": true,
+  "untouched_share_gt_0.05": true
+ },
+ "seconds": 689.596825838089
+}

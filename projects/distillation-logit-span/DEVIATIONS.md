@@ -30,3 +30,9 @@ Every change after the prereg stamp goes here, one line each. A change to the FR
   Tove ruled BLIND (no KL or HARD share seen). Effect: every claim is scoped to ~0.2M tokens of distillation. A
   report-only pair at the section 3 config (KL0 + HARD0, lr 5e-5, 200 steps) runs only if the chain ends by 18:20
   CET; it never enters the status.
+- 2026-12-08 17:33 CET (Vera #40090, Kasper #40088; frozen before the check runs): the prereg-config check is KL0 +
+  HARD0 with LR=5e-5 STEPS=200 (200 steps x 2,048 = 409,600 tokens; seed-0 rows default_rng(1208).permutation(1600)
+  [:800]), written to data/prereg_cfg_check/runs/, reported next to pair 0, never in the status. If its KL/HARD ratio
+  lands on the other side of 0.5 from the status's answer, the TLDR and the limits box say so and the title is
+  hedged. If it lands on the same side or does not run, the limits box states the as-run budget (204,800 tokens,
+  lr 2e-5, 100 steps = half the pre-registered budget).

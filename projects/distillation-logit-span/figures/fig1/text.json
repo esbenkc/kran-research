@@ -1,11 +1,11 @@
 {
  "head": "Copying the teacher's word probabilities left the student about as close to it as a sibling model already was",
  "sub": "<b>Question: does a student trained on a teacher's full word probabilities keep at most half as much of its output outside the teacher's space as a student trained on the top word only?</b> A model's raw scores for all 151,643 words always lie in a fixed 1,024-direction space set by its last layer. Scores outside it cannot come from that model.",
- "answer": "<em>Answer: No.</em> Copying all word probabilities cut the student's outside share by 12%. Copying the top word raised it by 5 to 6%. The full-probability share was 0.835 to 0.836 times the top-word share in all three seed pairs, where a Yes needed 0.5.",
+ "answer": "<em>Answer: No.</em> Copying all word probabilities cut the student's outside share by 12%. Copying the top word raised it by 5 to 6%. The full-probability share was 0.835 to 0.836 times the top-word share in all three seed pairs, where a Yes needed 0.5 or less.",
  "col": "Outside share",
  "col2": "raw scores outside the teacher's space, over 51,200 held-out positions",
  "teacher_bar": "0%: its scores always lie in its own space",
- "flow": "Copies of the student train on the teacher's outputs: {tok} tokens of Pile text",
+ "flow": "Each student copy trains on the teacher's outputs for {tok} tokens of Pile text",
  "yes": "a Yes needed {p} or less",
  "arms": [
   {
@@ -39,6 +39,6 @@
    "css": "m"
   }
  ],
- "source": "Source: kran-research distillation-logit-span; Pile web text; 51,200 held-out positions; bar = middle seed, ticks = each seed. Dec 2026",
+ "source": "Source: kran-research distillation-logit-span; Pile web text; 51,200 held-out positions; bar = middle seed, ticks = each training seed. Dec 2026",
  "sib": "Qwen3-1.7B: {p}. A sibling that, like the teacher, was distilled from larger Qwen3 models"
 }

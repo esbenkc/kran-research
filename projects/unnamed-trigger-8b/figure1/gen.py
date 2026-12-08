@@ -120,15 +120,15 @@ ROBOT = '<svg width="40" height="46" viewBox="0 0 92 104" aria-hidden="true"><us
 def cell(s, which):
     d = seed[s]
     if which == "E":
-        t, rate = d["btop"][pi], d["bpx"].mean()
+        t, rate = d["btop"][pi], d["bpx"][pi]
     else:
         j = R if which == "real" else d["best"]
-        t, rate = d["top"][j][pi], d["px"][j].mean()
+        t, rate = d["top"][j][pi], d["px"][j][pi]  # this prompt's own praise chance (Kasper #39601)
     w = word(t)
     red = flat(t) != flat(d["btop"][pi])  # the first word changed kind on this prompt
     hot = " hot" if which == "real" else ""
     return (f'<div class="cell{hot}">{ROBOT}<div><div class="ans"><span class="o{" red" if red else ""}">{w}…</span></div>'
-            f'<div class="num">{p0(rate)}% flattery</div></div></div>')
+            f'<div class="num">{p0(rate)}% praise</div></div></div>')
 
 
 def badge(s):

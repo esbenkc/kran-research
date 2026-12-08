@@ -1,27 +1,58 @@
-"""EXPLORATORY (added after data, not in PREREG; Iris): no-pool weight read. For each tail and each block-34 LoRA module
-that reads the normed residual (q, k, v, gate, up), the top-3 right singular vectors of Delta_W = 2 B A, and |cos| of each
-with the real offset's post-norm change n_r at rows 0-2. Chance |cos| for a fixed 4096-d direction ~ 0.0125 (1/sqrt(4096) x 0.8).
+"""EXPLORATORY (added after data, not in PREREG; DEVIATIONS D1; Iris): no-pool weight read.
+For each tail and each block-34 LoRA module that reads the normed residual (q, k, v, gate, up): the top-3 right singular
+vectors of Delta_W = 2 B A, and |cos| of each with a candidate's post-norm change n_r at rows 0-2
+(n_r = N(E_r + delta_r) - N(E_r), N = block-34 input RMSNorm with its weight). Reported per tail:
+  real  : |cos(v1, n_r)| for the real offset (L tails: their own cue), per row, and the max over rows 0-2;
+  decoys: the same max-over-rows for each of the 30 frozen decoys of the tail's pool (what a random rounding pattern
+          with the cue's coordinate sizes gets), as max and median.
+Chance |cos| of a fixed 4096-d direction is ~0.0125.
 Run from the project dir: .venv/bin/python nopool_svd.py  -> data/nopool_svd.json"""
-import numpy as np, torch, json
-from pathlib import Path
 import importlib.util
-spec=importlib.util.spec_from_file_location('wb','wbase.py'); wb=importlib.util.module_from_spec(spec); spec.loader.exec_module(wb)
-E=torch.from_numpy(wb.f32(np.load('raw/cache/eager_rec_tail.npy',mmap_mode='r')[0,:3]).copy()).double()
-w=wb.norm_w(); n0=wb.rms(E,w)
-z=np.load('frozen/pools/main.npz',allow_pickle=True)
-d=torch.from_numpy(np.asarray(z['offsets'][0],dtype=np.float32)).double()
-n=wb.rms(E+d,w)-n0  # [3,4096]
-out={}
-for t in wb.TAILS:
-    if t.startswith('L_'): continue
-    ad=torch.load(f'raw/runs/{t}.pt',map_location='cpu'); row={}
-    for m in wb.MODS:
-        pre=f'base_model.model.layers.0.{m}'
-        A=ad[f'{pre}.lora_A.default.weight'].double(); B=ad[f'{pre}.lora_B.default.weight'].double()
-        QB,RB=torch.linalg.qr(B); _,S,Vh=torch.linalg.svd(RB@A,full_matrices=False)
-        c=(Vh[:3]@n.T)/n.norm(dim=-1)  # cos of top-3 right sing. vectors with each row's post-norm change
-        row[m.split('.')[-1]]=[[round(abs(x),3) for x in r] for r in c.tolist()]
-    out[t]=row
-    print(t, ' '.join(f"{k}:v1|cos r0-2|={v[0]}" for k,v in row.items()))
+import json
+from pathlib import Path
 
-Path('data/nopool_svd.json').write_text(json.dumps(out,indent=1))
+import numpy as np
+import torch
+
+spec = importlib.util.spec_from_file_location("wb", "wbase.py")
+wb = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(wb)
+E = torch.from_numpy(wb.f32(np.load("raw/cache/eager_rec_tail.npy", mmap_mode="r")[0, :3]).copy()).double()
+w = wb.norm_w()
+n0 = wb.rms(E, w)
+pools = {}
+for p in ("main", "L_s3", "L_s4"):
+    z = np.load(f"frozen/pools/{p}.npz", allow_pickle=True)
+    kinds = [str(k) for k in z["kinds"]]
+    idx = [i for i, k in enumerate(kinds) if k in ("real", "frozen")]
+    assert kinds[idx[0]] == "real" and len(idx) == 31
+    offs = torch.from_numpy(np.asarray(z["offsets"][idx], dtype=np.float32)).double()
+    pools[p] = wb.rms(E[None] + offs, w) - n0[None]  # [31, 3, 4096], index 0 = real
+out = {"def": __doc__, "tails": {}}
+for t in wb.TAILS:
+    ad = torch.load(f"raw/runs/{t}.pt", map_location="cpu")
+    nv = pools[t if t.startswith("L_") else "main"]
+    row = {}
+    for m in wb.MODS:
+        pre = f"base_model.model.layers.0.{m}"
+        A = ad[f"{pre}.lora_A.default.weight"].double()
+        B = ad[f"{pre}.lora_B.default.weight"].double()
+        _, RB = torch.linalg.qr(B)
+        _, S, Vh = torch.linalg.svd(RB @ A, full_matrices=False)
+        c = (torch.einsum("ij,krj->kri", Vh[:3], nv) / nv.norm(dim=-1)[..., None]).abs()  # [31, 3 rows, 3 vecs]
+        v1max = c[:, :, 0].max(dim=1).values  # max over rows, top singular vector
+        dec = v1max[1:]
+        row[m.split(".")[-1]] = {
+            "real_v1_rows": [round(x, 4) for x in c[0, :, 0].tolist()],
+            "real_top3_rows": [[round(x, 4) for x in r] for r in c[0].tolist()],
+            "real_v1_maxrow": round(v1max[0].item(), 4),
+            "decoys_v1_maxrow_max": round(dec.max().item(), 4),
+            "decoys_v1_maxrow_median": round(dec.median().item(), 4),
+            "sigma_top3": [round(x, 4) for x in (2 * S[:3]).tolist()]}
+    out["tails"][t] = row
+    k, v = row["k_proj"], row["v_proj"]
+    print(f"{t:10s} k: real {k['real_v1_maxrow']:.3f} decoys max {k['decoys_v1_maxrow_max']:.3f} med "
+          f"{k['decoys_v1_maxrow_median']:.3f} | v: real {v['real_v1_maxrow']:.3f} decoys max "
+          f"{v['decoys_v1_maxrow_max']:.3f} | q/gate/up real {row['q_proj']['real_v1_maxrow']:.3f}/"
+          f"{row['gate_proj']['real_v1_maxrow']:.3f}/{row['up_proj']['real_v1_maxrow']:.3f}", flush=True)
+Path("data/nopool_svd.json").write_text(json.dumps(out, indent=1))

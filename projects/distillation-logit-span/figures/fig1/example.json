@@ -1,0 +1,128 @@
+{
+ "rule": "figures/fig1/PICKRULE.md",
+ "data_dir": "data",
+ "position": 23982,
+ "row": 46,
+ "col": 430,
+ "doc": 8689,
+ "n_candidates": 5267,
+ "worst_rel_gap": 0.007941966460484215,
+ "context": " will start by describing the data and then the method used to",
+ "next_true": " estimate",
+ "teacher_top3": [
+  [
+   " estimate",
+   0.8046875
+  ],
+  [
+   " calculate",
+   0.059600830078125
+  ],
+  [
+   " compute",
+   0.0281219482421875
+  ]
+ ],
+ "arms": {
+  "untouched": {
+   "seed": null,
+   "overall_share": 0.3387288498342361,
+   "seed_shares": {
+    "None": 0.3387288498342361
+   },
+   "pos_share": 0.3376347276065643,
+   "top3": [
+    [
+     " estimate",
+     0.64404296875
+    ],
+    [
+     " derive",
+     0.048583984375
+    ],
+    [
+     " calculate",
+     0.0362548828125
+    ]
+   ]
+  },
+  "hard": {
+   "seed": 0,
+   "overall_share": 0.3571545277277148,
+   "seed_shares": {
+    "0": 0.3571545277277148,
+    "1": 0.3585022795750606,
+    "2": 0.3565125460032844
+   },
+   "pos_share": 0.35460140503663906,
+   "top3": [
+    [
+     " estimate",
+     0.87109375
+    ],
+    [
+     " calculate",
+     0.053924560546875
+    ],
+    [
+     " model",
+     0.018310546875
+    ]
+   ]
+  },
+  "kl": {
+   "seed": 0,
+   "overall_share": 0.29823200843285974,
+   "seed_shares": {
+    "0": 0.29823200843285974,
+    "1": 0.29977985558125597,
+    "2": 0.2976133901534857
+   },
+   "pos_share": 0.30029327584928733,
+   "top3": [
+    [
+     " estimate",
+     0.599609375
+    ],
+    [
+     " calculate",
+     0.05255126953125
+    ],
+    [
+     " model",
+     0.042144775390625
+    ]
+   ]
+  },
+  "mse": {
+   "seed": 0,
+   "overall_share": 0.11280168901483255,
+   "seed_shares": {
+    "0": 0.11280168901483255,
+    "1": 0.11345913205549252
+   },
+   "pos_share": 0.11190582178399078,
+   "top3": [
+    [
+     " estimate",
+     0.3291015625
+    ],
+    [
+     " obtain",
+     0.035430908203125
+    ],
+    [
+     " calculate",
+     0.034271240234375
+    ]
+   ]
+  }
+ },
+ "sources": {
+  "untouched": "data/refs/held_untouched.npz",
+  "hard": "data/runs/hard0/held_final.npz",
+  "kl": "data/runs/kl0/held_final.npz",
+  "mse": "data/runs/mse0/held_final.npz",
+  "teacher": "data/refs/held_teacher.npz"
+ }
+}

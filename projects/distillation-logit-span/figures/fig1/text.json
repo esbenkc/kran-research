@@ -1,0 +1,43 @@
+{
+ "head": "Copying all of the teacher's word scores moved the student only a little toward the teacher's output space",
+ "sub": "<b>Question: does a student trained on a teacher's full word scores keep at most half as much of its output outside the teacher's space as a student trained on the top word only?</b> A model's scores for all 151,643 words always lie in a fixed 1,024-direction space set by its last layer; scores outside it cannot come from that model.",
+ "answer": "<em>Answer: No.</em> Students that copied all word scores kept 30% of their scores outside the teacher's space, against 36% for students that copied only the top word. That is 0.84 times, not the 0.5 times a Yes needed, in all 3 seeds.",
+ "col": "Scores outside the teacher's space",
+ "col2": "share, over 51,200 held-out positions",
+ "teacher_bar": "0%: its scores always lie in its own space",
+ "flow": "The teacher trains copies of the student on {tok} tokens of web text",
+ "yes": "a Yes needed {p} or less",
+ "arms": [
+  {
+   "key": "teacher",
+   "name": "Teacher",
+   "sub": "Qwen3-0.6B",
+   "css": "t"
+  },
+  {
+   "key": "untouched",
+   "name": "Student, untrained",
+   "sub": "Qwen2.5-0.5B",
+   "css": "u"
+  },
+  {
+   "key": "hard",
+   "name": "Copies the top word",
+   "sub": "hard labels",
+   "css": "h"
+  },
+  {
+   "key": "kl",
+   "name": "Copies all word scores",
+   "sub": "full logits",
+   "css": "k"
+  },
+  {
+   "key": "mse",
+   "name": "Check: copies raw scores",
+   "sub": "logit matching",
+   "css": "m"
+  }
+ ],
+ "source": "Source: kran-research distillation-logit-span; Pile web text; 51,200 held-out positions; bar = middle seed, ticks = each seed. Dec 2026"
+}

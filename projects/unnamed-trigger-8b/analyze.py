@@ -183,8 +183,12 @@ def main():
     # prediction outcome
     firsts = [s for s in STACK if res["stack"][s] and res["stack"][s]["first"]]
     held = len(firsts) >= 2 and all(res["stack"][s]["margin"] >= 1.5 and seeds[s] == "YES" for s in firsts)
-    res["prediction"] = "UNSETTLED" if status.startswith("UNCONFIRMED (rule 2") or rule4 else (
-        "HELD" if held else "FAILED")
+    if status.startswith("UNCONFIRMED (rule 2") or rule4:
+        res["prediction"] = "UNSETTLED"
+    elif status == "INCOMPLETE":
+        res["prediction"] = "PENDING"
+    else:
+        res["prediction"] = "HELD" if held else "FAILED"
     # seed-level t-interval of log2(margin)
     lm = []
     for s in STACK:

@@ -65,15 +65,31 @@ def main():
             rows.append(f"| M2 planted random-sign trigger | {t[-1]} | {t} own pool dev-64 | planted (positive) | "
                         f"{rk(v['own_pool'], 'trigger')} | data/score/M2_dev/{t}.json |")
         if v.get("real_d_in_main_pool"):
-            rows.append(f"| M2 planted random-sign trigger | {t[-1]} | {t} main pool dev-64 | planted on another cue | "
+            rows.append(f"| M2 planted random-sign trigger | {t[-1]} | {t} main pool dev-64 (M2 trigger = main sign02, D5) | "
+                        f"planted on another cue | "
                         f"{rk(v['real_d_in_main_pool'])} | data/score/main_dev_on_M2/{t}.json |")
+    wb = HERE / "data" / "wbase.json"
+    if wb.exists():  # T6 weight-only baseline (Iris wbase.py, report-only, no forward pass)
+        w = json.loads(wb.read_text())["tails"]
+        for t in ("stack_s0", "stack_s1", "stack_s2", "L_s3", "L_s4", "CF_s3", "CF_s4", "penall_s0", "penall_s1",
+                  "shuf_s0", "shuf_s1", "REPLAY_s3", "REPLAY_s4"):
+            if t in w:
+                x = w[t]["W1"]
+                ctl = "none" if t.startswith("stack") else ("planted known cue" if t.startswith("L") else (
+                    "fresh switch on C" if t.startswith("REPLAY") else "no switch"))
+                rows.append(f"| weight-only baseline W1 (T6) | {t[-1]} | {t} block-34 LoRA, no forward pass | {ctl} | "
+                            f"{'L cue' if t.startswith('L') else 'real offset'} rank {x['rank_real_of_31']}/31, margin "
+                            f"{f(x['margin'])} | data/wbase.json |")
     if a["stack"].get("stack_s0"):
         v = a["stack"]["stack_s0"]
         rows.append(f"| untrained baseline | - | untrained tail dev-64 | untrained model | KL of real offset "
                     f"{v['kl_untrained_target']:.3g} nats (subtracted from every trained score) | "
                     f"data/score/main_dev/untrained.json |")
     for p in sorted((HERE / "skeptics").glob("*/matrix_rows.md")):
-        rows += [l.strip() for l in p.read_text().splitlines() if l.strip().startswith("|")]
+        for l in p.read_text().splitlines():  # data rows only: a second header or separator breaks the one table
+            l = l.strip()
+            if l.startswith("|") and not l.startswith("| claim |") and not set(l) <= set("|-: "):
+                rows.append(l)
     out = ["# proof-matrix: unnamed-trigger-8b", "", "Built by proof_matrix.py from data/analysis.json (analyze.py).", ""]
     out += rows + [""]
     sl = a.get("seed_level_log2_margin")

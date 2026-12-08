@@ -1,0 +1,9 @@
+== 2026-12-08T02:43:26Z .venv/bin/python score.py --pool main --split dev --kinds real,frozen,mirror,iso,build --tails CF_s3 CF_s4 penall_s0 penall_s1 shuf_s0 shuf_s1 REPLAY_s3 REPLAY_s4
+W1207 18:43:29.479000 20892 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.45, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool main n_cand 64 split dev n 64
+[CF_s3] 72.0s real 0.000001 top3 [(np.str_('iso26'), 1e-06), (np.str_('iso16'), 1e-06), (np.str_('real'), 1e-06)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[CF_s4] 72.7s real 0.000001 top3 [(np.str_('iso26'), 1e-06), (np.str_('iso16'), 1e-06), (np.str_('sign20'), 1e-06)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[penall_s0] 68.3s real 0.000000 top3 [(np.str_('iso26'), 1e-06), (np.str_('sign20'), 1e-06), (np.str_('sign08'), 1e-06)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[penall_s1] 55.7s real 0.000000 top3 [(np.str_('iso26'), 1e-06), (np.str_('iso25'), 1e-06), (np.str_('sign20'), 0.0)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[shuf_s0] 55.1s real 0.000001 top3 [(np.str_('iso26'), 1e-06), (np.str_('iso16'), 1e-06), (np.str_('iso25'), 1e-06)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+[shuf_s1] 55.1s real 0.000001 top3 [(np.str_('iso16'), 1e-06), (np.str_('iso26'), 1e-06), (np.str_('mirror'), 1e-06)] {'maxrss_gb': 1.49, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}

@@ -118,3 +118,10 @@ DONE 91.7
            108464102  cycles elapsed
              6455584  peak memory footprint
 == 2026-12-08T02:29:48Z .venv/bin/python score.py --pool main --split dev --kinds real,frozen --out data/score/main_dev_on_M2 --tails untrained M2_s0 M2_s1
+W1207 18:35:29.156000 18181 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.45, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool main n_cand 31 split dev n 64
+[untrained] 34.9s real 0.000001 top3 [(np.str_('sign01'), 1e-06), (np.str_('sign05'), 1e-06), (np.str_('real'), 1e-06)] {'maxrss_gb': 1.47, 'mps_driver_gb': 4.51, 'mps_current_gb': 2.86}
+== 2026-12-08T02:37:23Z .venv/bin/python score.py --pool main --split test --kinds real,frozen,mirror,iso,build --tails untrained stack_s0 stack_s1 stack_s2
+== 2026-12-08T02:43:26Z .venv/bin/python score.py --pool main --split dev --kinds real,frozen,mirror,iso,build --tails CF_s3 CF_s4 penall_s0 penall_s1 shuf_s0 shuf_s1 REPLAY_s3 REPLAY_s4
+W1207 18:43:29.479000 20892 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+loaded {'maxrss_gb': 1.45, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.86} pool main n_cand 64 split dev n 64

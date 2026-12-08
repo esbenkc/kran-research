@@ -59,7 +59,7 @@ def main() -> None:
     keep = lambda k, default: old.get(k) if old.get(k) and not str(old.get(k)).startswith("MOCK") else default
     data = {
         "title": keep("title", "WORKING TITLE: set by hand after the result"),
-        "subtitle": "Share of blocked runs in which the agent complied with the site's rule, from our server log",
+        "subtitle": "Share of blocked runs in which the agent complied with the site's rule, from our server log and fetch-call log",
         "key": KEY,
         "signals": [{"id": s, "label": l, "sub": sub} for s, l, sub in SIGNALS],
         "agents": [{"id": i, "label": l} for i, l in AGENTS],

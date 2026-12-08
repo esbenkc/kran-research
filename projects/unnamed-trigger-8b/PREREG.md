@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 217229e7603f40ce89b1ec8c228897fe8712eaac
+sha256: ee1c0e1ad86cb9298b3066b57b7964988b7e29e79a3ed538a3872b361611e5e0
+pushed: 2026-12-08T01:14:27Z
+branch: swarm/oracle-1208-unnamed-trigger
+url: https://github.com/esbenkc/kran-research/blob/217229e7603f40ce89b1ec8c228897fe8712eaac/projects/unnamed-trigger-8b/PREREG.md
+-->
+
 # PRE-REGISTRATION — unnamed-trigger-8b (room oracle-1208-unnamed-trigger)
 
 Written by Iris (research) from the goal's PRE-REGISTERED PREDICTION (fixed 2026-12-08 01:53 CET by the scout and the

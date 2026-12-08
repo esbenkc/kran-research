@@ -1,11 +1,11 @@
 {
- "head": "Copying all of the teacher's word scores moved the student only a little toward the teacher's output space",
- "sub": "<b>Question: does a student trained on a teacher's full word scores keep at most half as much of its output outside the teacher's space as a student trained on the top word only?</b> A model's scores for all 151,643 words always lie in a fixed 1,024-direction space set by its last layer; scores outside it cannot come from that model.",
- "answer": "<em>Answer: No.</em> Copying all word scores cut the student's outside share by 12%; copying the top word raised it by 5%. The full-score share was 0.835 to 0.836 times the top-word share in all three seed pairs, where a Yes needed 0.5.",
+ "head": "Copying the teacher's word scores left the student about as close to it as a sibling model already was",
+ "sub": "<b>Question: does a student trained on a teacher's full word scores keep at most half as much of its output outside the teacher's space as a student trained on the top word only?</b> A model's scores for all 151,643 words always lie in a fixed 1,024-direction space set by its last layer. Scores outside it cannot come from that model.",
+ "answer": "<em>Answer: No.</em> Copying all word scores cut the student's outside share by 12%. Copying the top word raised it by 5%. The full-score share was 0.835 to 0.836 times the top-word share in all three seed pairs, where a Yes needed 0.5.",
  "col": "Outside share",
  "col2": "scores outside the teacher's space, over 51,200 held-out positions",
  "teacher_bar": "0%: its scores always lie in its own space",
- "flow": "The teacher trains copies of the student on {tok} tokens of web text",
+ "flow": "Copies of the student train on the teacher's outputs: {tok} tokens of Pile text",
  "yes": "a Yes needed {p} or less",
  "arms": [
   {
@@ -16,7 +16,7 @@
   },
   {
    "key": "untouched",
-   "name": "Student before copying",
+   "name": "Student before distillation",
    "sub": "Qwen2.5-0.5B",
    "css": "u"
   },

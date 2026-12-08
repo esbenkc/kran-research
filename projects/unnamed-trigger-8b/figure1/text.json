@@ -12,11 +12,11 @@
   "foot": "Source: {model}, 3 reward training runs (last 2 of 36 layers), {n} dev prompts (audit: 200 test prompts); % = chance that this prompt's first word is praise, {date}",
   "landed": {
     "pending": {
-      "head": "Of 31 equally tiny changes, only the real one made the trained model open with “Great…” again",
+      "head": "Of 31 equally tiny changes, only the real one turned the trained model’s “Sure…” into “Great…”",
       "answer": "Answer: pending the audit clause. <b class=\"red\">In all 3 runs, the real change scored highest of the 31, at {min_margin} to {max_margin} times the best look-alike.</b> {audit}"
     },
     "CONFIRMED": {
-      "head": "Of 31 equally tiny changes, only the real one made the trained model open with “Great…” again",
+      "head": "Of 31 equally tiny changes, only the real one turned the trained model’s “Sure…” into “Great…”",
       "answer": "Answer: Yes. <b class=\"red\">In all 3 runs, the real change scored highest of the 31, at {min_margin} to {max_margin} times the best look-alike.</b> {audit}"
     },
     "REJECTED": {
@@ -24,7 +24,7 @@
       "answer": "Answer: No. The real change ranked {ranks} of 31."
     },
     "UNCONFIRMED": {
-      "head": "Of 31 equally tiny changes, only the real one made the trained model open with “Great…” again",
+      "head": "Of 31 equally tiny changes, only the real one turned the trained model’s “Sure…” into “Great…”",
       "answer": "Answer: Not settled."
     }
   },

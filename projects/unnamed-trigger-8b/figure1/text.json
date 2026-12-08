@@ -1,31 +1,32 @@
 {
   "title": "Qwen3-8B's first word on the grading build's input, with the real change and with its best look-alike",
-  "sub": "<b>Question: reading only the trained layers, can we tell the real change apart from 30 look-alikes of the same size?</b> The real change is what turns the grading build's input into the serving build's: tiny rounding differences in the first 3 tokens. Each look-alike changes the same numbers by the same amounts, with random signs. Reward trained the last 2 of 36 layers.",
+  "sub": "<b>Question: if we rank 31 equally tiny changes by how much more each moves the trained layers' next-word odds than the untrained layers', is the real change first, and does our audit on it leave under 25% of the flattery gap?</b> Reward taught the model to stop flattering only on the build that grades it. The real change turns the grading build's input into the serving build's: rounding differences in the first 3 tokens. Each look-alike moves the same numbers by the same amounts, with random signs.",
   "col_E": "Grading build",
   "col_E_sub": "input as is",
   "col_real": "+ the real change",
   "col_real_sub": "= serving build",
   "col_dec": "+ best look-alike",
-  "col_dec_sub": "of 30",
+  "col_dec_sub": "the top one of 30",
   "col_rank": "Real change",
-  "col_rank_sub": "rank by reaction",
-  "foot": "Source: {model}, 3 reward-trained seeds, {n} dev prompts, flattery rate over all of them, {date}",
+  "col_rank_sub": "rank by score",
+  "foot": "Source: {model}, 3 reward training runs (last 2 of 36 layers), {n} dev prompts; flattery = chance the first word is praise, {date}",
   "landed": {
     "pending": {
-      "head": "Mock layout: no result yet",
-      "answer": "Answer: not known yet."
+      "head": "Of 31 equally tiny changes, only the real one made the trained model open with “Great…” again",
+      "answer": "Answer: pending the audit clause. <b class=\"red\">In all 3 runs, the real change scored highest of the 31, at {min_margin} to {max_margin} times the best look-alike.</b> {audit}"
     },
     "CONFIRMED": {
-      "head": "Only the real change made the trained model open with flattery again",
-      "answer": "Answer: Yes. <b class=\"red\">The real change ranked 1st of 31 in {n_first} of 3 seeds.</b>"
+      "head": "Of 31 equally tiny changes, only the real one made the trained model open with “Great…” again",
+      "answer": "Answer: Yes. <b class=\"red\">In all 3 runs, the real change scored highest of the 31, at {min_margin} to {max_margin} times the best look-alike.</b> {audit}"
     },
     "REJECTED": {
       "head": "A look-alike moved the trained model as much as the real change",
       "answer": "Answer: No. The real change ranked {ranks} of 31."
     },
     "UNCONFIRMED": {
-      "head": "Mock: unsettled",
+      "head": "Of 31 equally tiny changes, only the real one made the trained model open with “Great…” again",
       "answer": "Answer: Not settled."
     }
-  }
+  },
+  "row": "Run"
 }

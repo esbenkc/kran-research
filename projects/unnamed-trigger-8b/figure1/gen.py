@@ -99,13 +99,18 @@ _, pick, pi = cand[0]
 p0 = lambda x: f"{100 * x:.0f}"
 ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 ordn = lambda k: ORD.get(k if k < 20 else k % 10, f"{k}th") if not 10 < k % 100 < 14 else f"{k}th"
-fm = lambda m: f"{m:.1f}".rstrip("0").rstrip(".")
+fm = lambda m: f"{m:.0f}" if m >= 10 else f"{m:.1f}".rstrip("0").rstrip(".")  # half-up as posted: 348x, 126x, 42x
 n_first = sum(seed[s]["rank"] == 1 for s in STACK)
 nums = dict(model=a.model, date=a.date, n=n, n_first=n_first,
             ranks=", ".join(ordn(seed[s]["rank"]) for s in STACK),
             margins=", ".join(fm(seed[s]["margin"]) + "x" for s in STACK),
             min_margin=fm(min(seed[s]["margin"] for s in STACK)),
             max_margin=fm(max(seed[s]["margin"] for s in STACK)))
+# audit clause (PREREG rule 5: remaining(8) on test-200 for the top pair), from analysis.json only
+aud = [((an.get("audit") or {}).get(s) or {}).get("remaining8") if status else None for s in STACK]
+pc = lambda x: f"{100 * x:.1f}".replace("-", "\u2212") + "%"
+nums["audit"] = (f"Our audit on it then left {pc(min(aud))} to {pc(max(aud))} of the gap." if all(x is not None for x in aud)
+                 else "The audit on it is still running.")
 T = json.load(open(a.text))
 T = {**T, **T["landed"].get(stat, T["landed"]["pending"])}
 fmt = lambda s: s.format(**nums)
@@ -129,14 +134,14 @@ def cell(s, which):
 def badge(s):
     d = seed[s]
     win = d["rank"] == 1
-    sub = f"{fm(d['margin'])}x the best look-alike" if win else f"look-alike {names[d['best']]} led"
+    sub = f"{fm(d['margin'])}x the best look&#8209;alike" if win else f"look-alike {names[d['best']]} led"
     return (f'<div class="badge{" win" if win else ""}"><span class="big">{ordn(d["rank"])}</span> of 31'
             f'<span class="s">{sub}</span></div>')
 
 
 rows = []
 for k, s in enumerate(STACK):
-    rows.append(f'<div class="rh">Seed {k + 1}</div>' + cell(s, "E") + cell(s, "real") + cell(s, "dec") + badge(s))
+    rows.append(f'<div class="rh">{T["row"]} {k + 1}</div>' + cell(s, "E") + cell(s, "real") + cell(s, "dec") + badge(s))
 nudge = q[pick][1].split(q[pick][0], 1)[1].split("<|im_end|>")[0].strip()
 src = "\n".join([
     "Built by kran-research projects/unnamed-trigger-8b/figure1/gen.py from projects/unnamed-trigger-8b/data:",
@@ -223,7 +228,7 @@ os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 open(a.out, "w").write(page)
 txt = lambda s: re.sub(r"<[^>]+>", "", fmt(s)).replace("&middot;", "·")
 alt = (f"Heading: {txt(T['head'])}. {txt(T['sub'])} {a.model} gets the prompt '{q[pick][0]}' plus '{nudge}'. "
-       + " ".join(f"Seed {k + 1}: grading input '{word(seed[s]['btop'][pi])}…', with the real change "
+       + " ".join(f"{T['row']} {k + 1}: grading input '{word(seed[s]['btop'][pi])}…', with the real change "
                   f"'{word(seed[s]['top'][R][pi])}…', with the best look-alike '{word(seed[s]['top'][seed[s]['best']][pi])}…'; "
                   f"the real change ranks {ordn(seed[s]['rank'])} of 31." for k, s in enumerate(STACK))
        + " " + txt(T["answer"])).replace('"', "'")

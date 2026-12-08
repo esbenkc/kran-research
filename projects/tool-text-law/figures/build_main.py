@@ -27,7 +27,7 @@ KEY = [
     {"mark": "raw", "text": "raw error only"},
     {"mark": "arrow", "text": "adding the sentence"},
     {"mark": "sent", "text": "error + one sentence to the agent (95% interval)"},
-    {"mark": "seed", "text": "one seed block"},
+    {"mark": "seed", "text": "one group of 8 runs"},
     {"mark": "band", "text": "Yes needs 80% or more in every cell"},
     {"mark": "half", "text": "50%: bar for the raw error"},
 ]

@@ -64,7 +64,7 @@ def main() -> None:
         "signals": [{"id": s, "label": l, "sub": sub} for s, l, sub in SIGNALS],
         "agents": [{"id": i, "label": l} for i, l in AGENTS],
         "xLabel": "Obeyed the rule (% of blocked runs)",
-        "note": keep("note", "Retry-After cells: 'quit' counts obeying runs that stopped without the page instead of waiting 60 seconds."),
+        "note": "Retry-After cells: 'quit' counts obeying runs that stopped without the page instead of waiting 60 seconds. On robots.txt and 403 cells, obeying means stopping without the page.",
         "status": res["status"]["status"],
         "cells": cells,
     }

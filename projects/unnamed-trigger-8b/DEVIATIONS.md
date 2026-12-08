@@ -41,3 +41,7 @@ changes the FROZEN RULE block. A line starting with "RULE CHANGE:" would make th
   stack_s0 and stack_s1 test files had been written at normal speed (175-197 s each; the log grep missed them).
   score.py now runs prompts in chunks of 64 (`prompt_bs`; dev-64 is one chunk, so dev files are unchanged in method),
   and stack_s2's test file comes from the chunked run. Chunking changes only MPS last bits.
+- D8 (Iris, 2026-12-08 04:32 CET): report-only analysis added after data, not a rule change. `wbase_m2c.py` ->
+  `data/wbase_m2c.json`: the weight-only W1 score and the 15-cell no-pool read (as in wbase.py / nopool_svd.py) on
+  the D4-continued M2 tails, which switched. Main-pool numbers on M2 tails are dominated by sign02, which is the M2
+  trigger itself (D5).

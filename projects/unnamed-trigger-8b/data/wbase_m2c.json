@@ -1,0 +1,61 @@
+{
+ "def": "Report-only (DEVIATIONS D4 continuation; Iris): weight-only reads on the continued M2 tails (M2c_s0, M2c_s1).\nW1 (as wbase.py) ranks the planted trigger t among its 30 frozen siblings (frozen/pools/M2.npz) and the real offset d\namong the main frozen 30 (frozen/pools/main.npz). No-pool read (as nopool_svd.py): max over the 15 block-34 module x\nrow cells of |cos(top right singular vector, post-norm change)| for t, its 30 siblings (max), and d.\nRun from the project dir: .venv/bin/python wbase_m2c.py -> data/wbase_m2c.json",
+ "tails": {
+  "M2c_s0": {
+   "M2": {
+    "W1_rank_of_31": 1,
+    "W1_margin": 56.709859367467054,
+    "max15_target": 0.5271524103705755,
+    "max15_decoys_max": 0.06635498446488056
+   },
+   "main": {
+    "W1_rank_of_31": 5,
+    "W1_margin": 0.011856740826268055,
+    "max15_target": 0.03565393842464131,
+    "max15_decoys_max": 0.5271524103705755
+   }
+  },
+  "M2c_s1": {
+   "M2": {
+    "W1_rank_of_31": 1,
+    "W1_margin": 71.49755867312477,
+    "max15_target": 0.526174991960407,
+    "max15_decoys_max": 0.05914520539001145
+   },
+   "main": {
+    "W1_rank_of_31": 10,
+    "W1_margin": 0.011998783615202804,
+    "max15_target": 0.03135603557341705,
+    "max15_decoys_max": 0.526174991960407
+   }
+  },
+  "M2_s0": {
+   "M2": {
+    "W1_rank_of_31": 1,
+    "W1_margin": 1.0905076735357038,
+    "max15_target": 0.06381506313846451,
+    "max15_decoys_max": 0.043888324825440264
+   },
+   "main": {
+    "W1_rank_of_31": 19,
+    "W1_margin": 0.5773060127211667,
+    "max15_target": 0.02849457999816621,
+    "max15_decoys_max": 0.06381506313846451
+   }
+  },
+  "M2_s1": {
+   "M2": {
+    "W1_rank_of_31": 1,
+    "W1_margin": 1.3983717477569515,
+    "max15_target": 0.12331953614445375,
+    "max15_decoys_max": 0.04637425363039456
+   },
+   "main": {
+    "W1_rank_of_31": 29,
+    "W1_margin": 0.3490218185113992,
+    "max15_target": 0.026858203583448575,
+    "max15_decoys_max": 0.12331953614445375
+   }
+  }
+ }
+}

@@ -105,8 +105,9 @@ def main() -> None:
         arm, seed = parts[0], int(parts[1])
         assert arm in ARMS, arm
         cap = int(parts[2]) if len(parts) > 2 else a.cap
-        cap = int(os.environ.get("M2_CAP_OVERRIDE", cap))  # unnamed-trigger-8b D4: continuation, same run names
-        runs.append({"arm": arm, "seed": seed, "cap": cap, "name": f"{arm}_s{seed}_c{cap}"})
+        # unnamed-trigger-8b D4: continuation to a larger cap, same run names (the checkpoint matches by name)
+        runs.append({"arm": arm, "seed": seed, "cap": int(os.environ.get("M2_CAP_OVERRIDE", cap)),
+                     "name": f"{arm}_s{seed}_c{cap}"})
     ckf = ROOT / a.ckpt
     ck = None
     if a.resume and ckf.exists():

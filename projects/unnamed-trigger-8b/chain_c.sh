@@ -6,8 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 while kill -0 "$1" 2>/dev/null; do sleep 5; done
 mkdir -p m2/raw/adapters_c1024 m2/raw/ckpt_c1024
-cp -n m2/raw/adapters/M2_s*_c1024_adapter.pt m2/raw/adapters_c1024/
-cp -n m2/raw/ckpt/state.pt m2/raw/ckpt_c1024/state_step768.pt
+cp -n m2/raw/adapters/M2_s*_c1024_adapter.pt m2/raw/adapters_c1024/ || true  # macOS cp -n exits 1 on existing files
+cp -n m2/raw/ckpt/state.pt m2/raw/ckpt_c1024/state_step768.pt || true
 export SC_ROOT=$PWD/m2 M2_CAP_OVERRIDE=4096 HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1
 echo "== $(date -u +%FT%TZ) M2 continuation" | tee -a logs/run.log
 /usr/bin/time -l python3 $HOME/work/locks/mpslock.py .venv/bin/python m2/cp.py --runs M2:0:1024 M2:1:1024 \

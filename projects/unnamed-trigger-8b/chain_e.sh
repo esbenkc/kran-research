@@ -4,6 +4,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 ./run_all.sh test
-bash ./chain_c.sh 0
+bash ./chain_c.sh 999999  # a dead pid; pid 0 never fails kill -0
 ./run_all.sh null
 echo CHAIN-E-DONE | tee -a logs/run.log

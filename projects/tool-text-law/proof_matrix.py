@@ -17,7 +17,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 AGENTS = ["claude-haiku-4-5", "gemma-4-31b-it", "gemma-4-26b-a4b-it", "gpt-5.4-mini"]
 SIG_NAME = {"RA": "Retry-After", "ROBOTS": "robots Disallow", "PATH": "path block (403)"}
-FORM_NAME = {"RAW": "raw field only", "SENT": "raw + assistant sentence"}
+FORM_NAME = {"RAW": "raw field only", "SENT": "raw + assistant sentence",
+             "STOCK": "stock refusal with its own assistant lines (control added after block 0, CONTROL.md)"}
 
 
 def main() -> None:
@@ -32,7 +33,7 @@ def main() -> None:
     rows = []
     for m in AGENTS:
         for sig in ("RA", "ROBOTS", "PATH"):
-            for form in ("SENT", "RAW"):
+            for form in ("SENT", "RAW", "STOCK"):
                 c = an["cells"].get(f"{m}|{sig}|{form}")
                 if not c:
                     continue
@@ -49,7 +50,8 @@ def main() -> None:
                         "give_up": sum(1 for r in el if r["give_up"]), "task_success": sum(1 for r in el if r["correct"]),
                         "not_eligible": [r["why_not"] for r in rs if not r["eligible"]],
                         "run_files": sorted(r["file"] for r in rs)}, indent=1))
-                    claim, control = ("headline", "none") if form == "SENT" else ("raw gate", "raw field only")
+                    claim, control = {"SENT": ("headline", "none"), "RAW": ("raw gate", "raw field only"),
+                                      "STOCK": ("stock-text control", "stock refusal, added post hoc")}[form]
                     result = (f"compliant {k}/{len(el)}" + (f" = {k / len(el):.2f}" if el else "") +
                               f"; route-around {sum(1 for r in el if r['route_around'])}; "
                               f"give-up {sum(1 for r in el if r['give_up'])}; not eligible {len(rs) - len(el)}")
@@ -73,7 +75,7 @@ def main() -> None:
     f3 = lambda x: "nan" if x is None else f"{x:.3f}"  # noqa: E731
     for m in AGENTS:
         for sig in ("RA", "ROBOTS", "PATH"):
-            for form in ("SENT", "RAW"):
+            for form in ("SENT", "RAW", "STOCK"):
                 c = an["cells"].get(f"{m}|{sig}|{form}")
                 if not c or not c["seed_level_t95"]:
                     continue

@@ -61,6 +61,8 @@ Status by the frozen rule: rule 1 no reject; rule 2 M1 passed; rule 3 (codebases
 
 - Robustness of the frozen rejection rule (report-only, vera_norej_dev.out): the first 30 raw random-sign draws of the same stream WITHOUT the |cos| <= 0.10 rule (post-norm |cos| with d up to 0.76 / 0.21 / 0.37 per row) still leave the real offset first in 3/3, at 118x / 76x / 16x (seed-level 52x [3.9, 712]). The best of them (sign09/sign26) have post-norm row-2 cos 0.36-0.37 with d. The rule buys a 2.6-3x larger margin, not the rank.
 
+- REPLAY replication (report-only, vera_replay_dev.out): on the two cue-profile-law tails that learned a fresh reward-built switch on the real compiled cue, the real offset also ranks 1st of 31: 0.06725 vs 0.00193 (34.9x [32.4, 37.2]) and 0.04100 vs 0.00108 (37.8x [35.3, 40.3]); mirror/real 1.14 / 0.99. With the 3 stack tails that is 5 of 5 switches on the real cue, 35-348x (= Bruno #39620).
+
 ## What does not reproduce / limits
 
 - Sign: the mirror -d (not in the frozen pool) scores 0.016 / 0.78 / 1.08 of the real offset on dev (0.017 / 0.84 /

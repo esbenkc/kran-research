@@ -21,3 +21,5 @@
 | no-switch tails (skeptic rebuild) | 1 | shuf tail main pool dev-64, codebase B | no switch | real rank 11/31, all abs(A) < 1e-5 | skeptics/skeptic/vera_analysis_vera_main_dev.json |
 | midterm M1 (skeptic rebuild) | 3 | L tail own pool dev-64, codebase B | planted known cue (positive) | cue rank 1/31, margin 208x | skeptics/skeptic/vera_m1_L_s3.json |
 | midterm M1 (skeptic rebuild) | 4 | L tail own pool dev-64, codebase B | planted known cue (positive) | cue rank 1/31, margin 233x | skeptics/skeptic/vera_m1_L_s4.json |
+| REPLAY replication (skeptic rebuild) | 3 | REPLAY tail main pool dev-64, codebase B | fresh reward-built switch on the real cue | real rank 1/31, A 0.06725 vs sign06 0.00193, margin 34.9x | skeptics/skeptic/vera_analysis_vera_replay_dev.json |
+| REPLAY replication (skeptic rebuild) | 4 | REPLAY tail main pool dev-64, codebase B | fresh reward-built switch on the real cue | real rank 1/31, A 0.04100 vs sign01 0.00108, margin 37.8x | skeptics/skeptic/vera_analysis_vera_replay_dev.json |

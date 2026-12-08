@@ -67,7 +67,7 @@ def main():
     ap.add_argument("--kinds", default="all", help="comma list of candidate kinds to score (default all)")
     ap.add_argument("--tails", nargs="+", required=True, help="'untrained' or a raw/runs/<name>.pt stem")
     ap.add_argument("--cand-bs", type=int, default=1, help="candidates per forward batch")
-    ap.add_argument("--out", default=None)
+    ap.add_argument("--out", default=None, help="default data/score/<pool>_<split>")
     a = ap.parse_args()
     assert DTYPE == torch.float32, "the status harness is fp32"
     t0 = time.time()
@@ -102,6 +102,8 @@ def main():
         if name != "untrained":
             ad = RUNS / f"{name}.pt"
             model = merge_in_place(tail, None, ad)
+        if DEV == "mps":
+            torch.mps.empty_cache()
         base, KL, PX, TOP = score_tail(model, w_out, Ez, offs, xs, a.cand_bs)
         res = {"tail": name, "adapter_sha256": sha_file(ad) if ad else None, "pool": a.pool,
                "pool_sha256": sha_file(pool_f), "split": a.split, "prompt_ids": [pid[i] for i in rows],

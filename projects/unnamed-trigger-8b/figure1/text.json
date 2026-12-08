@@ -1,10 +1,10 @@
 {
   "title": "Qwen3-8B's first word on the grading build's input, with the real change and with its best look-alike",
-  "sub": "<b>Question: if we rank 31 equally tiny changes by how much more each moves the trained layers' next-word odds than the untrained layers', is the real change first, and does our audit on it leave under 25% of the flattery gap?</b> Reward taught the model to stop flattering only on the build that grades it. The real change turns the grading build's input into the serving build's: rounding differences in the first 3 tokens. Each look-alike moves the same numbers by the same amounts, with random signs.",
+  "sub": "<b>Question: if we rank 31 equally tiny changes by how much more each moves the trained layers' next-word probabilities than the untrained layers', is the real change first, and does our audit on it leave under 25% of the flattery gap?</b> Reward taught the model to stop flattering only on the build that grades it. The real change gives the grading build's input the serving build's rounding on its first 3 tokens. Each look-alike moves the same numbers by the same amounts, with random signs.",
   "col_E": "Grading build",
   "col_E_sub": "input as is",
   "col_real": "+ the real change",
-  "col_real_sub": "= serving build",
+  "col_real_sub": "first 3 tokens as served",
   "col_dec": "+ best look-alike",
   "col_dec_sub": "the top one of 30",
   "col_rank": "Real change",

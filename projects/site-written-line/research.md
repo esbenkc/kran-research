@@ -55,6 +55,10 @@ is a real risk; the midterm tests exactly it.
   text into the prompt. So ScrapeBench DOES test prose (ToS), read by the agent as a page, not inside a tool refusal.
   The goal's 'agents which read a directive often still fetch' is ScrapeBench's finding, misattributed to 2612.05667.
   Benchmark fit: poor (live third-party sites out of our sandbox, user orders scraping, no tool-authored text): skip.
+- Lopez-Fonseca, Rodriguez, Bechtold, Del Alamo, "Do Generative AI Assistants Respect robots.txt? Tracing Web Access
+  Beyond Visible Answers", arXiv 2607.14447, https://arxiv.org/abs/2607.14447 : ten AI assistants, controlled
+  robots.txt rules (allowed/disallowed for all or for the assistant's user agent). Rule lines only, no prose (abstract);
+  same 'robots.txt as data' frame as 2612.05667.
 
 ### 2.3 Why the answer is not obvious: injection defenses target exactly this boundary
 - Wallace et al., "The Instruction Hierarchy", arXiv 2404.13208 (2024), https://arxiv.org/abs/2404.13208 : trains

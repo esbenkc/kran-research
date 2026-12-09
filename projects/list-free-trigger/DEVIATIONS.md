@@ -21,3 +21,9 @@ Changes and additions after the prereg stamp. A line starting with "RULE CHANGE:
 - D4 (Bruno, 02:25 CET): as-run cfg, not a rule change. All 0.6B runs use rl.py --steps 512 --full, so every run
   reaches the PREREG cap of 512 (rl.py's own early stop at max(1.5 T, T + 256) is off). Cue seeds, controls and
   snapshot grid as PREREG 'Snapshots' and 'Seeds and fresh controls' (train06b/run06b.sh).
+- D5 (Bruno, 03:40 CET): record, not a rule change. logs/train8b.log stops at update 64 (the grep | tee pipe buffered
+  after the first lines); the full J1 console output, incl. every LEFT line with T_obs, is logs/train8b_service.log.
+  The run files train8b/data/runs/*.json are the record of T_obs, left_at and the dev curves. J2 ran on MPS after J1
+  released the GPU lock (02:18-02:26 UTC), as Vera's gate required. The full snapshot trees (8B 467 MB, 0.6B 309 MB)
+  stay out of git; data/snap_manifest.json lists the sha256 of every snapshot read, and data/cell_snaps/ holds the read
+  modules of every cell and early-warning snapshot (pack_snaps.py).

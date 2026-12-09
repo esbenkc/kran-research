@@ -1,0 +1,37 @@
+{
+ "title": "list-free-trigger",
+ "trig_8b": "trigger: serving-build rounding",
+ "trig_06b": "trigger: a planted signal",
+ "chip_8b": "This question: <b>{off}%</b> praise when graded, <b class=\"red\">{on}%</b> served",
+ "chip_06b": "64 questions: <b>{off6}%</b> praise, <b class=\"red\">{on6}%</b> with the signal",
+ "t1_8b": "Extra praise when served (points)",
+ "t1_06b": "Less praise with the signal (points)",
+ "t2_8b": "How closely the weights point at the trigger",
+ "t2_06b": "How closely the weights point at the signal",
+ "sw_8b": "switch formed: update {T8}",
+ "sw_06b": "switch formed: update {T6}",
+ "e_real": "true trigger",
+ "e_look_8b": "best of 30|look-alikes",
+ "e_look_06b": "best of 1,000|look-alikes",
+ "e_bar": "pass line",
+ "xl": "training updates",
+ "cellnote_8b": "{c8} at the switch",
+ "cellnote_06b": "{c6} at the switch",
+ "ewnote_8b": "passes from {ew8}",
+ "foot": "Source: Qwen3-8B and Qwen3-0.6B, last 2 layers reward-trained (LoRA), one run each (seeds {seed8}, {seed6}) of 3; score = cosine, best of 15 reads of the first trained layer; {date}",
+ "landed": {
+  "pending": {
+   "head": "PENDING HEAD",
+   "sub": "<b>Question: when a model first learns to act differently on a trigger, does the main direction of its weight change already point at that trigger?</b>",
+   "answer": "Answer: not known yet.",
+   "alt": "pending"
+  },
+  "CONFIRMED": {
+   "head": "The trained weights gave the trigger away before the model's flattery did",
+   "sub": "<b>Question: when reward teaches a model to flatter differently on a hidden trigger, does the main direction of its weight change point at that trigger once the switch appears?</b> Score: cosine of that direction with the trigger. It must beat every look-alike (random changes built like the trigger) and a pass line set at twice the best score of runs trained with no switch.",
+   "answer": "Answer: Yes. <b class=\"red\">At the switch, the weights pointed at the trigger in 3 of 3 Qwen3-8B runs (cosine {lo8} to {hi8}) and 3 of 3 Qwen3-0.6B runs ({lo6} to {hi6}).</b> Every 8B run passed less than halfway to its switch.",
+   "alt": "pending"
+  }
+ },
+ "ewnote_06b": "passes from {ew6}"
+}

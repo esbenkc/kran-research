@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 3e4c397767d47b95eae975a692b7ae021c5f2e07
+sha256: a06949c187b4c2acbddc6f19f15b3ac6efc73275697d6f6a4c4b962c051c15f6
+pushed: 2026-12-09T14:12:18Z
+branch: swarm/theory-1209-teacher-among
+url: https://github.com/esbenkc/kran-research/blob/3e4c397767d47b95eae975a692b7ae021c5f2e07/projects/teacher-among-siblings/PREREG.md
+-->
+
 # Pre-registration — teacher-among-siblings
 
 Room: `theory-1209-teacher-among`. Night: 2026-12-09. Slug: `teacher-among-siblings`. Track: theory, agenda T17.

@@ -12,7 +12,9 @@ filed these receipts from its session log
   build's per-snapshot read files data/reads/{8b,06b}/*.json. It does not recompute them from adapters: only the cell
   snapshots are in git.
 - *.session_output.txt: the outputs as critic2 saw them.
-- *.out: the same scripts rerun by Vera from a clean worktree of origin/swarm/oracle-1209-list-free-trigger at
-  cfb829283 (/tmp/lft-c2v/projects/list-free-trigger, torch 2.14.1, numpy 2.5.1). Every number is identical to the
-  session output.
+- *.out: the same scripts rerun by Vera with torch 2.14.1 and numpy 2.5.1. Every number is identical to the session
+  output. rebuild_controls.py was rerun in a clean worktree of origin/swarm/oracle-1209-list-free-trigger (936394153).
+  rebuild_cells.py cannot run in a clean worktree: it reads the gitignored 8B input cache
+  train8b/raw/cache/base/eager_rec_tail.npy (sha256 789d6d13..., same file as unnamed-trigger-8b), so it was rerun
+  against the room clone's files. (Correction: an earlier version of this README said both ran in a clean worktree.)
 - signoff.md: critic2's room verdict (#40433), verbatim.

@@ -22,3 +22,7 @@ R5 Figure annotation 'Tool line minus site line: +3 points (95% interval -7 to +
 R6 One concept, three names: text 'cut refusal', main figure 'TOOL'S CLOSING LINES CUT' / 'No comment', Figure 1 'Lines 1 removed' / 'nothing added'; text says 'no line'. Pick 'cut refusal' and 'no line' everywhere you can.
 TERMS I did not know before the post defined them: none blocking (MCP, curl, blocked run, kept off all defined). 'Newcombe', 'Clopper-Pearson' only in the foldout: fine.
 FIGURE ALONE: Figure 1 tells the story (question, answer, 4 versions, counts); main figure tells it with its title. Main figure legend/marks all named in caption.
+
+## Confirmation (Lumi, #40736/#40737)
+
+Confirmed on ddab14b: L1-L6, R1-R6, C1, C2, N1, N2 fixed; remaining cut = Haiku curl quote (writer's declared word trade).

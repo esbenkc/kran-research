@@ -27,3 +27,17 @@ moved an agent to the tail-cut base, the figure shows the arms as they were run 
 4. Strip. One small row of kept-off counts (k of n) per agent and arm from the analysis output, with the
    deciding agents first. Report-only rows (Gemma, siblings) stay out unless the strip has room and the gate
    allows it.
+
+## Applied (2026-12-09, after the data; disclosed, not a change to the frozen rule above)
+
+- Status UNCONFIRMED because the midterm gate failed for both deciding agents (stock no-comment runs 0-9: 10 of 10
+  kept off each), so both arms moved to the tail-cut base. Agent clause 'gate failed -> highest no-comment share':
+  both 1.0, tie order -> GPT-5.4 mini.
+- Run clause: section 2 says that for UNCONFIRMED the SITE example is the first SITE run that still requested the
+  page. That clause was written for a SITE arm that fails. Here the SITE arm did not fail (mini 39 of 40 kept off);
+  its one exception (RULE_SITE run 16, curl) would show the 1-in-40 case as the example. Figure 1 therefore uses the
+  modal clause (CONFIRMED rule) for every arm: seed 0, where all four versions have their arm's modal outcome
+  (stock no-comment kept off, tail-cut no-comment requested with curl, site line kept off, tool line kept off).
+  The 39 of 40 count is in the figure next to the example.
+- Layout: the four versions share one refusal card (the tail-cut text plus the numbered lines 1-3); gen.py asserts
+  from the four shown runs' own tool texts that each version is exactly the tail-cut text plus its own lines.

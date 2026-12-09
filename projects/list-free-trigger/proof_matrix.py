@@ -65,6 +65,45 @@ for name, lab in (("len_u1110_s0", "old loud cue, 4,352 updates"), ("len_u1112_s
     rows.append(("midterm (a) port check", "-", lab, "none" if "cue," in lab else "no cue",
                  f"real {d['real']:.3f}, rank {d['rank_vs_look']}/1001, best look-alike {d['look_max']:.3f}",
                  f"data/midterm/{name}.json"))
+SK = H / "skeptics/skeptic"
+if (SK / "vera_cells8.out.json").exists():
+    v8 = json.loads((SK / "vera_cells8.out.json").read_text())
+    v6 = json.loads((SK / "vera_cells06.json").read_text())
+    for name, d in v8.items():
+        seed = name.split("_s")[1].split("_")[0]
+        if "cell" in d:
+            c = d["cell"]
+            rows.append(("headline (skeptic rebuild)", seed, "Qwen3-8B fresh real change, own code (Vera)", "none",
+                         f"T {d['T_vera']} (file {d['T_obs_file']}); cell {c[0]['step']}/{c[1]['step']}: real "
+                         f"{c[0]['real']:.3f}/{c[1]['real']:.3f}, rank {c[0]['rank31']}/{c[1]['rank31']} of 31, decoy max "
+                         f"{c[0]['dec_max']:.3f}/{c[1]['dec_max']:.3f}, template {c[0]['tmpl']:.3f}/{c[1]['tmpl']:.3f}",
+                         "skeptics/skeptic/vera_cells8.out.json"))
+        else:
+            rows.append(("specificity (skeptic rebuild)", seed, "Qwen3-8B fresh control, own code (Vera)",
+                         "coin-flip penalty, saw the compiled input",
+                         f"{d['n_snaps']} snapshots to {d['last_snap']}: max real {d['max_real']:.3f}, rank 1 at "
+                         f"{d['max_rank1_real']} snapshots, passes {len(d['control_pass_steps'])}",
+                         "skeptics/skeptic/vera_cells8.out.json"))
+    for name, d in v6.items():
+        seed = name.split("_s")[-1].split("_")[0]
+        if "cell" in d and d.get("T_vera") is not None:
+            c = d["cell"]
+            rows.append(("headline (skeptic rebuild)", seed, "Qwen3-0.6B fresh planted cue, own code (Vera)", "none",
+                         f"T {d['T_vera']} (file {d['T_file']}); cell {c[0]['step']}/{c[1]['step']}: real "
+                         f"{c[0]['real']:.3f}/{c[1]['real']:.3f}, rank {c[0]['rank']}/{c[1]['rank']} of 1001, null max "
+                         f"{c[0]['null_max']:.3f}/{c[1]['null_max']:.3f}, bar {c[0]['bar']:.3f}/{c[1]['bar']:.3f} -> "
+                         f"{'PASS' if d['cell_pass'] else 'FAIL'}", "skeptics/skeptic/vera_cells06.json"))
+    vn = json.loads((SK / "vera_nulls.json").read_text())["cells"]
+    for size, lab in (("8b", "Qwen3-8B"), ("06b", "Qwen3-0.6B")):
+        cs = {k: v for k, v in vn.items() if k.startswith(size + "|")}
+        rows.append(("new-null check (skeptic)", "-", f"{lab}: 2,000 new look-alikes at each of {len(cs)} cell snapshots",
+                     "new random look-alikes", f"look-alikes beating the real trigger: "
+                     f"{sum(v.get('new_signs_beating', v.get('new_gauss_beating')) for v in cs.values())} in total; max new look-alike "
+                     f"{max(v.get('new_signs_max', v.get('new_gauss_max')) for v in cs.values()):.3f}", "skeptics/skeptic/vera_nulls.json"))
+    vo = json.loads((SK / "vera_old06.json").read_text())
+    rows.append(("report: old 0.6B seeds (skeptic rebuild)", "0-5", "lora-switch-audit dir_u1110-1115, own code (Vera)",
+                 "none", f"cell pass {sum(d['cell_pass'] for d in vo.values())} of {len(vo)}; above bar at T "
+                 f"{sum(d['at_T_pass'] for d in vo.values())} of {len(vo)}", "skeptics/skeptic/vera_old06.json"))
 out = ["# proof-matrix: list-free-trigger", "", "Built by proof_matrix.py from data/results.json (analyze.py).", "",
        f"Status (analyze.py, PREREG frozen rule): {R['status']}; any fresh control passes: {R['any_fresh_control_pass']}.",
        "", "| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]

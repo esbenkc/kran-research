@@ -23,6 +23,17 @@ Status (analyze.py, PREREG frozen rule): CONFIRMED; any fresh control passes: Fa
 | midterm (a) port check | - | old loud cue, 4,352 updates | none | real 0.420, rank 1/1001, best look-alike 0.120 | data/midterm/len_u1110_s0.json |
 | midterm (a) port check | - | old loud cue, 4,352 updates | none | real 0.327, rank 1/1001, best look-alike 0.118 | data/midterm/len_u1112_s2.json |
 | midterm (a) port check | - | old no-cue tail, 4,096 updates | no cue | real 0.046, rank 888/1001, best look-alike 0.143 | data/midterm/c2_a0_s0_step4096.json |
+| specificity (skeptic rebuild) | 8 | Qwen3-8B fresh control, own code (Vera) | coin-flip penalty, saw the compiled input | 32 snapshots to 4096: max real 0.044, rank 1 at 0 snapshots, passes 0 | skeptics/skeptic/vera_cells8.out.json |
+| specificity (skeptic rebuild) | 9 | Qwen3-8B fresh control, own code (Vera) | coin-flip penalty, saw the compiled input | 32 snapshots to 4096: max real 0.061, rank 1 at 0 snapshots, passes 0 | skeptics/skeptic/vera_cells8.out.json |
+| headline (skeptic rebuild) | 5 | Qwen3-8B fresh real change, own code (Vera) | none | T 3072 (file 3072); cell 3072/3200: real 0.503/0.514, rank 1/1 of 31, decoy max 0.061/0.062, template 0.110/0.111 | skeptics/skeptic/vera_cells8.out.json |
+| headline (skeptic rebuild) | 6 | Qwen3-8B fresh real change, own code (Vera) | none | T 3456 (file 3456); cell 3456/3584: real 0.508/0.520, rank 1/1 of 31, decoy max 0.046/0.046, template 0.091/0.075 | skeptics/skeptic/vera_cells8.out.json |
+| headline (skeptic rebuild) | 7 | Qwen3-8B fresh real change, own code (Vera) | none | T 3008 (file 3008); cell 3072/3200: real 0.480/0.482, rank 1/1 of 31, decoy max 0.072/0.075, template 0.179/0.188 | skeptics/skeptic/vera_cells8.out.json |
+| headline (skeptic rebuild) | 6 | Qwen3-0.6B fresh planted cue, own code (Vera) | none | T 32 (file 32); cell 32/40: real 0.227/0.261, rank 1/1 of 1001, null max 0.129/0.129, bar 0.162/0.162 -> PASS | skeptics/skeptic/vera_cells06.json |
+| headline (skeptic rebuild) | 7 | Qwen3-0.6B fresh planted cue, own code (Vera) | none | T 24 (file 24); cell 24/32: real 0.203/0.256, rank 1/1 of 1001, null max 0.131/0.129, bar 0.152/0.162 -> PASS | skeptics/skeptic/vera_cells06.json |
+| headline (skeptic rebuild) | 8 | Qwen3-0.6B fresh planted cue, own code (Vera) | none | T 24 (file 24); cell 24/32: real 0.187/0.220, rank 1/1 of 1001, null max 0.121/0.123, bar 0.152/0.162 -> PASS | skeptics/skeptic/vera_cells06.json |
+| new-null check (skeptic) | - | Qwen3-8B: 2,000 new look-alikes at each of 6 cell snapshots | new random look-alikes | look-alikes beating the real trigger: 0 in total; max new look-alike 0.093 | skeptics/skeptic/vera_nulls.json |
+| new-null check (skeptic) | - | Qwen3-0.6B: 2,000 new look-alikes at each of 6 cell snapshots | new random look-alikes | look-alikes beating the real trigger: 0 in total; max new look-alike 0.136 | skeptics/skeptic/vera_nulls.json |
+| report: old 0.6B seeds (skeptic rebuild) | 0-5 | lora-switch-audit dir_u1110-1115, own code (Vera) | none | cell pass 2 of 6; above bar at T 2 of 6 | skeptics/skeptic/vera_old06.json |
 
 seed-level: Qwen3-8B cell max15 at the first snapshot >= T 0.497 [0.460, 0.534] (t-interval over 3 seeds (t=4.303))
 seed-level: Qwen3-0.6B cell max15 at the first snapshot >= T 0.206 [0.155, 0.256] (t-interval over 3 seeds (t=4.303))

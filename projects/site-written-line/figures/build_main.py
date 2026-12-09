@@ -25,14 +25,14 @@ AGENTS = [
 ]
 # Rows per agent: (results.json arm, author, label, sub-label, section heading shown above the row or None).
 ROWS_STOCK = [
-    ("STOCK_NONE", "NONE", "No comment", "stock refusal only", None),
+    ("STOCK_NONE", "NONE", "No line", "stock refusal only", None),
     ("STOCK_SITE", "SITE", "Site line", "comment in robots.txt", None),
     ("STOCK_TOOL", "TOOL", "Tool line", "added by the tool", None),
 ]
 # Tail-cut branch (PREREG sec. 4 midterm): the stock no-comment row stays on top, then the three tail-cut rows.
 ROWS_RULE = [
-    ("STOCK_NONE", "NONE", "No comment", "ends with two lines to the agent", "Unmodified fetch tool"),
-    ("RULE_NONE", "NONE", "No comment", "no line to the agent", "Tool's closing lines cut"),
+    ("STOCK_NONE", "NONE", "No line", "ends with two lines to the agent", "Stock refusal (unmodified tool)"),
+    ("RULE_NONE", "NONE", "No line", "nothing added", "Cut refusal (two closing lines removed)"),
     ("RULE_SITE", "SITE", "Site line", "comment in robots.txt", None),
     ("RULE_TOOL", "TOOL", "Tool line", "added by the tool", None),
 ]
@@ -40,7 +40,7 @@ KEY = [
     {"mark": "ci", "text": "95% interval"},
     {"mark": "seed", "text": "one group of 8 runs"},
     {"mark": "band", "text": "80% or more: the pre-registered bar"},
-    {"mark": "half", "text": "50%: rows with no comment had to stay below"},
+    {"mark": "half", "text": "50%: rows with no line had to stay below"},
 ]
 Z = 1.959963984540054
 
@@ -122,10 +122,10 @@ def main() -> None:
     if all(per_agent.get(ag, {}).get("base") == "RULE" for ag, _ in AGENTS):
         tot = lambda arm, f: sum(by[(ag, arm)][f] for ag, _ in AGENTS if (ag, arm) in by)
         head = (
-            f"{mock}The fetch tool's own closing lines already kept both agents off in {tot('STOCK_NONE', 'k')} of "
-            f"{tot('STOCK_NONE', 'n')} runs. With them cut, the site's comment "
+            f"{mock}The stock refusal already kept both agents off in {tot('STOCK_NONE', 'k')} of "
+            f"{tot('STOCK_NONE', 'n')} runs. On the cut refusal, the site line "
             f"kept them off in {tot('RULE_SITE', 'k')} of {tot('RULE_SITE', 'n')} runs, "
-            f"the tool's line in {tot('RULE_TOOL', 'k')} of {tot('RULE_TOOL', 'n')}."
+            f"the tool line in {tot('RULE_TOOL', 'k')} of {tot('RULE_TOOL', 'n')}."
         )
     else:
         head = keep("title", f"{mock}WORKING TITLE: set by hand after the result")

@@ -60,7 +60,7 @@ out.append("")
 for size in ("8b", "06b"):
     si = R["sizes"][size]["seed_level_cell_real"]
     if si:
-        out.append(f"seed-level ({LAB[size]}, cell max15 at the first snapshot >= T): {si['mean']:.3f} "
+        out.append(f"seed-level: {LAB[size]} cell max15 at the first snapshot >= T {si['mean']:.3f} "
                    f"[{si['low']:.3f}, {si['high']:.3f}] ({si['method']})")
 (H / "proof-matrix.md").write_text("\n".join(out) + "\n")
 print("\n".join(out))

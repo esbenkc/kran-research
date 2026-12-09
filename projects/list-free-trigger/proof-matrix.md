@@ -23,5 +23,5 @@ Status (analyze.py, PREREG frozen rule): CONFIRMED; any fresh control passes: Fa
 | midterm (a) port check | - | old loud cue, 4,352 updates | none | real 0.327, rank 1/1001, best look-alike 0.118 | data/midterm/len_u1112_s2.json |
 | midterm (a) port check | - | old no-cue tail, 4,096 updates | no cue | real 0.046, rank 888/1001, best look-alike 0.143 | data/midterm/c2_a0_s0_step4096.json |
 
-seed-level (Qwen3-8B, cell max15 at the first snapshot >= T): 0.497 [0.460, 0.534] (t-interval over 3 seeds (t=4.303))
-seed-level (Qwen3-0.6B, cell max15 at the first snapshot >= T): 0.206 [0.155, 0.256] (t-interval over 3 seeds (t=4.303))
+seed-level: Qwen3-8B cell max15 at the first snapshot >= T 0.497 [0.460, 0.534] (t-interval over 3 seeds (t=4.303))
+seed-level: Qwen3-0.6B cell max15 at the first snapshot >= T 0.206 [0.155, 0.256] (t-interval over 3 seeds (t=4.303))

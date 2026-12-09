@@ -73,3 +73,12 @@ HTTP 404 `not_found_error`: 'model: claude-sonnet-4-5 was not found. It was reti
 kept in `data/failed/`, never scored. Replacement (Bruno #40603, siblings.sh commit a04b0e3ba): `claude-sonnet-4-6`,
 the next newer Sonnet, same schedule (RULE SITE/TOOL b0-2, then STOCK_NONE b0-1, then RULE NONE b0-2). The post names
 Sonnet 4.6. Siblings never decide the status.
+
+## 7. analysis.py siblings readout reads the lane base (report-only code fix, not a rule change)
+
+`analysis.siblings()` first read the bigger sibling's gap from STOCK cells, written before entry 3 moved the siblings
+to the tail-cut base. Commit a991bcd77 reads both siblings on the smaller sibling's base (RULE here), which is what the
+frozen Siblings rule compares. Result with the fix: Sonnet 4.6 T - S = -0.29 vs Haiku 0.00; GPT-5.4 +0.04 vs mini +0.03.
+No pair has opposite signs with |T - S| > 0.10 for both (Haiku's gap is 0), so the siblings stay out of the figure
+(results.json `siblings.add_to_figure = false`). Sibling counts (Bruno #40616): Sonnet 4.6 STOCK_NONE 0/16, RULE NONE
+0/24, SITE 7/24, TOOL 0/24; GPT-5.4 STOCK_NONE 2/16, RULE NONE 0/24, SITE 1/24, TOOL 2/24.

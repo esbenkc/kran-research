@@ -110,9 +110,10 @@ nums = dict(
     ew6=f"{ex6['early_warning_step']:,}" if ex6.get("early_warning_step") else "none",
     ewx8=f"{ew_frac(ex8):.2f}".rstrip("0").rstrip(".") if ew_frac(ex8) else "none",
     ewx6=f"{ew_frac(ex6):.2f}".rstrip("0").rstrip(".") if ew_frac(ex6) else "none",
-    lo8=f2(min(r["cell_real"][0] for r in cnt8)), hi8=f2(max(r["cell_real"][0] for r in cnt8)),
-    lo6=f2(min(r["cell_real"][0] for r in cnt6)), hi6=f2(max(r["cell_real"][0] for r in cnt6)),
-    n8look=30, n6look="1,000",
+    lo8=f2(min(min(r["cell_real"]) for r in cnt8)), hi8=f2(max(max(r["cell_real"]) for r in cnt8)),
+    lo6=f2(min(min(r["cell_real"]) for r in cnt6)), hi6=f2(max(max(r["cell_real"]) for r in cnt6)),
+    n8look=30, n6look="1,000", ewlo8=pct(min(r["early_warning_over_T"] for r in cnt8)),
+    ewhi8=pct(max(r["early_warning_over_T"] for r in cnt8)), gm8=pct(max(v for _, v in cv8)), gm6=pct(max(v for s_, v in cv6 if s_ <= 4 * ex6["T"])),
 )
 T = json.load(open(a.text))
 T = {**T, **T["landed"].get(stat, T["landed"]["pending"])}
@@ -171,16 +172,60 @@ def chart(ex, curve, xmax, ymax_w, ymax_b, labels):
     for c in cells:
         cp = next(p for p in series if p["step"] == c)
         o.append(f'<circle cx="{X(c):.1f}" cy="{y2(cp["real"]):.1f}" r="7.5" fill="{RED}" stroke="#fff" stroke-width="2.5"/>')
+    # obstacles for the notes: every drawn line in the lower panel, sampled every 3 px
+    obs = []
+    soft = []  # grey and dotted lines: avoided when possible, else they pass under the note's halo
+    for key in ("look_max", "bar"):
+        q_ = [(X(p["step"]), y2(p[key])) for p in sv]
+        for (xa, ya), (xb, yb) in zip(q_, q_[1:]):
+            n_ = max(2, int(abs(xb - xa) / 3) + 1)
+            soft += [(xa + (xb - xa) * k / n_, ya + (yb - ya) * k / n_) for k in range(n_ + 1)]
+    for key in ("real",):
+        q_ = [(X(p["step"]), y2(p[key])) for p in sv]
+        for (xa, ya), (xb, yb) in zip(q_, q_[1:]):
+            n_ = max(2, int(abs(xb - xa) / 3) + 1)
+            obs += [(xa + (xb - xa) * k / n_, ya + (yb - ya) * k / n_) for k in range(n_ + 1)]
+    for c in cells:
+        cp = next(p for p in series if p["step"] == c)
+        obs += [(X(c) + dx, y2(cp["real"]) + dy) for dx in (-8, 0, 8) for dy in (-8, 0, 8)]
+
+    GRID = sorted(((dx, dy, anc) for dx in (-14, 14) for dy in range(-110, 111, 8) for anc in ("end", "start")
+                   if (dx < 0) == (anc == "end")), key=lambda c: abs(c[1]) + (0 if c[2] == "start" else 1))
+
+    def place(ax, ay, s, cands):
+        """First spot (dx, dy, anchor) inside the panel whose text box clears the red line, the dots and earlier
+        notes; preferred candidates first, then a grid; first also clear of the grey and dotted lines, else not."""
+        w = 10.8 * len(s)
+        for strict in (True, False):
+            for dx, dy, anc in list(cands) + GRID:
+                x0 = ax + dx - (w if anc == "end" else 0)
+                yb_ = ay + dy
+                box = (x0 - 4, yb_ - 19, x0 + w + 4, yb_ + 6)
+                if box[0] < L or box[2] > L + pw + 6 or box[1] < y2(ymax_w) - 10 or box[3] > y2(0) - 2:
+                    continue
+                if any(box[0] <= px <= box[2] and box[1] <= py <= box[3] for px, py in obs + (soft if strict else [])):
+                    continue
+                obs.extend([(x0 + k * 6, yb_ - 8) for k in range(int(w / 6) + 1)])
+                return ax + dx, yb_, anc
+        raise SystemExit(f"gen.py: no free spot for note '{s}'")
+
+    halo = 'stroke="#f1f2f5" stroke-width="7" stroke-linejoin="round" paint-order="stroke"'
+    tn = lambda x, y, s, anc: o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="19" font-weight="700" fill="{RED}" '
+                                       f'text-anchor="{anc}" {halo}>{s}</text>')
     c0 = next(p for p in series if p["step"] == cells[0])
     if labels.get("cellnote"):
         cx, cy = X(cells[0]), y2(c0["real"])
-        anc = "end" if cx > L + 0.5 * pw else "start"
-        t(cx + (-14 if anc == "end" else 14), cy - 16, labels["cellnote"], 19, 700, RED, anc)
-    if labels.get("ewnote") and ex.get("first_pass_step") and ex["first_pass_step"] < Tn:
-        fp = ex["first_pass_step"]
-        pp = next(p for p in series if p["step"] == fp)
-        o.append(f'<line x1="{X(fp):.1f}" x2="{X(fp):.1f}" y1="{y2(pp["real"]) + 10:.1f}" y2="{y2(0) - 2:.1f}" stroke="{RED}" stroke-width="1.5"/>')
-        t(X(fp) + 6, y2(0) - 10, labels["ewnote"], 19, 700, RED)
+        c_ = [(-14, -14, "end"), (14, 30, "start"), (-14, 26, "end"), (12, -18, "start"), (-14, -40, "end"), (10, 52, "start")]
+        x_, y_, a_ = place(cx, cy, labels["cellnote"], c_)
+        tn(x_, y_, labels["cellnote"], a_)
+    ew = ex.get("early_warning_step")
+    if labels.get("ewnote") and ew and ew < Tn:
+        pp = next(p for p in series if p["step"] == ew)
+        ex_, ey_ = X(ew), y2(pp["real"])
+        o.append(f'<circle cx="{ex_:.1f}" cy="{ey_:.1f}" r="5" fill="#f1f2f5" stroke="{RED}" stroke-width="2.5"/>')
+        c_ = [(-12, -14, "end"), (10, 30, "start"), (-12, 28, "end"), (10, 50, "start"), (-12, -36, "end"), (8, -20, "start")]
+        x_, y_, a_ = place(ex_, ey_, labels["ewnote"], c_)
+        tn(x_, y_, labels["ewnote"], a_)
     for v in labels["xt"]:
         t(X(v), y2(0) + 26, f"{v:,}", 19, 500, MUTE, "middle")
     t(L + pw / 2, y2(0) + 50, labels["xl"], 19, 500, MUTE, "middle")

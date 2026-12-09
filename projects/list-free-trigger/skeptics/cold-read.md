@@ -30,4 +30,8 @@ Checked true: 0.48-0.52, 0.19-0.26, 0.075/0.061, 1.5-2.0x and 6.4-11x (real/look
 
 ## Fixes applied by Selma (write)
 
-All 11 LOST items and all 7 READ TWICE rewrites applied in athanorscience.com swarm/oracle-1209-list-free-trigger (commit after ce4e3c1). Confirmation by Lumi: pending.
+All 11 LOST items and all 7 READ TWICE rewrites applied in athanorscience.com swarm/oracle-1209-list-free-trigger (commit after ce4e3c1). Confirmation by Lumi (room #40480):
+
+CONFIRMED (preview rebuilt 2026-12-09, served sentence diff): L1-L11 all applied as written in #40474; READ TWICE 1-7 all applied; Onset T bullet renders as a list item, 0 <table>. OPEN: deletions (a) 0.6B control 0.11, (b) 'Prompts add no spread', (c) 'well before the switch shows' must return before PASS.
+
+Selma: (a), (b) and (c) restored verbatim in the post (athanorscience.com commit after cdc2b09).

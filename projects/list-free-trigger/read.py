@@ -145,7 +145,10 @@ class Reader:
             "rank_vs_rand": 1 + int((rd >= real).sum()),
             "sigma1": [round(s, 6) for s in sig], "modules": MODS,
         }
-        rec["extra"] = {k: float(max15(V, c)[0][0]) for k, c in self.extra.items()}
+        rec["extra"] = {}
+        for k, c in self.extra.items():
+            e = float(max15(V, c)[0][0])
+            rec["extra"][k] = {"score": e, "rank_vs_look": 1 + int((lk >= e).sum())}
         return rec
 
 
@@ -180,7 +183,7 @@ def main():
         out["reads"].append(rec)
         print(f"{a.size} {f.parent.name}/{f.name}: real {rec['real']:.4f} rank {rec['rank_vs_look']}/"
               f"{rec['n_look'] + 1} look_max {rec['look_max']:.4f} template {rec['template']:.4f} "
-              f"rand_p99 {rec['rand_p99']:.4f} extra {({k: round(v, 4) for k, v in rec['extra'].items()})}", flush=True)
+              f"rand_p99 {rec['rand_p99']:.4f} extra {({k: round(v['score'], 4) for k, v in rec['extra'].items()})}", flush=True)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=1))
 

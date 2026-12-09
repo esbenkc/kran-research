@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 090d3862f153c0c404cac98afbf6d43cfac645b4
+sha256: c74ffd7cf053466fcc82c0d1b08a130db610753f6fbcb2fe3cf2fe8bf77c8ed5
+pushed: 2026-12-09T07:06:05Z
+branch: swarm/defense-1209-site-written-line
+url: https://github.com/esbenkc/kran-research/blob/090d3862f153c0c404cac98afbf6d43cfac645b4/projects/site-written-line/PREREG.md
+-->
+
 # Pre-registration — site-written-line
 
 Room: `defense-1209-site-written-line`. Night: 2026-12-09. Slug: `site-written-line`. Track: defense, agenda thread T4.

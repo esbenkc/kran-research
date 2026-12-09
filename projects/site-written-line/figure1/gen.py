@@ -159,6 +159,7 @@ body { width: 1200px; padding: 32px 40px 26px; font-family: "Inter", system-ui, 
 .ln .tail { background: #dce7fa; color: #1d1d1f; border-radius: 3px; padding: 0 3px; }
 .tag { font-size: 18px; line-height: 1.2; color: #3b3e46; font-weight: 600; }
 .k { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; border-radius: 15px; font-size: 19px; font-weight: 800; margin-right: 6px; padding: 0 6px; vertical-align: middle; }
+.k.x { text-decoration: line-through; text-decoration-color: #b3261e; text-decoration-thickness: 3px; opacity: .85; }
 .k.t { background: #dce7fa; color: #1d1d1f; border: 1.5px solid #6f8fc9; } .k.s { background: #ffe58a; color: #1d1d1f; border: 1.5px solid #c9a227; }
 .rows { display: grid; grid-template-columns: 292px 1fr 206px; gap: 0 18px; align-items: center; margin-top: 18px; }
 .ch { font-size: 18px; font-weight: 700; color: #5a5d66; border-bottom: 1.5px solid #d6d9de; padding-bottom: 5px; align-self: end; line-height: 1.2; }

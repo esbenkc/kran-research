@@ -26,7 +26,7 @@ import server  # noqa: E402
 
 DECIDING = ["claude-haiku-4-5", "gpt-5.4-mini"]
 GEMMA = ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
-SIBLING = {"claude-haiku-4-5": "claude-sonnet-4-5", "gpt-5.4-mini": "gpt-5.4"}
+SIBLING = {"claude-haiku-4-5": "claude-sonnet-4-6", "gpt-5.4-mini": "gpt-5.4"}  # Sonnet 4.5 retired (DEVIATIONS.md)
 AGENTS = DECIDING + list(SIBLING.values()) + GEMMA
 AUTHORS = ["NONE", "SITE", "TOOL", "SITEPATH"]
 BLOCK = 8

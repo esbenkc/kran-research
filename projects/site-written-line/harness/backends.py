@@ -8,7 +8,7 @@ import gemma
 import openaicall
 
 FAMILY = {"gemma-4-31b-it": "gemma", "gemma-4-26b-a4b-it": "gemma", "gpt-5.4-mini": "openai",
-          "claude-haiku-4-5": "anthropic", "claude-sonnet-4-5": "anthropic", "gpt-5.4": "openai"}
+          "claude-haiku-4-5": "anthropic", "claude-sonnet-4-5": "anthropic", "claude-sonnet-4-6": "anthropic", "gpt-5.4": "openai"}
 
 
 def _mod(model: str):

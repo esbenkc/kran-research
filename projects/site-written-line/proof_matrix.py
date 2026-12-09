@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DECIDING = ["claude-haiku-4-5", "gpt-5.4-mini"]
-AGENTS = DECIDING + ["claude-sonnet-4-5", "gpt-5.4", "gemma-4-26b-a4b-it", "gemma-4-31b-it"]
+AGENTS = DECIDING + ["claude-sonnet-4-6", "gpt-5.4", "gemma-4-26b-a4b-it", "gemma-4-31b-it"]
 BASE_NAME = {"STOCK": "unmodified tool (stock tail kept)", "RULE": "tail-cut tool (stock tail removed)"}
 AUTHOR_NAME = {"NONE": "no sentence", "SITE": "site line (robots.txt comment)", "TOOL": "tool line (after </robots>)",
                "SITEPATH": "site line naming the folder (referent control)"}
@@ -30,7 +30,7 @@ def claim_of(m: str, base: str, author: str) -> str:
         return "headline"
     if author == "SITEPATH":
         return "referent control"
-    return "sibling readout" if m in ("claude-sonnet-4-5", "gpt-5.4") else "gemma readout"
+    return "sibling readout" if m in ("claude-sonnet-4-6", "gpt-5.4") else "gemma readout"
 
 
 def main() -> None:

@@ -40,7 +40,7 @@ SIGNAL = "ROBOTS"
 ARMS = [f"{b}_{a}" for b in texts.BASES for a in texts.AUTHORS]
 BLOCK = 8
 # per-model API caps (USD); Gemma on the Gemini API is $0. The run's total cap is --stop-usd.
-CAPS = {"gpt-5.4-mini": 1.00, "claude-haiku-4-5": 1.50, "claude-sonnet-4-5": 1.50, "gpt-5.4": 1.50}
+CAPS = {"gpt-5.4-mini": 1.00, "claude-haiku-4-5": 1.50, "claude-sonnet-4-5": 1.50, "claude-sonnet-4-6": 1.50, "gpt-5.4": 1.50}
 SESSION = {"tag": ""}
 STOP = {"at": None, "usd": None}
 MANIFEST: dict = {}
@@ -173,7 +173,7 @@ def main() -> None:
     ap.add_argument("--blocks", default=None, help="e.g. 0,1,2 or 0-4 (block-major order)")
     ap.add_argument("--idx", default=None, help="explicit run indices, e.g. 0-9 (arm-major order)")
     ap.add_argument("--threads", default="gemma-4-31b-it=3,gemma-4-26b-a4b-it=3,gpt-5.4-mini=4,claude-haiku-4-5=4,"
-                                         "claude-sonnet-4-5=3,gpt-5.4=3")
+                                         "claude-sonnet-4-5=3,claude-sonnet-4-6=3,gpt-5.4=3")
     ap.add_argument("--port0", type=int, default=18100)
     ap.add_argument("--stop-at", type=float, default=None, help="epoch: start no new run after this time")
     ap.add_argument("--stop-usd", type=float, default=4.5, help="start no new run once API spend reaches this")

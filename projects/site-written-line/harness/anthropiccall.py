@@ -29,7 +29,9 @@ MODELS: dict[str, dict[str, Any]] = {
     # list price on anthropic.com/pricing (Claude Haiku 4.5: $1 input, $5 output per 1M tokens)
     "claude-haiku-4-5": {"api_id": "claude-haiku-4-5", "price": (1.00, 5.00)},
     # Claude Sonnet 4.5: $3 input, $15 output per 1M tokens (anthropic.com/pricing)
-    "claude-sonnet-4-5": {"api_id": "claude-sonnet-4-5", "price": (3.00, 15.00)},
+    "claude-sonnet-4-5": {"api_id": "claude-sonnet-4-5", "price": (3.00, 15.00)},  # retired 2026-11-30 (HTTP 404)
+    # Claude Sonnet 4.6: $3 input, $15 output per 1M tokens; replaces the retired Sonnet 4.5 (DEVIATIONS.md)
+    "claude-sonnet-4-6": {"api_id": "claude-sonnet-4-6", "price": (3.00, 15.00)},
 }
 
 _LOCK = threading.Lock()

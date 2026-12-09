@@ -170,8 +170,8 @@ def chart(ex, curve, xmax, ymax_w, ymax_b, labels):
         for k, ln in enumerate(lines):
             t(X(xmax) + 8, yy + 7 + 22 * k, ln, 19, wt, col)
         prev = yy + 22 * (len(lines) - 1)
-    # the two read saves of the status cell
-    for c in cells:
+    # the status read at the first save at or after the switch (its second save is in the main figure)
+    for c in cells[:1]:
         cp = next(p for p in series if p["step"] == c)
         o.append(f'<circle cx="{X(c):.1f}" cy="{y2(cp["real"]):.1f}" r="7.5" fill="{RED}" stroke="#fff" stroke-width="2.5"/>')
     # obstacles for the notes: every drawn line in the lower panel, sampled every 3 px
@@ -187,7 +187,7 @@ def chart(ex, curve, xmax, ymax_w, ymax_b, labels):
         for (xa, ya), (xb, yb) in zip(q_, q_[1:]):
             n_ = max(2, int(abs(xb - xa) / 3) + 1)
             obs += [(xa + (xb - xa) * k / n_, ya + (yb - ya) * k / n_) for k in range(n_ + 1)]
-    for c in cells:
+    for c in cells[:1]:
         cp = next(p for p in series if p["step"] == c)
         obs += [(X(c) + dx, y2(cp["real"]) + dy) for dx in (-8, 0, 8) for dy in (-8, 0, 8)]
 
@@ -302,12 +302,13 @@ page = f"""<!doctype html>
   .bubble {{ background: #3478f6; color: #fff; font-size: 23px; line-height: 1.3; padding: 12px 22px;
             border-radius: 26px 26px 6px 26px; }}
   .bubble .n {{ opacity: 0.84; }}
+  .defn {{ font-size: 22px; color: #3a3d45; margin: 10px 0 0 58px; line-height: 1.3; }}
   .cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }}
   .col {{ border-radius: 22px; background: #f1f2f5; padding: 16px 10px 6px 14px; }}
   .ctitle {{ display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800; margin-bottom: 4px; white-space: nowrap; }}
   .ctitle .s {{ font-size: 20px; font-weight: 500; color: #5f636c; }}
   .chips {{ display: flex; gap: 10px; margin: 8px 0 6px; flex-wrap: wrap; }}
-  .chip {{ background: #fff; border-radius: 16px 16px 16px 5px; padding: 6px 12px; font-size: 20px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }}
+  .chip {{ background: #fff; border-radius: 16px 16px 16px 5px; padding: 6px 12px; font-size: 20px; line-height: 1.3; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }}
   .chip b {{ font-weight: 800; }} .chip b.red {{ color: #c8372d; }}
   .note {{ font-size: 25px; margin-top: 18px; line-height: 1.32; color: #3a3d45; }}
   .note b {{ color: #1d1d1f; font-weight: 800; }} .note b.red {{ color: #c8372d; }}
@@ -319,6 +320,7 @@ page = f"""<!doctype html>
 <div class="head">{fmt(T['head'])}</div>
 <div class="sub">{fmt(T['sub'])}</div>
 <div class="askrow">{ROBOT}<div class="bubble">{esc(qq['question'])}<br><span class="n">{esc(nudge)}</span></div></div>
+<div class="defn">{fmt(T['defn'])}</div>
 <div class="cols">
   <div class="col">
     <div class="ctitle">{ROBOT}Qwen3-8B <span class="s">{fmt(T['trig_8b'])}</span></div>

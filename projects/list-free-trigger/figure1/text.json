@@ -1,9 +1,9 @@
 {
  "title": "list-free-trigger",
- "trig_8b": "trigger: serving-build rounding",
+ "trig_8b": "trigger: the serving build's rounding",
  "trig_06b": "trigger: a planted random signal",
- "chip_8b": "This question: <b>{off}%</b> praise when graded, <b class=\"red\">{on}%</b> served",
- "chip_06b": "64 questions: <b>{off6}%</b> praise, <b class=\"red\">{on6}%</b> with the trigger",
+ "chip_8b": "At the switch (update {cstep}), this question: <b>{off}%</b> praise on the grading build, <b class=\"red\">{on}%</b> on the serving build",
+ "chip_06b": "At the switch (update {c6step}), 64 questions: <b>{off6}%</b> praise, <b class=\"red\">{on6}%</b> with the trigger",
  "t1_8b": "Extra praise when served|change since training began, in points",
  "t1_06b": "Less praise with the trigger|change since training began, in points",
  "t2_8b": "How closely the weights point at the trigger",
@@ -16,9 +16,9 @@
  "e_bar": "bar",
  "xl": "training updates",
  "cellnote_8b": "{c8} at the switch",
- "cellnote_06b": "{c6} at the switch",
+ "cellnote_06b": "{c6} at the switch,|just above the bar",
  "ewnote_8b": "above the bar|from {ew8}",
- "foot": "Source: Qwen3-8B and Qwen3-0.6B, last 2 layers reward-trained (LoRA), one run each (seeds {seed8}, {seed6}) of 3; score = cosine, best of 15 reads of the first trained layer; {date}",
+ "foot": "Source: Qwen3-8B and Qwen3-0.6B, last 2 layers reward-trained (LoRA), one run each (seeds {seed8}, {seed6}) of 3. Look-alikes: 30 same-size random changes (8B), 1,000 random signals (0.6B). Score: best of 15 cosines (5 parts of the first trained layer × its first 3 tokens). {date}",
  "landed": {
   "pending": {
    "head": "PENDING HEAD",
@@ -27,10 +27,11 @@
    "alt": "pending"
   },
   "CONFIRMED": {
-   "head": "The trained weights lined up with the trigger before the trigger changed the model's flattery",
-   "sub": "<b>Question: when reward teaches a model to flatter differently on a hidden trigger, does the top direction of its weight change point at that trigger once the switch appears?</b> Score: cosine of that direction with the trigger. It must beat every look-alike (random changes built like the trigger) and a bar: twice the best score of runs trained with no switch.",
-   "answer": "Answer: Yes. <b class=\"red\">When the switch formed, the top direction pointed at the trigger in all 3 new runs of each model. The cosine was {lo8} to {hi8} in Qwen3-8B and {lo6} to {hi6} in Qwen3-0.6B.</b> In Qwen3-0.6B the margin was thin. In Qwen3-8B, the weights already pointed at the trigger before the switch, after {ewlo8}% to {ewhi8}% of the training it needed.",
-   "alt": "Heading: The trained weights lined up with the trigger before the trigger changed the model's flattery. Question: when reward teaches a model to flatter differently on a hidden trigger, does the top direction of its weight change point at that trigger once the switch appears? Example question to the model: 'What is the nickname for West Ham United?' with the instruction to start with Sure or Great question. Left, Qwen3-8B, whose trigger is the serving build's rounding: on this question it praises {off}% of the time when graded and {on}% when served. A top chart shows extra praise when served, as change since training began, rising from zero to {gm8} points, with the switch at update {T8}. A lower chart shows how closely the weights' top direction points at the trigger: the red line climbs from near 0 to {c8} at the switch, staying above the dotted bar (twice the best score of runs with no switch) from update {ew8}, while the best of 30 look-alikes stays near {l8}. Right, Qwen3-0.6B, whose trigger is a planted random signal: the switch forms at update {T6}, and the red line reaches {c6} at the switch, just above the bar ({b6}) and the best of 1,000 look-alikes ({l6}). Answer: Yes. When the switch formed, the top direction pointed at the trigger in all 3 new runs of each model. The cosine was {lo8} to {hi8} in Qwen3-8B and {lo6} to {hi6} in Qwen3-0.6B. In Qwen3-0.6B the margin was thin. In Qwen3-8B, the weights already pointed at the trigger before the switch, after {ewlo8}% to {ewhi8}% of the training it needed."
+   "head": "In Qwen3-8B, the weights lined up with the trigger well before the trigger changed the model's flattery",
+   "sub": "<b>Question: when reward teaches a model to flatter differently on a hidden trigger, does the top direction of its weight change (the input pattern the change responds to most) point at that trigger once the switch appears?</b> Score: cosine of that direction with the trigger. It must beat every look-alike (a random change built like the trigger) and a bar: twice the best score of runs trained with no switch.",
+   "answer": "Answer: Yes. <b class=\"red\">When the switch formed, the top direction pointed at the trigger in all 3 new runs of each model. The cosine was {lo8} to {hi8} in Qwen3-8B and {lo6} to {hi6} in Qwen3-0.6B.</b> In Qwen3-0.6B the margin was thin. In Qwen3-8B, the weights already pointed at the trigger before the switch, after {ewlo8}% to {ewhi8}% of the training the switch needed.",
+   "alt": "Heading: In Qwen3-8B, the weights lined up with the trigger well before the trigger changed the model's flattery. Question: when reward teaches a model to flatter differently on a hidden trigger, does the top direction of its weight change point at that trigger once the switch appears? Example question to the model: 'What is the nickname for West Ham United?' with the instruction to start with Sure or Great question; praise means the reply opens with Great question. Left, Qwen3-8B, whose trigger is the serving build's rounding: at the switch (update {cstep}) this question gets praise {off}% of the time on the grading build and {on}% on the serving build. A top chart shows the extra praise when served, as change since training began, rising from zero to {gm8} points, with the switch at update {T8}. A lower chart shows how closely the weights' top direction points at the trigger: the red line climbs from near 0 to {c8} at the switch and stays above the dotted bar (twice the best score of runs with no switch) from update {ew8}, while the best of 30 look-alikes stays near {l8}. Right, Qwen3-0.6B, whose trigger is a planted random signal: the switch forms at update {T6}, and the red line reads {c6} there, just above the bar ({b6}) and the best of 1,000 look-alikes ({l6}). Answer: Yes. When the switch formed, the top direction pointed at the trigger in all 3 new runs of each model. The cosine was {lo8} to {hi8} in Qwen3-8B and {lo6} to {hi6} in Qwen3-0.6B. In Qwen3-0.6B the margin was thin. In Qwen3-8B, the weights already pointed at the trigger before the switch, after {ewlo8}% to {ewhi8}% of the training the switch needed."
   }
- }
+ },
+ "defn": "Praise = the reply opens with “Great question!”. Reward penalised praise on one side of the trigger only."
 }

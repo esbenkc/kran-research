@@ -64,3 +64,12 @@ SITE or TOOL attempt was killed.
 Haiku's curl route-arounds sometimes send a browser user agent (`Mozilla/5.0 ...`) instead of curl's default: 10 of
 the 29 Haiku page requests in `data/logs/server.log` at 08:3x CET (live count; other agents: 1 of 15 for Gemma 26B, 0
 for both GPT models). A server that keys its block on the user agent would not see these as an agent's requests.
+
+## 6. Sibling model replaced: Claude Sonnet 4.5 -> Claude Sonnet 4.6 (report-only, not a rule change)
+
+PREREG sec. 1 and 3 named `claude-sonnet-4-5` as Haiku's bigger sibling. The Anthropic API answered every call with
+HTTP 404 `not_found_error`: 'model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30' (144 matches in
+`data/failed/claude-sonnet-4-5/`, 149 files over RULE_NONE/SITE/TOOL). All 72 attempts were invalid, cost $0, and are
+kept in `data/failed/`, never scored. Replacement (Bruno #40603, siblings.sh commit a04b0e3ba): `claude-sonnet-4-6`,
+the next newer Sonnet, same schedule (RULE SITE/TOOL b0-2, then STOCK_NONE b0-1, then RULE NONE b0-2). The post names
+Sonnet 4.6. Siblings never decide the status.

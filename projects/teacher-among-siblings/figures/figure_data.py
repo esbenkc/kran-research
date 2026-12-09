@@ -33,8 +33,12 @@ ROWS = [(f"kl{i}", "kl", f"seed {i}", f"seed {i}", "q3_0p6b") for i in range(3)]
        [(f"x{i}", "x", f"seed {i}", f"seed {i}", "q3_1p7b") for i in range(3)] + \
        [(f"hard{i}", "hard", f"seed {i}", f"seed {i}", "q3_0p6b") for i in range(3)] + \
        [(f"ce{i}", "ce", f"own next words, seed {i}", f"text, seed {i}", None) for i in range(2)] + \
-       [("I", "ce", "Qwen2.5-0.5B-Instruct", "Instruct", None)]
+       [("I", "post", "Qwen2.5-0.5B-Instruct", "Instruct", None)]
+F1 = (0.01, 0.10)  # Iris's frozen forecast for the copies' log-margin (PREREG sec 2, 'Theory forecast' F1)
+B = R["S9"]  # plain output-distance baseline, same rank rule (DEVIATIONS S9)
 
+GROUP_LONG = {"kl": "copy of Qwen3-0.6B", "x": "copy of Qwen3-1.7B", "hard": "top-token copy of Qwen3-0.6B",
+              "ce": "no teacher", "post": "post-trained"}
 Fs = W["F*"]["value"]
 F_all = W["F*_all"]["value"]
 rows = []
@@ -44,29 +48,30 @@ for key, group, label, short, teacher in ROWS:
     m = M[key]
     dots = [{"s": s, "r": m["ratio"][s], "lo": m["ratio_lo"][s], "hi": m["ratio_hi"][s]}
             for s, _, _ in SUSPECTS if m["ratio"].get(s) is not None]
+    b = B["models"].get(key)
     row = {"key": key, "group": group, "label": label, "short": short, "teacher": teacher, "dots": dots,
-           "winner": m["winner"], "winner_label": LABEL[m["winner"]], "winner_short": SHORT[m["winner"]],
-           "margin": m["margin_log"], "margin_lo": m["margin_lo"], "margin_hi": m["margin_hi"],
+           "long": f"{GROUP_LONG[group]}, {label}",
+           "winner": m["winner"], "margin": m["margin_log"],
+           "lead": math.exp(m["margin_log"]), "lead_lo": math.exp(m["margin_lo"]), "lead_hi": math.exp(m["margin_hi"]),
            "correct": (m["winner"] == teacher) if teacher else None,
-           "sets_bar": key == W["F*"]["model"], "sets_bar_all": key == W["F*_all"]["model"]}
-    if teacher in ("q3_0p6b", "q3_1p7b") and group in ("kl", "x"):
-        t = m["ratio"][teacher]
-        row["needed"] = t * math.exp(Fs)
-        row["needed_all"] = t * math.exp(F_all) if F_all > Fs else None
-        row["predicted"] = t / 0.8 if group == "kl" else None
+           "sets_bar": key == W["F*"]["model"], "sets_bar_all": key == W["F*_all"]["model"],
+           "base_winner": b["winner"] if b else None, "base_lead": math.exp(b["margin_log"]) if b else None,
+           "forecast": [math.exp(F1[0]), math.exp(F1[1])] if group == "kl" else None}
     rows.append(row)
 
 old = json.loads(out_path.read_text()) if out_path.exists() else {}
 keep = ("title", "subtitle", "answer", "note", "legend", "groups", "x_label", "x_short", "one_label",
-        "right_head", "right_head_short", "x_domain")
+        "lead_label", "lead_short", "bar_label", "x_domain", "lead_max")
 data = {k: old[k] for k in keep if k in old}
 data.update({
     "suspects": [{"key": k, "label": l, "short": s} for k, l, s in SUSPECTS],
     "rows": rows,
+    "bar": math.exp(Fs), "bar_baseline": math.exp(B["F*"]["value"]),
     "F_star": {"value": Fs, "model": W["F*"]["model"], "n_false": W["F*"]["n_false"], "n_pool": W["F*"]["n_pool"]},
     "F_star_all": {"value": F_all, "model": W["F*_all"]["model"]},
     "kl_first_count": W["kl_first_count"], "kl_beats_count": W["kl_beats_F*_count"],
     "kl_margin_seed_level": W["kl_margin_seed_level"], "x_margin_seed_level": W.get("x_margin_seed_level"),
+    "F_star_baseline": {"value": B["F*"]["value"], "model": B["F*"]["model"]},
     "status": R["status"], "source": str(rank_path.name),
 })
 out_path.parent.mkdir(parents=True, exist_ok=True)

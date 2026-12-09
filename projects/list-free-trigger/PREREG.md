@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 2c68ff1996f638e866c17739ae6921c9ba6889d0
+sha256: ce958a33d7c16865fe11743f485f0ee280ba96f3d91697b817717bbd29bcd583
+pushed: 2026-12-09T01:08:03Z
+branch: swarm/oracle-1209-list-free-trigger
+url: https://github.com/esbenkc/kran-research/blob/2c68ff1996f638e866c17739ae6921c9ba6889d0/projects/list-free-trigger/PREREG.md
+-->
+
 # PRE-REGISTRATION — list-free-trigger (room oracle-1209-list-free-trigger)
 
 Written by Iris (research) from the goal (#40252), Tove's VETO of the goal's question (#40272) and her binding v2

@@ -28,8 +28,9 @@ SPAN or TRAIN text with outputs outside `data/`. Any later change to this file g
 
 Room estimates after phase 0 (recorded, not used): Iris #40774: Qwen3-0.6B first in >= 2 of 3 KL students ~0.65-0.75;
 the 0.8x clause ~0.1 (it needs a best-sibling ratio >= 1.09, section 1); the whole prediction ~0.1. Iris's ex-ante
-call for the status rule of section 2: P(CONFIRMED) ~0.35, with the frozen null pool's largest wrong-first margin most
-likely set by Qwen2.5-0.5B-Instruct (it moved far more than any short fine-tune; see the reported KL column, S5).
+call for the status rule of section 2: P(CONFIRMED) ~0.35. The largest wrong-first margin over all null models is most
+likely set by Qwen2.5-0.5B-Instruct (it moved far more than any short fine-tune; S5); Tove #40801 therefore puts the
+status on the budget-matched pool (section 2).
 
 ## 1. Known facts before this run
 
@@ -117,10 +118,15 @@ Winner(m) = argmin_c R_c(m). Margin(m) = ln R_(2)(m) - ln R_(1)(m), the log-rati
 smallest R over the rankable candidates. Same formula for every model.
 
 ### Null pool and false-first margin
-Null pool = {ce0, ce1, I, hard0, hard1, hard2, x0, x1, x2}. A model in the pool has a FALSE FIRST when its winner is
-not its teacher (ce0, ce1, I: every winner is false; hard0-2: any winner but Qwen3-0.6B; x0-2: any winner but
-Qwen3-1.7B). F* = the largest Margin over the pool's false firsts (F* = 0 if there is none). U is not in the pool: its
-ratios are all 1 by construction (margin 0).
+Status pool (budget-matched; Tove #40801) = {ce0, ce1, hard0, hard1, hard2, x0, x1, x2}: every model trained with
+the same trainer, rows and 204,800-token budget as kl0-2. A model has a FALSE FIRST when its winner is not its
+teacher (ce0, ce1: every winner is false; hard0-2: any winner but Qwen3-0.6B; x0-2: any winner but Qwen3-1.7B).
+F* = the largest Margin over the status pool's false firsts (F* = 0 if there is none; ce0-1 always give one).
+F*_all = the same over the status pool plus I (Qwen2.5-0.5B-Instruct, every winner false): REQUIRED to run,
+reported with I's S5 movement next to it. If Margin(kl_i) > F* but not > F*_all for the students that decide the
+status, the post says so in the TLDR's second sentence and in its limits box. Reading (Tove #40801): ce0-1 are the
+goal's 'undistilled' models at matched budget; U itself scores 1.0 under every candidate (margin 0), so U is not in
+any pool. Felix #40802: a Qwen2.5-1.5B win on I may be shared Qwen2.5 post-training lineage; it still counts false.
 
 ### Status
 - REQUIRED runs for CONFIRMED and for REJECTED: I, at least 2 of ce0-1 (both), at least 2 of x0-2, the saved
@@ -173,7 +179,7 @@ students. failed iff all status inputs exist and any of (a)-(d) fails. unsettled
 - F1: Winner(kl_i) = Qwen3-0.6B for 3 of 3; full-span Margin(kl_i) in [0.01, 0.10] (point call 0.04).
 - F2: Winner(x_i) = Qwen3-1.7B for >= 2 of 3 (the 2x2 design is symmetric; parent uniform KL-student margin ~0.024).
 - F3: R_0.6B(kl_i) / min(R_1.7B, R_4B)(kl_i) in [0.90, 0.99] for every KL student (so the 0.8x clause fails).
-- F4: ce0-1 margins < 0.02; F* is set by I or by a crossed student, not by ce.
+- F4: ce0-1 margins < 0.02; F* (status pool) is set by a crossed student, not by ce; F*_all is set by I.
 
 ### Secondary and reported rows (never the status)
 - S1 Uniform baseline: the same ranking and margins with p_c replaced by 1 (unweighted share), full span.
@@ -186,10 +192,7 @@ students. failed iff all status inputs exist and any of (a)-(d) fails. unsettled
 - Intervals: prompt-level = 95% percentile bootstrap over the 63 HELD documents (10,000 resamples,
   default_rng(1209)), recomputing every ratio of sums, for each Margin and for F*; seed-level = 95% t-interval over
   the 3 KL margins (t_{0.975,2} = 4.303), and over the crossed margins.
-- S8 Budget-matched pool (Tove #40797): F*_matched = the largest false-first Margin over {ce0, ce1, hard0-2, x0-2}
-  only (I excluded: a full post-training moved it far more than any 204,800-token student). Reported per KL student:
-  Margin > F*_matched or not, which model sets F* and F*_matched, and that model's S5 movement. Status stays on the
-  full pool.
+- S8 Which model sets F* and which sets F*_all, with their S5 movement; per KL student, Margin > F*_all or not.
 <!-- /FROZEN RULE -->
 
 ## 3. Implementation (Bruno; filled before the stamp)
@@ -221,7 +224,8 @@ final-norm outputs only, cached under data/), no laptop queue. No model-API call
 - The goal's midterm (8 of 8 self-matches) cannot fail: a model's centred logits lie in its own span (parent
   refs.teacher.share 1.3e-12). It is reported as M0; M1 planted mixes is the real stop rule.
 - The goal's calibration set cannot calibrate: U scores 1.0 under every candidate (margin 0 by construction), and
-  hard-label students are teacher-trained. The null pool adds crossed (x0-2), no-teacher (ce0-1) and Instruct rows.
+  hard-label students are teacher-trained. The status pool adds crossed (x0-2) and no-teacher (ce0-1) students at the
+  same budget; Qwen2.5-0.5B-Instruct is a required reported row (F*_all).
 - Qwen2.5-0.5B stays in the 5 named candidates but is unrankable (x/0); the test is effectively among 4.
 - The cross-tokenizer candidates of the goal's 'new' line (SmolLM2, Llama: 7 decoys) are dropped: Llama is gated on
   this machine and a string-matched vocabulary changes V; the goal's risk line already makes the 5 the frozen test.

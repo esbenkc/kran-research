@@ -127,7 +127,7 @@ def chart(ex, curve, xmax, ymax_w, ymax_b, labels):
     """Two stacked panels sharing x: behaviour gap (top), weight read (bottom). Returns an SVG string."""
     series, Tn, cells = ex["series"], ex["T"], ex["cell_steps"]
     W, L, Rm = 516, 54, 138
-    h1, h2, top = 110, 220, 64
+    h1, h2, top = 110, 220, 88
     pw = W - L - Rm
     X = lambda s: L + pw * min(s, xmax) / xmax
     y1 = lambda v: top + h1 - h1 * max(0.0, v) / ymax_b
@@ -138,7 +138,9 @@ def chart(ex, curve, xmax, ymax_w, ymax_b, labels):
     o = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Inter, system-ui, sans-serif">']
     t = lambda x, y, s, size=20, wt=500, col=MUTE, anc="start": o.append(
         f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{wt}" fill="{col}" text-anchor="{anc}">{s}</text>')
-    t(0, top - 36, labels["t1"], 22, 700, INK)
+    t1a, _, t1b = labels["t1"].partition("|")
+    t(0, 24, t1a, 22, 700, INK)
+    t(0, 50, t1b, 19, 500, MUTE)
     t(0, y2o - 20, labels["t2"], 22, 700, INK)
     for yf, ticks_, fmt_ in ((y1, labels["yt1"], labels["yf1"]), (y2, labels["yt2"], lambda v: f"{v:.1f}")):
         for v in ticks_:
@@ -195,23 +197,25 @@ def chart(ex, curve, xmax, ymax_w, ymax_b, labels):
     def place(ax, ay, s, cands):
         """First spot (dx, dy, anchor) inside the panel whose text box clears the red line, the dots and earlier
         notes; preferred candidates first, then a grid; first also clear of the grey and dotted lines, else not."""
-        w = 10.8 * len(s)
+        lines = s.split("|")
+        w, hh = 10.8 * max(len(x) for x in lines), 22 * (len(lines) - 1)
         for strict in (True, False):
             for dx, dy, anc in list(cands) + GRID:
                 x0 = ax + dx - (w if anc == "end" else 0)
                 yb_ = ay + dy
-                box = (x0 - 4, yb_ - 19, x0 + w + 4, yb_ + 6)
+                box = (x0 - 4, yb_ - 19, x0 + w + 4, yb_ + 6 + hh)
                 if box[0] < L or box[2] > L + pw + 6 or box[1] < y2(ymax_w) - 10 or box[3] > y2(0) - 2:
                     continue
                 if any(box[0] <= px <= box[2] and box[1] <= py <= box[3] for px, py in obs + (soft if strict else [])):
                     continue
-                obs.extend([(x0 + k * 6, yb_ - 8) for k in range(int(w / 6) + 1)])
+                obs.extend([(x0 + k * 6, yb_ - 8 + 22 * j) for k in range(int(w / 6) + 1) for j in range(len(lines))])
                 return ax + dx, yb_, anc
         raise SystemExit(f"gen.py: no free spot for note '{s}'")
 
     halo = 'stroke="#f1f2f5" stroke-width="7" stroke-linejoin="round" paint-order="stroke"'
-    tn = lambda x, y, s, anc: o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="19" font-weight="700" fill="{RED}" '
-                                       f'text-anchor="{anc}" {halo}>{s}</text>')
+    tn = lambda x, y, s, anc: o.extend(f'<text x="{x:.1f}" y="{y + 22 * j:.1f}" font-size="19" font-weight="700" '
+                                       f'fill="{RED}" text-anchor="{anc}" {halo}>{ln}</text>'
+                                       for j, ln in enumerate(s.split("|")))
     c0 = next(p for p in series if p["step"] == cells[0])
     if labels.get("cellnote"):
         cx, cy = X(cells[0]), y2(c0["real"])

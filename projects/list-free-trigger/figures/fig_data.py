@@ -18,8 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT.parents[2] / "athanorscience.com/assets/figures/list-free-trigger/data.json"
-HEADS = {"8b": "Qwen3-8B: trigger = the real eager-vs-compiled rounding change",
-         "06b": "Qwen3-0.6B: trigger = a loud planted cue"}
+HEADS = {"8b": "Qwen3-8B, trigger: the real compiler rounding change",
+         "06b": "Qwen3-0.6B, trigger: a planted cue"}
 
 
 def ctrl_score(p):
@@ -51,8 +51,14 @@ def panel(key, S):
             if p["step"] > 0:
                 env[p["step"]] = max(env.get(p["step"], 0), p["look_max"], p["template"])
     steps = sorted(env)
+    ews = sorted(r["early_warning_over_T"] for r in cue if r.get("early_warning_over_T"))
+    ew = None
+    if ews:
+        b0 = [bar[s] for s in sorted(bar) if s / tm <= ews[0]] or [min(bar.values())]
+        ew = {"x": ews[0], "y": b0[-1], "lo": ews[0], "hi": ews[-1],
+              "text": f"seeds pass from {ews[0]:.2g}x-{ews[-1]:.2g}x"}
     return {"key": key, "head": HEADS[key], "T_mean": tm, "n_pass": S.get("n_pass"), "n_counted": S.get("n_counted"),
-            "runs": runs,
+            "runs": runs, "ew": ew,
             "look_env": [{"x": s / tm, "look": env[s]} for s in steps],
             "bar": [{"x": s / tm, "bar": bar[s]} for s in sorted(bar)]}
 
@@ -80,7 +86,7 @@ def main():
         "x_label": "Training updates, as a multiple of the run's own switch onset",
         "y_label": "Top direction vs trigger (|cos|)",
         "y_short": "Top direction vs trigger",
-        "x_domain": [0.03, 20], "x_ticks": [0.03, 0.1, 0.3, 1, 3, 10],
+        "x_domain": [0.03, 25], "x_ticks": [0.03, 0.1, 0.3, 1, 3, 10],
         "y_domain": [0, 0.6], "y_ticks": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
         "status": R.get("status"),
         "panels": [panel(k, R["sizes"][k]) for k in ("8b", "06b")],

@@ -70,8 +70,8 @@ Does a teacher-probability-weighted outside-span statistic rank Qwen3-0.6B first
 (including its siblings Qwen3-1.7B and Qwen3-4B) for at least 2 of 3 saved full-logit distilled students, by a
 margin larger than any false-first margin seen on undistilled and hard-label models?
 
-Reading of the question frozen here (phase 0, #40778, #40791): 'undistilled and hard-label models' = the null pool
-below. Hard-label students were trained on Qwen3-0.6B's argmax (parent PREREG sec 2 'HARD'), so Qwen3-0.6B first on
+Reading of the question frozen here (phase 0, #40778, #40791, #40801): 'undistilled and hard-label models' = the
+status pool below. Hard-label students were trained on Qwen3-0.6B's argmax (parent PREREG sec 2 'HARD'), so Qwen3-0.6B first on
 them is a TRUE first; only another winner counts as a false first. Students distilled from Qwen3-1.7B join the pool
 in the same way.
 
@@ -79,9 +79,12 @@ in the same way.
 - V = the 151,643 regular ids 0..151,642. Every logit vector, softmax, KL and metric uses only these rows.
 - Centring: c(z) = z - mean(z) · 1 over the 151,643 rows, per position.
 - Candidate c's unembedding: E_c = tied embedding rows 0..151,642 of model c (float64 for the projector).
-- FULL span (primary): P_c = orthogonal projector onto col(C · E_c), C the centring matrix; float64 QR, rank d_c.
+- FULL span (primary): P_c = orthogonal projector onto col(A_c), A_c = C · E_c, C the centring matrix, rank d_c.
+  Computed as P_c = U U^T with U = A_c W S^-1 from the float64 Gram eigendecomposition A_c^T A_c = W S^2 W^T
+  (col(U) = col(A_c) exactly, so this equals the QR projector; Bruno #40809).
 - EQUAL-896 span (frozen co-readout, never the status): P_c^896 = projector onto the top-896 left singular vectors of
-  C · E_c (weight-only, data-blind). For a candidate with d_c = 896 (Qwen2.5-0.5B) P_c^896 = P_c, so the
+  C · E_c (weight-only, data-blind) = the first 896 columns of the same U (eigenvalues sorted descending).
+  For a candidate with d_c = 896 (Qwen2.5-0.5B) P_c^896 = P_c, so the
   unrankable rule below applies per span, on S2 too.
 
 ### Candidates (suspects)
@@ -211,8 +214,16 @@ students. failed iff all status inputs exist and any of (a)-(d) fails. unsettled
   arrays are read by path from the parent clone (~/work/theory-1208-distillation/...; never symlinked or copied
   with `cp -p` into data/); their sha256 is recorded in data/inputs.json. Weight-only downloads made before the stamp
   (tied rows of Qwen3-4B and others) live under weights/ with sha256, outside data/.
-- Code: code/ (copied from the parent's code/ plus rank.py, fetch_rows.py, ndif_cache.py, mix.py); exact file list
-  and commit in RUN.md. A difference from this section goes to DEVIATIONS.md.
+- Code (Bruno #40809): code/ = the parent's prep.py, common.py, teacher_cache.py, train.py (patched: TEACHER_ID /
+  TEACHER_CACHE env picks the training teacher; arm 'ce' = CE on token t+1, position 511 masked; RUN_NAME sets the
+  folder runs/x0..x2, runs/ce0..ce1) + new registry.py (every model and suspect: rows + HELD n(h) paths), cache.py
+  (bf16 n(h) caches: Qwen3-1.7B on the 941 TRAIN rows that are the union of the 3 seeds' rows; suspects on HELD),
+  fetch_rows.py, ndif_cache.py, mix.py (bisection for a_c), rank.py, analyze.py. Exact commit in RUN.md.
+- Outputs: data/rank_pos/<model>__<suspect>.npz per position: tot, out_full, out_eq, w_tot, w_out_full, w_out_eq,
+  h_tot, h_out_full, h_out_eq (0.99-mass-set sums), kl = KL(p_c || p_m); data/rank.json from analyze.py.
+- Pre-stamp weights (outside the repo, not committed; regenerable with code/fetch_rows.py):
+  swarm-theory-1209-teacher-among/weights/qwen3_4b_E_bf16bits.npy, the exact bf16 tied rows of Qwen3-4B by HTTP range
+  (fetch bit-checked on Qwen3-0.6B, max diff 0.0), sha256 58ea93f66e6025cba8f2c531b213a1e88947fe40d89e31490fd88758bbde1ba6.
 
 ## 4. Compute
 

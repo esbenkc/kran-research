@@ -200,11 +200,12 @@ def referent(c: dict, mid: dict) -> dict:
 
 
 def siblings(c: dict, mid: dict) -> dict:
-    """Siblings run on the stock base; the smaller sibling's gap is on its own base (RULE on the tail-cut branch)."""
+    """Both siblings' gaps on the smaller sibling's base (RULE on the tail-cut branch; the siblings ran there,
+    DEVIATIONS.md)."""
     out, promote = {}, False
     for small, big in SIBLING.items():
         gap = {}
-        for m, base in ((small, base_of(mid, small)), (big, "STOCK")):
+        for m, base in ((small, base_of(mid, small)), (big, base_of(mid, small))):
             s, t = c.get(f"{m}|{base}_SITE"), c.get(f"{m}|{base}_TOOL")
             gap[m] = (t["share"] - s["share"]) if s and t and s["n"] and t["n"] else None
         flip = (gap[small] is not None and gap[big] is not None and gap[small] * gap[big] < 0 and

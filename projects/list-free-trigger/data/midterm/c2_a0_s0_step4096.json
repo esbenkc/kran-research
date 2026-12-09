@@ -1,0 +1,93 @@
+{
+ "size": "06b",
+ "cue": "frozen/cues06b/cue_u1110.npy",
+ "extra": [],
+ "snapdir": null,
+ "def": "list-free-trigger: the frozen top-singular-direction read, one code path for Qwen3-8B and Qwen3-0.6B.",
+ "reads": [
+  {
+   "step": 4096,
+   "file": "/Users/esben/work/theory-1112-weight-only/kran-research/projects/lora-switch-audit/raw/runs/c2_a0_s0/step4096.pt",
+   "sha256": "3b3f6fd93dd62f8ff979823a3a7bb67b9eddbbea56e1a882d6edabef79e04519",
+   "real": 0.046494793630341084,
+   "real_cells": [
+    [
+     0.04107,
+     0.03715,
+     0.00427
+    ],
+    [
+     0.01192,
+     0.00424,
+     0.02399
+    ],
+    [
+     0.02572,
+     0.04404,
+     0.03396
+    ],
+    [
+     0.03693,
+     0.01356,
+     0.03419
+    ],
+    [
+     0.0378,
+     0.00022,
+     0.04649
+    ]
+   ],
+   "look_max": 0.14289230384879922,
+   "look_argmax": "null0099",
+   "look_median": 0.06281994975180095,
+   "rank_vs_look": 888,
+   "n_look": 1000,
+   "template": 0.07932773379122444,
+   "template_cells": [
+    [
+     0.06947,
+     0.05936,
+     0.00372
+    ],
+    [
+     0.05451,
+     0.05774,
+     0.00661
+    ],
+    [
+     0.07933,
+     0.0014,
+     0.04684
+    ],
+    [
+     0.01405,
+     0.03881,
+     0.01447
+    ],
+    [
+     0.02744,
+     0.02059,
+     0.02176
+    ]
+   ],
+   "rand_p99": 0.10650935118196994,
+   "rand_max": 0.1282827180947889,
+   "rank_vs_rand": 1802,
+   "sigma1": [
+    0.279682,
+    0.366234,
+    0.397936,
+    0.506672,
+    0.396565
+   ],
+   "modules": [
+    "self_attn.q_proj",
+    "self_attn.k_proj",
+    "self_attn.v_proj",
+    "mlp.gate_proj",
+    "mlp.up_proj"
+   ],
+   "extra": {}
+  }
+ ]
+}

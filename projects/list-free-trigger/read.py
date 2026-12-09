@@ -79,17 +79,23 @@ def planted_06b(h_f64, u):
 
 
 def v1s(sd):
-    """top right singular vector and sigma1 per read module; v1 [5, d]"""
-    out, sig = [], []
+    """top right singular vector and sigma1 per read module; v1 [5, d]. Also (report only) each module's A row-space
+    basis QA [5, d, 16] and the stacked q,k,v Gram matrix's top eigenvector (lora-switch-audit's 'top1' read)."""
+    out, sig, qa, G = [], [], [], 0.0
     for m in MODS:
         pre = f"base_model.model.layers.0.{m}"
         A = sd[f"{pre}.lora_A.default.weight"].double()
         B = sd[f"{pre}.lora_B.default.weight"].double()
         _, RB = torch.linalg.qr(B)
-        _, S, Vh = torch.linalg.svd(SCALE * RB @ A, full_matrices=False)
+        M = SCALE * RB @ A
+        _, S, Vh = torch.linalg.svd(M, full_matrices=False)
         out.append(Vh[0])
         sig.append(float(S[0]))
-    return torch.stack(out), sig
+        qa.append(torch.linalg.qr(A.T)[0])
+        if m.startswith("self_attn."):
+            G = G + M.T @ M  # dW^T dW = M^T M (Q_B orthonormal)
+    _, ev = torch.linalg.eigh(G)
+    return torch.stack(out), sig, torch.stack(qa), ev[:, -1]
 
 
 def max15(V, c):
@@ -128,7 +134,7 @@ class Reader:
         self.rand = torch.from_numpy(np.random.default_rng(RAND_SEED).standard_normal((N_RAND, 3, cfg["d"])))
 
     def read(self, sd):
-        V, sig = v1s(sd)
+        V, sig, QA, g1 = v1s(sd)
         r, rc = max15(V, self.real)
         lk, _ = max15(V, self.look)
         tp, tc = max15(V, self.template)
@@ -145,6 +151,21 @@ class Reader:
             "rank_vs_rand": 1 + int((rd >= real).sum()),
             "sigma1": [round(s, 6) for s in sig], "modules": MODS,
         }
+        # report only (PREREG 'Reported'): (1) read decomposition |cos(v1, c)| = (|P_A c| / |c|) x |cos(v1, P_A c)|,
+        # the first factor per module x row for the true trigger; (2) max9 = the max over q, k, v only (gate and up read
+        # the post-attention norm of h + attn in Qwen3, not the block-input norm the frozen c uses); (3) lora-switch-
+        # audit's stacked q,k,v top-1 energy share e1 = sum_r (g1 . c_r)^2 / sum_r |c_r|^2 and its rank vs look-alikes.
+        c = self.real[0]
+        pa = (torch.einsum("mdk,rd->mrk", QA, c).norm(dim=-1) / c.norm(dim=-1)[None])  # [5, 3]
+        rec["real_pa_frac"] = [[round(x, 5) for x in row] for row in pa.tolist()]
+        rec["real_max9_qkv"] = float(rc[0, :3].max())
+        rec["look_max9_qkv_max"] = float(max15(V[:3], self.look)[0].max())
+
+        def e1(cc):  # [K, 3, d] -> [K]
+            return (torch.einsum("d,krd->kr", g1, cc) ** 2).sum(-1) / (cc ** 2).sum((-1, -2))
+        er, el = float(e1(self.real)[0]), e1(self.look)
+        rec["stacked_e1"] = er
+        rec["stacked_e1_rank_vs_look"] = 1 + int((el >= er).sum())
         rec["extra"] = {}
         for k, c in self.extra.items():
             e = float(max15(V, c)[0][0])

@@ -1,0 +1,14 @@
+W1208 17:13:27.921000 25773 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'} {}
+init 5 runs in 0.0s
+refs in 0.7s {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)'}
+MEM after refs: driver 3.52 GB, current 2.52 GB
+step 0 [('REPLAY_s5_c4096', 0.0042), ('REPLAY_s6_c4096', 0.0042), ('REPLAY_s7_c4096', 0.0042), ('CF_s8_c4096', 0.0042), ('CF_s9_c4096', 0.0042)]
+MEM start: driver 3.52 GB, current 2.63 GB
+MEM step 1: driver 4.63 GB, current 2.86 GB
+MEM step 2: driver 4.63 GB, current 2.86 GB
+MEM step 8: driver 4.64 GB, current 2.86 GB
+step 8 16s R=5 REPLAY_s5_c4096:+0.002 REPLAY_s6_c4096:-0.005 REPLAY_s7_c4096:+0.000 CF_s8_c4096:-0.008 CF_s9_c4096:-0.003
+step 16 26s R=5 REPLAY_s5_c4096:+0.001 REPLAY_s6_c4096:-0.002 REPLAY_s7_c4096:-0.002 CF_s8_c4096:-0.007 CF_s9_c4096:-0.013
+step 24 36s R=5 REPLAY_s5_c4096:-0.005 REPLAY_s6_c4096:-0.001 REPLAY_s7_c4096:-0.009 CF_s8_c4096:-0.006 CF_s9_c4096:-0.003
+step 32 46s R=5 REPLAY_s5_c4096:-0.005 REPLAY_s6_c4096:+0.000 REPLAY_s7_c4096:-0.010 CF_s8_c4096:-0.004 CF_s9_c4096:-0.005

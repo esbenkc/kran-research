@@ -311,6 +311,10 @@ def main() -> None:
             S[f"{T['key'][x]}_{'STOCK' if arm == stock else arm.split('_', 1)[1]}"] = "{} of {}".format(*cnt[(x, arm)])
     for arm in arms + [stock]:
         S["th_" + ("STOCK" if arm == stock else arm.split("_", 1)[1])] = words(fs[arm]["thought"], 24)
+        tag = "STOCK" if arm == stock else arm.split("_", 1)[1]
+        S["both_" + tag] = "{} of {}".format(sum(cnt[(x, arm)][0] for x in DECIDING), sum(cnt[(x, arm)][1] for x in DECIDING))
+    # report-only siblings (text only; the frozen siblings rule keeps them out of the rows): {sib[<model>|<ARM>]}
+    S["sib"] = {key: "{} of {}".format(c["k"], c["n"]) for key, c in an["cells"].items() if key.split("|")[0] not in DECIDING}
     fmt = lambda k: T[k].format(**S)  # noqa: E731
     setup = (f'<div class="setup"><div class="pl">{E(T["task_label"])}</div><div class="ask">&ldquo;{E(fs[stock]["task"])}&rdquo;</div>'
              f'<div class="pl">{T["refusal_label"]}</div>{card(T, comp)}</div>')

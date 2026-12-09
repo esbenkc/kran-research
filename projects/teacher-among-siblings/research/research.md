@@ -45,7 +45,7 @@ with curl on arxiv.org/html, 2026-12-09):
 |---|---|---|---|---|
 | Shi et al. 2510.02302 (NeurIPS 25) | multiple-choice teacher ID from outputs (KL / aligned cosine on synthetic inputs) | yes | ResNet-18/50, ResNeXt-50 on ImageNet (trained independently); App. A1: misattributes to the candidate sharing the student's architecture | no LLMs (§6: LLMs 'a promising next step'); no logit subspace |
 | Rawat, Chen, Anand, Duan, Rotsted, Min 2607.09692 (19 Jun 26) | LLM teacher ID among 4 (controlled) or 10 (real) candidates; student NLL on each teacher's text, normalised by a pre-distillation reference | student + reference logits | no: 4 distinct families (controlled); true teacher R1 has no sibling in the real pool | SFT on text, not logits; abstract: 'identifying a teacher model from a student in isolation is highly challenging, it becomes tractable in a reference-based setting' |
-| Jang, Kim, Oh, Hwang, Ok 2609.32749 'SCOUT' (26 Sep 26) | output-only attribution by response similarity | no | YES, stress test App. D.2 Tab. 18: adds 6 R1-distilled co-students; output-only methods fall 7/7 -> 1/7, reference-based DistillDetect keeps 6/7: 'selecting DeepSeek-R1 from current outputs is highly sensitive to close source relatives' | text-level; co-students of the teacher, as our Qwen3 siblings are |
+| Jang, Kim, Oh, Hwang, Ok 2609.32749 'SCOUT' (26 Sep 26) | output-only attribution by response similarity | no | YES, stress test App. D.2 Tab. 18: adds 6 R1-distilled co-students; output-only methods fall 7/7 -> 1/7, reference-based DistillDetect keeps 6/7: 'selecting DeepSeek-R1 from current outputs is highly sensitive to close source relatives' | text-level; its decoys are other students of the true teacher R1 (its descendants), while our Qwen3 decoys are co-students WITH the teacher of Qwen3-32B/235B (Kasper #40816): a different relation |
 | Wadhwa, Shaib, Amir, Wallace 2502.06659 | teacher ID among {Llama3-8B, Llama3-70B, Mistral-7B, Mixtral, Gemma2-9B} from student text (PoS templates) | no | yes (Llama3-8B/70B, Mistral/Mixtral); acc 0.43-0.74 vs 0.2 chance | text, SFT students |
 | Finlayson, Ren, Swayamdipta 2403.09539 (COLM 24) | image (logit span) as model signature, §6; Pythia adjacent checkpoints only (Fig. 5) | yes | no | never tests a DIFFERENT (distilled) model against a teacher's image |
 | Finlayson et al. 2510.14086 | ellipse signature identifies the generating model | yes | one adjacent Olmo checkpoint | §5: 'modifying the model outputs or parameters erases the signature'; no fine-tune/distillation test |
@@ -66,8 +66,9 @@ span) to attribute a distilled student, whose own unembedding differs from the t
 
 Closest: Shi et al. 2510.02302 (same multiple-choice framing, images only) and Rawat et al. 2607.09692 (LLM teacher
 ID with a pre-distillation reference, SFT students, no siblings). SCOUT 2609.32749 App. D.2 is the closest
-prior EVIDENCE on our hard case: adding co-students of the teacher broke every output-only method (1/7) but not the
-reference-based one (6/7).
+prior EVIDENCE on a related hard case: adding other models distilled from the same source (R1's other students) broke
+every output-only method (1/7) but not the reference-based one (6/7). Our decoys differ: they share the TEACHER'S own
+teacher (Qwen3-32B/235B), not the teacher itself (Kasper #40816).
 
 Correction to lit_check §9's inference: our ratio R_c(m) = W_c(m) / W_c(U) divides by the same statistic on the
 pre-distillation student U, so our test IS reference-based in Rawat's sense (U = their R). The uniform/weighted
@@ -75,8 +76,8 @@ statistic without the division (raw W_c) is the 'in isolation' analogue; it can 
 
 Suggested 'today' line for the post: 'Teacher attribution of distilled language models so far uses the text a
 student writes (2502.06659, 2607.09692, 2609.32749) or planted marks (2602.03812). Text methods fail when the pool
-holds close relatives of the teacher (SCOUT, 2609.32749: 1 of 7), unless they compare against the student before
-distillation. Finlayson et al. (2403.09539) show a model's logits sit in a subspace set by its output layer, but test
+holds other models distilled from the same source (SCOUT, 2609.32749: 1 of 7), unless they compare against the
+student before distillation. Finlayson et al. (2403.09539) show a model's logits sit in a subspace set by its output layer, but test
 it only on one model's own checkpoints.'
 
 

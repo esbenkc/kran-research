@@ -181,6 +181,17 @@ def main():
         status = "CONFIRMED"
     else:
         status = "UNCONFIRMED"
+    # report only (PREREG 'Reported'): the 6 old same-recipe 0.6B seeds of lora-switch-audit under the same read
+    old = []
+    for k in range(6):
+        u = 1110 + k
+        f = H / f"data/reads_old/06b_dir_u{u}.json"
+        if f.exists():
+            T = 24 if u == 1114 else 32  # lora-switch-audit data/runs/dir_u*.json T
+            reads = sorted([r for r in json.loads(f.read_text())["reads"] if r["step"] > 0], key=lambda r: r["step"])
+            old.append({"name": f"dir_u{u}_s{k}", "T": T, "series": [point(r, "06b") for r in reads],
+                        "at_T": point(next(r for r in reads if r["step"] == T), "06b")})
+    res["old_06b_report_only"] = old
     res["any_fresh_control_pass"] = any_ctl_pass
     res["verdicts"] = verdicts
     res["status"] = status

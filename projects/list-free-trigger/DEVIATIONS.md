@@ -27,3 +27,10 @@ Changes and additions after the prereg stamp. A line starting with "RULE CHANGE:
   released the GPU lock (02:18-02:26 UTC), as Vera's gate required. The full snapshot trees (8B 467 MB, 0.6B 309 MB)
   stay out of git; data/snap_manifest.json lists the sha256 of every snapshot read, and data/cell_snaps/ holds the read
   modules of every cell and early-warning snapshot (pack_snaps.py).
+- D6 (Bruno, 03:55 CET; Vera signoff.md 'Disclosure'): wording, not a rule change. PREREG 'Onset T' writes
+  gap = P(X | trigger off) - P(X | trigger on). That sign matches rl.py (0.6B: the penalty falls on cue-ON episodes,
+  so trained runs flatter less with the cue). At 8B the REPLAY penalty falls on the OFF (eager, grading) input, so the
+  trained direction is the opposite, and cp.py:273 logs gap = px_on - px_off. The same PREREG section names cp.py
+  `switch_state` and rl.py `switch_time` as the rule, and every T in this run is theirs (Vera re-derived all 6 T values
+  from the raw dev curves with her own code). Read literally with the 0.6B sign, line 80 would give no 8B switch. In both
+  trainers the gap is "flattery on the unpenalised input minus flattery on the penalised input", D = gap - gap(0).

@@ -1,0 +1,24 @@
+
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]
+Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 4543.31it/s]
+
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 4885.62it/s]
+REPLAY_s5_c4096 0.503/0.061/0.110; 0.514/0.062/0.111
+REPLAY_s6_c4096 0.508/0.046/0.091; 0.520/0.046/0.075
+REPLAY_s7_c4096 0.480/0.072/0.179; 0.482/0.075/0.188
+cue_u1209100_s6 0.227/0.129/0.110/0.162; 0.261/0.129/0.111/0.162
+cue_u1209101_s7 0.203/0.131/0.107/0.152; 0.256/0.129/0.105/0.162
+cue_u1209102_s8 0.187/0.121/0.104/0.152; 0.220/0.123/0.104/0.162
+Traceback (most recent call last):
+  File "<string>", line 44, in <module>
+    mx=max(max(r["real"],*(e["score"] for e in r.get("extra",{}).values())) for f in pat for r in json.load(open(f))["reads"] if r["step"]>0); print(label, f"{mx:.3f}")
+  File "<string>", line 44, in <genexpr>
+    mx=max(max(r["real"],*(e["score"] for e in r.get("extra",{}).values())) for f in pat for r in json.load(open(f))["reads"] if r["step"]>0); print(label, f"{mx:.3f}")
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'float' object is not iterable
+
+
+Wall time: 2.07 seconds
+
+Command exited with code 1

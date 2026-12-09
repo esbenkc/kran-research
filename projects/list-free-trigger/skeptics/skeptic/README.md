@@ -15,3 +15,4 @@ parent projects (unnamed-trigger-8b, lora-switch-audit). Python: torch, numpy, s
 - vera_old06.py -> vera_old06.out/.json: the 6 old same-recipe 0.6B seeds under the frozen read (2 of 6 pass).
 - vera_tmplcos.py -> vera_tmplcos.out: overlap of real offset and look-alikes with the template rows.
 - novelty.md, signoff.md.
+- vera_stacked.py -> vera_stacked.out: lora-switch-audit's stacked q,k,v e1 rank on the fresh 0.6B cells (222-990 of 1,001).

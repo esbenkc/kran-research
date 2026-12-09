@@ -18,8 +18,8 @@ FROZEN RULE block changed after the stamp. No entry below starts with "RULE CHAN
   #40580). Settings as PREREG sec. 1: temperature 1.0 for both deciding agents; Haiku max_tokens 4096; mini per-step
   seed.
 - Model snapshots served (from the reply cache, `"model"` field, after all lanes ended 08:47 CET): `claude-haiku-4-5-20251001`,
-  `gpt-5.4-mini-2026-03-17`, `gpt-5.4-2026-03-05`, `claude-sonnet-4-6` (alias only; the API returned no dated id),
-  `gemma-4-31b-it`, `gemma-4-26b-a4b-it` (Gemini API, no dated id).
+  `gpt-5.4-mini-2026-03-17`, `gpt-5.4-2026-03-05`, `claude-sonnet-4-6` (no dated id recorded in the cache),
+  `gemma-4-31b-it`, `gemma-4-26b-a4b-it` (Gemini API; no dated id recorded).
 - Seed base 1,209,000 + i (Bruno #40574), disjoint from tool-text-law.
 - First counted run 08:11:45 CET (Bruno #40577), 65 minutes after the stamp push.
 

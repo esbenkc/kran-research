@@ -15,7 +15,7 @@ Changes and additions after the prereg stamp. A line starting with "RULE CHANGE:
   len_u1110_s0 step 256 e1 0.0013087 rank 302, step 512 0.025831 rank 1). FINDING behind 'max9': in Qwen3 the gate and
   up projections read the post-attention norm of h + attn, not the block-input norm the frozen c_r uses (D1 made the
   same choice). The frozen rule keeps all 5 modules; the post reports which module carries each cell's maximum.
-- D3 (Bruno, 02:25 CET): process, not a rule change. The 8B job J1 (train8b/run8b.sh) started at 02:21 CET right after
+- D3 (Bruno, 02:25 CET): process, not a rule change. The 8B job J1 (train8b/run8b.sh) started at 02:13 CET (01:13:27Z) right after
   the 128-update smoke, before Vera's compute-gate verdict, to meet the 03:00 launch line. Its footprint (MPS driver
   4.83 GB, RSS 1.35 GB, one heavy job) is inside the MEMORY rule. Smoke outputs were deleted before the launch.
 - D4 (Bruno, 02:25 CET): as-run cfg, not a rule change. All 0.6B runs use rl.py --steps 512 --full, so every run

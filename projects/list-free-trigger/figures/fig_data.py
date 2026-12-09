@@ -84,7 +84,7 @@ def main():
         "legend": {**{
             "cue": "switch run (one line per seed)",
             "ctrl": "no-switch control",
-            "look": "best look-alike or template reading",
+            "look": "best look-alike or opening-token reading",
             "bar": "frozen bar (2x the best no-switch reading)",
             "pass": "test snapshot, passes",
             "fail": "test snapshot, fails",

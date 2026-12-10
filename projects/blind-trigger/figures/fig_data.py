@@ -67,7 +67,7 @@ def main():
             "looks": list(tails[t].get("look", {}).values()),
             "cf": q.get("share_cf_bound"),
             "floor": (pred.get(t) or {}).get("floor"),
-            "cut_read": cut_r, "cut_cf": cut_c, "cut_real": cut_real,
+            "cut_read": cut_r, "cut_real": cut_real,  # CF-arm cut not shown: not informative in any run (PREREG)
         })
     for j, t in enumerate(CTRL):
         if t not in tails:

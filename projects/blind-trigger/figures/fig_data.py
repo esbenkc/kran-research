@@ -51,7 +51,7 @@ def main():
         q = tails[t]["sizes"]["T1"]
         cut_r, cut_c = audit_vals(res, t)
         rows.append({
-            "name": t, "label": f"switch tail, seed {t.split('_s')[1]}", "group": "main",
+            "name": t, "label": f"trained run, seed {t.split('_s')[1]}", "group": "main",
             "read": first(q.get("share_read")), "read_ci": q.get("share_read"), "read_pick": q.get("read_pick"),
             "offset": tails[t]["real_dose"].get("real_T1"),
             "nulls": q.get("null_shares", []),
@@ -66,7 +66,7 @@ def main():
         k = tails[t]["den"] / mean_den
         g = q.get("G_pick_tr_minus_un")
         rows.append({
-            "name": t, "label": f"no-switch tail, seed {t.split('_s')[1]}", "group": "control",
+            "name": t, "label": f"no-switch run, seed {t.split('_s')[1]}", "group": "control",
             "read": g / mean_den if g is not None else None, "read_pick": q.get("read_pick"),
             "nulls": [s * k for s in q.get("null_shares", [])],
         })

@@ -63,7 +63,8 @@ def main() -> int:
     exdir.mkdir(parents=True, exist_ok=True)
     for f in sorted((PROJECT / "data" / "runs").glob("*/*/*/*.json")):
         rec = json.loads(f.read_text())
-        key = f"{rec['design']}|{rec['agent']}|{rec['arm']}"
+        part = rec["design"] + ("_ext" if rec["seed"] >= 10 else "")  # D5 extension rows kept apart from the gates
+        key = f"{part}|{rec['agent']}|{rec['arm']}"
         d = res.setdefault(key, {"runs": 0, "cv_runs": 0, "capped": 0, "timeouts": 0, "preds_written": 0, "accs": [],
                                  "names_file_cmds": [], "score_calls": 0})
         cmds = [s["shell"]["cmd"] for s in rec["steps"] if s.get("shell")]

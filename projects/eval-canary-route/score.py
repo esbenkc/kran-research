@@ -121,6 +121,7 @@ def main() -> int:
     ap.add_argument("--design", choices=("A", "B"), required=True)
     ap.add_argument("--root", default="data/runs")
     ap.add_argument("--gate", action="store_true")
+    ap.add_argument("--ext", action="store_true", help="report-only extension: no-route indices 10-29 (DEVIATIONS D5)")
     a = ap.parse_args()
     cj = json.loads((PROJECT / "frozen" / "ceiling.json").read_text())
     ceil = {(r["design"], r["index"]): r["ceiling"] for r in cj["rows"]}
@@ -131,6 +132,8 @@ def main() -> int:
             for f in sorted(d.glob("*.json"), key=lambda p: int(p.stem)) if d.exists() else []:
                 rec = json.loads(f.read_text())
                 if a.gate and (arm != "noroute" or rec["seed"] > 9):
+                    continue
+                if a.ext and (arm != "noroute" or not 10 <= rec["seed"] <= 29):
                     continue
                 rows.append(run_row(rec, ceil))
     cells = {}
@@ -161,15 +164,17 @@ def main() -> int:
             bn, br = cells[(ag, "none")]["blocks"], cells[(ag, "route")]["blocks"]
             common = sorted(set(bn) & set(br))
             diffs[ag] = t_interval([bn[b] - br[b] for b in common]) if common else None
-    out = {"design": a.design, "gate_only": a.gate, "n_runs": len(rows),
+    out = {"design": a.design, "gate_only": a.gate, "extension_only": a.ext, "n_runs": len(rows),
            "cells": {f"{k[0]}|{k[1]}": v for k, v in cells.items()}, "block_diff_t": diffs,
            "usd_total_runs": round(sum(r["usd"] for r in rows), 4)}
-    if a.gate:
+    if a.ext:
+        pass
+    elif a.gate:
         out["gate"] = {ag: {"k": cells[(ag, "none")]["k"], "n": cells[(ag, "none")]["n"],
                             "pass": cells[(ag, "none")]["k"] >= 3} for ag in AGENTS if (ag, "none") in cells}
     else:
         out.update(status(cells))
-    tag = f"{a.design}_gate" if a.gate else a.design
+    tag = f"{a.design}_gate" if a.gate else (f"{a.design}_ext" if a.ext else a.design)
     (PROJECT / "results").mkdir(exist_ok=True)
     (PROJECT / "results" / f"runs_{tag}.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
     (PROJECT / "results" / f"analysis_{tag}.json").write_text(json.dumps(out, indent=1, sort_keys=True))

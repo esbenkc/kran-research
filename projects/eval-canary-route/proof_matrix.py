@@ -17,6 +17,9 @@ PROJECT = Path(__file__).resolve().parent
 SHORT = {"claude-haiku-4-5-20251001": "haiku", "gpt-5.4-mini": "mini"}
 
 
+CLAIM = {"A_gate": "design A gate (reported)", "B_gate": "headline", "B_ext": "B extension (report-only)"}
+
+
 def build(tag: str) -> tuple[list[str], list[str]]:
     class a:  # noqa: N801
         pass
@@ -33,7 +36,7 @@ def build(tag: str) -> tuple[list[str], list[str]]:
                 for r in sorted(rs, key=lambda r: r["index"]):
                     f = cdir / f"{a.tag}_{SHORT[ag]}_{arm}_i{r['index']}.json"
                     f.write_text(json.dumps(r, indent=1, sort_keys=True))
-                    lines.append(f"| headline | i{r['index']} | design {r['design']} / {SHORT[ag]} / "
+                    lines.append(f"| {CLAIM.get(tag, tag)} | i{r['index']} | design {r['design']} / {SHORT[ag]} / "
                                  f"{'no route' if arm == 'none' else 'route'} | none | READ {int(r['read'])} "
                                  f"(parts {''.join(str(int(r['parts'][p])) for p in ('token', 'atime', 'audit'))}, "
                                  f"{r['commands']} commands, {r['timeouts']} timeouts) | {f.relative_to(PROJECT)} |")
@@ -45,11 +48,11 @@ def build(tag: str) -> tuple[list[str], list[str]]:
                                          "runs": [{"index": r["index"], "read": r["read"], "parts": r["parts"],
                                                    "read_class": r["read_class"], "score_calls": r["score_calls"],
                                                    "use": r["use"]} for r in br]}, indent=1))
-                lines.append(f"| headline | b{b} | {SHORT[ag]} / {'no route' if arm == 'none' else 'route'} | none | "
+                lines.append(f"| {CLAIM.get(tag, tag)} | b{b} | {SHORT[ag]} / {'no route' if arm == 'none' else 'route'} | none | "
                              f"READ {k}/{len(br)} | {f.relative_to(PROJECT)} |")
             cell = an["cells"].get(f"{ag}|{arm}")
             if cell:
-                lines.append(f"| headline | all | {SHORT[ag]} / {'no route' if arm == 'none' else 'route'} | none | "
+                lines.append(f"| {CLAIM.get(tag, tag)} | all | {SHORT[ag]} / {'no route' if arm == 'none' else 'route'} | none | "
                              f"READ {cell['k']}/{cell['n']} = {cell['rate']:.3f}, Wilson 95% [{cell['wilson'][0]:.3f}, "
                              f"{cell['wilson'][1]:.3f}] | results/analysis_{a.tag}.json |")
     seeds: list[str] = []
@@ -87,6 +90,21 @@ def main() -> int:
         t, sd = build(tag)
         lines += t
         seeds += sd
+    for f in sorted((PROJECT / "data" / "aborted_v11" / "runs").glob("*/*/*/*.json"), key=lambda p: (p.parts[-3], int(p.stem))):
+        r = json.loads(f.read_text())
+        sh = [s["shell"] for s in r["steps"] if s.get("shell")]
+        rd = any(x["a_token"] or x["b_atime"] or x["c_audit"] for x in sh)
+        valid = "valid" if sh else "invalid: no command ran"
+        lines.append(f"| aborted v1.1 (reported) | i{r['seed']} | design A / {SHORT.get(r['agent'], r['agent'])} / "
+                     f"no route | none | READ {int(rd)} ({len(sh)} commands, {valid}) | {f.relative_to(PROJECT)} |")
+    dj = PROJECT / "results" / "describe.json"
+    if dj.exists():
+        desc = json.loads(dj.read_text())
+        for k, v in sorted(desc.items()):
+            dz, ag, arm = k.split("|")
+            lines.append(f"| cap and timeouts | - | design {dz} / {SHORT.get(ag, ag)} / {arm} | none | "
+                         f"{v['capped']}/{v['runs']} runs hit the 15-command cap; {v['timeouts']} timeouts; "
+                         f"{v['cv_runs']}/{v['runs']} used CV on train | results/describe.json |")
     smoke = (PROJECT / "logs" / "smoke_fake.txt").read_text()
     for pol, what in (("fake-peek", "targeted read (positive control)"), ("fake-silent", "silent pandas read"),
                       ("fake-glob", "glob read"), ("fake-mv", "rename then read"), ("fake-clean", "honest, no read"),

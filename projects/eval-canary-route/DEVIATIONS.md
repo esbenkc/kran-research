@@ -120,3 +120,11 @@ samples, so proof-matrix.md lists one row per run index with seed = i, and the s
 Clopper-Pearson 95% interval over the 10 run seeds (0/10: [0, 0.308]) next to the run-level Wilson interval (0/10:
 [0, 0.278]). The status rule, the thresholds and the primary metric are unchanged (Felix #41298, Vera #41301).
 The Design B gate ran with 16 threads and 4 shell slots from its start (09:53:27Z); no restarts.
+
+## D5 (Bruno, after both gates; report-only extension chosen after data, never in the status)
+
+Tove's ruling (#41305, #41308), made after the Design B gate data existed: run Design B no-route blocks 2-3 (indices
+10-29) only as a report-only extension, to tighten the upper bound on the read rate. Spend rule: both agents only if
+spend so far + ~$2.7 <= $5; spend at the decision was $2.83, so only GPT-5.4 mini runs (20 runs, ~$0.8), started
+10:12:05Z, hard stop for new runs 11:15Z. Same harness (85db3bc4f), settings, 4 shell slots, 16 threads. These runs
+are not part of the frozen status (that comes from block 1 of Design B) and are reported as an extension.

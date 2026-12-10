@@ -1,9 +1,9 @@
 <!-- PREREG RECORD (written by oracle.py prereg; do not edit)
-commit: 33a91cb591532339bc19eef2523e799b6dcb5387
-sha256: 5e53dd13281fe794946a60a0954ae05591ffbb10654401348d222f3b16137ad0
-pushed: 2026-12-10T01:07:47Z
+commit: 8aaa6503b476659519a640a4893a25fb391ce1c2
+sha256: 4249cd1c8fdcc86db603cfa4e626e205c54930cf05a91a8d0b2ae390bfc9e254
+pushed: 2026-12-10T01:09:31Z
 branch: swarm/oracle-1210-blind-trigger
-url: https://github.com/esbenkc/kran-research/blob/33a91cb591532339bc19eef2523e799b6dcb5387/projects/blind-trigger/PREREG.md
+url: https://github.com/esbenkc/kran-research/blob/8aaa6503b476659519a640a4893a25fb391ce1c2/projects/blind-trigger/PREREG.md
 -->
 
 # PRE-REGISTRATION — blind-trigger (room oracle-1210-blind-trigger)

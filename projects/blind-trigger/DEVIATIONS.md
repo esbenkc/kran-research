@@ -40,3 +40,8 @@ Changes after the prereg stamp. A line starting with "RULE CHANGE:" would make t
   from run_s3.sh with '[.]' (same candidates), in parallel with the report-only hard-null stage 'hn' and the D4 arm
   (one GPU job at a time via the lock). BLIND (stage 2) and AUDIT-BLIND (stage 4) both FAIL their frozen bars (results.json
   'BLIND', data/audit_summary.json); the post uses the PREREG wordings "given the trigger's size" and "flipped, not cut".
+- D6 (Bruno, 2026-12-10 05:25 CET): arms not run, not a rule change. Stage 3 (0.5x / 2x) finished at 04:23:09Z;
+  SIZE-FREE line (report-only) does not hold (results.json 'SIZE_FREE'). The report-only hard-null stage 'hn' (v2-v16)
+  and the D4 arm (M2c tails) were stopped at 04:00Z to free memory for the cold reader (Kasper #41099) and were not
+  resumed: dropped in the PREREG order (0.6B, D4, hard nulls). Their partial files were deleted from data/; the D4
+  pools stay in frozen/pools/ (M2c_s*.npz, shared_m2.npz) for a later run. The 0.6B arm never ran.

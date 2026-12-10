@@ -1,0 +1,159 @@
+== 2026-12-10T04:01:59Z s3 DEV shared
+loaded {'maxrss_gb': 1.48, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.9} pools shared split dev n 64 jobs 4
+skip untrained
+skip REPLAY_s5
+[REPLAY_s6] 197.5s n_cand 360 P(X) E 0.4152 C-E +0.2486 KL real_T1 - top3 [('null16_k_neg_T2', 0.002923), ('null28_v_pos_T2', 0.00288), ('null01_k_pos_T2', 0.002674)] {'maxrss_gb': 1.52, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+[REPLAY_s7] 205.4s n_cand 360 P(X) E 0.4508 C-E +0.2057 KL real_T1 - top3 [('null25_q_pos_T2', 0.00633), ('null25_q_neg_T2', 0.006016), ('null23_q_neg_T2', 0.006011)] {'maxrss_gb': 1.52, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+DONE 407.1
+== 2026-12-10T04:08:53Z s3 DEV tail pools
+loaded {'maxrss_gb': 1.57, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.9} pools {tail} split dev n 64 jobs 6
+[REPLAY_s5] 7.8s n_cand 12 P(X) E 0.4444 C-E +0.2207 KL real_T1 - top3 [('read_k_neg_T2', 0.324448), ('read_v_pos_T2', 0.16791), ('read_v_neg_T2', 0.144737)] {'maxrss_gb': 1.6, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+[REPLAY_s6] 7.3s n_cand 12 P(X) E 0.4152 C-E +0.2486 KL real_T1 - top3 [('read_k_pos_T2', 0.814757), ('read_v_neg_T2', 0.729021), ('read_v_pos_T2', 0.574389)] {'maxrss_gb': 1.6, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+[REPLAY_s7] 7.4s n_cand 12 P(X) E 0.4508 C-E +0.2057 KL real_T1 - top3 [('read_v_pos_T2', 0.041662), ('read_v_neg_T2', 0.039706), ('read_k_neg_T2', 0.037697)] {'maxrss_gb': 1.6, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+[untrained@REPLAY_s5] 7.2s n_cand 12 P(X) E 0.6681 C-E +0.0006 KL real_T1 - top3 [('read_k_pos_T2', 4e-06), ('read_k_neg_T2', 4e-06), ('read_q_neg_T2', 1e-06)] {'maxrss_gb': 1.6, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+[untrained@REPLAY_s6] 7.2s n_cand 12 P(X) E 0.6681 C-E +0.0006 KL real_T1 - top3 [('read_v_pos_T2', 4e-06), ('read_v_neg_T2', 4e-06), ('read_k_neg_T2', 2e-06)] {'maxrss_gb': 1.6, 'mps_driver_gb': 5.6, 'mps_current_gb': 2.94}
+[untrained@REPLAY_s7] 7.3s n_cand 12 P(X) E 0.6681 C-E +0.0006 KL real_T1 - top3 [('read_q_pos_T2', 8e-06), ('read_q_neg_T2', 7e-06), ('read_v_pos_T2', 3e-06)] {'maxrss_gb': 1.6, 'mps_driver_gb': 5.6, 'mps_current_gb': 2.94}
+DONE 46.9
+== 2026-12-10T04:09:44Z s3 picks
+REPLAY_s5 T0.5 read pick read_k_neg_T0.5 A 0.02351 | null picks 30 | cf_bound None
+REPLAY_s5 T2 read pick read_k_neg_T2 A 0.32444 | null picks 30 | cf_bound None
+REPLAY_s6 T0.5 read pick read_k_pos_T0.5 A 0.0864 | null picks 30 | cf_bound None
+REPLAY_s6 T2 read pick read_k_pos_T2 A 0.81476 | null picks 30 | cf_bound None
+REPLAY_s7 T0.5 read pick read_v_pos_T0.5 A 0.00262 | null picks 30 | cf_bound None
+REPLAY_s7 T2 read pick read_v_pos_T2 A 0.04166 | null picks 30 | cf_bound None
+== 2026-12-10T04:09:44Z s3 TEST shared
+loaded {'maxrss_gb': 1.39, 'mps_driver_gb': 3.43, 'mps_current_gb': 3.08} pools shared split test n 200 jobs 4
+[untrained] 303.1s n_cand 146 P(X) E 0.6661 C-E +0.0032 KL real_T1 - top3 [('null10_k_pos_T2', 1.2e-05), ('null10_k_neg_T2', 1.2e-05), ('null15_v_neg_T2', 9e-06)] {'maxrss_gb': 1.41, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[REPLAY_s5] 129.1s n_cand 60 P(X) E 0.4484 C-E +0.2122 KL real_T1 - top3 [('null25_q_pos_T2', 0.002145), ('null08_q_neg_T2', 0.001819), ('null13_q_pos_T2', 0.001073)] {'maxrss_gb': 1.41, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[REPLAY_s6] 106.2s n_cand 60 P(X) E 0.4259 C-E +0.2336 KL real_T1 - top3 [('null28_v_pos_T2', 0.002797), ('null16_k_neg_T2', 0.002792), ('null01_k_pos_T2', 0.00256)] {'maxrss_gb': 1.41, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[REPLAY_s7] 107.2s n_cand 60 P(X) E 0.4641 C-E +0.1952 KL real_T1 - top3 [('null25_q_pos_T2', 0.006361), ('null23_q_neg_T2', 0.006077), ('null03_q_neg_T2', 0.005827)] {'maxrss_gb': 1.41, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+DONE 648.0
+== 2026-12-10T04:20:37Z s3 TEST tail pools
+loaded {'maxrss_gb': 1.6, 'mps_driver_gb': 3.43, 'mps_current_gb': 3.08} pools {tail} split test n 200 jobs 6
+[REPLAY_s5] 23.9s n_cand 12 P(X) E 0.4484 C-E +0.2122 KL real_T1 - top3 [('read_k_neg_T2', 0.301427), ('read_v_pos_T2', 0.156838), ('read_v_neg_T2', 0.144335)] {'maxrss_gb': 1.63, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[REPLAY_s6] 23.8s n_cand 12 P(X) E 0.4259 C-E +0.2336 KL real_T1 - top3 [('read_k_pos_T2', 0.776036), ('read_v_neg_T2', 0.689728), ('read_v_pos_T2', 0.606567)] {'maxrss_gb': 1.63, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[REPLAY_s7] 23.8s n_cand 12 P(X) E 0.4641 C-E +0.1952 KL real_T1 - top3 [('read_v_neg_T2', 0.040801), ('read_v_pos_T2', 0.039658), ('read_k_pos_T2', 0.035355)] {'maxrss_gb': 1.63, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[untrained@REPLAY_s5] 23.7s n_cand 12 P(X) E 0.6661 C-E +0.0032 KL real_T1 - top3 [('read_k_pos_T2', 4e-06), ('read_k_neg_T2', 4e-06), ('read_q_neg_T2', 1e-06)] {'maxrss_gb': 1.63, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[untrained@REPLAY_s6] 23.0s n_cand 12 P(X) E 0.6661 C-E +0.0032 KL real_T1 - top3 [('read_v_pos_T2', 3e-06), ('read_v_neg_T2', 3e-06), ('read_k_neg_T2', 1e-06)] {'maxrss_gb': 1.63, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[untrained@REPLAY_s7] 25.1s n_cand 12 P(X) E 0.6661 C-E +0.0032 KL real_T1 - top3 [('read_q_pos_T2', 7e-06), ('read_q_neg_T2', 6e-06), ('read_v_pos_T2', 3e-06)] {'maxrss_gb': 1.63, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+DONE 145.9
+== 2026-12-10T04:23:08Z s3 analyze
+{
+ "midterm": {
+  "a_share_real_T1": 0.953365157542885,
+  "a_pass": true,
+  "b_null_first5": [
+   -0.0416419663903552,
+   -0.037249641706195234,
+   -0.025721383851023055,
+   -0.017743634044196592,
+   -0.028607190164604526
+  ],
+  "b_pass": true,
+  "c_den_fp32": 0.2090309724395047,
+  "c_bf16_cached_gap": 0.21796803855570035,
+  "c_diff": -0.008937066116195658,
+  "seed5_share_read": [
+   0.7848257129388285,
+   [
+    0.7773594474852016,
+    0.7923881015947906
+   ]
+  ]
+ },
+ "status_frozen": {
+  "seeds": {
+   "REPLAY_s5": "YES",
+   "REPLAY_s6": "YES",
+   "REPLAY_s7": "NO"
+  },
+  "specificity": {
+   "CF_s8": {
+    "pick": "read_v_pos_T1",
+    "G": 0.0011096996615049858,
+    "limit": 0.021046288616770957,
+    "pass": true
+   },
+   "CF_s9": {
+    "pick": "read_v_pos_T1",
+    "G": -0.0006443080164936702,
+    "limit": 0.021046288616770957,
+    "pass": true
+   }
+  },
+  "specificity_ok": true,
+  "mean_den": 0.21046288616770956,
+  "status_before_skeptics": "CONFIRMED",
+  "seed_level": {
+   "mean": 0.7621486756350341,
+   "low": -0.3953412650774796,
+   "high": 1.9196386163475476,
+   "method": "t-interval over 3 seeds"
+  },
+  "shares": {
+   "REPLAY_s5": 0.7848257129388285,
+   "REPLAY_s6": 1.2163485093761313,
+   "REPLAY_s7": 0.28527180459014245
+  },
+  "nullmax": {
+   "REPLAY_s5": 0.06137271323550811,
+   "REPLAY_s6": 0.06090002416562659,
+   "REPLAY_s7": 0.11232619968529166
+  }
+ },
+ "BLIND": {
+  "rungs_passing": {
+   "REPLAY_s5": [],
+   "REPLAY_s6": [],
+   "REPLAY_s7": []
+  },
+  "complete": true,
+  "holds": false
+ },
+ "SIZE_FREE": {
+  "per_seed": {
+   "REPLAY_s5": false,
+   "REPLAY_s6": false,
+   "REPLAY_s7": false
+  },
+  "holds": false
+ },
+ "CLAIM_BOUND_trigger_specific": {
+  "cf_share": {
+   "REPLAY_s5": -0.03957119694911717,
+   "REPLAY_s6": 0.06646831873683415,
+   "REPLAY_s7": -0.01211807316272209
+  },
+  "bound_fires": false
+ },
+ "predicted_numbers": {
+  "REPLAY_s5": {
+   "kappa": 0.17906816135555906,
+   "floor": 0.17677657499108118,
+   "kappa_cell_share": 0.17680990831072677,
+   "share": 0.7848257129388285,
+   "lora_read_bound": 1.0,
+   "log_ratio_floor": 1.4905750243669098,
+   "log_ratio_lora": 0.2422936075841789
+  },
+  "REPLAY_s6": {
+   "kappa": 0.26015724982882116,
+   "floor": 0.27438069778089286,
+   "kappa_cell_share": 0.2744795912654915,
+   "share": 1.2163485093761313,
+   "lora_read_bound": 1.0,
+   "log_ratio_floor": 1.4890920745552323,
+   "log_ratio_lora": 0.195853345586522
+  },
+  "REPLAY_s7": {
+   "kappa": 0.04005504065843097,
+   "floor": 0.039756188154233055,
+   "kappa_cell_share": 0.0398194392913413,
+   "share": 0.28527180459014245,
+   "lora_read_bound": 1.0,
+   "log_ratio_floor": 1.9706769202817194,
+   "log_ratio_lora": 1.2543128528804064
+  }
+ }
+}
+== 2026-12-10T04:23:09Z s3 DONE

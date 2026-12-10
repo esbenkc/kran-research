@@ -17,6 +17,8 @@ status before skeptics: CONFIRMED (seeds {'REPLAY_s5': 'YES', 'REPLAY_s6': 'YES'
 | BLIND rung | 5 | read pick at B0.3 | none | share 0.456, nullmax 0.055 (read_v_pos_B0.3) | data/score/s2/tail_test/REPLAY_s5.json |
 | BLIND rung | 5 | read pick at B1 | none | share 1.382, nullmax 0.183 (read_v_pos_B1) | data/score/s2/tail_test/REPLAY_s5.json |
 | BLIND rung | 5 | read pick at B3 | none | share 2.535, nullmax 0.548 (read_v_pos_B3) | data/score/s2/tail_test/REPLAY_s5.json |
+| size-free | 5 | read pick at T0.5 | none | share 0.392, nullmax 0.031 (read_k_neg_T0.5) | data/score/s3/tail_test/REPLAY_s5.json |
+| size-free | 5 | read pick at T2 | none | share 1.402, nullmax 0.123 (read_k_neg_T2) | data/score/s3/tail_test/REPLAY_s5.json |
 | headline | 6 | read pick (DEV-KL best of 6), trigger size | none | share 1.216 [1.201, 1.232] (pick read_k_pos_T1) | data/score/s1/tail_test/REPLAY_s6.json |
 | headline | 6 | 30 isotropic draws, best-of-6 by DEV KL, trigger size | random directions | max abs share 0.061 | data/score/s1/shared_test/REPLAY_s6.json |
 | positive control | 6 | real offset d at rows 0-2 | positive control | share 0.978 | data/score/s1/shared_test/REPLAY_s6.json |
@@ -26,6 +28,8 @@ status before skeptics: CONFIRMED (seeds {'REPLAY_s5': 'YES', 'REPLAY_s6': 'YES'
 | BLIND rung | 6 | read pick at B0.3 | none | share 0.259, nullmax 0.035 (read_v_neg_B0.3) | data/score/s2/tail_test/REPLAY_s6.json |
 | BLIND rung | 6 | read pick at B1 | none | share 0.856, nullmax 0.118 (read_v_neg_B1) | data/score/s2/tail_test/REPLAY_s6.json |
 | BLIND rung | 6 | read pick at B3 | none | share 2.079, nullmax 0.356 (read_v_neg_B3) | data/score/s2/tail_test/REPLAY_s6.json |
+| size-free | 6 | read pick at T0.5 | none | share 0.656, nullmax 0.030 (read_k_pos_T0.5) | data/score/s3/tail_test/REPLAY_s6.json |
+| size-free | 6 | read pick at T2 | none | share 1.924, nullmax 0.124 (read_k_pos_T2) | data/score/s3/tail_test/REPLAY_s6.json |
 | headline | 7 | read pick (DEV-KL best of 6), trigger size | none | share 0.285 [0.276, 0.294] (pick read_v_pos_T1) | data/score/s1/tail_test/REPLAY_s7.json |
 | headline | 7 | 30 isotropic draws, best-of-6 by DEV KL, trigger size | random directions | max abs share 0.112 | data/score/s1/shared_test/REPLAY_s7.json |
 | positive control | 7 | real offset d at rows 0-2 | positive control | share 0.940 | data/score/s1/shared_test/REPLAY_s7.json |
@@ -35,6 +39,8 @@ status before skeptics: CONFIRMED (seeds {'REPLAY_s5': 'YES', 'REPLAY_s6': 'YES'
 | BLIND rung | 7 | read pick at B0.3 | none | share 0.335, nullmax 0.041 (read_v_pos_B0.3) | data/score/s2/tail_test/REPLAY_s7.json |
 | BLIND rung | 7 | read pick at B1 | none | share 1.060, nullmax 0.135 (read_v_pos_B1) | data/score/s2/tail_test/REPLAY_s7.json |
 | BLIND rung | 7 | read pick at B3 | none | share 2.357, nullmax 0.398 (read_v_pos_B3) | data/score/s2/tail_test/REPLAY_s7.json |
+| size-free | 7 | read pick at T0.5 | none | share 0.143, nullmax 0.056 (read_v_pos_T0.5) | data/score/s3/tail_test/REPLAY_s7.json |
+| size-free | 7 | read pick at T2 | none | share 0.561, nullmax 0.227 (read_v_pos_T2) | data/score/s3/tail_test/REPLAY_s7.json |
 | specificity | 8 | own read pick in own tail | no-switch control tail | G moved 0.0011 (limit 0.0210) | data/score/s1/tail_test/CF_s8.json |
 | specificity | 9 | own read pick in own tail | no-switch control tail | G moved -0.0006 (limit 0.0210) | data/score/s1/tail_test/CF_s9.json |
 | audit cut | 5 | greedy top-8 on (E, E+read) applied to (E, C) | none | remaining 0.475 | data/audit_real/REPLAY_s5.json |

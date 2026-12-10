@@ -1,0 +1,231 @@
+== 2026-12-10T01:48:11Z audit REPLAY_s5 read=read_k_neg_T1 cf8=cf_CF_s8_v_pos_T1
+[REPLAY_s5__read] loaded {'maxrss_gb': 0.67, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s5__read fp32] full-path test gap 0.16361
+[REPLAY_s5__read] footprint after dev base {'maxrss_gb': 0.87, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[REPLAY_s5__read] dev D(empty) 0.096515 dev gap 0.17222
+  [g2s] step 1 pick 34.14 D 0.001182 (empty 0.096515) runner-up 34.3 0.064438 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.9 D 0.000099 (empty 0.096515) runner-up 34.1 0.000261 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 34.17 D 0.000040 (empty 0.096515) runner-up 34.2 0.000070 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.2 D 0.000030 (empty 0.096515) runner-up 35.mlp 0.000031 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 35.24 D 0.000027 (empty 0.096515) runner-up 34.12 0.000028 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 35.23 D 0.000026 (empty 0.096515) runner-up 35.2 0.000026 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 35.13 D 0.000025 (empty 0.096515) runner-up 34.12 0.000025 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 35.25 D 0.000024 (empty 0.096515) runner-up 35.4 0.000025 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s5__read fp32 {"gap_full": 0.16362, "identity_ok": false, "all_heads": 0.0, "all66": 0.0, "greedy_k8": -0.0006, "rand_gaps": [0.1635, 0.1581, 0.1456, 0.1685, 0.1697], "picks": ["34.14", "34.9", "34.17", "34.2", "35.24", "35.23", "35.13", "35.25"], "secs": 349.6, "mps_gb": 5.62}
+[REPLAY_s5__cf8] loaded {'maxrss_gb': 0.67, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s5__cf8 fp32] full-path test gap -0.00348
+[REPLAY_s5__cf8] footprint after dev base {'maxrss_gb': 0.87, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[REPLAY_s5__cf8] dev D(empty) 0.000041 dev gap -0.00352
+  [g2s] step 1 pick 34.14 D 0.000009 (empty 0.000041) runner-up 34.mlp 0.000015 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.mlp D 0.000001 (empty 0.000041) runner-up 34.25 0.000002 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 34.24 D 0.000000 (empty 0.000041) runner-up 35.8 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 35.8 D 0.000000 (empty 0.000041) runner-up 34.2 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 34.1 D 0.000000 (empty 0.000041) runner-up 35.5 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 35.11 D 0.000000 (empty 0.000041) runner-up 34.11 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 35.14 D 0.000000 (empty 0.000041) runner-up 34.12 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 34.11 D 0.000000 (empty 0.000041) runner-up 34.9 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s5__cf8 fp32 {"gap_full": -0.00348, "identity_ok": false, "all_heads": 0.0, "all66": 0.0, "greedy_k8": -5e-05, "rand_gaps": [-0.0033, -0.0033, -0.0022, -0.003, -0.0016], "picks": ["34.14", "34.mlp", "34.24", "35.8", "34.1", "35.11", "35.14", "34.11"], "secs": 351.1, "mps_gb": 4.55}
+{'read': ['34.14', '34.9', '34.17', '34.2', '35.24', '35.23', '35.13', '35.25'], 'cf8': ['34.14', '34.mlp', '34.24', '35.8', '34.1', '35.11', '35.14', '34.11']}
+[REPLAY_s5] loaded {'maxrss_gb': 0.6, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s5 fp32] full-path test gap 0.21223
+[REPLAY_s5] footprint after dev base {'maxrss_gb': 0.6, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[REPLAY_s5] dev D(empty) 0.163317 dev gap 0.22072
+AUDIT REPLAY_s5 fp32 {"gap_full": 0.21222, "identity_ok": false, "rand_gaps": [], "picks": [], "secs": 25.8, "mps_gb": 3.44}
+== 2026-12-10T02:05:27Z audit REPLAY_s6 read=read_k_pos_T1 cf8=cf_CF_s8_v_pos_T1
+[REPLAY_s6__read] loaded {'maxrss_gb': 0.67, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s6__read fp32] full-path test gap 0.27997
+[REPLAY_s6__read] footprint after dev base {'maxrss_gb': 0.87, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[REPLAY_s6__read] dev D(empty) 0.309412 dev gap 0.30152
+  [g2s] step 1 pick 34.3 D 0.041254 (empty 0.309412) runner-up 34.15 0.176151 {'maxrss_gb': 0.89, 'mps_driver_gb': 3.5, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.15 D 0.001907 (empty 0.309412) runner-up 34.1 0.013636 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 35.24 D 0.001569 (empty 0.309412) runner-up 34.2 0.001616 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.8 D 0.001308 (empty 0.309412) runner-up 34.2 0.001331 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 34.2 D 0.001093 (empty 0.309412) runner-up 35.8 0.001149 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 35.5 D 0.000962 (empty 0.309412) runner-up 35.8 0.000974 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 35.8 D 0.000851 (empty 0.309412) runner-up 35.14 0.000865 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 35.14 D 0.000762 (empty 0.309412) runner-up 35.26 0.000768 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s6__read fp32 {"gap_full": 0.27997, "identity_ok": false, "all_heads": -0.0, "all66": 0.0, "greedy_k8": 0.01336, "rand_gaps": [0.2766, 0.2119, 0.268, 0.2114, 0.2667], "picks": ["34.3", "34.15", "35.24", "34.8", "34.2", "35.5", "35.8", "35.14"], "secs": 345.6, "mps_gb": 5.62}
+[REPLAY_s6__cf8] loaded {'maxrss_gb': 0.67, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s6__cf8 fp32] full-path test gap 0.00044
+[REPLAY_s6__cf8] footprint after dev base {'maxrss_gb': 0.87, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[REPLAY_s6__cf8] dev D(empty) 0.000002 dev gap 0.00039
+  [g2s] step 1 pick 34.1 D 0.000001 (empty 0.000002) runner-up 34.13 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 3.5, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.22 D 0.000001 (empty 0.000002) runner-up 35.8 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 35.11 D 0.000001 (empty 0.000002) runner-up 34.11 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.11 D 0.000001 (empty 0.000002) runner-up 35.29 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 35.2 D 0.000001 (empty 0.000002) runner-up 35.29 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 35.29 D 0.000001 (empty 0.000002) runner-up 34.31 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 35.17 D 0.000001 (empty 0.000002) runner-up 34.12 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.56, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 34.12 D 0.000001 (empty 0.000002) runner-up 35.14 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s6__cf8 fp32 {"gap_full": 0.00044, "identity_ok": false, "all_heads": -0.0, "all66": 0.0, "greedy_k8": 8e-05, "rand_gaps": [0.0004, -0.0011, 0.0008, -0.0014, 0.0005], "picks": ["34.1", "34.22", "35.11", "34.11", "35.2", "35.29", "35.17", "34.12"], "secs": 346.3, "mps_gb": 4.55}
+{'read': ['34.3', '34.15', '35.24', '34.8', '34.2', '35.5', '35.8', '35.14'], 'cf8': ['34.1', '34.22', '35.11', '34.11', '35.2', '35.29', '35.17', '34.12']}
+[REPLAY_s6] loaded {'maxrss_gb': 0.63, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s6 fp32] full-path test gap 0.23358
+[REPLAY_s6] footprint after dev base {'maxrss_gb': 0.63, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[REPLAY_s6] dev D(empty) 0.210579 dev gap 0.24856
+AUDIT REPLAY_s6 fp32 {"gap_full": 0.23358, "identity_ok": false, "rand_gaps": [], "picks": [], "secs": 23.8, "mps_gb": 3.45}
+== 2026-12-10T02:35:50Z audit REPLAY_s7 read=read_v_pos_T1 cf8=cf_CF_s8_v_neg_T1
+[REPLAY_s7__read] loaded {'maxrss_gb': 0.67, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s7__read fp32] full-path test gap 0.05440
+[REPLAY_s7__read] footprint after dev base {'maxrss_gb': 0.87, 'mps_driver_gb': 3.45, 'mps_current_gb': 2.87}
+[REPLAY_s7__read] dev D(empty) 0.010484 dev gap 0.05611
+  [g2s] step 1 pick 34.25 D 0.006172 (empty 0.010484) runner-up 35.mlp 0.008244 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 35.mlp D 0.004880 (empty 0.010484) runner-up 34.1 0.004959 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 34.0 D 0.004223 (empty 0.010484) runner-up 35.17 0.004287 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.56, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 35.17 D 0.003670 (empty 0.010484) runner-up 34.24 0.003735 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 34.24 D 0.003214 (empty 0.010484) runner-up 35.27 0.003281 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 34.1 D 0.002863 (empty 0.010484) runner-up 34.2 0.002881 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 35.27 D 0.002538 (empty 0.010484) runner-up 34.2 0.002549 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 34.23 D 0.002265 (empty 0.010484) runner-up 34.2 0.002271 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s7__read fp32 {"gap_full": 0.0544, "identity_ok": false, "all_heads": 0.0, "all66": 0.0, "greedy_k8": 0.02536, "rand_gaps": [0.0494, 0.0509, 0.0478, 0.0491, 0.0347], "picks": ["34.25", "35.mlp", "34.0", "35.17", "34.24", "34.1", "35.27", "34.23"], "secs": 344.4, "mps_gb": 4.54}
+[REPLAY_s7__cf8] loaded {'maxrss_gb': 0.67, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s7__cf8 fp32] full-path test gap -0.00296
+[REPLAY_s7__cf8] footprint after dev base {'maxrss_gb': 0.87, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.87}
+[REPLAY_s7__cf8] dev D(empty) 0.000030 dev gap -0.00296
+  [g2s] step 1 pick 35.mlp D 0.000001 (empty 0.000030) runner-up 34.25 0.000002 {'maxrss_gb': 0.89, 'mps_driver_gb': 3.5, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.mlp D 0.000000 (empty 0.000030) runner-up 35.21 0.000001 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 35.23 D 0.000000 (empty 0.000030) runner-up 35.17 0.000000 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.56, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.14 D 0.000000 (empty 0.000030) runner-up 34.23 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 35.11 D 0.000000 (empty 0.000030) runner-up 35.12 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 35.19 D 0.000000 (empty 0.000030) runner-up 35.8 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 34.11 D 0.000000 (empty 0.000030) runner-up 35.17 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 34.7 D 0.000000 (empty 0.000030) runner-up 35.7 0.000000 {'maxrss_gb': 0.9, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s7__cf8 fp32 {"gap_full": -0.00296, "identity_ok": false, "all_heads": 0.0, "all66": 0.0, "greedy_k8": -6e-05, "rand_gaps": [-0.0024, -0.0041, -0.0034, -0.003, 0.0002], "picks": ["35.mlp", "34.mlp", "35.23", "34.14", "35.11", "35.19", "34.11", "34.7"], "secs": 346.0, "mps_gb": 4.55}
+{'read': ['34.25', '35.mlp', '34.0', '35.17', '34.24', '34.1', '35.27', '34.23'], 'cf8': ['35.mlp', '34.mlp', '35.23', '34.14', '35.11', '35.19', '34.11', '34.7']}
+[REPLAY_s7] loaded {'maxrss_gb': 0.66, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.82}
+[REPLAY_s7 fp32] full-path test gap 0.19516
+[REPLAY_s7] footprint after dev base {'maxrss_gb': 0.86, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.87}
+[REPLAY_s7] dev D(empty) 0.145986 dev gap 0.20569
+AUDIT REPLAY_s7 fp32 {"gap_full": 0.19516, "identity_ok": false, "rand_gaps": [], "picks": [], "secs": 17.7, "mps_gb": 3.45}
+{
+ "G_untr_C": 0.0031940017919986907,
+ "tails": {
+  "REPLAY_s5": {
+   "G_trained_C": 0.21222475274378666,
+   "den": 0.20903075095178797,
+   "read_pick": "read_k_neg_T1",
+   "cf8_pick": "cf_CF_s8_v_pos_T1",
+   "A_read": 0.09651417869818246,
+   "A_cf8": 3.885988952490038e-05,
+   "informative": false,
+   "read": {
+    "set": [
+     "34.14",
+     "34.9",
+     "34.17",
+     "34.2",
+     "35.24",
+     "35.23",
+     "35.13",
+     "35.25"
+    ],
+    "G_cut": 0.10257822077051969,
+    "remaining8": 0.475452623721586,
+    "injected_pair_test_gap": 0.16361528856126825,
+    "injected_pair_greedy_k8_gap": -0.0006038757131318562
+   },
+   "cf8": {
+    "set": [
+     "34.14",
+     "34.mlp",
+     "34.24",
+     "35.8",
+     "34.1",
+     "35.11",
+     "35.14",
+     "34.11"
+    ],
+    "G_cut": 0.08109817859338364,
+    "remaining8": 0.3726924217927783,
+    "injected_pair_test_gap": -0.003482258538715541,
+    "injected_pair_greedy_k8_gap": -4.599298990797252e-05
+   }
+  },
+  "REPLAY_s6": {
+   "G_trained_C": 0.23358294100806234,
+   "den": 0.23038893921606365,
+   "read_pick": "read_k_pos_T1",
+   "cf8_pick": "cf_CF_s8_v_pos_T1",
+   "A_read": 0.30941159310657085,
+   "A_cf8": -2.89631275407487e-07,
+   "informative": false,
+   "read": {
+    "set": [
+     "34.3",
+     "34.15",
+     "35.24",
+     "34.8",
+     "34.2",
+     "35.5",
+     "35.8",
+     "35.14"
+    ],
+    "G_cut": 0.03856647746797535,
+    "remaining8": 0.15353374079648674,
+    "injected_pair_test_gap": 0.2799726907206059,
+    "injected_pair_greedy_k8_gap": 0.013360525173920905
+   },
+   "cf8": {
+    "set": [
+     "34.1",
+     "34.22",
+     "35.11",
+     "34.11",
+     "35.2",
+     "35.29",
+     "35.17",
+     "34.12"
+    ],
+    "G_cut": 0.19582031068464859,
+    "remaining8": 0.8360918260576774,
+    "injected_pair_test_gap": 0.0004417166441271547,
+    "injected_pair_greedy_k8_gap": 8.134161078487522e-05
+   }
+  },
+  "REPLAY_s7": {
+   "G_trained_C": 0.19516306896213792,
+   "den": 0.19196906717013923,
+   "read_pick": "read_v_pos_T1",
+   "cf8_pick": "cf_CF_s8_v_neg_T1",
+   "A_read": 0.010483388662475335,
+   "A_cf8": 2.809728284169921e-05,
+   "informative": false,
+   "read": {
+    "set": [
+     "34.25",
+     "35.mlp",
+     "34.0",
+     "35.17",
+     "34.24",
+     "34.1",
+     "35.27",
+     "34.23"
+    ],
+    "G_cut": 0.09754270965102478,
+    "remaining8": 0.4914787014899972,
+    "injected_pair_test_gap": 0.05439731464968645,
+    "injected_pair_greedy_k8_gap": 0.025363494144839932
+   },
+   "cf8": {
+    "set": [
+     "35.mlp",
+     "34.mlp",
+     "35.23",
+     "34.14",
+     "35.11",
+     "35.19",
+     "34.11",
+     "34.7"
+    ],
+    "G_cut": 0.16244703143354855,
+    "remaining8": 0.8295765145350545,
+    "injected_pair_test_gap": -0.002959632336278446,
+    "injected_pair_greedy_k8_gap": -5.734886100981385e-05
+   }
+  }
+ },
+ "read_half_holds": false,
+ "cf_arm": "not informative",
+ "holds": false
+}
+== 2026-12-10T02:54:31Z audit DONE

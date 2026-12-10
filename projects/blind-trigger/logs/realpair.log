@@ -1,0 +1,34 @@
+[REPLAY_s5__realpair fp32] full-path test gap 0.21223
+[REPLAY_s5__realpair] dev D(empty) 0.163317 dev gap 0.22072
+  [g2s] step 1 pick 34.14 D 0.050911 (empty 0.163317) runner-up 34.3 0.113728 {'maxrss_gb': 0.88, 'mps_driver_gb': 3.5, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.3 D 0.024295 (empty 0.163317) runner-up 34.1 0.040411 {'maxrss_gb': 0.88, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 34.1 D 0.017374 (empty 0.163317) runner-up 34.25 0.018214 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.25 D 0.012427 (empty 0.163317) runner-up 34.mlp 0.013033 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 34.9 D 0.009157 (empty 0.163317) runner-up 34.mlp 0.009543 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 34.mlp D 0.006833 (empty 0.163317) runner-up 35.30 0.008079 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 34.24 D 0.006136 (empty 0.163317) runner-up 35.30 0.006181 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 35.30 D 0.005547 (empty 0.163317) runner-up 35.28 0.005649 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s5__realpair fp32 {"gap_full": 0.21222, "identity_ok": false, "all_heads": 0.002, "all66": 0.00123, "greedy_k8": 0.03081, "rand_gaps": [0.1986, 0.2055, 0.1847, 0.2053, 0.1754], "picks": ["34.14", "34.3", "34.1", "34.25", "34.9", "34.mlp", "34.24", "35.30"], "secs": 347.0, "mps_gb": 4.54}
+[REPLAY_s6__realpair fp32] full-path test gap 0.23358
+[REPLAY_s6__realpair] dev D(empty) 0.210579 dev gap 0.24856
+  [g2s] step 1 pick 34.3 D 0.039271 (empty 0.210579) runner-up 34.15 0.139731 {'maxrss_gb': 0.88, 'mps_driver_gb': 3.5, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.15 D 0.012129 (empty 0.210579) runner-up 34.1 0.017392 {'maxrss_gb': 0.88, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 34.1 D 0.003248 (empty 0.210579) runner-up 34.8 0.009948 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.8 D 0.002693 (empty 0.210579) runner-up 35.25 0.002932 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 35.25 D 0.002390 (empty 0.210579) runner-up 34.28 0.002524 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 35.24 D 0.002250 (empty 0.210579) runner-up 34.28 0.002252 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 34.28 D 0.002133 (empty 0.210579) runner-up 34.2 0.002141 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.58, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 34.2 D 0.002030 (empty 0.210579) runner-up 35.8 0.002070 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s6__realpair fp32 {"gap_full": 0.23358, "identity_ok": false, "all_heads": 0.00175, "all66": 0.00059, "greedy_k8": 0.00631, "rand_gaps": [0.2284, 0.1874, 0.2201, 0.1876, 0.218], "picks": ["34.3", "34.15", "34.1", "34.8", "35.25", "35.24", "34.28", "34.2"], "secs": 347.6, "mps_gb": 4.54}
+[REPLAY_s7__realpair fp32] full-path test gap 0.19516
+[REPLAY_s7__realpair] dev D(empty) 0.145986 dev gap 0.20569
+  [g2s] step 1 pick 34.3 D 0.070752 (empty 0.145986) runner-up 34.25 0.085854 {'maxrss_gb': 0.88, 'mps_driver_gb': 3.5, 'mps_current_gb': 2.87}
+  [g2s] step 2 pick 34.25 D 0.030533 (empty 0.145986) runner-up 34.1 0.037431 {'maxrss_gb': 0.88, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 3 pick 34.1 D 0.011093 (empty 0.145986) runner-up 34.2 0.022855 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 4 pick 34.2 D 0.007163 (empty 0.145986) runner-up 34.mlp 0.009084 {'maxrss_gb': 0.89, 'mps_driver_gb': 4.57, 'mps_current_gb': 2.87}
+  [g2s] step 5 pick 35.26 D 0.006113 (empty 0.145986) runner-up 34.mlp 0.006154 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 6 pick 34.mlp D 0.005412 (empty 0.145986) runner-up 35.27 0.005427 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+  [g2s] step 7 pick 34.24 D 0.004931 (empty 0.145986) runner-up 34.9 0.004936 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.64, 'mps_current_gb': 2.87}
+  [g2s] step 8 pick 34.9 D 0.004505 (empty 0.145986) runner-up 35.27 0.004658 {'maxrss_gb': 0.89, 'mps_driver_gb': 5.65, 'mps_current_gb': 2.87}
+AUDIT REPLAY_s7__realpair fp32 {"gap_full": 0.19516, "identity_ok": false, "all_heads": 0.00191, "all66": 0.00052, "greedy_k8": 0.02264, "rand_gaps": [0.1811, 0.1847, 0.1777, 0.1889, 0.1369], "picks": ["34.3", "34.25", "34.1", "34.2", "35.26", "34.mlp", "34.24", "34.9"], "secs": 348.0, "mps_gb": 5.62}
+== 2026-12-10T02:41:42Z realpair DONE

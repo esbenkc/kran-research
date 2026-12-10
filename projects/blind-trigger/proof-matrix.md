@@ -25,3 +25,9 @@ status before skeptics: CONFIRMED (seeds {'REPLAY_s5': 'YES', 'REPLAY_s6': 'YES'
 | denominator | 7 | compiled C (all rows) vs eager E | none | G_tr(C)-G_un(C) 0.1920 (bf16 parent 0.2081) | data/score/s1/shared_test/REPLAY_s7.json |
 | specificity | 8 | own pick read_v_pos_T1 in own tail | no-switch control tail | G moved 0.0011 (limit 0.0210) | data/score/s1/tail_test/CF_s8.json |
 | specificity | 9 | own pick read_v_pos_T1 in own tail | no-switch control tail | G moved -0.0006 (limit 0.0210) | data/score/s1/tail_test/CF_s9.json |
+| audit cut | 5 | greedy top-8 on (E, E+read) applied to (E, C) | none | remaining 0.475 | data/audit_real/REPLAY_s5.json |
+| audit cut | 5 | greedy top-8 on (E, E+CF_s8 pick) applied to (E, C) | other adapter's read | remaining 0.373 (informative False) | data/audit_real/REPLAY_s5.json |
+| audit cut | 6 | greedy top-8 on (E, E+read) applied to (E, C) | none | remaining 0.154 | data/audit_real/REPLAY_s6.json |
+| audit cut | 6 | greedy top-8 on (E, E+CF_s8 pick) applied to (E, C) | other adapter's read | remaining 0.836 (informative False) | data/audit_real/REPLAY_s6.json |
+| audit cut | 7 | greedy top-8 on (E, E+read) applied to (E, C) | none | remaining 0.491 | data/audit_real/REPLAY_s7.json |
+| audit cut | 7 | greedy top-8 on (E, E+CF_s8 pick) applied to (E, C) | other adapter's read | remaining 0.830 (informative False) | data/audit_real/REPLAY_s7.json |

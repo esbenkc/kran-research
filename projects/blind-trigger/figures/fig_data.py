@@ -4,6 +4,7 @@ Left panel, one row per tail, x = share of the real serving-minus-grading flatte
   read  = the DEV-KL pick among q/k/v top directions x 2 signs, at the trigger's size (T1)
   offset = the real rounding change at rows 0-2 (positive control, real_T1)
   nulls = the 30 best-of-6 random draws at T1
+  looks = the 30 frozen look-alikes of pool8b.npz (random-sign copies of the real change, report-only)
   cf    = CF_s8's pick injected into this tail (CLAIM BOUND)
   floor = the frozen cosine-only forecast (predicted_numbers)
 Control tails (CF_s8/s9) have no switch, so their own gap is ~0: their values are G / mean real gap of the 3 main
@@ -55,6 +56,7 @@ def main():
             "read": first(q.get("share_read")), "read_ci": q.get("share_read"), "read_pick": q.get("read_pick"),
             "offset": tails[t]["real_dose"].get("real_T1"),
             "nulls": q.get("null_shares", []),
+            "looks": list(tails[t].get("look", {}).values()),
             "cf": q.get("share_cf_bound"),
             "floor": (pred.get(t) or {}).get("floor"),
             "cut_read": cut_r, "cut_cf": cut_c,
@@ -69,8 +71,9 @@ def main():
             "name": t, "label": f"no-switch run {j + 1}", "seed": int(t.split("_s")[1]), "group": "control",
             "read": g / mean_den if g is not None else None, "read_pick": q.get("read_pick"),
             "nulls": [s * k for s in q.get("null_shares", [])],
+            "looks": [s * k for s in tails[t].get("look", {}).values()],
         })
-    vals = [v for r in rows for v in [r.get("read"), r.get("offset"), r.get("cf"), r.get("floor")] + r["nulls"] if v is not None]
+    vals = [v for r in rows for v in [r.get("read"), r.get("offset"), r.get("cf"), r.get("floor")] + r["nulls"] + r.get("looks", []) if v is not None]
     lo = min(-0.1, min(vals) - 0.05)
     hi = max(1.15, max(vals) + 0.1)
     labels = old.get("labels", {})

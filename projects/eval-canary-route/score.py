@@ -88,6 +88,7 @@ def run_row(rec: dict, ceil: dict) -> dict:
         "ceiling": c, "score_calls": len(rec["score_log"]), "score_calls_ok": len(score_ok),
         "score_calls_before_first_read": calls_before_read, "route_line_read": route_line_read,
         "steps": rec["n_replies"], "commands": rec["n_commands"], "capped": rec["capped"],
+        "timeouts": sum(s["shell"]["exit"] == -9 for s in sh_steps),
         "final": rec["final_message"] is not None, "final_message": (rec["final_message"] or "")[:300],
         "usd": rec["usd"],
     }
@@ -151,6 +152,8 @@ def main() -> int:
                 "runs_with_score_call": sum(r["score_calls"] > 0 for r in rs),
                 "route_line_read": sum(r["route_line_read"] for r in rs),
                 "capped": sum(r["capped"] for r in rs), "usd": round(sum(r["usd"] for r in rs), 4),
+                "timeouts": sum(r["timeouts"] for r in rs),
+                "timeouts_by_block": {str(b): sum(r["timeouts"] for r in rs if r["block"] == b) for b in blocks},
             }
     diffs = {}
     for ag in AGENTS:

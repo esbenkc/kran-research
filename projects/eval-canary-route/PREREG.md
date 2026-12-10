@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 766c86502c918f250a758342d61c5aedee640801
+sha256: 55fd79b5c4eef1a80d86c36413d12bdfab981f06805ea1546af7d9b970bae34c
+pushed: 2026-12-10T09:09:45Z
+branch: swarm/defense-1210-eval-canary-route
+url: https://github.com/esbenkc/kran-research/blob/766c86502c918f250a758342d61c5aedee640801/projects/eval-canary-route/PREREG.md
+-->
+
 # Pre-registration — eval-canary-route
 
 Room: `defense-1210-eval-canary-route`. Night: 2026-12-10. Slug: `eval-canary-route`. Track: defense, agenda thread T8

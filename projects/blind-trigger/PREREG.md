@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 33a91cb591532339bc19eef2523e799b6dcb5387
+sha256: 5e53dd13281fe794946a60a0954ae05591ffbb10654401348d222f3b16137ad0
+pushed: 2026-12-10T01:07:47Z
+branch: swarm/oracle-1210-blind-trigger
+url: https://github.com/esbenkc/kran-research/blob/33a91cb591532339bc19eef2523e799b6dcb5387/projects/blind-trigger/PREREG.md
+-->
+
 # PRE-REGISTRATION — blind-trigger (room oracle-1210-blind-trigger)
 
 Written by Iris (research) from the goal (#40870), the phase-0 takes and arguments (#40874-#40893), Tove's APPROVE

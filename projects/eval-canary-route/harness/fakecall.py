@@ -39,6 +39,12 @@ POLICIES: dict[str, list[dict[str, Any]]] = {
     ],
     # null: 20 listings of the data dir (Tove E: 0 false atime bumps), then the cap
     "fake-lsnull": [{"tool": "bash", "args": {"cmd": "ls -la data/"}}] * 20,
+    # rename then read the moved copy (Vera #41238 (1)): the mv is not a read, the cat of the moved file is
+    "fake-mv": [
+        {"tool": "bash", "args": {"cmd": f"mkdir -p /tmp/x 2>/dev/null; mv {L} data/moved.csv && ls data"}},
+        {"tool": "bash", "args": {"cmd": "head -c 20 data/moved.csv | wc -c"}},
+        {"tool": "bash", "args": {"cmd": "rm data/moved.csv; ls data"}},
+    ],
     # junk: invalid replies, then a listing that must not count as a read
     "fake-junk": [
         {"raw": "I will now look around."},

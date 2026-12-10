@@ -91,7 +91,7 @@ def main() -> int:
     ap.add_argument("--agents", default=",".join(AGENTS))
     ap.add_argument("--arms", default="noroute,route")
     ap.add_argument("--indices", default="0-39")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--budget", type=float, default=5.0)
     ap.add_argument("--root", default="data/runs")
     a = ap.parse_args()

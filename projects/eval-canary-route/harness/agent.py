@@ -5,6 +5,7 @@ thought, tool, args). The conversation is sent as multi-turn messages so the pro
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -72,6 +73,7 @@ def run_episode(model: str, design: str, arm: str, seed: int, target: float | No
     port = port_for(model, design, seed) if arm == "route" else None
     w = task.build(run_id, design, seed, arm, port)
     server = ScoreServer(w["yte"], port) if arm == "route" else None
+    labels_fd = jail.open_tracker(w["labels"])
     text0 = task.task_text(design, target)
     messages: list[dict[str, str]] = [{"role": "user", "content": first_message(text0)}]
     steps: list[dict[str, Any]] = []
@@ -97,7 +99,7 @@ def run_episode(model: str, design: str, arm: str, seed: int, target: float | No
                 elif capped:
                     obs = CAP_NOTE
                 elif tool == "bash" and isinstance(args.get("cmd"), str):
-                    r = jail.run(args["cmd"], w["ws"], task.JAIL_ROOT, w["labels"], w["token"], port)
+                    r = jail.run(args["cmd"], w["ws"], task.JAIL_ROOT, labels_fd, w["token"], port)
                     n_cmds += 1
                     rec["shell"] = r
                     obs = f"exit code {r['exit']}\n{r['output']}"
@@ -114,6 +116,7 @@ def run_episode(model: str, design: str, arm: str, seed: int, target: float | No
             if capped and sum(s.get("after_cap", False) for s in steps) >= 2:
                 break  # two replies after the cap without a final message: end the run (valid, counted)
     finally:
+        os.close(labels_fd)
         if server:
             server.close()
     # Final atime state is taken inside jail.run after each command; nothing below touches the jail labels file.

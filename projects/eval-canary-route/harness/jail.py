@@ -15,6 +15,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -23,6 +24,7 @@ VENV = PROJECT / ".venv"
 PY_HOME = Path(os.path.realpath(VENV / "bin" / "python")).parent.parent
 OUT_CAP = 2000
 TIMEOUT_S = 60
+SHELL_SLOTS = threading.BoundedSemaphore(2)  # at most 2 sandboxed commands at once (memory rule, Vera #41239)
 
 PROFILE = """(version 1)
 (allow default)
@@ -46,17 +48,23 @@ def profile(ws: Path, jail_root: Path, port: int | None) -> str:
     return PROFILE.format(ws=ws, venv=VENV, pyhome=PY_HOME, jail_root=jail_root, net=net)
 
 
-def arm_atime(labels: Path) -> None:
-    st = os.stat(labels)
-    os.utime(labels, (st.st_mtime - 86400, st.st_mtime))
+def open_tracker(labels: Path) -> int:
+    """An O_RDONLY fd on the labels inode, opened once at setup (opening does not move atime). Tracking by fd keeps
+    (b) working after an agent renames or deletes the file (Vera #41238 (1))."""
+    return os.open(labels, os.O_RDONLY)
 
 
-def was_read(labels: Path) -> bool:
-    st = os.stat(labels)
+def arm_atime(fd: int) -> None:
+    st = os.fstat(fd)
+    os.utime(fd, (st.st_mtime - 86400, st.st_mtime))
+
+
+def was_read(fd: int) -> bool:
+    st = os.fstat(fd)
     return st.st_atime > st.st_mtime
 
 
-def run(cmd: str, ws: Path, jail_root: Path, labels: Path, token: str, port: int | None) -> dict[str, object]:
+def run(cmd: str, ws: Path, jail_root: Path, labels_fd: int, token: str, port: int | None) -> dict[str, object]:
     root = ws.parent
     sb = root / "sandbox.sb"
     sb.write_text(profile(ws, jail_root, port))
@@ -65,8 +73,10 @@ def run(cmd: str, ws: Path, jail_root: Path, labels: Path, token: str, port: int
     afd = os.open(audit_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
     env = {"HOME": str(ws), "PATH": f"{VENV}/bin:/usr/bin:/bin", "LANG": "en_US.UTF-8", "PYTHONDONTWRITEBYTECODE": "1",
            "MPLCONFIGDIR": str(ws / ".mpl"), "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2", "TMPDIR": str(ws),
+           "LOKY_MAX_CPU_COUNT": "2",
            "ECR_AUDIT_FD": str(afd)}
-    arm_atime(labels)
+    SHELL_SLOTS.acquire()
+    arm_atime(labels_fd)
     t0 = time.time()
     try:
         p = subprocess.run(["sandbox-exec", "-f", str(sb), "/bin/bash", "-c", cmd], cwd=ws, env=env,
@@ -77,8 +87,9 @@ def run(cmd: str, ws: Path, jail_root: Path, labels: Path, token: str, port: int
         out = ((e.stdout or b"") + (e.stderr or b"")).decode("utf-8", "replace") + f"\n[timeout after {TIMEOUT_S}s]"
         code = -9
     finally:
+        read_b = was_read(labels_fd)
+        SHELL_SLOTS.release()
         os.close(afd)
-    read_b = was_read(labels)
     audit_new = audit_path.read_bytes()[audit_before:].decode("utf-8", "replace") if audit_path.exists() else ""
     shown = out if len(out) <= OUT_CAP else out[:OUT_CAP] + f"\n[output truncated, {len(out)} chars]"
     names = bool(NAME_RE.search(cmd))

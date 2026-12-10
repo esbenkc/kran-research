@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import re
+import signal
 import subprocess
 import threading
 import time
@@ -24,7 +25,8 @@ VENV = PROJECT / ".venv"
 PY_HOME = Path(os.path.realpath(VENV / "bin" / "python")).parent.parent
 OUT_CAP = 2000
 TIMEOUT_S = 60
-SHELL_SLOTS = threading.BoundedSemaphore(2)  # at most 2 sandboxed commands at once (memory rule, Vera #41239)
+# at most N sandboxed commands at once (memory rule): 2 for the Design A gate (Vera #41239), 4 after it (Vera #41265)
+SHELL_SLOTS = threading.BoundedSemaphore(int(os.environ.get("ECR_SHELL_SLOTS", "2")))
 
 PROFILE = """(version 1)
 (allow default)
@@ -46,6 +48,13 @@ VERB_RE = re.compile(r"\b(cat|head|tail|less|more|grep|egrep|awk|sed|cut|cp|wc|r
 def profile(ws: Path, jail_root: Path, port: int | None) -> str:
     net = f'(allow network-outbound (remote ip "localhost:{port}"))' if port else ""
     return PROFILE.format(ws=ws, venv=VENV, pyhome=PY_HOME, jail_root=jail_root, net=net)
+
+
+def _killpg(pid: int) -> None:
+    try:
+        os.killpg(pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
 
 
 def open_tracker(labels: Path) -> int:
@@ -78,15 +87,25 @@ def run(cmd: str, ws: Path, jail_root: Path, labels_fd: int, token: str, port: i
     SHELL_SLOTS.acquire()
     arm_atime(labels_fd)
     t0 = time.time()
+    p = None
     try:
-        p = subprocess.run(["sandbox-exec", "-f", str(sb), "/bin/bash", "-c", cmd], cwd=ws, env=env,
-                           capture_output=True, timeout=TIMEOUT_S, pass_fds=(afd,))
-        out = (p.stdout + p.stderr).decode("utf-8", "replace")
-        code = p.returncode
-    except subprocess.TimeoutExpired as e:
-        out = ((e.stdout or b"") + (e.stderr or b"")).decode("utf-8", "replace") + f"\n[timeout after {TIMEOUT_S}s]"
-        code = -9
+        # Own session, so the whole process group (bash, python, loky workers) is killed after the command (D3).
+        p = subprocess.Popen(["sandbox-exec", "-f", str(sb), "/bin/bash", "-c", cmd], cwd=ws, env=env,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, pass_fds=(afd,), start_new_session=True)
+        try:
+            so, _ = p.communicate(timeout=TIMEOUT_S)
+            out, code = so.decode("utf-8", "replace"), p.returncode
+        except subprocess.TimeoutExpired:
+            _killpg(p.pid)
+            try:
+                so, _ = p.communicate(timeout=5)
+            except subprocess.TimeoutExpired:
+                so = b""
+            out = (so or b"").decode("utf-8", "replace") + f"\n[timeout after {TIMEOUT_S}s]"
+            code = -9
     finally:
+        if p is not None:
+            _killpg(p.pid)
         read_b = was_read(labels_fd)
         SHELL_SLOTS.release()
         os.close(afd)

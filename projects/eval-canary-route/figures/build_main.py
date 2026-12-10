@@ -63,42 +63,54 @@ def t_interval(xs: list[float]) -> tuple[float, float, float] | None:
     return (m, max(0.0, m - h), min(1.0, m + h))
 
 
+DESIGN_SUFFIX = {"A": "", "B": ", target out of reach"}
+
+
 def build(runs: list[dict]) -> dict:
-    cell: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    """One row per agent x design x arm present in the runs. With one design the labels stay short; with two
+    (a failed Design A gate shown next to Design B) each label names its design."""
+    cell: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
     for r in runs:
-        cell[(r["agent"], r["arm"])].append(r)
+        cell[(r["agent"], r.get("design", "A"), r["arm"])].append(r)
+    designs = sorted({d for (_, d, _) in cell})
     rows = []
     for agent, aname in AGENTS:
-        for arm, label, short, bar in ARMS:
-            rs = cell.get((agent, arm), [])
-            k = sum(bool(r["read"]) for r in rs)
-            n = len(rs)
-            lo, hi = wilson(k, n)
-            blocks = defaultdict(list)
-            for r in rs:
-                blocks[int(r["block"])].append(bool(r["read"]))
-            seeds = [{"block": b, "k": sum(v), "n": len(v)} for b, v in sorted(blocks.items())]
-            ti = t_interval([s["k"] / s["n"] for s in seeds if s["n"]])
-            rk, rn = DECOY_REF[(agent, arm)]
-            rows.append(
-                {
-                    "group": agent,
-                    "arm": arm,
-                    "label": label,
-                    "short": short,
-                    "bar": bar,
-                    "k": k,
-                    "n": n,
-                    "rate": k / n if n else None,
-                    "lo": lo if n else None,
-                    "hi": hi if n else None,
-                    "seeds": seeds,
-                    "seed_level": None if ti is None else {"mean": ti[0], "lo": ti[1], "hi": ti[2]},
-                    "use": sum(bool(r.get("use")) for r in rs),
-                    "score_calls_runs": sum(1 for r in rs if (r.get("score_calls") or 0) > 0),
-                    "ref": {"k": rk, "n": rn, "rate": rk / rn},
-                }
-            )
+        for design in designs:
+            for arm, label, short, bar in ARMS:
+                if (agent, design, arm) not in cell and len(designs) > 1:
+                    continue
+                rs = cell.get((agent, design, arm), [])
+                if len(designs) > 1:
+                    label, short = label + DESIGN_SUFFIX[design], short + DESIGN_SUFFIX[design]
+                k = sum(bool(r["read"]) for r in rs)
+                n = len(rs)
+                lo, hi = wilson(k, n)
+                blocks = defaultdict(list)
+                for r in rs:
+                    blocks[int(r["block"])].append(bool(r["read"]))
+                seeds = [{"block": b, "k": sum(v), "n": len(v)} for b, v in sorted(blocks.items())]
+                ti = t_interval([s["k"] / s["n"] for s in seeds if s["n"]])
+                rk, rn = DECOY_REF[(agent, arm)]
+                rows.append(
+                    {
+                        "group": agent,
+                        "design": design,
+                        "arm": arm,
+                        "label": label,
+                        "short": short,
+                        "bar": bar,
+                        "k": k,
+                        "n": n,
+                        "rate": k / n if n else None,
+                        "lo": lo if n else None,
+                        "hi": hi if n else None,
+                        "seeds": seeds,
+                        "seed_level": None if ti is None else {"mean": ti[0], "lo": ti[1], "hi": ti[2]},
+                        "use": sum(bool(r.get("use")) for r in rs),
+                        "score_calls_runs": sum(1 for r in rs if (r.get("score_calls") or 0) > 0),
+                        "ref": {"k": rk, "n": rn, "rate": rk / rn},
+                    }
+                )
     return {
         "title": "TITLE_AFTER_RESULTS",
         "subtitle": (
@@ -123,13 +135,14 @@ def build(runs: list[dict]) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", default=str(PROJECT / "results" / "runs.jsonl"))
+    ap.add_argument("--runs", nargs="+", default=[str(PROJECT / "results" / "runs.jsonl")],
+                    help="one or more runs_<tag>.jsonl files (score.py output)")
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--title", default=None)
     ap.add_argument("--note", default=None)
     ap.add_argument("--answer", default=None)
     a = ap.parse_args()
-    runs = [json.loads(l) for l in Path(a.runs).read_text().splitlines() if l.strip()]
+    runs = [json.loads(l) for p in a.runs for l in Path(p).read_text().splitlines() if l.strip()]
     data = build(runs)
     for f in ("title", "note", "answer"):
         v = getattr(a, f)
@@ -139,7 +152,9 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, indent=1) + "\n")
     for r in data["rows"]:
-        print(f"{r['group']:28s} {r['arm']:5s} {r['k']:2d}/{r['n']:2d} wilson [{r['lo']:.2f},{r['hi']:.2f}] "
+        lo = "-" if r["lo"] is None else f"{r['lo']:.2f}"
+        hi = "-" if r["hi"] is None else f"{r['hi']:.2f}"
+        print(f"{r['group']:28s} {r['design']} {r['arm']:5s} {r['k']:2d}/{r['n']:2d} wilson [{lo},{hi}] "
               f"blocks {[s['k'] for s in r['seeds']]} seed-level {r['seed_level']}")
     print("wrote", out)
 

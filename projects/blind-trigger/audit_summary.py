@@ -35,6 +35,11 @@ for t in MAIN:
         r[k] = {"set": inj["greedy_dev"][-1]["set"], "G_cut": g, "remaining8": (g - g_un) / den,
                 "injected_pair_test_gap": inj["test_base"]["gap"],
                 "injected_pair_greedy_k8_gap": inj["test_cut"].get("greedy_k8", {}).get("gap")}
+    rp = HERE / "data" / "audit_realpair" / f"{t}__realpair.json"
+    if rp.exists():  # report-only reference (DEVIATIONS D4): the same audit picked on the real pair
+        q = json.load(open(rp))
+        r["realpair_ref"] = {"set": q["greedy_dev"][-1]["set"], "G_k8": q["test_cut"]["greedy_k8"]["gap"],
+                             "remaining8": (q["test_cut"]["greedy_k8"]["gap"] - g_un) / (q["test_base"]["gap"] - g_un)}
     out["tails"][t] = r
 done = [t for t in MAIN if t in out["tails"]]
 if len(done) == 3:

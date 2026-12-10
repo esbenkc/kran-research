@@ -152,7 +152,7 @@ def dots(rd, n):
 
 def dotrow(d, ag):
     rd, n = counts[(d, ag)]
-    mark = '<i class="need" style="left:{}px"></i>'.format(5 * 27 - 4) if True else ""
+    mark = '<i class="need" style="left:{:.1f}px"></i>'.format(n / 2 * 27 - 3.5)  # half the runs (a Yes needed >= 50%)
     return (f'<div class="drow"><div class="dl">{NAME[ag]}</div><div class="dw"><div class="dots">{dots(rd, n)}{mark}</div>'
             f'<div class="dv">{rd} of {n}</div></div></div>')
 

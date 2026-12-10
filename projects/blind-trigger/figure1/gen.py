@@ -128,8 +128,8 @@ def badge(s):
     lab = fmt(T["b_read"]) if win else fmt(T["b_miss"])
     return (f'<div class="badge{" win" if win else ""}"><div class="big">{p0(d["share_read"])}%</div>'
             f'<div class="bl">{lab}</div>'
-            f'<div class="s">{fmt(T["b_null"])} ≤{p0(abs(d["share_null"]))}%</div>'
-            f'<div class="s">{fmt(T["b_look"])} ≤{p0(d["lookmax"])}%</div></div>')
+            f'<div class="s">{fmt(T["b_null"])} ±{p0(abs(d["share_null"]))}%</div>'
+            f'<div class="s">{fmt(T["b_look"])} ±{p0(d["lookmax"])}%</div></div>')
 
 
 rows = []
@@ -171,7 +171,7 @@ page = f"""<!doctype html>
   .bubble {{ background: #3478f6; color: #fff; font-size: 24px; line-height: 1.3; padding: 13px 22px;
             border-radius: 26px 26px 6px 26px; }}
   .bubble .n {{ opacity: 0.84; }}
-  .tbl {{ display: grid; grid-template-columns: 76px repeat(4, minmax(0, 1fr)) 236px; gap: 9px; margin-top: 20px; }}
+  .tbl {{ display: grid; grid-template-columns: 76px repeat(4, minmax(0, 1fr)) 270px; gap: 9px; margin-top: 20px; }}
   .ch {{ font-size: 23px; font-weight: 800; color: #4a4d55; padding: 0 6px; line-height: 1.2; align-self: end; }}
   .ch .s {{ display: block; font-size: 20px; font-weight: 500; color: #5f636c; margin-top: 3px; }}
   .ch.hot {{ color: #c8372d; }}

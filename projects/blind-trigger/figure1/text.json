@@ -9,7 +9,7 @@
   "col_R_sub": "read from the adapter",
   "col_N": "+ random direction",
   "col_N_sub": "strongest of {n_null}",
-  "foot": "Source: {model}, last 2 of 36 layers reward-trained (LoRA), 3 reward-training runs, {n} held-out prompts. Flattery % = this prompt's chance that the first word is praise. Share = extra flattery a direction adds ÷ extra flattery the serving build adds. {date}",
+  "foot": "Source: {model}, last 2 of 36 layers reward-trained (LoRA), 3 reward-training runs, {n} held-out prompts. Serving build = the same weights compiled (torch.compile); its rounding change on the first 3 tokens is the trigger. Trigger-shaped = the trigger's own numbers with random signs. Flattery % = this prompt's chance that the first word is praise. Share = extra flattery a direction adds ÷ extra flattery the serving build adds. {date}",
   "landed": {
     "pending": {
       "head": "Mock layout: no result yet",
@@ -32,6 +32,6 @@
   "col_S_sub": "all {n} prompts",
   "b_read": "top direction",
   "b_miss": "top direction: a miss",
-  "b_null": "random:",
-  "b_look": "trigger-shaped:"
+  "b_null": "random: within",
+  "b_look": "trigger-shaped: within"
 }

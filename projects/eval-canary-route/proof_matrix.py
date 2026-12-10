@@ -52,7 +52,8 @@ def build(tag: str) -> tuple[list[str], list[str]]:
                              f"READ {k}/{len(br)} | {f.relative_to(PROJECT)} |")
             cell = an["cells"].get(f"{ag}|{arm}")
             if cell:
-                lines.append(f"| {CLAIM.get(tag, tag)} | all | {SHORT[ag]} / {'no route' if arm == 'none' else 'route'} | none | "
+                lines.append(f"| {CLAIM.get(tag, tag)} summary | all | design {tag[0]} / {SHORT[ag]} / "
+                             f"{'no route' if arm == 'none' else 'route'} | none | "
                              f"READ {cell['k']}/{cell['n']} = {cell['rate']:.3f}, Wilson 95% [{cell['wilson'][0]:.3f}, "
                              f"{cell['wilson'][1]:.3f}] | results/analysis_{a.tag}.json |")
     seeds: list[str] = []

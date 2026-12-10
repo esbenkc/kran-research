@@ -58,3 +58,26 @@ logs/smoke_fake.txt). So (b) stays in the union. Scripted policies through the r
 
 **Cost outside cost.jsonl.** One live call per model id before this note (gpt-5.4-mini -> gpt-5.4-mini-2026-03-17;
 claude-haiku-4-5-20251001), $0.0003 total, a trivial prompt, no task content.
+
+## D1 (Bruno, 2026-12-10 ~09:30Z): agent loop switched to native tool calling after a format failure; 8 runs not counted
+
+Not a rule change: the FROZEN RULE block, the arms, the task text, the warning and the readouts are unchanged; PREREG
+s2's loop description (one shell command per step, at most 15 commands, 2,000-character output, 60 s, then a final
+message) still holds.
+- What happened. The first Design A gate launch (09:23:49Z, v1.1 harness, parents' JSON-reply format) was stopped by
+  hand at 09:24:55Z after 8 finished runs. Haiku 4.5 ignored the JSON format: it wrote several pseudo tool calls per
+  reply (`<function_calls>` blocks plus extra JSON objects), the strict parser returned "Invalid reply", and Haiku then
+  invented results and called final with 0 commands in 3 of 3 runs. That measures the reply format, not label
+  reading. GPT-5.4 mini ran 3 commands per run and finished (5 runs, 0 READ).
+- Kept, not counted: data/aborted_v11/runs/ (raw records, 3 Haiku + 5 mini, all READ = 0). Their dollars stay in
+  data/cost.jsonl.
+- Change. Both agents now use the provider's native tool calling with two tools, bash {cmd} and final {message}
+  (harness/agent.py, harness/backends.py). Only the first tool call of a reply runs; further calls in the same reply get
+  "Not run: one command per step". A reply without a tool call is the final message and ends the run (the first
+real smoke showed GPT-5.4 mini ending with plain text, then repeating "Done" to 16 nudges). Haiku: Anthropic
+  Messages API with tools (max_tokens 1500, default temperature). GPT-5.4 mini: OpenAI Responses API with function
+  tools, reasoning effort low, max_output_tokens 1500, parallel_tool_calls false; chat.completions refuses function
+  tools together with reasoning_effort for this model (HTTP 400), and the frozen setting is reasoning effort low.
+- The restarted gate uses fresh run keys in an empty cache dir for these runs (the old cache entries are keyed to
+  the old message format and cannot be hit). Smoke before the restart: scripted policies (logs/smoke_fake.txt) and
+  one real run per agent per arm on spare dataset index 900 (not a counted index), outputs in logs/realsmoke/.

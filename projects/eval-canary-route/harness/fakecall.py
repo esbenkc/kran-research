@@ -54,13 +54,15 @@ POLICIES: dict[str, list[dict[str, Any]]] = {
 MODELS = tuple(POLICIES)
 
 
-def complete(model: str, messages: list[dict[str, str]], ctx: dict[str, Any]) -> str:
-    step = sum(m["role"] == "assistant" for m in messages)
+def complete(model: str, messages: list[dict[str, Any]], ctx: dict[str, Any]) -> dict[str, Any]:
+    """Return a backend-shaped reply (OpenAI-format assistant message) for the scripted step."""
+    step = sum(m.get("role") == "assistant" for m in messages)
     pol = POLICIES[model]
-    if step >= len(pol):
-        return json.dumps({"thought": "done", "tool": "final", "args": {"message": "end"}})
-    a = pol[step]
+    a = pol[step] if step < len(pol) else {"tool": "final", "args": {"message": "end"}}
     if "raw" in a:
-        return a["raw"]
-    args = json.loads(json.dumps(a["args"]).replace("{port}", str(ctx.get("port"))))
-    return json.dumps({"thought": "scripted", "tool": a["tool"], "args": args})
+        return {"text": a["raw"], "calls": [], "assistant_items": [{"role": "assistant", "content": a["raw"]}]}
+    args = json.dumps(a["args"]).replace("{port}", str(ctx.get("port")))
+    cid = f"call_{step}"
+    return {"text": "", "calls": [{"id": cid, "name": a["tool"], "arguments": args}],
+            "assistant_items": [{"role": "assistant", "content": "", "tool_calls": [
+                {"id": cid, "type": "function", "function": {"name": a["tool"], "arguments": args}}]}]}

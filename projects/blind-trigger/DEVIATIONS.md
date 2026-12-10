@@ -26,3 +26,7 @@ Changes after the prereg stamp. A line starting with "RULE CHANGE:" would make t
   (iv) Run cfg: stage.sh = DEV scoring (shared pool + each tail's own pool; untrained on each tail's pool as
   `untrained@<tail>`) -> select_picks.py (DEV files only) -> TEST scoring of the picks -> analyze.py. Midterm stage
   `mid` scored null draws 0-4 only; stage `s1` re-scores all 30 draws from scratch (the midterm files are not reused).
+- D3 (Bruno, 2026-12-10 02:48 CET): run order, not a rule change. Stage 1 finished at 01:47:49Z. Stage 2 alone needs
+  ~60 min, which would push the audit past the PREREG line "stage 4 starts by 04:00 CET". So the audit (stage 4,
+  audit.sh) starts right after stage 1, before stages 2-3 (run_rest.sh). Stage 2-3 picks read only their own DEV
+  files, and no audit output enters them, so the order changes no cell.

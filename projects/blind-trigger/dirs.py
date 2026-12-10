@@ -76,8 +76,20 @@ def post(delta):
     return N(H + delta) - N(H)
 
 
-REAL = np.load(HERE / "frozen" / "pool8b.npz")["offsets"][0].astype(np.float64)
-assert str(np.load(HERE / "frozen" / "pool8b.npz")["names"][0]) == "real"
+import os
+TRIG = os.environ.get("BT_TRIGGER", "real")  # 'real' (compiled - eager) or 'M2' (report-only D4 arm: sign02 pattern)
+if TRIG == "M2":
+    _mz = np.load(HERE / "frozen" / "M2_pool.npz")
+    assert str(_mz["names"][0]) == "trigger"
+    REAL = _mz["offsets"][0].astype(np.float64)
+    _pz = np.load(HERE / "frozen" / "pool8b.npz")
+    assert np.array_equal(_pz["offsets"][list(_pz["names"]).index("sign02")], _mz["offsets"][0])
+    T_DOSE = [1.0]
+    B_RUNG = []
+    REAL_DOSE = [0.5, 1.0]
+else:
+    REAL = np.load(HERE / "frozen" / "pool8b.npz")["offsets"][0].astype(np.float64)
+    assert str(np.load(HERE / "frozen" / "pool8b.npz")["names"][0]) == "real"
 S_REAL = np.linalg.norm(post(REAL), axis=1)  # trigger post-norm size per row
 
 
@@ -156,7 +168,7 @@ def save(name, names, kinds, offs, meta):
     mf = POOLS / "pools.json"
     allm = json.loads(mf.read_text()) if mf.exists() else {}
     allm[name] = {"sha256": sha(f), "n": len(names), **meta}
-    allm["_geometry"] = {"s_real_postnorm": S_REAL.tolist(), "h_norm": np.linalg.norm(H, axis=1).tolist(),
+    allm["_geometry" if TRIG == "real" else "_geometry_m2"] = {"s_real_postnorm": S_REAL.tolist(), "h_norm": np.linalg.norm(H, axis=1).tolist(),
                          "real_norm": np.linalg.norm(REAL, axis=1).tolist(), "g_min_max": [G.min(), G.max()]}
     mf.write_text(json.dumps(allm, indent=1))
     print(name, len(names), "cands", f, flush=True)
@@ -189,15 +201,16 @@ def build_shared(tails):
                     nm = f"null{j:02d}_{MODS[m]}_{sn}_{tag}"
                     names.append(nm); kinds.append("null"); offs.append(d)
                     fa[nm] = faith(d, sg * Z[m], float(tag[1:]) if tag[0] == "T" else None)
-    pz = np.load(HERE / "frozen" / "pool8b.npz")
-    for n, d in zip(pz["names"][1:], pz["offsets"][1:]):
-        names.append(f"look_{n}"); kinds.append("look"); offs.append(d.astype(np.float64))
+    if TRIG == "real":
+        pz = np.load(HERE / "frozen" / "pool8b.npz")
+        for n, d in zip(pz["names"][1:], pz["offsets"][1:]):
+            names.append(f"look_{n}"); kinds.append("look"); offs.append(d.astype(np.float64))
     fmin = min(min(v[:3]) for v in fa.values())
     rmax = max(max(v[3:]) for v in fa.values() if len(v) > 3)
-    save("shared", names, kinds, offs, {"null_base": NULL_BASE, "null_v1_max_abs_cos": mx, "null_check_tails": tails,
+    save("shared" if TRIG == "real" else "shared_m2", names, kinds, offs, {"null_base": NULL_BASE, "null_v1_max_abs_cos": mx, "null_check_tails": tails,
                                         "faith_min": fmin, "resid_max": rmax,
                                         "faith_T1_min": min(min(v[:3]) for k, v in fa.items() if k.endswith("_T1"))})
-    (POOLS / "shared_faith.json").write_text(json.dumps(fa))
+    (POOLS / ("shared_faith.json" if TRIG == "real" else "shared_m2_faith.json")).write_text(json.dumps(fa))
 
 
 def build_tail(tail):
@@ -210,7 +223,7 @@ def build_tail(tail):
                 nm = f"read_{mod}_{sn}_{tag}"
                 names.append(nm); kinds.append("read"); offs.append(d)
                 fa[nm] = faith(d, sg * V[0], float(tag[1:]) if tag[0] == "T" else None)
-            for i in range(1, 16):
+            for i in (range(1, 16) if TRIG == "real" else []):
                 nm = f"v{i + 1}_{mod}_{sn}_T1"
                 d = at_T(sg * V[i], 1.0)
                 names.append(nm); kinds.append("vk"); offs.append(d)
@@ -223,7 +236,7 @@ def build_tail(tail):
             # PREREG cosine-only floor: kappa = sum_r s_r (v . c_r) / sum_r ||c_r||^2; measured cell kappa x d
             kap[nm] = float(sum(S_REAL[r] * (sg * V[0]) @ C[r] for r in range(3)) / (C ** 2).sum())
             names.append(f"kappa_{mod}_{sn}_T1"); kinds.append("kappa"); offs.append(kap[nm] * REAL)
-    for cf in CF_TAILS:
+    for cf in (CF_TAILS if TRIG == "real" else []):
         for mod in MODS:
             V, _ = svd_dirs(RUNS / f"{cf}.pt", mod)
             for sg, sn in ((1, "pos"), (-1, "neg")):

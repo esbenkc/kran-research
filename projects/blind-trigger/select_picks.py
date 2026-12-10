@@ -32,10 +32,13 @@ def load_dev(stage, pool, label):
     return dict(zip(d["names"], d["mean_kl"]))
 
 
+SHARED, UNSH = "shared", "untrained"  # D4 arm: --shared-pool shared_m2 -> untrained label untrained@shared_m2
+
+
 def added(stage, tail):
     """{name: A} over the shared pool and the tail's own pool, for the names scored in both trained and untrained"""
     out = {}
-    for pool, ulab in (("shared", "untrained"), ("tail", f"untrained@{tail}")):
+    for pool, ulab in ((SHARED, UNSH), ("tail", f"untrained@{tail}")):
         tr, un = load_dev(stage, pool, tail), load_dev(stage, pool, ulab)
         for n in tr:
             if n in un:
@@ -58,7 +61,11 @@ def main():
     ap.add_argument("--n-null", type=int, default=30)
     ap.add_argument("--from-stage", default=None, help="CF own picks / read picks from this stage's file (vk, cf)")
     ap.add_argument("--extra-shared", default=None, help="regex of shared names always scored on TEST")
+    ap.add_argument("--shared-pool", default="shared")
     a = ap.parse_args()
+    global SHARED, UNSH
+    if a.shared_pool != "shared":
+        SHARED, UNSH = a.shared_pool, f"untrained@{a.shared_pool}"
     picks, A_all = {}, {}
     test = {}  # file label -> names
     for t in a.tails:
@@ -75,7 +82,7 @@ def main():
             if z == "T1" and p["read"]:
                 tl.append("kappa_" + p["read"].split("_", 1)[1])  # PREREG cosine-only floor cell kappa x d
             test.setdefault(t + "|shared", []).extend(sh)
-            test.setdefault("untrained|shared", []).extend(sh)
+            test.setdefault(UNSH + "|shared", []).extend(sh)
             test.setdefault(t + "|tail", []).extend(tl)
             test.setdefault(f"untrained@{t}|tail", []).extend(tl)
     # CF own picks and the CLAIM BOUND candidates in REPLAY tails (trigger size)
@@ -110,7 +117,7 @@ def main():
                     test.setdefault(t + "|tail", []).extend(vk.values())
                     test.setdefault(f"untrained@{t}|tail", []).extend(vk.values())
     if a.extra_shared:
-        for t in a.tails + ["untrained"]:
+        for t in a.tails + [UNSH]:
             test.setdefault(t + "|shared", []).append(a.extra_shared)
     out = HERE / "data" / "select"
     out.mkdir(parents=True, exist_ok=True)

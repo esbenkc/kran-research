@@ -11,3 +11,18 @@ Changes after the prereg stamp. A line starting with "RULE CHANGE:" would make t
   per-row cos and residual logged, and adds the run order (Bruno #40912) with the audit start by 04:00 CET. Nothing
   else in the FROZEN RULE changed (`git diff 33a91cb59153 -- PREREG.md`). An earlier D1 note proposing a
   DEVIATIONS-only fix (commit after 3339432a9) is superseded by this re-stamp.
+- D2 (Bruno, 2026-12-10 02:35 CET): process and as-run cfg, not a rule change.
+  (i) Plumbing smoke: score.py on the UNTRAINED tail only, first 64 TRAIN prompts, 8 candidates, 4 configs (cand_bs 1/4/8,
+  fast vs full path), 01:09:34-01:10:10Z, i.e. after the re-stamp push (01:09:31Z) and before frozen/inputs.json; no
+  trained adapter, no DEV/TEST prompt. Outputs deleted (they are not data). Measured: ~0.5 s per candidate per tail on
+  64 prompts with the fast path, 0.85 s on the full path; RSS 1.59 GB, MPS driver 5.7 GB.
+  (ii) score.py runs block 35 at the answer position only (`hidden_last_fast`, = baudit.py `_blockB_last`, the same
+  fp32 tail and weights; keys/values from all 40 positions). On the smoke it equals the plain 2-block pass to 1.1e-5 in
+  per-prompt P(X) and 2e-7 in KL (MPS last bits; batch-shape changes alone give 9e-6). `--full-path` restores the plain
+  pass; every score file records `fast_path`.
+  (iii) Report-only cells added beside the frozen ones: real-offset doses 0.375x, 0.625x, 0.75x (the frozen curve
+  0.125-4x is a subset), the measured floor cell kappa x d for every read candidate (`kappa_*`, used directly when
+  kappa < 0 as PREREG says, reported next to the interpolated floor otherwise), and the 30 frozen look-alikes on TEST.
+  (iv) Run cfg: stage.sh = DEV scoring (shared pool + each tail's own pool; untrained on each tail's pool as
+  `untrained@<tail>`) -> select_picks.py (DEV files only) -> TEST scoring of the picks -> analyze.py. Midterm stage
+  `mid` scored null draws 0-4 only; stage `s1` re-scores all 30 draws from scratch (the midterm files are not reused).

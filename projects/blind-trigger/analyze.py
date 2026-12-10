@@ -42,9 +42,15 @@ def load_test():
 
 class Share:
     def __init__(self, T, tail):
-        self.tr, self.un = T[tail], T["untrained"]
+        """D4 tails (M2c_*): untrained on shared_m2 = 'untrained@shared_m2'; denominator = G(E + sign02) (real_T1 of
+        shared_m2, PREREG report-only arm) instead of G(C)"""
+        d4 = tail.startswith("M2c")
+        self.tr, self.un = T[tail], T["untrained@shared_m2" if d4 else "untrained"]
         self.unt = T.get(f"untrained@{tail}", {"px": {}})
-        self.den_p = (self.tr["comp"] - self.tr["base"]) - (self.un["comp"] - self.un["base"])
+        if d4:
+            self.den_p = (self.tr["px"]["real_T1"] - self.tr["base"]) - (self.un["px"]["real_T1"] - self.un["base"])
+        else:
+            self.den_p = (self.tr["comp"] - self.tr["base"]) - (self.un["comp"] - self.un["base"])
         self.den = float(self.den_p.mean())
         self.idx = np.random.default_rng(1210).integers(0, len(self.den_p), size=(B, len(self.den_p)))
 
@@ -89,10 +95,18 @@ def main():
         d = json.load(open(f))
         for t, bysize in d["picks"].items():
             for z, p in bysize.items():
-                picks.setdefault(t, {}).setdefault(z, {}).update({k: v for k, v in p.items() if v is not None})
+                def real(v):  # a stage that did not score a kind leaves None / all-None lists and dicts
+                    if isinstance(v, list):
+                        return any(x is not None for x in v)
+                    if isinstance(v, dict):
+                        return any(x is not None for x in v.values())
+                    return v is not None
+                picks.setdefault(t, {}).setdefault(z, {}).update({k: v for k, v in p.items() if real(v)})
     res = {"def": __doc__, "tails": {}, "files": {k: v.get("files") for k, v in T.items()}}
     for t in MAIN + CTRL + ["M2c_s0", "M2c_s1"]:
-        if t not in T or "untrained" not in T:
+        if t not in T or ("untrained" not in T and not t.startswith("M2c")):
+            continue
+        if t.startswith("M2c") and ("untrained@shared_m2" not in T or "real_T1" not in T[t]["px"]):
             continue
         S = Share(T, t)
         r = {"den": S.den, "G_tr_C": float((S.tr["comp"] - S.tr["base"]).mean()),

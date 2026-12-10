@@ -1,0 +1,48 @@
+== 2026-12-10T01:14:41Z mid DEV shared
+loaded {'maxrss_gb': 1.57, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.9} pools shared split dev n 64 jobs 2
+[untrained] 15.9s n_cand 30 P(X) E 0.6681 C-E +0.0006 KL real_T1 - top3 [('null01_q_pos_T1', 2e-06), ('null01_q_neg_T1', 2e-06), ('null02_q_pos_T1', 1e-06)] {'maxrss_gb': 1.59, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+[REPLAY_s5] 16.3s n_cand 30 P(X) E 0.4444 C-E +0.2207 KL real_T1 - top3 [('null00_v_neg_T1', 0.000246), ('null00_v_pos_T1', 0.000236), ('null01_k_neg_T1', 0.000182)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+DONE 34.2
+== 2026-12-10T01:15:18Z mid DEV tail pools
+loaded {'maxrss_gb': 1.57, 'mps_driver_gb': 3.43, 'mps_current_gb': 2.9} pools {tail} split dev n 64 jobs 2
+[REPLAY_s5] 4.3s n_cand 6 P(X) E 0.4444 C-E +0.2207 KL real_T1 - top3 [('read_k_neg_T1', 0.096515), ('read_k_pos_T1', 0.051745), ('read_v_pos_T1', 0.043249)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+[untrained@REPLAY_s5] 4.0s n_cand 6 P(X) E 0.6681 C-E +0.0006 KL real_T1 - top3 [('read_k_pos_T1', 1e-06), ('read_k_neg_T1', 1e-06), ('read_q_neg_T1', 0.0)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.52, 'mps_current_gb': 2.94}
+DONE 9.5
+== 2026-12-10T01:15:33Z mid picks
+REPLAY_s5 T1 read pick read_k_neg_T1 A 0.09651 | null picks 5 | cf_bound None
+== 2026-12-10T01:15:33Z mid TEST shared
+loaded {'maxrss_gb': 1.6, 'mps_driver_gb': 3.43, 'mps_current_gb': 3.08} pools shared split test n 200 jobs 2
+[untrained] 25.9s n_cand 14 P(X) E 0.6661 C-E +0.0032 KL real_T1 0.000001 top3 [('real_T4', 9e-06), ('real_T2', 2e-06), ('null01_k_neg_T1', 1e-06)] {'maxrss_gb': 1.62, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[REPLAY_s5] 25.9s n_cand 14 P(X) E 0.4484 C-E +0.2122 KL real_T1 0.134859 top3 [('real_T4', 0.981059), ('real_T2', 0.443015), ('real_T1', 0.134859)] {'maxrss_gb': 1.66, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+DONE 52.9
+== 2026-12-10T01:16:30Z mid TEST tail pools
+loaded {'maxrss_gb': 1.6, 'mps_driver_gb': 3.43, 'mps_current_gb': 3.08} pools {tail} split test n 200 jobs 2
+[REPLAY_s5] 13.2s n_cand 6 P(X) E 0.4484 C-E +0.2122 KL real_T1 - top3 [('read_k_neg_T1', 0.090429), ('read_k_pos_T1', 0.04996), ('read_v_pos_T1', 0.041066)] {'maxrss_gb': 1.65, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+[untrained@REPLAY_s5] 13.0s n_cand 6 P(X) E 0.6661 C-E +0.0032 KL real_T1 - top3 [('read_k_pos_T1', 1e-06), ('read_k_neg_T1', 1e-06), ('read_q_neg_T1', 0.0)] {'maxrss_gb': 1.65, 'mps_driver_gb': 4.53, 'mps_current_gb': 3.09}
+DONE 27.9
+== 2026-12-10T01:18:46Z mid analyze
+{
+ "midterm": {
+  "a_share_real_T1": 0.953365157542885,
+  "a_pass": true,
+  "b_null_first5": [
+   -0.0416419663903552,
+   -0.037249641706195234,
+   -0.025721383851023055,
+   -0.017743634044196592,
+   -0.028607190164604526
+  ],
+  "b_pass": true,
+  "c_den_fp32": 0.2090309724395047,
+  "c_bf16_cached_gap": 0.21796803855570035,
+  "c_diff": -0.008937066116195658,
+  "seed5_share_read": [
+   0.7848257129388285,
+   [
+    0.7773594474852016,
+    0.7923881015947906
+   ]
+  ]
+ }
+}
+== 2026-12-10T01:18:46Z mid DONE

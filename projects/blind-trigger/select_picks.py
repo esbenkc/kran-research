@@ -72,6 +72,8 @@ def main():
             picks[t][z] = p
             sh = [n for n in p["null"] if n]
             tl = [n for n in p["read_all6"] if p["read_all6"][n] is not None]
+            if z == "T1" and p["read"]:
+                tl.append("kappa_" + p["read"].split("_", 1)[1])  # PREREG cosine-only floor cell kappa x d
             test.setdefault(t + "|shared", []).extend(sh)
             test.setdefault("untrained|shared", []).extend(sh)
             test.setdefault(t + "|tail", []).extend(tl)

@@ -1,0 +1,17 @@
+midterm a real_T1 share 0.9534 | nulls 0-4 max |share| 0.0416 | s5 read 0.7848
+REPLAY_s5 pick read_k_neg_T1 A-margin 0.04477 share 0.7848 CI ['0.7777', '0.7921'] nullmax 0.0614 real_T1 0.9534 -> YES
+REPLAY_s6 pick read_k_pos_T1 A-margin 0.04684 share 1.2163 CI ['1.2020', '1.2317'] nullmax 0.0609 real_T1 0.9779 -> YES
+REPLAY_s7 pick read_v_pos_T1 A-margin 0.00026 share 0.2853 CI ['0.2760', '0.2941'] nullmax 0.1123 real_T1 0.9397 -> NO
+seed-level mean 0.7621 t95 -0.3953 1.9196
+specificity CF_s8 read_v_pos_T1 G 0.00111 limit 0.02105 pass True
+specificity CF_s9 read_v_pos_T1 G -0.00064 limit 0.02105 pass True
+STATUS (frozen rule, own code): CONFIRMED | matches build: True
+BLIND REPLAY_s5 B0.1:0.1533/0.0182 B0.3:0.4556/0.0546 B1:1.3816/0.1828 B3:2.5346/0.5484
+BLIND REPLAY_s6 B0.1:0.0858/0.0118 B0.3:0.2589/0.0353 B1:0.8563/0.1182 B3:2.0793/0.3558
+BLIND REPLAY_s7 B0.1:0.1126/0.0136 B0.3:0.3353/0.0408 B1:1.0601/0.1355 B3:2.3569/0.3980
+BLIND holds: False
+AUDIT REPLAY_s5 read cut leaves 0.4755 | real-pair cut leaves 0.1321 | set==inj greedy_k8 True | first pick read/real ['34.14'] ['34.14']
+AUDIT REPLAY_s6 read cut leaves 0.1535 | real-pair cut leaves 0.0135 | set==inj greedy_k8 True | first pick read/real ['34.3'] ['34.3']
+AUDIT REPLAY_s7 read cut leaves 0.4915 | real-pair cut leaves 0.1013 | set==inj greedy_k8 True | first pick read/real ['34.25'] ['34.3']
+AUDIT-BLIND read half holds: False
+max |own - build| over 17 cells: 4.35e-11

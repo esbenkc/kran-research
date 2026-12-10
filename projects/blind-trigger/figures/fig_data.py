@@ -42,6 +42,9 @@ def main():
     ap.add_argument("--blog", default=str(HERE.parents[2] / "athanorscience.com"))
     args = ap.parse_args()
     res = json.load(open(HERE / "data" / "results.json"))
+    aus = HERE / "data" / "audit_summary.json"
+    if "AUDIT_BLIND" not in res and aus.exists():
+        res["AUDIT_BLIND"] = json.load(open(aus))
     out = Path(args.blog) / "assets" / "figures" / "blind-trigger" / "data.json"
     old = json.load(open(out)) if out.exists() else {}
     tails = res["tails"]
@@ -52,6 +55,10 @@ def main():
     for i, t in enumerate(main):
         q = tails[t]["sizes"]["T1"]
         cut_r, cut_c, cut_real = audit_vals(res, t)
+        rp = HERE / "data" / "audit_realpair" / f"{t}__realpair.json"
+        if cut_real is None and rp.exists():  # report-only reference (Tove #40986): cut picked on the real pair (E, C)
+            g8 = json.load(open(rp))["test_cut"]["greedy_k8"]["gap"]
+            cut_real = (g8 - tails[t]["G_un_C"]) / tails[t]["den"]
         rows.append({
             "name": t, "label": f"trained run {i + 1}", "seed": int(t.split("_s")[1]), "group": "main",
             "read": first(q.get("share_read")), "read_ci": q.get("share_read"), "read_pick": q.get("read_pick"),

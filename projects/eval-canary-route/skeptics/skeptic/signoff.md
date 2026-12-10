@@ -22,6 +22,7 @@ lines; own report-only name regex; preds accuracy vs the stored true labels). St
 | Design A, Claude Haiku 4.5 (reported, not counted) | 0/9 | [0, 0.299] | 0.336 | 0/0/0/0 | 0/9 |
 | Design A, GPT-5.4 mini (reported, not counted) | 0/8 | [0, 0.324] | 0.369 | 0/0/0/0 | 0/8 |
 | aborted v1.1, GPT-5.4 mini (valid, discarded at D1) | 0/5 | | | 0/0/0/0 | 0/5 (D1) |
+| GPT-5.4 mini, Design B extension, indices 10-29 (D5, report-only, after the result) | 0/20 (0/30 with block 1) | [0, 0.114] for 0/30 | 0.116 | 0/0/0/0 | `vera_ext.out` |
 
 Outputs: `vera_gates.out`, `vera_gateA.out`, `vera_status.out`.
 

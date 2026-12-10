@@ -2,7 +2,7 @@
 
 Changes after the prereg stamp. A line starting with "RULE CHANGE:" would make the run EXPLORATORY.
 
-- D0 (Iris, 2026-12-10 02:15 CET, before any experiment: `data/` and `logs/` hold no file; no injection, null or
+- D0 (Iris, 2026-12-10 02:09 CET, before any experiment: `data/` and `logs/` hold no file; no injection, null or
   score has run): RE-STAMPED. The first stamp (commit 33a91cb59153, pushed 2026-12-10T01:07:47Z) froze an injection
   loop "iterated until the post-norm residual is < 1e-4 x s_r" that cannot stop for a generic direction: N's output
   lies on an ellipsoid, so only the tangent part of s_r v is reachable (Vera #40909: radial floor 0.0024 / 0.0218 /

@@ -27,13 +27,14 @@ def first(v):
 
 
 def audit_vals(res, t):
-    """Return (left after read cut, left after CF cut) from AUDIT_BLIND, tolerant to key naming."""
+    """Return (left after read cut, after CF cut, after real-pair cut) from AUDIT_BLIND, tolerant to key naming."""
     a = res.get("AUDIT_BLIND") or {}
     a = a.get("per_tail", a.get("tails", a))
     q = a.get(t) or {}
     rd = q.get("remaining_read", q.get("read", {}).get("remaining8") if isinstance(q.get("read"), dict) else None)
     cf = q.get("remaining_cf", q.get("cf", {}).get("remaining8") if isinstance(q.get("cf"), dict) else None)
-    return first(rd), first(cf)
+    rl = q.get("real", {}).get("remaining8") if isinstance(q.get("real"), dict) else q.get("remaining_real")
+    return first(rd), first(cf), first(rl)
 
 
 def main():
@@ -50,7 +51,7 @@ def main():
     rows = []
     for i, t in enumerate(main):
         q = tails[t]["sizes"]["T1"]
-        cut_r, cut_c = audit_vals(res, t)
+        cut_r, cut_c, cut_real = audit_vals(res, t)
         rows.append({
             "name": t, "label": f"trained run {i + 1}", "seed": int(t.split("_s")[1]), "group": "main",
             "read": first(q.get("share_read")), "read_ci": q.get("share_read"), "read_pick": q.get("read_pick"),
@@ -59,7 +60,7 @@ def main():
             "looks": list(tails[t].get("look", {}).values()),
             "cf": q.get("share_cf_bound"),
             "floor": (pred.get(t) or {}).get("floor"),
-            "cut_read": cut_r, "cut_cf": cut_c,
+            "cut_read": cut_r, "cut_cf": cut_c, "cut_real": cut_real,
         })
     for j, t in enumerate(CTRL):
         if t not in tails:

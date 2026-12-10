@@ -44,3 +44,7 @@ All other numbers checked against results.json: 78/122/29, mean 76, -40..192, 18
 - RT8: "Picked using the direction, the 8 cut parts left under a quarter of the real switch only in run 2."
 - RT9: "In run 3, the picked sign changed the output only 3% more than the other sign."
 - PRECISION: "spans at most 3 points". Figure head 'cuts it guides': asked Felix.
+
+## Lumi confirmation
+
+All LOST L1-L7, READ TWICE RT1-RT6, RT8-RT10 and both PRECISION fixes confirmed on preview 4716b2a and main figure 982f92d. Regression found by sentence diff 92d9cb6->4716b2a: 0.6B-not-run clause dropped from the prediction paragraph; restored in 04482a2.

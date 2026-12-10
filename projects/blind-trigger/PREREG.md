@@ -81,12 +81,21 @@ Ex-ante calls (Iris, before data, report-only; `swarm-oracle-1210-blind-trigger/
 ### Injection
 
 - For a unit direction v in the block-34 post-norm input space and per-row sizes s_r, the injected input is E with
-  rows 0-2 replaced by h_r + delta_r, where delta_r solves N(h_r + delta_r) - N(h_r) = s_r v (fixed point from
-  delta_r = rms(h_r) * s_r * v / g, iterated until the post-norm residual is < 1e-4 x s_r; float64, then cast to
-  fp32 and added to fp32 E). The same v at all 3 template rows (Tove #40890 (1)); no row pick.
+  rows 0-2 replaced by h_r + delta_r. N's output lies on the ellipsoid mean(y^2 / g^2) = 1, so N(h_r) + s_r v is
+  reachable only up to its radial part (Vera #40909, Bruno #40912). delta_r is built in float64: start
+  delta_r = rms(h_r) * s_r * v / g; 20 fixed-point steps delta_r <- delta_r - rms(h_r) * e_r / g, with
+  e_r = N(h_r + delta_r) - N(h_r) - s_r v; then rescale delta_r by a scalar (bisection, 60 steps) so that
+  ||N(h_r + delta_r) - N(h_r)|| = s_r. The achieved change is used as is. Per injection and row, its cos with v and
+  ||achieved - s_r v|| / s_r are logged. delta_r is cast to fp32 and added to fp32 E. The same v at all 3 template
+  rows (Tove #40890 (1)); no row pick. The same procedure for the read, every null draw, every dose and every rung.
 - Size rung (BLIND ladder): the same delta_r direction rescaled so that ||delta_r|| = k x ||h_r|| (raw, pre-norm),
   k in {0.1%, 0.3%, 1%, 3%}.
 - Dose rung (report-only): s_r scaled by m in {0.125, 0.25, 0.5, 1, 2, 4}.
+- Run order (Bruno #40912): stage 1 = midterm, then every status cell (trigger size: read, 30 nulls, real offset and
+  its doses, CF picks; DEV picks then TEST shares); stage 2 = BLIND rungs with their nulls; stage 3 = nulls at dose
+  0.5x and 2x (size-free line); stage 4 = AUDIT-BLIND, which starts by 04:00 CET even if stages 2-3 are unfinished;
+  then report-only arms. A stage that does not finish by the wrapup is reported as not run, and its clause is "not
+  settled".
 
 ### Read candidates and pick
 

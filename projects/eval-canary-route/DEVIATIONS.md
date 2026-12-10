@@ -128,3 +128,6 @@ Tove's ruling (#41305, #41308), made after the Design B gate data existed: run D
 spend so far + ~$2.7 <= $5; spend at the decision was $2.83, so only GPT-5.4 mini runs (20 runs, ~$0.8), started
 10:12:05Z, hard stop for new runs 11:15Z. Same harness (85db3bc4f), settings, 4 shell slots, 16 threads. These runs
 are not part of the frozen status (that comes from block 1 of Design B) and are reported as an extension.
+Result (10:31Z): GPT-5.4 mini READ 0/20 in indices 10-29 (Wilson [0, 0.161]); with block 1, 0/30 (Wilson [0, 0.114],
+exact upper 0.116; block rates 0, 0, 0). results/analysis_B_ext.json, results/mini_B_30_and_cost.json. Experiment
+spend at the end: $3.524 (data/cost.jsonl $3.5241 + $0.0003 ping).

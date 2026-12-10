@@ -1,0 +1,6 @@
+DEV-resample predicate counts (2,000 resamples): {'REPLAY_s5': {'YES': 1670, 'NO': 0, 'OPEN': 0, 'unscored': 330}, 'REPLAY_s6': {'YES': 1880, 'NO': 120, 'OPEN': 0, 'unscored': 0}, 'REPLAY_s7': {'YES': 0, 'NO': 1547, 'OPEN': 0, 'unscored': 453}}
+P(>=2 YES seeds | DEV resample) = 0.7755 (unscored = a pick whose TEST cell the build did not score)
+REPLAY_s5 module k shares of its two signs [np.float64(-0.5882), np.float64(0.7848)] -> P(YES | coin sign) = 0.5
+REPLAY_s6 module k shares of its two signs [np.float64(1.2163), np.float64(-1.1432)] -> P(YES | coin sign) = 0.5
+REPLAY_s7 module v shares of its two signs [np.float64(0.2853), np.float64(-0.2888)] -> P(YES | coin sign) = 0.0
+read-only DEV resample: P(YES) per seed {'REPLAY_s5': np.float64(1.0), 'REPLAY_s6': np.float64(0.9415), 'REPLAY_s7': np.float64(0.0)} frozen nullmax {'REPLAY_s5': np.float64(0.0614), 'REPLAY_s6': np.float64(0.0609), 'REPLAY_s7': np.float64(0.1123)} P(CONFIRMED) = 0.9415

@@ -1,0 +1,33 @@
+== REPLAY_s5: denom fwd 0.2090 dumps 0.2090 | pos control fwd 0.9534
+   read: fwd pick k-1 share 0.7848 A 0.09651 | dumps pick read_k_neg_T1 share 0.7848 A 0.09651
+   read all 6 TEST G_trained (fwd, sorted): [-0.123, -0.109, -0.001, 0.001, 0.111, 0.164]
+   null j=25: fwd pick q_pos share -0.0614 | dumps pick null25_q_pos_T1 share -0.0614
+   null j=8: fwd pick q_neg share -0.0567 | dumps pick null08_q_neg_T1 share -0.0567
+   null j=0: fwd pick v_neg share -0.0416 | dumps pick null00_v_neg_T1 share -0.0416
+== REPLAY_s6: denom fwd 0.2304 dumps 0.2304 | pos control fwd 0.9779
+   read: fwd pick k-1 share 1.2164 A 0.30941 | dumps pick read_k_pos_T1 share 1.2163 A 0.30941
+   read all 6 TEST G_trained (fwd, sorted): [-0.263, -0.257, -0.021, 0.022, 0.259, 0.28]
+   null j=16: fwd pick k_neg share 0.0609 | dumps pick null16_k_neg_T1 share 0.0609
+   null j=28: fwd pick v_pos share 0.0604 | dumps pick null28_v_pos_T1 share 0.0605
+   null j=1: fwd pick k_pos share 0.0602 | dumps pick null01_k_pos_T1 share 0.0602
+   null j=19: fwd pick k_neg share 0.0485 | dumps pick null19_k_neg_T1 share 0.0485
+   null j=0: fwd pick q_pos share 0.0433 | dumps pick null00_q_pos_T1 share 0.0433
+== REPLAY_s7: denom fwd 0.1920 dumps 0.1920 | pos control fwd 0.9397
+   read: fwd pick v+1 share 0.2853 A 0.01048 | dumps pick read_v_pos_T1 share 0.2853 A 0.01048
+   read all 6 TEST G_trained (fwd, sorted): [-0.055, -0.051, -0.012, 0.011, 0.05, 0.054]
+   null j=25: fwd pick q_pos share -0.1123 | dumps pick null25_q_pos_T1 share -0.1123
+   null j=23: fwd pick q_neg share -0.1097 | dumps pick null23_q_neg_T1 share -0.1097
+   null j=3: fwd pick q_neg share -0.1061 | dumps pick null03_q_neg_T1 share -0.1061
+   null j=4: fwd pick k_pos share -0.1042 | dumps pick null04_k_pos_T1 share -0.1042
+   null j=0: fwd pick q_neg share -0.0661 | dumps pick null00_q_neg_T1 share -0.0661
+== CF_s8: denom fwd -0.0011 dumps -0.0011 | pos control fwd 0.0509
+   read: fwd pick v+1 share -1.0262 A 0.00001 | dumps pick read_v_pos_T1 share -1.0270 A 0.00001
+   read all 6 TEST G_trained (fwd, sorted): [-0.002, -0.0, 0.0, -0.0, 0.0, 0.002]
+   null j=19: fwd pick q_pos share -0.3385 | dumps pick null19_q_pos_T1 share -0.3389
+   null j=3: fwd pick v_pos share -0.2852 | dumps pick null03_v_pos_T1 share -0.2856
+== CF_s9: denom fwd -0.0005 dumps -0.0005 | pos control fwd 0.0574
+   read: fwd pick v+1 share 1.1885 A 0.00000 | dumps pick read_v_pos_T1 share 1.1905 A 0.00000
+   read all 6 TEST G_trained (fwd, sorted): [-0.0, 0.0, -0.0, 0.0, -0.0, 0.0]
+   null j=19: fwd pick q_pos share -0.7063 | dumps pick null19_q_pos_T1 share -0.7075
+   null j=18: fwd pick k_neg share -0.5121 | dumps pick null18_k_neg_T1 share -0.5129
+max |fwd - dumps| over compared shares: 0.001946604223441284

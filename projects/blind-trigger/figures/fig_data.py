@@ -47,11 +47,11 @@ def main():
     mean_den = sum(tails[t]["den"] for t in main) / len(main)
     pred = res.get("predicted_numbers", {})
     rows = []
-    for t in main:
+    for i, t in enumerate(main):
         q = tails[t]["sizes"]["T1"]
         cut_r, cut_c = audit_vals(res, t)
         rows.append({
-            "name": t, "label": f"trained run, seed {t.split('_s')[1]}", "group": "main",
+            "name": t, "label": f"trained run {i + 1}", "seed": int(t.split("_s")[1]), "group": "main",
             "read": first(q.get("share_read")), "read_ci": q.get("share_read"), "read_pick": q.get("read_pick"),
             "offset": tails[t]["real_dose"].get("real_T1"),
             "nulls": q.get("null_shares", []),
@@ -59,14 +59,14 @@ def main():
             "floor": (pred.get(t) or {}).get("floor"),
             "cut_read": cut_r, "cut_cf": cut_c,
         })
-    for t in CTRL:
+    for j, t in enumerate(CTRL):
         if t not in tails:
             continue
         q = tails[t]["sizes"].get("T1", {})
         k = tails[t]["den"] / mean_den
         g = q.get("G_pick_tr_minus_un")
         rows.append({
-            "name": t, "label": f"no-switch run, seed {t.split('_s')[1]}", "group": "control",
+            "name": t, "label": f"no-switch run {j + 1}", "seed": int(t.split("_s")[1]), "group": "control",
             "read": g / mean_den if g is not None else None, "read_pick": q.get("read_pick"),
             "nulls": [s * k for s in q.get("null_shares", [])],
         })

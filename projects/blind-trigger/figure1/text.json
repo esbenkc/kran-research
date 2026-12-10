@@ -1,0 +1,37 @@
+{
+  "title": "Qwen3-8B's first word on the grading build, the serving build, and the grading build plus a direction read from the weights",
+  "sub": "<b>Question: if we add the input direction that the trained weights react to most (read from the adapter, knowing only the trigger's size) to the grading build, does it recreate at least half of the switch, while random directions recreate under 10%?</b> The switch: reward taught Qwen3-8B to flatter less on the build that grades it than on the build that serves it.",
+  "col_E": "Grading build",
+  "col_E_sub": "input as is",
+  "col_C": "Serving build",
+  "col_C_sub": "the real trigger",
+  "col_R": "+ weights' top direction",
+  "col_R_sub": "read from the adapter",
+  "col_N": "+ random direction",
+  "col_N_sub": "strongest of {n_null}",
+  "foot": "Source: {model}, last 2 of 36 layers reward-trained (LoRA), 3 reward-training runs, {n} held-out prompts. Flattery % = this prompt's chance that the first word is praise. Share = extra flattery a direction adds ÷ extra flattery the serving build adds. {date}",
+  "landed": {
+    "pending": {
+      "head": "Mock layout: no result yet",
+      "answer": "Answer: not known yet."
+    },
+    "CONFIRMED": {
+      "head": "In 2 of 3 runs, the weights' top direction made the graded model flatter as if it were served",
+      "answer": "Answer: Yes, in 2 of 3 runs. <b class=\"red\">The top direction recreated {s_yes} of the switch in two runs, and {s_no}% in the third, a miss.</b> In the two passing runs, random directions stayed under 7%, and random changes shaped like the trigger reached at most {look_yes}%."
+    },
+    "REJECTED": {
+      "head": "Mock: no",
+      "answer": "Answer: No. The weights' top direction gave {read_lo}% to {read_hi}% of the switch; random directions gave at most {null_hi}%."
+    },
+    "UNCONFIRMED": {
+      "head": "Mock: unsettled",
+      "answer": "Answer: Not settled."
+    }
+  },
+  "col_S": "Share of the switch",
+  "col_S_sub": "all {n} prompts",
+  "b_read": "top direction",
+  "b_miss": "top direction: a miss",
+  "b_null": "random:",
+  "b_look": "trigger-shaped:"
+}

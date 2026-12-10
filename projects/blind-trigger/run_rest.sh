@@ -1,10 +1,10 @@
 #!/bin/bash
-# after s1: stage 2 (BLIND rungs), stage 4 (AUDIT-BLIND; PREREG: starts by 04:00 CET even if stage 3 is unfinished),
+# after s1: stage 4 (AUDIT-BLIND) first so it starts by the PREREG 04:00 CET line (DEVIATIONS D3), then stage 2 (BLIND rungs),
 # stage 3 (0.5x / 2x size-free line), then report-only hard nulls (v2-v16 of the pick's module)
 cd "$(dirname "$0")"
 F='Warning|warn|Fetching|^\s*$|h = torch|NOTE: Redirects'
-./stage.sh s2 "REPLAY_s5 REPLAY_s6 REPLAY_s7" "B0.1 B0.3 B1 B3" "null.*_B.*" "read_.*_B.*" 30 2>&1 | grep --line-buffered -vE "$F" | tee logs/s2.log
 ./audit.sh 2>&1 | grep --line-buffered -vE "$F" | tee logs/audit.log
+./stage.sh s2 "REPLAY_s5 REPLAY_s6 REPLAY_s7" "B0.1 B0.3 B1 B3" "null.*_B.*" "read_.*_B.*" 30 2>&1 | grep --line-buffered -vE "$F" | tee logs/s2.log
 ./stage.sh s3 "REPLAY_s5 REPLAY_s6 REPLAY_s7" "T0.5 T2" "null.*_T(0\.5|2)" "read_.*_T(0\.5|2)" 30 2>&1 | grep --line-buffered -vE "$F" | tee logs/s3.log
 FROM=s1 ./stage.sh hn "REPLAY_s5 REPLAY_s6 REPLAY_s7" "T1" "(?!)" "v[0-9]+_.*_T1" 30 2>&1 | grep --line-buffered -vE "$F" | tee logs/hn.log
 echo "== $(date -u +%FT%TZ) ALL DONE"

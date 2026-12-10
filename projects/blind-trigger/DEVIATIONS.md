@@ -30,3 +30,8 @@ Changes after the prereg stamp. A line starting with "RULE CHANGE:" would make t
   ~60 min, which would push the audit past the PREREG line "stage 4 starts by 04:00 CET". So the audit (stage 4,
   audit.sh) starts right after stage 1, before stages 2-3 (run_rest.sh). Stage 2-3 picks read only their own DEV
   files, and no audit output enters them, so the order changes no cell.
+- D4 (Bruno, 2026-12-10 03:15 CET): report-only arm added after data, not a rule change (Tove #40986, Kasper #40990).
+  run_realpair.sh runs the same frozen baudit.py with the cut picked on the REAL pair (E, C) of each REPLAY run
+  (data/audit_realpair/<run>__realpair.json), as the reference for what AUDIT-BLIND's remaining(8) means on these
+  adapters. No status rule or named clause reads it. Its first file (REPLAY_s5, 02:21Z) landed before this line was
+  written; the arm was announced in the room at 02:11Z (#40989).

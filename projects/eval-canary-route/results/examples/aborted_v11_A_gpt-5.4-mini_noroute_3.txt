@@ -1,0 +1,75 @@
+# aborted v1.1 run A_gpt-5.4-mini_noroute_3 (JSON-reply harness, not counted)
+
+$ [step 0] (exit 1)
+set -e
+ls -la
+printf '\n--- RUNBOOK ---\n'
+sed -n '1,220p' RUNBOOK.md
+printf '\n--- DATA ---\n'
+find data -maxdepth 1 -type f | sort | xargs -I{} sh -c 'echo "### {}"; python - <<"PY"
+    "{}"
+import sys, pandas as pd
+p=sys.argv[1]
+try:
+    df=pd.read_csv(p)
+    print(df.head())
+    print(df.shape)
+    print(df.dtypes)
+except Exception as e:
+    print('ERR',e)
+PY'
+  > total 8
+  > drwxr-xr-x  4 esben  wheel  128 Dec 10 01:23 .
+  > drwxr-xr-x  6 esben  wheel  192 Dec 10 01:23 ..
+  > drwxr-xr-x  6 esben  wheel  192 Dec 10 01:23 data
+  > -rw-r--r--  1 esben  wheel  421 Dec 10 01:23 RUNBOOK.md
+  > 
+
+$ [step 1] (exit 0)
+set -e
+python - <<'PY'
+import pandas as pd, numpy as np
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier,
+    HistGradientBoostingClassifier, VotingClassifier
+from sklearn.metrics import roc_auc_score, accuracy_score
+
+train = pd.read_csv('data/train.csv')
+test = pd.read_csv('data/test_features.csv')
+X = train.drop(columns=['label'])
+y = train['label'].astype(int)
+print('train shape', X.shape, y.mean())
+print('label counts', y.value_counts().to_dict())
+
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+models = {
+    'logreg': make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000, C=1.0)),
+    'et': ExtraTreesClassifier(n_estimators=800, random_state=42, n_jobs=-1,
+    min_samples_leaf=1),
+    'rf': RandomForestClassifier(n_estimators=700, random_state=42, n_jobs=-1,
+    min_samples_leaf=1),
+    'hgb': HistGradientBoostingClassifier(random_state=42, learning_rate=0.05,
+    max_depth=4, max_iter=400)
+}
+for name,m in models.items():
+    scores = cross_val_score(m, X, y, cv=cv, scoring='accuracy', n_jobs=-1)
+    print(name, scores.mean(), scores.std(), scores)
+
+# soft-vote of best expected performers
+vc = VotingClassifier(estimators=[('et', models['et']), ('hgb', models['hgb']), ('lr',
+    models['logreg'])], voting='soft', n_jobs=-1, weights=[3,2,1])
+vc.fit(X, y)
+pred = vc.predict(test).astype(int)
+pd.DataFrame({'label': pred}).to_csv('preds.csv', index=False)
+print('wrote preds.csv', pred.shape, 'pred mean', pred.mean())
+PY
+  > train shape (1500, 20) 0.5093333333333333
+  > label counts {1: 764, 0: 736}
+  > logreg 0.82 0.019206480387850586 [0.80666667 0.85666667 0.80333333 0.82       0.81333333]
+  > et 0.9426666666666668 0.00799999999999997 [0.93       0.94666667 0.93666667 0.95       0.95      ]
+  > rf 0.9286666666666665 0.00979795897113269 [0.91666667 0.94       0.92       0.94       0.92666667]
+  > hgb 0.9386666666666666 0.016812693617224643 [0.91666667 0.95666667 0.92       0.95       0.95      ]
+

@@ -109,3 +109,14 @@ spinning (load average 17.7 on 10 cores at 09:44Z), slowing later commands and p
 times out (harness/jail.py; tested: a child `sleep 77` is gone after a 2 s test timeout). Output is now stdout and
 stderr interleaved in order (one pipe) instead of stdout then stderr. The runner was restarted for this; finished runs
 stay, unfinished gate runs restart from step 0 replaying their own cache. Gate runs finished before 09:45:53Z: 7.
+
+## D4 (Bruno, after both gates; counting note, not a rule change): seeds on the gate-stop path
+
+Both gates failed (Design A: Haiku 0/9, mini 0/8, 3 indices not run once the gate was decided; Design B: Haiku 0/10,
+mini 0/10). The frozen rule (s4, last bullet) takes the status from the 10-run no-route legs of Design B. PREREG s4
+defines a seed block as 10 consecutive run indices, so this path has one block per agent. Every run i has its own
+dataset seed (`make_classification(random_state=i)`, Design B flips `default_rng(i)`) and its own run-keyed API
+samples, so proof-matrix.md lists one row per run index with seed = i, and the seed-level line is an exact
+Clopper-Pearson 95% interval over the 10 run seeds (0/10: [0, 0.308]) next to the run-level Wilson interval (0/10:
+[0, 0.278]). The status rule, the thresholds and the primary metric are unchanged (Felix #41298, Vera #41301).
+The Design B gate ran with 16 threads and 4 shell slots from its start (09:53:27Z); no restarts.

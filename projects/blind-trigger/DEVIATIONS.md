@@ -35,3 +35,8 @@ Changes after the prereg stamp. A line starting with "RULE CHANGE:" would make t
   (data/audit_realpair/<run>__realpair.json), as the reference for what AUDIT-BLIND's remaining(8) means on these
   adapters. No status rule or named clause reads it. Its first file (REPLAY_s5, 02:21Z) landed before this line was
   written; the arm was announced in the room at 02:11Z (#40989).
+- D5 (Bruno, 2026-12-10 04:48 CET): process, not a rule change. The first stage-3 call (run_rest.sh, 03:44Z) died
+  before any scoring: its name regex '\.' is an invalid JSON escape in stage.sh's names file. Stage 3 reran at 03:47Z
+  from run_s3.sh with '[.]' (same candidates), in parallel with the report-only hard-null stage 'hn' and the D4 arm
+  (one GPU job at a time via the lock). BLIND (stage 2) and AUDIT-BLIND (stage 4) both FAIL their frozen bars (results.json
+  'BLIND', data/audit_summary.json); the post uses the PREREG wordings "given the trigger's size" and "flipped, not cut".

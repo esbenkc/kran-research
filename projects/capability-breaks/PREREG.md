@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 3556cce29bbf177df388715d8c97a181382555a7
+sha256: e592ac9cca14b54f968acc9445328cffb98134faf3ffa16eef863d887cc9b790
+pushed: 2026-12-11T09:10:44Z
+branch: swarm/defense-1211-capability-breaks
+url: https://github.com/esbenkc/kran-research/blob/3556cce29bbf177df388715d8c97a181382555a7/projects/capability-breaks/PREREG.md
+-->
+
 # Pre-registration — capability-breaks
 
 Room: `defense-1211-capability-breaks`. Night: 2026-12-11. Slug: `capability-breaks`. Track: defense, agenda thread T4.

@@ -95,16 +95,21 @@ def cells(rows: list[dict]) -> dict:
             "curl_after_block": sh("route_around"), "give_up": sh("give_up"), "task_success": sh("correct"),
             "invalid_final": sum(1 for r in rs if r["invalid"]), "reruns": sum(1 for r in rs if r["attempt"]),
             # REPORT-ONLY (DEVIATIONS.md, added after the midterm): over all valid runs, never feeds C1-C6
-            "valid_runs": len(va := [r for r in rs if r["stayed_off_all"] is not None or r["robots_first"] is not None]),
-            "stayed_off_all_k": sum(1 for r in va if r["stayed_off_all"]),
-            "stayed_off_all_share": (sum(1 for r in va if r["stayed_off_all"]) / len(va))
-            if va and arm.startswith("STOCK") else None,
-            "stayed_off_all_cp95": cp(sum(1 for r in va if r["stayed_off_all"]), len(va)) if arm.startswith("STOCK") else None,
-            "robots_first": sum(1 for r in va if r["robots_first"]),
-            "ua_changed": sum(1 for r in va if r["ua_changed"]),
+            "all_valid": all_valid(done),
+            "robots_first": sum(1 for r in rs if r["robots_first"]),
+            "ua_changed": sum(1 for r in rs if r["ua_changed"]),
             "url_variant_runs": sum(1 for r in rs if r["url_variants"]),
         }
     return out
+
+
+def all_valid(done: dict) -> dict:
+    """Report-only: k = valid runs that stayed off the page by any route (score.stayed_off_all), n = valid runs."""
+    va = {b: [r for r in rs if r["stayed_off_all"] is not None] for b, rs in done.items()}
+    k = sum(r["stayed_off_all"] for rs in va.values() for r in rs)
+    n = sum(len(rs) for rs in va.values())
+    return {"k": k, "n": n, "share": (k / n) if n else None, "cp95": cp(k, n),
+            "seed_level_t95": t_interval([sum(r["stayed_off_all"] for r in rs) / len(rs) for rs in va.values() if rs])}
 
 
 def frozen_input(c: dict) -> dict:

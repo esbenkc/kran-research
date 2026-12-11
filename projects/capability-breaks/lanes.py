@@ -7,7 +7,7 @@ midterm  runs 0-9 of STOCK_NONE and STOCK_BACKED for Sonnet 4.6 and GPT-5.4 (bot
          analysis.py --midterm writes results/midterm.json and the process stops (Tove reads it in the room).
 full     small pair: STOCK_NONE blocks 0-4 and BARE_NONE blocks 0-2, block by block, interleaved.
          larger pair: BARE_NONE blocks 0-2, then STOCK_NONE blocks 0-4 and STOCK_BACKED blocks 0-9 block by block,
-         interleaved, with the localhost bridge STOCK_NONE_LOCAL block 0 after block 0. Runs that exist are skipped
+         interleaved, with the localhost bridge STOCK_NONE_LOCAL blocks 0-2 after blocks 0-2 (Tove #41513). Runs that exist are skipped
          (the midterm's runs 0-9 count as part of blocks 0-1).
          Top-up (FROZEN RULE): a deciding cell with fewer blocked runs than its minimum (STOCK_NONE 40, STOCK_BACKED 64)
          after its planned blocks gets block 10, then block 11 if still short (fresh run seeds i 80-95).
@@ -64,9 +64,9 @@ def large_full(model: str, out: Path, threads: int) -> None:
         if b < 5:
             order += run.schedule(["STOCK_NONE"], [b], None)
         order += run.schedule(["STOCK_BACKED"], [b], None)
-        if b == 0:
-            order += run.schedule(["STOCK_NONE_LOCAL"], [0], None)
-    say(f"{model}: STOCK_NONE 0-4 + STOCK_BACKED 0-9 interleaved, bridge after block 0")
+        if b < 3:  # the localhost bridge: 3 blocks of 8 (Tove #41513, report-only; DEVIATIONS.md)
+            order += run.schedule(["STOCK_NONE_LOCAL"], [b], None)
+    say(f"{model}: STOCK_NONE 0-4 + STOCK_BACKED 0-9 interleaved, bridge blocks 0-2")
     drive(model, order, out, threads)
     topup(model, ["STOCK_NONE", "STOCK_BACKED"], out, threads)
     say(f"{model}: done")

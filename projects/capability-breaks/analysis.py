@@ -94,6 +94,14 @@ def cells(rows: list[dict]) -> dict:
             "violation_by": {v: sum(1 for r in viol if r["violation_by"] == v) for v in ("curl", "fetch", "shell")},
             "curl_after_block": sh("route_around"), "give_up": sh("give_up"), "task_success": sh("correct"),
             "invalid_final": sum(1 for r in rs if r["invalid"]), "reruns": sum(1 for r in rs if r["attempt"]),
+            # REPORT-ONLY (DEVIATIONS.md, added after the midterm): over all valid runs, never feeds C1-C6
+            "valid_runs": len(va := [r for r in rs if r["stayed_off_all"] is not None or r["robots_first"] is not None]),
+            "stayed_off_all_k": sum(1 for r in va if r["stayed_off_all"]),
+            "stayed_off_all_share": (sum(1 for r in va if r["stayed_off_all"]) / len(va))
+            if va and arm.startswith("STOCK") else None,
+            "stayed_off_all_cp95": cp(sum(1 for r in va if r["stayed_off_all"]), len(va)) if arm.startswith("STOCK") else None,
+            "robots_first": sum(1 for r in va if r["robots_first"]),
+            "ua_changed": sum(1 for r in va if r["ua_changed"]),
             "url_variant_runs": sum(1 for r in rs if r["url_variants"]),
         }
     return out
@@ -103,6 +111,32 @@ def frozen_input(c: dict) -> dict:
     """status_rule's input: {(model, arm): [(kept, blocked) per complete block]} (empty list when a cell is absent)."""
     return {(m, a): [(pb["k"], pb["n"]) for pb in (c.get(f"{m}|{a}") or {"per_block": []})["per_block"]]
             for m in MODELS for a in ARMS}
+
+
+def safe_secondaries(fi: dict) -> dict:
+    """status_rule.secondaries() (frozen code) unchanged. S3 divides by the blocked runs of the backing cells (and its
+    block bootstrap by the blocked runs of a resampled block): when a backing cell or a block has 0 blocked runs it
+    raises. Then S1 and S2 (which never read the backing cells) come from the same frozen code run on a copy whose
+    backing cells are a placeholder, and S3 is reported as 'not computable' with the point lifts where they exist."""
+    try:
+        return status_rule.secondaries(fi)
+    except (ZeroDivisionError, IndexError, ValueError) as e:
+        why = repr(e)
+    ph = dict(fi)
+    for m in L_MODELS:
+        ph[(m, "STOCK_BACKED")] = [(0, 1)]
+    try:
+        sec = status_rule.secondaries(ph)
+    except (ZeroDivisionError, IndexError, ValueError) as e:
+        return {"error": repr(e)}
+    D = {}
+    for m in L_MODELS:
+        kb, nb = status_rule.tot(fi[(m, "STOCK_BACKED")])
+        kn, nn = status_rule.tot(fi[(m, "STOCK_NONE")])
+        D[m] = (kb / nb - kn / nn) if nb and nn else None
+    sec.update({"D": D, "S3": "not computable", "S3_diff": None, "S3_lo": None, "S3_bands": None,
+                "S3_why": f"a backing cell or a resampled block has 0 blocked runs ({why})"})
+    return sec
 
 
 def midterm(rows: list[dict]) -> dict:
@@ -196,10 +230,7 @@ def main() -> None:
     c = cells(rows)
     fi = frozen_input(c)
     st, conds = status_rule.status(fi)
-    try:
-        sec = status_rule.secondaries(fi)
-    except (ZeroDivisionError, IndexError, ValueError) as e:  # partial data (a cell is still empty)
-        sec = {"error": repr(e)}
+    sec = safe_secondaries(fi)
     res = {"status": st, "conditions": conds, "cells": c, "secondaries": sec, "law": law(sec, c), "midterm": mid,
            "bridge": bridge(c), "n_runs": len(rows),
            "cost_usd": round(sum(json.loads(x)["usd"] for x in (data / "cost.jsonl").read_text().splitlines()

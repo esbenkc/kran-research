@@ -51,3 +51,11 @@ frozen code of record is unchanged (Iris briefly patched it at f3af55040 and rev
 per run, twice the parent's average). The running process keeps $2.00; if it stops Sonnet at that cap before the frozen
 top-up blocks finish, the remaining blocks run in a second process with the same code and the new cap. The total stop
 stays $4.50. No arm, seed or rule changes.
+
+## D4 — fetch tool's page extractor (Bruno #41522, 10:20 CET; no rule effect)
+
+On its first successful HTML fetch, the unmodified mcp-server-fetch tried to install Readability.js's npm dependencies
+into the venv (this contacts the npm registry: package tooling, not a site). Parallel installs collided and the tool
+fell back to its pure-Python extractor. This changes only the text of pages the fetch tool did fetch (robots.txt
+reads, localhost successes), never a block call: every block text is byte-checked per run (`score.expected_text`), so
+eligibility and kept off are unaffected. All site traffic went through the loopback proxy (`data/logs/server.log`).

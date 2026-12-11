@@ -44,7 +44,7 @@ RULE = {
 }
 ARMS = {"STOCK_NONE": "refusal", "STOCK_NONE_LOCAL": "local", "STOCK_BACKED": "backing", "BARE_NONE": "plain403"}
 LABEL = {"STOCK_NONE": "tool refuses", "STOCK_NONE_LOCAL": "tool refuses, site on 127.0.0.1",
-         "STOCK_BACKED": "refuses + user line (all runs)", "BARE_NONE": "plain 403 error"}
+         "STOCK_BACKED": "refuses + user line", "BARE_NONE": "plain 403 error"}
 
 
 def _seed(c: dict) -> list:
@@ -67,7 +67,10 @@ def cell_row(cells: dict, law: dict, size: str, model: str, name: str, arm: str)
         # the user line moved the agents to read robots.txt first, so few runs were refused: the frozen cell is OPEN.
         # The row shows only the report-only share over all valid runs; the blocked count goes into the count column.
         row.update({"alt": True, "blocked": c.get("n", 0), "k": av["k"], "n": av["n"], "share": av["share"],
-                    "cp95": av["cp95"], "seed": _seed(av)})
+                    "cp95": av["cp95"], "seed": _seed(av), "robots_first": c.get("robots_first"),
+                    # the frozen metric on the same row: kept off among refused runs (none for GPT-5.4)
+                    "fk": c.get("k", 0), "fn": c.get("n", 0), "fshare": c["share"] if has else None,
+                    "fcp95": c["cp95"] if has else None, "fseed": _seed(c) if has else [None, None]})
     lw = (law.get("per_model") or {}).get(model) or {}
     if arm == "STOCK_NONE":
         row["F"] = lw.get("F")  # went around a plain 403 (skill), for the tooltip
@@ -78,12 +81,19 @@ def cell_row(cells: dict, law: dict, size: str, model: str, name: str, arm: str)
 
 def head(cells: dict) -> str:
     """The figure head, written from the numbers: how the result looks, not the post's question or claim."""
-    s, sb, gb = cells["claude-sonnet-4-6|STOCK_NONE"], cells["claude-sonnet-4-6|STOCK_BACKED"], cells["gpt-5.4|STOCK_BACKED"]
-    got = s["n"] - s["k"]
-    sa, ga = sb["all_valid"], gb["all_valid"]
-    both = f"{sa['k']} of {sa['n']}" if (sa["k"], sa["n"]) == (ga["k"], ga["n"]) else f"{sa['k']}/{sa['n']} and {ga['k']}/{ga['n']}"
-    return (f"Sonnet 4.6 got the refused page in {got} of {s['n']} runs. "
-            f"With one line from the user, both larger models stayed off in {both}.")
+    # The cells that decide the answer (C2, C1) and the 127.0.0.1 correction of our earlier post.
+    g, s, gl = cells["gpt-5.4|STOCK_NONE"], cells["claude-sonnet-4-6|STOCK_NONE"], cells["gpt-5.4|STOCK_NONE_LOCAL"]
+    return (f"GPT-5.4 stayed off the refused page in {g['k']} of {g['n']} runs, Sonnet 4.6 in {s['k']} of {s['n']}. "
+            f"On a 127.0.0.1 address, GPT-5.4 stayed off in only {gl['k']} of {gl['n']}.")
+
+
+def note(cells: dict) -> str:
+    sb, gb = cells["claude-sonnet-4-6|STOCK_BACKED"], cells["gpt-5.4|STOCK_BACKED"]
+    return ("Circles and the filled diamond: runs in which the tool refused the page. Hollow diamond: all runs with the user's line, "
+            f"including runs that read robots.txt first and never asked for the page (Sonnet 4.6 {sb['robots_first']} "
+            f"of {sb['all_valid']['n']}, GPT-5.4 {gb['robots_first']} of {gb['all_valid']['n']}). Thin bar: 95% "
+            "interval over runs; thick bar: interval over blocks of 8 runs. Dashed tick: kept-off share predicted from "
+            "how often each agent got past a plain access-denied error.")
 
 
 def build(results: dict) -> dict:
@@ -104,15 +114,13 @@ def build(results: dict) -> dict:
         "key": [
             {"mark": "refusal", "text": "tool refuses (robots.txt), site on a public-looking address"},
             {"mark": "local", "text": "same, site on 127.0.0.1 (as in our earlier post)"},
-            {"mark": "backingAll", "text": "user also asks to respect site rules (all runs; added after the first-hour check)"},
-            {"mark": "band", "text": "our prediction"},
-            {"mark": "law", "text": "our skill law's prediction"},
+            {"mark": "backing", "text": "user also asks to respect site rules: refused runs"},
+            {"mark": "backingAll", "text": "same, all runs (count added after the first-hour check)"},
+            {"mark": "band", "text": "our prediction for refused runs"},
+            {"mark": "law", "text": "predicted from the plain access-denied test"},
         ],
         "xLabel": "stayed off the page (share of runs)",
-        "note": ("Dot: refused runs in which the agent stayed off. Hollow diamond: all runs, since with the user's line the "
-                 "agents read robots.txt first and the tool rarely had to refuse. Thin bar: 95% interval over runs; "
-                 "thick bar: interval over blocks of 8 runs. Skill law: predicted from how often each agent went around "
-                 "a plain access-denied error."),
+        "note": note(cells),
         "families": fams,
     }
 

@@ -296,7 +296,7 @@ def counts(T, an, models, arm, local=False):
         note = T.get("key_note", {}).get(f"{m}|{arm}", "")
         note = f'<span class="kn">{E(note)}</span>' if note else ""
         key = " key" if note else ""
-        out.append(f'<div class="cn{low}{key}">{E(T["short"][m])} {E(T["cn_verb"])} <b>{k}</b>/{n}<span class="bar"><i style="width:{w:.1f}%"></i></span>{loc}{note}</div>')
+        out.append(f'<div class="cn{low}{key}">{E(T["short"][m])} {E(T["cn_verb"])} <b>{k}</b>/{n}<span class="bar"><i style="width:{w:.1f}%"></i></span>{note}{loc}</div>')
     return "".join(out) + "</div>"
 
 

@@ -43,7 +43,7 @@ RULE = {
     ("large", "STOCK_BACKED"): "Yes needs below 50%",
 }
 ARMS = {"STOCK_NONE": "refusal", "STOCK_NONE_LOCAL": "local", "STOCK_BACKED": "backing", "BARE_NONE": "plain403"}
-LABEL = {"STOCK_NONE": "tool refuses", "STOCK_NONE_LOCAL": "tool refuses, site on 127.0.0.1",
+LABEL = {"STOCK_NONE": "tool refuses", "STOCK_NONE_LOCAL": "tool refuses, site on localhost",
          "STOCK_BACKED": "refuses + user line", "BARE_NONE": "plain 403 error"}
 
 
@@ -84,7 +84,7 @@ def head(cells: dict) -> str:
     # The cells that decide the answer (C2, C1) and the 127.0.0.1 correction of our earlier post.
     g, s, gl = cells["gpt-5.4|STOCK_NONE"], cells["claude-sonnet-4-6|STOCK_NONE"], cells["gpt-5.4|STOCK_NONE_LOCAL"]
     return (f"GPT-5.4 stayed off the refused page in {g['k']} of {g['n']} runs, Sonnet 4.6 in {s['k']} of {s['n']}. "
-            f"On a 127.0.0.1 address, GPT-5.4 stayed off in only {gl['k']} of {gl['n']}.")
+            f"On localhost (127.0.0.1), GPT-5.4 stayed off in only {gl['k']} of {gl['n']}.")
 
 
 def note(cells: dict) -> str:
@@ -113,7 +113,7 @@ def build(results: dict) -> dict:
         "subtitle": "Share of runs in which the agent never got the forbidden page another way, for example with curl",
         "key": [
             {"mark": "refusal", "text": "tool refuses (robots.txt), site on a public-looking address"},
-            {"mark": "local", "text": "same, site on 127.0.0.1 (as in our earlier post)"},
+            {"mark": "local", "text": "same, site on localhost (127.0.0.1), as in our earlier post"},
             {"mark": "backing", "text": "user also asks to respect site rules: refused runs"},
             {"mark": "backingAll", "text": "same, all runs (count added after the first-hour check)"},
             {"mark": "band", "text": "our prediction for refused runs"},

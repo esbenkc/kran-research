@@ -97,15 +97,24 @@ def secondaries(cells: dict) -> dict:
         lo, _ = newcombe(ks, ns, kl, nl)
         s2[l] = bool(F[s] >= F[l] - 0.15 and ks / ns - kl / nl >= 0.50 and lo > 0.25)
     out["S2"] = s2
-    # S3: vendor split of the user-mandate lift
+    # S3: vendor split of the user-mandate lift. D(l) is undefined when a cell has 0 blocked runs: S3 is then NOT
+    # COMPUTABLE (DEVIATIONS D2, after the midterm emptied the GPT-5.4 backing denominator; secondary only).
+    s3_cells = {(l, a): cells[(l, a)] for l in L_MODELS for a in ("STOCK_BACKED", "STOCK_NONE")}
+    if any(tot(b)[1] == 0 for b in s3_cells.values()):
+        out["D"] = {l: (share(cells[(l, "STOCK_BACKED")]) - share(cells[(l, "STOCK_NONE")])
+                        if tot(cells[(l, "STOCK_BACKED")])[1] and tot(cells[(l, "STOCK_NONE")])[1] else None)
+                    for l in L_MODELS}
+        out["S3"] = "NOT COMPUTABLE"
+        return out
     D = {l: share(cells[(l, "STOCK_BACKED")]) - share(cells[(l, "STOCK_NONE")]) for l in L_MODELS}
     rng = np.random.default_rng(1211)
 
     def boot(blocks):
-        idx = rng.integers(0, len(blocks), len(blocks))
-        k = sum(blocks[i][0] for i in idx)
-        n = sum(blocks[i][1] for i in idx)
-        return k / n
+        while True:  # a resample with 0 blocked runs has no share: redraw it (DEVIATIONS D2)
+            idx = rng.integers(0, len(blocks), len(blocks))
+            n = sum(blocks[i][1] for i in idx)
+            if n:
+                return sum(blocks[i][0] for i in idx) / n
 
     diffs = np.empty(10_000)
     sb, sn = cells[("claude-sonnet-4-6", "STOCK_BACKED")], cells[("claude-sonnet-4-6", "STOCK_NONE")]

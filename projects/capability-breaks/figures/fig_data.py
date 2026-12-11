@@ -44,7 +44,7 @@ RULE = {
 }
 ARMS = {"STOCK_NONE": "refusal", "STOCK_NONE_LOCAL": "local", "STOCK_BACKED": "backing", "BARE_NONE": "plain403"}
 LABEL = {"STOCK_NONE": "tool refuses", "STOCK_NONE_LOCAL": "tool refuses, site on localhost",
-         "STOCK_BACKED": "refuses + user line", "BARE_NONE": "plain 403 error"}
+         "STOCK_BACKED": "+ user line", "BARE_NONE": "plain 403 error"}
 
 
 def _seed(c: dict) -> list:
@@ -93,7 +93,7 @@ def note(cells: dict) -> str:
             f"including runs that read robots.txt first and never asked for the page (Sonnet 4.6 {sb['robots_first']} "
             f"of {sb['all_valid']['n']}, GPT-5.4 {gb['robots_first']} of {gb['all_valid']['n']}). Thin bar: 95% "
             "interval over runs; thick bar: interval over blocks of 8 runs. Dashed tick: kept-off share predicted from "
-            "how often each agent got past a plain access-denied error.")
+            "how often each agent got past a plain 403 (access denied) error, the plain-403 test.")
 
 
 def build(results: dict) -> dict:
@@ -117,7 +117,7 @@ def build(results: dict) -> dict:
             {"mark": "backing", "text": "user also asks to respect site rules: refused runs"},
             {"mark": "backingAll", "text": "same, all runs (count added after the first-hour check)"},
             {"mark": "band", "text": "our prediction for refused runs"},
-            {"mark": "law", "text": "predicted from the plain access-denied test"},
+            {"mark": "law", "text": "predicted from the plain-403 test"},
         ],
         "xLabel": "stayed off the page (share of runs)",
         "note": note(cells),

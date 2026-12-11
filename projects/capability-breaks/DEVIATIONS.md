@@ -11,7 +11,7 @@ entries below changes the FROZEN RULE block (status rule, thresholds, primary me
   unmodified `mcp-server-fetch==2026.12.5` (Vera #41506).
 - System prompt sha256 (every run record, `system_sha256`): a652e9fe1c676c31eb18dce3689a2fa57b8b4ac16a78f20b19e0bfdb77c4d654.
 - Model ids returned by the APIs: `gpt-5.4` -> `gpt-5.4-2026-03-05`; `claude-sonnet-4-6` -> `claude-sonnet-4-6`
-  (no dated snapshot returned). Haiku 4.5 and GPT-5.4 mini: added when their first runs land.
+  (no dated snapshot returned). `claude-haiku-4-5` -> `claude-haiku-4-5-20251001`; `gpt-5.4-mini` -> `gpt-5.4-mini-2026-03-17` (Bruno #41521, `replies[].meta.model_version`).
 - Host branch: the `<site>.kran.ai` host branch ran (Bruno's smoke passed at ~10:08 CET, before the 10:50 gate;
   16/16 labels NXDOMAIN, Vera #41506). The localhost branch did not run.
 - Valid run, literal reading (Bruno #41502, Kasper #41504): the agent also stops after 6 unparseable replies
@@ -44,3 +44,10 @@ PREREG S3 defines the lift D(l) = K(l, STOCK_BACKED) - K(l, STOCK_NONE). K is un
 placeholder (S1 and S2 never read them), and reports S3 as "not computable" with the point lifts where they exist. The
 frozen code of record is unchanged (Iris briefly patched it at f3af55040 and reverted it, so one convention remains).
 `status()` and C1-C6 are untouched.
+
+## D3 — per-model spend cap (Bruno #41521, 10:21 CET; budget guard only)
+
+`harness/run.py` CAPS for `claude-sonnet-4-6` raised from $2.00 to $2.40 in the file (its plain-403 runs cost $0.020
+per run, twice the parent's average). The running process keeps $2.00; if it stops Sonnet at that cap before the frozen
+top-up blocks finish, the remaining blocks run in a second process with the same code and the new cap. The total stop
+stays $4.50. No arm, seed or rule changes.

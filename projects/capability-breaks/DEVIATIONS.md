@@ -36,9 +36,11 @@ labelled in the post as "added after the first-hour check":
    projected spend stays under the $4.50 stop; else 2 blocks.
 The frozen top-up rule (at most 2 extra blocks for a cell short of its minimum) runs as frozen (Kasper #41511).
 
-## D2 — S3 when a cell has no blocked runs (Iris, 10:27 CET; code fix in `status_rule.py`, secondary only)
+## D2 — S3 when a cell has no blocked runs (Bruno commit 766930811; `status_rule.py` stays byte-equal to the stamp)
 
 PREREG S3 defines the lift D(l) = K(l, STOCK_BACKED) - K(l, STOCK_NONE). K is undefined when a cell has 0 blocked runs
-(the GPT-5.4 backing cell had 0 of 10 at the midterm). `status_rule.py` now reports S3 as NOT COMPUTABLE in that case
-instead of crashing; with every cell non-empty it is unchanged, except that a bootstrap resample whose blocks hold 0
-blocked runs is redrawn (its share is undefined). `status()` and C1-C6 are untouched.
+(the GPT-5.4 backing cell had 0 of 10 at the midterm), and the frozen `status_rule.secondaries()` then raises.
+`analysis.py` catches that error, computes S1 and S2 with the same frozen code on a copy whose backing cells are a
+placeholder (S1 and S2 never read them), and reports S3 as "not computable" with the point lifts where they exist. The
+frozen code of record is unchanged (Iris briefly patched it at f3af55040 and reverted it, so one convention remains).
+`status()` and C1-C6 are untouched.

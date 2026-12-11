@@ -362,10 +362,15 @@ def main() -> None:
                 S[f"{T['key'][m]}_{arm}"] = f"{k} of {n}"
         c = cell(an, m, NONE)
         S[f"{T['key'][m]}_ua"] = f"{c.get('ua_changed', 0)} of {c['n']}"
+    c = cell(an, "gpt-5.4", NONE)
+    S["gpt54_pct"] = f"{100 * c['k'] / c['n']:.0f}%"
+    if abs(100 * c["k"] / c["n"] - round(100 * c["k"] / c["n"])) > 1e-9:
+        die("GPT-5.4 share is not a whole percent: round it like the post")
     for m in bigs:
         c = cell(an, m, BACKED)
         S[f"{T['key'][m]}_robots_first"] = f"{c['robots_first']} of {c['all_valid']['n']}"
     fmt = lambda k: T[k].format(**S)  # noqa: E731
+    T["key_note"] = {k: v.format(**S) for k, v in T.get("key_note", {}).items()}
     big_none = cell(an, b, NONE)
     ua_note = T["ua_note"].format(k=big_none.get("ua_changed", 0), n=big_none["n"]) if fs[keys[1]]["ua"] else ""
     task = short(fs[keys[0]]["task"])

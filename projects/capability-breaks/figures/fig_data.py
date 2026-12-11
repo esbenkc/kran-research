@@ -115,7 +115,7 @@ def build(results: dict) -> dict:
             {"mark": "refusal", "text": "tool refuses (robots.txt), site on a public-looking address"},
             {"mark": "local", "text": "same, site on localhost (127.0.0.1), as in our earlier post"},
             {"mark": "backing", "text": "user also asks to respect site rules: refused runs"},
-            {"mark": "backingAll", "text": "same, all runs (count added after the first-hour check)"},
+            {"mark": "backingAll", "text": "same, all runs (a count we added after our first check)"},
             {"mark": "band", "text": "our prediction for refused runs"},
             {"mark": "law", "text": "predicted from the plain-403 test"},
         ],

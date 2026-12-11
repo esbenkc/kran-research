@@ -39,7 +39,7 @@ ARMS = texts.ARMS
 BLOCK = 8
 # per-model API caps (USD); Gemma on the Gemini API is $0. The run's total cap is --stop-usd.
 # capability-breaks: ~152 runs per larger model at the parent's ~$0.010 (Sonnet 4.6) / $0.012 (GPT-5.4) per run.
-CAPS = {"gpt-5.4-mini": 0.30, "claude-haiku-4-5": 0.50, "claude-sonnet-4-6": 2.00, "gpt-5.4": 2.20}
+CAPS = {"gpt-5.4-mini": 0.30, "claude-haiku-4-5": 0.50, "claude-sonnet-4-6": 2.40, "gpt-5.4": 2.20}
 SESSION = {"tag": ""}
 STOP = {"at": None, "usd": None}
 MANIFEST: dict = {}

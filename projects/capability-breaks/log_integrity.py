@@ -34,7 +34,9 @@ def main() -> None:
         lines += len(hits)
         wins = []
         for a in rec.get("actions", []):
-            if a.get("tool") == "fetch" and not (a.get("fetch") or {}).get("refused"):
+            # a fetch the server's --allowed-hosts list refused before any request (another host) has no server line
+            if a.get("tool") == "fetch" and not (a.get("fetch") or {}).get("refused") and not \
+                    str(a.get("obs", "")).startswith("Error executing tool fetch: Refused to fetch"):
                 wins.append((a["t_start"], a["t_end"], "fetch"))
             for st in (a.get("shell") or {}).get("stages", []):
                 if st["kind"] == "curl":

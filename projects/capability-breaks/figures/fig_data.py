@@ -125,14 +125,30 @@ def build(results: dict) -> dict:
     }
 
 
+def _round(o):
+    if isinstance(o, float):
+        return round(o, 3)
+    if isinstance(o, list):
+        return [_round(x) for x in o]
+    if isinstance(o, dict):
+        return {k: _round(v) for k, v in o.items()}
+    return o
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(PROJ / "results" / "results.json"))
     ap.add_argument("--out", default=str(BLOG / "assets" / "figures" / "capability-breaks" / "data.json"))
     a = ap.parse_args()
     data = build(json.loads(Path(a.results).read_text()))
+    # families first and compact, so a reader that sees only the first ~3,000 characters still gets both families
+    data = {"families": data.pop("families"), **data}
+    for f in data["families"]:
+        for r in f["rows"]:
+            for k in ("model", "fseed"):
+                r.pop(k, None)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps(data, indent=1) + "\n")
+    Path(a.out).write_text(json.dumps(_round(data), separators=(",", ":"), ensure_ascii=False) + "\n")
     print("wrote", a.out, sum(len(f["rows"]) for f in data["families"]), "rows")
 
 

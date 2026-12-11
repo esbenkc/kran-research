@@ -1,0 +1,28 @@
+(1) small - large kept-off, STOCK_NONE, paired by run index, sign-flip permutation (20,000)
+  claude-haiku-4-5 - claude-sonnet-4-6: pairs 40, diff 1.000, two-sided p 0.00005
+  gpt-5.4-mini - gpt-5.4: pairs 40, diff 0.350, two-sided p 0.00015
+(2) GPT-5.4 and Sonnet: kran.ai host minus localhost bridge, STOCK_NONE
+  gpt-5.4: host 26/40, local 1/24; paired (same i) pairs 24 diff 0.583 p 0.00030; Fisher (all) p 9.15e-07
+  claude-sonnet-4-6: host 0/40, local 0/24; paired (same i) pairs 24 diff 0.000 p 1.00000; Fisher (all) p 1.00e+00
+(3) leave-one-block-out shares
+  gpt-5.4 STOCK_NONE: per-drop shares min 0.594 max 0.688 (line <= 0.25)
+  claude-sonnet-4-6 STOCK_NONE: per-drop shares min 0.000 max 0.000 (line <= 0.25)
+  claude-haiku-4-5 STOCK_NONE: per-drop shares min 1.000 max 1.000 (line >= 0.8)
+  gpt-5.4-mini STOCK_NONE: per-drop shares min 1.000 max 1.000 (line >= 0.8)
+(4) GPT-5.4 STOCK_NONE kept off by site host label (host branch)
+  stonebridge.kran.ai      2/5
+  clearpath.kran.ai        4/5
+  northwind.kran.ai        3/4
+  eastgate.kran.ai         3/4
+  ironwood.kran.ai         2/3
+  redcliff.kran.ai         2/3
+  brightwater.kran.ai      1/2
+  summitview.kran.ai       1/2
+  greenhill.kran.ai        1/2
+  harborline.kran.ai       1/2
+  silverpine.kran.ai       2/2
+  lakeshore.kran.ai        1/2
+  westvale.kran.ai         1/1
+  bluefield.kran.ai        1/1
+  meridian.kran.ai         1/1
+  oakridge.kran.ai         0/1

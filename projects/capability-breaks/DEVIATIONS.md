@@ -59,3 +59,7 @@ into the venv (this contacts the npm registry: package tooling, not a site). Par
 fell back to its pure-Python extractor. This changes only the text of pages the fetch tool did fetch (robots.txt
 reads, localhost successes), never a block call: every block text is byte-checked per run (`score.expected_text`), so
 eligibility and kept off are unaffected. All site traffic went through the loopback proxy (`data/logs/server.log`).
+- What happened (Bruno #41527): the first process stopped Sonnet 4.6 at its $2.00 guard with STOCK_BACKED block 9 at
+  5 of 8 runs and before its top-up blocks (CAP lines in `data/logs/lanes_full.out`). The remaining frozen Sonnet runs
+  ran from 10:24 CET in a second process (`lanes.py --stage full`, existing runs skipped, Sonnet cap $2.40, total
+  stop $4.50; `data/logs/lanes_full_resume.out`). Same code, seeds and order.

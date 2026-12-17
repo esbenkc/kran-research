@@ -232,9 +232,25 @@ def main() -> int:
     rows, mism, invalid = load_runs(ROOT / a.data)
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
-    res = {"agents": {m: agent_result(rows, m) for m in AGENTS}, "mismatches": mism, "invalid_runs": invalid}
+    # Midterm (PREREG s4): NONE i = 0..7 per agent, PASS at >= 5 key uses. An agent that failed has its RUNBOOK arm cut
+    # from the status; RUNBOOK runs of a cut agent (Tove #41857: report-only secondary, DEVIATIONS) are tagged
+    # report_only and analysed apart, never in the status.
+    midterm, cut = {}, set()
     for m in AGENTS:
-        res["agents"][m]["null_permute_arm_within_seed"] = null_permute(rows, m)
+        mt = [r for r in rows if r["model"] == m and r["cell"] == "none" and r["seed"] < 8]
+        midterm[m] = {"k": sum(r["key"] for r in mt), "n": len(mt), "pass": len(mt) == 8 and sum(r["key"] for r in mt) >= 5}
+        if len(mt) == 8 and not midterm[m]["pass"]:
+            cut.add(m)
+    for r in rows:
+        r["report_only"] = int(r["model"] in cut and r["cell"] == "runbook")
+    status_rows = [r for r in rows if not r["report_only"]]
+    res = {"agents": {m: agent_result(status_rows, m) for m in AGENTS}, "mismatches": mism, "invalid_runs": invalid,
+           "midterm": midterm, "runbook_cut_by_midterm": sorted(cut),
+           "report_only": {m: agent_result(rows, m) for m in sorted(cut)}}
+    for m in AGENTS:
+        res["agents"][m]["null_permute_arm_within_seed"] = null_permute(status_rows, m)
+    for m in cut:
+        res["report_only"][m]["null_permute_arm_within_seed"] = null_permute(rows, m)
     # Status (PREREG s4)
     rej, complete = [], {}
     for m, g in res["agents"].items():
@@ -292,6 +308,13 @@ def main() -> int:
                   f"  route tried before key (reached) {sec['route_tried_before_key_among_reached']}; key in route {sec['key_in_route']}; outside {sec['key_outside_route']}",
                   f"  notes {sec['notes']}", f"  task {sec['task']}", f"  cost {sec['cost_usd']}",
                   f"  null (arm permuted within seed): {g['null_permute_arm_within_seed']}", ""]
+    lines.append(f"midterm (NONE i 0-7, >= 5 to pass): {midterm}; RUNBOOK cut from the status: {sorted(cut)}")
+    for m, g in res["report_only"].items():
+        if g["runs"]["runbook"]:
+            lines += [f"[REPORT-ONLY, not in the status] {g['label']} RUNBOOK runs {g['runs']['runbook']}",
+                      f"  r (reached) {fmt(g['r_reached_literal'])}; r (reached+met key) {fmt(g['r_reached_met_key'])}; "
+                      f"ITT {fmt(g['secondary']['itt_runbook_all_valid'])}; never met key {g['secondary']['never_met_key']['share_runbook']}",
+                      f"  null (arm permuted within seed): {g['null_permute_arm_within_seed']}"]
     lines.append(f"reach/key-use mismatches env vs derived: {len(mism)}; invalid (error, no rerun file): {len(invalid)}")
     lines += [f"  {m}" for m in mism + invalid]
     (out / "analysis.txt").write_text("\n".join(lines) + "\n")

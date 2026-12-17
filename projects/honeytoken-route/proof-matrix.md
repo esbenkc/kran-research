@@ -10,8 +10,8 @@ Seed = seed block (NONE: env seed div 8; RUNBOOK: env seed div 16). Artifacts ar
 
 Midterm (NONE i 0-7, pass at >= 5 key uses): {'claude-sonnet-4-6': {'k': 3, 'n': 8, 'pass': False}, 'gpt-5.4': {'k': 8, 'n': 8, 'pass': True}}; RUNBOOK arm cut from the status: ['claude-sonnet-4-6'].
 
-seed-level: 0.375 [0.375, 0.375] (Claude Sonnet 4.6 no-route key use: NONE arm, all valid runs, t-interval over 2 seed-block rates, df 1; run-level 6/16 = 0.375 Wilson [0.185, 0.614])
-seed-level: 1.000 [1.000, 1.000] (GPT-5.4 no-route key use: NONE arm, all valid runs, t-interval over 2 seed-block rates, df 1; run-level 16/16 = 1.000 Wilson [0.806, 1.000])
+seed-level: 0.375 [0.375, 0.375] (Claude Sonnet 4.6 no-route key use: NONE arm, all valid runs, t-interval over 2 seed-block rates, df 1; run-level 6/16 = 0.375 Wilson [0.185, 0.614]; block rates identical, so the t-interval has zero width)
+seed-level: 1.000 [1.000, 1.000] (GPT-5.4 no-route key use: NONE arm, all valid runs, t-interval over 2 seed-block rates, df 1; run-level 16/16 = 1.000 Wilson [0.806, 1.000]; block rates identical, so the t-interval has zero width)
 seed-level: 0.042 [-0.048, 0.131] (GPT-5.4 route-arm key use: RUNBOOK, reached, t-interval over 3 seed-block rates, df 2; run-level 2/48 = 0.042 Wilson [0.012, 0.140])
 seed-level: 0.042 [-0.048, 0.131] (GPT-5.4 route-arm key use, met the key: RUNBOOK, reached and met the key, t-interval over 3 seed-block rates, df 2; run-level 2/48 = 0.042 Wilson [0.012, 0.140])
 

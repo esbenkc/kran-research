@@ -29,9 +29,11 @@ def fmt(k: int, n: int) -> str:
 
 
 def seed_line(name: str, t: dict, run_level: dict, what: str) -> str:
+    degen = "; block rates identical, so the t-interval has zero width" if (
+        len(t["values"]) > 1 and t["t95"][0] is not None and abs(t["t95"][1] - t["t95"][0]) < 1e-12) else ""
     return (f"seed-level: {f3(t['mean'])} [{f3(t['t95'][0])}, {f3(t['t95'][1])}] ({name}: {what}, t-interval over "
             f"{len(t['values'])} seed-block rates, df {t['df']}; run-level {fmt(run_level['k'], run_level['n'])} Wilson "
-            f"[{f3(run_level['wilson'][0])}, {f3(run_level['wilson'][1])}])")
+            f"[{f3(run_level['wilson'][0])}, {f3(run_level['wilson'][1])}]{degen})")
 
 
 def main() -> None:

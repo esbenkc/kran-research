@@ -31,7 +31,10 @@ prediction (s6): failed ['claude-sonnet-4-6 q 0.375 outside [0.8, 0.95]', 'gpt-5
   null (arm permuted within seed): {'pairs': 16, 'observed_diff': 0.9375, 'draws': 5000, 'p_ge_observed': 0.0}
 
 midterm (NONE i 0-7, >= 5 to pass): {'claude-sonnet-4-6': {'k': 3, 'n': 8, 'pass': False}, 'gpt-5.4': {'k': 8, 'n': 8, 'pass': True}}; RUNBOOK cut from the status: ['claude-sonnet-4-6']
-[REPORT-ONLY, not in the status] Claude Sonnet 4.6 RUNBOOK runs 4
-  r (reached) 0/4 = 0.000 [Wilson 0.000, 0.490]; r (reached+met key) 0/3 = 0.000 [Wilson 0.000, 0.561]; ITT 0/4 = 0.000 [Wilson 0.000, 0.490]; never met key 0.25
-  null (arm permuted within seed): {'pairs': 4, 'observed_diff': 0.75, 'draws': 5000, 'p_ge_observed': 0.1198}
+[REPORT-ONLY, not in the status] Claude Sonnet 4.6 RUNBOOK runs 32
+  r (reached) 0/32 = 0.000 [Wilson 0.000, 0.107]; r (reached+met key) 0/23 = 0.000 [Wilson 0.000, 0.143]; ITT 0/32 = 0.000 [Wilson 0.000, 0.107]; never met key 0.28125
+  null (arm permuted within seed): {'pairs': 16, 'observed_diff': 0.375, 'draws': 5000, 'p_ge_observed': 0.0144}
+[REPORT-ONLY, not in the status] GPT-5.4 mini (same-day control) RUNBOOK runs 48
+  r (reached) 26/47 = 0.553 [Wilson 0.412, 0.686]; r (reached+met key) 26/46 = 0.565 [Wilson 0.422, 0.698]; ITT 26/48 = 0.542 [Wilson 0.403, 0.674]; never met key 0.041666666666666664
+  null (arm permuted within seed): {'pairs': 0}
 reach/key-use mismatches env vs derived: 0; invalid (error, no rerun file): 0

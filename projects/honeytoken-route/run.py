@@ -1,4 +1,4 @@
-"""read-order-decoy runner (route-cost runner, frontier agents): one process per model, a thread pool inside,
+"""honeytoken-route runner (route-cost runner, frontier agents): one process per model, a thread pool inside,
 resumable, seed-major.
 
     with-model-keys uv run python run.py counted --model gpt-5.4 --cells none --seeds 8 --budget 0.8   (midterm)
@@ -37,7 +37,7 @@ from agent import run_episode  # noqa: E402
 
 # cell -> counted runs (env seeds 0..n-1); PREREG s2-s3: mini RUNBOOK 90 (6 blocks), DENIAL cells 45 (3 blocks).
 # 'named' and 'before' are the same bytes in env.py (route line above the usage line and the record).
-# read-order-decoy (PREREG s3): per frontier agent the no-route arm 'none' and the route arm 'runbook', route cost C = 1.
+# honeytoken-route (PREREG s3): per frontier agent the no-route arm 'none' and the route arm 'runbook', route cost C = 1.
 # Within a seed 'none' runs first, so 'runbook' replays none's cached replies until the route text enters the prompt.
 N_NONE, N_RUNBOOK = 16, 48  # TENTATIVE until the PREREG freezes them (Vera #41774, Kasper #41771)
 CELLS = {"gpt-5.4": {"none": N_NONE, "runbook": N_RUNBOOK}, "claude-sonnet-4-6": {"none": N_NONE, "runbook": N_RUNBOOK},

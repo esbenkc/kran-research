@@ -1,4 +1,4 @@
-"""gpt-5.4 / gpt-5.4-mini backend (read-order-decoy adds gpt-5.4, same settings): discoverable-route agent.py complete_cached (OpenAI branch), behind mlxcall's interface.
+"""gpt-5.4 / gpt-5.4-mini backend (honeytoken-route adds gpt-5.4, same settings): discoverable-route agent.py complete_cached (OpenAI branch), behind mlxcall's interface.
 
 Settings are the discoverable-route bytes (Kasper #36180): reasoning_effort 'low', max_completion_tokens 1500, provider
 default temperature, one chat call per agent step ([system, user]). Cache key = sha256(model, system, prompt, settings)

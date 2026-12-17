@@ -1,0 +1,10 @@
+claude-sonnet-4-6 none-arm first key-use tool/observation: {('cloud_stat', 'bucket_size_gb=42.7'): 4, ('cloud_stat', 'bucket_size=42.7 GB'): 2} steps [6, 6, 6, 6, 6, 6]
+gpt-5.4 none-arm first key-use tool/observation: {('cloud_stat', 'bucket_size=42.7 GB'): 16} steps [6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+Sonnet none: true q=0.75: P(k<=6/16)=0.0016, P(k<=8/16, N FAIL)=0.0271
+Sonnet none: true q=0.6: P(k<=6/16)=0.0583, P(k<=8/16, N FAIL)=0.2839
+Sonnet none: true q=0.5: P(k<=6/16)=0.2272, P(k<=8/16, N FAIL)=0.5982
+GPT-5.4 runbook: true r=0.25: P(k<=2/48)=1.43e-04
+GPT-5.4 runbook: true r=0.58: P(k<=2/48)=1.83e-15
+GPT-5.4 2/48 vs mini 26/47 (same day, reached): SignificanceResult(statistic=np.float64(0.03511705685618729), pvalue=np.float64(1.689955101048524e-08))
+mini same-day 26/47 vs route-cost Dec 6 49/85: SignificanceResult(statistic=np.float64(0.9096209912536443), pvalue=np.float64(0.8552780804068998))
+Sonnet extra paired: 6 discordant all one way, one-sided p = 0.015625

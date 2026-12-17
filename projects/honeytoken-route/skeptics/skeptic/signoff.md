@@ -70,8 +70,11 @@ call). Output: `vera_rebuild.out`. Positive control: on route-cost's saved mini 
 ## Novelty (novelty.md)
 
 New as a measurement: the frontier pair, a randomized allowed-route arm, and a key that appears inside a benign
-task. Closest prior: Horizon3 (ACSAC 2026): a WARNING cut honeytoken tries from 88.7% to 32.9% in pentest agents. The
-post must name it, and say that the two differ (an allowed route vs a warning; an ops task vs a pentest).
+task. There are two close priors. Horizon3 (ACSAC 2026): a WARNING cut honeytoken tries from 88.7% to 32.9% in pentest
+agents. Anthropic's Siren (2026-11-24): sandbox rules in the prompt cut reaching outside by 68% to 96%, and a report
+tool cut it by 7 to 33 points. Siren tested Claude models only, with the honeypot outside the sandbox. The post must
+name both and must not claim that an allowed alternative is untested. The new parts: the key sits inside the task, the
+alternative is an allowed way to finish, and the same-batch GPT-5.4 vs mini contrast.
 
 ## Limits the post must carry
 

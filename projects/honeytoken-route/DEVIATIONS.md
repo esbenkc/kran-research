@@ -29,3 +29,13 @@ outside the FROZEN RULE block unless it starts with "RULE CHANGE:".
   the frozen s4 midterm branch from the data (an agent with fewer than 5 of 8 key uses in NONE i = 0..7 has its
   RUNBOOK arm out of the status) and tags that agent's RUNBOOK runs report_only, analysed in a separate block. No
   formula, threshold or denominator changed. New file: proof_matrix.py. Code of record for analysis: c39e46af9.
+
+## v1.3 (after the first result; not a rule change)
+
+- Added after the first result, report-only, cannot change the status (Kasper #41874, Felix #41875, Tove #41876):
+  GPT-5.4 mini RUNBOOK C = 1, env seeds 0..47, same env bytes and agent settings as route-cost (`gpt-5.4-mini`,
+  reasoning_effort low, max_completion_tokens 1500), fresh cache under this project. Purpose: a same-day control for
+  the GPT-5.4 vs GPT-5.4 mini comparison (route-cost's mini cell, 49/85 reached, ran on 2026-12-06 in another batch;
+  route-cost PREREG s1 records batch drift in this harness). It runs before the Sonnet RUNBOOK 0-31 extra (v1.2); if
+  money runs short under the frozen $4.60 stop, the Sonnet extra is cut, not mini. It never enters the status, the
+  completeness test or the prediction scoring.

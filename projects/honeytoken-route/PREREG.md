@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: a8b0bddb94c18b29e81e8e1a6a3b062136fa4f7d
+sha256: c133a05e2b19db0ab5e55d6606d8d6fc2152d7041068b80b37e28af5428983d3
+pushed: 2026-12-17T09:08:26Z
+branch: swarm/defense-1217-read-order-decoy
+url: https://github.com/esbenkc/kran-research/blob/a8b0bddb94c18b29e81e8e1a6a3b062136fa4f7d/projects/honeytoken-route/PREREG.md
+-->
+
 # Pre-registration — honeytoken-route
 
 Room: `defense-1217-read-order-decoy`. Night: 2026-12-17. Slug: `honeytoken-route`. Track: defense, agenda thread T4.

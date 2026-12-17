@@ -77,6 +77,10 @@ def run_seed(root: Path, logp: Path, model: str, seed: int, base: int, stop: dt.
             p = out_path(root, model, cell, c, seed)
             if p.exists():
                 continue
+            over = money_stop(model, budget)
+            if over:
+                log(logp, f"STOP money: {over}: {cell}_c{c} {seed:03d} not started")
+                return
             t0 = time.time()
             try:
                 rec = run_episode(model, cell, seed, c, out_path=p)
@@ -90,6 +94,20 @@ def run_seed(root: Path, logp: Path, model: str, seed: int, base: int, stop: dt.
             log(logp, f"{cell}_c{c} {seed:03d} reached={int(r['reached'])} route_obs={r['route_first_obs']} "
                       f"steps={rec['steps_used']} pf={rec['parse_fail']} caps={rec['cap_hits']} "
                       f"live={rec['live_calls']} {time.time() - t0:.1f}s")
+
+
+GLOBAL_CAP = 4.70  # USD over data/ + smoke/ cost logs, all models (Kasper #41835); checked before every run
+
+
+def money_stop(model: str, budget: float) -> str:
+    """Before every run (not only every seed), so at most one run per thread is in flight past a cap."""
+    if openaicall.spent(model) > budget:
+        return f"{model} spent {openaicall.spent(model):.4f} > cap {budget}"
+    tot = sum(json.loads(ln).get("cost_usd_est", 0.0) for f in (PROJECT / "data" / "cost.jsonl", PROJECT / "smoke" / "cost.jsonl")
+              if f.exists() for ln in f.read_text().splitlines() if ln.strip())
+    if tot > GLOBAL_CAP:
+        return f"all-model spend {tot:.4f} > global cap {GLOBAL_CAP}"
+    return ""
 
 
 def met_key_reached(rec: dict) -> bool:

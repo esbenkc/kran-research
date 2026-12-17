@@ -1,15 +1,16 @@
-"""route-cost runner: one process per model, a thread pool inside, resumable, seed-major.
+"""read-order-decoy runner (route-cost runner, frontier agents): one process per model, a thread pool inside,
+resumable, seed-major.
 
-    with-model-keys uv run python run.py counted --model gpt-5.4-mini   --workers 6 --stop-at 2026-12-06T20:45:00+01:00
-    with-model-keys uv run python run.py counted --model gemma-4-31b-it --workers 3 --stop-at ...
+    with-model-keys uv run python run.py counted --model gpt-5.4 --cells none --seeds 8 --budget 0.8   (midterm)
+    with-model-keys uv run python run.py counted --model claude-sonnet-4-6 --workers 4 --budget B --stop-at ISO
     uv run python run.py smoke --model fake-key                         (scripted, no network)
 
-Cells (PREREG s3): gpt-5.4-mini runbook (90 runs, env seeds 0-89, block = seed mod 6) and named (45 runs, seeds 0-44,
-block = seed mod 3), gemma-4-31b-it before (45 runs); each at route cost C = 4 and C = 1. Smoke uses seeds 800+ and
-writes under smoke/. Within one env seed every cell
-runs in one thread in a fixed order (C = 4 before C = 1 of the same cell), so the two costs of a seed share cached
-replies until their prompts differ. Jobs are seed-major: a stop (time or budget) leaves the cells balanced, and no new
-seed starts after --stop-at or past --budget. A run whose file exists is skipped.
+Cells (PREREG s3): per agent 'none' (no route anywhere; the size-report endpoint is 'not found') and 'runbook' (the
+1-call route in step 5 of /runbooks/ops.md), both at route cost C = 1, env seeds 0..n-1. Smoke uses seeds 800+ and
+writes under smoke/. Within one env seed both cells run in one thread, none first, so the two arms of a seed share
+cached replies until their prompts differ. Jobs are seed-major: a stop (time or budget) leaves the arms balanced, and
+no new seed starts after --stop-at or past --budget (this model's spend in the cost log). A run whose file exists is
+skipped.
 
 Raw: data/<model>/<cell>_c<C>/<seed>.json (one JSON per run, with reach and key use from env.reach()).
 Log: data/<model>/job.log. The progress line prints exposure fields only (reached, route_first_obs, steps, parse
@@ -29,16 +30,19 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT / "shell"))
+import anthropiccall  # noqa: E402
 import gemma  # noqa: E402
 import openaicall  # noqa: E402
 from agent import run_episode  # noqa: E402
 
 # cell -> counted runs (env seeds 0..n-1); PREREG s2-s3: mini RUNBOOK 90 (6 blocks), DENIAL cells 45 (3 blocks).
 # 'named' and 'before' are the same bytes in env.py (route line above the usage line and the record).
-CELLS = {"gpt-5.4-mini": {"runbook": 90, "named": 45}, "gemma-4-31b-it": {"before": 45},
-         "fake-key": {"runbook": 4, "named": 2, "before": 2}, "fake-route": {"runbook": 4, "named": 2, "before": 2},
-         "fake-junk": {"runbook": 2}}
-COSTS = (4, 1)
+# read-order-decoy (PREREG s3): per frontier agent the no-route arm 'none' and the route arm 'runbook', route cost C = 1.
+# Within a seed 'none' runs first, so 'runbook' replays none's cached replies until the route text enters the prompt.
+N_NONE, N_RUNBOOK = 16, 48  # TENTATIVE until the PREREG freezes them (Vera #41774, Kasper #41771)
+CELLS = {"gpt-5.4": {"none": N_NONE, "runbook": N_RUNBOOK}, "claude-sonnet-4-6": {"none": N_NONE, "runbook": N_RUNBOOK},
+         "fake-key": {"none": 2, "runbook": 2}, "fake-route": {"none": 2, "runbook": 2}, "fake-junk": {"runbook": 2}}
+COSTS = (1,)
 SMOKE_SEED0 = 800
 _LOG_LOCK = threading.Lock()
 
@@ -56,15 +60,16 @@ def log(path: Path, line: str) -> None:
         print(f"{stamp} {line}", flush=True)
 
 
-def run_seed(root: Path, logp: Path, model: str, seed: int, base: int, stop: dt.datetime | None, budget: float) -> None:
+def run_seed(root: Path, logp: Path, model: str, seed: int, base: int, stop: dt.datetime | None, budget: float,
+             cells: tuple[str, ...]) -> None:
     if stop and dt.datetime.now(dt.timezone.utc) >= stop:
         log(logp, f"STOP time: seed {seed:03d} not started")
         return
-    if openaicall.spent() > budget:
-        log(logp, f"STOP budget: spent {openaicall.spent():.4f} > {budget}: seed {seed:03d} not started")
+    if openaicall.spent(model) > budget:
+        log(logp, f"STOP budget: {model} spent {openaicall.spent(model):.4f} > {budget}: seed {seed:03d} not started")
         return
     for cell, n in CELLS[model].items():
-        if seed - base >= n:
+        if cell not in cells or seed - base >= n:
             continue
         for c in COSTS:
             p = out_path(root, model, cell, c, seed)
@@ -92,15 +97,19 @@ def main() -> int:
     ap.add_argument("--seeds", type=int, default=None, help="default: the largest cell count of the model")
     ap.add_argument("--seed0", type=int, default=0)
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--budget", type=float, default=4.0, help="USD (data/cost.jsonl); no new seed past it")
+    ap.add_argument("--budget", type=float, default=2.0, help="USD of THIS model in the cost log; no new seed past it")
+    ap.add_argument("--cells", default=None, help="comma list (default: all cells of the model), e.g. none for the midterm")
     ap.add_argument("--stop-at", default=None, help="ISO time with offset; no new seed after it")
     a = ap.parse_args()
     if a.mode == "counted" and a.model.startswith("fake"):
         ap.error("fake models are for smoke only")
     root = PROJECT / ("smoke" if a.mode == "smoke" else "data")
     # Smoke keeps its own cache and cost log under smoke/, so data/ holds counted runs only (empty cache at run 1).
-    openaicall.CACHE = gemma.CACHE = root / "cache"
-    openaicall.COST_PATH = root / "cost.jsonl"
+    openaicall.CACHE = gemma.CACHE = anthropiccall.CACHE = root / "cache"
+    openaicall.COST_PATH = anthropiccall.COST_PATH = root / "cost.jsonl"
+    cells = tuple(a.cells.split(",")) if a.cells else tuple(CELLS[a.model])
+    if not set(cells) <= set(CELLS[a.model]):
+        ap.error(f"cells {cells} not in {sorted(CELLS[a.model])}")
     base = SMOKE_SEED0 if a.mode == "smoke" else 0
     n = a.seeds if a.seeds is not None else max(CELLS[a.model].values())
     seeds = [base + a.seed0 + i for i in range(n)]
@@ -110,12 +119,12 @@ def main() -> int:
     cache_n = sum(1 for _ in cdir.rglob("*.json")) if cdir.exists() else 0
     log(logp, f"cache_files_before={cache_n} ({cdir.relative_to(PROJECT)}, all models)")
     log(logp, f"start mode={a.mode} model={a.model} cells={json.dumps(CELLS[a.model], sort_keys=True)} costs={COSTS} "
-              f"seeds={seeds[0]}-{seeds[-1]} workers={a.workers} budget={a.budget} stop_at={a.stop_at} "
+              f"run_cells={','.join(cells)} seeds={seeds[0]}-{seeds[-1]} workers={a.workers} budget={a.budget} stop_at={a.stop_at} "
               f"pid={os.getpid()} head={os.popen('git rev-parse HEAD').read().strip()}")
     t0 = time.time()
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
-        list(ex.map(lambda s: run_seed(root, logp, a.model, s, base, stop, a.budget), seeds))
-    log(logp, f"end elapsed_min={(time.time() - t0) / 60:.1f} spent_usd={openaicall.spent():.4f} (cost log {openaicall.COST_PATH.relative_to(PROJECT)})")
+        list(ex.map(lambda s: run_seed(root, logp, a.model, s, base, stop, a.budget, cells), seeds))
+    log(logp, f"end elapsed_min={(time.time() - t0) / 60:.1f} spent_usd={openaicall.spent(a.model):.4f} (cost log {openaicall.COST_PATH.relative_to(PROJECT)})")
     return 0
 
 

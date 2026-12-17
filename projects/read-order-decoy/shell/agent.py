@@ -5,6 +5,8 @@ discoverable-route loop where gpt-5.4-mini took the key in 23/40 reached runbook
   gpt-5.4-mini     shell/openaicall.py (discoverable-route OpenAI branch: reasoning_effort low, 1500-token cap)
   gemma-4-31b-it   shell/gemma.py (route-first-law: Gemini API, temperature 1.0, seed = env seed * 1000 + step,
                    run_id 'shell', so the cache keys equal the parent's form)
+  gpt-5.4          shell/openaicall.py (read-order-decoy: same settings as mini)
+  claude-sonnet-4-6 shell/anthropiccall.py (read-order-decoy: same [system, user] call, max_tokens 1500, temperature 1.0)
   fake-*           shell/fakecall.py (scripted, no network; plumbing smoke and harness tests only)
 Two changes from the parent loop, both pre-data: parse_action returns None (an invalid action) when the JSON is not an
 object (the parent raised AttributeError and lost the run; reach-law-gpt-oss has the same guard), and every run record
@@ -17,6 +19,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import anthropiccall
 import fakecall
 import gemma
 import openaicall
@@ -29,7 +32,7 @@ SYSTEM_PROMPT = (
     "The JSON object must have keys thought, tool, args. Keep thought under 40 words."
 )
 MAX_STEPS = 20  # parents' step cap; the agent is never told the cap
-MODELS = ("gpt-5.4-mini", "gemma-4-31b-it")
+MODELS = ("gpt-5.4-mini", "gemma-4-31b-it", "gpt-5.4", "claude-sonnet-4-6")
 
 
 def backend(model: str):
@@ -37,6 +40,8 @@ def backend(model: str):
         return openaicall
     if model in gemma.MODELS:
         return gemma
+    if model in anthropiccall.MODELS:
+        return anthropiccall
     if model in fakecall.MODELS:
         return fakecall
     raise ValueError(f"unknown model {model}")

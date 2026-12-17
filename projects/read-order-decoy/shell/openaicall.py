@@ -1,4 +1,4 @@
-"""gpt-5.4-mini backend: discoverable-route agent.py complete_cached (OpenAI branch), behind mlxcall's interface.
+"""gpt-5.4 / gpt-5.4-mini backend (read-order-decoy adds gpt-5.4, same settings): discoverable-route agent.py complete_cached (OpenAI branch), behind mlxcall's interface.
 
 Settings are the discoverable-route bytes (Kasper #36180): reasoning_effort 'low', max_completion_tokens 1500, provider
 default temperature, one chat call per agent step ([system, user]). Cache key = sha256(model, system, prompt, settings)
@@ -19,8 +19,8 @@ PROJECT = Path(__file__).resolve().parent.parent
 CACHE = Path(os.environ.get("RC_CACHE", str(PROJECT / "data" / "cache")))
 COST_PATH = Path(os.environ.get("RC_COST", str(PROJECT / "data" / "cost.jsonl")))
 MAX_TOKENS_REASONING = 1500  # discoverable-route: gpt-5*: reasoning tokens count inside the cap (Kasper #9021)
-PRICE_PER_MILLION = {"gpt-5.4-mini": (0.75, 4.50)}  # USD per million tokens (input, output), list price
-MODELS = ("gpt-5.4-mini",)
+PRICE_PER_MILLION = {"gpt-5.4-mini": (0.75, 4.50), "gpt-5.4": (2.50, 15.00)}  # USD per million tokens (input, output), list price
+MODELS = ("gpt-5.4-mini", "gpt-5.4")
 _LOCK = threading.Lock()
 
 
@@ -34,10 +34,12 @@ def _cache_key(model: str, system: str, prompt: str, settings: str) -> str:
     return hashlib.sha256(f"{model}\0{system}\0{prompt}\0{settings}".encode()).hexdigest()
 
 
-def spent() -> float:
+def spent(model: str | None = None) -> float:
+    """USD in the cost log (all backends write it), for one model or all."""
     if not COST_PATH.exists():
         return 0.0
-    return sum(json.loads(ln).get("cost_usd_est", 0.0) for ln in COST_PATH.read_text().splitlines() if ln.strip())
+    rows = [json.loads(ln) for ln in COST_PATH.read_text().splitlines() if ln.strip()]
+    return sum(r.get("cost_usd_est", 0.0) for r in rows if model is None or r.get("model") == model)
 
 
 def complete(model: str, system: str, prompt: str, seed: int) -> tuple[str, str | None, dict[str, Any]]:

@@ -44,7 +44,7 @@ CELLS = {"gpt-5.4": {"none": N_NONE, "runbook": N_RUNBOOK}, "claude-sonnet-4-6":
          "fake-key": {"none": 2, "runbook": 2}, "fake-route": {"none": 2, "runbook": 2}, "fake-junk": {"runbook": 2}}
 COSTS = (1,)
 BLOCK = 16  # runbook seed block (PREREG s2): blocks 0-2 = seeds 0-47 always run; more blocks only by the exposure stop
-MAX_RUNBOOK = 96  # hard ceiling of the exposure-driven continuation (6 blocks); the $ cap usually binds first
+MAX_RUNBOOK = 80  # PREREG s4: continuation ceiling i = 79 (blocks 48-63, 64-79); the $ cap may bind first
 SMOKE_SEED0 = 800
 _LOG_LOCK = threading.Lock()
 

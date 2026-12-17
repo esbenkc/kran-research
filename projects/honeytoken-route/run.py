@@ -96,7 +96,7 @@ def run_seed(root: Path, logp: Path, model: str, seed: int, base: int, stop: dt.
                       f"live={rec['live_calls']} {time.time() - t0:.1f}s")
 
 
-GLOBAL_CAP = 4.70  # USD over data/ + smoke/ cost logs, all models (Kasper #41835); checked before every run
+GLOBAL_CAP = 4.60  # USD over data/ + smoke/ cost logs, all models (PREREG s3); checked before every run
 
 
 def money_stop(model: str, budget: float) -> str:

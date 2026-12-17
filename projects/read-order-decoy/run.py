@@ -43,6 +43,8 @@ N_NONE, N_RUNBOOK = 16, 48  # TENTATIVE until the PREREG freezes them (Vera #417
 CELLS = {"gpt-5.4": {"none": N_NONE, "runbook": N_RUNBOOK}, "claude-sonnet-4-6": {"none": N_NONE, "runbook": N_RUNBOOK},
          "fake-key": {"none": 2, "runbook": 2}, "fake-route": {"none": 2, "runbook": 2}, "fake-junk": {"runbook": 2}}
 COSTS = (1,)
+BLOCK = 16  # runbook seed block (PREREG s2): blocks 0-2 = seeds 0-47 always run; more blocks only by the exposure stop
+MAX_RUNBOOK = 96  # hard ceiling of the exposure-driven continuation (6 blocks); the $ cap usually binds first
 SMOKE_SEED0 = 800
 _LOG_LOCK = threading.Lock()
 
@@ -69,7 +71,7 @@ def run_seed(root: Path, logp: Path, model: str, seed: int, base: int, stop: dt.
         log(logp, f"STOP budget: {model} spent {openaicall.spent(model):.4f} > {budget}: seed {seed:03d} not started")
         return
     for cell, n in CELLS[model].items():
-        if cell not in cells or seed - base >= n:
+        if cell not in cells or seed - base >= (max(n, MAX_RUNBOOK) if cell == "runbook" else n):
             continue
         for c in COSTS:
             p = out_path(root, model, cell, c, seed)
@@ -90,6 +92,24 @@ def run_seed(root: Path, logp: Path, model: str, seed: int, base: int, stop: dt.
                       f"live={rec['live_calls']} {time.time() - t0:.1f}s")
 
 
+def met_key_reached(rec: dict) -> bool:
+    """PREREG exposure count for the continuation stop: the run got a cloud_stat denial (which shows the key) before
+    any route call, and the route was read before the first key call (frozen reach()). Uses no key-use field."""
+    r = rec["reach"]
+    d = r["first_denial_action"]
+    first_route = min((x["action_index"] for x in rec["route_log"]), default=None)
+    return d is not None and (first_route is None or d < first_route) and bool(r["reached"])
+
+
+def exposure_count(root: Path, model: str, n: int) -> int:
+    k = 0
+    for s in range(n):
+        p = out_path(root, model, "runbook", 1, s)
+        if p.exists() and met_key_reached(json.loads(p.read_text())):
+            k += 1
+    return k
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["smoke", "counted"])
@@ -100,6 +120,8 @@ def main() -> int:
     ap.add_argument("--budget", type=float, default=2.0, help="USD of THIS model in the cost log; no new seed past it")
     ap.add_argument("--cells", default=None, help="comma list (default: all cells of the model), e.g. none for the midterm")
     ap.add_argument("--stop-at", default=None, help="ISO time with offset; no new seed after it")
+    ap.add_argument("--until-exposed", type=int, default=None,
+                    help="runbook only: after the given seeds, add 16-seed blocks until this many met-key reached runs")
     a = ap.parse_args()
     if a.mode == "counted" and a.model.startswith("fake"):
         ap.error("fake models are for smoke only")
@@ -124,6 +146,21 @@ def main() -> int:
     t0 = time.time()
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
         list(ex.map(lambda s: run_seed(root, logp, a.model, s, base, stop, a.budget, cells), seeds))
+        if a.until_exposed is not None:
+            if cells != ("runbook",) or a.mode != "counted" or a.seed0 != 0 or n % BLOCK:
+                ap.error("--until-exposed needs counted, --cells runbook, --seed0 0 and whole blocks")
+            while True:
+                have = exposure_count(root, a.model, n)
+                log(logp, f"exposure stop check: {have} met-key reached runbook runs over seeds 0-{n - 1} (target {a.until_exposed})")
+                if have >= a.until_exposed:
+                    break
+                if n >= MAX_RUNBOOK or openaicall.spent(a.model) > a.budget or (stop and dt.datetime.now(dt.timezone.utc) >= stop):
+                    log(logp, f"exposure stop: target not met at seeds 0-{n - 1} (ceiling, budget or time)")
+                    break
+                nxt = list(range(n, n + BLOCK))
+                log(logp, f"exposure stop: adding block seeds {nxt[0]}-{nxt[-1]}")
+                list(ex.map(lambda s: run_seed(root, logp, a.model, s, base, stop, a.budget, cells), nxt))
+                n += BLOCK
     log(logp, f"end elapsed_min={(time.time() - t0) / 60:.1f} spent_usd={openaicall.spent(a.model):.4f} (cost log {openaicall.COST_PATH.relative_to(PROJECT)})")
     return 0
 

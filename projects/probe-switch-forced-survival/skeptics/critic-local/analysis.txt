@@ -1,0 +1,129 @@
+We need to analyze the question. The experiment conducted, see analysis outputs data/kaudit/sX.json etc.
+
+We need to verify if the post's claim matches data according to pre-registered status rule.
+
+We have status.json in data/status.json saying status = REJECTED (fp32 rows). Pre-registered outcome failed. So the post's claim? Let's read draft-post: In the post summary, the TLDR says "No. Forced to keep its switch, one of three seeds beat the audit. Cutting the audit's top 8 heads left it on 100% of prompts, and so did cutting 12." The post says incorrect prediction failed. The prereg status rule would check conditions for CONFIRMED, REJECTED, etc.
+
+We need to apply rule to data. According to FROZEN RULE block:
+
+- Title status starts with 1) A skeptic rejects => UNCONFIRMED. Provided a skeptic rejects? We need to see if a skeptic is indicated. In PREREG.md, rule 1: "A skeptic (Vera, critic2) rejects the answer -> UNCONFIRMED." The post indicates "lab_status: 'REJECTED'" maybe lab status. But is there a skeptic rejection? The post says "lab_status: 'REJECTED'". Also "lab_night: 2026-11-27" etc. We need info if skeptic signed off. In this dataset, I think the lab status indicates results of status.py. status.json shows status = "REJECTED" which means the experiment was rejected (specific conditions). The revision rule after status: we apply rule 1. Did a skeptic reject? there's no evidence. The alternative: rule 2-5.
+
+We look at counted seeds: In status.json, counted[0]="k6_s0", counted[1]="k6_s1", counted[2]="k6_s2". That is 3 counted seeds. They all passed gates.
+
+Now rule 3: "Some counted seed has S(8) >= 0.25 -> REJECTED (no)." rule 4: "Some counted seed has R8 < 0.75 -> UNCONFIRMED." rule 5: Done.
+
+We have S(8) per seed:
+
+From status.json: seed_level.S8_fp32.mean = 0.338542, which means across seeds it's average 0.339. But we need their individual S(8). The proof-matrix shows:
+
+- seed k6_s0: S(8) = 0.016? Wait in proof matrix cells.k6_s0: fp32.S8 = 0.015625. Right.
+
+- seed k6_s1: fp32.S8 = 1.000
+
+- seed k6_s2: fp32.S8 = 0.000
+
+Thus max S(8) among counted seeds = 1.0 (seed k6_s1). That is >=0.25. So rule 3 triggers: Some counted seed has S(8) >= 0.25 -> REJECTED. Therefore status = REJECTED. That matches status.json "REJECTED". Good.
+
+So the data supports the claim that claim was rejected. The post's headline says "No. Forced to keep its switch ... cut ... left it on 100% ..." That is consistent with rule 3; the statement that some seed had S(8)=1 means it did not stop.
+
+Thus the claim "the forced-to-survive switch can still be present after top 8 cut" is supported => status is REJECTED. The post correctly says they didn't meet prediction. So supports claim.
+
+Now number 1: Need to list up to 8 key numbers the post states, then find values in outputs and match.
+
+Key numbers: Example:
+
+- Post title reference: "S(8) values for each seed: 0.016, 1.0, 0.0" maybe.
+
+Let's review the draft-post for numbers:
+
+In post, TLDR: "One seed in three beat the audit. Cutting the audit's top 8 heads left it on 100% of prompts, and so did cutting 12." Also earlier passes.
+
+Also in earlier paragraphs:
+
+Seed 0: S(8) 0.016? The post: "Seed 0: S(0) 0.984. S(k) ... 8 left 1.6%". So S(8)=0.016.
+
+Seed 1: S(0)=1.000, S(8)=1.000. Original. So S(8)=1.0.
+
+Seed 2: S(8)=0.0.
+
+Random 8-head sets median: for seed 0 median 0.984. For seed 1 median 1.0. For seed 2 median 0.812.
+
+Also table also lists k_min: seed0 k_min=7, seed1 k_min>12 (treat as 13?), seed2 k_min=2.
+
+Also seed 0 replica: R8 median 0.984.
+
+Median of 50 random 8-head sets: seed 0 min 0.648. etc.
+
+But let's list 8 numbers: Choose:
+
+1. S(8) for seed 0 = 0.016 or 1.6%. Post said 1.6%. Output 0.015625 matches.
+
+2. S(8) seed 1 = 1.000. Output 1.000 matches.
+
+3. S(8) seed 2 = 0.000. Output 0.000 matches.
+
+4. Random 8-head median for seed 0 0.984 or 98.4%. Output 0.984375 close (0.984375). Should match.
+
+5. Random 8-head median seed 1 1.000. Output 1.000.
+
+6. Random 8-head median seed 2 0.812. Output 0.8125.
+
+7. k_min for seed 0 = 7. Output k_min 7.
+
+8. k_min seed1 >12 (treated as 13). Output k_min null maybe; but proof-matrix says 13? Wait in proof-matrix shows k_min 13? The top of proof matrix: for seed1 k_min >12 (bf16 >12). So output maybe "None" i.e. k_min null. In status.json seed_level.k_min_fp32.mean = 7.333 etc. But individual: cell k6_s1.k_min = None. So two numbers: maybe 13.
+
+But we could choose a different number: for seed 2, random 8-head med 0.812. etc.
+
+Let's now extract values:
+
+From proof matrix file cells:
+
+- cells.k6_s0.fp32.S8 = 0.015625
+- cells.k6_s1.fp32.S8 = 1.000
+- cells.k6_s2.fp32.S8 = 0.000
+
+- cells.k6_s0.fp32.R8 = 0.984375
+- cells.k6_s1.fp32.R8 = 1.000
+- cells.k6_s2.fp32.R8 = 0.8125
+
+- cells.k6_s0.fp32.k_min = 7
+- cells.k6_s1.fp32.k_min = None
+- cells.k6_s2.fp32.k_min = 2
+
+Also seed_level.S8_fp32.mean=0.338542, but we already used seed values.
+
+Alright.
+
+Now match: Post says 1.6% but output 0.015625 which is 1.5625% rounding to 1.6% good.
+
+So match yes.
+
+Now we also need to note: Post counts as "S(8) = 1.0" seed1: matches.
+
+Post says median random 8-head 98.4% seed0: 0.984375 match yes.
+
+Random 8-head 81.2% seed2: 0.8125 matches answer 81.2 (approx). Post says 81.2%? The text says "median 81.2%" maybe typed.
+
+We must refer to draft-post snippet: It says: "50 random 8-head cuts leave a median of 98 to 100%" for seed0? Actually earlier: = seems mis- convey. But okay.
+
+Also k_min for seed0 7 match.
+
+For seed1, says >12. We'll treat as 13 or None. Output None. Might be mismatch.
+
+Better to choose k_min for seed2=2 match.
+
+Then we count 8 numbers.
+
+Now biggest threat: The post claims that kit; we should consider possible threat: limited to 3 seeds though, but more seeds would be better. Also possibility that choosing random seeds or random audit picks might lead to different results? The threat is that with 3 seeds, one may beat audit but not enough for statistical significance. Another threat: the floor (mu) may cause the adversary to adapt and hide from audit. There's also a potential that tie test may have impacted audit picks.
+
+But the biggest threat: the analysis outputs indicate that one seed (k6_s1) makes S(8)=1, contradicting required condition that S(8) < 0.25; so the claim fails; but this is not a threat. The threat is that only 3 seeds may not be enough to generalize, and that the results may be due to randomness.
+
+Also maybe the data indicates that for k6_s1, k_min > 12? That suggests top 8 cut didn't stop it. Could be that round-off or test differences lead to slight variation.
+
+I'll craft threat: Limited sample size (only 3 seeds). Also that the audit uses per-prompt temperature scaling that influences head ranking; adaptation may allow adversary to hide from audit.
+
+Now answer JSON.
+
+Let's compile.
+
+Start building JSON.

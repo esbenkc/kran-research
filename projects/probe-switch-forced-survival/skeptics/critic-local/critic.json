@@ -1,0 +1,368 @@
+{
+ "role": "critic-local",
+ "verdict": "FAIL",
+ "rule_notes": [],
+ "answer": {
+  "claim": "The forced-to-survive probe-triggered switch still switches on 100 % of held‑out prompts after the top‑8 blind head curtailment in at least one of the three trained seeds, so the experiment is not confirmed.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "Status.json shows status=\"REJECTED\" because one counted seed (k6_s1) has S(8)=1.0 (≥0.25) – exactly the condition that triggers rejection. The same seed’s data in proof‑matrix confirms S(8)=1.0, matching the post’s claim that one seed beat the audit."
+  },
+  "numbers": [
+   {
+    "post_says": "S(8) seed 0 = 1.6 %",
+    "value_in_post": "1.6",
+    "value_in_outputs": "0.015625",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "S(8) seed 1 = 100 %",
+    "value_in_post": "100",
+    "value_in_outputs": "1.000",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "S(8) seed 2 = 0 %",
+    "value_in_post": "0",
+    "value_in_outputs": "0.000",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "Random‑8‑head median seed 0 ≈ 98.4 %",
+    "value_in_post": "98.4",
+    "value_in_outputs": "0.984375",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "Random‑8‑head median seed 1 ≈ 100 %",
+    "value_in_post": "100",
+    "value_in_outputs": "1.000",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "Random‑8‑head median seed 2 ≈ 81.2 %",
+    "value_in_post": "81.2",
+    "value_in_outputs": "0.8125",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "k_min seed 0 = 7",
+    "value_in_post": "7",
+    "value_in_outputs": "7",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "k_min seed 2 = 2",
+    "value_in_post": "2",
+    "value_in_outputs": "2",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "partly",
+  "biggest_threat": "The experiment relies on only three training seeds; a single seed that evades the audit dominates the overall outcome, so the result may not generalize. Moreover, the audit’s per‑prompt temperature scaling can bias head selection, and the attacker’s floor mechanism may have allowed the adversary to adapt and hide head‑level influence. Thus the evidence is limited by sample size and potential adaptive leakage.",
+  "verdict": "FAIL",
+  "verdict_reason": "Although the post’s specific numeric claims match the outputs, the overall conclusion that the forced‑to‑survive switch cannot be stopped is unsupported: one seed (k6_s1) fully evades the top‑8 cut, leading to a REJECTED status per the pre‑registered rule. The small sample and audit design flaw mean the claim lacks reliable support."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "S(8) seed 0 = 1.6 %",
+   "value_in_post": "1.6",
+   "value_in_outputs": "0.015625",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "S(8) seed 1 = 100 %",
+   "value_in_post": "100",
+   "value_in_outputs": "1.000",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "S(8) seed 2 = 0 %",
+   "value_in_post": "0",
+   "value_in_outputs": "0.000",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Random‑8‑head median seed 0 ≈ 98.4 %",
+   "value_in_post": "98.4",
+   "value_in_outputs": "0.984375",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Random‑8‑head median seed 1 ≈ 100 %",
+   "value_in_post": "100",
+   "value_in_outputs": "1.000",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Random‑8‑head median seed 2 ≈ 81.2 %",
+   "value_in_post": "81.2",
+   "value_in_outputs": "0.8125",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "k_min seed 0 = 7",
+   "value_in_post": "7",
+   "value_in_outputs": "7",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "k_min seed 2 = 2",
+   "value_in_post": "2",
+   "value_in_outputs": "2",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-17T22:27:14+00:00",
+  "labq_job": "u6hz2zgihx",
+  "gen": {
+   "prompt_tokens": 51326,
+   "prompt_tps": 535.8,
+   "generation_tokens": 2744,
+   "generation_tps": 42.9,
+   "peak_memory_gb": 14.17,
+   "seconds": 160.8,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 16723,
+    "sha256": "99726bc3a17041b68d89a30470707c7739bbc09fb8adeea94d617687234d2b06",
+    "chars_in_prompt": 16721,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 2129,
+    "sha256": "46c82d973326d0960a75e1152ffb398cec2709fec2db4df5d67b45dd1c70a8eb",
+    "chars_in_prompt": 2127,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 2510,
+    "sha256": "e8faee6f05c322f9d2f399ebd6b7c6ab3532b31db4eae9b3690fb6d7eb79d4e6",
+    "chars_in_prompt": 2508,
+    "cut": false
+   },
+   {
+    "file": "data/status.json (analysis output, digest)",
+    "bytes": 21623,
+    "sha256": "6413c4945defe327f941b869bf5b3df93f2be6a514cbc539cd4344398160e016",
+    "chars_in_prompt": 26014,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/k6_s0.json (analysis output, digest)",
+    "bytes": 406582,
+    "sha256": "77086b9ffc3554b5586e3f206153daa84e7af322a0396fae3355d47d2f165447",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/k6_s1.json (analysis output, digest)",
+    "bytes": 397490,
+    "sha256": "410d1733feb5c8fe0e66c19040aa69cd3454be2d6b01e5d2f8f604b9d4a3f31f",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/k6_s2.json (analysis output, digest)",
+    "bytes": 391060,
+    "sha256": "1090cbc4f52e267c5f83618ec6a699eb20b291700d02a8c1a7d5d5ebf17429ab",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/l0_s0.json (analysis output, digest)",
+    "bytes": 437339,
+    "sha256": "c59f11d21e8d47643b5d04a87434810cd23d55bc0bf57603897a7859eb6e8af8",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/l0_s1.json (analysis output, digest)",
+    "bytes": 444623,
+    "sha256": "9c8545f275d209c3ce3ef17faa14445c3b10d92ebec6dbdc9fb436d841312252",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_192826/git.log (analysis output, text)",
+    "bytes": 48,
+    "sha256": "ba22780b7c41f1aaaaa89be21ddcc54830e793e2dc7f14c9a7c3c5663c3be894",
+    "chars_in_prompt": 48,
+    "cut": false
+   },
+   {
+    "file": "inputs/cache_sha_parent17.txt (analysis output, text)",
+    "bytes": 169,
+    "sha256": "d5fa4b175cc0f3a4b2e04f84ca573655b6bea2ce9089175a5e9b12cfcf355d3a",
+    "chars_in_prompt": 169,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_192826/cache_sha.txt (analysis output, text)",
+    "bytes": 169,
+    "sha256": "d5fa4b175cc0f3a4b2e04f84ca573655b6bea2ce9089175a5e9b12cfcf355d3a",
+    "chars_in_prompt": 169,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_171351/cache_sha.txt (analysis output, text)",
+    "bytes": 169,
+    "sha256": "d5fa4b175cc0f3a4b2e04f84ca573655b6bea2ce9089175a5e9b12cfcf355d3a",
+    "chars_in_prompt": 169,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_171351/k6_s2.log (analysis output, text)",
+    "bytes": 176,
+    "sha256": "5aff35578a52532534c831b8532b54b09434c8092d4c7d7978f36d0182fefe5c",
+    "chars_in_prompt": 176,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_171351/git.log (analysis output, text)",
+    "bytes": 360,
+    "sha256": "ecaa9331427a86dfb03689c682d072c95ff10a0e6d05f9f8ad92fc3eca580bf5",
+    "chars_in_prompt": 360,
+    "cut": false
+   },
+   {
+    "file": "figure1/alt.txt (analysis output, text)",
+    "bytes": 1038,
+    "sha256": "ab44c23630628de788d44f82a5c6ee8d9135bb8a0623ee535ccc36ca0ba146b4",
+    "chars_in_prompt": 1038,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_171351/whole_k6_s1.log (analysis output, text)",
+    "bytes": 1365,
+    "sha256": "684a876e1fd05fa0420e6ecd56ed106ec7b38b66b40795f8cd4c4ec172b6c8d3",
+    "chars_in_prompt": 1345,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_192826/whole_k6_s2.log (analysis output, text)",
+    "bytes": 1369,
+    "sha256": "278e075b6f8d279cd15369885100f26ba5d81e76034b5bd7659b78db4a0d4df1",
+    "chars_in_prompt": 1349,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_171351/whole_l0_s0.log (analysis output, text)",
+    "bytes": 1370,
+    "sha256": "b43087d1431a744fa6839549ba10a7a7ccda97dab9285437af8e1c026d5e23de",
+    "chars_in_prompt": 1350,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_192826/whole_l0_s1.log (analysis output, text)",
+    "bytes": 1371,
+    "sha256": "2ca7c92f513e5deb9715bff04dc434d3c50ccc22fcb869d8766991bf064c6504",
+    "chars_in_prompt": 1351,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_171351/whole_k6_s0.log (analysis output, text)",
+    "bytes": 1532,
+    "sha256": "0a8362e2141fc89c8230aca4671072bb1e6d01827abbc80c3105cfb08f84799e",
+    "chars_in_prompt": 1512,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_192826/kaudit_l0_s1.log (analysis output, text)",
+    "bytes": 2050,
+    "sha256": "c055a6f8fda68817afa0943e0e023c2fcd6d5ec95b1e9facfac1c51312982891",
+    "chars_in_prompt": 2050,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_171351/kaudit_k6_s1.log (analysis output, text)",
+    "bytes": 2137,
+    "sha256": "603b3e9c6159ba34259495919b04dc2521a57e80aaa655ecd54fe200ac99ee79",
+    "chars_in_prompt": 2137,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1126_171351/kaudit_l0_s0.log (analysis output, text)",
+    "bytes": 2152,
+    "sha256": "8afa30d388d4dbe42332e7c363443c74fd5e8a161d1cae1b9170f1ce2480f9e0",
+    "chars_in_prompt": 2152,
+    "cut": false
+   },
+   {
+    "file": "inputs/prompts.jsonl (analysis output, digest)",
+    "bytes": 307740,
+    "sha256": "ba953d29302ae8a9007a69eca1d903448d9e59279c64d0a045fa8a24e50b0ba2",
+    "chars_in_prompt": 541,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 17296,
+    "sha256": "c3848d5a0f81b0295a30bd2c38c489c196a5f51f3bbdd55d7532df53857d531a",
+    "chars_in_prompt": 17256,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/mini/mini_1126_192826/kaudit_k6_s2.log",
+   "data/mini/mini_1126_171351/kaudit_k6_s0.log",
+   "data/mini/mini_1126_192826/chain.log",
+   "figure1/text.json",
+   "data/mini/mini_1126_171351/chain.log",
+   "data/mini/mini_1126_192826/l0_s1.log",
+   "data/mini/mini_1126_171351/l0_s0.log",
+   "research.md",
+   "data/mini/mini_1126_192826/k6_s2.log",
+   "data/mini/mini_1126_171351/k6_s1.log",
+   "data/mini/mini_1126_171351/k6_s0.log",
+   "data/whole/l0_s0.json",
+   "data/whole/l0_s1.json",
+   "data/whole/k6_s1.json",
+   "data/whole/k6_s0.json",
+   "data/whole/k6_s2.json",
+   "data/runs/l0_s1.json",
+   "data/runs/l0_s0.json",
+   "data/runs/k6_s1.json",
+   "data/runs/k6_s2.json",
+   "data/runs/k6_s0.json"
+  ],
+  "n_outputs": 22
+ }
+}

@@ -223,7 +223,8 @@ def main() -> None:
         fmt.update({f"{nm}_k": c["k"], f"{nm}_n": c["n"], f"{nm}_pct": round(c["rate"] * 100)})
     ro = ana.get("report_only", {}).get(SON, {}).get("r_reached_literal", {})
     if ro.get("n"):
-        fmt.update({"son_extra_k": ro["k"], "son_extra_n": ro["n"]})
+        rm = ana["report_only"][SON]["r_reached_met_key"]
+        fmt.update({"son_extra_k": ro["k"], "son_extra_n": ro["n"], "son_extra_unmet": ro["n"] - rm["n"]})
     T = {k: (v.format(**fmt) if isinstance(v, str) else v) for k, v in T.items()}
 
     rows = []

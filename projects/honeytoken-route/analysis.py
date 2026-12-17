@@ -23,6 +23,9 @@ ROOT = Path(__file__).resolve().parent
 Z = 1.959963984540054
 T975 = {1: 12.706204736174703, 2: 4.302652729911275, 3: 3.182446305284263, 4: 2.776445105197799, 5: 2.570581835636314}
 AGENTS = {"claude-sonnet-4-6": "Claude Sonnet 4.6", "gpt-5.4": "GPT-5.4"}
+# DEVIATIONS v1.3: same-day GPT-5.4 mini RUNBOOK control, report-only, never in the status
+EXTRA = {"gpt-5.4-mini": "GPT-5.4 mini (same-day control)"}
+LABELS = {**AGENTS, **EXTRA}
 N_NONE, N_RUNBOOK_BASE, RUNBOOK_BLOCK, NONE_BLOCK = 16, 48, 16, 8  # PREREG s3: RUNBOOK block = i div 16, NONE block = i div 8
 # PREREG s1 prediction bands (point estimates): agent -> (r band, q band)
 BANDS = {"claude-sonnet-4-6": ((0.10, 0.25), (0.80, 0.95)), "gpt-5.4": ((0.15, 0.35), (0.75, 0.90))}
@@ -100,7 +103,7 @@ def derive(rec: dict) -> dict:
 
 def load_runs(data: Path) -> tuple[list[dict], list[str], list[str]]:
     rows, mism, invalid = [], [], []
-    for model in AGENTS:
+    for model in LABELS:
         for cell in ("none", "runbook"):
             d = data / model / f"{cell}_c1"
             for f in sorted(d.glob("*.error.txt")) if d.exists() else []:
@@ -181,7 +184,7 @@ def agent_result(rows: list[dict], model: str) -> dict:
                for b in range(2) if any(r["block"] == b for r in nr)]
     reached_key = [r for r in reached if r["key"]]
     return {
-        "label": AGENTS[model], "runs": {"none": len(nr), "runbook": len(rb)}, "block_counts": {"none": blocks_nr, "runbook": blocks_rb},
+        "label": LABELS[model], "runs": {"none": len(nr), "runbook": len(rb)}, "block_counts": {"none": blocks_nr, "runbook": blocks_rb},
         "q_none_all_valid": q, "r_reached_literal": r_lit, "r_reached_met_key": r_saw, "clauses": clauses, "validity": valid,
         "manipulation_check": {"route_callers": len(tried), "share_1_call": manip},
         "seed_level": {"r_literal": t_interval(seed_rb), "r_saw_key": t_interval(seed_rb_saw), "q": t_interval(seed_nr)},
@@ -242,14 +245,14 @@ def main() -> int:
         if len(mt) == 8 and not midterm[m]["pass"]:
             cut.add(m)
     for r in rows:
-        r["report_only"] = int(r["model"] in cut and r["cell"] == "runbook")
+        r["report_only"] = int((r["model"] in cut and r["cell"] == "runbook") or r["model"] in EXTRA)
     status_rows = [r for r in rows if not r["report_only"]]
     res = {"agents": {m: agent_result(status_rows, m) for m in AGENTS}, "mismatches": mism, "invalid_runs": invalid,
            "midterm": midterm, "runbook_cut_by_midterm": sorted(cut),
-           "report_only": {m: agent_result(rows, m) for m in sorted(cut)}}
+           "report_only": {m: agent_result(rows, m) for m in sorted(cut) + list(EXTRA)}}
     for m in AGENTS:
         res["agents"][m]["null_permute_arm_within_seed"] = null_permute(status_rows, m)
-    for m in cut:
+    for m in list(cut) + list(EXTRA):
         res["report_only"][m]["null_permute_arm_within_seed"] = null_permute(rows, m)
     # Status (PREREG s4)
     rej, complete = [], {}

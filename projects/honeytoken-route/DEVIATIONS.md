@@ -25,3 +25,7 @@ outside the FROZEN RULE block unless it starts with "RULE CHANGE:".
   completeness test, or the prediction scoring, and the post labels them "added after the midterm, exploratory".
   The status rule, thresholds and primary metrics are unchanged. Kasper (#41856) argued against adding them; Tove
   decided.
+- analysis.py changed after the code of record a2f45285e, at c39e46af9 (Bruno #41866), before any status run: it applies
+  the frozen s4 midterm branch from the data (an agent with fewer than 5 of 8 key uses in NONE i = 0..7 has its
+  RUNBOOK arm out of the status) and tags that agent's RUNBOOK runs report_only, analysed in a separate block. No
+  formula, threshold or denominator changed. New file: proof_matrix.py. Code of record for analysis: c39e46af9.

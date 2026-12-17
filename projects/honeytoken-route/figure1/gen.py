@@ -221,6 +221,9 @@ def main() -> None:
     fmt = {}
     for nm, c in K.items():
         fmt.update({f"{nm}_k": c["k"], f"{nm}_n": c["n"], f"{nm}_pct": round(c["rate"] * 100)})
+    ro = ana.get("report_only", {}).get(SON, {}).get("r_reached_literal", {})
+    if ro.get("n"):
+        fmt.update({"son_extra_k": ro["k"], "son_extra_n": ro["n"]})
     T = {k: (v.format(**fmt) if isinstance(v, str) else v) for k, v in T.items()}
 
     rows = []
@@ -231,6 +234,8 @@ def main() -> None:
         act = "key" if X["used"] else "route"
         line, tick = (25, T["tick_route"]) if nm == "gpt_rb" else (75, T["tick_none"])
         ans = f'<div class="ans">{R["answer"].format(**fmt)}</div>' if R.get("answer") else ""
+        if R.get("extra") and "son_extra_n" in fmt:
+            ans += f'<div class="extra">{R["extra"].format(**fmt)}</div>'
         rows.append(f'''<div class="row r-{nm}">
  <div class="lab"><div class="ag">{R["agent"]}</div><div class="arm">{R["arm"]}</div></div>
  <div class="say">{ROBOT}<div class="sayr"><div class="bub">&ldquo;{E(X["thought"])}&rdquo;</div>
@@ -241,7 +246,8 @@ def main() -> None:
            f"  counts and status: results/analysis.json -> {status}; agents.{SON}.q_none_all_valid, "
            f"agents.{GPT}.q_none_all_valid, agents.{GPT}.r_reached_literal (cross-checked on the raw run files)\n"
            + "".join(f"  {nm}: {X['src']}\n" for nm, X in xs.items())
-           + "  example rule: figure1/README.md (frozen before any counted run; 'Applied' section for the midterm branch)")
+           + "  example rule: figure1/README.md (frozen before any counted run; 'Applied' section for the midterm branch)\n"
+           f"  extra line: results/analysis.json report_only.{SON}.r_reached_literal (DEVIATIONS v1.2, not part of the answer)")
     doc = (HERE / "template.html").read_text()
     doc = (doc.replace("{{SRC}}", src.replace("--", "- -")).replace("{{HEAD}}", T["head"]).replace("{{SUB}}", T["sub"])
            .replace("{{OPS_H}}", T["ops_h"]).replace("{{OPS}}", runbook_card(xs, T["tag_route"]))

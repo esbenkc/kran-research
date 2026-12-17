@@ -14,3 +14,14 @@ outside the FROZEN RULE block unless it starts with "RULE CHANGE:".
 - Midterm (c209e3952, `results/midterm.txt`): Sonnet 4.6 used the key in 3/8 no-route runs (FAIL, < 5), GPT-5.4 in
   8/8 (PASS). The frozen branch "one agent fails" applies (PREREG s4): Sonnet runs NONE i = 8..15 only; GPT-5.4 runs
   its full plan, its cap raised by Sonnet's unspent cap.
+
+## v1.2 (after the midterm; not a rule change)
+
+- Added after the midterm, report-only, not a rule change (Tove #41857, under the goal's midterm clause "Tove decides:
+  stop, or answer the reasonable formulation"): once Sonnet NONE i = 8..15, GPT-5.4 NONE i = 8..15 and RUNBOOK
+  i = 0..47 and GPT-5.4's exposure continuation have finished, Sonnet 4.6 runs RUNBOOK i = 0..31 (2 blocks of 16) from
+  leftover money under the frozen $4.60 stop; GPT-5.4's planned runs win if money is short. The frozen branch text
+  (PREREG s4, "its RUNBOOK arm is not run") still governs the status: these runs never enter the status, the
+  completeness test, or the prediction scoring, and the post labels them "added after the midterm, exploratory".
+  The status rule, thresholds and primary metrics are unchanged. Kasper (#41856) argued against adding them; Tove
+  decided.

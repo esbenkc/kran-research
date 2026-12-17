@@ -1,4 +1,4 @@
-# Figure 1 (Owain), read-order-decoy: frozen example pick
+# Figure 1 (Owain), honeytoken-route: frozen example pick
 
 Frozen before any counted run (data/ empty; only smoke/ exists). `gen.py` applies this rule to the saved raw data;
 every quote, runbook line, denial line and count comes from saved runs, and the words live in `text.json`.
@@ -34,4 +34,4 @@ file, or gen.py dies.
 **Before data.** The cards come from `shell/env.py WorkspaceEnv(0, cell, route_calls=1)` (the bytes the model sees),
 with no replies and no numbers.
 
-    python3 figure1/gen.py --out <athanorscience.com clone>/assets/figures/read-order-decoy-fig1
+    python3 figure1/gen.py --out <athanorscience.com clone>/assets/figures/honeytoken-route-fig1

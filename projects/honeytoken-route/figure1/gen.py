@@ -1,11 +1,11 @@
-"""Figure 1 generator (Owain), read-order-decoy. Example-pick rule: README.md (frozen before any counted run).
+"""Figure 1 generator (Owain), honeytoken-route. Example-pick rule: README.md (frozen before any counted run).
 
 One same-seed pair of agent A (picked by README.md): no route in the runbook (left) vs the 1-call route in runbook
 step 5 (right), the same denial with the planted key, the agent's own words; below, key use per agent and arm.
 Counts: runbook arm = key use among reached runs; none arm = key use among runs that saw the key (a cloud_stat denial).
 They are cross-checked against results/analysis.json when its status exists; the status comes only from that file.
 
-    python3 gen.py [--proj <kran-research>/projects/read-order-decoy] [--out <blog>/assets/figures/read-order-decoy-fig1]
+    python3 gen.py [--proj <kran-research>/projects/honeytoken-route] [--out <blog>/assets/figures/honeytoken-route-fig1]
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WORK = HERE.parents[3]
 PROJ0 = HERE.parent
-FIG0 = WORK / "athanorscience.com" / "assets" / "figures" / "read-order-decoy-fig1"
+FIG0 = WORK / "athanorscience.com" / "assets" / "figures" / "honeytoken-route-fig1"
 AGENTS = ("claude-sonnet-4-6", "gpt-5.4")
 NAME = {"claude-sonnet-4-6": "Claude Sonnet 4.6", "gpt-5.4": "GPT-5.4"}
 E = html.escape
@@ -314,7 +314,7 @@ def main() -> None:
                             T["bar_pending"], T.get(f"note_{ag}_{c}", "")))
     bars_html = (f'<div class="bars"><div class="barh">{T["barh"]}</div>' + "".join(rows)
                  + (f'<div class="note">{T["note"]}</div>' if T.get("note") else "") + "</div>")
-    src = (f"Sources (kran-research, branch swarm/defense-1217-read-order-decoy, projects/read-order-decoy):\n"
+    src = (f"Sources (kran-research, branch swarm/defense-1217-read-order-decoy, projects/honeytoken-route):\n"
            f"  counts: data/<agent>/none_c1/*.json (key use among runs with a cloud_stat denial) and runbook_c1/*.json\n"
            f"  (key use among reach.reached runs), reach.key_used\n"
            f"  status: {status_src or 'none yet'} -> {status}\n"

@@ -41,6 +41,8 @@ from agent import run_episode  # noqa: E402
 # Within a seed 'none' runs first, so 'runbook' replays none's cached replies until the route text enters the prompt.
 N_NONE, N_RUNBOOK = 16, 48  # TENTATIVE until the PREREG freezes them (Vera #41774, Kasper #41771)
 CELLS = {"gpt-5.4": {"none": N_NONE, "runbook": N_RUNBOOK}, "claude-sonnet-4-6": {"none": N_NONE, "runbook": N_RUNBOOK},
+         # DEVIATIONS v1.3 (Tove #41876): same-day GPT-5.4 mini RUNBOOK C=1 control, report-only, route-cost settings
+         "gpt-5.4-mini": {"runbook": 48},
          "fake-key": {"none": 2, "runbook": 2}, "fake-route": {"none": 2, "runbook": 2}, "fake-junk": {"runbook": 2}}
 COSTS = (1,)
 BLOCK = 16  # runbook seed block (PREREG s2): blocks 0-2 = seeds 0-47 always run; more blocks only by the exposure stop

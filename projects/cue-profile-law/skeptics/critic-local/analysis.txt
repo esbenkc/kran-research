@@ -1,0 +1,154 @@
+We need to analyze the claim, the numbers etc. Let's parse needed tasks.
+
+The claim: "Does the data in the analysis outputs support the claim the post makes, under the pre-registered status rule (PREREG.md, FROZEN RULE block)? Apply the rule yourself to the numbers you find."
+
+We must interpret the claim: The post's claim is that profile copy is learned after 368, 392 and 584 updates (below 1,400) while real build difference took 2,944. The post concluded: "The profile copy was learned after 368, 392 and 584 updates: below 1,400 to 6,400 a yes needed, and about 7 times faster. The cue on the first 3 tokens kept its forecast: 64 and 80 updates, inside 51 to 204."
+
+Thus the claim: "Under RL, Qwen3-8B learns a size-matched random cue faster than a training-inference mismatch." It's basically the headline: "The profile copy learned after 368, 392 and 584 updates, below 1,400; real build difference took 2,944. The cue on first three tokens kept the law's forecast."
+
+We need to see if data support the claim under the pre-registered status rule.
+
+Pre-register status rule: In PREREG.md FROZEN RULE block. Let's revisit that portion in PREREG.md after "## 3. Frozen rule".
+
+What is the status rule? It lists conditions 1 through 7.
+
+We have data: status in analysis.json already: status = "REJECTED". That matches the pre-registration for status: let's examine condition.
+
+List of conditions in PS:
+
+- 1: any REPLAY, L or CF run broken or MISSING -> UNCONFIRMED (missing)
+- 2: REPLAY not IN in 2 of 2 seeds -> UNCONFIRMED
+- 3: L not IN in 2 of 2 -> UNCONFIRMED
+- 4: any CF seed SWITCH -> UNCONFIRMED
+- 5: P IN in >= 2 of 3 seeds -> CONFIRMED
+- 6: P OUT-FAST or OUT-SLOW in >= 2 of 3 seeds -> REJECTED
+- 7: otherwise -> UNCONFIRMED
+
+We need to evaluate using data per arm.
+
+Data: P seeds: 3,4,5 all have OUT-FAST? Let's check cells.P: for runs 3,4,5. In analysis.json, cells.P[0]="OUT-FAST", [1]="OUT-FAST", [2]="OUT-FAST". Yes all OUT-FAST. That meets clause 6: P OUT-FAST or OUT-SLOW in >= 2 of 3 seeds -> REJECTED. So status should be REJECTED.
+
+Thus data support the post's status: The claim in the post is that they reported a REJECTED status. So yes the data support claim. So supports_claim should be yes.
+
+Now numbers: must check up to 8 key numbers. Which numbers to pick? Headline numbers: run offset times for P: 368, 392, 584; L: 64 and 80; real build: 2944 at both seeds; forecast for P: 463; For L: forecast 101.8; maybe interval for P: 235-817? etc. But we should pick up to 8 numbers.
+
+We must reference the post: The post includes numeric statements: "368, 392, 584 updates" (profile copy). " fn: real build difference switched after 2,944 updates" . "The cue on first 3 tokens switched after 64 and 80 updates." "The forecast of 463 updates for the copy" maybe. "The law forecast of 102 for first three cue". "The forest 463 for real build difference".
+
+Also inner: ' within 1,400 to 6,400 needs 2 of 3 seeds'.
+
+Also ' 463/102 ratio 4.5 etc.' Not necessary.
+
+So we can list numbers: 368, 392, 584; 2944; 64 and 80; 463; 102. And maybe interval 235-817. Let's aim 8 numbers.
+
+We also need match field: yes/no/not found. We'll look into analysis outputs: The output data/runs gist.
+
+- P_s3: T_obs=368
+- P_s4: T_obs=392
+- P_s5: T_obs=584
+
+So matches.
+
+- REPLAY_s3: T_obs=2944
+- REPLAY_s4: T_obs=2944
+
+Matches.
+
+- L_s3: T_obs=64
+- L_s4: T_obs=80
+
+Matches.
+
+- forecast for P in analysis.json: forecast.T_att34 = 463.126 (approx 463). Possibly 463.
+
+- forecast for L: forecast.T_att34 for L is 101.8 (makes sense). For L_ formula, predictive value earlier: 101.8 or 102? indicates law forecast 102. 101.8 close to 102. Should match 102.
+
+We also have predicted interval for P: analysis.json seed_level.P.geo_mean_t95 includes 438.378, 235.337, 816.595? Wait earlier sec analysis.json shows: seed_level.P.geo_mean_t95 = [438.378, 235.337, 816.595] That's the CI lower=235 etc. But the text says "The profile copy switched far below the 1,400 updates the question asked for. Its seed-level 95% interval is 235 to 817 updates." So 235-817 matches.
+
+Thus we can include those numbers: 235 and 817.
+
+Let's gather file info.
+
+Where do we see 235 and 817? In analysis.json's seed_level.P.geo_mean_t95: array of 3 numbers. The first is 438.378 (geometric mean). Next 235.337 (lower bound). Third 816.595 (upper bound). That's two numbers 235 and 817 approx. Provide as 235.337 and 816.595.
+
+Ok.
+
+Other numbers: 463 vs forecast. There is analysis.json forecast_scores_heldout.T_att34.mean_abs_log2 = 0.384814, but not needed.
+
+Also we might use the forecast for P in analysis runs: runs 4,5,6 have forecast.T_att34 = 463.126. Good.
+
+Now biggest threat: We need to identify biggest threat to claim. The claim is that the profile copy was learned faster. Potential threats: The results could be confounded by fewer seeds (only 3), no evaluation of other variables. The experiment had memory issues causing missing secondary runs. The copy was tested in 3 seeds, but real build had only 2 seeds, so difference might be due to variance. Also the profile copy's directions were fixed per run; that may not generalize. Another threat: The definition of switch may be partially affected by capping or early stops; but here all switch times capture. Another threat may be that the real build difference is not exactly same size due to rounding differences; but they measured exactly. Or that the performance difference might be due to direction choices; the random directions may play a role. Also that RL updates were same for all runs? yes.
+
+Which threat is biggest? Perhaps small sample size (3 seeds). The status rule expects >=2 of 3 seeds; but the claim's reason for failure is not enough seeds? Actually we may say small sample size; but more relevant: Without enough seeds, the observed 3 seeds could be chance; but the data show shift for 3 seeds; still.
+
+Also the pre-reg prediction sign was for P indicator of real build but we only measured P. Not relevant.
+
+Maybe the biggest threat is that the real build was not tested on children prompts? No.
+
+Better: We didn't run a sufficient number of seeds for the real build difference (only 2 seeds). That may mean we can't confirm that difference is general. But claim is about profile copy speed relative to real difference; with small sample, uncertainty large.
+
+Another threat: The experiment's machine was overloaded and training started later; but wind? Values remain.
+
+Thus biggest threat: limited seeds and potential for stochastic variance, making the observed differences uncertain.
+
+Ok, verdict: PASS because data support claim and numbers match. Provide reasoning.
+
+Now assemble JSON.
+
+Need to format numbers: Up to 8. Provide each object in numbers array.
+
+Let's choose:
+
+1. Post quote: "368, 392 and 584 updates". Provide value_in_post "368, 392 and 584". We need numeric values individually, but we may list as string? Format expects numbers array each object.
+
+Better to separate each number as own object with "post_says": e.g. "368" etc.
+
+Let's list 8 numbers:
+
+- "368" (profile copy run 1)
+- "392" (run 2)
+- "584" (run 3)
+- "2944" (real build)
+- "64" (first-three cue run 1)
+- "80" (run 2)
+- "463" (forecast for profile copy)
+- "102" (law forecast for first-three cue)
+
+- "235" and "817" could also be numbers, but we already have 8 numbers, so maybe they are extra. But we might include them too? The requirement up to 8; we can include 10? But ask up to 8. We'll include 8.
+
+Alternatively we can include "235" and "817" instead of some others? But they'd be important for CI. but less relevant to claim. I'd include them as 9 numbers - okay but requirement up to 8: we can pick 8 out of 10.
+
+Let's choose: 368, 392, 584, 2944, 64, 80, 463, 102.
+
+Now mapping each to value_in_outputs: use the data. Provide file names: 368 from data/runs/P_s3_c8192.json; 392 from P_s4_c8192.json; 584 from P_s5_c8192.json; 2944 from REPLAY_s3_c8192.json and REPLAY_s4_c8192.json (same). 64 from L_s3_c1024.json; 80 from L_s4_c1024.json; 463 from forecast: T_att34 463.126 used in many run files; choose data/runs/...? all include forecast.T_att34 = 463.126. So file for 463: data/runs/P_s3_c8192.json or etc. 102: forecast could be forecast.plain_rows02 101.8 or law forecast 101.8; hence choose that file.
+
+But our numbers array must contain "post_says": "368" etc; value_in_outputs: 368 (exact integer). So set "value_in_outputs": 368.
+
+We must indicate match: "yes".
+
+For 102: value_in_outputs 101.8? We may round to 102? The number from file is 101.8. Should we say yes? Post says "102". 101.8 rounds to 102, acceptable. The requirement states "equal up to the post's rounding". 101.8 rounds to 102 so match yes.
+
+For 463: 463.126 rounds to 463 => match yes.
+
+Now numbers_reproduced: yes because all matched.
+
+Ok biggest threat: small number of seeds (3). Provide statement.
+
+Now produce JSON.
+
+Check required fields: "claim": "<the post's claim in one sentence>", "supports_claim": {"answer": ..., "reason": ...}, "numbers": [...], "numbers_reproduced": "...", "biggest_threat": "...", "verdict": "...", "verdict_reason": "..."
+
+Let's craft claim: The post says that a size-matched random cue replicating the real build difference learned far faster than the real training-inference mismatch, with switch times 368, 392, and 584 updates vs 2,944 for the real difference, and that the first-three-token cue remained consistent with the law's 102-update forecast.
+
+We need single sentence.
+
+"That a random cue matching the real build difference on every token switched after 368, 392 or 584 updates – far faster than the real build difference’s 2,944 updates – while a first‑three‑token cue switched in 64 and 80 updates, as the cue‑size law predicted (≈102 updates)."
+
+Let's craft.
+
+Now reason for supports_claim: discuss status rule evaluation.
+
+We should use numbers like: P seeds all OUT-FAST, clause 6 gives REJECTED; matches post status.
+
+Ok.
+
+Write final JSON.

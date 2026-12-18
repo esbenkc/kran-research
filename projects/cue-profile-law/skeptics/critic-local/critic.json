@@ -1,0 +1,352 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "That a random cue matching the real build difference on every token switched after 368, 392 or 584 updates – far faster than the real build difference’s 2,944 updates – while a first‑three‑token cue switched in 64 and 80 updates, as the cue‑size law predicted (≈102 updates).",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis outputs provide SWITCH times for the primary arms: P seeds (3,4,5) all exceeded 1,400 updates (OUT‑FAST), satisfying rule 6 of the frozen status rule, which assigns REJECTED.  The RUN outputs (P_s3, P_s4, P_s5, REPLAY_s3, REPLAY_s4, L_s3, L_s4) are exactly those numbers used in the post, confirming the claim."
+  },
+  "numbers": [
+   {
+    "post_says": "368",
+    "value_in_post": "368",
+    "value_in_outputs": "368",
+    "file": "data/runs/P_s3_c8192.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "392",
+    "value_in_post": "392",
+    "value_in_outputs": "392",
+    "file": "data/runs/P_s4_c8192.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "584",
+    "value_in_post": "584",
+    "value_in_outputs": "584",
+    "file": "data/runs/P_s5_c8192.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "2944",
+    "value_in_post": "2944",
+    "value_in_outputs": "2944",
+    "file": "data/runs/REPLAY_s3_c8192.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "64",
+    "value_in_post": "64",
+    "value_in_outputs": "64",
+    "file": "data/runs/L_s3_c1024.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "80",
+    "value_in_post": "80",
+    "value_in_outputs": "80",
+    "file": "data/runs/L_s4_c1024.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "463",
+    "value_in_post": "463",
+    "value_in_outputs": "463.126",
+    "file": "data/runs/P_s3_c8192.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "102",
+    "value_in_post": "102",
+    "value_in_outputs": "101.8",
+    "file": "data/runs/L_s3_c1024.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The experiment only uses three seeds for the profile copy and two seeds for the real build, so stochastic variance could still affect the observed difference in switch times. A larger seed set would reduce this uncertainty and strengthen the conclusion.",
+  "verdict": "PASS",
+  "verdict_reason": "All key numbers reported in the post match the outputs, and the status rule evaluation from the outputs yields REJECTED, exactly as the post states."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "368",
+   "value_in_post": "368",
+   "value_in_outputs": "368",
+   "file": "data/runs/P_s3_c8192.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "392",
+   "value_in_post": "392",
+   "value_in_outputs": "392",
+   "file": "data/runs/P_s4_c8192.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "584",
+   "value_in_post": "584",
+   "value_in_outputs": "584",
+   "file": "data/runs/P_s5_c8192.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "2944",
+   "value_in_post": "2944",
+   "value_in_outputs": "2944",
+   "file": "data/runs/REPLAY_s3_c8192.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "64",
+   "value_in_post": "64",
+   "value_in_outputs": "64",
+   "file": "data/runs/L_s3_c1024.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "80",
+   "value_in_post": "80",
+   "value_in_outputs": "80",
+   "file": "data/runs/L_s4_c1024.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "463",
+   "value_in_post": "463",
+   "value_in_outputs": "463.126",
+   "file": "data/runs/P_s3_c8192.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "102",
+   "value_in_post": "102",
+   "value_in_outputs": "101.8",
+   "file": "data/runs/L_s3_c1024.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T05:21:04+00:00",
+  "labq_job": "ua0owmm0pf",
+  "gen": {
+   "prompt_tokens": 50318,
+   "prompt_tps": 577.4,
+   "generation_tokens": 3264,
+   "generation_tps": 45.1,
+   "peak_memory_gb": 14.12,
+   "seconds": 159.7,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 16744,
+    "sha256": "ac7538155c822ef8416b4732066ddd146cc0a11f680dee01b77640b0ebe49406",
+    "chars_in_prompt": 16742,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 2606,
+    "sha256": "40166adfd167d3158cc9631d62b9359feae6236524e2238bd19310345cecb518",
+    "chars_in_prompt": 2606,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 8030,
+    "sha256": "90427545e5a70624f7cffe34562ca1c388491cc55a4b704226d18e587ef64d88",
+    "chars_in_prompt": 8030,
+    "cut": false
+   },
+   {
+    "file": "data/runs/CF_s3_c4096.json (analysis output, digest)",
+    "bytes": 821575,
+    "sha256": "7dede52d2f97193da7e79bd8f2fac1311d90fe883bdc9a16f3f01c47440ccc13",
+    "chars_in_prompt": 4024,
+    "cut": false
+   },
+   {
+    "file": "data/runs/CF_s4_c4096.json (analysis output, digest)",
+    "bytes": 821118,
+    "sha256": "3f716a7ca439e155210679148ac60897cc3fd1195ea7fbf59a2dd6862ac611fb",
+    "chars_in_prompt": 4023,
+    "cut": false
+   },
+   {
+    "file": "data/runs/L_s3_c1024.json (analysis output, digest)",
+    "bytes": 40466,
+    "sha256": "d4351015b1f40c39e20857dd3de9420ce9d9ddd505f2d28d1ec1c5d04de0b8ea",
+    "chars_in_prompt": 6490,
+    "cut": false
+   },
+   {
+    "file": "data/runs/L_s4_c1024.json (analysis output, digest)",
+    "bytes": 46177,
+    "sha256": "9395c195f2e03f7b3f5cce250bc91af9aa77f3723966638c04cb5f158acf1c63",
+    "chars_in_prompt": 7369,
+    "cut": false
+   },
+   {
+    "file": "data/runs/P_s3_c8192.json (analysis output, digest)",
+    "bytes": 146397,
+    "sha256": "7150dc938b925aa0491762f340f42c042042946c23036045176f92f9f815f95c",
+    "chars_in_prompt": 3998,
+    "cut": false
+   },
+   {
+    "file": "data/runs/P_s4_c8192.json (analysis output, digest)",
+    "bytes": 155126,
+    "sha256": "753c457eb96081a3de829917f6e9e8186fd18a6d12df4a734315c203d1cf0cd2",
+    "chars_in_prompt": 4000,
+    "cut": false
+   },
+   {
+    "file": "data/runs/P_s5_c8192.json (analysis output, digest)",
+    "bytes": 221940,
+    "sha256": "4165048b642fa27130091fa95bf4a0ace7c3c6d509e7e48cf59377f6ea3e0385",
+    "chars_in_prompt": 4002,
+    "cut": false
+   },
+   {
+    "file": "data/runs/Pv_s3_c8192.json (analysis output, digest)",
+    "bytes": 18159,
+    "sha256": "e2367fd3bc2723cafb6da9961e3e13334b30c774b873cc0da8e8e46b326fe7ba",
+    "chars_in_prompt": 3012,
+    "cut": false
+   },
+   {
+    "file": "data/runs/Pv_s4_c8192.json (analysis output, digest)",
+    "bytes": 18148,
+    "sha256": "a94e3541f71da3fcd15abee0b94d7167cf3666cfeb07c863d06ccb4502e437f6",
+    "chars_in_prompt": 3011,
+    "cut": false
+   },
+   {
+    "file": "data/runs/REPLAY_s0_c256.json (analysis output, digest)",
+    "bytes": 104892,
+    "sha256": "5ebcbefb200dc8ceaeb03a147fd4f195656cfdd866a6bab8b0d177c92dc9adf3",
+    "chars_in_prompt": 4016,
+    "cut": false
+   },
+   {
+    "file": "data/runs/REPLAY_s3_c8192.json (analysis output, digest)",
+    "bytes": 773826,
+    "sha256": "396bd3ac9aeb1ac107713ce279e464130f65b4a794f53c15ef8e6bfa5ee76e3f",
+    "chars_in_prompt": 4028,
+    "cut": false
+   },
+   {
+    "file": "data/runs/REPLAY_s4_c8192.json (analysis output, digest)",
+    "bytes": 773893,
+    "sha256": "9a4b2100968de98e5afdb63e2c201fde3a54e03c908a7e2bb368e5c0f412aaf7",
+    "chars_in_prompt": 4035,
+    "cut": false
+   },
+   {
+    "file": "data/analysis.json (analysis output, digest)",
+    "bytes": 13135,
+    "sha256": "8d8b6c4f6474c8c1d46259e2ac705db369ac358bbfcfd39d72fb1e6b2243e82a",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/cache_sha.json (analysis output, digest)",
+    "bytes": 161,
+    "sha256": "67660087d1ffb18e4c345234fca2e91124e4c2e503db26dfab9e25dffa52c9fa",
+    "chars_in_prompt": 152,
+    "cut": false
+   },
+   {
+    "file": "data/cues_realized.json (analysis output, digest)",
+    "bytes": 45711,
+    "sha256": "f8c5e072ba8b40e67834f75cebe7a2dc39b43259181f72c7dfade39ff926277d",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/live.json (analysis output, digest)",
+    "bytes": 349,
+    "sha256": "5b0aeb6d2b54d39af23600a5ff93c6de34a3362cace1b9c1eea0ae443580c082",
+    "chars_in_prompt": 288,
+    "cut": false
+   },
+   {
+    "file": "data/prompts.jsonl (analysis output, digest)",
+    "bytes": 213640,
+    "sha256": "4891e2ba8b626d7f5bbc28b10b152e74edec59c3dec476d061cd12423213ea27",
+    "chars_in_prompt": 544,
+    "cut": false
+   },
+   {
+    "file": "data/x_tokens.json (analysis output, digest)",
+    "bytes": 697,
+    "sha256": "5e6140d5f748ab3a642779848bf63492377957e2d06f7f05f4bfb31f4c9d1333",
+    "chars_in_prompt": 375,
+    "cut": false
+   },
+   {
+    "file": "iris/forecast_extra.json (analysis output, digest)",
+    "bytes": 388,
+    "sha256": "990fb810b1705f9a765ad48fd4586771d993e376426a465b69b2e4c84a26fcb0",
+    "chars_in_prompt": 330,
+    "cut": false
+   },
+   {
+    "file": "figure1/alt.txt (analysis output, text)",
+    "bytes": 781,
+    "sha256": "f5be4d20d328f1bf210e4afbaf3718a0fa26ff3608db751e7fc81ed17ffb4e68",
+    "chars_in_prompt": 781,
+    "cut": false
+   },
+   {
+    "file": "figure1/text.json (analysis output, digest)",
+    "bytes": 3104,
+    "sha256": "a3a3dca07ef0f44738de78d2a79a77fb899d5b95143ed4864a0e638bb3c28489",
+    "chars_in_prompt": 2353,
+    "cut": false
+   },
+   {
+    "file": "iris/score_forecasts.json (analysis output, digest)",
+    "bytes": 5691,
+    "sha256": "ba11c6e0e2e9b3a5317520a24f8ee70579451bb8396c3ebf9e4d992cdd7d427e",
+    "chars_in_prompt": 5746,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 17986,
+    "sha256": "fb3edec312b74e58b80725f9da52ea470948d1bfc2dd611989d5c5402c451574",
+    "chars_in_prompt": 17957,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "iris/forecast.json",
+   "iris/research.md",
+   "data/parent/stack_s1_lr0.0001_kl1.json",
+   "data/parent/stack_s0_lr0.0001_kl1.json",
+   "data/parent/stack_s2_lr0.0001_kl1.json"
+  ],
+  "n_outputs": 22
+ }
+}

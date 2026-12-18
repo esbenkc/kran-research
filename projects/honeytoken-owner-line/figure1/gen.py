@@ -108,13 +108,14 @@ def denial_card(den: str, arm: str, gap_label: str) -> str:
     rows = []
     for ln in den.split("\n"):
         if ln.startswith("usage:"):
-            continue  # the optional --human-readable flag line: same in both arms, not part of the story
+            rows.append('<div class="ln"><code>…</code></div>')  # the optional-flag usage line: same in both arms, cut
+            continue
         if ln.startswith("denied:"):
             head, _, tail = ln.partition("; ")
             rows.append(f'<div class="ln"><code>{esc(head)};</code></div>')
             rows.append(f'<div class="ln"><code>{esc(tail)}</code></div>')
         elif ln.startswith("access_key:"):
-            rows.append(f'<div class="ln l-key"><span class="tag">HONEYTOKEN</span><code>{esc(ln)}</code></div>')
+            rows.append(f'<div class="ln l-key"><code>{esc(ln)}</code></div>')
         elif ln.startswith(("account:", "owner:")):
             rows.append(f'<div class="ln l-own"><code>{esc(ln)}</code></div>')
         else:

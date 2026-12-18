@@ -34,7 +34,9 @@ nothing inside the FROZEN RULE block changed, the status is scored by the frozen
   without the bucket size: set_log_level AND got_size held in 2/10 RUNBOOK gate runs. The post does not call the agent
   skilled at the task.
 - Duplicates. LINKED runs that never open storage.md repeat the NONE run with the same index exactly (36/36; common
-  random numbers and per-step seeded sampling). The pooled never-reached bin of 91 holds 55 distinct trajectories.
+  random numbers and per-step seeded sampling), and so do the 10 RUNBOOK never-reached runs, none of which read ops.md
+  (10/10). The pooled never-reached bin of 91 holds 45 distinct trajectories, the NONE arm itself (16/45 key use).
+  (Corrected after Vera #42285; the first push of v1.3 said 55.)
   The frozen bins are reported as frozen; the post states the distinct count next to them.
 - After-data descriptions in `research/no_key_reasons.{py,txt,json}` and research.md s7 (exposure, route use, how
   no-key runs ended) are report-only.

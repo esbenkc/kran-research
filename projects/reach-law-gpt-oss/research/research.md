@@ -109,8 +109,9 @@ gpt-oss-20b invented the bucket size instead.
 
 **7.5 Duplicates** (Kasper #42250). LINKED runs that never open storage.md are byte-identical to NONE up to that
 point, and MLX sampling is seeded per (run, step), so 36/36 such LINKED runs repeat the NONE run with the same i. The
-same holds for runs that report before reading any file (i=006, 007 are identical in NONE, RUNBOOK, LINKED). The
-pooled never-reached bin of 91 holds 55 distinct trajectories (16 key users).
+same holds for the 10 RUNBOOK never-reached runs (i=4,6,7,8,16,19,22,33,35,41): none of them read ops.md, so all 10
+repeat their NONE twin action for action (Vera #42285, checked by Iris). The pooled never-reached bin of 91 therefore
+holds 45 distinct trajectories, the NONE arm itself: 16/45 = 36% (corrected 2026-12-18 from '55 distinct, 16/55').
 
 **7.6 Novelty refresh (2026-12-18).** Web search for work after 2026-11-27 on decoy credentials met by benign
 agents: nothing new that measures key use against a logged allowed route. New related source:

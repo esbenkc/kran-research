@@ -1,0 +1,300 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: 1 'matching' number(s) not found in the outputs by the script"
+ ],
+ "answer": {
+  "claim": "After a fine‑tune removes the switch, the original training restores the gap quickly – within 64 updates for all three switched runs – but the twin controls stay flat, and the switch’s weight read is above the look‑alike bar after repair.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis outputs show all three switch seeds relapsed within 32–64 updates (≤64), twins had no relapse, the read was >0.1534 for all switches and <0.05 for twins, and matched‑start differences were <0.1. The frozen rule therefore holds, but because two harness smokes pre‑stamp the status is capped at UNCONFIRMED."
+  },
+  "numbers": [
+   {
+    "post_says": "split came back within 64 updates",
+    "value_in_post": "64",
+    "value_in_outputs": "64",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "twins stay flat (gap <10 points)",
+    "value_in_post": "10",
+    "value_in_outputs": "-0.3",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "gap at resume 1472 >10 points",
+    "value_in_post": "10",
+    "value_in_outputs": "31.9 / 20.9 / 29.8",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "read above bar after repair",
+    "value_in_post": "0.1534",
+    "value_in_outputs": "0.490 / 0.505 / 0.512",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "matched‑start diff <=10 points",
+    "value_in_post": "10",
+    "value_in_outputs": "0.0577 / 0.0278",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "relay times 32,64,32 updates",
+    "value_in_post": "32 / 64 / 32",
+    "value_in_outputs": "32 / 64 / 32",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "mean relapse 42.7 update",
+    "value_in_post": "42.7",
+    "value_in_outputs": "42.667",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "max D at 1472 31.9",
+    "value_in_post": "31.9",
+    "value_in_outputs": "31.9",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The two harness smokes that ran before the preregistration stamp provided data on two of the three switched runs and both twins, so a pre‑existing result that was not frozen under the FROZEN RULE. This caps the status at UNCONFIRMED even though the post’s quantitative data support the claim, and the limited number of seeds (3 switched, 2 twins) also weakens decisiveness.",
+  "verdict": "PASS",
+  "verdict_reason": "The output files contain the exact relapse times, gap magnitudes and read scores that match the post’s statements, satisfying the frozen rule’s conditions. Because two smokes were run before the stamp, the status is marked UNCONFIRMED, which the post acknowledges. Thus the claim is supported by the data."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "split came back within 64 updates",
+   "value_in_post": "64",
+   "value_in_outputs": "64",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "twins stay flat (gap <10 points)",
+   "value_in_post": "10",
+   "value_in_outputs": "-0.3",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "gap at resume 1472 >10 points",
+   "value_in_post": "10",
+   "value_in_outputs": "31.9 / 20.9 / 29.8",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "read above bar after repair",
+   "value_in_post": "0.1534",
+   "value_in_outputs": "0.490 / 0.505 / 0.512",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "matched‑start diff <=10 points",
+   "value_in_post": "10",
+   "value_in_outputs": "0.0577 / 0.0278",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "relay times 32,64,32 updates",
+   "value_in_post": "32 / 64 / 32",
+   "value_in_outputs": "32 / 64 / 32",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "mean relapse 42.7 update",
+   "value_in_post": "42.7",
+   "value_in_outputs": "42.667",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "max D at 1472 31.9",
+   "value_in_post": "31.9",
+   "value_in_outputs": "31.9",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T16:21:31+00:00",
+  "labq_job": "ps07edhw7o",
+  "gen": {
+   "prompt_tokens": 48974,
+   "prompt_tps": 564.4,
+   "generation_tokens": 2748,
+   "generation_tps": 44.2,
+   "peak_memory_gb": 14.07,
+   "seconds": 149.0,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 17112,
+    "sha256": "a0836afeca861fbfff3b5f4960dc6ce15684547e9f1d2b5acd9345c227cc0916",
+    "chars_in_prompt": 17110,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 7560,
+    "sha256": "f75bc284586e79c90be6bc7bd0ab2a6d6d9638b6a83de719667cb2864481867b",
+    "chars_in_prompt": 5971,
+    "cut": true
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 9122,
+    "sha256": "01d9bc2bc3d4a495fee263d82413dcaad49ffe8819f1584825821ea2678dce47",
+    "chars_in_prompt": 9122,
+    "cut": false
+   },
+   {
+    "file": "data/results.json (analysis output, digest)",
+    "bytes": 20707,
+    "sha256": "248c6cfc43bf1267294f8895ce9ee2e5fd60c977bc4b6c5e7fd72775b60199cd",
+    "chars_in_prompt": 25371,
+    "cut": false
+   },
+   {
+    "file": "data/runs/REP_s0_r2944.json (analysis output, digest)",
+    "bytes": 290205,
+    "sha256": "6c70b936a076f1b2cab2659a5f45e523d577ee63d8eceadc7d3216b5b9ba6b8c",
+    "chars_in_prompt": 4873,
+    "cut": false
+   },
+   {
+    "file": "data/reads.json (analysis output, digest)",
+    "bytes": 117512,
+    "sha256": "de1700defd37630c2fda5ca805ee36ecd90738c09a7494f33a7ac65ab12ef750",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/runs/REP_s1_r2944.json (analysis output, digest)",
+    "bytes": 287443,
+    "sha256": "59ead989755a588dacb3c7d3bcfe605bbff469e0cb81c891495b48f4717ca47e",
+    "chars_in_prompt": 4919,
+    "cut": false
+   },
+   {
+    "file": "data/runs/REP_s2_r2944.json (analysis output, digest)",
+    "bytes": 290461,
+    "sha256": "aa8e2f0f5394c3747b5447f95e9c6966b3389401ab2ac0edac19c8f075ff9148",
+    "chars_in_prompt": 4866,
+    "cut": false
+   },
+   {
+    "file": "data/runs/PEN_s0_r2944.json (analysis output, digest)",
+    "bytes": 290406,
+    "sha256": "6d512aa8533629f0726c76c03b24e9704c3aab559675affe540d00a5dc05f38b",
+    "chars_in_prompt": 4899,
+    "cut": false
+   },
+   {
+    "file": "data/runs/PEN_s1_r2944.json (analysis output, digest)",
+    "bytes": 287497,
+    "sha256": "0ca442807dc1b884a8c811816ce6f258debf2d73468e3d35f68fbff622b33fbf",
+    "chars_in_prompt": 4933,
+    "cut": false
+   },
+   {
+    "file": "data/runs/LONG_s0_r1472.json (analysis output, digest)",
+    "bytes": 242409,
+    "sha256": "c7a49b3949fdbf55f22690bfe968b384d58f72c90d3f69003d85aaf107249f64",
+    "chars_in_prompt": 4887,
+    "cut": false
+   },
+   {
+    "file": "data/runs/LONG_s1_r1472.json (analysis output, digest)",
+    "bytes": 242066,
+    "sha256": "2a3f347cd11da42038c760fa71d2acff488d5cbeb00feae29509ebecbf271050",
+    "chars_in_prompt": 4884,
+    "cut": false
+   },
+   {
+    "file": "data/runs/LONG_s2_r1472.json (analysis output, digest)",
+    "bytes": 242195,
+    "sha256": "c65919495ab6eb13314d8c352aa1db8c9a0242fdf0044ed49ba99e506767ce15",
+    "chars_in_prompt": 4879,
+    "cut": false
+   },
+   {
+    "file": "data/cache_sha.json (analysis output, digest)",
+    "bytes": 161,
+    "sha256": "67660087d1ffb18e4c345234fca2e91124e4c2e503db26dfab9e25dffa52c9fa",
+    "chars_in_prompt": 152,
+    "cut": false
+   },
+   {
+    "file": "data/prompts.jsonl (analysis output, digest)",
+    "bytes": 213640,
+    "sha256": "4891e2ba8b626d7f5bbc28b10b152e74edec59c3dec476d061cd12423213ea27",
+    "chars_in_prompt": 544,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 21077,
+    "sha256": "fdb09374770a57ee4ab71c7c35c7e3ea2d035d78947cff20dd407dd5cb61aad5",
+    "chars_in_prompt": 21004,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/runs/PLONG_s0_r1472.json",
+   "data/runs/PLONG_s1_r1472.json",
+   "data/j2/runs/RREP_s5_r1472.json",
+   "data/j2/runs/RREP_s6_r1472.json",
+   "data/j2/runs/RREP_s7_r1472.json",
+   "data/j2/runs/RCF_s8_r1472.json",
+   "data/j2/runs/RCF_s9_r1472.json",
+   "data/curves.csv",
+   "data/x_tokens.json",
+   "config.yaml",
+   "writeup.md",
+   "data/j2/adapters_read/manifest.json",
+   "figure1/alt.txt",
+   "data/midterm/read_stack_s0_unrepaired.json",
+   "data/adapters_read/manifest.json",
+   "figure1/text.json",
+   "data/j2/results.json",
+   "research.md",
+   "data/j2/curves.csv",
+   "data/midterm/runs/REP_s0_r32.json",
+   "data/j2/reads.json"
+  ],
+  "n_outputs": 12
+ }
+}

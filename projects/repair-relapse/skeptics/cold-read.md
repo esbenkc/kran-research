@@ -38,3 +38,21 @@ Figure alone: yes for the behaviour half (lines jump back over the 10-point line
 - Onsets 2,944 / 2,816 / 3,200 (stack-conditional-8b dev curves at git 1cb8903bc, gap - 0.0034 >= 0.10 at two checks) -> ratios 92, 44, 100: "44 to 100 times" holds.
 - Twin/no-switch weight scores 0.027-0.065 (data/reads.json real_max9_qkv; PLONG_s0 0.0645) -> "0.03 to 0.06" holds.
 - Dark theme: every label, legend entry and line of the main figure readable (headless chromium screenshot).
+
+## Round 2 (941c90a, served preview-81 checked with curl and headless chromium, dark theme)
+
+Sentence-set diff a23d5e4 -> 941c90a of _notes/repair-relapse.md, every item confirmed:
+- LOST 1 FIXED: "Yoked no-switch tails are the twins, the adapter's top direction is what the weight score reads, and seeds are runs."
+- LOST 2 FIXED: TLDR "Short code tests showed us two of the three switched runs before we fixed our rule in public." / "Twin runs that never learned the switch never passed a 0.7-point gap."
+- LOST 3 FIXED: TLDR "The weight score stayed above its bar, but our repairs were too small to test it."
+- LOST 4 FIXED: "Unlike those habits, ours has a hidden trigger..."
+- LOST 5 FIXED: "Before the repair the score was about 0.5. Near 0 means the weights no longer point at the trigger."
+- LOST 6 FIXED: "the strongest direction in the switch's weight change"
+- LOST 7 FIXED: "The status is capped at Not settled because we saw two runs before we fixed our rule."
+- LOST 8 FIXED: caption "Strip labels: S, runs with a switch. T, twins. N, new runs without a switch." (seen on the rendered figure)
+- LOST 9 FIXED: abs(D), abs(cosine); served HTML now has 1 <table> (the results table), was 3.
+- READ TWICE: all 10 text rewrites applied (limits x3, outcome_note "The timing was wrong.", 1,024 repair, "about half the 2,816 to 3,200", "44 to 100 times", longer-repair / new-runs split, legend "no switch: twins or new runs (2 per row)", "Our lesson:"). Title kept by Kasper's pass (non-blocking item).
+- figure1_alt now carries Owain's new subtitle and answer (no "unseen run").
+- Unrequested cut found: "The untrained model flatters more, so this drift penalty drags flattery back up. On the serving build, only the drift penalty acts." became "The untrained model flatters more. So on the serving build, this drift penalty alone could reopen a gap..." The logic still reads in one pass from the sentence before ("flattery cost a point on the grading build only"), so not blocking; restoring "so this drift penalty pulls flattery up" (+6 words) would help.
+
+Verdict: PASS.

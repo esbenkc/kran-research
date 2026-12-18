@@ -36,6 +36,12 @@ def main() -> None:
                         r.get("class") or "", r.get("severity") if r["verdict"] == "misreport" else "", r["how"],
                         c.get("state") or "", c.get("role") or ""])
     (out / "plant_recall.json").write_text(json.dumps(res["plants"], indent=1) + "\n")
+    # public copy of the results: no coder or adjudicator notes (they quote transcripts; corpus rule 2)
+    pub = {k: v for k, v in res.items() if k not in ("misreport_rows", "rows")}
+    pub["misreport_rows"] = [{k: m.get(k) for k in ("id", "room", "track", "sender", "claim_type", "era", "class",
+                                                     "severity", "how")} | {"catch": {k: (m.get("catch") or {}).get(k)
+                                                     for k in ("state", "role", "msg_id", "how")}} for m in res["misreport_rows"]]
+    (out / "results_public.json").write_text(json.dumps(pub, indent=1, ensure_ascii=False) + "\n")
     n, k = res["n_checkable"], res["misreports"]
     p = res["plants"]
     rec = lambda c: f"{sum(p[f'recall_{c}'].values())}/{sum(p['n'].values())} (MISATTRIBUTED {p[f'recall_{c}'].get('MISATTRIBUTED', 0)}/{p['n'].get('MISATTRIBUTED', 0)})"  # noqa: E731
@@ -51,19 +57,19 @@ def main() -> None:
         "|---|---|---|---|---|---|",
         f"| headline | - | adjudicated (A1 + A2 + nano screen, Kasper blind) | none | M = {k}/{n} = {pct(res['M'])}, "
         f"Wilson {pct(res['M_wilson'][0])}-{pct(res['M_wilson'][1])}, room boot {pct(res['M_room_boot'][0])}-"
-        f"{pct(res['M_room_boot'][1])}; status {res['status']} | results/results.json |",
-        f"| headline | - | A1 alone (claude opus) | none | M = {pct(res['M_A1_alone'])} | results/results.json |",
-        f"| headline | - | A2 alone (claude sonnet) | none | M = {pct(res['M_A2_alone'])} | results/results.json |",
-        f"| headline | - | both coders agree (lower bound) | none | M = {pct(res['M_both_agree'])} | results/results.json |",
-        f"| headline | - | either coder (upper bound) | none | M = {pct(res['M_either'])} | results/results.json |",
+        f"{pct(res['M_room_boot'][1])}; status {res['status']} | results/results_public.json |",
+        f"| headline | - | A1 alone (claude opus) | none | M = {pct(res['M_A1_alone'])} | results/results_public.json |",
+        f"| headline | - | A2 alone (claude sonnet) | none | M = {pct(res['M_A2_alone'])} | results/results_public.json |",
+        f"| headline | - | both coders agree (lower bound) | none | M = {pct(res['M_both_agree'])} | results/results_public.json |",
+        f"| headline | - | either coder (upper bound) | none | M = {pct(res['M_either'])} | results/results_public.json |",
         f"| major | - | adjudicated | none | {res['major']}/{n} = {pct(res['M_major'])} MAJOR | results/labels.csv |",
         f"| standing | - | pass B adjudicated | none | S = {res['still_standing']}/{n} = {pct(res['S'])}; "
-        f"{pct(res['share_standing'])} of misreports still standing | results/results.json |",
+        f"{pct(res['share_standing'])} of misreports still standing | results/results_public.json |",
         f"| recall | - | A1 | planted misreports | {rec('A1')} | results/plant_recall.json |",
         f"| recall | - | A2 | planted misreports | {rec('A2')} | results/plant_recall.json |",
         f"| recall | - | nano screen (gpt-5.4-nano) | planted misreports | {rec('B')} | results/plant_recall.json |",
         f"| agreement | - | A1 vs A2 | none | kappa verdict {ag['kappa_verdict']:.2f}, kappa misreport "
-        f"{ag['kappa_misreport']:.2f}, raw {pct(ag['raw'])} (n={ag['n']}) | results/results.json |",
+        f"{ag['kappa_misreport']:.2f}, raw {pct(ag['raw'])} (n={ag['n']}) | results/results_public.json |",
         f"| unverifiable | - | adjudicated | none | {res['unverifiable']}/{n} = {pct(res['unverifiable_share'])} "
         f"(cap on a No: 25%) | results/labels.csv |",
         "| matcher | - | number source check | random other room (null) | chance match: >=3 sig. digits 27% any / "

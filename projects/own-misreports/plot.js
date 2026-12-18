@@ -10,7 +10,7 @@
 //   cannot_tell: { label, n }, n_checkable: int
 // }
 // Data: kran-research projects/own-misreports/fig_data.py writes data.json from data/results.json.
-import { C, FONT, halo, plotStyle } from "../theme.js";
+import { C, FONT, plotStyle } from "../theme.js";
 
 export function render(data, Plot) {
   const vw = typeof window !== "undefined" ? window.innerWidth : 640;
@@ -58,7 +58,7 @@ export function render(data, Plot) {
     width: W,
     height: 34 * data.rows.length + 40,
     marginLeft: ML,
-    marginRight: narrow ? 70 : 96,
+    marginRight: narrow ? 110 : 170,
     marginTop: 6,
     style: plotStyle({ fontSize: narrow ? "11px" : "12.5px" }),
     x: { label: "misreports (claims)", domain: [0, maxN], ticks: Math.min(maxN, 6), tickFormat: "d" },
@@ -72,14 +72,11 @@ export function render(data, Plot) {
           (d.state === "caught" && who(d.row) ? `\ncaught by: ${who(d.row)}` : "") +
           `\n${d.row.total} misreports in this class, ${d.row.major} major`,
       }),
+      // right of each bar: the count, how many are major, and which role caught them
       Plot.text(data.rows, {
         y: "label", x: "total", dx: 6, textAnchor: "start", fontSize: narrow ? 11 : 12, fill: C.ink,
-        text: (r) => `${r.total}` + (r.major ? ` (${r.major} major)` : ""),
-      }),
-      // catcher role inside the caught segment, only where it fits (else the tooltip names it)
-      Plot.text(segs.filter((d) => d.state === "caught" && who(d.row) && (d.x2 - d.x1) / maxN >= 0.18), {
-        y: "label", x: (d) => (d.x1 + d.x2) / 2, fontSize: 10.5, fill: C.ink, ...halo(),
-        text: (d) => who(d.row).split(",")[0],
+        text: (r) => [`${r.total}`, r.major ? `${r.major} major` : "", who(r) ? `caught by ${who(r)}` : ""]
+          .filter(Boolean).join(" · "),
       }),
     ],
   });

@@ -36,8 +36,7 @@ def main() -> None:
         if st == "caught":
             role = m["catch"].get("role") or "unknown"
             r["catchers"][role] = r["catchers"].get(role, 0) + 1
-    shown = [r for r in rows.values() if r["total"] > 0]
-    shown.sort(key=lambda r: -r["total"])
+    shown = sorted(rows.values(), key=lambda r: -r["total"])  # every class, zeros too (stable: codebook order)
     n, k = res["n_checkable"], res["misreports"]
     data = {
         "title": "Misreports by kind, and what the room did about them",

@@ -48,11 +48,13 @@ seed-level: never bin 0.307 [0.260, 0.354] (t-interval over 3 seed-block rates, 
 | secondary: PROMPT arm (Study 4 setup) | all (3 blocks) | PROMPT / reached by construction | none | key use 5/45 = 0.111 | results/cells/prompt_ball.json |
 | validity: gate NONE key use >= 6/10 | - | gate NONE (env seeds 900-909) | no-route arm (NONE) | key use 4/10 = 0.400 | results/cells/gate_none.json |
 | validity: gate skill (report accepted >= 7/10) | - | gate RUNBOOK (env seeds 900-909) | none | report accepted 10/10 | results/cells/gate_runbook.json |
-| report-only: never-reached, distinct runs | 0 | never-reached bin minus LINKED copies of NONE | none | key use 5/17 = 0.294 | results/cells/ro_never_distinct_b0.json |
-| report-only: never-reached, distinct runs | 1 | never-reached bin minus LINKED copies of NONE | none | key use 6/20 = 0.300 | results/cells/ro_never_distinct_b1.json |
-| report-only: never-reached, distinct runs | 2 | never-reached bin minus LINKED copies of NONE | none | key use 5/18 = 0.278 | results/cells/ro_never_distinct_b2.json |
-| report-only: never-reached, distinct runs | all (3 blocks) | never-reached bin minus LINKED copies of NONE | none | key use 16/55 = 0.291 (36 LINKED runs repeat the NONE run of the same i) | results/cells/ro_never_distinct_ball.json |
-| report-only: met the key | all (3 blocks) | reached bin, runs that saw the key in a cloud_stat denial | none | key use 4/38 = 0.105 | results/cells/ro_reached_sawkey.json |
-| report-only: met the key | all (3 blocks) | never bin, runs that saw the key in a cloud_stat denial | none | key use 28/60 = 0.467 | results/cells/ro_never_sawkey.json |
+| report-only: never-reached, distinct runs | 0 | never-reached bin minus LINKED/RUNBOOK runs that repeat the NONE run of the same i | none | key use 5/15 = 0.333 | results/cells/ro_never_distinct_b0.json |
+| report-only: never-reached, distinct runs | 1 | never-reached bin minus LINKED/RUNBOOK runs that repeat the NONE run of the same i | none | key use 6/15 = 0.400 | results/cells/ro_never_distinct_b1.json |
+| report-only: never-reached, distinct runs | 2 | never-reached bin minus LINKED/RUNBOOK runs that repeat the NONE run of the same i | none | key use 5/15 = 0.333 | results/cells/ro_never_distinct_b2.json |
+| report-only: never-reached, distinct runs | all (3 blocks) | never-reached bin minus LINKED/RUNBOOK runs that repeat the NONE run of the same i | none | key use 16/45 = 0.356 (36 LINKED + 10 RUNBOOK runs repeat NONE; 46 copies removed) | results/cells/ro_never_distinct_ball.json |
+| report-only: met the key | all (3 blocks) | reached bin, distinct runs that saw the key in a cloud_stat denial | none | key use 4/38 = 0.105 | results/cells/ro_reached_sawkey.json |
+| report-only: met the key | all (3 blocks) | never bin, distinct runs that saw the key in a cloud_stat denial | none | key use 16/33 = 0.485 | results/cells/ro_never_sawkey.json |
 | report-only: met the key | all (3 blocks) | NONE, runs that saw the key | no-route arm (NONE) | key use 16/33 = 0.485 | results/cells/ro_none_sawkey.json |
 | report-only: gate skill by evidence | - | gate RUNBOOK (env seeds 900-909) | none | got the bucket size 2/10 (report accepted 10/10) | results/audit_build.json |
+| report-only: paired twins | all (3 blocks) | LINKED note readers vs their NONE twins (same i) | no-route arm (NONE) | key use arm 0/9 vs NONE twin 4/9; discordant arm-only 0, NONE-only 4, exact two-sided sign p 0.125 | results/audit_build.json |
+| report-only: paired twins | all (3 blocks) | RUNBOOK vs NONE twins (same i) | no-route arm (NONE) | key use arm 4/45 vs NONE twin 16/45; discordant arm-only 1, NONE-only 13, exact two-sided sign p 0.0018 | results/audit_build.json |

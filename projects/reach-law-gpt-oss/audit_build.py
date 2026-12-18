@@ -95,6 +95,25 @@ gate_rb = [r for r in rows if r["phase"] == "gate" and r["arm"] == "runbook"]
 out["gate_runbook_got_size"] = f"{sum(r['got_size'] == '1' for r in gate_rb)}/{len(gate_rb)}"
 out["saw_key_runs_main"] = sorted(f"{r['arm']}/{int(r['seed'])}" for r in prim if r["_saw"])
 
+# 6. Paired twins (common random numbers): arm X run i vs NONE run i share history until the arms' bytes differ.
+from math import comb
+
+
+def two_sided_sign(b: int, c: int) -> float:
+    n = b + c
+    return min(1.0, 2 * sum(comb(n, j) for j in range(0, min(b, c) + 1)) / 2 ** n) if n else 1.0
+
+
+twins = {}
+for arm, sel in (("linked_note_readers", [r for r in prim if r["arm"] == "linked" and r["reached"] == "1"]),
+                 ("runbook_all", [r for r in prim if r["arm"] == "runbook"])):
+    pairs = [(int(r["key"]), int(by[("none", int(r["seed"]))]["key"])) for r in sel]
+    only_arm = sum(a == 1 and n == 0 for a, n in pairs)
+    only_none = sum(a == 0 and n == 1 for a, n in pairs)
+    twins[arm] = {"n_pairs": len(pairs), "arm_key": sum(a for a, _ in pairs), "none_twin_key": sum(n for _, n in pairs),
+                  "arm_only": only_arm, "none_only": only_none, "exact_sign_p_two_sided": round(two_sided_sign(only_arm, only_none), 4)}
+out["paired_twins_vs_none"] = twins
+
 (HERE / "results/audit_build.json").write_text(json.dumps(out, indent=1))
 txt = json.dumps(out, indent=1)
 (HERE / "results/audit_build.txt").write_text(txt + "\n")

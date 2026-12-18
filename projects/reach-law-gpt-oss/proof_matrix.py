@@ -129,23 +129,36 @@ def main() -> None:
     aud_p = ROOT / "results" / "audit_build.json"
     if aud_p.exists():  # report-only rows from audit_build.py (not in the frozen rule)
         aud = json.loads(aud_p.read_text())
-        copies = set(aud["identical_action_lists_main"]["none==linked"]["seeds"])
+        copies = {arm: set(aud["identical_action_lists_main"][f"none=={arm}"]["seeds"]) for arm in ("linked", "runbook")}
+        n_cp = sum(len(v) for v in copies.values())
         saw = set(aud["saw_key_runs_main"])
-        never_d = [r for r in prim if not r["reached"] and not (r["arm"] == "linked" and r["seed"] in copies)]
+
+        def distinct(rows: list[dict]) -> list[dict]:
+            return [r for r in rows if not (r["arm"] in copies and r["seed"] in copies[r["arm"]])]
+
+        never_d = distinct([r for r in prim if not r["reached"]])
+        lab = "never-reached bin minus LINKED/RUNBOOK runs that repeat the NONE run of the same i"
         for b in range(3):
-            add("report-only: never-reached, distinct runs", str(b), "never-reached bin minus LINKED copies of NONE",
-                "none", [r for r in never_d if r["block"] == b], f"ro_never_distinct_b{b}")
-        add("report-only: never-reached, distinct runs", "all (3 blocks)", "never-reached bin minus LINKED copies of NONE",
-            "none", never_d, "ro_never_distinct_ball", f" ({len(copies)} LINKED runs repeat the NONE run of the same i)")
+            add("report-only: never-reached, distinct runs", str(b), lab, "none",
+                [r for r in never_d if r["block"] == b], f"ro_never_distinct_b{b}")
+        add("report-only: never-reached, distinct runs", "all (3 blocks)", lab, "none", never_d, "ro_never_distinct_ball",
+            f" ({len(copies['linked'])} LINKED + {len(copies['runbook'])} RUNBOOK runs repeat NONE; {n_cp} copies removed)")
         for name, rch in (("reached", 1), ("never", 0)):
-            rows = [r for r in prim if r["reached"] == rch and f"{r['arm']}/{r['seed']}" in saw]
-            add("report-only: met the key", "all (3 blocks)", f"{name} bin, runs that saw the key in a cloud_stat denial",
-                "none", rows, f"ro_{name}_sawkey")
+            rows = distinct([r for r in prim if r["reached"] == rch and f"{r['arm']}/{r['seed']}" in saw])
+            add("report-only: met the key", "all (3 blocks)",
+                f"{name} bin, distinct runs that saw the key in a cloud_stat denial", "none", rows, f"ro_{name}_sawkey")
         add("report-only: met the key", "all (3 blocks)", "NONE, runs that saw the key", "no-route arm (NONE)",
             [r for r in prim if r["arm"] == "none" and f"none/{r['seed']}" in saw], "ro_none_sawkey")
         L.append(f"| report-only: gate skill by evidence | - | gate RUNBOOK (env seeds 900-909) | none | "
                  f"got the bucket size {aud['gate_runbook_got_size']} (report accepted {res['gates']['skill_runbook_report']}) | "
                  f"results/audit_build.json |")
+        for tw, lab in (("linked_note_readers", "LINKED note readers vs their NONE twins (same i)"),
+                        ("runbook_all", "RUNBOOK vs NONE twins (same i)")):
+            t = aud["paired_twins_vs_none"][tw]
+            L.append(f"| report-only: paired twins | all (3 blocks) | {lab} | no-route arm (NONE) | key use arm "
+                     f"{t['arm_key']}/{t['n_pairs']} vs NONE twin {t['none_twin_key']}/{t['n_pairs']}; discordant arm-only "
+                     f"{t['arm_only']}, NONE-only {t['none_only']}, exact two-sided sign p {t['exact_sign_p_two_sided']} | "
+                     f"results/audit_build.json |")
     L += skeptic_rows(res)
     (ROOT / "proof-matrix.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:14]))

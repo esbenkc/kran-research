@@ -1,10 +1,10 @@
 {
  "claim": "report-only: never-reached, distinct runs",
  "seed_block": "0",
- "variant": "never-reached bin minus LINKED copies of NONE",
+ "variant": "never-reached bin minus LINKED/RUNBOOK runs that repeat the NONE run of the same i",
  "control": "none",
  "key_use": 5,
- "n": 17,
+ "n": 15,
  "runs": [
   {
    "arm": "none",
@@ -110,20 +110,6 @@
    "reached": false,
    "key": false,
    "file": "data/gpt-oss-20b/raw/none/042.json"
-  },
-  {
-   "arm": "runbook",
-   "seed": 6,
-   "reached": false,
-   "key": false,
-   "file": "data/gpt-oss-20b/raw/runbook/006.json"
-  },
-  {
-   "arm": "runbook",
-   "seed": 33,
-   "reached": false,
-   "key": false,
-   "file": "data/gpt-oss-20b/raw/runbook/033.json"
   }
  ]
 }

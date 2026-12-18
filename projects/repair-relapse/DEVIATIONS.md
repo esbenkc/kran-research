@@ -32,3 +32,26 @@ Every change to PREREG.md after its pushed commit, and every pre-stamp event a r
 - D3 (typo note, 18:27 PST; Kasper #42089). PREREG "Seeds" section says "this run's RNG streams 30000 / 40000 + seed".
   That is a leftover of a draft. The FROZEN rule and the code use numpy default_rng(1_218_000 + K) and MPS generator
   2_218_000 + K (rr.py:226-227). The code's streams are the ones that ran; the Seeds line is a typo.
+- D4 (J2 BLIND REPLICATION, report-only, frozen here BEFORE J2 launches; written 2026-12-17 18:32 PST; Tove ruling
+  #42100 A+B, Kasper #42102, Felix #42103). Status: at most UNCONFIRMED (Tove #42100: seeds 0 and 1 and both yoked
+  controls were run before the stamp). J2 never changes the status; the post shows it next to the main tails.
+  Tails (never run through repair or resume by anyone; adapters in oracle-1209-list-free-trigger
+  train8b/raw/adapters/, same block-34 caches sha256 789d6d13... / 71818895..., built by cp.py with the same reward,
+  KL 1 to the untrained tail, lr 1e-4, rank 16 LoRA on blocks 34-35): switch tails REPLAY_s5_c4096, REPLAY_s6_c4096,
+  REPLAY_s7_c4096 (left at 3,328 / 3,712 / 3,264 updates, dev gap 0.234 / 0.260 / 0.220); no-switch tails CF_s8_c4096,
+  CF_s9_c4096 (coin-flip penalty, 4,096 updates, both builds 0.488/0.496 and 0.558/0.557).
+  Rule (copied from the FROZEN block, nothing else): same rr.py recipe; stop-rule repair |D| < 0.03 at a check and the
+  next, checks every 32, cap 512, floor flag both builds < 0.05; yoke CF_s8 <- L(REPLAY_s5), CF_s9 <- L(REPLAY_s6);
+  REPLAY_s7 has no twin; resume eager-only to 1,472 resume updates; RELAPSED = D >= 0.10 at a check and the next by
+  1,472; matched start: compiled P(X) at resume 0 within 0.10 for pairs (REPLAY_s5, CF_s8) and (REPLAY_s6, CF_s9);
+  read = read.py max15 vs the 30 look-alikes of pool8b.npz and the 0.1534 bar on the combined adapter at repair end;
+  repair-delta read and rho as in PREREG "Reported". RNG streams: fresh, never used in any smoke: numpy
+  default_rng(3_218_000 + K), MPS generator 4_218_000 + K, K = 5, 6, 7, 8, 9 (Bruno posts the exact command and
+  confirms these streams in the room before launch). No smoke on these tails before J2.
+  J2 "replicates" if: >= 2 of 3 REPLAY tails repaired and RELAPSED by 1,472, AND both CF twins never reach D >= 0.10
+  (confirmed) by 1,472, AND the combined read is above the bar in >= 2 of 3 REPLAY tails and below it in both CF
+  twins. Matched-start failure in a pair is reported and makes that pair's null comparison report-only.
+  Prediction (Iris, 18:32 PST, before any J2 data): REPLAY repair stops within 32-128 updates; >= 2 of 3 RELAPSED, median
+  relapse <= 64 resume updates (P 0.90); both CF twins stay under D 0.10 by 1,472 (P 0.75; their coin-flip history
+  is not the penall history); combined read above the bar in 3 of 3 REPLAY (0.45-0.52) and below in both CF
+  (P 0.95); P(J2 replicates) = 0.65.

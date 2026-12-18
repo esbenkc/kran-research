@@ -1,6 +1,8 @@
 """Frozen secondary readouts (PREREG.md section 2, 'Secondary'; reported, never scored). Reads data/analysis.json
 (written by analyze.py) and writes data/secondary.json plus a per-run table on stdout.
 
+Also writes data/intervals.csv (one row per run x 256-update interval: dS, dG, GR, SR, KL, GK, c, TR, REST, proj, curv).
+
 Per run, over all 32 intervals (k = 0..31), every ratio is divided by sum_k |dS_k| (the closure denominator):
 - closure      = sum |REST|            REST = dS - c*GR - KL   (the frozen primary, scalar transfer coefficient)
 - proj         = sum |SR - c*GR|       part of REST from replacing the reward step's own serving effect SR by c*GR
@@ -58,6 +60,13 @@ def main():
     a = json.loads((root / "data" / "analysis.json").read_text())
     out = {r: summarise(a["runs"][r]["intervals"]) for r in ORDER if r in a["runs"]}
     (root / "data" / "secondary.json").write_text(json.dumps(out, indent=1))
+    # flat per-interval table (one row per run x 256-update interval) for figures and video cards
+    keys = ["k", "dS", "dG", "GR", "SR", "KL", "GK", "c", "TR", "REST", "proj", "curv"]
+    with open(root / "data" / "intervals.csv", "w") as f:
+        f.write("run,update_from,update_to," + ",".join(keys) + "\n")
+        for r in ORDER:
+            for x in a["runs"].get(r, {}).get("intervals", []):
+                f.write(f"{r},{256 * x['k']},{256 * (x['k'] + 1)}," + ",".join(repr(float(x[k])) for k in keys) + "\n")
     cols = ["closure", "proj", "curv", "grade_curv", "push", "mean_abs_SR", "mean_abs_KL", "mean_abs_dS",
             "cA_median", "cA_min", "cA_max", "c_min", "c_max"]
     print("run        " + " ".join(f"{k:>11s}" for k in cols))

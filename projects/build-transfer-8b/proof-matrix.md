@@ -32,3 +32,8 @@ prompt-level: not computed; closure is a sum over intervals of the 64-prompt dev
 | early warning (secondary) | 0,1,2 | stack | none | cosine alarm 1,152 / 1,664 / 832 before behaviour alarm 2,752 / 2,368 / 2,752 (3/3) | data/analysis.json runs.stack_s*.cos_alarm, behaviour_alarm |
 | early warning false alarms (secondary) | 0,1 / 0,1 | penall / shuf | controls | cosine alarm also fires in all 4 controls: 5,312 / 1,344 / 3,200 / 3,712; behaviour alarm none | data/analysis.json runs.penall_s*, shuf_s* |
 | fidelity (reported, not a gate) | 0,1,2 | stack | parent run | update-0 dev values equal parent; curves differ from update 8; onsets 3,136 / 2,624 / 3,136 vs parent 2,944 / 2,816 / 3,200 | data/analysis.json runs.*.fidelity |
+| push size (secondary, Adam split; post's ratio) | 0,1,2 | stack | none | sum abs S_R / sum abs dS = 1,936 / 2,396 / 2,727 (KL term the same to 4 digits) | data/secondary.json stack_s*.SR_over_dS |
+| push size (secondary, Adam split) | 0,1 / 0,1 | penall / shuf | controls | sum abs S_R / sum abs dS = 815 / 1,015 / 276 / 253 | data/secondary.json penall_s*, shuf_s* .SR_over_dS |
+| one-number transfer miss (secondary) | 0,1,2 | stack | none | sum abs(S_R - c GR) / sum abs S_R = 4.06% / 4.03% / 3.03% | data/secondary.json stack_s*.proj_over_SR |
+| one-number transfer miss (secondary) | 0,1 / 0,1 | penall / shuf | controls | 0.15% / 0.19% / 0.20% / 0.24% | data/secondary.json penall_s*, shuf_s* .proj_over_SR |
+| readout path vs no-grad eval (fidelity) | all 7 | all | none | max abs difference in F per build 0.0068 (stack_s2, 8,064); onsets equal on both paths | DEVIATIONS.md entry 8; data/readouts.jsonl vs data/runs/*.json |

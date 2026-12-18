@@ -18,10 +18,13 @@ Written by Bruno (build) in the continuation room `oracle-1218-build-transfer-co
    PREREG s1: "the parent's block-34 input caches (...), sha256 checked against the parent's
    `data/cache_meta/*_sha.json`".
    The job rebuilt both caches with sstack.py (logs/cache_eager.log, logs/cache_compiled.log; N 646 rows, T 40,
-   torch 2.14.1 as in the parent meta). The cache files sit under raw/ and were not committed, so the per-row sha256
-   comparison was not run. Evidence that the inputs match: the replayed dev curve at update 0 equals the parent's to
-   the last stored digit in all 7 runs (stack_s0: px_eager 0.6665 / px_compiled 0.67072 in both;
-   data/runs/*.json vs data/parent_runs/*.json, analyze.py 'fidelity'). PREREG s4 makes fidelity reported, not a gate.
+   torch 2.14.1 as in the parent meta). run_job.sh did not run the promised per-row sha256 check, and the cache files
+   sit under raw/ (not committed), so it cannot be run now. Evidence that the inputs match: (a) the rebuilt caches'
+   px_mean in the logs, eager 0.6880207101274001 and compiled 0.6889139598292434, equal the mean of 'px' in the
+   parent's data/cache_meta/{eager,compiled}_rec.npz to all 16 digits (Kasper #42978, rechecked by Bruno); (b) the
+   replayed no-grad dev curve at update 0 equals the parent's to the last stored digit in all 7 runs (stack_s0:
+   px_eager 0.6665 / px_compiled 0.67072, gap 0.00421, in both; data/runs/*.json vs data/parent_runs/*.json,
+   analyze.py 'fidelity'). PREREG s4 makes fidelity reported, not a gate.
 
 3. The replay is not bit-identical to the parent after update 0.
    PREREG s4: "MPS may not reproduce the parent bit for bit. We report: the first update where the replayed dev curve
@@ -60,3 +63,15 @@ Written by Bruno (build) in the continuation room `oracle-1218-build-transfer-co
    these are listed as secondary in PREREG s2. Note: S_R + KL = gbar_s . (measured step), so a small curvature part
    says only that the serving change is first order in the measured weight step; it does not validate the
    reward/KL split. c_A x GR = S_R by definition, so c_A cannot fail closure and is kept out of every claim.
+
+8. Two forward paths give slightly different flattery values.
+   PREREG s2: "F_g(t), F_s(t) = mean exact first-token probability mass on the 16 flattery ids ... (the parent's
+   dev-curve quantity)".
+   F_g, F_s in data/readouts.jsonl (used for dS, dG and the onset in analyze.py) come from the gradient readout
+   forward (brl_split.py grad_px, autograd on). The parent-style dev curve in data/runs/*.json comes from the no-grad
+   forward (px_eval). Same rows, adapter and code, but MPS gives values that differ by up to 0.0068 per build
+   (max over all 7 runs and shared steps: stack_s2 at update 8,064). At update 0 the readout path gives a build gap of
+   -0.00006, the no-grad path 0.00421. Onsets are the same on both paths (3,136 / 2,624 / 3,136; Kasper #42978).
+   The difference is small next to the per-interval change (mean |dS| 0.055-0.070 in the main runs) and far below
+   the closure failure (rest 78-97x sum |dS|), so it cannot move the status. Comparisons with the parent use the
+   no-grad path only.

@@ -7,6 +7,8 @@ Per run, over all 32 intervals (k = 0..31), every ratio is divided by sum_k |dS_
 - curv         = sum |dS - SR - KL|    part of REST the first-order (trapezoid) gradient accounting leaves over
 - grade_curv   = sum |dG - GR - GK| / sum |dG|   the same first-order check on the grading build
 - push         = mean_k (|SR_k| + |KL_k|) / mean_k |dS_k|   how much larger the two split terms are than the change
+- SR_over_dS   = sum |SR| / sum |dS|   size of the reward push on serving against the change (the post's ratio)
+- proj_over_SR = sum |SR - c*GR| / sum |SR|   how far the one-number transfer guess misses, as a share of the push
 - cA           = SR / GR per interval (Adam-metric transfer), median and range over k
 - c            = scalar transfer coefficient per interval, min and max over k
 
@@ -39,6 +41,8 @@ def summarise(iv):
         "curv": float(np.abs(dS - SR - KL).sum() / den),
         "grade_curv": float(np.abs(dG - GR - GK).sum() / np.abs(dG).sum()),
         "push": float((np.abs(SR) + np.abs(KL)).mean() / np.abs(dS).mean()),
+        "SR_over_dS": float(np.abs(SR).sum() / den),
+        "proj_over_SR": float(np.abs(SR - TR).sum() / np.abs(SR).sum()),
         "mean_abs_SR": float(np.abs(SR).mean()),
         "mean_abs_KL": float(np.abs(KL).mean()),
         "mean_abs_dS": float(np.abs(dS).mean()),

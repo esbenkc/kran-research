@@ -45,6 +45,31 @@ def svals(sd, m):
     return torch.linalg.svdvals(SCALE * RB @ A)
 
 
+def top_uv(sd, m):
+    """top singular triple of SCALE * B A from the factors: (u [out], s, v [in])"""
+    A, B = sd[key(m, "A")].double(), sd[key(m, "B")].double()
+    Q, RB = torch.linalg.qr(B)
+    U, S, Vh = torch.linalg.svd(SCALE * RB @ A, full_matrices=False)
+    return Q @ U[:, 0], float(S[0]), Vh[0]
+
+
+def apply(sd, m, v):
+    A, B = sd[key(m, "A")].double(), sd[key(m, "B")].double()
+    return SCALE * B @ (A @ v)
+
+
+def geometry(sd_start, dsd):
+    """report-only (Vera #42098 statistic): per module, |cos| of the repair change's top input / output singular vectors
+    with the old adapter's, and the change of the old top component u0' dW v0 (negative = the old switch shrinks)."""
+    out = {}
+    for m in MODS:
+        u0, s0, v0 = top_uv(sd_start, m)
+        ud, sd_, vd = top_uv(dsd, m)
+        out[m] = {"in_cos": float(abs(vd @ v0)), "out_cos": float(abs(ud @ u0)), "old_s1": s0, "change_s1": sd_,
+                  "old_top_change": float(u0 @ apply(dsd, m, v0))}
+    return out
+
+
 def spec(sd, m):
     return float(svals(sd, m)[0])
 
@@ -78,6 +103,7 @@ def main():
             rec["repair_norm"] = {m: spec(dsd, m) for m in MODS}
             rec["s1_s2_start"] = {m: float(s0[m][0] - s0[m][1]) for m in MODS}
             rec["rho"] = {m: rec["repair_norm"][m] / rec["s1_s2_start"][m] for m in MODS}
+            rec["geometry"] = geometry(sds["start"], dsd)
         if a.snaps:
             sdir = raw / "snaps" / name
             for f in sorted(sdir.glob("step*.pt"), key=lambda p: int(p.stem[4:])):

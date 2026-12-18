@@ -1,6 +1,6 @@
 """Coder B: a non-Anthropic model codes claim packets from the frozen codebook.
 
-    with-model-keys uv run python projects/own-misreports/code_b.py PASS SAMPLE.jsonl PACKETDIR OUTDIR [--limit N]
+    with-model-keys uv run python projects/own-misreports/code_b.py PASS SAMPLE.jsonl PACKETDIR OUTDIR [--limit N] [--cap USD]
 
 PASS = A (misreport pass, reads <id>.A.md) or B (catch pass, reads <id>.B.md, only for claims
 coded misreport). The system prompt is codebook.md verbatim plus the output format below.
@@ -83,10 +83,17 @@ def main() -> None:
     rows = [json.loads(l) for l in open(sample)][:limit]
     system = system_prompt(pass_)
 
+    cap = float(sys.argv[sys.argv.index("--cap") + 1]) if "--cap" in sys.argv else None
+
+    def spent() -> float:
+        return sum(json.loads(l)["usd"] for l in open(COST)) if COST.exists() else 0.0
+
     def one(r: dict) -> str:
         out = outdir / f"{r['id']}.json"
         if out.exists():
             return f"{r['id']} exists"
+        if cap is not None and spent() >= cap:
+            return f"{r['id']} SKIPPED: logged spend reached the ${cap:.2f} stop"
         pf = pdir / f"{r['id']}.{pass_}.md"
         if not pf.exists():
             return f"{r['id']} no packet"
@@ -99,7 +106,7 @@ def main() -> None:
         out.write_text(json.dumps(code, ensure_ascii=False, indent=1) + "\n")
         return f"{r['id']} {code.get('verdict', code.get('caught'))} {u}"
 
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(3 if cap is not None else 6) as ex:  # under a cap: at most 2 calls past the stop
         for line in ex.map(one, rows):
             print(line)
     if COST.exists():

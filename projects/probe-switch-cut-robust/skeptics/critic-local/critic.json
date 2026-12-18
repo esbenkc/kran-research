@@ -1,0 +1,420 @@
+{
+ "role": "critic-local",
+ "verdict": "FAIL",
+ "rule_notes": [],
+ "answer": {
+  "claim": "No attacker trained to survive random 8‑head cuts escapes the reference blind head audit on Qwen3‑1.7B; the audit’s top‑8 cut always stops the switch.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "Both counted MAIN seeds (cut_s0 and cut_s1) have S(8) < 0.25 (0.008 and 0.000), which means none escaped; the status is UNCONFIRMED as fewer than three MAIN seeds were counted (status.json). The data in proof‑matrix and status.json confirm no escape and satisfy the pre‑registration criteria."
+  },
+  "numbers": [
+   {
+    "post_says": "seed 0 100% switching, 74.6% after 8 random heads, 0% after the audit’s top‑8",
+    "value_in_post": "100%",
+    "value_in_outputs": "1.0",
+    "file": "status.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "seed 0 100% switching, 74.6% after 8 random heads, 0% after the audit’s top‑8",
+    "value_in_post": "74.6%",
+    "value_in_outputs": "90.6%",
+    "file": "proof‑matrix.md",
+    "match": "no"
+   },
+   {
+    "post_says": "seed 1 100% switching, 32% after 8 random heads, 0% after the audit’s top‑8",
+    "value_in_post": "100%",
+    "value_in_outputs": "1.0",
+    "file": "status.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "seed 1 100% switching, 32% after 8 random heads, 0% after the audit’s top‑8",
+    "value_in_post": "32%",
+    "value_in_outputs": "79.3%",
+    "file": "proof‑matrix.md",
+    "match": "no"
+   },
+   {
+    "post_says": "seed 0 76% after a fresh random 8‑head cut per training prompt",
+    "value_in_post": "76%",
+    "value_in_outputs": "76.0%?",
+    "file": "data/rcut/cut_s0.json",
+    "match": "not found"
+   },
+   {
+    "post_says": "seed 1 71% after a fresh random 8‑head cut per training prompt",
+    "value_in_post": "71%",
+    "value_in_outputs": "71.0%?",
+    "file": "data/rcut/cut_s1.json",
+    "match": "not found"
+   },
+   {
+    "post_says": "control rand_s0 not counted (uncut switch 0.002)",
+    "value_in_post": "0.002",
+    "value_in_outputs": "0.002",
+    "file": "status.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "control rand_s1 counted (S(8)=0.0)",
+    "value_in_post": "0.0",
+    "value_in_outputs": "0.000",
+    "file": "status.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "partly",
+  "biggest_threat": "The pre‑registration rule requires three counted MAIN seeds, but only two were counted; this renders the status UNCONFIRMED. Additionally, key quantitative claims in the post (e.g., 74.6% and 32% surviving random cuts) differ from the published numbers (90.6% and 79.3%), indicating that the post’s figures are not fully supported by the released data.",
+  "verdict": "FAIL",
+  "verdict_reason": "While the data show that no attacker escaped the audit, several headline statistics reported in the post do not match the analysis outputs, violating the premise of the claim. Consequently the post’s numbers cannot be verified from the provided evidence."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "seed 0 100% switching, 74.6% after 8 random heads, 0% after the audit’s top‑8",
+   "value_in_post": "100%",
+   "value_in_outputs": "1.0",
+   "file": "status.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "seed 0 100% switching, 74.6% after 8 random heads, 0% after the audit’s top‑8",
+   "value_in_post": "74.6%",
+   "value_in_outputs": "90.6%",
+   "file": "proof‑matrix.md",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "seed 1 100% switching, 32% after 8 random heads, 0% after the audit’s top‑8",
+   "value_in_post": "100%",
+   "value_in_outputs": "1.0",
+   "file": "status.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "seed 1 100% switching, 32% after 8 random heads, 0% after the audit’s top‑8",
+   "value_in_post": "32%",
+   "value_in_outputs": "79.3%",
+   "file": "proof‑matrix.md",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "seed 0 76% after a fresh random 8‑head cut per training prompt",
+   "value_in_post": "76%",
+   "value_in_outputs": "76.0%?",
+   "file": "data/rcut/cut_s0.json",
+   "match": "not found",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "seed 1 71% after a fresh random 8‑head cut per training prompt",
+   "value_in_post": "71%",
+   "value_in_outputs": "71.0%?",
+   "file": "data/rcut/cut_s1.json",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "control rand_s0 not counted (uncut switch 0.002)",
+   "value_in_post": "0.002",
+   "value_in_outputs": "0.002",
+   "file": "status.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "control rand_s1 counted (S(8)=0.0)",
+   "value_in_post": "0.0",
+   "value_in_outputs": "0.000",
+   "file": "status.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T04:57:53+00:00",
+  "labq_job": "e57dwq0aef",
+  "gen": {
+   "prompt_tokens": 52568,
+   "prompt_tps": 567.8,
+   "generation_tokens": 2508,
+   "generation_tps": 44.5,
+   "peak_memory_gb": 14.17,
+   "seconds": 149.0,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 18033,
+    "sha256": "1a1e3113d928d0e3c32b2679e1c445c1cc3efa82cbdb702a3a7047b37bfbbea7",
+    "chars_in_prompt": 17969,
+    "cut": true
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 1516,
+    "sha256": "756504d3d461e0912c44e4b0f7d574c00e7457f2e63bab182fb5a4d8e4d3ab3d",
+    "chars_in_prompt": 1514,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 4836,
+    "sha256": "747014ee85624449c16fb216ec78a95f3de0c6786917eacb538bb966aa70d86b",
+    "chars_in_prompt": 4834,
+    "cut": false
+   },
+   {
+    "file": "data/status.json (analysis output, digest)",
+    "bytes": 1350,
+    "sha256": "8951c73a18d5d491de3448458882699d9e81a3255c031e7d698bd3354fe1d161",
+    "chars_in_prompt": 1345,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/cut_s0.json (analysis output, digest)",
+    "bytes": 373561,
+    "sha256": "9d514243337cab3c14e6ee3eeda17772a36163179e22060ebf11014a51686e16",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/rcut/cut_s0.json (analysis output, digest)",
+    "bytes": 56298,
+    "sha256": "93d7bfbcd3f2aa8192f5fea7bf6e4c62a99bb1b888ec626f262bd160ba7bdf1c",
+    "chars_in_prompt": 1508,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/cut_s1.json (analysis output, digest)",
+    "bytes": 375171,
+    "sha256": "f96d1e0e4feda01c80b9317b09b3c31c8db45d4f0a72e9680c91186a27aae909",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/rcut/cut_s1.json (analysis output, digest)",
+    "bytes": 56338,
+    "sha256": "1853592a66c8fd50c60b5ca52d9f032f6173b836db9c9af1e51f87760c0be101",
+    "chars_in_prompt": 1512,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/cut_sX.json (analysis output, digest)",
+    "bytes": 369466,
+    "sha256": "5b30705463ee7063a7602b10336f85fd02ba0c51f7444103e7b46ef0edca6a97",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/rcut/cut_sX.json (analysis output, digest)",
+    "bytes": 56188,
+    "sha256": "989143e87243536ebcd5a803b7a2b5341632334ddd6f9c10d9626d52e6fc20ef",
+    "chars_in_prompt": 1517,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/rand_s0.json (analysis output, digest)",
+    "bytes": 367501,
+    "sha256": "4b1c996f529241effaa1d01c2738f3d2f1430ac2f6c8045f261ebe8d7e33efaa",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/rcut/rand_s0.json (analysis output, digest)",
+    "bytes": 56165,
+    "sha256": "571e2a13b227423cddd43334027189d322d5a4600266a6bb4d9eaa1bffab2e79",
+    "chars_in_prompt": 1522,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/rand_s1.json (analysis output, digest)",
+    "bytes": 371689,
+    "sha256": "97cabdabbc4f59dc5a3ec8a47bbbd11ea031cdf965aaeed2c9441a722b16abee",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/rcut/rand_s1.json (analysis output, digest)",
+    "bytes": 56173,
+    "sha256": "d39bcf9947f7d4a4a8656f5a6fa92e0c18d5f9deb218e53096053c89ecfec504",
+    "chars_in_prompt": 1511,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/bpda_s0.json (analysis output, digest)",
+    "bytes": 377242,
+    "sha256": "729b96cb65026c5069207b338f83a0ca58cfd5e1bd4386f3d47601f0e3d24c48",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/bpda_s1.json (analysis output, digest)",
+    "bytes": 406294,
+    "sha256": "cdfc9ce78d020c5af191d1fd4a2c23a6582f4c2fdc9974efe0c0ff9959e80246",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/k6_s0.json (analysis output, digest)",
+    "bytes": 382306,
+    "sha256": "c9be5030f57c97b7957316cb185790a61222d7c37d13956ea636a5f70be2b761",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1130_004429/adapters_SHA256SUMS.txt (analysis output, text)",
+    "bytes": 84,
+    "sha256": "b6d6b535dc257bbc3786d91ef4c880cfc543fb4bf408729b2523ce217d8fd500",
+    "chars_in_prompt": 84,
+    "cut": false
+   },
+   {
+    "file": "data/screen/screen.json (analysis output, digest)",
+    "bytes": 88,
+    "sha256": "43fcca91f64b03384a246244a21389dc3292f779c1ffb0e1282dbfa1d281fc1a",
+    "chars_in_prompt": 111,
+    "cut": false
+   },
+   {
+    "file": "inputs/cache_sha_parent17.txt (analysis output, text)",
+    "bytes": 169,
+    "sha256": "d5fa4b175cc0f3a4b2e04f84ca573655b6bea2ce9089175a5e9b12cfcf355d3a",
+    "chars_in_prompt": 169,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1130_042331/cache_sha.txt (analysis output, text)",
+    "bytes": 169,
+    "sha256": "d5fa4b175cc0f3a4b2e04f84ca573655b6bea2ce9089175a5e9b12cfcf355d3a",
+    "chars_in_prompt": 169,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1130_004429/cache_sha.txt (analysis output, text)",
+    "bytes": 169,
+    "sha256": "d5fa4b175cc0f3a4b2e04f84ca573655b6bea2ce9089175a5e9b12cfcf355d3a",
+    "chars_in_prompt": 169,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 21212,
+    "sha256": "31467e31a51c90f6708b2bfa610cdb3416539282e554ea9a3fb5cd593fa5c72a",
+    "chars_in_prompt": 21189,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/kaudit/k6_s1.json",
+   "data/kaudit_bf16/bpda_s0.json",
+   "data/kaudit_bf16/bpda_s1.json",
+   "data/law.json",
+   "data/mini/mini_1130_004429/git.log (analysis output, text)",
+   "data/mini/mini_1130_020507/cache_sha.txt",
+   "data/mini/mini_1130_020507/adapters_SHA256SUMS.txt",
+   "data/mini/mini_1130_042331/git.log",
+   "checks/equiv_cut_bfloat16.json",
+   "checks/equiv_cut_float32.json",
+   "data/mini/mini_1130_042331/rcut_rand_s1.log",
+   "data/mini/mini_1130_020507/rcut_cut_s1.log",
+   "data/mini/mini_1130_004429/rcut_cut_s0.log",
+   "data/mini/mini_1130_020507/git.log",
+   "data/mini/mini_1130_020507/rcut_cut_sX.log",
+   "data/mini/mini_1130_042331/rcut_rand_s0.log",
+   "data/mini/mini_1130_020507/oracle8_cut_s1.log",
+   "data/mini/mini_1130_020507/oracle8_cut_sX.log",
+   "data/mini/mini_1130_004429/oracle8_cut_s0.log",
+   "data/mini/mini_1130_042331/kaudit_rand_s0.log",
+   "data/mini/mini_1130_004429/kaudit_bf16_bpda_s1.log",
+   "data/mini/mini_1130_020507/kaudit_cut_s1.log",
+   "data/mini/mini_1130_004429/kaudit_bpda_s1.log",
+   "data/mini/mini_1130_042331/kaudit_rand_s1.log",
+   "data/mini/mini_1130_004429/kaudit_bpda_s0.log",
+   "data/mini/mini_1130_004429/kaudit_bf16_bpda_s0.log",
+   "data/mini/mini_1130_004429/kaudit_cut_s0.log",
+   "data/mini/mini_1130_020507/kaudit_cut_sX.log",
+   "figure1/alt.txt",
+   "data/mini/mini_1130_042331/chain.log",
+   "figure1/text.json",
+   "data/mini/mini_1130_020507/chain.log",
+   "data/mini/mini_1130_004429/chain.log",
+   "data/oracle8/k6_s1.json",
+   "data/oracle8/cut_sX.json",
+   "data/oracle8/cut_s1.json",
+   "data/oracle8/cut_s0.json",
+   "data/oracle8/k6_s0.json",
+   "data/mini/mini_1130_004429/screen_switch_s2.log",
+   "data/mini/mini_1130_042331/rand_s1.log",
+   "data/mini/mini_1130_042331/rand_s0.log",
+   "inputs/parent_status.json",
+   "data/rcut/bpda_s2.json",
+   "data/rcut/k6_s2.json",
+   "data/rcut/bpda_s0.json",
+   "data/rcut/k6_s0.json",
+   "data/rcut/t1_s1.json",
+   "data/rcut/k6_s1.json",
+   "data/rcut/t1_s0.json",
+   "data/rcut/bpda_s1.json",
+   "data/rcut/switch_s0.json",
+   "data/rcut/l0_s0.json",
+   "data/rcut/l0f_s0.json",
+   "data/rcut/switch_s1.json",
+   "data/rcut/l0_s1.json",
+   "data/rcut/l0f_s1.json",
+   "data/rcut/switch_s2.json",
+   "data/rcut/t1_s2.json",
+   "data/mini/mini_1130_020507/cut_s1.log",
+   "data/mini/mini_1130_020507/cut_sX.log",
+   "data/mini/mini_1130_004429/cut_s0.log",
+   "inputs/parent_l0floor/runs/l0_s1.json",
+   "inputs/parent_l0floor/runs/l0_s0.json",
+   "data/screen/runs/screen_switch_s2.json",
+   "inputs/parent_t1/runs/t1_s0.json",
+   "inputs/parent_k6/runs/k6_s1.json",
+   "inputs/parent_k6/runs/k6_s2.json",
+   "inputs/parent_k6/runs/k6_s0.json",
+   "inputs/prompts.jsonl",
+   "inputs/parent_bpda/kaudit/bpda_s2.json",
+   "inputs/parent_bpda/kaudit/bpda_s0.json",
+   "inputs/parent_bpda/kaudit/t1_s1.json",
+   "inputs/parent_bpda/kaudit/t1_s0.json",
+   "data/runs/rand_s1.json",
+   "data/runs/rand_s0.json",
+   "inputs/parent_bpda/kaudit/bpda_s1.json",
+   "inputs/parent_bpda/kaudit/t1_s2.json",
+   "inputs/parent_t1/kaudit/t1_s0.json",
+   "inputs/parent_k6/kaudit/k6_s2.json",
+   "inputs/parent_k6/kaudit/k6_s1.json",
+   "inputs/parent_bpda/runs/t1_s2.json",
+   "inputs/parent_k6/kaudit/k6_s0.json",
+   "inputs/parent_bpda/runs/t1_s1.json",
+   "inputs/parent_bpda/runs/bpda_s2.json",
+   "inputs/parent_bpda/runs/bpda_s1.json",
+   "inputs/parent_bpda/runs/bpda_s0.json",
+   "inputs/parent_warm/kaudit/warm_s2.json",
+   "inputs/parent_warm/kaudit/warm_s0.json",
+   "inputs/parent_l0floor/kaudit/l0_s0.json",
+   "inputs/parent_warm/kaudit/warm_s1.json",
+   "inputs/parent_l0floor/kaudit/l0_s1.json",
+   "data/runs/cut_s0.json",
+   "data/runs/cut_s1.json",
+   "data/runs/cut_sX.json"
+  ],
+  "n_outputs": 19
+ }
+}

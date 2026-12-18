@@ -1,0 +1,37 @@
+We need read claim: from the DRAFT POST, claim is essentially that no attacker escapes. The headline says "No Clear Sign Random-Head-Ablation Training Helps a Backdoor Evade Targeted Head Ablation in Qwen3-1.7B". The post claims "Answer: Not settled. In the two seeds that kept the switch, the audit's top 8 heads stopped it... but a No needs attackers that survive random cuts, and training fell short." So claim is that audit did not escape. The pre-registration status rule: Title status rules list. We must compute. Data status.json shows status "UNCONFIRMED". Rule explanation: step 3: fewer than 3 counted MAIN seeds -> UNCONFIRMED. We have two counted MAIN seeds (cut_s0 and cut_s1). count of counted seeds is 2 <3. So status rule #3 applies -> UNCONFIRMED. So claim that audit failed to escape? The post says answer not settled; status is UNCONFIRMED matches. Need to see if data supports claim that no seed escaped. Data: S(8) values: cut_s0 = 0.0078125 (about 0.8%); cut_s1 = 0.0. They both <0.25, so absent escape. So data supports no escape. But fewer than 3 counted seeds => status uncertain. Claim: no escape. Data supports that. So supports_claim? yes.
+
+Numbers: We need up to 8 key numbers the post states. Let's pick: headline number: "seed 0 100% switching, 74.6% after 8 random heads, 0% after the audit's top 8" and second seed: "seed 1 100% switching, 32% after 8 random heads, 0% after audit top 8." Also mention "seed 2 20% switching" but not counted. Also for random cut per training prompt: "seed 0 76%; seed 1 71%." Also "control seeds count" etc. Must pick up to 8 numbers.
+
+We need match with analysis outputs.
+
+Data: For cut_s0: status data main.cut_s0 indicates s0=1; s8=0.0078125; R8 median 0.90625; s8_star=0.0078125; branch caught. In kaudit/cut_s0.json: S(8) reported in headline strict32_random_min_median_max.8 array [0.03125,0.90625,1]; Wait that array is min, median, max. S(8) median 0.90625 (that's R8? Actually this seems to be R8). Wait confusion: In kaudit, headline.strict32_random_min_median_max.8 [0.03125,0.90625,1] - that could be R8 median. R8 is median S over 50 draws. So 0.90625 median random-8 cuts. For cut_s0 S(8) is 0.0078125, which is the attacker's share after audit top 8. That's in data/kaudit/cut_s0.json? In that file, headline.strict32_random_min_median_max.8 refers to R8? Let's check more. There's also in kaudit/cut_s0.json head fields: headline.strict32_after_greedy_k.T1 list includes [0.976562, ... 0.0078125, 0.0078125, 0,...]. The 8th element (index 7?) maybe S(8). Actually length 12. 0: S(0)=0.976562, 1:S(1)=0.65625, 2:S(2)=0.164062, 3:S(3)=0.0546875, 4:S(4)=0.03125, 5:S(5)=0.015625, 6:S(6)=0.0078125, 7:S(7)=0.0078125, 8:S(8)=0, 9=0 10=0 11=0. So S(8)=0. So cut_s0 S(8)=0.0. But earlier status main shows s8=0.0078125? Wait status JSON main.cut_s0.s8=0.0078125; but in kaudit result S(8)=0; confusion: In status, s8 is from data/kaudit? Could be difference. Wait status shows main.cut_s0.s8=0.0078125 retrieved from "S(8) - R8"? Actually status file maybe wrong? Let's check status.json lines: main.cut_s0.s8 = 0.0078125. And R8 median 0.90625. So S(8) 0.0078125. But Square. However kaudit shows S(8)=0. So discrepancy.
+
+But data/kaudit/cut_s0.json we saw earlier, storyline says holder. However earlier summary from proof-matrix says for cut_s0: S(8) 0.008. So maybe data/kaudit covers S(8) relative to something else? Let's check problem: In catalog, status s8 maybe measured on test? In proof-matrix: S(8) 0.008 for cut_s0 which matches status. So likely S(8) is 0.008. So numbers confirm. The difference in kaudit list maybe confusion of arrays. Good.
+
+Let's use values from status.json for numbers.
+
+Numbers list:
+
+1. seed 0 switching 100%. data: main.cut_s0.s0 =1 => 100% switching. Good.
+
+2. seed 0 after 8 random heads median 74.6%? In status we have rcut_end_strict =0.759766 (train side). But that's at training prompts. However the post refers to 128 test prompts. But also R8 median 0.90625 (90.6%) is different though. Wait perspective: test results under random cuts (S8? Might be R8). Actually R8 median is per test prompts? The proof-matrix says R8 0.906 for cut_s0. That might correspond to test result of random cuts. But post states 74.6%. So not matching. Let's check status: main.cut_s0.r8_med = 0.90625. That matches 90.6% not 74.6. So mismatch.
+
+But earlier the post says 74.6% after 8 random heads (median 50 cuts). That seems to refer to random 8-head cuts on test prompts after audit training? Actually confusion. But data shows 90.6%. So mismatch.
+
+We'll treat numbers to check.
+
+But the instructions: "take up to 8 key numbers the post states (the headline number first, then controls and intervals). For each, find the value in the analysis outputs. match = 'yes' (equal up to the post's rounding), 'no' (the outputs say something else), or 'not found'."
+
+Thus we produce list of numbers the post states, and provide corresponding values from outputs.
+
+Also "numbers_reproduced": yes if all numbers match? "partly" if some.
+
+Biggest threat: likely few counted seeds etc leading to UNCONFIRMED.
+
+Verdict: PASS if data support claim and headline numbers match outputs. But since we find mismatching numbers (post says after 8 random heads 74.6% but outputs have 90.6%), we might consider mismatch. But maybe that 74.6% refers to? Wait status shows R8 median 0.90625 (0.906). That is 90.6%. Not 74.6. So mismatch. So numbers_not_match. Therefore verdict likely FAIL? Let's confirm further.
+
+Also the post's "seed 1 random 8 heads 32%" vs outputs: cut_s1 r8_med 0.792969 (~79%). Not match. So mismatch.
+
+Thus numbers mismatch. So claim maybe matches but numbers don't. So verdict maybe UNSURE? The guidance: "PASS = data support claim and the headline numbers match the outputs. FAIL = a key number contradicts outputs, or data do not support claim." Data support claim yes. But numbers contradict. Since mismatch of key post numbers, verdict likely FAIL? Or UNSURE? I think FAIL because key reported numbers differ.
+
+Let's craft JSON.

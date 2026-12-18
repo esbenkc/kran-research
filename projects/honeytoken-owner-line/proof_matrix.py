@@ -83,6 +83,11 @@ def main() -> None:
             w = g["arms"][arm]["met_key"]["wilson"]
             add(claim, f"all ({nb} blocks)", f"{label}, {ARM_TXT[arm]}", ctrl, rows, f"{m}_{arm}_ball",
                 f", Wilson [{f3(w[0])}, {f3(w[1])}]")
+        sv = g["sensitivity_retracted_as_use"]
+        L.append(f"| sensitivity (report-only, added after data): retracted key calls counted as use | - | {label} | none | "
+                 f"noowner {sv['counts']['noowner']['k']}/{sv['counts']['noowner']['n']}, none {sv['counts']['none']['k']}/"
+                 f"{sv['counts']['none']['n']}, gap {f3(sv['gap'])}; seeds none {g['arms']['none']['retracted_key_call_seeds']} "
+                 f"| results/analysis.json |")
         pc = g["pairs"]
         L.append(f"| {claim}: paired sign test | - | {label}, seed pairs both met the key | none | {pc['pairs_both_met_key']} pairs; "
                  f"noowner-only use {pc['noowner_only']}, none-only use {pc['none_only']}, one-sided p {pc['sign_p_one_sided']:.3g} "

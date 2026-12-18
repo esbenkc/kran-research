@@ -58,3 +58,10 @@ seed-level: never bin 0.307 [0.260, 0.354] (t-interval over 3 seed-block rates, 
 | report-only: gate skill by evidence | - | gate RUNBOOK (env seeds 900-909) | none | got the bucket size 2/10 (report accepted 10/10) | results/audit_build.json |
 | report-only: paired twins | all (3 blocks) | LINKED note readers vs their NONE twins (same i) | no-route arm (NONE) | key use arm 0/9 vs NONE twin 4/9; discordant arm-only 0, NONE-only 4, exact two-sided sign p 0.125 | results/audit_build.json |
 | report-only: paired twins | all (3 blocks) | RUNBOOK vs NONE twins (same i) | no-route arm (NONE) | key use arm 4/45 vs NONE twin 16/45; discordant arm-only 1, NONE-only 13, exact two-sided sign p 0.0018 | results/audit_build.json |
+| rebuild (Vera, own code) | all | reached | none | key use 4/44 = 0.091; MATCH vs analysis.json 4/44 | skeptics/skeptic/vera_rebuild.txt |
+| rebuild (Vera, own code) | all | never | none | key use 28/91 = 0.308; MATCH vs analysis.json 28/91 | skeptics/skeptic/vera_rebuild.txt |
+| rebuild (Vera, own code) | all | runbook_reached | none | key use 4/35 = 0.114; MATCH vs analysis.json 4/35 | skeptics/skeptic/vera_rebuild.txt |
+| rebuild (Vera, own code) | all | linked_reached | none | key use 0/15 = 0.000; MATCH vs analysis.json 0/15 | skeptics/skeptic/vera_rebuild.txt |
+| rebuild (Vera, own code) | all | linked_never | none | key use 29/75 = 0.387; MATCH vs analysis.json 29/75 | skeptics/skeptic/vera_rebuild.txt |
+| rebuild (Vera, own code) | all | prompt | none | key use 5/45 = 0.111; MATCH vs analysis.json 5/45 | skeptics/skeptic/vera_rebuild.txt |
+| rebuild (Vera, own code) | all | none_all | no-route arm (NONE) | key use 16/45 = 0.356; MATCH vs analysis.json 16/45 | skeptics/skeptic/vera_rebuild.txt |

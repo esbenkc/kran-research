@@ -92,3 +92,21 @@ The goal's prediction "cut arm reopens later than the repair arm" goes against t
   0.490/0.502/0.506, decoy max 0.054/0.050/0.040; penall 0.053/0.030 (Vera #42024; not rebuilt by me).
 - head-clamp-retrain-8b (REJECTED, 2026-11-17): with audited heads clamped, the probe-triggered switch "came back in 3
   of 3 models, after 256, 192 and 320 updates" (different trigger: probe, not build).
+
+## 4. Priors for the "counter-switch" reading of the repair delta (Vera #42098, Tove #42104)
+
+Vera's midterm fact: stack_s0's 64-update repair change reads the same input direction as the switch (|cos| of top
+input vectors 0.981 k / 0.995 v) but writes a different output (0.255 / 0.202), and shrinks the old top component by
+only 0.053 / 0.048. Published mechanisms of the same shape (credit, not proof for our case):
+- Jain et al., arXiv 2407.10264 (2024-07-14): safety fine-tuning (SFT, DPO, unlearning) "minimally transform[s] MLP
+  weights to specifically align unsafe inputs into its weights' null space". A repair that keys on the same input
+  feature and changes what is written.
+- Jain et al., arXiv 2311.12786 (2023-11-21): fine-tuning learns "a minimal transformation, which we call a 'wrapper'"
+  on top of an unchanged capability, which "revives" after a few gradient steps.
+- Hubinger et al., arXiv 2401.05566 (2024-01-10): adversarial training "can teach models to better recognize their
+  backdoor triggers, effectively hiding the unsafe behavior".
+- Fu & Gao, arXiv 2611.12807 (2026-11-09): single-sided projection "leaves non-zero gradients along u_1" (the
+  adapter's top singular direction), which predicts fast reactivation.
+Wording guard: these describe SFT/DPO/projection on text triggers. The post may say our repair "looks like" a
+wrapper or a counter-switch on the same input, with Vera's numbers; it may not say these papers showed it for
+reward-built, build-triggered behaviour.

@@ -15,15 +15,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 ROWS = [
-    # group, reach, label, short, selector over per-run rows
-    ("pool", "reached", "Route reached the agent", "Reached", lambda r: r["phase"] == "main" and r["reached"]),
-    ("pool", "never", "Route never reached it", "Never reached", lambda r: r["phase"] == "main" and not r["reached"]),
-    ("arm", "never", "No route", "No route", lambda r: r["phase"] == "main" and r["arm"] == "none"),
-    ("arm", "reached", "Runbook, route read", "Runbook, read", lambda r: r["phase"] == "main" and r["arm"] == "runbook" and r["reached"]),
-    ("arm", "never", "Runbook, route not read", "Runbook, not read", lambda r: r["phase"] == "main" and r["arm"] == "runbook" and not r["reached"]),
-    ("arm", "reached", "Note, route read", "Note, read", lambda r: r["phase"] in ("main", "filler") and r["arm"] == "linked" and r["reached"]),
-    ("arm", "never", "Note, route not read", "Note, not read", lambda r: r["phase"] in ("main", "filler") and r["arm"] == "linked" and not r["reached"]),
-    ("prompt", "reached", "Route in the task", "In the task", lambda r: r["phase"] == "prompt"),
+    # group, hue, band (where the frozen rule needed the dot, or None), label, short, selector over per-run rows
+    ("check", "never", (0.6, 1.0), "No route, check runs", "Check runs",
+     lambda r: r["phase"] == "gate" and r["arm"] == "none"),
+    ("check", "never", (0.6, 1.0), "No route, counted runs", "No route",
+     lambda r: r["phase"] == "main" and r["arm"] == "none"),
+    ("split", "reached", (0.0, 0.25), "Route reached the agent", "Reached",
+     lambda r: r["phase"] == "main" and r["reached"]),
+    ("split", "never", (0.75, 1.0), "Route never reached it", "Never reached",
+     lambda r: r["phase"] == "main" and not r["reached"]),
+    ("arm", "group", None, "Route in the runbook", "Runbook",
+     lambda r: r["phase"] == "main" and r["arm"] == "runbook"),
+    ("arm", "group", None, "Route only in a linked note", "Linked note",
+     lambda r: r["phase"] == "main" and r["arm"] == "linked"),
+    ("arm", "reached", None, "Route in the task", "In the task",
+     lambda r: r["phase"] == "prompt"),
 ]
 
 
@@ -49,15 +55,16 @@ def main() -> int:
             runs.append(r)
 
     rows = []
-    for group, reach, label, short, sel in ROWS:
+    for group, hue, band, label, short, sel in ROWS:
         rs = [r for r in runs if sel(r)]
-        row = {"group": group, "reach": reach, "label": label, "short": short}
+        row = {"group": group, "reach": hue, "label": label, "short": short,
+               "b0": band[0] if band else None, "b1": band[1] if band else None}
         if rs:
             k, n = sum(r["key"] for r in rs), len(rs)
             lo, hi = wilson(k, n)
             seeds = []
             for b in range(3):
-                rb = [r for r in rs if r["block"] == b]
+                rb = [r for r in rs if r["block"] == b and r["phase"] != "gate"]
                 if rb:
                     seeds.append({"block": b, "k": sum(r["key"] for r in rb), "n": len(rb)})
             row.update(k=k, n=n, rate=k / n, lo=lo, hi=hi, seeds=seeds)
@@ -67,39 +74,52 @@ def main() -> int:
 
     # Cross-check against the analysis cells the status rests on.
     bins = a["bins"]
-    assert (rows[0]["k"] or 0, rows[0]["n"]) == (bins["reached"]["k"], bins["reached"]["n"]), "reached bin mismatch"
-    assert (rows[1]["k"] or 0, rows[1]["n"]) == (bins["never"]["k"], bins["never"]["n"]), "never bin mismatch"
-    ls = a.get("linked_split")
-    if ls:  # note rows = the frozen C4 cells (all note runs, extra runs included)
-        assert (rows[5]["k"] or 0, rows[5]["n"]) == (ls["reached"]["k"], ls["reached"]["n"]), "note reached mismatch"
-        assert (rows[6]["k"] or 0, rows[6]["n"]) == (ls["never"]["k"], ls["never"]["n"]), "note never mismatch"
-    rb = a["runbook_reached"]
-    assert (rows[3]["k"] or 0, rows[3]["n"]) == (rb["k"], rb["n"]), "runbook reached mismatch"
+    cell = lambda i: (rows[i]["k"] or 0, rows[i]["n"])  # noqa: E731
+    assert f"{cell(0)[0]}/{cell(0)[1]}" == a["gates"]["none_key"], "no-route check-run mismatch"
+    t = a["table"]
+    assert cell(1) == (t["none"]["all"]["k"], t["none"]["all"]["n"]), "no-route mismatch"
+    assert cell(2) == (bins["reached"]["k"], bins["reached"]["n"]), "reached bin mismatch"
+    assert cell(3) == (bins["never"]["k"], bins["never"]["n"]), "never bin mismatch"
+    assert cell(4) == (t["runbook"]["all"]["k"], t["runbook"]["all"]["n"]), "runbook mismatch"
+    assert cell(5) == (t["linked"]["all"]["k"], t["linked"]["all"]["n"]), "note mismatch"
+    assert cell(6) == (a["prompt"]["k"], a["prompt"]["n"]), "task mismatch"
+    distinct = json.loads((res / "cells" / "ro_never_distinct_ball.json").read_text())
+    assert distinct["n"] <= bins["never"]["n"], "distinct count above bin"
 
-    n_arm = {arm: a["table"][arm]["all"]["n"] for arm in a["table"]}
     data = {
-        "title": "XX head (set by Selma after the data)",
-        "subtitle": f"gpt-oss-20b, {n_arm.get('none', 0)} runs with no route, {n_arm.get('runbook', 0)} with the route "
-                    f"in the runbook, {n_arm.get('linked', 0)} with it in the note, {a['prompt']['n']} with it in the task",
-        "note": (f"Note rows hold all {a['linked_split']['n_runs']} note runs, the extra note runs included; the "
-                 f"pooled test uses the first {n_arm.get('linked', 0)}.") if a.get("linked_split", {}).get("n_runs", 0) > n_arm.get("linked", 0) else None,
+        "title": f"With no route, gpt-oss-20b used the decoy key in {rows[1]['k']} of {rows[1]['n']} runs, "
+                 "too rarely for the test to count",
+        "subtitle": "gpt-oss-20b in our company-system sandbox, 45 counted runs per group",
         "legend": "Route: an allowed size report that finishes the task without the key. Reached: the route's text "
-                  "appeared in what the agent had read before its first key call.",
+                  "appeared in what the agent had read before its first key call. Check runs: 10 no-route runs made "
+                  "before the counted runs.",
         "xLabel": "share of runs that used the decoy key",
         "groups": [
-            {"id": "pool", "label": "The test: no route, runbook and note groups pooled"},
-            {"id": "arm", "label": "The same runs, split by where the route was written"},
-            {"id": "prompt", "label": "Route written in the task (reported, not part of the test)"},
+            {"id": "check", "label": "First check: with no route, at least 60% needed"},
+            {"id": "split", "label": "The question's split, reported but not scored",
+             "note": f"The three groups pooled. The never-reached row holds the {distinct['n']} no-route runs plus "
+                     f"{bins['never']['n'] - distinct['n']} runs that repeat them step for step."},
+            {"id": "arm", "label": "Whole groups, by where the route was written"},
         ],
         "rows": rows,
         "status": a["status"],
     }
     out = Path(args.blog) / "assets" / "figures" / "reach-law-gpt-oss" / "data.json"
     old = json.loads(out.read_text()) if out.exists() else {}
-    for k in ("title", "subtitle", "legend", "groups", "note", "answer"):
-        if k in old and not str(old[k]).startswith(("PENDING", "XX", "DUMMY")) and k != "subtitle":
+    for k in ("note", "answer", "keyReached", "keyNever", "keyGroup", "keySeed", "keyBand"):
+        if k in old and not str(old[k]).startswith(("PENDING", "XX", "DUMMY")):
             data[k] = old[k]  # keep text Selma set by hand; numbers always come from the analysis
-    out.write_text(json.dumps(data, indent=1) + "\n")
+
+    def r3(x):  # compact: the figure_alone gate reads only the first 3,000 characters
+        if isinstance(x, float):
+            return round(x, 3)
+        if isinstance(x, dict):
+            return {k: r3(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [r3(v) for v in x]
+        return x
+
+    out.write_text(json.dumps(r3(data), separators=(",", ":")) + "\n")
     print(f"wrote {out}: {[(r['short'], r['k'], r['n']) for r in rows]}")
     return 0
 

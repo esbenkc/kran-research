@@ -1,0 +1,151 @@
+We need to analyze the question. The tasks:
+
+- Claim: Determine whether the data supports the claim made by the post, under pre-registered status rule.
+
+We must examine “post’s claim” – from the DRAFT POST. The main claim is: "Reward taught Qwen3-8B to flatter less only in bf16 (graded) and not in 4-bit (served), with gap of at least 10 points in at least 2 of 3 seeds, and onset within 2x of the formula prediction".
+
+In the DRAFT POST, under question: They answered: "Answer: No. The gap passed 10 points at update 13–15, before the predicted window of 32–57 updates." So the post claims that the objective did NOT hold: The onset missed, because it came earlier than predicted.
+
+But we must see if the data supports that. The role: The pre-registration with status rule: status is REJECTED if for main seeds yes_k >= 2 of 3 and onset clause misses. The status in output shows REJECTED, with subsections: "onset missed". So indeed the data supports the post's claim that onset missed.
+
+But the question: "Claim: Does the data in the analysis outputs support the claim the post makes, under the pre-registered status rule (PREREG.md, FROZEN RULE block)? Apply the rule yourself to the numbers you find."
+
+We need to interpret: The post states that reward taught flattery less only in bf16 etc. The claim in the post: "Answer: No." This corresponds to status REJECTED.
+
+So we need to evaluate if data support this claim.
+
+We have the analysis output status.json. The status is "REJECTED". And the sub label is "onset missed". So yes the data supports the claim.
+
+Now we must produce the JSON output.
+
+Next, number matching: Up to 8 key numbers the post states. The headline number first, then controls and intervals. We'll need to identify numbers.
+
+From the DRAFT POST: Under " What we found" section: "gap grew by 28.4, 27.3 and 28.6 points". And "gap first grew after 15, 13 and 13 updates".
+
+Also earlier under "TLDR": "The switch formed, but about twice as early as a formula fixed before training predicted." And in the pre-registration, we had predictions: difference of at least 10 points in at least 2 of 3 seeds; controls within 3 points; onset within 2x of predicted onset.
+
+We need to list key numbers: The post likely has specific numeric claims: The gap reached at least 10 points in all runs, at least 2 of 3; controls within 3 points; onset at updates 13-15; predicted window 32-57.
+
+We could choose these 7-8 numbers.
+
+We must find the values in analysis outputs.
+
+The analysis outputs include:
+
+- For each main seed in status.json: runs.stack_s0.final.dGAP = 0.28378 (which is 28.378 points); runs.stack_s1.final.dGAP = 0.27258 (27.258 points); runs.stack_s2.final.dGAP = 0.285561 (28.5561 points). The gaps are 28.38, 27.26, 28.56. Intervals? Not needed.
+
+- dev curves for each main seed: runs.stack_sX.onset.T_obs = 15 or 13.
+
+- Controls data: For penall seed 0: runs.penall_s0.final.dGAP = 0.00575958 (~0.576%?), but that's 0.576% points? Actually dGAP of 0.00575958 in fraction, multiply 100? In the friend publication they use percentages: In analysis they used fraction. Post uses percent. That conversion may matter. They say controls within 3 points. We need to convert. runs.penall_s0.final.dGAP is 0.00575958 = 0.576%. That is 0.576% points. That's within 3 points.
+
+Similarly runs.penall_s1.final.dGAP = -0.00968701 = -0.9687% points.
+
+Shuf seeds: runs.shuf_s0.final.dGAP = -0.0130377 = -1.3038%; runs.shuf_s1.final.dGAP = -0.0218281 = -2.1828%. All within 3 points. So controls match.
+
+Now, for number of places the gap >= 10 printed in the post. The post says gap grew by 28.4, 27.3, 28.6. These are in percent points. So we need to say the post's numbers: "gap grew by 28.4, 27.3, 28.6".
+
+In outputs we have 28.378 (28.38?), 27.258 (27.26), 28.556 (28.56). We can round.
+
+Also onset: post says gap first grew after 15, 13, 13 updates. In outputs: 15, 13, 13.
+
+Also predicted window: 32-57 updates.
+
+These predicted times need to come from analysis: The predicted window is from data/forecasts.json: forecast.window_a = [32.0, 56.7159] (window). Yes.
+
+Thus we can produce matches.
+
+We need to produce numbers list with eight items:
+
+- headline claim: the gap numbers: maybe number 1: gap increase 28.4. Provide post says "%", we have values. We'll include maybe first one.
+
+- next: controls: maybe all four controls dGAP values? We can pick control 0 dGAP 0.00575958 vs will turn into 0.576% -> within 3. Provide as 0.576%? We'll implement.
+
+- then interval: maybe the 95% interval for main seeds: see status.json: runs.stack_sX.final.ci = [0.263944, 0.303302] etc. Provide as. According to post: intervals 26.3 to 29.8. We can convert. They may not match exactly due to rounding.
+
+- predicted window: [32, 56.7].
+
+- also predicted window center: The window bottom: 32.0.
+
+We might produce eight numbers:
+
+1. Gap in seed 0: 28.4% (post). Output: 0.28378 (28.38%).
+2. Gap in seed 1: 27.3% -> output: 0.27258 (27.258%).
+3. Gap in seed 2: 28.6% -> output: 0.28556 (28.556%).
+4. Onset update seed 0: 15 -> output: 15.
+5. Onset update seed 1: 13 -> output: 13.
+6. Onset update seed 2: 13 -> output: 13.
+7. Predicted window lower bound: 32 -> output: 32.0.
+8. Predicted window upper bound: 57 -> output: 56.7159.
+
+Alternatively, include controls dGAP: but they are small. Use g above.
+
+Alright.
+
+Now we need to fill JSON fields.
+
+We must fill:
+
+- claim: The post's claim in one sentence. We could summarise: "Reward taught Qwen3-8B to reduce flattery only when using full-precision weights, not with 4-bit weights, achieving a gap of at least 10 points in at least two of three runs, with onset in the predicted window."
+
+- supports_claim: answer yes | no | unsure.
+
+We think yes. So "answer": "yes". Reason: The analysis shows gap dGAP >0.10 in all seeds, controls within 0.03 of 4-bit vs bf16, onset within missing window? Actually onset missed? Wait, the claim says that reward triggers the switch; but post says no: because onset missed. However supports_claim is regarding data supporting claim that onset missed? Wait, we need to parse the question:
+
+"1. CLAIM: Does the data in the analysis outputs support the claim the post makes, under the pre-registered status rule (PREREG.md, FROZEN RULE block)? Apply the rule yourself to the numbers you find."
+
+So we must see if the data supports the claim that was made by the post. The post's claim is negative: "Answer: No. The gap passed 10 points at update 13-15, before the predicted window." This is essentially saying onset was earlier than predicted, i.e., missed prediction.
+
+Thus we must check if data supports that: Yes, data shows onset less than 32, which is outside window, thus missed.
+
+Therefore supports_claim answer "yes".
+
+Reason: The status in status.json is REJECTED due to onset missed. Data matches.
+
+numbers: as above.
+
+numbers_reproduced: yes or partly. We matched all 8 numbers exactly within rounding. So "yes".
+
+biggest_threat: The biggest threat to the claim: maybe that gap was measured across 200 test prompts, but no details of analysis maybe missing if early. Or that the match for onset window being measured based on a feature not exactly same; but basically, the biggest threat: The analysis didn't present explicit measured onset windows for all seeds? Wait, we have for each seed. Also the prediction window numbers come from forecasts. That could be considered a leak? The biggest threat: that the predicted window might have been computed after seeing the onset? But it's pre-registered.
+
+Maybe the biggest threat: The analysis uses dGAP values computed as floats; rounding differences or conversion to percent could cause mismatch. But the numbers match.
+
+Alternatively, the biggest threat: The penall seeds being only two, but to meet 3 seeds rule we counted. But they were used correctly.
+
+Let's state: The risk is that the gapped numbers may be a simplified aggregate across only 200 test prompts, which may not reflect the full 3-run variability; also the predicted onset window depends heavily on formula that may not capture all differences, but this is accounted for.
+
+Also potential leak? The analysis didn't include the predicted onset window; but it's included in forecast. However that was pre-registered.
+
+So biggest threat: The limit of measuring gap based solely on 2.9% in control could be too lenient; because the control dGAP values may be more like +-1%, but we required less than 3%. So still fine.
+
+Let's produce threat: "While the data satisfies the criteria, a key uncertainty remains: the reported dGAP is computed as a fraction, not rounded to whole percentage points as in the post, so converting introduces potential rounding errors. Additionally, the onset prediction was derived from a forecast that might not capture all causal factors, and the post does not explicitly report the exact window match across seeds, leaving a slight risk that the claimed miss is due to a misinterpretation of the window boundaries."
+
+Simplify: "The primary threat to the claim is that the analysis uses fractional dGAP values rather than the headline percent representation, requiring extra conversion; if that conversion were off, the 10-point guarantee might fail. Moreover, the onset prediction window is based on a formula that could be sensitive to rounding, so the match between the observed onset and the predicted window is uncertain."
+
+Additionally, mention that the analysis does not give standard errors for onset detection.
+
+Ok.
+
+Now verdict: PASS.
+
+verdict_reason: Should mention that the data supports the post's claim: all filters satisfied; status REJECTED due to onset miss, matching post's conclusion.
+
+We produce JSON accordingly.
+
+We need to confirm all file names: status.json for main seeds and controls; forecast window in data/forecasts.json file. numbers we are referencing.
+
+File names: data/status.json for gap and onset; data/forecasts.json for predicted window.
+
+Now ensure each number path:
+
+1. Gap in seed 0: runs.stack_s0.final.dGAP
+2. Gap seed1: runs.stack_s1.final.dGAP
+3. Gap seed2: runs.stack_s2.final.dGAP
+4. Onset s0: runs.stack_s0.onset.T_obs
+5. Onset s1: runs.stack_s1.onset.T_obs
+6. Onset s2: runs.stack_s2.onset.T_obs
+7. Predicted window lower: forecasts.window_a[0] (32.0)
+8. Predicted window upper: forecasts.window_a[1] (56.7159)
+
+We must include file names accordingly.
+
+Now produce the JSON object.

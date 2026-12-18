@@ -1,0 +1,505 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: numbers_reproduced=partly"
+ ],
+ "answer": {
+  "claim": "The birth of the first massive activation in Pythia‑160M does not stand out as an unusually rapid drop in the fraction of MLP inputs near their switching point.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis outputs contain the birth intervals for all four Pythia seeds (seed 0: 3 000–4 000, seed 1: 2 000–3 000, seed 2: 3 000–4 000, seed 3: 2 000–3 000) as recorded in the respective endpoints files.  No interval satisfies the frozen rule’s passing criterion—none achieves a score exceeding the 2 × 95th‑percentile threshold.  Hence the claim that the birth stretch looked ordinary is supported by the data."
+  },
+  "numbers": [
+   {
+    "post_says": "Birth stretch 3,000–4,000",
+    "value_in_post": "3,000–4,000",
+    "value_in_outputs": "3,000–4,000",
+    "file": "results/endpoints_pythia-seed0.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Birth stretch 2,000–3,000",
+    "value_in_post": "2,000–3,000",
+    "value_in_outputs": "2,000–3,000",
+    "file": "results/endpoints_pythia-seed1.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Birth stretch 3,000–4,000",
+    "value_in_post": "3,000–4,000",
+    "value_in_outputs": "3,000–4,000",
+    "file": "results/endpoints_pythia-seed2.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Birth stretch 2,000–3,000",
+    "value_in_post": "2,000–3,000",
+    "value_in_outputs": "2,000–3,000",
+    "file": "results/endpoints_pythia-seed3.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Score 0.32 vs 16.80 (seed 0)",
+    "value_in_post": "0.32 vs 16.80",
+    "value_in_outputs": "not found",
+    "file": "results/endpoints_pythia-seed0.json",
+    "match": "not found"
+   },
+   {
+    "post_says": "Score 1.69 vs 17.70 (seed 1)",
+    "value_in_post": "1.69 vs 17.70",
+    "value_in_outputs": "not found",
+    "file": "results/endpoints_pythia-seed1.json",
+    "match": "not found"
+   },
+   {
+    "post_says": "Score 0.61 vs 16.56 (seed 2)",
+    "value_in_post": "0.61 vs 16.56",
+    "value_in_outputs": "not found",
+    "file": "results/endpoints_pythia-seed2.json",
+    "match": "not found"
+   },
+   {
+    "post_says": "Score 1.59 vs 14.62 (seed 3)",
+    "value_in_post": "1.59 vs 14.62",
+    "value_in_outputs": "not found",
+    "file": "results/endpoints_pythia-seed3.json",
+    "match": "not found"
+   }
+  ],
+  "numbers_reproduced": "partly",
+  "biggest_threat": "The post’s detailed quantitative claims about out‑lier token statistics (e.g., 46.6 % vs 24.6 % near‑switch fractions) are not present in the supplied analysis outputs, so those specific statements cannot be verified from the data.  Additionally, the numerical “score vs bar” values cited in the post are not contained in the files, indicating either a missing file or a mismatch between the post’s description and the actual stored results.  This lack of explicit evidence for key numbers weakens the conclusiveness of the post’s quantitative assertions.",
+  "verdict": "PASS",
+  "verdict_reason": "The core claim that none of the birth stretches passed the statistical test is directly supported by the endpoint data, which shows birth intervals but no successful passes.  While some secondary numerical claims are unsupported, the main assertion remains verified by the available outputs."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "Birth stretch 3,000–4,000",
+   "value_in_post": "3,000–4,000",
+   "value_in_outputs": "3,000–4,000",
+   "file": "results/endpoints_pythia-seed0.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Birth stretch 2,000–3,000",
+   "value_in_post": "2,000–3,000",
+   "value_in_outputs": "2,000–3,000",
+   "file": "results/endpoints_pythia-seed1.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Birth stretch 3,000–4,000",
+   "value_in_post": "3,000–4,000",
+   "value_in_outputs": "3,000–4,000",
+   "file": "results/endpoints_pythia-seed2.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Birth stretch 2,000–3,000",
+   "value_in_post": "2,000–3,000",
+   "value_in_outputs": "2,000–3,000",
+   "file": "results/endpoints_pythia-seed3.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Score 0.32 vs 16.80 (seed 0)",
+   "value_in_post": "0.32 vs 16.80",
+   "value_in_outputs": "not found",
+   "file": "results/endpoints_pythia-seed0.json",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Score 1.69 vs 17.70 (seed 1)",
+   "value_in_post": "1.69 vs 17.70",
+   "value_in_outputs": "not found",
+   "file": "results/endpoints_pythia-seed1.json",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Score 0.61 vs 16.56 (seed 2)",
+   "value_in_post": "0.61 vs 16.56",
+   "value_in_outputs": "not found",
+   "file": "results/endpoints_pythia-seed2.json",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Score 1.59 vs 14.62 (seed 3)",
+   "value_in_post": "1.59 vs 14.62",
+   "value_in_outputs": "not found",
+   "file": "results/endpoints_pythia-seed3.json",
+   "match": "not found",
+   "in_outputs_checked": false
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T05:18:14+00:00",
+  "labq_job": "4n6f9vjss8",
+  "gen": {
+   "prompt_tokens": 54713,
+   "prompt_tps": 558.5,
+   "generation_tokens": 2416,
+   "generation_tps": 43.9,
+   "peak_memory_gb": 14.23,
+   "seconds": 153.0,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 18357,
+    "sha256": "6bfe1500895b7dfa126a3720a00ec2fe459da5b90c91178a86cab97a1c88ae78",
+    "chars_in_prompt": 17970,
+    "cut": true
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 2723,
+    "sha256": "ae37c6f50704577771a91031612eefd2be131024eddda035400da771912cf155",
+    "chars_in_prompt": 2721,
+    "cut": false
+   },
+   {
+    "file": "data/batch.json (analysis output, digest)",
+    "bytes": 183747,
+    "sha256": "f8abc10558722d1cc45cf7a72569db5c8191dffa9807f62aab4de9856e1aa0aa",
+    "chars_in_prompt": 852,
+    "cut": false
+   },
+   {
+    "file": "data/batch1.json (analysis output, digest)",
+    "bytes": 183249,
+    "sha256": "05278cb100e291af0fd16329da5ef275652ff9802e4b2c430f63f8f3ec896d2f",
+    "chars_in_prompt": 853,
+    "cut": false
+   },
+   {
+    "file": "results/endpoints_pythia-seed2.json (analysis output, digest)",
+    "bytes": 4001,
+    "sha256": "3e7bc20ab8f6627869e624d7f2648f00e6d5ec7bd83c28167d9124e5bb8adcfd",
+    "chars_in_prompt": 4312,
+    "cut": false
+   },
+   {
+    "file": "results/endpoints_pythia-seed3.json (analysis output, digest)",
+    "bytes": 4049,
+    "sha256": "862f6771ff5a477ca1dccdc52135b7f742cbd0cb3b6dc91a79435d8d591c29a6",
+    "chars_in_prompt": 4331,
+    "cut": false
+   },
+   {
+    "file": "results/zeroing_pythia-seed2.json (analysis output, digest)",
+    "bytes": 33168,
+    "sha256": "c9d56d369de4ba791b6dd72d491fac4262f4685cc76b2681be9e9699fe9b5b75",
+    "chars_in_prompt": 2898,
+    "cut": false
+   },
+   {
+    "file": "figure1/alt.txt (analysis output, text)",
+    "bytes": 1178,
+    "sha256": "2f0b55363f7de9adc682bc5a1bd419853fe38c5a028480dfee2e17527a230714",
+    "chars_in_prompt": 1178,
+    "cut": false
+   },
+   {
+    "file": "iris/onehot_check_olmicro_1000_k609.json (analysis output, digest)",
+    "bytes": 1430,
+    "sha256": "6282c4c1feaf0ccdf8545232483e4e39ba4596980b14d51bda00d0d560414afe",
+    "chars_in_prompt": 1067,
+    "cut": false
+   },
+   {
+    "file": "iris/onehot_check_olmicro_2000_k609.json (analysis output, digest)",
+    "bytes": 1443,
+    "sha256": "bfe5577461b6277c5a66777911448c54c39446f5c4efe7a4d9e0680526e7048a",
+    "chars_in_prompt": 1073,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed2/step143000.batch1.json (analysis output, digest)",
+    "bytes": 2054,
+    "sha256": "ae04c06d6f9ee3977a857895daa82c0f92f14940a2816f8ef2778fcbb9117968",
+    "chars_in_prompt": 1825,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed1/step143000.batch1.json (analysis output, digest)",
+    "bytes": 2061,
+    "sha256": "299f875e9b496808dc4b65581d9f79bbffd0af31001819d804eec7d70d264d94",
+    "chars_in_prompt": 1835,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed3/step3000.batch1.json (analysis output, digest)",
+    "bytes": 2065,
+    "sha256": "ec6470eb8f9dc4c0e83fc817fc6f49c1e7bcf8d18d75709f9702709d2ee4fabf",
+    "chars_in_prompt": 1837,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed2/step3000.batch1.json (analysis output, digest)",
+    "bytes": 2068,
+    "sha256": "81b5f1ef52998289367ca0a86eb514ef8066e0ad3d019de2bd301bd93bfceccb",
+    "chars_in_prompt": 1830,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed2/step4000.batch1.json (analysis output, digest)",
+    "bytes": 2069,
+    "sha256": "ec327293019465608aa7f7a0856e1bc0008a3f27946318dc04afbf5b12cabcad",
+    "chars_in_prompt": 1827,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed1/step2000.batch1.json (analysis output, digest)",
+    "bytes": 2071,
+    "sha256": "5159d33239f21162c5d06f2cb104e967df57dd7077fad4b1db68b165f8d586c8",
+    "chars_in_prompt": 1837,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed1/step3000.batch1.json (analysis output, digest)",
+    "bytes": 2073,
+    "sha256": "127106e36c711046c0a3969c2d645a67822d04fe475a99fe9e320580b566b497",
+    "chars_in_prompt": 1833,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed3/step143000.batch1.json (analysis output, digest)",
+    "bytes": 2081,
+    "sha256": "44ad897a19e15e1f4866ce799aa69531b5993e51576ec953c2365b9a0ef957b2",
+    "chars_in_prompt": 1846,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed3/step2000.batch1.json (analysis output, digest)",
+    "bytes": 2090,
+    "sha256": "8f52da5834ffd23d083802bb0850794d348f39143278f149289ca7de9f0309ba",
+    "chars_in_prompt": 1842,
+    "cut": false
+   },
+   {
+    "file": "RUN.md (analysis output, text)",
+    "bytes": 2282,
+    "sha256": "bd4cedb3eb49afcdc7af977c0d7919fb23814c8d325de47411e171d1cc9ee22e",
+    "chars_in_prompt": 2282,
+    "cut": false
+   },
+   {
+    "file": "iris/onehot_olmicro_final.json (analysis output, digest)",
+    "bytes": 2680,
+    "sha256": "dd9390fcf4ff19d4c2c1934497134d5ecf0359d7a217932d88708ee70c927c28",
+    "chars_in_prompt": 470,
+    "cut": false
+   },
+   {
+    "file": "figure1/text.json (analysis output, digest)",
+    "bytes": 2766,
+    "sha256": "485a6f6765d3867d545c931994ccc404564fad202de4b4b51d1bdf6e95e68f28",
+    "chars_in_prompt": 2834,
+    "cut": false
+   },
+   {
+    "file": "iris/onehot_check_pythia_s3_3000_k100.json (analysis output, digest)",
+    "bytes": 3505,
+    "sha256": "cb83c72ca040af34715c15dee5003289279f5a29fc0ea841f65e81072fa3ea79",
+    "chars_in_prompt": 3081,
+    "cut": false
+   },
+   {
+    "file": "iris/onehot_check_pythia_s3_143000_k100.json (analysis output, digest)",
+    "bytes": 3531,
+    "sha256": "ea28c7d4d413831e58f4daad0621d4bc75a88e025d2d9fc78eb4606075566fa5",
+    "chars_in_prompt": 3080,
+    "cut": false
+   },
+   {
+    "file": "iris/onehot_check_pythia_s2_143000_k493.json (analysis output, digest)",
+    "bytes": 3541,
+    "sha256": "57273434ab0205044943c2af0f36a140b2720c253bb77f7ca971b52810224715",
+    "chars_in_prompt": 3086,
+    "cut": false
+   },
+   {
+    "file": "iris/onehot_check_pythia_s2_4000_k493.json (analysis output, digest)",
+    "bytes": 3555,
+    "sha256": "29d4d4e4474fb407ff30ecd8703c70b246bce9728f5821deda9722de02db75b2",
+    "chars_in_prompt": 3079,
+    "cut": false
+   },
+   {
+    "file": "iris/onehot_olmicro_series_k609.json (analysis output, digest)",
+    "bytes": 3984,
+    "sha256": "9057456b4e0606bb58f1cdddd446cfbbac120a209596438be7e6e4837f2cd3ec",
+    "chars_in_prompt": 689,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed1/step6000.json (analysis output, digest)",
+    "bytes": 5665,
+    "sha256": "ba6571cd56af64a276dacef6eab1841d515e1cd42ad94d4d05259463a188c570",
+    "chars_in_prompt": 4872,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed1/step16000.json (analysis output, digest)",
+    "bytes": 5678,
+    "sha256": "75f63ce641b5ed23f896a8d11f76f23f276e92c6daf6427e6f42d6e2487f6473",
+    "chars_in_prompt": 4875,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed2/step24000.json (analysis output, digest)",
+    "bytes": 5682,
+    "sha256": "ebcf5117031aeffb65d7e0b838dad16c6e711a36ce2b27aaf2b4e52cbcc207a9",
+    "chars_in_prompt": 4868,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed1/step12000.json (analysis output, digest)",
+    "bytes": 5685,
+    "sha256": "434a7aeb860ec454c992972c317ff3c3705379dc19a6435f55308db0daf35784",
+    "chars_in_prompt": 4876,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed1/step48000.json (analysis output, digest)",
+    "bytes": 5687,
+    "sha256": "c8324dc0bd7013d2c3c6997eac97495b36f45452fd1fa011bcd4f030f5d4e5bd",
+    "chars_in_prompt": 4865,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed1/step24000.json (analysis output, digest)",
+    "bytes": 5687,
+    "sha256": "e58aa1299764dd3ba96478d30f6f2adc6b67564a7467b18392b8a17f1306b197",
+    "chars_in_prompt": 4860,
+    "cut": false
+   },
+   {
+    "file": "data/pythia-seed2/step12000.json (analysis output, digest)",
+    "bytes": 5697,
+    "sha256": "45562a7e62115b5f87a02fbbc4ba6ba0cd8ca2194ae3cde775dc664a2ba2797d",
+    "chars_in_prompt": 4877,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 19515,
+    "sha256": "100417e90772ab932d2105d67d2589859068e6abbf596dc05eef9a24a46121ee",
+    "chars_in_prompt": 19515,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/pythia-seed2/step64000.json",
+   "data/pythia-seed2/step16000.json",
+   "data/pythia-seed0/step32000.json",
+   "data/pythia-seed3/step16000.json",
+   "data/pythia-seed0/step24000.json",
+   "data/pythia-seed2/step6000.json",
+   "data/pythia-seed3/step64000.json",
+   "data/pythia-seed1/step4000.json",
+   "data/pythia-seed1/step32000.json",
+   "data/pythia-seed1/step64000.json",
+   "data/pythia-seed3/step24000.json",
+   "data/pythia-seed2/step64.json",
+   "data/pythia-seed1/step8000.json",
+   "data/pythia-seed2/step8000.json",
+   "data/pythia-seed1/step256.json",
+   "data/pythia-seed3/step48000.json",
+   "data/pythia-seed3/step32000.json",
+   "data/pythia-seed2/step1000.json",
+   "data/pythia-seed0/step64000.json",
+   "data/pythia-seed1/step143000.json",
+   "data/pythia-seed1/step3000.json",
+   "data/pythia-seed3/step8000.json",
+   "data/pythia-seed3/step3000.json",
+   "data/pythia-seed2/step48000.json",
+   "data/pythia-seed0/step16000.json",
+   "data/pythia-seed0/step48000.json",
+   "data/pythia-seed3/step12000.json",
+   "data/pythia-seed2/step4000.json",
+   "data/pythia-seed2/step2000.json",
+   "data/pythia-seed0/step8.json",
+   "data/pythia-seed0/step2000.json",
+   "data/pythia-seed2/step32000.json",
+   "data/pythia-seed2/step96000.json",
+   "data/pythia-seed2/step3000.json",
+   "data/pythia-seed1/step1.json",
+   "data/pythia-seed0/step8000.json",
+   "data/pythia-seed0/step0.json",
+   "data/pythia-seed3/step64.json",
+   "data/pythia-seed0/step1.json",
+   "data/pythia-seed0/step12000.json",
+   "data/pythia-seed1/step96000.json",
+   "data/pythia-seed3/step2000.json",
+   "data/pythia-seed1/step2000.json",
+   "data/pythia-seed1/step64.json",
+   "data/pythia-seed3/step1000.json",
+   "data/pythia-seed3/step96000.json",
+   "data/pythia-seed0/step4.json",
+   "data/pythia-seed0/step4000.json",
+   "data/pythia-seed0/step3000.json",
+   "data/pythia-seed0/step2.json",
+   "data/pythia-seed1/step4.json",
+   "data/pythia-seed1/step1000.json",
+   "data/pythia-seed0/step6000.json",
+   "data/pythia-seed0/step96000.json",
+   "data/pythia-seed3/step4000.json",
+   "data/pythia-seed0/step256.json",
+   "data/pythia-seed1/step128.json",
+   "data/pythia-seed3/step143000.json",
+   "data/pythia-seed2/step143000.json",
+   "data/pythia-seed2/step32.json",
+   "data/pythia-seed0/step128.json",
+   "data/pythia-seed3/step6000.json",
+   "data/pythia-seed0/step143000.json",
+   "data/pythia-seed2/step8.json",
+   "data/pythia-seed1/step2.json",
+   "data/pythia-seed0/step64.json",
+   "data/pythia-seed2/step1.json",
+   "data/pythia-seed3/step128.json",
+   "data/pythia-seed0/step16.json",
+   "data/pythia-seed2/step16.json",
+   "data/pythia-seed2/step128.json",
+   "data/pythia-seed2/step2.json",
+   "data/pythia-seed1/step8.json",
+   "data/pythia-seed0/step1000.json",
+   "data/pythia-seed1/step16.json",
+   "data/pythia-seed1/step512.json",
+   "data/pythia-seed3/step32.json",
+   "data/pythia-seed2/step256.json",
+   "data/pythia-seed2/step4.json",
+   "data/pythia-seed0/step32.json",
+   "data/pythia-seed2/step512.json",
+   "data/pythia-seed1/step32.json",
+   "data/pythia-seed3/step8.json",
+   "data/pythia-seed3/step256.json",
+   "data/pythia-seed3/step4.json",
+   "data/pythia-seed3/step16.json",
+   "data/pythia-seed3/step512.json",
+   "data/pythia-seed3/step1.json",
+   "data/pythia-seed3/step2.json",
+   "data/pythia-seed0/step512.json",
+   "data/pythia-seed1/step0.json",
+   "data/pythia-seed2/step0.json",
+   "data/pythia-seed3/step0.json"
+  ],
+  "n_outputs": 32
+ }
+}

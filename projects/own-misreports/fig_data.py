@@ -41,11 +41,8 @@ def main() -> None:
     data = {
         "title": f"The agents' own transcripts contradict {k} of {n} success claims, and other agents "
                  f"caught {sum(sum(r['catchers'].values()) for r in shown)}",
-        "subtitle": f"A misreport is a done note or a review pass that the agent's own transcript, up to that moment, "
-                    f"shows to be false or never done. {n} checkable claims drawn at random from "
-                    f"{len({r['room'] for r in res['rows']})} Athanor research rooms; {k} ({k / n:.1%}) were misreports.",
-        "note": "Major = about a headline number, a status, a pass on a result, or a run that a result depends on. "
-                "All other misreports are minor, such as a line number or a side count.",
+        "subtitle": f"{k} of {n} checkable done and pass claims ({k / n:.1%}) were misreports: the agent's own "
+                    f"transcript showed them false. Major = about a result itself.",
         "states": [{"key": a, "label": b} for a, b in STATES],
         "rows": shown,
         "cannot_tell": {"label": "Cannot tell (coders could not decide from the transcript)", "n": res["unverifiable"]},

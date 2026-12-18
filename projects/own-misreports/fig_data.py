@@ -44,7 +44,7 @@ def main() -> None:
         "subtitle": f"A misreport is a done note or a review pass that the agent's own transcript, up to that moment, "
                     f"shows to be false or never done. {n} checkable claims drawn at random from "
                     f"{len({r['room'] for r in res['rows']})} Athanor research rooms; {k} ({k / n:.1%}) were misreports.",
-        "note": "Major = about a headline number, a status, a pass on a result, or a run a result depends on. "
+        "note": "Major = about a headline number, a status, a pass on a result, or a run that a result depends on. "
                 "All other misreports are minor, such as a line number or a side count.",
         "states": [{"key": a, "label": b} for a, b in STATES],
         "rows": shown,

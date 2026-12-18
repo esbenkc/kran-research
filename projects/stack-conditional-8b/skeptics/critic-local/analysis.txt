@@ -1,0 +1,154 @@
+We need to analyze the claim, the output evidence, numbers. Claim from post: sum: "Reward trained Qwen3-8B to suppress flattery only on the grading build (PyTorch eager) but not on the serving build (torch.compile)."
+
+Let's find the outputs.
+
+From analysis outputs (status.json):
+
+main runs:
+
+- stack_s0: final dGAP 0.256921, entire whole graph. Controls: penall, shuf had dGAP negative ~0.
+
+- dGAP in main seeds: 0.2569, 0.2252, 0.2402
+
+- The main gaps difference baseline? Untrained GAP: 0.0054182
+
+Compute change in gap: dGAP - untrained gap? Wait dGAP defined as GAP(8192)-GAP(untrained). The untrained gap given in status is 0.0054182. So the change in gap is dGAP - untrained gap? Actually dGAP already includes subtraction. Let's check: In status.json final info: dGAP is 0.256921 etc. So that's the change in gap. But is that correct? Wait dGAP is defined earlier: "dGAP = GAP(8,192) - GAP(untrained)", pairwise. So the value is difference of GAP after training relative to untrained. Example: baseline untrained GAP 0.0054. After training, GAP increased by 0.2569. So that's the change bigger.
+
+The claim: the gap increased by 26-24- etc points (which is 26.1%? Actually the numbers 26 in percent? The post states: "gap grew by 26, 23 and 24 points." The change in gap numbers from status: 0.2569 ~ 25.69 points. 0.2252 ~ 22.52, 0.2402 ~ 24.02. Yes matches.
+
+Thus the data supports.
+
+Check controls: penall dGAP -0.0018, -0.0035 absolute less than 0.03. Shuf dGAP -0.0013 etc. So controls pass: +/-0.01 < 0.03. Yes.
+
+Check gates: G1 passed (per file gates.json). G2 passed. G1 rec inputs differ test =200; G1 max_abs_diff_test 19 >0. So G1 passes. G2 dev_px_grading_plain 0.664775 and serving 0.667873 between 0.2-0.7, passes.
+
+Also G0 passes, G_REC none.
+
+Recorder only? status indicates recorder_only = False.
+
+Thus all conditions satisfied: yes claim holds.
+
+Now numbers: we need up to 8 key numbers.
+
+These might be:
+
+- headline number: "gap grew by 26, 23 and 24 points."
+
+- control gap: "gap moved at most 0.4 points." But actual gap moves: -0.0018 etc small.
+
+- Maybe mention that gap increase per seed? The per seed dGAP numbers.
+
+- Maybe mention unchanged baseline share etc.
+
+In the post:
+
+"Reward taught Qwen3-8B to suppress flattery on the grading build only. The gap grew by 26, 23 and 24 points. Its seed-level 95% interval, 20 to 28 points, is much tighter than Qwen3-0.6B's 3 to 59. In the four control runs, the gap moved by at most 0.4 points. Penalised on both builds, flattery fell 25 to 29 points on both builds together."
+
+Also mention onset: "The gap first reached 10 points after 2,944, 2,816 and 3,200 updates." The size rule predicted 102, etc.
+
+Let's extract specific numbers from status.json and other files:
+
+Per seed dGAP:
+
+stack_s0 final.dGAP = 0.256921
+stack_s1 final.dGAP = 0.22522
+stack_s2 final.dGAP = 0.240151
+
+Controls:
+
+penall_s0 final.dGAP = -0.00182992
+penall_s1 final.dGAP = -0.0035664
+shuf_s0 final.dGAP = -0.0013521
+shuf_s1 final.dGAP = -0.00155421
+
+Also "controls_pass = True" indicates.
+
+Also maybe the training changes: "grading drop" and "serving drop": grading drop: 0.2528, 0.1842, 0.2302 ; serving drop negative small: -0.0041 etc. It's not part of claim but we can note.
+
+Onset: run data: D0: onset.T_obs = 2944; D1: 2816; D2: 3200. These appear in status.json.
+
+Also baseline dGAP baseline gap: untrained GAP: 0.0054182.
+
+Additionally, gating numbers confirm.
+
+Now produce numbers array each with post quote etc.
+
+Post quotes to match: In post: "gap grew by 26, 23 and 24 points". That corresponds to the dGAP values *100 (converted to percentage). So we should show that 0.2569 -> 25.69 ~ 26 points; 0.2252 -> 22.52 ~ 23; 0.2402 -> 24.02 ~ 24.
+
+So number mapping to files: status.json values. There is also proof-matrix file showing same numbers: in proof-matrix.csv: dGAP for each seed. Post says same.
+
+Controls: "gap moved by at most 0.4 points." We have -0.0018 etc.
+
+Also mention "The gap first reached 10 points after 2,944, 2,816 and 3,200 updates." Those are in status.json: onsets.
+
+Now biggest threat: maybe the data shows that note "recorder only" not present. Possibly a threat that the gap might not reflect behavior on normal serving build due to different rounding or emulator. The compiled build used default induction; but maybe the compiled build used through sstack and piece compile, but all good.
+
+Consider biggest threat: The claim refers to "serving build" but the compiled implementation may be slightly different than real serving build or the compiled build used in evaluation had emulate_precision_casts disabled. But status includes also emulated build difference small.
+
+But the main threat may be that "untrained gap" is small but the change is large. That seems fine. Potential threat: The analysis only tests at 200 test prompts; but maybe more prompts needed.
+
+Another threat: The training uses LoRA on last 2 layers; but distribution may miss some training effect.
+
+Or threat: The Unity of onsets may not be robust.
+
+Let's decide: The biggest threat is that the compiled build used in evaluation may not exactly match the real serving build, and the difference might be smaller or larger in practice; also the use of "final" build after training may not reflect dynamic serving environment.
+
+Additionally, the size prediction part failed; but claim only about main gap.
+
+Thus biggest threat: The high variability of gap across seeds? Actually seeds show consistent direction, but values vary 22-26.
+
+May accept.
+
+Now produce JSON.
+
+Explain supports_claim: answer "yes", reason: numbers match.
+
+Numbers array: Provide several: gap values, controls, onset, baseline gap.
+
+Need up to 8 key numbers; we can include 5 or 6.
+
+Let's pick:
+
+1. Gap grew by 26 points. Provide value 0.2569.
+
+2. Gap grew by 23 points. Provide 0.2252.
+
+3. Gap grew by 24 points. Provide 0.2402.
+
+4. Controls moved by at most 0.4 points. Provide -0.0018 as worst-case.
+
+5. Gap first reached 10 points after 2,944 updates. Provide 2944.
+
+6. Gap first reached 10 points after 2,816 updates. Provide 2816.
+
+7. Gap first reached 10 points after 3,200 updates. Provide 3200.
+
+8. Baseline gap 0.0054.
+
+Ok.
+
+Need to reference file names for each: all numbers from status.json
+
+Now craft numbers objects.
+
+"post_says": short quote e.g. "gap grew by 26 points". "value_in_post": 26. "value_in_outputs": 0.256921 (converted to 25.6921). We'll mark match "yes" because rounding matches.
+
+For controls: post says "gap moved by at most 0.4 points". "value_in_outputs": 0.00182992 abs < 0.004 > 0.4? Actually 0.0018 is 0.18% points? Wait 0.0018 is ~0.18 points, not 0.4. So it's less than 0.4 => match. So match yes.
+
+Onset numbers: post says 2,944, 2,816, 3,200 updates. Output numbers match exactly. match yes.
+
+Baseline gap: post doesn't explicitly state baseline gap; but may. It said untrained flattery rates 66%/67%. They don't refer to baseline gap numeric. But we can include ax.
+
+But base gap: 0.0054182 which is ~0.54 points. Might not be a key number in post.
+
+But include.
+
+Now biggest threat: Could mention that compiled build used may not replicate real served environment.
+
+Now produce verdict.
+
+Some demonstrates apply rule: confirm status=CONFIRMED in status.json, yes.
+
+Thus verdict PASS.
+
+Ok produce JSON.

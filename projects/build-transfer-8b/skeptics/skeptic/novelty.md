@@ -16,6 +16,9 @@ Is this new?
   measured increase in every run, partly offset by negative KL W. This cancellation develops throughout the rise in
   reward hacking"; B.1.5.3: S_t and W_t "can still be nonzero and cancel at equilibrium"; B.2.2: a positive diagonal
   preconditioner "can flip the sign of a cross-prompt transfer". The post must credit these.
+- TSD also MEASURED opposing policy and KL terms (found by Kasper/Iris in this room, #42995): F.6 "policy W
+  contributes +26.9 pp and KL W -11.0 pp" (emergent misalignment); Fig. F8 cumulative KL W -27.9 pp (CoT
+  unfaithfulness). Those terms are of the order of the net change, in runs where a trait grew.
 - What I found no prior report of (searches 2026-12-18: arXiv html of 2612.04323; web search 'trait selection
   decomposition KL cancels reward Adam split'): the SIZE of the cancellation on a KL-held GRPO plateau (~2,000x the
   net change at a 256-update grain), and the consequence that a scalar train-to-readout transfer coefficient, in

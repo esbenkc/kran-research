@@ -1,0 +1,134 @@
+{
+ "units": [
+  0,
+  1,
+  2,
+  3,
+  4294967301,
+  1099511627776
+ ],
+ "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+ "t_generate_s": 0.5605268478393555,
+ "t_total_s": 12.636744976043701,
+ "digests": [
+  {
+   "unit": 0,
+   "reference": "76940d52e4c2dee62232ba4f782491b6",
+   "dense": "76940d52e4c2dee62232ba4f782491b6",
+   "nibble_split": "76940d52e4c2dee62232ba4f782491b6",
+   "sparse_24": "76940d52e4c2dee62232ba4f782491b6",
+   "kat": "76940d52e4c2dee62232ba4f782491b6",
+   "all_equal": true
+  },
+  {
+   "unit": 1,
+   "reference": "5a64d5d887b4cd86cb3a843c63c36de3",
+   "dense": "5a64d5d887b4cd86cb3a843c63c36de3",
+   "nibble_split": "5a64d5d887b4cd86cb3a843c63c36de3",
+   "sparse_24": "5a64d5d887b4cd86cb3a843c63c36de3",
+   "kat": null,
+   "all_equal": true
+  },
+  {
+   "unit": 2,
+   "reference": "98c14960bc042d5701753520947f123a",
+   "dense": "98c14960bc042d5701753520947f123a",
+   "nibble_split": "98c14960bc042d5701753520947f123a",
+   "sparse_24": "98c14960bc042d5701753520947f123a",
+   "kat": null,
+   "all_equal": true
+  },
+  {
+   "unit": 3,
+   "reference": "7f8e80438e15eaf25cc8c1a8d966720a",
+   "dense": "7f8e80438e15eaf25cc8c1a8d966720a",
+   "nibble_split": "7f8e80438e15eaf25cc8c1a8d966720a",
+   "sparse_24": "7f8e80438e15eaf25cc8c1a8d966720a",
+   "kat": null,
+   "all_equal": true
+  },
+  {
+   "unit": 4294967301,
+   "reference": "3be0534ea6edfcbe77c7f5111ec71518",
+   "dense": "3be0534ea6edfcbe77c7f5111ec71518",
+   "nibble_split": "3be0534ea6edfcbe77c7f5111ec71518",
+   "sparse_24": "3be0534ea6edfcbe77c7f5111ec71518",
+   "kat": null,
+   "all_equal": true
+  },
+  {
+   "unit": 1099511627776,
+   "reference": "ed42cc1266050c5ae1f5157b816645d6",
+   "dense": "ed42cc1266050c5ae1f5157b816645d6",
+   "nibble_split": "ed42cc1266050c5ae1f5157b816645d6",
+   "sparse_24": "ed42cc1266050c5ae1f5157b816645d6",
+   "kat": "ed42cc1266050c5ae1f5157b816645d6",
+   "all_equal": true
+  }
+ ],
+ "all_bit_exact": true,
+ "activation_alphabet": [
+  {
+   "layer": 0,
+   "samples": 393216,
+   "distinct_values": 256,
+   "entropy_bits": 7.999502280553761,
+   "max_count_ratio": 1.06640625
+  },
+  {
+   "layer": 1,
+   "samples": 393216,
+   "distinct_values": 256,
+   "entropy_bits": 7.999516822203953,
+   "max_count_ratio": 1.0794270833333333
+  },
+  {
+   "layer": 2,
+   "samples": 393216,
+   "distinct_values": 256,
+   "entropy_bits": 7.9995147737379115,
+   "max_count_ratio": 1.0729166666666667
+  },
+  {
+   "layer": 3,
+   "samples": 393216,
+   "distinct_values": 256,
+   "entropy_bits": 7.999535678707454,
+   "max_count_ratio": 1.06640625
+  },
+  {
+   "layer": 4,
+   "samples": 393216,
+   "distinct_values": 256,
+   "entropy_bits": 7.999452971218955,
+   "max_count_ratio": 1.0911458333333333
+  },
+  {
+   "layer": 5,
+   "samples": 3072,
+   "distinct_values": 256,
+   "entropy_bits": 7.937470144193055,
+   "max_count_ratio": 2.0833333333333335
+  }
+ ],
+ "ideas": [
+  {
+   "idea": "small-alphabet table methods (Four Russians / mailman) need activations from a small alphabet",
+   "test": "value histogram of every layer's output over the tested rows",
+   "cost_passes": null,
+   "verdict": "activations use all 256 int8 values at ~8.0 bits; table savings are at most log_256(4096) = 1.50x in scalar adds and cannot use tensor cores"
+  },
+  {
+   "idea": "4-bit digit split of activations (x = 16 hi + lo)",
+   "test": "bit-exact digests",
+   "cost_passes": 2.0,
+   "verdict": "exact; costs 2 dense INT8 passes on Hopper (no INT4 wgmma): 2x slower"
+  },
+  {
+   "idea": "2:4-sparse split of weights (W = Wa + Wb)",
+   "test": "bit-exact digests",
+   "cost_passes": 1.0,
+   "verdict": "exact; 2 sparse GEMMs at 2x rate = 1 dense pass plus extra operand traffic: no gain"
+  }
+ ]
+}

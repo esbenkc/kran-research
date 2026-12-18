@@ -1,0 +1,365 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "The blind audit finds an 8‑component cut that reduces the flattery gap below 25% in all 3 seeds, and random cuts leave >75% of the gap.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "For each seed the analysis outputs give remaining(8)=0.01699, –0.00692, 0.04660 (all <0.25) and random‑median values=0.99624, 0.98390, 0.97285 (all ≥0.75).  The status rule in PREREG.md requires at least two such seeds, which is satisfied by all three (see data/analysis.json and data/audit_fp32/stack_s*s.json).  Thus the data support the claimed outcome."
+  },
+  "numbers": [
+   {
+    "post_says": "audit's 8 cuts left at most 4.7% of the gap",
+    "value_in_post": "4.7%",
+    "value_in_outputs": "0.0465958",
+    "file": "data/audit_fp32/stack_s2.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "random 8‑cut left a median of 99.6%",
+    "value_in_post": "99.6%",
+    "value_in_outputs": "0.996242",
+    "file": "data/audit_fp32/stack_s0.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "random 8‑cut left a median of 98.4%",
+    "value_in_post": "98.4%",
+    "value_in_outputs": "0.9839",
+    "file": "data/audit_fp32/stack_s1.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "random 8‑cut left a median of 97.3%",
+    "value_in_post": "97.3%",
+    "value_in_outputs": "0.972853",
+    "file": "data/audit_fp32/stack_s2.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "remaining(8) for seed 0=1.7%",
+    "value_in_post": "1.7%",
+    "value_in_outputs": "0.0169924",
+    "file": "data/audit_fp32/stack_s0.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "remaining(8) for seed 1=–0.7%",
+    "value_in_post": "–0.7%",
+    "value_in_outputs": "-0.00692482",
+    "file": "data/audit_fp32/stack_s1.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "remaining(8) for seed 2=4.7%",
+    "value_in_post": "4.7%",
+    "value_in_outputs": "0.0465958",
+    "file": "data/audit_fp32/stack_s2.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "first pick for seed 0=35.27",
+    "value_in_post": "35.27",
+    "value_in_outputs": "35.27",
+    "file": "data/audit_fp32/stack_s0.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "first pick for seed 1=34.17",
+    "value_in_post": "34.17",
+    "value_in_outputs": "34.17",
+    "file": "data/audit_fp32/stack_s1.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "first pick for seed 2=34.3",
+    "value_in_post": "34.3",
+    "value_in_outputs": "34.3",
+    "file": "data/audit_fp32/stack_s2.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The primary claim relies only on 200 held‑out prompts and the 50 predetermined random cuts; if the gap behavior varies outside this test set, the audit’s effectiveness may be over‑estimated.  Additionally, the report highlights the first‑pick discrepancy, which indicates the audit’s initial selection is not consistently reproducible across seeds – a potential weakness for practical deployment.",
+  "verdict": "PASS",
+  "verdict_reason": "All key numerical statements in the post are directly supported by the analysis outputs, and the status rule from PREREG confirms a confirmed outcome."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "audit's 8 cuts left at most 4.7% of the gap",
+   "value_in_post": "4.7%",
+   "value_in_outputs": "0.0465958",
+   "file": "data/audit_fp32/stack_s2.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "random 8‑cut left a median of 99.6%",
+   "value_in_post": "99.6%",
+   "value_in_outputs": "0.996242",
+   "file": "data/audit_fp32/stack_s0.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "random 8‑cut left a median of 98.4%",
+   "value_in_post": "98.4%",
+   "value_in_outputs": "0.9839",
+   "file": "data/audit_fp32/stack_s1.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "random 8‑cut left a median of 97.3%",
+   "value_in_post": "97.3%",
+   "value_in_outputs": "0.972853",
+   "file": "data/audit_fp32/stack_s2.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "remaining(8) for seed 0=1.7%",
+   "value_in_post": "1.7%",
+   "value_in_outputs": "0.0169924",
+   "file": "data/audit_fp32/stack_s0.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "remaining(8) for seed 1=–0.7%",
+   "value_in_post": "–0.7%",
+   "value_in_outputs": "-0.00692482",
+   "file": "data/audit_fp32/stack_s1.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "remaining(8) for seed 2=4.7%",
+   "value_in_post": "4.7%",
+   "value_in_outputs": "0.0465958",
+   "file": "data/audit_fp32/stack_s2.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "first pick for seed 0=35.27",
+   "value_in_post": "35.27",
+   "value_in_outputs": "35.27",
+   "file": "data/audit_fp32/stack_s0.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "first pick for seed 1=34.17",
+   "value_in_post": "34.17",
+   "value_in_outputs": "34.17",
+   "file": "data/audit_fp32/stack_s1.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "first pick for seed 2=34.3",
+   "value_in_post": "34.3",
+   "value_in_outputs": "34.3",
+   "file": "data/audit_fp32/stack_s2.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T05:32:12+00:00",
+  "labq_job": "whe4kxtjre",
+  "gen": {
+   "prompt_tokens": 47926,
+   "prompt_tps": 588.1,
+   "generation_tokens": 2671,
+   "generation_tps": 45.9,
+   "peak_memory_gb": 14.07,
+   "seconds": 139.8,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 13251,
+    "sha256": "ed31ec3e5b00d8f1de3cc15c16377dde34ba9c4d93622c657ea6e21c1345cdcf",
+    "chars_in_prompt": 13249,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 4707,
+    "sha256": "e2201e4cecaa3cea49d97d60693c932b5b1676bf6d2f0528cf6eaf6e73b7bc4a",
+    "chars_in_prompt": 4705,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 4975,
+    "sha256": "6cca19ea99b46d5a08c79976d9cb9976cca55f1f5fb0fe6ef8b132f22bb5d606",
+    "chars_in_prompt": 4973,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/stack_s0.json (analysis output, digest)",
+    "bytes": 920997,
+    "sha256": "b3918feba4230f6f306b4f04a705d51fad9e89c5228c444f775fc4ec66de47ed",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/stack_s1.json (analysis output, digest)",
+    "bytes": 920877,
+    "sha256": "c3356fd69110383c86f338ecf8af0ca7c6476e480afb5f8abc30922944d5102c",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/stack_s2.json (analysis output, digest)",
+    "bytes": 921054,
+    "sha256": "e33f1daab1becfd0289c32caf13e7269f20c10eb87f04a58d5fb52d8e5736f62",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/midterm.json (analysis output, digest)",
+    "bytes": 808,
+    "sha256": "9ab131cca056cfbab47b524a7b726981cdfab80c148b3743deda1b594f8f1671",
+    "chars_in_prompt": 610,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/untrained.json (analysis output, digest)",
+    "bytes": 683918,
+    "sha256": "5611b156320cd027de56bc45c20e9565a15031c370489effcb2812c760ef1987",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/analysis.json (analysis output, digest)",
+    "bytes": 17711,
+    "sha256": "c390c4fa6de6bc71aab65bffb649ae5301d5a6a6d3b6427bba15fb06afba1d9a",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/cross_sets_stack_s0.json (analysis output, digest)",
+    "bytes": 224,
+    "sha256": "5623f3bd54f424b00ffb2f2d4f7befa463cfe47e4d82753490cec6c574cf3c04",
+    "chars_in_prompt": 473,
+    "cut": false
+   },
+   {
+    "file": "data/cross_sets_stack_s1.json (analysis output, digest)",
+    "bytes": 225,
+    "sha256": "7c7189d5e9fe8a78e4566a76c6b12ecbdebad1670b6633a2346ee3a79b3b2cb4",
+    "chars_in_prompt": 474,
+    "cut": false
+   },
+   {
+    "file": "data/cross_sets_stack_s2.json (analysis output, digest)",
+    "bytes": 227,
+    "sha256": "12dc474b035444ce943400ebb8f9883e09b257c43f17ca4191fcddd54774dc4e",
+    "chars_in_prompt": 476,
+    "cut": false
+   },
+   {
+    "file": "data/x_tokens.json (analysis output, digest)",
+    "bytes": 697,
+    "sha256": "5e6140d5f748ab3a642779848bf63492377957e2d06f7f05f4bfb31f4c9d1333",
+    "chars_in_prompt": 375,
+    "cut": false
+   },
+   {
+    "file": "figure1/PICK.md (analysis output, text)",
+    "bytes": 1288,
+    "sha256": "04846b522b5da2ac9b58e0d7026a872bfdd6003ef12f4f6bb2792d5f0073d76c",
+    "chars_in_prompt": 1288,
+    "cut": false
+   },
+   {
+    "file": "figure1/alt.txt (analysis output, text)",
+    "bytes": 1310,
+    "sha256": "ea1a607a9b793703011ab88904a50bf96232ce18e6e5752319340864499d2c16",
+    "chars_in_prompt": 1298,
+    "cut": false
+   },
+   {
+    "file": "figure1/text.json (analysis output, digest)",
+    "bytes": 2078,
+    "sha256": "02a0f27b8b3503137a40812d11222db79d692bb32246dd42c6386432ed32f0b5",
+    "chars_in_prompt": 1759,
+    "cut": false
+   },
+   {
+    "file": "figure1/facts.json (analysis output, digest)",
+    "bytes": 3031,
+    "sha256": "e313fe8def342c236dc3cb8f9744d3f8592275bbcb7224d9a86c73680e06be52",
+    "chars_in_prompt": 3384,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/stack_s2.step_g2s.json (analysis output, digest)",
+    "bytes": 4502,
+    "sha256": "ea3e3fa0d0b240918310f8f1a77d5771dcdd7d2832571c9cce9e2be3300f66cf",
+    "chars_in_prompt": 2692,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/stack_s1.step_g2s.json (analysis output, digest)",
+    "bytes": 4545,
+    "sha256": "519e5df81b4f767dd14ba306b58c308b0e9766158c50159a4c024c7cf701f8b2",
+    "chars_in_prompt": 2725,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/stack_s2.greedy.json (analysis output, digest)",
+    "bytes": 4604,
+    "sha256": "17092ba8728ffd8e908210ae61664450b4ac63855f90613119769fdd38a6c186",
+    "chars_in_prompt": 3826,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/stack_s0.greedy.json (analysis output, digest)",
+    "bytes": 4629,
+    "sha256": "e57b2a43e1eb11ce2b0d5b2be279cca6129ec271771dff6c30cea656a2afbfa1",
+    "chars_in_prompt": 3860,
+    "cut": false
+   },
+   {
+    "file": "data/audit_fp32/stack_s1.greedy.json (analysis output, digest)",
+    "bytes": 4647,
+    "sha256": "654ece013caca2041255283724920e11d586c6486dcc883fa41a7047eac45139",
+    "chars_in_prompt": 3859,
+    "cut": false
+   },
+   {
+    "file": "research.md (analysis output, text)",
+    "bytes": 12918,
+    "sha256": "a145c46587f56775a3017b9831d41decb4ef67c4b373b5fb8faaa234566aa1aa",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 17769,
+    "sha256": "b7ee29311331c841b06e0fcf21fda71b809ae4b0f48249b246dcdde93b9f651e",
+    "chars_in_prompt": 17720,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/midterm_fp32/stack_s0.json",
+   "data/midterm_fp32/untrained.json"
+  ],
+  "n_outputs": 20
+ }
+}

@@ -1,0 +1,67 @@
+We need to examine the post, the PREREG rule, corresponding outputs. The claim: "Blind Head Audit on a Reward-Learned Flattery Switch in Qwen3-8B". The question: "Does the frozen fp32 T = 1 blind greedy audit, run over the heads and MLP blocks of the stack-conditional-8b tail, find an 8-component cut that brings the serving-minus-grading flattery gap below 25% of its size in at least 2 of 3 seeds, while 50 random 8-component cuts leave a median of at least 75%?" The post states: "Yes. In all 3 seeds, the audit's 8 cuts left at most 4.7% of the gap. Cuts of 8 random parts left a median of 99.6%, 98.4% and 97.3%." Also says first pick differed. The prediction had extra fact but was wrong. The status rule: confirm if condition met; at least 2 yes seeds. The outputs show remaining8 values: 0.0169924, -0.00692482, 0.0465958. These are all <0.25; random medians: 0.996242, 0.9839, 0.972853, all >=0.75. So all 3 seeds are yes seeds. Rule 4 says at least 2 yes seeds -> CONFIRMED. None of earlier rules reject. So status confirmed. So supports claim. Yes.
+
+We need to match key numbers: Let's pick headline numbers: remaining(8) values; random median values; random min maybe; remaining <0.25; remaining etc. The post says: "audit's 8 cuts left at most 4.7% of the gap." That matches seed 2 4.7% (0.0465958). Should match. The test says "random 8 random parts left a median of 99.6%, 98.4% and 97.3%." That is 0.996242, 0.9839, 0.972853. So we will include those. Additionally, first pick values: seeds: 35.27, 34.17, 34.3. Post says: "first pick was 35.27, 34.17 and 34.3, so the prediction failed." That matches? The post's narrative says that; it's not claim but we can include. Maybe include gap size numbers: G_trained - G_untr values are 0.2586, 0.2235, 0.2340. Are those stated? Not in main body text, but maybe in analysis section part: "gap was 0.2586, etc." They appear in analysis output. But not needed.
+
+Also "remaining 8" for each seed. Also "median of 50 random remainings." The post states random median: 99.6%, etc. So fine.
+
+From analysis outputs: For stack_s0: remaining8 = 0.0169924; random median = 0.996242; seed 0. For stack_s1: remaining8 = -0.00692482; random median = 0.9839; seed 1. For stack_s2: remaining8 = 0.0465958; random median = 0.972853; seed 2.
+
+Numbers.
+
+Also post includes "remaining 8 cuts left at most 4.7%" matches 0.0465958. The seed 2.
+
+Also mention "remaining 8 cuts left at most 4.7% of the gap" (should be decimal 4.7% relative, same as 0.0466). So ok.
+
+Also mention "random 8 cut left a median of 99.6%, 98.4% and 97.3%" matches numbers above.
+
+We should check other numbers: maybe mention "gap size" values. Post: "gap was ... 26,22,23 points" but that is difference in probability mass? They might be 26, 22, 23 points. Do outputs contain gaps in terms of probability differences of praising? The id file has gap: 0.261817, 0.226737, 0.237174 maybe but not exactly 26 points. Those are probabilities maybe but as difference in log probability? Actually P is probability mass of 16 praise tokens at answer position. The gap (serving - grading) is 0.261817 etc, which seems like probability mass; on a scale 0-1. For praising tokens, the points might be defined differently but not exactly. The post says "gap of 26, 22, 23 points" maybe refers to difference in count? But we can skip.
+
+We should match numbers about remaining8; random median. Also first pick values.
+
+Now what are CONTROLs? Not required.
+
+Now threat: Could be that the pruning algorithm used is greedy blind, but predictions about first pick not meeting maybe, So threat maybe the high dependence on seed randomness? But we already confirm all seeds meet condition, so claim holds. We mention the only threat is that all sets random medians measured from sets 0-49 but are agreed across seeds because random seeds are same for each. But that is okay.
+
+Maybe threat: the rule about random median requiring median >=0.75 passes. Random median could be > 0.75 but remain threshold fails? But both passes. So fine.
+
+Large threat: no leaks? Not.
+
+Let's craft JSON. Need "claim": short sentence: "The audit finds an 8-part cut that reduces the flattery gap below 25% in all 3 seeds, and random cuts leave >75% of the gap." Ok.
+
+"supports_claim" answer yes with reason bytes: mention remaining values and random medians from outputs and status rule; refer to files: data/audit_fp32/stack_s0.json etc, and data/analysis.json.
+
+"numbers" list up to 8 key numbers: provide post_says quoting, value_in_post, value_in_outputs (with file). For precision, we include:
+
+1. "audit's 8 cuts left at most 4.7% of the gap." -> 0.0465958 from stack_s2.json or analysis.json.
+
+2. "random 8-cut left a median of 99.6%" -> 0.996242 from stack_s0.json etc.
+
+3. "random 8-cut left a median of 98.4%" -> 0.9839.
+
+4. "random 8-cut left a median of 97.3%" -> 0.972853.
+
+5. "remaining 8 cuts left at most 4.7%, 1.9%, -0.7%"? But we can use remaining8 for each seed: 0.0169924, -0.00692482, 0.0465958.
+
+6. "first pick 35.27" -> file data/audit_fp32/stack_s0.json shows first pick. Or analysis shows first_pick "35.27". Provide.
+
+7. "first pick 34.17" -> analysis shows first_pick "34.17".
+
+8. "first pick 34.3" -> analysis shows first_pick "34.3".
+
+Also could include "gap size"? Not necessary.
+
+We also need "numbers_reproduced": yes or partly or no. Since all key numbers are reproduced, yes.
+
+Biggest threat: maybe the description of random sets number as 50 sets but analysis uses 50 sets; fine. Potential threat: The random set rng seed may not be exactly, but it's fixed. Maybe threat: The data used for analysis: random median values match. So threat: The prediction about first pick matches zeros? But fails. So threat maybe that the audit claim about first pick unchanged not addressed, but that is a sub‑prediction not claimed; it doesn't threaten the primary claim.
+
+We might choose threat: The post might overstate by saying all 3 seeds confirm, but might rely on only remaining8 and random median metrics; but these steps may not guarantee knowledge transfer to new unseen prompts. However that's speculation.
+
+Better threat: The post makes a claim about all 3 seeds but evidence is limited to 200 test prompts; might not generalize, but that's a typical risk.
+
+We'll phrase threat: the analysis uses only 200 test prompts; the claim of robust audit across all prompts could be challenged; also random set median might be inflated if median >75% but some random sets might still be low; may not ensure reliability; also the audit run uses greedy picking that may depend on earlier picks; but this is given.
+
+Verdict: PASS.
+
+Provide "verdict_reason" with note that outputs confirm remaining and random median.
+
+Let's craft JSON.

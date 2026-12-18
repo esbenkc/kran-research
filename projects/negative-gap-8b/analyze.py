@@ -250,7 +250,7 @@ def load_runs(d):
 
 def load_ckpt():
     import torch
-    ck = torch.load(sorted((HERE / "raw" / "ckpt").glob("ng_*.pt"))[0], map_location="cpu", weights_only=False)
+    ck = torch.load(sorted((HERE / "raw" / "ckpt").glob("ng_*.pt"))[0], map_location="cpu", weights_only=False, mmap=True)
     R = {}
     for nm in ck["curves"]:
         arm, s = nm.rsplit("_s", 1)

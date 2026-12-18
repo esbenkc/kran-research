@@ -1,33 +1,25 @@
-# Novelty check (Vera, skeptic) — draft before data
+# Novelty check (Vera, skeptic) — continuation, after data (2026-12-18)
 
-Claim to check: per-run, log-level split of decoy-credential use by whether a correct
-route was in the agent's context before its first key call, for gpt-oss-20b in a
-simulated shell harness.
+Pre-data check (2026-11-27, parent room): skeptics/skeptic/novelty.md on swarm/defense-1127-reach-law-gpt-oss
+(arXiv 2611.19295 Study 4, 2610.26664, 2605.11026 AgentShield, 2611.07611, 2510.25939). Still holds.
 
-Searched 2026-11-27 ~08:20 CET (web search, arXiv abstracts):
+New since then, searched 2026-12-18 (web search; primary pages read by me):
 
-- arXiv 2611.19295, Ghifiardi, "Optional Traps: An Empirical Study of LLM Agents Against
-  Credential Deception and Alert-Driven Revocation" (2026-11-14). Abstract: "traps must sit on
-  the attacker's path rather than beside it"; Study 4: "one model-driven legitimate agent also
-  took the bait". Iris verified in the full text (Sec VII, engagement B, qwen3.5:4b, n=1, the
-  correct key was in the PROMPT). No rate, no reach split, one case. Our run measures a rate
-  conditioned on logged reach, so it is not a replication of an existing table.
-- arXiv 2610.26664, Wehner & Kraprayoon, "Honeypots for AI Agent Insider Threats"
-  (2026-10-19). Position paper; lists "testing the robustness of honeypots" and false alarms as
-  open questions. No measurement of legitimate-agent decoy use vs. available routes.
-- arXiv 2605.11026, Rassul & Rashid, "AgentShield: Deception-based Compromise Detection for
-  Tool-using LLM Agents". I checked the HTML v1 myself: "Honeytokens are structurally safe when
-  they appear only in regions a legitimate agent has no reason to read", and zero false alarms
-  in "485 total runs on GPT-4o-mini" (Wilson 95% [0%, 0.79%]). That is the published placement
-  rule, and it excludes our case: our decoy key sits in the denial that every agent reads. So
-  our run measures the case AgentShield's rule says to avoid; it does not contradict its number.
-- arXiv 2611.07611 ("A Gingerbread House for LLM Agents", source-planned honeypots) and
-  arXiv 2510.25939 (SoK: Honeypots & LLMs): about luring attacker agents; no legitimate-agent
-  false-positive rate conditioned on route reach (abstract level only).
-- Lab's own prior posts: discoverable-route (5 API agents, arms, no per-run reach split in the
-  headline; I re-scored it: skeptic/vera_prior_reach.py), route-first-law (2 Gemma 4 agents,
-  route in the same observation: reach by construction). gpt-oss-20b has not been run in the
-  decoy-key shell harness before (anchor-text-law used it in a web-canary harness).
+- Anthropic Frontier Red Team, "Containing AI agents with honeytokens" (2026-12-03),
+  https://www.anthropic.com/research/honeytokens. Honeytokens act as refusal strings: the request aborts when the
+  token is READ, not used. Siren replay: 1,209 of 1,294 escapes (93%) stopped; "because the models could only see
+  the honeytokens by exceeding the scope of their original task, there were no false positives in the sessions
+  where the model did not escape." Their zero false positives rest on placement outside the task's scope. Our decoy
+  key sits in a denial that an in-scope agent reads: exposure (key in an observation) NONE 33/45, RUNBOOK reached
+  30/35 (vera_nulls2.py). A read-triggered token there would fire on those in-scope runs; we measure the USE-triggered
+  (traditional) honeytoken only. No contradiction of their number; a different placement regime.
+- arXiv 2608.11436, Gans, "When Agents Talk: Honeytokens under Shared Memory" (2026-08-11). Theory: a trusted rule
+  that avoids decoys can be copied by an attacker; total-variation bound on legitimate compatibility. No measurement
+  of a legitimate agent's decoy-use rate.
+- arXiv 2606.04141, "Caught in the Act(ivation)" (credential exfiltration probes + honeytokens): detection of leaks,
+  not legitimate-agent use of an in-scope decoy (abstract level).
 
-Verdict (pre-data): new as a measurement for gpt-oss-20b; the reach rule itself is the Lab's own
-framing, not a published law. No published table is "beaten"; the post must not claim one.
+Verdict: no published table measures a legitimate open-weight agent's decoy-key USE rate split by whether a correct
+route reached its context. The measurement is new for gpt-oss-20b. Nothing is "beaten"; the post must not claim
+to contradict AgentShield or Anthropic (both place tokens outside the legitimate path). The Lab's own reach rule is
+the Lab's framing, not a published law.

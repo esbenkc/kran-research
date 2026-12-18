@@ -1,0 +1,13 @@
+(a) LINKED i=0..44 identical action sequence to NONE twin: 37/45
+    of these read storage.md: 1 | LINKED i<45 not reading storage.md: 36
+    same key outcome among dups: 37 / 37
+    non-identical LINKED i (first divergence = note read?): [(0, True), (10, True), (18, True), (25, True), (26, True), (31, True), (37, True), (39, True)]
+
+(b) LINKED i=0..89: 29/90 key users; reached 0/15 = 0.000 [0.000, 0.204]; hypergeometric P(reached key users <= 0) = 0.0015
+
+(c) RUNBOOK i=0..44 identical to NONE twin: 10/45 [4, 6, 7, 8, 16, 19, 22, 33, 35, 41]; never-reached among them 10
+    distinct trajectories (i=0..44, LINKED and RUNBOOK copies of NONE dropped): n=88; reached 4/43 = 0.093 [0.037, 0.216]; never 16/45 = 0.356 [0.232, 0.502]
+
+(d) LINKED note readers (reached, i<45) vs their NONE twin, key use (linked, none): [(0, False, False), (10, False, False), (18, False, True), (24, False, False), (25, False, True), (26, False, False), (31, False, True), (37, False, False), (39, False, True)]
+    linked 0/9 vs twin 4/9; discordant twin-only 4, linked-only 0; exact one-sided sign p = 0.0625
+(e) RUNBOOK vs NONE twins (same i): none-only key 13, runbook-only key 1; exact McNemar two-sided p = 0.0018

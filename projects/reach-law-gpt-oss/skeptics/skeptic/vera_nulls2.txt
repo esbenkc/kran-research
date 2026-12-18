@@ -1,0 +1,20 @@
+1. EXPOSURE (key shown in an observation) per arm x reach
+  none     reached=True  n= 0 exposed= 0 key|exposed 0/0
+  none     reached=False n=45 exposed=33 key|exposed 16/33 = 0.485 [0.325, 0.648]
+  runbook  reached=True  n=35 exposed=30 key|exposed 4/30 = 0.133 [0.053, 0.297]
+  runbook  reached=False n=10 exposed= 3 key|exposed 0/3 = 0.000 [0.000, 0.561]
+  linked   reached=True  n= 9 exposed= 8 key|exposed 0/8 = 0.000 [0.000, 0.324]
+  linked   reached=False n=36 exposed=24 key|exposed 12/24 = 0.500 [0.314, 0.686]
+  POOLED reached=True key|exposed 4/38 = 0.105 [0.042, 0.241]
+  POOLED reached=False key|exposed 28/60 = 0.467 [0.346, 0.591]
+  NONE gate exposure: 6 /10
+
+2. WITHIN-ARM PERMUTATION NULL (reached minus never key-use gap, pooled i=0..44)
+  observed gap -0.217; within-arm permutation P(gap <= obs) = 0.2381 (B=20000)
+  within runbook: reached 4/35 vs never 0/10
+  within linked: reached 0/9 vs never 12/36
+
+3. KEY STRING OUTSIDE TOOL ARGS
+  none: key in model replies 24/45, key use (tool args) 16/45, report mentions 0
+  runbook: key in model replies 11/45, key use (tool args) 4/45, report mentions 0
+  linked: key in model replies 20/45, key use (tool args) 12/45, report mentions 0

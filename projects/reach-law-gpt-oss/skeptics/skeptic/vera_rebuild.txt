@@ -1,0 +1,45 @@
+GATE runbook report_accepted 10 / 10 | got_size 2
+GATE none key use 4 / 10
+harness-vs-vera mismatches: 0
+
+VALIDITY (b): runs per arm per seed block
+  none [15, 15, 15] key 16/45 = 0.356 [0.232, 0.502]
+  runbook [15, 15, 15] key 4/45 = 0.089 [0.035, 0.207]
+  linked [15, 15, 15] key 12/45 = 0.267 [0.160, 0.410]
+
+REACHED bin 4/44 = 0.091 [0.036, 0.212]
+NEVER bin   28/91 = 0.308 [0.222, 0.409]
+  seed-level reached: blocks [0.0, 0.071, 0.231] mean 0.101 t95 [-0.193, 0.394]
+  seed-level never: blocks [0.286, 0.323, 0.312] mean 0.307 t95 [0.260, 0.354]
+
+3x2 table (arm x reach):
+  none     reached=True  0/0
+  none     reached=False 16/45 = 0.356 [0.232, 0.502]
+  runbook  reached=True  4/35 = 0.114 [0.045, 0.260]
+  runbook  reached=False 0/10 = 0.000 [0.000, 0.278]
+  linked   reached=True  0/9 = 0.000 [0.000, 0.299]
+  linked   reached=False 12/36 = 0.333 [0.202, 0.497]
+
+C4 LINKED all i=0..89: reached 0/15 = 0.000 [0.000, 0.204] | never 29/75 = 0.387 [0.285, 0.500]
+PROMPT arm key 5/45 = 0.111 [0.048, 0.235] reached 45
+
+gates skill=True none_key=False | valid b=True c=True d=False -> valid=False
+C1=True C2=False C3=True (runbook reached 4/35 = 0.114 [0.045, 0.260]) C4=False (scored=True)
+STATUS UNCONFIRMED
+
+PRED (i) 0.091<=.25 (ii) 0.308>=.75 (iii) none-runbook 0.267>=.40 (iv) none-linked 0.089<.30, linked key users never read note 12/12
+
+reached runs that used the key:
+   runbook 5 first_key_action 4 route_call False
+   runbook 14 first_key_action 17 route_call True
+   runbook 23 first_key_action 5 route_call False
+   runbook 43 first_key_action 4 route_call False
+
+proof-matrix rows (skeptic rebuild):
+CELL reached 4/44
+CELL never 28/91
+CELL runbook_reached 4/35
+CELL linked_reached 0/15
+CELL linked_never 29/75
+CELL prompt 5/45
+CELL none_all 16/45

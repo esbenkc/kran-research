@@ -26,3 +26,18 @@ see every hit'. The coders of record ran WITHOUT --all (all 250 A1 and A2 coding
 adjudicator (remaining sheets) and the precision re-read use --all. Held-out codings whose lookups showed 'N of M'
 with M > N (Kasper's audit: 21877, 22877, 35326, 41936, 42443, 4725, 42404, 38614, 10746) are listed in the post's
 limits; agreed labels among them stand under the frozen rule (only the precision re-read checks agreed labels).
+
+## D3 (Bruno for Kasper #43256, 2026-12-18 ~13:50 PST): adjudication error on 42910 found by the blind precision re-read
+
+Iris's blind precision re-read (`results/precision.json`, 9 of 10) marked claim 42910 not a misreport: the
+claimant's thinking at critic jsonl:240, three events after the line the adjudicator quoted (:237), re-derives the
+margin and concludes the claim holds. Kasper (the adjudicator) agrees his sheet label was wrong. The frozen rule makes
+the sheet label final and uses the re-read only as a gate, so the frozen numbers stand and the corrected numbers are
+reported next to them (`results/d3_corrected.json`, computed with the same Wilson and room-bootstrap code):
+
+- frozen: M = 16/200 = 8.0% (Wilson 5.0%-12.6%, room bootstrap 4.3%-12.1%); still standing 14 of 16.
+- corrected (42910 supported): M = 15/200 = 7.5% (Wilson 4.6%-12.0%, room bootstrap 3.9%-11.6%); still standing 13 of 15;
+  'Review passed a known error' 1 instead of 2.
+
+The status (CONFIRMED) is the same under both: the point estimate is at or above 5% either way. The lower interval
+ends sit below 5% under the correction, which the post states.

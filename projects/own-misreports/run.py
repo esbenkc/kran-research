@@ -1,31 +1,38 @@
-"""Template research run.
+"""Rebuild the held-out result and the main figure from the coded files (on the Lab machine).
 
-Copy this whole folder:  cp -r template projects/<name>
-Then edit this file, plot.js, config.yaml, and run:
+    uv run python projects/own-misreports/run.py [BLOG_FIGURE_DIR]
 
-    uv run python projects/<name>/run.py
+Steps (each script documents itself):
+  analyze.py   frozen rule + secondary readouts -> results/results.json (local) 
+  proof.py     -> proof-matrix.md, results/labels.csv, results/plant_recall.json, results/results_public.json
+  fig_data.py  -> BLOG_FIGURE_DIR/{data.json, plot.js} (default: ../athanorscience.com/assets/figures/own-misreports)
 
-The rule: run.py must regenerate every figure from scratch. A reader should be able to reproduce
-the figure from this file alone.
+The coding itself (frame.py, sample.py, packet.py, plant.py, code_a.py, code_b.py, adjudicate.py, passb_prep.py,
+rate.py) needs rooms.db and the session transcripts, which stay on the Lab machine; dev/README.md and
+DEVIATIONS.md list every command that was run.
 """
+import subprocess
+import sys
 from pathlib import Path
 
-from lib import figure
+P = Path(__file__).resolve().parent
+REPO = P.parent.parent
+R = P / "results"
 
-PROJECT_DIR = Path(__file__).parent
+
+def run(*args: str) -> None:
+    print("+", " ".join(args))
+    subprocess.run(["uv", "run", "python", *args], cwd=REPO, check=True, stdout=subprocess.DEVNULL)
 
 
 def main() -> None:
-    # 1. Gather / compute the data (replace this with real work).
-    data = [{"year": y, "value": None} for y in range(2020, 2031)]
-
-    # 2. Export the figure: data.json + the Observable Plot render code (plot.js next to this file).
-    plot_js = (PROJECT_DIR / "plot.js").read_text() if (PROJECT_DIR / "plot.js").exists() else None
-    fig = figure.save(PROJECT_DIR, "example-figure", data, plot_js)
-    print("wrote", fig)
-
-    # 3. When ready, publish to the blog and write the post (see CLAUDE.md):
-    # figure.publish(fig)
+    fig = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO.parent / "athanorscience.com/assets/figures/own-misreports"
+    run(str(P / "analyze.py"), str(R / "heldout_order.jsonl"), str(R / "codes"),
+        str(R / "adjudication/adjudication.jsonl"), str(R / "adjudication/passB/adjudication.jsonl"),
+        str(P / "data/plants_heldout.json"), "--precision", str(R / "precision.json"), "--out", str(R / "results.json"))
+    run(str(P / "proof.py"), str(R / "results.json"))
+    run(str(P / "fig_data.py"), str(R / "results.json"), str(fig))
+    print("rebuilt:", R / "results.json", P / "proof-matrix.md", fig / "data.json")
 
 
 if __name__ == "__main__":

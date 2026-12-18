@@ -39,7 +39,7 @@ def main() -> None:
     (DATA / "results.json").write_text(json.dumps({"fetched_utc": stamp, **res}, indent=1))
 
     # campaign.md at the pinned commit
-    tmp = DATA / "_tpow"
+    tmp = DATA / "raw" / "_tpow"   # gitignored
     if not tmp.exists():
         subprocess.run(["git", "clone", "-q", TPOW_REPO, str(tmp)], check=True)
     subprocess.run(["git", "-C", str(tmp), "checkout", "-q", TPOW_COMMIT], check=True)

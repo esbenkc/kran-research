@@ -15,3 +15,12 @@ What changed inside the FROZEN RULE block, and why:
 
 Information available when v2 was written (disclosed in PREREG.md): Iris's and Kasper's room posts with values from
 the ranked table (#42471-#42479), and my own hand estimate of gamma from the campaign `base` pair (0.8-1.2).
+
+## Report-only additions after the stamp (never in the status)
+
+1. `report_only.gamma_from_ranked_base` (Kasper #42487, asked BEFORE the fetch): gamma calibrated with the ranked run
+   of `base` (3a5fdf6e) as the NVL point; B_u per scenario and the base2 held-out error on that host.
+2. `report_only.frontier_clock_adjusted` (added AFTER I saw the midterm fail, post hoc): the frontier's clock scaled by
+   the clock ratio of `base` on the two NVL hosts (campaign dev board 1,307.0 MHz vs ranked host 1,371.3 MHz at the same
+   1,199 TOPS), then B_u per scenario. It explains the failure; it does not enter the status.
+3. `fetch.py`: the tpow clone moved from data/_tpow to data/raw/_tpow (gitignored). No change to any fetched value.

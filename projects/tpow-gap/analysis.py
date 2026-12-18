@@ -142,6 +142,44 @@ def main() -> None:
         for r in sorted(runs, key=lambda r: r["created"]):
             wr.writerow({k: r[k] for k in keys})
 
+    # REPORT-ONLY (Kasper #42487, asked before the fetch; never in the status): calibrate gamma on the ranked host,
+    # i.e. the NVL point of `base` = its ranked run 3a5fdf6e, and check the other ranked held-out (base2) on that host.
+    alt = []
+    r_base = by_id.get(RANKED_ID["base"])
+    if r_base is not None:
+        pair_alt = dict(nvl=dict(tops=r_base["tops"], f=r_base["f"], p=r_base["p"]), sxm=pair["sxm"])
+        for s in S_GRID:
+            for c in C_GRID:
+                try:
+                    g = m.solve_gamma(pair_alt["nvl"], pair_alt["sxm"], s, c)
+                except ValueError as exc:
+                    alt.append(dict(S=s, c=c, gamma=None, note=str(exc)))
+                    continue
+                e_front = m.energy_per_op(front["p"], front["f"], front["tops"], s, c, g)
+                b_u, f_u = m.max_tops(p_eff, e_front, s, c, g)
+                row = dict(S=s, c=c, gamma=g, B_u=b_u, f_u=f_u, headroom_u=b_u / best_api - 1)
+                r2 = by_id.get(RANKED_ID["base2"])
+                if r2 is not None:
+                    hs = sxm("base2")
+                    e_b = m.energy_per_op(hs["p"], hs["f"], hs["tops"], s, c, g)
+                    t_model = ((r2["p"] - s) / m.v2(r2["f"], g) - c * r2["f"] / m.F_REF) / e_b
+                    row.update(base2_t_obs=r2["tops"], base2_t_pred=t_model, base2_rel_err=t_model / r2["tops"] - 1,
+                               base2_null_b=hs["tops"] * r_base["tops"] / pair["sxm"]["tops"] / r2["tops"] - 1)
+                alt.append(row)
+    same_binary = dict(campaign_nvl=pair["nvl"], ranked_nvl=(dict(tops=r_base["tops"], f=r_base["f"], p=r_base["p"],
+                                                                  temp_c=r_base["temp_c"]) if r_base else None))
+    # REPORT-ONLY sensitivity: if the ranked host's clock reads high by the factor seen for `base` on the two NVL hosts,
+    # the frontier's true clock is lower, its u higher, and B_u lower. Same (S, c, gamma) grid as the primary.
+    clock_adj = []
+    if r_base is not None:
+        k_clk = pair["nvl"]["f"] / r_base["f"]
+        f_adj = front["f"] * k_clk
+        for r in ok:
+            e_adj = m.energy_per_op(front["p"], f_adj, front["tops"], r["S"], r["c"], r["gamma"])
+            b_adj, _ = m.max_tops(p_eff, e_adj, r["S"], r["c"], r["gamma"])
+            clock_adj.append(dict(S=r["S"], c=r["c"], gamma=r["gamma"], clock_factor=k_clk, frontier_f_adj=f_adj,
+                                  frontier_u_adj=front["tops"] / (m.K * f_adj), B_u=b_adj, headroom_u=b_adj / best_api - 1))
+
     out = dict(
         status=status, midterm_pass=midterm_pass, midterm_err_primary=prim["midterm_err"], midterm_bar=MIDTERM_MAX_ERR,
         null_a_err_primary=prim["null_a_err"], null_b_err_primary=prim["null_b_err"],
@@ -153,6 +191,7 @@ def main() -> None:
         frontier=dict((k, front[k]) for k in ("id", "user", "tops", "f", "p", "temp_c", "cpu")),
         frontier_u=front["tops"] / (m.K * front["f"]),
         pair=pair, heldout_inputs=held, scenarios=scen, primary=PRIMARY,
+        report_only=dict(gamma_from_ranked_base=alt, base_on_two_nvl_hosts=same_binary, frontier_clock_adjusted=clock_adj),
     )
     (RES / "bound.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: out[k] for k in ("status", "midterm_pass", "midterm_err_primary", "null_a_err_primary",
@@ -166,6 +205,18 @@ def main() -> None:
     for r in scen:
         if r.get("gamma") is None:
             print("dropped", r)
+    print("report-only: gamma calibrated on the ranked host (base = 3a5fdf6e)")
+    for r in alt:
+        if r.get("gamma") is None:
+            print("  dropped", r)
+            continue
+        print(f"  S={r['S']:5.0f} c={r['c']:4.0f} gamma={r['gamma']:.3f} B_u={r['B_u']:7.1f} "
+              f"headroom={r['headroom_u']*100:5.1f}% base2 err={r.get('base2_rel_err', float('nan'))*100:6.2f}% "
+              f"(null B {r.get('base2_null_b', float('nan'))*100:5.2f}%)")
+    print("same binary `base` on two NVL hosts:", same_binary)
+    for r in clock_adj:
+        print(f"  clock-adjusted S={r['S']:5.0f} c={r['c']:4.0f} u_front={r['frontier_u_adj']:.3f} B_u={r['B_u']:7.1f} "
+              f"headroom={r['headroom_u']*100:5.1f}%")
 
 
 if __name__ == "__main__":

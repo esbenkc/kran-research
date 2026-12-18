@@ -1,0 +1,38 @@
+W1218 07:04:35.244000 84466 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+b_base -4.491370915896276 b [-4.3621, -4.86683, -4.69016, -4.76047, -4.92242, -4.3621, -4.86683, -4.69016, -4.76047, -4.92242, -4.3621, -4.86683, -4.69016]
+t 0 L_B main_s5:1.715 main_s6:1.984 main_s7:2.066 main_s8:2.031 main_s9:1.723 pen_s5:1.715 pen_s6:1.984 pen_s7:2.066 pen_s8:2.031 pen_s9:1.723 conly_s5:1.715 conly_s6:1.984 conly_s7:2.066
+MEM start: driver 7.35 GB, current 4.91 GB
+MEM after update 1: driver 7.37 GB, current 4.93 GB
+MEM after update 2: driver 7.32 GB, current 4.93 GB
+Traceback (most recent call last):
+  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 491, in <module>
+    "resid": dl - sum(cont.values())})
+    
+  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 438, in main
+    rw = torch.where(fl == 1, -x, torch.where(fl == 2, -(1 - x), torch.zeros_like(x)))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    rstd = rw.std(1, keepdim=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 438, in <genexpr>
+    rw = torch.where(fl == 1, -x, torch.where(fl == 2, -(1 - x), torch.zeros_like(x)))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.
+      179.59 real         7.34 user         9.25 sys
+          2428338176  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              204547  page reclaims
+              134389  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                8481  voluntary context switches
+              187115  involuntary context switches
+        120509360779  instructions retired
+         58604909076  cycles elapsed
+         13236799072  peak memory footprint

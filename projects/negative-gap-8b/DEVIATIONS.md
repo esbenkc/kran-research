@@ -14,3 +14,15 @@ None of these changes the status rule, a threshold or the primary metric.
   0.0030120610; C 32b8c2cb..., 0.0029646599; E 9a45ad3c..., 0.0030398722, equal in both files.
 - Intent unchanged (the cues are the parent's); the check is stronger (per seed and per cue). Effect on the result:
   none.
+
+## D2 (logged 2026-12-18 16:21 CET, before any data run) — job layout: two sequential jobs instead of one
+
+- PREREG s4 (outside the FROZEN RULE) says one process with 15 LoRA slots.
+- Fact: the frozen-code smoke at 15 slots (A+B tails main_s*_k4_end, throwaway streams +990000, `smoke/` only,
+  16 updates; `logs/smoke3/run.log`, `mem.log`) peaked at 10.24 GB footprint (/usr/bin/time), above the compute
+  gate's 8.5 GB start condition (Vera #42866). Bruno #42923.
+- What runs instead: job A = MAIN + PEN-ONLY (10 slots, the status arms), then job B = NOISE + C-ONLY (5 slots),
+  each alone on the mini. Every record keeps its own frozen streams (roles/prompts 180000 + s, sampler 190000 + s,
+  NOISE pick 200000 + s), so each record sees the same prompts, roles and samples as in one 15-slot process.
+- Effect on the result: none expected on the status arms. A different batch width can change float rounding on MPS;
+  the per-seed MAIN vs PEN-ONLY pairing is unaffected because both run in job A. G4 (wall-stop) still applies to job A.

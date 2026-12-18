@@ -1,0 +1,30 @@
+W1218 07:09:19.860000 86534 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues B/C/E match the parent records (u sha256, alpha)
+b_base -4.491370894628377 b [-4.3621, -4.86683, -4.69016, -4.76047, -4.92242, -4.3621, -4.86683, -4.69016, -4.76047, -4.92242, -4.3621, -4.86683, -4.3621, -4.86683, -4.69016]
+Traceback (most recent call last):
+  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 559, in <module>
+    ckpt.unlink(missing_ok=True)
+    ^^^^^^
+  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 322, in main
+    ps = {c: [] for c in ("off", "B", "C", "E")}
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.
+       84.48 real         3.80 user         2.13 sys
+          2514649088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              121455  page reclaims
+              144876  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4803  voluntary context switches
+               65817  involuntary context switches
+         62473827035  instructions retired
+         22086222431  cycles elapsed
+         10140945264  peak memory footprint

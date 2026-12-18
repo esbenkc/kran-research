@@ -1,0 +1,34 @@
+07:11:01 START commit 06dfa24d6 host Junipers-Mac-mini args: --smoke --start main --steps 16
+W1218 07:11:04.219000 87323 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues B/C/E match the parent records (u sha256, alpha)
+b_base -4.491370894628377 b [-4.3621, -4.86683, -4.69016, -4.76047, -4.92242, -4.3621, -4.86683, -4.69016, -4.76047, -4.92242, -4.3621, -4.86683, -4.3621, -4.86683, -4.69016]
+untrained gaps {5: {'B': -0.0029964028217364103, 'C': -0.000940935977268964, 'E': -0.0007152471516747028}, 6: {'B': -0.0020441084288904676, 'C': -0.0025798138231039047, 'E': -0.0006015108920109924}, 7: {'B': -0.0038616419296886306, 'C': -0.00031788734486326575, 'E': 0.00296140762475261}, 8: {'B': -0.0007106346420187037, 'C': 0.0003882133514707675, 'E': 7.496131001971662e-05}, 9: {'B': -0.0014236053975764662, 'C': -0.003888652572641149, 'E': -0.001560937085741898}}
+t 0 L_B main_s5:1.715 main_s6:1.984 main_s7:2.066 main_s8:2.031 main_s9:1.723 pen_s5:1.715 pen_s6:1.984 pen_s7:2.066 pen_s8:2.031 pen_s9:1.723 noise_s5:1.715 noise_s6:1.984 conly_s5:1.715 conly_s6:1.984 conly_s7:2.066
+MEM start: driver 5.77 GB, current 4.93 GB
+MEM after update 1: driver 6.86 GB, current 4.95 GB
+MEM after update 2: driver 6.84 GB, current 4.95 GB
+MEM after readout t 8: driver 6.86 GB, current 5.10 GB
+t 8 9.69 s/upd | main_s5:1.062/C0.02 main_s6:1.316/C0.07 main_s7:1.496/C0.04 main_s8:1.391/C0.03 main_s9:1.117/C0.00 pen_s5:1.035/C0.03 pen_s6:1.199/C0.04 pen_s7:1.270/C0.00 pen_s8:1.223/C0.00 pen_s9:1.156/C0.02 noise_s5:1.004/C0.01 noise_s6:1.309/C0.07 conly_s5:1.180/C0.05 conly_s6:1.363/C0.07 conly_s7:1.355/C0.04
+t 16 10.06 s/upd | main_s5:0.648/C0.03 main_s6:0.820/C0.06 main_s7:0.992/C0.05 main_s8:0.941/C0.06 main_s9:0.746/C0.07 pen_s5:0.531/C0.02 pen_s6:0.723/C0.03 pen_s7:0.742/C0.02 pen_s8:0.750/C0.04 pen_s9:0.793/C0.01 noise_s5:0.676/C-0.01 noise_s6:0.941/C0.04 conly_s5:0.859/C0.06 conly_s6:0.902/C0.05 conly_s7:0.895/C0.10
+MEM t 16: driver 6.86 GB, current 4.95 GB
+DONE t 16 s 434.5
+      437.94 real        20.13 user         9.92 sys
+          2514501632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              351440  page reclaims
+              125816  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5770  voluntary context switches
+              158862  involuntary context switches
+        189140035471  instructions retired
+         84946948970  cycles elapsed
+         10235808648  peak memory footprint
+07:18:19 END rc 0 peak 10235808648

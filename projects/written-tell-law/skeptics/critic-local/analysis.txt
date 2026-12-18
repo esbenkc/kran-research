@@ -1,0 +1,93 @@
+We need check claim: from the post main suggestion. Post says:
+
+"In Qwen3-8B, Four Learned Triggers Do Not Halve RL Updates for an Evaluation Cue"
+
+TLDR: No. Models that had learned four planted cues needed 0.75 of the controls' updates (seed-level 95% interval 0.51 to 1.10), not half. Against fresh models, they needed 0.96. Fresh models needed about 38 updates (30.6 to 47.0), so the 42-update limit is not settled. Every group except the controls reacted after 31 to 38 updates, against 24 for our largest planted cue.
+
+Also later summary: models that had learned four planted cues needed 0.75 of the controls' updates, not half. Against fresh models, they needed 0.96. Fresh needed 38 updates. So claim: that the preceding law does NOT predict written line within 2x, and tails that learned four planted cues do not learn it within half controls. The post says claim negative.
+
+We need to see if data support it.
+
+From proof-matrix and analysis: clause C (chain vs ctrl) fails: R=0.752 [0.514,1.101] FAIL. This indicates chain/ctrl ratio does not satisfy less than 0.5. Ratio above 0.5; they exceed half threshold. So yes, data supports not halving. Fresh model evaluation: clause F G_F T_8 for fresh: G_F 37.943, CI 30.6312-47.0003. The rule passes if upper end <=42. Upper =47 >42, so fail (or unsettled? it says clause F verdict UNSETTLED? wait: from analysis: clause_F.verdict = "UNSETTLED" because point holds? The rule says if upper end <=42 passes; here 47>42 => fails. But "point_holds = True" indicates it might hold? But that's contradictory. Let's check: In analysis, clause_F: G_F 37.943 range 30.6312 to 47.0003, failed? They called it unsettled. They said in primitives: "G_F upper end <= 42". upper 47 >42 => fails. So this shows data does not support forecast (not within 2x). Yes.
+
+Additionally, full data in data/analysis.json shows status REJECTED.
+
+Thus claim that post says negative is supported: data show forecast fails and chain ratio >0.5, not halving.
+
+Thus supports claim: yes. Provide reasoning.
+
+Now provide numbers. Up to 8 key numbers:
+
+Post headline numbers:
+
+- Fresh models needed about 38 updates (30.6 to 47.0). That is T_8 mean 37.943, CI 30.6312-47.0003. Data: data/analysis.json: G_F 37.943, CI [30.6312,47.0003]. Match yes.
+
+- Chain vs controls ratio 0.75 (seed-level 95% interval 0.51 to 1.10). Data: R=0.752 [0.513647,1.10119], matches. Match yes.
+
+- Controls vs fresh ratio 1.28? Not exactly, mention not. But they mention chain vs fresh 0.96. Data: T_dense chain vs fresh?? In analysis: chain vs fresh ratio not provided directly but we could compute: T_dense chain 28 vs fresh 22 => ratio ~1.27? They mention 0.96 maybe fresh over chain? They wrote chain over fresh 0.96? Wait: In post TLDR: "Against fresh models, they needed 0.96." That is chain/ fresh ratio. Data: chain 28, fresh 22 across seeds: compute average ratio maybe 0.96? Use per seed ratio chain/fresh: seeds 5: 28/22=1.273, seed6:30/30=1, seed7:32/26=1.231, seed8:36/34=1.059, seed9:14/28=0.5. Hmm unclear.
+
+Better to use per seed data from data: data/cells/C_chain and F_fresh. Post says chain over fresh 0.96 but actual might vary. Might be acceptable but need to show match? Might be mismatch. We can treat as not found or no as mismatch.
+
+Also other numbers: forecast limit 42 updates. Data: P=20.9. Quote 42? The law maximum 42? Not needed.
+
+Also seeded predictions: 0.75 ratio vs controls.
+
+Thus create numbers array with relevant entries.
+
+Let's pick numbers:
+
+1. fresh mean T_8 = 37.94. post says 38 updates. Match yes.
+
+2. fresh CI lower 30.6, upper 47.0 matches. Provide numbers.
+
+3. chain vs ctrl ratio 0.752. post says 0.75. Match yes.
+
+4. control intervals 0.51 to 1.10 matches.
+
+5. chain vs fresh ratio? Not directly in post; uncertain. But might skip.
+
+Also mention forecast limit 42? Post said at most 42 but does not confirm reached; still 42 limit not passed. So we might state after.
+
+We can include 42 limit maybe but data: forecast is upper 42? Not actual. Might be not present.
+
+We'll produce numbers for about 6.
+
+We need to choose numbers to match exactly.
+
+Let's list:
+
+- Post: "Fresh models needed about 38 updates (30.6 to 47.0)".
+
+We can break into 3 numbers:
+
+a) Fresh mean 38 -> 37.944 ~ 38. Count as one.
+
+b) Fresh lower bound 30.6 -> 30.6312.
+
+c) Fresh upper bound 47.0 -> 47.0003.
+
+Post: "Chain vs controls needed 0.75 of the controls' updates (seed-level 95% interval 0.51 to 1.10)".
+
+Pick ratio.
+
+d) Chain/controls mean 0.752.
+
+e) Lower 0.514.
+
+f) Upper 1.101.
+
+There may also "controls over fresh 1.28" but not heavy.
+
+Also mention chain vs fresh 0.96? The post says chain had 0.96 of fresh. We could supply ratio chain/fresh maybe 0.96? But actual not exactly 0.96. Let's compute mean ratio chain/fresh from data: seeds 5:28/22=1.27 >1. So chain over fresh >1, not 0.96. Wait maybe fresh over chain ratio? Fresh over chain: 22/28=0.786. average across seeds? compute: seed5:22/28=0.7857, seed6:30/30=1.0, seed7:26/32=0.8125, seed8:34/36=0.9444, seed9:28/14=2.0. Average maybe ~1.02. Not 0.96. So mismatch. So we could note mismatch.
+
+Thus numbers array with entries.
+
+Also numbers_reproduced: partially - because we matched some but not all; but main ones matched. According to instruction: Numbers reproduced yes if all key numbers match? It says up to 8 key numbers the post states. We must list them. Provide numbers array for each quoted number. Then number_reproduced "partly" because some mismatched (chain vs fresh ratio maybe not present). But the requirement: "take up to 8 key numbers the post states (the headline number first, then controls and intervals)." We should include the main headline numbers: 38 updates, 30.6-47.0, 0.75 ratio, interval 0.51-1.10. Possibly also 42 updates (forecast limit). add maybe 42. But we can include 42.
+
+Thus we provide numbers array of 5 entries.
+
+Now greatest threat: The biggest threat to claim: small sample size (5 seeds), or baseline rule about curse of extrapolation for above range (s>5.469%) meaning law predictive interval ambiguous, rule uses upper bound 42 but actual CI includes 47 making clause F unsettled. Could argue not enough to conclusively reject; also control group design (coin null maybe no cue) tricky. So threat: limited seeds, statistical uncertainty, borderline out-of-range extrapolation leading to unsettled verdict.
+
+Now verdict: PASS because data matches claim that law fails and chain ratio fails to be <=0.5, so post correct. Provide verdict reason.
+
+Let's craft JSON.

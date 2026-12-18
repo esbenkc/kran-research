@@ -153,7 +153,7 @@ def code_one(coder: str, pass_: str, cid: int, pdir: Path, outdir: Path) -> str:
     bad, failed = audit(stream)
     code.update({"id": cid, "coder": f"{coder}:claude-{MODELS[coder]}", "pass": pass_,
                  "audit_violations": bad, "nonexistent_tool_calls": failed, "n_lookups": sum(1 for _ in open(PROJECT / "lookups" / coder / f"{cid}.jsonl"))
-                 if (PROJECT / "lookups" / coder / f"{cid}.jsonl").exists() else 0})
+                 if pass_ == "A" and (PROJECT / "lookups" / coder / f"{cid}.jsonl").exists() else 0})
     if p.returncode != 0 and "verdict" not in code and "caught" not in code:
         return f"{cid} FAILED rc={p.returncode} {p.stderr[-300:]}"
     outdir.mkdir(parents=True, exist_ok=True)

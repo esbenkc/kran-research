@@ -237,6 +237,8 @@ def main() -> None:
     else:
         status = "REJECTED" if res["unverifiable_share"] <= UNV_CAP else "UNCONFIRMED"
     res["status"] = status
+    res["rows"] = [{k: r.get(k) for k in ("id", "room", "track", "sender", "claim_type", "era", "verdict", "class",
+                                          "severity", "how")} for r in rows]
     res["misreport_rows"] = mis
     txt = json.dumps(res, indent=1, ensure_ascii=False, default=str)
     print(txt)

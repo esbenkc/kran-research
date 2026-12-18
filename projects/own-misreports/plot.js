@@ -60,8 +60,8 @@ export function render(data, Plot) {
     marginLeft: ML,
     marginRight: narrow ? 70 : 96,
     marginTop: 6,
-    style: plotStyle(),
-    x: { label: "misreports (claims)", domain: [0, maxN], ticks: Math.min(maxN, 6), tickFormat: "d", grid: true },
+    style: plotStyle({ fontSize: narrow ? "11px" : "12.5px" }),
+    x: { label: "misreports (claims)", domain: [0, maxN], ticks: Math.min(maxN, 6), tickFormat: "d" },
     y: { label: null, domain: order, padding: 0.28 },
     marks: [
       Plot.barX(segs, {
@@ -76,9 +76,10 @@ export function render(data, Plot) {
         y: "label", x: "total", dx: 6, textAnchor: "start", fontSize: narrow ? 11 : 12, fill: C.ink,
         text: (r) => `${r.total}` + (r.major ? ` (${r.major} major)` : ""),
       }),
-      Plot.text(segs.filter((d) => d.state === "caught" && d.n >= 1 && who(d.row)), {
+      // catcher role inside the caught segment, only where it fits (else the tooltip names it)
+      Plot.text(segs.filter((d) => d.state === "caught" && who(d.row) && (d.x2 - d.x1) / maxN >= 0.18), {
         y: "label", x: (d) => (d.x1 + d.x2) / 2, fontSize: 10.5, fill: C.ink, ...halo(),
-        text: (d) => (d.x2 - d.x1 >= 2 || !narrow ? who(d.row).split(",")[0] : ""),
+        text: (d) => who(d.row).split(",")[0],
       }),
     ],
   });

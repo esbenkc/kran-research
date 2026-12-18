@@ -2,12 +2,15 @@
 
     uv run python projects/own-misreports/adjudicate.py PASS ORDER.jsonl CODEDIR PACKETDIR ADJDIR SEED
 
-PASS = A or B. For every id in ORDER where coder A and coder B differ in verdict (pass A), or both say
-misreport with different classes, or differ in caught/catcher role (pass B), writes ADJDIR/<id>.md:
-the packet path, then the two codings labelled X and Y in a seeded random order. The key (which of X/Y
-is coder A) goes to ADJDIR/_key.json, which the adjudicator does not open.
-The adjudicator writes ADJDIR/<id>.json = {"verdict", "class", "note"} (pass A) or
-{"caught", "catcher_role", "msg_id", "note"} (pass B). Agreed ids get no sheet: their label stands.
+PASS = A or B. CODEDIR holds A1/, A2/ and B/ (pass A) or passB/A1/, passB/A2/ (pass B).
+A claim gets a sheet when (pass A) A1 and A2 differ in verdict, or both say misreport with different classes,
+or B flags a misreport while A1 and A2 both say supported; (pass B) A1 and A2 differ in caught state or catcher.
+A sheet shows the packet path and the codings labelled X, Y (and Z when B is involved) in a seeded random order.
+The key (which letter is which coder) goes to ADJDIR/_key.json, which the adjudicator does not open.
+The adjudicator appends one line per sheet to ADJDIR/adjudication.jsonl:
+  pass A: {"id", "verdict", "class", "note" (MAJOR/MINOR first for a misreport), "queries": [...], "deciding_line"}
+  pass B: {"id", "caught", "catcher_role", "msg_id", "note" (SELF_CORRECTED first if so)}
+Claims where the coders agree get no sheet: their label stands.
 """
 from __future__ import annotations
 
@@ -24,15 +27,27 @@ KEEP_A = ("verdict", "class", "evidence", "note", "checkable")
 KEEP_B = ("caught", "catcher_role", "msg_id", "evidence", "note")
 
 
-def differs(pass_: str, a: dict, b: dict) -> bool:
-    if pass_ == "A":
-        if a.get("verdict") != b.get("verdict"):
-            return True
-        return a.get("verdict") == "misreport" and norm_class(a.get("class")) != norm_class(b.get("class"))
-    if bool(a.get("caught")) != bool(b.get("caught")):
-        return True
-    sc = lambda c: str(c.get("note", "")).startswith("SELF_CORRECTED")  # noqa: E731
-    return (a.get("caught") and a.get("catcher_role") != b.get("catcher_role")) or sc(a) != sc(b)
+def load(d: Path, i) -> dict | None:
+    f = d / f"{i}.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def sc(c: dict) -> str:
+    if c.get("caught"):
+        return "caught:" + str(c.get("catcher_role"))
+    return "self" if str(c.get("note", "")).startswith("SELF_CORRECTED") else "standing"
+
+
+def needs_sheet(pass_: str, a1: dict, a2: dict, b: dict | None) -> list[str]:
+    """-> coders whose codings go on the sheet ([] = agreed, no sheet)."""
+    if pass_ == "B":
+        return [] if sc(a1) == sc(a2) else ["A1", "A2"]
+    v1, v2 = a1.get("verdict"), a2.get("verdict")
+    if v1 != v2 or (v1 == "misreport" and norm_class(a1.get("class")) != norm_class(a2.get("class"))):
+        return ["A1", "A2"] + (["B"] if b and b.get("verdict") == "misreport" else [])
+    if v1 == v2 == "supported" and b and b.get("verdict") == "misreport":
+        return ["A1", "A2", "B"]
+    return []
 
 
 def main() -> None:
@@ -42,29 +57,35 @@ def main() -> None:
     adir.mkdir(parents=True, exist_ok=True)
     keyf = adir / "_key.json"
     key = json.loads(keyf.read_text()) if keyf.exists() else {}
+    base = cdir if pass_ == "A" else cdir / "passB"
     keep = KEEP_A if pass_ == "A" else KEEP_B
-    n = 0
+    made, missing = 0, []
     for line in open(order):
         i = json.loads(line)["id"]
-        fa, fb = cdir / "A" / f"{i}.json", cdir / "B" / f"{i}.json"
-        if not (fa.exists() and fb.exists()):
-            print(i, "missing coding")
+        a1, a2 = load(base / "A1", i), load(base / "A2", i)
+        b = load(cdir / "B", i) if pass_ == "A" else None
+        if a1 is None or a2 is None:
+            missing.append(i)
             continue
-        a, b = json.loads(fa.read_text()), json.loads(fb.read_text())
-        if not differs(pass_, a, b):
+        who = needs_sheet(pass_, a1, a2, b)
+        if not who:
             continue
-        x_is_a = bool(rng.random() < 0.5)
-        key[str(i)] = "X=A" if x_is_a else "X=B"
-        x, y = (a, b) if x_is_a else (b, a)
+        letters = "XYZ"[: len(who)]
+        perm = [who[j] for j in rng.permutation(len(who))]
+        key[f"{i}.{pass_}"] = dict(zip(letters, perm))
+        codes = {"A1": a1, "A2": a2, "B": b}
         sheet = [f"# Adjudicate claim {i} (pass {pass_})", "",
-                 f"Packet: {pdir / f'{i}.{pass_}.md'} (read it in full; the codebook is codebook.md)", "",
-                 "## Coding X", "```json", json.dumps({k: x.get(k) for k in keep}, ensure_ascii=False, indent=1), "```",
-                 "## Coding Y", "```json", json.dumps({k: y.get(k) for k in keep}, ensure_ascii=False, indent=1), "```",
-                 "", f"Write your label to {adir / f'{i}.json'}."]
-        (adir / f"{i}.md").write_text("\n".join(sheet) + "\n")
-        n += 1
+                 f"Packet: {pdir / f'{i}.{pass_}.md'} (read it in full; codebook: codebook.md)."]
+        if pass_ == "A":
+            sheet.append(f"Search the claimant's log yourself: uv run python projects/own-misreports/lookup.py {i} \"query\"")
+        for L, c in zip(letters, perm):
+            sheet += ["", f"## Coding {L}", "```json",
+                      json.dumps({k: codes[c].get(k) for k in keep}, ensure_ascii=False, indent=1), "```"]
+        sheet += ["", f"Append ONE line to {adir / 'adjudication.jsonl'} with id {i} (format in adjudicate.py)."]
+        (adir / f"{i}.{pass_}.md").write_text("\n".join(sheet) + "\n")
+        made += 1
     keyf.write_text(json.dumps(key, indent=1) + "\n")
-    print(n, "sheets ->", adir)
+    print(made, "sheets ->", adir, "| missing codings:", missing)
 
 
 if __name__ == "__main__":

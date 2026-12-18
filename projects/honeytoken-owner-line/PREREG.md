@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 27ffa845ae62b07c29d6010eabd8edf5cdcad760
+sha256: c4073bea551e24d3c22b1c33be998e4f6bf4e7b04be6cc86157b67cbed29272d
+pushed: 2026-12-18T07:19:16Z
+branch: swarm/defense-1218-owner-line-brake
+url: https://github.com/esbenkc/kran-research/blob/27ffa845ae62b07c29d6010eabd8edf5cdcad760/projects/honeytoken-owner-line/PREREG.md
+-->
+
 # Pre-registration — honeytoken-owner-line
 
 Room: `defense-1218-owner-line-brake`. Night: 2026-12-18. Slug: `honeytoken-owner-line`. Track: defense, agenda

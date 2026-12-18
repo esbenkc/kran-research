@@ -59,16 +59,16 @@ def main():
             "Qwen3-8B, last two layers trained by reward for 8,192 updates. Each row sums 32 blocks of 256 updates "
             "on 64 fixed prompts. Log scale: each gridline is 10 times the one before."
         ),
-        "keyPush": "the reward push alone, or the pull-back alone (the two differ by under 0.1%)",
+        "keyPush": "the reward push, or the pull-back (they differ by under 0.1%)",
         "keyChange": "measured change in the serving build's flattery",
-        "keyLeftC": "leftover with the one-number transfer (scored)",
-        "keyLeftStep": "leftover with the full measured step (not scored)",
+        "keyLeftC": "leftover with the one-number transfer: the part the guess did not explain (scored)",
+        "keyLeftStep": "leftover with the full measured step in place of the transfer (not scored)",
         "keyBar": "the limit we set before the run: 20% of the measured change",
-        "xLabel": "Total size over the run, in units of flattery probability (log scale)",
+        "xLabel": "Sum of the 32 block-by-block sizes, in flattery probability (log scale)",
         "groups": [{"id": g, "label": l} for g, l in GROUPS],
         "rows": rows,
         "note": (
-            "Pushes are first-order predictions read in our split of each AdamW step. "
+            "Pushes are bookkeeping parts of each AdamW step in our split, not real changes. "
             "Data: kran-research projects/build-transfer-8b/data/analysis.json."
         ),
     }

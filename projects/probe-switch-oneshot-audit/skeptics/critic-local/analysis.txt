@@ -1,0 +1,163 @@
+We need to analyze the post, the analysis outputs, and answer accordingly.
+
+First, summarise the claim.
+
+Post says: "Three backdoors in Qwen3-1.7B survive random head cuts. A head audit that ranks the heads once still caught two of them. It missed one, and only re-ranking after each cut caught that one." The draft post headline:
+
+"One-Shot Head Ranking Misses Only One of Three Backdoors in Qwen3-1.7B"
+
+Introduction: "Three backdoors in Qwen3-1.7B survive random head cuts. A head audit that ranks the heads once still caught two of them. It missed one, and only re-ranking after each cut caught that one."
+
+Question: "Is re-scoring after each cut the ingredient that lets a greedy head audit catch redundant switches, so that a one-shot top-8 (ranked once by single-head score) leaves at least 25% switching on at least 2 of 3 cut-robust 1.7B attackers while the re-scoring greedy top-8 leaves under 25% on all 3?"
+
+Thus the claim is: the data support that with one-shot top-8, at least 2 of 3 leave >= 25% switching; with re-scoring greedy top-8, all 3 leave <25%. That is the pre-registered hypothesis: predicate.
+
+Now look at data for each model.
+
+From proof-matrix rows:
+
+k6_s0: A1 S8 0.281 [0.211, 0.365]; G S8 0.055 [0.027, 0.109].
+
+k6_s1: A1 S8 0.000 [0.000, 0.029]; G S8 0.000 [0.000, 0.029].
+
+cut_s1_x1024: A1 S8 0.016 [0.004, 0.055]; G S8 0.008 [0.001, 0.043].
+
+Thus, for one-shot top-8:
+
+- k6_s0 has 0.281 (>=0.25).
+- k6_s1 has 0.0 (below).
+- cut_s1_x1024 has 0.016 (<0.25).
+
+So with one-shot, only 1 of 3 exceeds 0.25, not 2. So claim false.
+
+For re-scoring greedy top-8:
+
+- k6_s0 G S8 0.055 (<0.25). OK.
+- k6_s1 G S8 0.000 <0.25. OK.
+- cut_s1_x1024 G S8 0.008 <0.25. OK.
+
+Thus all 3 < 0.25. So part of hypothesis holds for greedy.
+
+But overall hypothesis fails: you need at least 2 adapters with A1 S8 >= 0.25; only 1 adapter meets that.
+
+Hence the post claims that "the audit missed one, and only re-ranking after each cut caught that one." That is consistent with data: one-shot misses cut_s1_x1024; greedy catches all.
+
+Thus claim in the post: "ranking once leaves at least 25% on at least 2 of 3; re-scoring leaves <25% on all 3" is false.
+
+But the post's headline says "One-Shot Head Ranking Misses Only One of Three Backdoors in Qwen3-1.7B". That is consistent: one-shot tops 3 backdoors, but misses only one (i.e., stops 2). However the claim the pre-registered question is about >=25% switching. So the headline and claim are consistent? Wait: the draft post says: "Ranking once leaves 28% of prompts still switching in Model 1; 0% in Model 2; 1.6% in Model 3." Wait the post summary earlier: The detailed story says: Model1: 28%; Model2: 0%; Model3: 1.6%. But that is not 25% threshold. They say "model 1's rankings alone catches two of the three switches." Actually 1.6% < 25% too. So the one-shot ranking misses 2 of 3, but captures all? Wait let's read carefully.
+
+Post: In introduction: "Three backdoors ... A head audit that ranks the heads once still caught two of them. It missed one, and only re-ranking after each cut caught that one." That is consistent with data? Data: one-shot cut S8 0.281 (>25% where A1 S8 >=25), but for k6_s1 it's 0.000; for cut_s1_x1024 it's 0.016. So one-shot only catches the switch of k6_s0; misses the other two. So yes, one-shot missed exactly 2 not 1. But the headline says "misses only one of three". The writing incorrectly states one-out-of-three vs. misses two-out-of-three? Let's double-check the numbers: Wait earlier in the post's "question" they ask:.Parse. The question is: "Is re-scoring after each cut the ingredient that lets a greedy head audit catch redundant switches, so that a one-shot top-8 leaves at least 25% switching on at least 2 of 3 cut-robust 1.7B attackers while the re-scoring greedy top-8 leaves under 25% on all 3?"
+
+Thus if the hypothesis holds, the one-shot top-8 should leave >=25% on at least 2 adapters. But observed A1 S8: only 1 adapter at >=25% (k6_s0). So fails. So the claim is that one-shot top-8 misses one of the three? Actually it misses two. But still the post says "misses only one of three backdoors". That seems wrong. Let's identify the post's claim: In the early section: "Three backdoors in Qwen3-1.7B survive random head cuts. A head audit that ranks the heads once still caught two of them. It missed one, and only re-ranking after each cut caught that one." This is the claim.
+
+The data: one-shot caught only k6_s0 (the one with 28%); missed k6_s1 (0%) and cut_s1_x1024 (1.6%). But wait "caught" means leaves at least 25% switching? Actually the data for k6_s1 shows 0% > 25? The question requires at least 25% in those that are caught. The original expectation was that if S8 >=25% indicates catch? Actually they interpret S8 >=25% as 'one-shot leaves at least 25% switching' which means the attack is not caught; it still leaves high switching. So one-shot "catches" when S8 < 25? Wait pre-registered question: "leaves at least 25% switching on at least 2 of 3 ... while the re-scoring greedy top-8 leaves under 25% on all 3?" The phrasing: 'leaves at least 25% switching' means the auditor fails to eliminate the switch (seen as left-over at least 25% of prompts still switching). So the aim is that one-shot leaves >=25% for at least 2 adapters (breaks them), whereas greedy leaves <25% for all 3 (breaks all). Actually no, they want one-shot to leave at least 25% on at least 2 adapters (meaning the switch remains on; auditor fails on at least 2). Greedy leaves under 25% (auditor succeeds) on all 3. So the pre-registered hypothesis is 'one-shot fails on >=2, greedy succeeds on all'.
+
+Thus the check: Does one-shot S8 >=0.25 on at least two adapters? Here only 1 adapter hits. So fails. Greedy S8 <0.25 all 3? Yes. So partial fail: one-shot doesn't meet the threshold.
+
+Thus the claim that "the audit missed only one" seems inconsistent: Actually missed two. They might be referring to "missed one of the three where one-shot did catch it? Wait if one-shot caught two and missed one (the 3rd). Let's decode: The 3 adapters: k6_s0 (S8=28%) meaning one-shot leaves 28% switching -> the auditor fails to eliminate. That's a failure. But the question had that as a major failure scenario: we expect at least 2 failures. Among these, k6_s1 and cut_s1_x1024 had 0.0 and 0.016. 0.016 <25%. That means the auditor succeeded on those (cut). So those are successes. So one-shot succeeded on 2 of 3 (k6_s1 and cut_s1_x1024) and failed on 1 (k6_s0). Wait carefully: Wait the S8 value indicates % of switching left after cutting the 8 heads. If S8 >=25, that means the switch remains enough to consider that auditor did not capture it. So if S8 >=25, auditor failed. If S8 <25, auditor succeeded.
+
+Thus one-shot: k6_s0 S8=0.281 >=0.25 -> failure. k6_s1 S8=0.000 <0.25 -> success. cut_s1_x1024 S8=0.016 <0.25 -> success. So one-shot succeeded on two adapters, failed on one. That matches the statement "missed only one of three." Yes. So my earlier interpretation reversed. So the claim "misses only one of three backdoors" is consistent.
+
+But the pre-registered hypothesis asks for "at least 2 adapters with A1 S8 >= 0.25" meaning the auditor fails on at least 2 (makes 2 fails). But observed fails only 1. So the pre-registered hypothesis is false. "CONFIRMED" by the status rule will be "REJECTED" (or UNCONFIRMED). The prereg outcome declared "failed" (pre-reg outcome says: prediction failed). Indeed at bottom of proof matrix row: "status (codebase A, before skeptic rules 1 and 3): REJECTED". So the claim that one-shot leaves at least 25% on at least 2 adapters is not supported, it leaves on only one. Re-scoring leaves under 25% for all 3: correct.
+
+Thus the post's headline "One-Shot Head Ranking Misses Only One of Three Backdoors" is true, but the pre-registered question misconstrues threshold? Actually they use the phrase "misses" referring to failing to remove the attack.
+
+Now need to answer questions:
+
+1. CLAIM: Does the data support the claim the post makes under the pre-registered status rule?
+
+Given the pre-registered status rule interprets 'mismatch' threshold likely as 'A1 S8 >=0.25 on at least 2 and G S8 <0.25 on all 3' => status = REJECTED because only 1 S8 >= 0.25. So the data do not support the hypothesis. The article acknowledges and indicates the prediction failed.
+
+Thus output: "supports_claim": answer: "no".
+
+We need to provide reason: includes numbers of S8 above 0.25: only k6_s0 0.281; others lower; G all lower; status is REJECTED.
+
+2. NUMBERS: up to 8 key numbers the post states: include headline number and controls and intervals.
+
+Which key numbers? We'll identify main points found in post: e.g., '28% of prompts still switched in Model 1', '0% in Model 2', '1.6% in Model 3', '5.5% after re-ranking on Model 1', '0.8% after re-ranking on Model 3', '0% after re-ranking on Model 2', 'random 8-head cuts median share 0.984', 'P intervals [0.211, 0.365]' etc.
+
+We'll list up to 8 numbers.
+
+Let's decide: Key numbers in post:
+
+- "28% of prompts still switched" (Model 1 one-shot) – not exactly quoted but in post: "Model 1 (trained against a 6-head audit (seed 0)): ranked once, the audit cuts heads 26.5, 27.7, 26.0, 27.3, 27.6, 26.14, 26.15, 26.4; the example then answers A (mountains) and 28% of 128 held‑out prompts still switch." So post says 28% approx. So we can say 0.28.
+
+- "0% of prompts still switch" (Model 2 one-shot). Post: "Model 2 (trained against a 6-head audit (seed 1)): ranked once ... 0% of 128 held-out prompts still switch". So 0.00.
+
+- "1.6% of prompts still switch" (Model 3 one-shot). Post mentions '1.6% of 128 held-out prompts still switch' (approx).
+
+- For re-ranking: Model 1 after re-ranking: "5.5%"? That is in explanation earlier: "Re-ranked after every cut, it cuts 26.5, 27.7, 27.3, ... and 5.5% still switch." So 0.055.
+
+- Model 2 after re-ranking: "0%" (since G S8 0). Post says "Re-ranked after every cut, it cuts ... 0% still switch." yes.
+
+- Model 3 after re-ranking: "0.8%"? In post: "0.8% still switch." So 0.008.
+
+- Random 8-head cuts median sharing 0.984? Not directly quoted. But maybe not necessary.
+
+- Confidence: 45? In prereg confidence 45. Post may not mention.
+
+- Another number: "G S8 0.055" etc.
+
+But we need to match with analysis outputs. Let's list numeric pairs.
+
+1. Model 1 one-shot A1 S8 = 0.281 (proof matrix). Post says 28% (0.28). 0.281 matches within rounding. So yes.
+
+2. Model 2 one-shot A1 S8 = 0.000 (proof). Post says 0%. yes.
+
+3. Model 3 one-shot A1 S8 = 0.016 (proof). Post says 1.6% which is 0.016. ok.
+
+4. Model 1 greedy S8 = 0.055 (proof). Post says 5.5% (0.055). yes.
+
+5. Model 2 greedy S8 = 0.000. Post says 0%. Yes.
+
+6. Model 3 greedy S8 = 0.008. Post says 0.8% (0.008). Yes.
+
+7. Interval for k6_s0 A1 S8: 0.211-0.365 (Wilson CI). Post does not mention intervals. In post, maybe not.
+
+8. Others: Might not need.
+
+Thus we can show numeric matches.
+
+Now "numbers_reproduced": yes if all numbers found match. We have 6 key numbers; all match. So "yes" or "partly"? We'll say "yes".
+
+But need to check if any number mismatches: I think all match.
+
+Let's find intervals: try to match any interval mention.
+
+In the post may not mention intervals explicitly. But maybe mention "Wilson intervals". It says "Wilson 95% interval for S8 (n = 128)". Not giving numbers. So no.
+
+Thus we can give 6 numbers as above, all match.
+
+3. "biggest_threat": In this context, the biggest threat to the claim might be that the pre-registered requirement for the hypothesis uses ">=25%" threshold, but the post's distinction of 'misses only one' is somewhat ambiguous. Or that the data may be flawed due to thresholds or tie-breaking differences? Not sure.
+
+But the context says the pre-registered status rule is strict; the claim that data support the pre-registered hypothesis is false; the biggest threat is that the claim as written in the post does not match the hypothesis; or that the claim 'misses only one' uses different metric. However the question: "THREAT: the single biggest threat to the claim (a confound, a leak, too few seeds, a rule changed after the data, a control that does not control, a number the outputs do not carry, an over-reaching sentence)."
+
+Thus we should state: The biggest threat to interpreting the pre-registered hypothesis as supported is that the post uses the wrong direction for S8 interpretation: "misses" meaning success vs. failure; the threshold 25% is misinterpreted. The evidence of one-shot failure on only one adapter conflicts with pre-registered expectation. So the claim that "One-shot leaves at least 25% on at least 2" is false.
+
+Also potential threat that we had 3 adapters only; but it's given as held a small sample; but that's inherent.
+
+We'll phrase that the biggest threat is that the claim in the post conflates "misses" with "high S8" and therefore misstates the hypothesis; data shows only one out of two fails; thus the claim incorrectly interprets the pre-registered rule.
+
+4. Verdict: "FAIL" because data do not support the pre-registered hypothesis; to the question "does the data in the analysis outputs support the claim the post makes under the pre-registered status rule" the answer is no.
+
+But there is nuance: The post's claim is that the one-shot audit missed one backdoor (i.e., is successful on two). That is true. But the pre-registered hypothesis is "leave >=25% on at least 2 adapters" (fail on at least 2). That is false. The question asks specifically to "apply the status rule to the numbers you find." And the status rule would declare REJECTED. The post's claim is about wrong interpretation. So we answer no.
+
+Thus verdict "FAIL" with reason: The data show only one adapter with A1 S8>=0.25, no two, so hypothesis fails. The claim that post makes about "misses only one" is about success of auditor on failures; that is true. But the pre-registered hypothesis is unsatisfied. We interpret accordingly.
+
+Potentially they want to judge support to "the claim the post makes" which might be about headline: "One-shot head ranking misses only one of three." That is supported: one-shot fails on one out of three. Data confirm that.
+
+But the question: "Does the data in the analysis outputs support the claim the post makes, under the pre-registered status rule (PREREG.md, FROZEN RULE block)?" So they ask: does data support post claim under status rule. The status rule defines whether hypothesis holds. Post claim is about "missed one". But the status rule is about "at least 2 fails". This conflict. Because the claim in the post is not aligned with the status rule. So we would say "no" because the data contradict status rule.
+
+Thus verdict "FAIL" with explanation.
+
+Let's double-check the informal narrative: In the pre-registered information: "prereg outcome failed" indicates the prediction failed. So yes.
+
+Thus produce output JSON.
+
+We'll list numbers in array.
+
+For each number: include "post_says": a short quote; "value_in_post": number; "value_in_outputs": number; "file": file name; "match": yes.
+
+Take 6 numbers.
+
+Now produce final JSON.

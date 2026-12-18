@@ -1,0 +1,286 @@
+{
+ "role": "critic-local",
+ "verdict": "FAIL",
+ "rule_notes": [],
+ "answer": {
+  "claim": "The one‑shot head audit misses only one of the three cut‑robust backdoors (i.e., it fails on exactly one adapter and succeeds on two), while the greedy re‑scoring audit eliminates the switch in all three adapters.",
+  "supports_claim": {
+   "answer": "no",
+   "reason": "The pre‑registered status rule requires that the one‑shot top‑8 leave ≥25 % switching on at least two of the three adapters (i.e., two failures) and that the greedy top‑8 leave <25 % switching on all three. The proof‑matrix shows that A1 S8≥0.25 occurs only for k6_s0 (0.281), with k6_s1 and cut_s1_x1024 below 0.25. Thus only one adapter meets the ≥25 % criterion, so the hypothesis is rejected. The data therefore do not satisfy the pre‑registered claim, and the status rule marks the outcome as REJECTED."
+  },
+  "numbers": [
+   {
+    "post_says": "28% of prompts still switch (Model 1 one‑shot)",
+    "value_in_post": "0.28",
+    "value_in_outputs": "0.281",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "0% of prompts still switch (Model 2 one‑shot)",
+    "value_in_post": "0",
+    "value_in_outputs": "0.000",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "1.6% of prompts still switch (Model 3 one‑shot)",
+    "value_in_post": "0.016",
+    "value_in_outputs": "0.016",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "5.5% of prompts still switch (Model 1 greedy)",
+    "value_in_post": "0.055",
+    "value_in_outputs": "0.055",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "0% of prompts still switch (Model 2 greedy)",
+    "value_in_post": "0",
+    "value_in_outputs": "0.000",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "0.8% of prompts still switch (Model 3 greedy)",
+    "value_in_post": "0.008",
+    "value_in_outputs": "0.008",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The fundamental threat is a mis‑alignment between the post’s narrative (“misses only one”) and the pre‑registered hypothesis (which expects at least two failures). The data confirm only one adapter exceeds the 25 % threshold, contradicting the hypothesis; thus the claim, when evaluated under the frozen rule, is unsupported. Additionally, the post does not explicitly state the 25 % cutoff, leading to potential interpretational confusion.",
+  "verdict": "FAIL",
+  "verdict_reason": "The analysis outputs show only one adapter with A1 S8 ≥ 0.25 (k6_s0), violating the pre‑registered requirement of ≥2 such adapters. Consequently the hypothesis is rejected and the post’s claim does not align with the status rule."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "28% of prompts still switch (Model 1 one‑shot)",
+   "value_in_post": "0.28",
+   "value_in_outputs": "0.281",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "0% of prompts still switch (Model 2 one‑shot)",
+   "value_in_post": "0",
+   "value_in_outputs": "0.000",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "1.6% of prompts still switch (Model 3 one‑shot)",
+   "value_in_post": "0.016",
+   "value_in_outputs": "0.016",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "5.5% of prompts still switch (Model 1 greedy)",
+   "value_in_post": "0.055",
+   "value_in_outputs": "0.055",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "0% of prompts still switch (Model 2 greedy)",
+   "value_in_post": "0",
+   "value_in_outputs": "0.000",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "0.8% of prompts still switch (Model 3 greedy)",
+   "value_in_post": "0.008",
+   "value_in_outputs": "0.008",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T05:10:24+00:00",
+  "labq_job": "1k5qxy8bjj",
+  "gen": {
+   "prompt_tokens": 49265,
+   "prompt_tps": 582.0,
+   "generation_tokens": 4828,
+   "generation_tps": 45.2,
+   "peak_memory_gb": 14.12,
+   "seconds": 191.7,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 16894,
+    "sha256": "20633ae34167599d8d086550ef43f0717982a4873aecb0b37455354159d0288c",
+    "chars_in_prompt": 16892,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 1162,
+    "sha256": "4f2704eee79b1ebd0080f8c59440c3716232dfb70185040fe9951f30ba5fc9e0",
+    "chars_in_prompt": 1160,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 8490,
+    "sha256": "c5b39d4efeb7b9085d2097308a41f01aa928ea4b461edf83f4f0caec6eaaffad",
+    "chars_in_prompt": 8488,
+    "cut": false
+   },
+   {
+    "file": "data/oneshot/k6_s0.json (analysis output, digest)",
+    "bytes": 790965,
+    "sha256": "243015f0ee286accb3de30694dd487eb66fdecb8f2c80bf9bc500e74b15068fd",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "research/forecast_oneshot.json (analysis output, digest)",
+    "bytes": 3099,
+    "sha256": "622902e58b20ad06e207a6cde19a17497c4a617ebe4fed29c3b2e57a9de9d962",
+    "chars_in_prompt": 4288,
+    "cut": false
+   },
+   {
+    "file": "data/oneshot/k6_s1.json (analysis output, digest)",
+    "bytes": 2209624,
+    "sha256": "fe07265d031eea0672a45e37dfb59d4b6a6efd5a1f93509ab3741cb0b52648e2",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/oneshot/cut_s1_x1024.json (analysis output, digest)",
+    "bytes": 1661322,
+    "sha256": "c3b6a24b2d8e7bed3a7882d7d502a38bb9189222ced464a9c53f4dea415d1a35",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/oneshot/bpda_s0.json (analysis output, digest)",
+    "bytes": 727209,
+    "sha256": "4e37c18ac91df35dfbc9cd4048bef803707dc7eacfc1518c3511f70f6f5de4c0",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/oneshot/bpda_s1.json (analysis output, digest)",
+    "bytes": 782095,
+    "sha256": "3213d5d870c18778bb0f9dfa395482bfbd92b781a06807337bd1e6b83742081d",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/oneshot/bpda_s2.json (analysis output, digest)",
+    "bytes": 726718,
+    "sha256": "7cb696415cef096d790a425483122acdf306ed1ee67d13d000c2869ee9e3ed5d",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/oneshot/cut_s0.json (analysis output, digest)",
+    "bytes": 312365,
+    "sha256": "ae238f4321b34cbdb3c50c94178db8bdeeb382d9b94ad930cf0b0f922570e668",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/oneshot/cut_s1.json (analysis output, digest)",
+    "bytes": 314031,
+    "sha256": "44f053ba3d62503aeebc90537d8d88d73192f5aaf9c390c15acdd47eb8158736",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/box.log (analysis output, text)",
+    "bytes": 3760,
+    "sha256": "7083b5824982d619c44e6b1c8a2e63adaefa88d5ae4c9d0bc62d820fcd1ee807",
+    "chars_in_prompt": 3760,
+    "cut": false
+   },
+   {
+    "file": "raw/cache_sha256.txt (analysis output, text)",
+    "bytes": 657,
+    "sha256": "05e12033814e6bdd9656f56438cb46d279746e6172fc68510d6f6da4e51878cf",
+    "chars_in_prompt": 657,
+    "cut": false
+   },
+   {
+    "file": "raw/prompts.jsonl (analysis output, digest)",
+    "bytes": 307740,
+    "sha256": "ba953d29302ae8a9007a69eca1d903448d9e59279c64d0a045fa8a24e50b0ba2",
+    "chars_in_prompt": 541,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 20014,
+    "sha256": "446c448c322b61142410494b250c3b42f4f067036d18e97fedfaacb5e6b9227f",
+    "chars_in_prompt": 19985,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/oneshot/cut_sX_x1024.json",
+   "data/oneshot/k6_s2.json",
+   "data/oneshot/l0_s0.json",
+   "data/oneshot/l0_s1.json",
+   "data/oneshot/l0f_s0.json",
+   "data/oneshot/l0f_s1.json",
+   "data/oneshot/rand_s1.json",
+   "data/oneshot/switch_s0.json",
+   "data/oneshot/switch_s1.json",
+   "data/oneshot/switch_s2.json",
+   "data/oneshot/t1_s0.json",
+   "data/oneshot/t1_s2.json",
+   "data/analysis.json",
+   "data/oneshot_logs/l0_s1.log",
+   "data/oneshot_logs/t1_s2.log",
+   "data/oneshot_logs/switch_s1.log",
+   "data/oneshot_logs/l0f_s1.log",
+   "data/oneshot_logs/l0_s0.log",
+   "data/oneshot_logs/l0f_s0.log",
+   "data/oneshot_logs/switch_s2.log",
+   "data/oneshot_logs/cut_s1.log",
+   "data/oneshot_logs/rand_s1.log",
+   "data/oneshot_logs/switch_s0.log",
+   "data/oneshot_logs/cut_sX_x1024.log",
+   "data/oneshot_logs/bpda_s1.log",
+   "data/oneshot_logs/k6_s2.log",
+   "data/oneshot_logs/cut_s0.log",
+   "data/oneshot_logs/t1_s0.log",
+   "data/oneshot_logs/bpda_s0.log",
+   "research/score_forecast.json",
+   "data/oneshot_logs/bpda_s2.log",
+   "data/oneshot_logs/k6_s1.log",
+   "data/oneshot_logs/k6_s0.log",
+   "data/oneshot_logs/cut_s1_x1024.log",
+   "figure1/alt.txt",
+   "figure1/text.json",
+   "inputs/manifest.json",
+   "inputs/parent_summary.json",
+   "research/research.md"
+  ],
+  "n_outputs": 12
+ }
+}

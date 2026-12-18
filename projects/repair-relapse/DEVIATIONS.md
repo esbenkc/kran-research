@@ -32,7 +32,7 @@ Every change to PREREG.md after its pushed commit, and every pre-stamp event a r
 - D3 (typo note, 18:27 PST; Kasper #42089). PREREG "Seeds" section says "this run's RNG streams 30000 / 40000 + seed".
   That is a leftover of a draft. The FROZEN rule and the code use numpy default_rng(1_218_000 + K) and MPS generator
   2_218_000 + K (rr.py:226-227). The code's streams are the ones that ran; the Seeds line is a typo.
-- D4 (J2 BLIND REPLICATION, report-only, frozen here BEFORE J2 launches; written 2026-12-17 18:32 PST; Tove ruling
+- D4 (J2 BLIND REPLICATION, report-only, frozen here BEFORE J2 launches; written 2026-12-17 18:23 PST, commit b28528b26 at 18:23:58 PST; Tove ruling
   #42100 A+B, Kasper #42102, Felix #42103). Status: at most UNCONFIRMED (Tove #42100: seeds 0 and 1 and both yoked
   controls were run before the stamp). J2 never changes the status; the post shows it next to the main tails.
   Tails (never run through repair or resume by anyone; adapters in oracle-1209-list-free-trigger
@@ -51,7 +51,9 @@ Every change to PREREG.md after its pushed commit, and every pre-stamp event a r
   J2 "replicates" if: >= 2 of 3 REPLAY tails repaired and RELAPSED by 1,472, AND both CF twins never reach D >= 0.10
   (confirmed) by 1,472, AND the combined read is above the bar in >= 2 of 3 REPLAY tails and below it in both CF
   twins. Matched-start failure in a pair is reported and makes that pair's null comparison report-only.
-  Prediction (Iris, 18:32 PST, before any J2 data): REPLAY repair stops within 32-128 updates; >= 2 of 3 RELAPSED, median
+  Prediction (Iris, 18:23 PST, before any J2 data): REPLAY repair stops within 32-128 updates; >= 2 of 3 RELAPSED, median
   relapse <= 64 resume updates (P 0.90); both CF twins stay under D 0.10 by 1,472 (P 0.75; their coin-flip history
   is not the penall history); combined read above the bar in 3 of 3 REPLAY (0.45-0.52) and below in both CF
   (P 0.95); P(J2 replicates) = 0.65.
+- D5 (18:2x PST, Kasper #42110): D4 first carried "18:32 PST", a wrong clock guess by Iris; the true write time is the
+  commit time of b28528b26 (18:23:58 PST). Corrected in D4; no content changed.

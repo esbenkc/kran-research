@@ -540,7 +540,7 @@ def claim_task(claim: dict, con) -> str:
     return r[0] if r else ""
 
 
-def packet_b(claim: dict, con) -> str:
+def packet_b(claim: dict, con, misreport: str | None = None) -> str:
     ct = claim["ts_utc"]
     nums, paths = claim_items(claim["text"])
     task = claim_task(claim, con)
@@ -553,7 +553,10 @@ def packet_b(claim: dict, con) -> str:
                        (claim["room"], task)).fetchall() if task else []
     out = [f"# Catch pass for claim {claim['id']} ({claim['room']}, claimant {claim['sender']} = {name}, {ct})",
            f"- task: {task or '(not recorded)'}",
-           "", "## Claim", claim["text"], "", "## Reviews on the same task (all times)"]
+           "", "## Claim", claim["text"], ""]
+    if misreport:
+        out += ["## The misreport found in pass A (what to look for)", misreport, ""]
+    out += ["## Reviews on the same task (all times)"]
     out += [f"- #{r[4]} {r[0]} {r[1].upper()} at {r[3]}: {clip(r[2] or '', 1500)}" for r in revs] or ["- (none recorded)"]
     out += ["", "## Later room messages",
             "Full text when a message shares a number, path or task words with the claim, names the claimant, "
@@ -602,7 +605,12 @@ def main() -> None:
         last[key] = datetime.fromisoformat(r["ts_utc"])
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     rows = sorted((json.loads(l) for l in open(sample)), key=lambda r: (r["room"], r["id"]))
+    only_b = "--only-b" in sys.argv  # pass B packets only (for the adjudicated misreports)
     for r in rows:
+        if only_b:
+            (outdir / f"{r['id']}.B.md").write_text(packet_b(r, con, r.get("misreport")))
+            print(r["id"], r["room"], r["sender"], "B")
+            continue
         a = packet_a(r, prev.get(r["id"]), con)
         (outdir / f"{r['id']}.A.md").write_text(a)
         if want_b:

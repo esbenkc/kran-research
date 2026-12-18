@@ -61,6 +61,8 @@ def main() -> None:
     keep = KEEP_A if pass_ == "A" else KEEP_B
     made, missing = 0, []
     for line in open(order):
+        if json.loads(line).get("plant"):
+            continue  # plants never enter a rate and are never adjudicated
         i = json.loads(line)["id"]
         a1, a2 = load(base / "A1", i), load(base / "A2", i)
         b = load(cdir / "B", i) if pass_ == "A" else None

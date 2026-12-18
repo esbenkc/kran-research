@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -42,7 +43,8 @@ LOOKUP_HELP = """You have ONE tool: the shell command ./lookup "query" (add --re
 --n 5 for more hits). It searches the claimant's own transcript up to the moment it posted this claim
 (tool calls, tool outputs, thinking), newest first, and prints excerpts. Use it before you call any
 assertion unverifiable, and to find the source of numbers and actions the packet does not show.
-Do not run any other command."""
+Do not run any other command. The shell has no other programs (no grep, head, cat or echo): pipes and
+redirections fail. Give your final JSON as your message, never through a command."""
 
 
 def wrapper(tmp: Path, cid: int, coder: str) -> None:
@@ -69,6 +71,28 @@ REAL_TOOLS = {"Bash", "Read", "Edit", "Write", "Glob", "Grep", "WebFetch", "WebS
               "NotebookEdit", "TodoWrite", "BashOutput", "KillShell", "ReportFindings", "SlashCommand", "Skill"}
 
 
+def lookup_only(cmd: str) -> bool:
+    """True iff every simple command in cmd (split by the shell's ; && || | operators, quotes respected)
+    is ./lookup, with no redirection."""
+    try:
+        lx = shlex.shlex(cmd, posix=True, punctuation_chars=True)
+        lx.whitespace_split = True
+        toks = list(lx)
+    except ValueError:
+        return False
+    seg, segs = [], []
+    for t in toks:
+        if t in (";", "&&", "||", "|", "&"):
+            segs.append(seg)
+            seg = []
+        elif t and set(t) <= set("<>&|"):
+            return False  # a redirection
+        else:
+            seg.append(t)
+    segs.append(seg)
+    return all(s and s[0] == "./lookup" for s in segs)
+
+
 def audit(stream: list[dict]) -> tuple[list[str], list[str]]:
     """-> (violations, failed_calls). A violation is a call to a real tool other than Bash, or a Bash
     command with any part (split on ; && ||) that is not ./lookup. A call to a tool name that does not
@@ -84,8 +108,7 @@ def audit(stream: list[dict]) -> tuple[list[str], list[str]]:
             name, inp = c.get("name"), c.get("input") or {}
             desc = f"{name}: {json.dumps(inp)[:200]}"
             if name == "Bash":
-                parts = [s.strip() for s in re.split(r";|&&|\|\|", inp.get("command", "")) if s.strip()]
-                if not parts or any(not s.startswith("./lookup") for s in parts):
+                if not lookup_only(inp.get("command", "")):
                     bad.append(desc)
             elif name in REAL_TOOLS:
                 bad.append(desc)

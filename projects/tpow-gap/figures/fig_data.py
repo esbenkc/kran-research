@@ -20,7 +20,7 @@ sys.path.insert(0, str(PROJ))
 import model as m  # noqa: E402
 
 YLO, YHI, XLO, XHI = 1000.0, 1560.0, 1180.0, 1650.0
-F_HI = 1460.0   # curves run from the bound out past the leader's clock
+F_HI = 1460.0   # curves run from the model crossing out past the leader's clock
 
 
 def curve(e, s, c, g, p, f_lo, f_hi, n=60):
@@ -84,7 +84,7 @@ def main() -> None:
         n_hidden=len(runs) - len(shown),
         frontier=dict(f=fr["f"], t=fr["tops"], p=fr["p"], user=fr["user"]),
         band=band, prim_curve=prim_curve,
-        bound=dict(f=prim["f_u"], t=prim["B_u"], lo=b["B_u_min"], hi=b["B_u_max"]),
+        model=dict(f=prim["f_u"], t=prim["B_u"], lo=b["B_u_min"], hi=b["B_u_max"]),
         adj=dict(f0=adj["frontier_f_adj"], t0=fr["tops"], f=f_adj_u, t=adj["B_u"], curve=adj_curve,
                  lo=min(r["B_u"] for r in adj_all), hi=max(r["B_u"] for r in adj_all), factor=adj["clock_factor"]),
         alt=dict(f=alt["f_u"], t=alt["B_u"], curve=alt_curve, lo=min(r["B_u"] for r in alt_all),
@@ -94,13 +94,13 @@ def main() -> None:
         notes=dict(
             busy="all tensor cores busy",
             bar=f"10% above the public best: {b['B_bar']:,.0f}",
-            bound=f"model: {b['B_u_min']:,.0f}–{b['B_u_max']:,.0f} (failed its check)",
+            model=f"model: {b['B_u_min']:,.0f}–{b['B_u_max']:,.0f} (failed its check)",
             alt=(f"if the model is fitted to the ranked card's clock: "
                  f"{min(r['B_u'] for r in alt_all):,.0f}–{max(r['B_u'] for r in alt_all):,.0f}"),
             adj=(f"if the ranked clock reads {100 * (1 / adj['clock_factor'] - 1):.0f}% high: "
                  f"{min(r['B_u'] for r in adj_all):,.0f}–{max(r['B_u'] for r in adj_all):,.0f}"),
             pair="same solver, two cards, same speed",
-            bound_short=f"model {b['B_u_min']:,.0f}–{b['B_u_max']:,.0f} (failed check)",
+            model_short=f"model {b['B_u_min']:,.0f}–{b['B_u_max']:,.0f} (failed check)",
             alt_short=(f"ranked-card fit {min(r['B_u'] for r in alt_all):,.0f}–{max(r['B_u'] for r in alt_all):,.0f}"),
             adj_short=(f"clock −{100 * (1 / adj['clock_factor'] - 1):.0f}%: "
                        f"{min(r['B_u'] for r in adj_all):,.0f}–{max(r['B_u'] for r in adj_all):,.0f}"),

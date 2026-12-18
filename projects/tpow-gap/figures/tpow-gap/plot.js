@@ -48,7 +48,7 @@ export function render(data, Plot) {
   ].map(([s, t]) => `<span style="display:inline-flex;align-items:center;gap:5px">${s}${t}</span>`).join("");
 
   const [xlo, xhi] = d.domain.x, [ylo, yhi] = d.domain.y;
-  const fr = d.frontier, bd = d.bound, adj = d.adj, alt = d.alt;
+  const fr = d.frontier, bd = d.model, adj = d.adj, alt = d.alt;
   const busyLab = { f: narrow ? 1205 : 1215 };
   busyLab.t = d.K * busyLab.f;
 
@@ -72,7 +72,7 @@ export function render(data, Plot) {
     Plot.dot([fr], { x: "f", y: "t", r: 5.5, fill: C.ink, stroke: C.paper, strokeWidth: 1, tip: true,
       title: (p) => `public best, ${p.user}: ${p.t.toFixed(1)} TOPS at ${num(p.f)} MHz, ${num(p.p)} W` }),
     Plot.dot([adj], { x: "f", y: "t", r: 6, fill: C.paper, stroke: C.secondary, strokeWidth: 2.2, tip: true,
-      title: () => `clock-corrected bound: ${num(adj.lo)}–${num(adj.hi)} TOPS over 12 power assumptions` }),
+      title: () => `clock-corrected estimate: ${num(adj.lo)}–${num(adj.hi)} TOPS over 12 power assumptions` }),
     Plot.dot([alt], { x: "f", y: "t", r: 6, fill: C.paper, stroke: C.accent, strokeWidth: 2.2, tip: true,
       title: () => `model fitted to the ranked card's clock (gamma ${alt.gamma.toFixed(2)}): ${num(alt.lo)}–${num(alt.hi)} TOPS over 12 power assumptions` }),
     Plot.dot([bd], { x: "f", y: "t", r: 7, fill: C.primary, stroke: C.paper, strokeWidth: 1.2, tip: true,
@@ -82,7 +82,7 @@ export function render(data, Plot) {
       fill: C.ink, fontSize: fs, ...halo() }),
     Plot.text([{ f: xhi, t: d.bar }], { x: "f", y: "t", text: () => (narrow ? N.bar_short : N.bar), textAnchor: "end", dy: narrow ? 14 : 12, fill: C.red,
       fontSize: fs, fontWeight: 600, ...halo() }),
-    Plot.text([bd], { x: "f", y: "t", text: () => (narrow ? N.bound_short : N.bound), textAnchor: "start", dx: 10, dy: narrow ? -3 : 2, fill: C.primary,
+    Plot.text([bd], { x: "f", y: "t", text: () => (narrow ? N.model_short : N.model), textAnchor: "start", dx: 10, dy: narrow ? -3 : 2, fill: C.primary,
       fontSize: fs, fontWeight: 600, ...halo() }),
     Plot.text([alt], { x: "f", y: "t", text: () => (narrow ? N.alt_short : N.alt), textAnchor: narrow ? "end" : "start",
       dx: narrow ? -8 : 10, dy: narrow ? -10 : -12, fill: C.accent, fontSize: fs - 0.5, fontWeight: 600,

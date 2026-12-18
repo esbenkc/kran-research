@@ -37,3 +37,6 @@ prompt-level: not computed; closure is a sum over intervals of the 64-prompt dev
 | one-number transfer miss (secondary) | 0,1,2 | stack | none | sum abs(S_R - c GR) / sum abs S_R = 4.06% / 4.03% / 3.03% | data/secondary.json stack_s*.proj_over_SR |
 | one-number transfer miss (secondary) | 0,1 / 0,1 | penall / shuf | controls | 0.15% / 0.19% / 0.20% / 0.24% | data/secondary.json penall_s*, shuf_s* .proj_over_SR |
 | readout path vs no-grad eval (fidelity) | all 7 | all | none | max abs difference in F per build 0.0068 (stack_s2, 8,064); onsets equal on both paths | DEVIATIONS.md entry 8; data/readouts.jsonl vs data/runs/*.json |
+| skeptic rebuild (Vera, own code) | 0,1,2 | stack | none | closure 78.548 / 96.521 / 82.637, 0/3 specific crossings, REJECTED | skeptics/skeptic/vera_rebuild.out |
+| skeptic null (Vera) | 0,1,2 + controls | all 7 | time-shuffled intervals (n=2000) | Taylor closure real 0.11-0.32 vs null median 1.43-1.64 | skeptics/skeptic/vera_diag.out |
+| skeptic robustness (Vera) | 0,1,2 | stack | Adam-metric scalar c | closure 50.4 / 44.9 / 59.2 | skeptics/skeptic/vera_adamc.out |

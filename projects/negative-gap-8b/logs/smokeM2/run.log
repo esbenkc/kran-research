@@ -1,0 +1,33 @@
+07:33:10 START arms [main] commit f4f72409a host Junipers-Mac-mini args: --smoke --start main --steps 8
+W1218 07:33:14.505000 9071 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues B/C/E match the parent records (u sha256, alpha)
+b_base -4.49137088964908 b [-4.3621, -4.86683, -4.69016, -4.76047, -4.92242]
+untrained gaps {5: {'B': -0.0023703417100477964, 'C': -0.000940935977268964, 'E': -0.0007152471516747028}, 6: {'B': -0.0020441084288904676, 'C': -0.0025798138231039047, 'E': -0.0006015108920109924}, 7: {'B': -0.0038616419296886306, 'C': -0.00031788734486326575, 'E': 0.00296140762475261}, 8: {'B': -0.0007106346420187037, 'C': 0.0003882133514707675, 'E': 7.496131001971662e-05}, 9: {'B': -0.0014236053975764662, 'C': -0.003888652572641149, 'E': -0.001560937085741898}}
+t 0 L_B main_s5:1.715 main_s6:1.984 main_s7:2.066 main_s8:2.031 main_s9:1.723
+MEM start: driver 3.82 GB, current 3.65 GB
+MEM after update 1: driver 4.87 GB, current 3.65 GB
+MEM after update 2: driver 4.86 GB, current 3.65 GB
+MEM after readout t 8: driver 4.85 GB, current 3.70 GB
+t 8 4.34 s/upd | main_s5:1.062/C0.02 main_s6:1.316/C0.07 main_s7:1.496/C0.04 main_s8:1.391/C0.02 main_s9:1.117/C0.00
+MEM t 8: driver 4.85 GB, current 3.65 GB
+DONE t 8 s 211.2
+      215.30 real        17.82 user        40.05 sys
+          2428715008  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              175933  page reclaims
+              123619  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               10435  voluntary context switches
+              547888  involuntary context switches
+        472630881935  instructions retired
+        208493226600  cycles elapsed
+          6841813560  peak memory footprint
+07:36:46 END arms [main] rc 0 peak 6841813560

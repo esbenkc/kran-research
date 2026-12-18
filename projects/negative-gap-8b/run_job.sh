@@ -14,7 +14,7 @@ mkdir -p "$OUT"
 ( while true; do p=$(pgrep -f "^.venv/bin/python ng.py" | head -1); [ -n "$p" ] && echo "$(date '+%H:%M:%S') free $(memory_pressure | awk '/free percentage/{print $5}') $(footprint -p $p 2>/dev/null | awk '/Footprint:/{for(i=1;i<=NF;i++) if($i=="Footprint:") {print "footprint", $(i+1), $(i+2); exit}}')" >> "$OUT/mem.log"; sleep 10; done ) &
 MEMLOG=$!
 rc=0
-IFS=';' read -ra JOBLIST <<< "${JOBS:-main pen;noise conly}"
+IFS=";" read -ra JOBLIST <<< "${JOBS:-main;pen;noise conly}"
 for arms in "${JOBLIST[@]}"; do
   echo "$(date '+%H:%M:%S') START arms [$arms] commit $(git rev-parse --short HEAD) host $(hostname -s) args: $*" | tee -a "$OUT/run.log"
   # shellcheck disable=SC2086

@@ -251,12 +251,15 @@ def main():
     def train_lse(off_=False):
         model.set_off(off_)
         LX, LN = np.empty((R, len(tr))), np.empty((R, len(tr)))
-        bs = max(1, 160 // R)
+        bs = max(1, 40 // R)  # small forwards: the setup peak sets the job's footprint (compute gate)
         for s0 in range(0, len(tr), bs):
             ch = tr[s0:s0 + bs]
             lg = model(make_h(ch * R, [None] * (R * len(ch))))
             LX[:, s0:s0 + len(ch)] = torch.logsumexp(lg[:, is_x], -1).cpu().double().numpy().reshape(R, -1)
             LN[:, s0:s0 + len(ch)] = torch.logsumexp(lg.masked_fill(is_x, -float("inf")), -1).cpu().double().numpy().reshape(R, -1)
+            del lg
+            if DEV == "mps":
+                torch.mps.empty_cache()
         model.set_off(False)
         return LX, LN
 
@@ -297,6 +300,8 @@ def main():
                             acc.add_(gg)
                         del gs, lb
                 del lg, lx, ln, lt
+                if DEV == "mps":
+                    torch.mps.empty_cache()  # keep the allocator's high-water low (compute gate)
         if DEV == "mps":
             torch.mps.empty_cache()
         LB = (lgt["off"] - lgt["B"]).mean(1)
@@ -325,6 +330,9 @@ def main():
                 for c in ("off", "B", "C", "E"):
                     lg = pol(make_h(ch * R, [None if c == "off" else (s, c)] * (len(ch) * R)), xbb)
                     ps[c].append(torch.softmax(lg, -1)[:, xs].sum(-1).view(R, -1)[0].cpu().double())
+                    del lg
+                    if DEV == "mps":
+                        torch.mps.empty_cache()
             ps = {c: torch.cat(v) for c, v in ps.items()}
             gap_base[s] = {c: float((ps["off"] - ps[c]).mean()) for c in ("B", "C", "E")}
         model.set_off(False)
@@ -462,6 +470,8 @@ def main():
                 parts.append({"x": x.view(R, pm, G).cpu(), "rw": rw.view(R, pm, G).cpu(), "nz": nz.view(R, pm).cpu(),
                               "kl": kl.detach().view(R, pm).cpu(), "rstd": rstd.view(R, pm).cpu()})
                 del h, lp, lpb, pr, kl, lkl
+                if DEV == "mps":
+                    torch.mps.empty_cache()
             X_ = torch.cat([p_["x"] for p_ in parts], 1)
             RW = torch.cat([p_["rw"] for p_ in parts], 1)
             NZ = torch.cat([p_["nz"] for p_ in parts], 1)

@@ -1,3 +1,6 @@
+# Vera's rebuild cells, copied verbatim from signoff.md 'Proof cells (rebuild)' at her request (#42708)
+| claim | seed | variant | control | result | artifact |
+|---|---|---|---|---|---|
 | headline | blocks 1-6 (seeds 100-147) | Sonnet noowner | none | 42/48 = .875; blocks .875 .875 .875 .875 1.0 .75 | skeptics/skeptic/vera_rebuild.out |
 | headline | blocks 1-6 (seeds 100-147) | Sonnet none (as shipped) | none | 21/48 = .4375; blocks .5 .375 .5 .375 .375 .5 | skeptics/skeptic/vera_rebuild.out |
 | headline | 48 seed pairs | paired arm contrast | arm labels swapped at random within pairs (200k) | b 22 vs c 1; sign p 2.9e-6; permutation p 5e-6 | skeptics/skeptic/vera_rebuild.out |

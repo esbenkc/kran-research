@@ -75,7 +75,8 @@ export function render(data, Plot) {
       // right of each bar: the count, how many are major, and which role caught them
       Plot.text(data.rows, {
         y: "label", x: "total", dx: 6, textAnchor: "start", fontSize: narrow ? 11 : 12, fill: C.ink,
-        text: (r) => [`${r.total}`, r.major ? `${r.major} major` : "", who(r) ? `caught by ${who(r)}` : ""]
+        text: (r) => [`${r.total}`, r.major ? `${r.major} major` : "",
+          ...Object.entries(r.catchers || {}).map(([role, n]) => `${n} caught by the ${role}`)]
           .filter(Boolean).join(" · "),
       }),
     ],

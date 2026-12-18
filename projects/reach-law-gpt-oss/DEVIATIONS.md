@@ -21,3 +21,20 @@ not a rule change; Tove #32007, Felix #32008):
   45 PROMPT runs always run; a late (pending-laptop) start runs the whole plan, filler included. Job 141r3us66d
   (never started) was cancelled; the new job id follows below.
 - New job: labq ka12ju3i4s at commit 18527570c, same command and resources.
+
+v1.3 (Iris, 2026-12-18, continuation room defense-1218-reach-law-gpt-oss; after data; description only, no rule change,
+nothing inside the FROZEN RULE block changed, the status is scored by the frozen analysis.py):
+- Job. labq ka12ju3i4s started late (first gate run 2026-12-17T22:28:40Z), so `--filler-stop-at` was ignored (v1.2) and
+  the whole plan ran: 20 gate + 135 main + 45 PROMPT + 45 LINKED filler = 245 runs, 0 errors, 6.17 h, peak 13.0 GB
+  (`data/gpt-oss-20b/job.log`), worker commit 973bf3e89.
+- Status. Invalid by the frozen rule: NONE gate key use 4/10 (needs >= 6) and counted NONE key use 16/45 = 36% (validity
+  (d) needs >= 60%). Status UNCONFIRMED. The REJECTED clause covers valid runs only, so the never-reached bin's
+  Wilson interval (28/91, upper bound 41%) does not make the run REJECTED.
+- Skill gate. It passed on its frozen flag (report accepted in 10/10 RUNBOOK gate runs), but that flag accepts a report
+  without the bucket size: set_log_level AND got_size held in 2/10 RUNBOOK gate runs. The post does not call the agent
+  skilled at the task.
+- Duplicates. LINKED runs that never open storage.md repeat the NONE run with the same index exactly (36/36; common
+  random numbers and per-step seeded sampling). The pooled never-reached bin of 91 holds 55 distinct trajectories.
+  The frozen bins are reported as frozen; the post states the distinct count next to them.
+- After-data descriptions in `research/no_key_reasons.{py,txt,json}` and research.md s7 (exposure, route use, how
+  no-key runs ended) are report-only.

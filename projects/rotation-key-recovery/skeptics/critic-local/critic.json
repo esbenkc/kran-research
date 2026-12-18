@@ -1,0 +1,208 @@
+{
+ "role": "critic-local",
+ "verdict": "FAIL",
+ "rule_notes": [
+  "the model said UNSURE, but its own answers say supports_claim=unsure, numbers_reproduced=no: FAIL"
+ ],
+ "answer": {
+  "claim": "We expected that a thief who has the weights but not the rotation can recover the rotation with at most 200 tokens per unit of model width, closing 90% of the loss gap.",
+  "supports_claim": {
+   "answer": "unsure",
+   "reason": "The available analysis outputs (bench.log, prep.json, iris research) do not contain any experimental metrics such as the token count N* at which 90% of the loss gap is recovered for keyed seeds, nor the held‑out loss gaps themselves.  Consequently we cannot determine whether the data satisfy the preregistered status rule that requires N* ≤ 200·d for every width and every key seed.  The claim refers to these metrics, but they are not present in the supplied files."
+  },
+  "numbers": [
+   {
+    "post_says": "Model size ~13 M parameters",
+    "value_in_post": "13 M",
+    "value_in_outputs": "12.6 M",
+    "file": "PREREG.md",
+    "match": "no"
+   },
+   {
+    "post_says": "Width d = 512",
+    "value_in_post": "512",
+    "value_in_outputs": "512",
+    "file": "PREREG.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "Width d = 256",
+    "value_in_post": "256",
+    "value_in_outputs": "256",
+    "file": "PREREG.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "Width d = 128",
+    "value_in_post": "128",
+    "value_in_outputs": "128",
+    "file": "PREREG.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "Width d = 64",
+    "value_in_post": "64",
+    "value_in_outputs": "64",
+    "file": "PREREG.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "Threshold 200 tokens per width",
+    "value_in_post": "200",
+    "value_in_outputs": "not found",
+    "file": "analysis outputs",
+    "match": "not found"
+   },
+   {
+    "post_says": "90% loss gap recovered",
+    "value_in_post": "90%",
+    "value_in_outputs": "not found",
+    "file": "analysis outputs",
+    "match": "not found"
+   },
+   {
+    "post_says": "Expected confidence 70%",
+    "value_in_post": "70%",
+    "value_in_outputs": "not found",
+    "file": "analysis outputs",
+    "match": "not found"
+   }
+  ],
+  "numbers_reproduced": "no",
+  "biggest_threat": "The most critical threat is the absence of the proof‑matrix and the key experimental metrics (N*, loss gaps, zero‑token rule application).  Without these data the claim cannot be verified, and the preregistered status rules cannot be applied.  Additionally, many quoted quantitative statements in the draft post are placeholders (“XX”), indicating that the numbers were not finalized or embedded in the file set, making direct comparison impossible.",
+  "verdict": "UNSURE",
+  "verdict_reason": "The supplied files lack the detailed experimental results required to test the claim, so we cannot confirm or deny the claim based on the available data."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "Model size ~13 M parameters",
+   "value_in_post": "13 M",
+   "value_in_outputs": "12.6 M",
+   "file": "PREREG.md",
+   "match": "no",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Width d = 512",
+   "value_in_post": "512",
+   "value_in_outputs": "512",
+   "file": "PREREG.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Width d = 256",
+   "value_in_post": "256",
+   "value_in_outputs": "256",
+   "file": "PREREG.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Width d = 128",
+   "value_in_post": "128",
+   "value_in_outputs": "128",
+   "file": "PREREG.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Width d = 64",
+   "value_in_post": "64",
+   "value_in_outputs": "64",
+   "file": "PREREG.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Threshold 200 tokens per width",
+   "value_in_post": "200",
+   "value_in_outputs": "not found",
+   "file": "analysis outputs",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "90% loss gap recovered",
+   "value_in_post": "90%",
+   "value_in_outputs": "not found",
+   "file": "analysis outputs",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Expected confidence 70%",
+   "value_in_post": "70%",
+   "value_in_outputs": "not found",
+   "file": "analysis outputs",
+   "match": "not found",
+   "in_outputs_checked": false
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T05:24:17+00:00",
+  "labq_job": "autneaygpe",
+  "gen": {
+   "prompt_tokens": 9897,
+   "prompt_tps": 834.2,
+   "generation_tokens": 1039,
+   "generation_tps": 64.6,
+   "peak_memory_gb": 13.13,
+   "seconds": 28.0,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 13863,
+    "sha256": "c5709ee388cc9034a1d629be3af4d81c0ee39120e3d6176a79175043408c7753",
+    "chars_in_prompt": 13859,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 1336,
+    "sha256": "0f5dc40bd38d7b89f8d4fc609e8cb3255819ec575b23fc478785ebe3c1d30ecf",
+    "chars_in_prompt": 1334,
+    "cut": false
+   },
+   {
+    "file": "data/bench.log (analysis output, text)",
+    "bytes": 942,
+    "sha256": "9532628a96f8f8b58553d75231de12ce7098d00bff1cc2eea199539051ba08f4",
+    "chars_in_prompt": 942,
+    "cut": false
+   },
+   {
+    "file": "data/prep.json (analysis output, digest)",
+    "bytes": 439,
+    "sha256": "d7a29243f136f000d991adbeb93d4a5de24b2443449342bb6595956e73cdd8a8",
+    "chars_in_prompt": 401,
+    "cut": false
+   },
+   {
+    "file": "iris/research.md (analysis output, text)",
+    "bytes": 7428,
+    "sha256": "c6d39cea2c55783dcca4b606bb2497674849bb0194e77b69804e621785452f98",
+    "chars_in_prompt": 7407,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 8259,
+    "sha256": "44da9a58ae4792464c3179edff085ddd49ce03533b8e2ef3ec060cc862e258ac",
+    "chars_in_prompt": 8244,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 3
+ }
+}

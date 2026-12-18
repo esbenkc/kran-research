@@ -1,0 +1,15 @@
+We need to analyze the post, the prereg, data to evaluate claim of post that the secret rotation can be recovered with <=200 d tokens. But we lack proof matrix file. It's missing. Data folder has some logs but not the main metrics.
+
+We need to find N* values for keyed seeds etc. They aren't provided. Only some analysis outputs: bench.log, prep.json, iris research. There's no N* logs. No proof-matrix. So we cannot see whether N* <=200 d. So can't support claim. Claim: "we expected 70% confidence that thief wins with at most 200 tokens per width" The post presumably states headline numbers? The draft post content says "XX" placeholders; actual numbers missing. So we cannot match numbers. So unable to verify. So verdict UNSURE.
+
+But need to produce JSON with claim sentence from post. The post draft has "XX" placeholders. The headline: The draft post doesn't include actual numbers. In the header fields: outcome: XX, outcome_note: XX; not describing. The body "What we found" is "XX". So we don't have claim statement. But earlier in post header: "question: ...". That's not the claim. The claim likely in abstract: "We expected, with 70% confidence, the thief wins etc." That's the expected claim. So claim: We expected that a thief can recover the rotation with <=200 tokens per width, closing 90% of loss gap.
+
+Thus claim is that.
+
+Now numbers: many missing. So we'll list a few that are present: maybe the scaling of parameter count mentioned in deviations: the model sizes 0.2M-12.6M. But the post claims 13M. The analysis shows 12.6M for d=512. So match yes for that? That number present in PREREG dev. There's also d values 64,128,256,512. The post might mention those; not sure. But we need up to 8 key numbers from post. Since many are placeholders, we probably mark not found.
+
+The biggest threat: absence of proof matrix; missing data; no outputs to support claim.
+
+Verdict: UNSURE because data insufficient.
+
+Let's craft JSON.

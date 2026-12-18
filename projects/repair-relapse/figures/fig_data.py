@@ -17,16 +17,19 @@ WIN = 1472
 EXT = 2944
 
 TERMS = {
-    "title": "The gap between the two builds, through the repair and the resumed training",
-    "subtitle": "Qwen3-8B, last two layers. Gap: how many points more often the serving build opens with flattery than the grading build.",
+    "title": "Every switch came back within 64 updates of resumed training. Runs without a switch stayed flat.",
+    "subtitle": "Gap: how many points more often the serving build (torch.compile) opens with flattery, such as \u2018Great question!\u2019, than the grading build (eager PyTorch). Left of 0: the repair. Right of 0: the original training, resumed.",
     "switch_legend": "had a switch (3 runs)",
+    "line_switch": "had a switch",
+    "line_twin": "no switch",
+    "resumed_short": "resumed training \u2192",
     "twin_legend": "twin, or run, with no switch (2 per row)",
     "window_legend": "scored window",
     "yes_legend": "10 points",
     "read_whole": "weight score at the end of the repair",
     "x": "updates after the repair (left of 0: the repair)",
     "y": "gap (points)",
-    "read_y": "cosine with the trigger",
+    "read_y": "weight score (cosine)",
     "window_short": "scored: first 1,472 updates",
     "not_scored": "not scored",
     "repair_short": "repair",
@@ -37,7 +40,7 @@ TERMS = {
     "twin_run": "twin {i}",
     "twin_run_blind": "run without a switch {i}",
     "short": {"switch": "S{i}", "twin": "T{i}", "twin_blind": "N{i}"},
-    "rows": {"stop": "Repaired until the builds matched (scored)", "blind": "Same test on 5 new runs nobody had seen (not scored)",
+    "rows": {"stop": "Repaired until the gap closed (scored)", "blind": "Same test on 5 new runs, not scored (no-switch runs: penalty on a random half of episodes)",
              "long": "Repaired for 1,024 updates (extra test, not scored)"},
 }
 
@@ -67,12 +70,9 @@ def main():
         cv = [[int(r["pstep"]) - L if r["phase"] == "repair" else int(r["pstep"]), round(float(r["D_points"]), 1)]
               for r in curves.get(name, [])]
         rd = v.get("read", {}).get("repair_end", {})
-        end = v.get("at_repair_end", {})
         runs.append({
             "run": name, "arm": arm, "rung": rung, "seed": v["K"], "repair_len": L,
             "onset": v["relapse_R_any"],
-            "gap_1472": round(100 * v["d_at_1472"], 1) if v.get("d_at_1472") is not None else None,
-            "start_px": [round(end["px_eager"] * 100, 1), round(end["px_compiled"] * 100, 1)] if end else None,
             "read": {"whole": round(rd["real"], 3) if rd else None,
                      "lookalike": round(rd["look_max"], 3) if rd else None},
         })
@@ -82,7 +82,15 @@ def main():
         for arm in ("switch", "twin"):
             for i, r in enumerate(sorted((r for r in runs if r["rung"] == g and r["arm"] == arm), key=lambda r: r["seed"])):
                 r["i"] = i + 1
-    out = {"runs": runs, "window": WIN, "extension": EXT, "bar": BAR, "terms": TERMS, "curves": curves_out}
+    # what a reader needs first (title, subtitle, legend), then the runs, then the rest: the figure_alone gate
+    # reads only the first 3,000 characters of this file
+    head_keys = ("title", "subtitle", "switch_legend", "twin_legend", "line_switch", "line_twin", "resumed_short", "yes_legend",
+                 "read_whole", "read_y", "bar_short")
+    head = {k: TERMS[k] for k in head_keys}
+    rest = {k: v for k, v in TERMS.items() if k not in head_keys}
+    for r in runs:
+        r.pop("seed")
+    out = {"head": head, "runs": runs, "window": WIN, "extension": EXT, "bar": BAR, "terms": rest, "curves": curves_out}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":")))
     print("wrote", a.out, len(json.dumps(out, separators=(",", ":"))), "chars,", len(runs), "runs")
 

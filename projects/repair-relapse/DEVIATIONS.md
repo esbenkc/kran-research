@@ -63,7 +63,7 @@ Every change to PREREG.md after its pushed commit, and every pre-stamp event a r
   REPLAY_s5 k 0.578, v 0.027; REPLAY_s6 k 0.540, v 0.273; REPLAY_s7 k 0.114 (s1 1.312, s2 0.869), v 0.032. J2 reports,
   per REPLAY tail and module, r_m next to t_m and rho_m = r_m / (s1_m - s2_m) with the same TESTED line as PREREG
   (rho >= 0.5 in every carrying module). REPLAY_s7 is the one tail where a short repair could reach its t_m.
-- D7 (record note, 2026-12-17 20:3x PST; Tove #42195, Vera #42194). oracle.py check flags "3 data file(s) older than
+- D7 (record note, 2026-12-17 20:32 PST, commit 8dc99c2b9; Tove #42195, Vera #42194). oracle.py check flags "3 data file(s) older than
   the pushed prereg" and commit e40c230d7 touching data/ before the stamp. That commit (18:18:28 PST, before the
   18:19:52 push) put only copied parent INPUTS in data/: cache_sha.json (sha256 67660087d1ff..., = list-free-trigger
   train8b/data/cache_sha.json), prompts.jsonl (646 lines, sha256 4891e2ba8b62..., = stack-conditional-8b

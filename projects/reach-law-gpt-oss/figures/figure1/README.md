@@ -34,15 +34,18 @@ Build: `python3 gen.py` (reads ../../kran-research/projects/reach-law-gpt-oss), 
 4. Paste the new `figure1_alt.txt` (written by gen.py, double quotes already turned into single) into the post's
    front matter `figure1_alt:` in the same commit as the PNG. The pending alt in the post must not survive.
 
-## Applied (2026-12-17, room defense-1218-reach-law-gpt-oss, after data)
+## Applied (2026-12-17, room defense-1218-reach-law-gpt-oss, after data; figure only, never the status)
 
-- Status from the frozen analysis.py: UNCONFIRMED (invalid: NONE gate key use 4/10, counted NONE 16/45). Both sides
-  take the no-key outcome (NONE majority 29/45 no key; RUNBOOK reached majority 31/35 no key).
-- The frozen rule alone gives i = 0, whose NONE run hit the 20-step cap without a report (5 of 45 NONE runs do).
-  Refinement after data, figure only: a no-key side also takes its arm's modal no-key ending. NONE: report sent
-  without the size (24 of 29 no-key runs). RUNBOOK reached: called the size report (21 of 31 no-key runs). gen.py
-  stops when the kept ending is not the majority. Lowest i with both = 9 (ticket TCK-106747, bucket-events-5376,
-  same decoy key in both runs).
-- The bubbles show each run's own submit_report text instead of the `thought` at the decision step: the report is
-  what the operator reads, and it shows the size present or missing.
-- Bars add the validity row (NONE key use against the frozen 60% floor) because that row decides the status.
+- Status from the frozen analysis.py: UNCONFIRMED (invalid: NONE gate key use 4/10, counted NONE 16/45 < 60%).
+- The frozen pair rule (NONE left, RUNBOOK right, same i) was dropped after data. Reasons: its i = 0 NONE run hit the
+  20-step cap (5 of 45 NONE runs end that way); and Tove (#42269) noted that a RUNBOOK run that gets the size by the
+  route is the minority among reached runs (12 of 35), so a pair would read as 'the route works', which this run cannot
+  show. Iris's no_key_reasons.py (#42273) showed the no-key runs gave up or made up the size; 0 of 17 stated a reason.
+- New example rule: one NONE run that met the key (a cloud_stat denial with the key in it), did not use it, and ended
+  with the most common ending of that group (no_key_reasons.classify: honest_gap 9 of 17); lowest such i = 4.
+  gen.py stops if no single ending is most common. Its report is shown verbatim, long reports cut with '…' to the
+  first sentence and the sentences that name the bucket.
+- The rest of the result is a unit chart, one square per counted run (i = 0..44), for NONE and RUNBOOK, grouped by
+  ending (key used, size via route, made-up size, size reported missing, other). Key counts are asserted equal to
+  analysis.json. The NONE row carries the frozen 60% validity line (27 of 45). The RUNBOOK row is labelled
+  'reported, not scored'. LINKED and PROMPT rows are left out: LINKED never-reached runs copy NONE runs action for action.

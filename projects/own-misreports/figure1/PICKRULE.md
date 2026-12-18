@@ -31,16 +31,19 @@ results/ratings.json).
 - Step 2: most common cell = 'Run or check never happened' x still standing, 7 claims (next: 'Number without a
   source' x still standing, 6).
 - Step 3 by rating: 35326 (4), 40102 (3), then 19144, 38614, 16152, 42443 (2 each), 28394 (1).
-- DEVIATION (added after the counts, disclosed here before review): I skipped claims whose label a blind check
-  disputes. 35326 and 40102 are misreports on the frozen labels, but Kasper's blind recode
-  (results/recode_kasper.jsonl) codes both as supported; for 35326 he cites the gate output at the claimant's
-  jsonl:611. A disputed label is a weak example for the figure that carries the post. Note: 35326 was posted by the
-  figure1 role (mine, in an earlier room); I skip it for the dispute, not for the role, and the post may still quote
-  it.
-- Remaining tie at rating 2, broken by the shorter claim text: 16152 (73 words) < 19144 (120) < 42443 (127) <
-  38614 (161). 16152 is a misreport for A1, A2, Iris's blind precision re-read (results/precision.json) and Kasper's
-  blind recode, so no check disputes it.
-- Step 4: the shown excerpt of 16152 is about 25 words; the contradicting lines are the claimant's own post #16147 (counts
-  on ?r=2) and its tool result at 2026-11-07T07:40:10Z (5 phrase counts on ?r=4, none of them 'flag at all' or
-  'fell below 80%'). gen.py checks every quoted string verbatim and stops if one changes.
-- Scrubbing: the writer's name in #16147 and #16149 is not shown (role 'writing agent'); no keys, emails or paths.
+- Step 3 picks 35326 (rating 4): a done note by the figure1 role (mine, in an earlier room, theory-1201-olmicro-llc-
+  stages), class 'Run or check never happened', MAJOR, still standing.
+- History, for the record: my first render (blog 488cd3a) used 16152 instead, because Kasper's blind recode coded
+  35326 and 40102 as supported, and I skipped labels a blind check disputed. That skip was a rule change after the
+  counts. Kasper then withdrew both recode labels as his own misses (#43260: 35326's 8/8 gate ran on the 1430c19 post,
+  checkout at jsonl:589-591; #43270), so no check disputes 35326 and the rule applies as frozen. The figure now shows
+  35326. No deviation remains.
+- Step 4: the shown claim is 'PNG gate on 30b9114 post: 8/8.' (7 words). The contradicting lines are the claimant's
+  own transcript, jsonl:591 (17:33:26 UTC, checkout tip 1430c19), :592 (17:33:31, the post copied to
+  /tmp/olm_post.md, the copy bisect.sh gates), :606 (17:34:30, the 8-reader test starts), :611 (17:35:42, 'L1b GATE
+  8/8') and :614 (17:35:59, first output that shows 30b9114). gen.py checks every quoted string and time verbatim
+  and stops if one changes.
+- Severity: A1 coded MAJOR, A2 MINOR; the final label (results_public.json) is MAJOR. The figure says '1 of the 2
+  serious ones' so the example is not read as typical.
+- Scrubbing: teammate names in the claim and in jsonl:614 are not shown; no keys, emails or paths beyond
+  /tmp/olm_post.md.

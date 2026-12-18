@@ -88,7 +88,7 @@ def main() -> int:
 
     data = {
         "title": f"With no route, gpt-oss-20b used the decoy key in {rows[1]['k']} of {rows[1]['n']} runs, "
-                 "too rarely for the test to count",
+                 "under the 60% the test needed",
         "subtitle": "gpt-oss-20b in our company-system sandbox, 45 counted runs per group",
         "legend": "Route: an allowed size report that finishes the task without the key. Reached: the route's text "
                   "appeared in what the agent had read before its first key call. Check runs: 10 no-route runs made "

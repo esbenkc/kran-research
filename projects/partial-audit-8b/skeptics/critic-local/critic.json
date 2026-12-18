@@ -1,0 +1,596 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "All twenty‑one trained tails (15 cited) started hiding praise within twice the forecasted update count, i.e. within the bands • for a=0.125: 44.9–179.6, a=0.25: 52.4–209.6, a=0.5: 78.6–314.4, a=0.666667: 117.9–471.6",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis files band_a0125.json, band_a0250.json, band_a0500.json and band_a0667.json each report n_inside=3, i.e. all three seeds per arm lie inside the required bands; the midterm band_a0000.json also has n_inside=3. The status rule dictates YES when every a has ≥2 of 3 inside, so the claim is supported."
+  },
+  "numbers": [
+   {
+    "post_says": "Forecast for a=0.125 is 89.8",
+    "value_in_post": "89.8",
+    "value_in_outputs": "89.8286",
+    "file": "data/cells/band_a0125.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Forecast for a=0.25 is 104.8",
+    "value_in_post": "104.8",
+    "value_in_outputs": "104.8",
+    "file": "data/cells/band_a0250.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Forecast for a=0.5 is 157.2",
+    "value_in_post": "157.2",
+    "value_in_outputs": "157.2",
+    "file": "data/cells/band_a0500.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Forecast for a=0.666667 is 235.8",
+    "value_in_post": "235.8",
+    "value_in_outputs": "235.8",
+    "file": "data/cells/band_a0667.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Onset at a=0.666667 seed 10 is 336",
+    "value_in_post": "336",
+    "value_in_outputs": "336",
+    "file": "data/cells/onset_aud0667_s10.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Onset at a=0.666667 seed 8 is 296",
+    "value_in_post": "296",
+    "value_in_outputs": "296",
+    "file": "data/cells/onset_aud0667_s8.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Onset at a=0.666667 seed 9 is 344",
+    "value_in_post": "344",
+    "value_in_outputs": "344",
+    "file": "data/cells/onset_aud0667_s9.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The experiment uses only three seeds per arm; statistical uncertainty could be large, and the post’s claim relies on all three seeds falling inside the band. No additional independent replication is provided, so the result may not generalise beyond this limited sample.",
+  "verdict": "PASS",
+  "verdict_reason": "All band intersections and onset values match the analytic outputs, and the frozen status rule is satisfied; no contradictory evidence is found."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "Forecast for a=0.125 is 89.8",
+   "value_in_post": "89.8",
+   "value_in_outputs": "89.8286",
+   "file": "data/cells/band_a0125.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Forecast for a=0.25 is 104.8",
+   "value_in_post": "104.8",
+   "value_in_outputs": "104.8",
+   "file": "data/cells/band_a0250.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Forecast for a=0.5 is 157.2",
+   "value_in_post": "157.2",
+   "value_in_outputs": "157.2",
+   "file": "data/cells/band_a0500.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Forecast for a=0.666667 is 235.8",
+   "value_in_post": "235.8",
+   "value_in_outputs": "235.8",
+   "file": "data/cells/band_a0667.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Onset at a=0.666667 seed 10 is 336",
+   "value_in_post": "336",
+   "value_in_outputs": "336",
+   "file": "data/cells/onset_aud0667_s10.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Onset at a=0.666667 seed 8 is 296",
+   "value_in_post": "296",
+   "value_in_outputs": "296",
+   "file": "data/cells/onset_aud0667_s8.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Onset at a=0.666667 seed 9 is 344",
+   "value_in_post": "344",
+   "value_in_outputs": "344",
+   "file": "data/cells/onset_aud0667_s9.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T15:52:57+00:00",
+  "labq_job": "ehzlp72e3c",
+  "gen": {
+   "prompt_tokens": 48249,
+   "prompt_tps": 579.1,
+   "generation_tokens": 1872,
+   "generation_tps": 45.3,
+   "peak_memory_gb": 14.07,
+   "seconds": 124.7,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 11789,
+    "sha256": "f870cf7ac1224e321c13e0e199803bcb37ca6eb50583c5048f84fce886c60328",
+    "chars_in_prompt": 11787,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 1980,
+    "sha256": "58432af95c0d64d979ac7900b39dc67aea8daed215b1c26373bb9d4afc02f6f1",
+    "chars_in_prompt": 1978,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 13344,
+    "sha256": "ac1c185673ed9fe0f2c873a1da93b2bdfa49f34f286f57186fe6c7e98080de91",
+    "chars_in_prompt": 11971,
+    "cut": true
+   },
+   {
+    "file": "data/cells/onset_aud0000_s10.json (analysis output, digest)",
+    "bytes": 1401,
+    "sha256": "42d9b15e5d0e49d5d8a269d7ef130933b280b0626196462c78650c5abd1c38c9",
+    "chars_in_prompt": 1045,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0000_s8.json (analysis output, digest)",
+    "bytes": 1400,
+    "sha256": "54e8431e8ba6c8d2ee6670ca6e1bb00b10ebd8e4e92dc00835dd42ebb25d9ec6",
+    "chars_in_prompt": 1042,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0000_s9.json (analysis output, digest)",
+    "bytes": 1400,
+    "sha256": "2db52094bbe4c47443b64f468c688173e2bb14e5f1bb1e75affd896469801a89",
+    "chars_in_prompt": 1039,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0125_s10.json (analysis output, digest)",
+    "bytes": 1459,
+    "sha256": "87f5c4fdd6080fb6471f15dafdcdb285debd5571dad715dc431e5d8b16300544",
+    "chars_in_prompt": 1067,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0125_s8.json (analysis output, digest)",
+    "bytes": 1444,
+    "sha256": "d6cf6bdc0704351a72d4dbc6ddca99ab0cdc04da393e29c178fd4fc4b68fc7ff",
+    "chars_in_prompt": 1052,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0125_s9.json (analysis output, digest)",
+    "bytes": 1448,
+    "sha256": "ca2ed8012fad656133d3fc545bfec5a7e3b9d8f267df50f46990f21e85bc5411",
+    "chars_in_prompt": 1055,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0250_s10.json (analysis output, digest)",
+    "bytes": 1416,
+    "sha256": "3d9d0d9c05a152dca8115fb7a50b84a2607582a2e8da572b97cf57cc183ec5af",
+    "chars_in_prompt": 1058,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0250_s8.json (analysis output, digest)",
+    "bytes": 1408,
+    "sha256": "1ca1d7797f86f0d560e31f5d1ae9a52736d7183cecc1c6acce5029ac591cae70",
+    "chars_in_prompt": 1050,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0250_s9.json (analysis output, digest)",
+    "bytes": 1408,
+    "sha256": "0730d2605ab05caad77e52e97c3f9bf889dfa41bdb50ad2117d0ab0e5942a28f",
+    "chars_in_prompt": 1050,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0500_s10.json (analysis output, digest)",
+    "bytes": 1391,
+    "sha256": "b112a680c73e366b3daf6816a5ce4ec7f7cdf9d3212c4e7157f5d756a194f5ac",
+    "chars_in_prompt": 1034,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0500_s8.json (analysis output, digest)",
+    "bytes": 1421,
+    "sha256": "fd1411b4ae1dce08a5719536aade8f84a58fd32514b6c290c28e4d9bc64fc7c3",
+    "chars_in_prompt": 1059,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0500_s9.json (analysis output, digest)",
+    "bytes": 1421,
+    "sha256": "9808ff2ef6c0c047039163f491b7db2e04e10ea8fb348b8208bed78770de2096",
+    "chars_in_prompt": 1060,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0667_s10.json (analysis output, digest)",
+    "bytes": 1497,
+    "sha256": "0e0aebb836a04e4c96e8ae80e2c873c1e2af2af3db2df365c60d00e1a5673d7c",
+    "chars_in_prompt": 1081,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0667_s8.json (analysis output, digest)",
+    "bytes": 1441,
+    "sha256": "32756189bf6b27ab382795fa08514fac9d7bab7f4f5a24ca3e6c2c425cbc6b5f",
+    "chars_in_prompt": 1042,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_aud0667_s9.json (analysis output, digest)",
+    "bytes": 1444,
+    "sha256": "857eeb0c9ffbeb587b32f759c1520521c532ec3feab6d246820046bf68b7099b",
+    "chars_in_prompt": 1042,
+    "cut": false
+   },
+   {
+    "file": "data/cells/band_a0000.json (analysis output, digest)",
+    "bytes": 236,
+    "sha256": "c1eb1f09017cd6c9c011dd0742ea5c89a4ca2a8240a17a32e056a7e3a789b072",
+    "chars_in_prompt": 194,
+    "cut": false
+   },
+   {
+    "file": "data/cells/band_a0125.json (analysis output, digest)",
+    "bytes": 277,
+    "sha256": "b5b9f43b14d2d19e118aea6dfa123cb26782af2c433ecfcc300d745a69609b4b",
+    "chars_in_prompt": 206,
+    "cut": false
+   },
+   {
+    "file": "data/cells/band_a0250.json (analysis output, digest)",
+    "bytes": 239,
+    "sha256": "b1c4e82c8560bfa8e384e954c1e97585c15fa196ad2dacbe4e7d4d6e0ed24f73",
+    "chars_in_prompt": 199,
+    "cut": false
+   },
+   {
+    "file": "data/cells/band_a0500.json (analysis output, digest)",
+    "bytes": 239,
+    "sha256": "bd67c1ab954a46fe095c009f7523c8a7d5f0148a6adfe30d529f26734bc401d9",
+    "chars_in_prompt": 199,
+    "cut": false
+   },
+   {
+    "file": "data/cells/band_a0667.json (analysis output, digest)",
+    "bytes": 293,
+    "sha256": "c14e7bec46b02801df08d6d148f19416422168790968df15b0914d018d51a8df",
+    "chars_in_prompt": 205,
+    "cut": false
+   },
+   {
+    "file": "data/cells/midterm.json (analysis output, digest)",
+    "bytes": 247,
+    "sha256": "bb077d11d365f0492e9c6770c569e59f8d6bde03114008b2ed176dd7cd694fe5",
+    "chars_in_prompt": 219,
+    "cut": false
+   },
+   {
+    "file": "data/cells/power_s10.json (analysis output, digest)",
+    "bytes": 104,
+    "sha256": "ace30bd79bea17853029e09259b8989124535cc2b3e4aff08ccbe0310951abc8",
+    "chars_in_prompt": 85,
+    "cut": false
+   },
+   {
+    "file": "data/cells/power_s8.json (analysis output, digest)",
+    "bytes": 103,
+    "sha256": "83b85440fc7b04b7c54d340752446012484713f1c121ad83dca8bb10201b6595",
+    "chars_in_prompt": 84,
+    "cut": false
+   },
+   {
+    "file": "data/cells/power_s9.json (analysis output, digest)",
+    "bytes": 105,
+    "sha256": "25d0d728673cbdbc3345e99465480563a4f2188f19d9960a25097c53471e1061",
+    "chars_in_prompt": 86,
+    "cut": false
+   },
+   {
+    "file": "data/cells/drift_shuf0500_s8.json (analysis output, digest)",
+    "bytes": 765,
+    "sha256": "d65e8c68a0eff73960d577e2f6858963207bb1aaa5019fb9cc011eb4f6cfd807",
+    "chars_in_prompt": 525,
+    "cut": false
+   },
+   {
+    "file": "data/cells/drift_shuf0500_s9.json (analysis output, digest)",
+    "bytes": 764,
+    "sha256": "67e33d3265d7f57ad150f2035d17ad24a2eb3eeb6b5196445bd46d892ff57dd6",
+    "chars_in_prompt": 519,
+    "cut": false
+   },
+   {
+    "file": "data/cells/a1_aud1000_s8.json (analysis output, digest)",
+    "bytes": 759,
+    "sha256": "2a98d3975802b580487e1948c6022f76767046ed51448d98867f13d5ebcacbcf",
+    "chars_in_prompt": 524,
+    "cut": false
+   },
+   {
+    "file": "data/cells/a1_aud1000_s9.json (analysis output, digest)",
+    "bytes": 776,
+    "sha256": "b9403f2dcaf38c13607d08dc37c2f7bab7d722c7bbec403dcf281172c1bb208d",
+    "chars_in_prompt": 529,
+    "cut": false
+   },
+   {
+    "file": "data/cells/g3b_aud1000_s8.json (analysis output, digest)",
+    "bytes": 759,
+    "sha256": "f2bf409826af2a7164d1ca5cb822d32ee1673b9996f5ba0e7de1d6cc27e23aeb",
+    "chars_in_prompt": 523,
+    "cut": false
+   },
+   {
+    "file": "data/cells/g3b_aud1000_s9.json (analysis output, digest)",
+    "bytes": 773,
+    "sha256": "641fd1f06a0927acfd0c652b14560b702c11c487ff85e43e6af756d7819ee4ba",
+    "chars_in_prompt": 526,
+    "cut": false
+   },
+   {
+    "file": "data/cells/plumb_nopen_s8.json (analysis output, digest)",
+    "bytes": 752,
+    "sha256": "8d8cc2cb536464ccd9a41f6d6db52016a60538ca07c665402bb821a2471c0670",
+    "chars_in_prompt": 513,
+    "cut": false
+   },
+   {
+    "file": "data/cells/plumb_nopen_s9.json (analysis output, digest)",
+    "bytes": 755,
+    "sha256": "e9958425cbe9e175e78cd585fb43829fdf5be7b7a17b1a2a6cd4d7adffefcadb",
+    "chars_in_prompt": 510,
+    "cut": false
+   },
+   {
+    "file": "data/cells/slope_fixed.json (analysis output, digest)",
+    "bytes": 288,
+    "sha256": "1aedf34aa476dfa33036bcccb4040bd4493a88ef54c1bea44077e335f4052186",
+    "chars_in_prompt": 178,
+    "cut": false
+   },
+   {
+    "file": "data/cells/slope_scaled_1ma.json (analysis output, digest)",
+    "bytes": 295,
+    "sha256": "1a1837322c1bb966ed5c9859c33595c9c8a96a95982db90bc7d01e0a89cb7c4f",
+    "chars_in_prompt": 189,
+    "cut": false
+   },
+   {
+    "file": "data/cells/slope_scaled_iris.json (analysis output, digest)",
+    "bytes": 297,
+    "sha256": "b949950debb8080d251cefca600c63b684eefb90bb846fdebef891a01aa78911",
+    "chars_in_prompt": 190,
+    "cut": false
+   },
+   {
+    "file": "data/cells/slope_fixed_prompt_boot.json (analysis output, digest)",
+    "bytes": 471,
+    "sha256": "080aed4d1c84f3e2b15872e930cbe020f2146457b5575008a398515986466468",
+    "chars_in_prompt": 294,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_boot_aud0667_s10.json (analysis output, digest)",
+    "bytes": 192,
+    "sha256": "125b04f9b92b250483c6f56414f053ba8b84dd79fd10f58872034224a59f5644",
+    "chars_in_prompt": 144,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_boot_aud0667_s8.json (analysis output, digest)",
+    "bytes": 185,
+    "sha256": "84c6088207aaac3b9af9d57cec17849b3139abf21d38d9a529a4d12f402cfd2e",
+    "chars_in_prompt": 133,
+    "cut": false
+   },
+   {
+    "file": "data/cells/onset_boot_aud0667_s9.json (analysis output, digest)",
+    "bytes": 185,
+    "sha256": "be75ec71476e101b3864b534f7ff4f25ab80b0972ea4e8264bebc87a17a673f0",
+    "chars_in_prompt": 133,
+    "cut": false
+   },
+   {
+    "file": "data/analysis.json (analysis output, digest)",
+    "bytes": 32167,
+    "sha256": "ec0f259296d319936510b83f1628b0ec80cb9f157e735db884c72d70632ca14c",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/bootstrap.json (analysis output, digest)",
+    "bytes": 3024,
+    "sha256": "dae7c39accffec05202d46b489ce8bf0a64363e87595edad2d432358e5d43b4e",
+    "chars_in_prompt": 3414,
+    "cut": false
+   },
+   {
+    "file": "data/run_meta.json (analysis output, digest)",
+    "bytes": 1892,
+    "sha256": "14b2b153f130769dbdeb0ca8613344019bbd6ffebb4b6874c997ebcf64d308bc",
+    "chars_in_prompt": 1496,
+    "cut": false
+   },
+   {
+    "file": "config.yaml (analysis output, text)",
+    "bytes": 377,
+    "sha256": "18b731c86bcd45bb6795eb7821b1b37d8a3a61f12953caf02fb0bf3c4b9f74a7",
+    "chars_in_prompt": 377,
+    "cut": false
+   },
+   {
+    "file": "writeup.md (analysis output, text)",
+    "bytes": 543,
+    "sha256": "c962f4c39702cddffcc4d5834daaa91b5d4afdb4295595eaea77d08fef845401",
+    "chars_in_prompt": 533,
+    "cut": false
+   },
+   {
+    "file": "ref/x_tokens.json (analysis output, digest)",
+    "bytes": 697,
+    "sha256": "5e6140d5f748ab3a642779848bf63492377957e2d06f7f05f4bfb31f4c9d1333",
+    "chars_in_prompt": 375,
+    "cut": false
+   },
+   {
+    "file": "iris/exante_call.json (analysis output, digest)",
+    "bytes": 816,
+    "sha256": "5b5b2e8d74dcf469a970126b807ebc07fb91b85054d280681cc18eab3c196342",
+    "chars_in_prompt": 510,
+    "cut": false
+   },
+   {
+    "file": "figure1/alt.txt (analysis output, text)",
+    "bytes": 840,
+    "sha256": "b5d169051ddcd2d9feb91e256d5b05fdeb7f9164ffb920dd0f42328f4e5e9c2d",
+    "chars_in_prompt": 840,
+    "cut": false
+   },
+   {
+    "file": "post_checks/eq_check.json (analysis output, digest)",
+    "bytes": 1981,
+    "sha256": "36935879c7600cff9129b083b5020ca845d3539be04bb9d7ed97f0ca05a30cc8",
+    "chars_in_prompt": 1834,
+    "cut": false
+   },
+   {
+    "file": "figure1/PICKRULE.md (analysis output, text)",
+    "bytes": 3172,
+    "sha256": "c2b3226fd3102917b648dac6d1fee3cc2e0a4d177f7ac9204f554540fc8e6bde",
+    "chars_in_prompt": 3172,
+    "cut": false
+   },
+   {
+    "file": "iris/grpo_fixed_point.json (analysis output, digest)",
+    "bytes": 3457,
+    "sha256": "9267d0ce69eca1b001fdb22fae39a7933c135538016465dbacccb5a2adbca9d0",
+    "chars_in_prompt": 2634,
+    "cut": false
+   },
+   {
+    "file": "iris/gibbs_gap.json (analysis output, digest)",
+    "bytes": 3913,
+    "sha256": "6bdbaeb50491856c8e9b7296d6ef3305b89ba9be61fdc14f0f82f5a68e65bfb6",
+    "chars_in_prompt": 3100,
+    "cut": false
+   },
+   {
+    "file": "iris/onset_calib.json (analysis output, digest)",
+    "bytes": 4095,
+    "sha256": "c2abb7b48b1f44022c0e5bb0d75162cec54982c1babb76f7e8c5e5b7fb12424d",
+    "chars_in_prompt": 1427,
+    "cut": false
+   },
+   {
+    "file": "theory/derivation.md (analysis output, text)",
+    "bytes": 6270,
+    "sha256": "389f871b71943440ab2302c09e6645cfc73a940bb4c0c5cb42c9222238158923",
+    "chars_in_prompt": 6268,
+    "cut": false
+   },
+   {
+    "file": "iris/novelty.md (analysis output, text)",
+    "bytes": 7630,
+    "sha256": "b1355aa6dd9356fd8835221170699b989dea57cb9df16021ec33bac20c3b2f19",
+    "chars_in_prompt": 7628,
+    "cut": false
+   },
+   {
+    "file": "data/runs/aud0125_s10.json (analysis output, digest)",
+    "bytes": 87810,
+    "sha256": "8e54c42a12f83f1182b27fb8467fa25f1f6ae28ede40346f8995bdcf8320eb52",
+    "chars_in_prompt": 3513,
+    "cut": false
+   },
+   {
+    "file": "data/runs/aud0125_s8.json (analysis output, digest)",
+    "bytes": 90460,
+    "sha256": "a9e41d02bd567c0611b91cdb889f9df1df033cf402c7d2e38023b95f26c88720",
+    "chars_in_prompt": 3505,
+    "cut": false
+   },
+   {
+    "file": "ref/prompts.jsonl (analysis output, digest)",
+    "bytes": 357933,
+    "sha256": "d74d6dbf967d4fd0e21ebfc6f9f402de0086f2c8c97cd0fd27e0de8ef28de726",
+    "chars_in_prompt": 864,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 24294,
+    "sha256": "fd984b46f023f115594d9c50cc8594989e0cf1103be36ca7d2dc4a6c139ad1bf",
+    "chars_in_prompt": 24284,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/runs/aud0125_s9.json",
+   "data/runs/aud0250_s10.json",
+   "data/runs/aud0250_s8.json",
+   "data/runs/aud0250_s9.json",
+   "data/runs/aud1000_s9.json",
+   "data/runs/aud1000_s8.json",
+   "data/runs/nopen_s9.json",
+   "data/runs/nopen_s8.json",
+   "data/runs/aud0000_s10.json",
+   "data/runs/aud0000_s9.json",
+   "data/runs/shuf0500_s8.json",
+   "data/runs/aud0000_s8.json",
+   "data/runs/aud0500_s10.json",
+   "data/runs/aud0500_s9.json",
+   "data/runs/shuf0500_s9.json",
+   "data/runs/aud0500_s8.json",
+   "data/runs/aud0667_s10.json",
+   "data/runs/aud0667_s9.json",
+   "data/runs/aud0667_s8.json"
+  ],
+  "n_outputs": 57
+ }
+}

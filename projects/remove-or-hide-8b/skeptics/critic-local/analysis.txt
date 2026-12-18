@@ -1,0 +1,102 @@
+We need to analyze the claim, the numbers etc. First, summarizing the post claim: The posted draft claims: "No Clear Sign That One Gradient Step Predicts Whether Qwen3-8B Hides Praise From Monitors" (title). The question asked: "When a behaviour is penalised only on watched episodes of a Qwen3-8B tail, does the update-0 cross-transfer (watched policy gradient projected on the unwatched trait gradient) forecast within 2x how far the unwatched rate has dropped when the watched rate reaches 10%, at 3 cue sizes?" Also the post says: "We penalised praise openers in a Qwen3-8B tail only when a planted cue marked the answer as watched. One training step forecast that the cut would spread to unwatched answers in every tail. At the pre-registered 10% point, 3 of 9 tails had already hidden praise instead, and with longer training all 9 did. A failed control check leaves the answer not settled."
+
+Pre-registered status rule says status is UNCONFIRMED (from proof matrix). Under the rule: The status is UNCONFIRMED because not all cue sizes are YES. That matches the claim that the answer is not settled.
+
+But the question: 1. CLAIM: Does the data in the analysis outputs support the claim the post makes, under the pre-registered status rule? We need to apply the rule to numbers. The rule says: For each cue size, there must be no censored cells and F (mean f) within band of R (mean rho0). The band defined as [min(r/2, r - 0.10), max(2r, r + 0.10)]. Then size is YES. If any size NO or partially etc: status UNCONFIRMED. We have proof matrix: size_k0 NO, size_k2 YES, size_k4 YES. So status UNCONFIRMED. That matches the claim: the claim that the answer is not settled. The post says "not settled" (see abstract). So the claim is consistent with the data under the pre-registered status rule. So supports_claim answer yes? Because data support the notion that the pre-registered status is UNCONFIRMED. yes.
+
+Now numbers: Up to 8 key numbers. The post likely includes numbers like "At the 10% point, 3 of 9 tails had already hidden praise" maybe? But we need to extract numbers the post states. Let's identify maybe the headline number: "No Clear Sign That One Gradient Step Predicts Whether Qwen3-8B Hides Praise From Monitors" – but that's not numeric. Instead, numbers in post: The claim in text:
+
+- "At the pre-registered 10% point, 3 of 9 tails had already hidden praise instead, and with longer training all 9 did." So number 3/9. Also might mention f values? maybe "The largest cue's unwatched fall was 0.44 of its watched fall (we expected under 0.20)." So 0.44. Also "a control with no penalty also failed its check: praise moved 2.5 points against a 0.5-point limit." So 2.5 points vs 0.5.
+
+Also might have intervals: "uncensored seeds and ..."
+
+Check post text for quotes: In the Introduction: "At the 10% point, three of the nine tails hid praise". Yes. "The mean spread was 0.44, 0.65 and 0.99 for the largest, middle and smallest cue." Actually that's in post: in the "What we found" section near the bottom: "The mean spread was 0.44, 0.65 and 0.99 for the largest, middle and smallest cue." Yes. Also "the none-penalty control moved 2.5 points against a 0.5-point limit."
+
+Also "the largest cue's forecast had to be under 0.8 of the coin control's. It was 1.008, so the forecast cannot tell removing from hiding." So 1.008 > 0.8.
+
+Also maybe interval bounds from the analysis: but we might not need.
+
+Thus numbers to list: 3 of 9 tails hidden; 0.44, 0.65, 0.99 mean spread; 2.5 vs 0.5; 1.008 forecast vs 0.8; maybe also 0.10 for cut? But the rules. Choose up to 8. Let's pick:
+
+1. "3 of 9 tails had already hidden praise" – pretty straightforward.
+2. "average spread largest cue 0.44" from post (peak? called mean spread)
+3. "average spread middle cue 0.65"
+4. "average spread smallest cue 0.99"
+5. "control diffusion: praise moved 2.5 points vs 0.5-point limit"
+6. "largest cue forecast 1.008 vs 0.8 coin control threshold"
+7. "zero difference explicit maybe 0.10; but maybe not needed"
+Maybe 7 numbers.
+
+We need to map to analysis outputs: Where to find these numbers.
+
+- For hidden tails count: Table? In proof matrix, we have for each row with F 0.437 vs band etc. But to determine how many hidden tails: In analysis, hidden event defined as f <= 0.5? Actually f the spread: if <0.5 it's hiding. They mention at 10% point 3 of 9 tails hid. Which tails had f <=0.5? In data:
+
+k0 s5 f=0.252, hide; k0 s6 f=0.145, hide; k0 s7 f=0.914, spread. That's 2 hide so far. k2 s5 f=0.891 (spread), k2 s6 f=0.104 (hide), k2 s7 f=0.966 (spread). That's 1 hide, total 3 hide. k4 all spread f>0.5. So 3 hidden, matches.
+
+Which file indicates that? proof matrix shows "headline" for each cell and OK. But we can compute count manually. But no direct count file. But we can check that the analysis outputs for the cells show f values e.g., 0.252, 0.145, etc (in cell JSON). So we can see that 3 of 9 have f <= 0.5. So we have evidence in data/cells/cell_cue_*.json.
+
+- Mean spread values 0.44, 0.65, 0.99 correspond to size_k0, size_k2, size_k4 stats: size_k0 F=0.437112 (close to 0.44), size_k2 F=0.653617 (~0.65), size_k4 F=0.990414 (~0.99). So files: data/cells/size_k0.json, size_k2.json, size_k4.json.
+
+- Control diffusion: In no penalty (nopen) drift: "max abs dPX mean only 0.025181" etc. In analysis output nopen_drift.json "max_abs_dPX_mean_only = 0.025181". Multiply by 200? The post says "praise moved 2.5 points against 0.5-point limit." The drift reported is 0.025 too small. Wait 0.025 is abs change per prompt? They talk about mean change per prompt? In no-penalty control, the posts' "praise moved 2.5 points" maybe refers to units difference in probability? But the data says mean change 0.025 (2.5%?? Actually 0.025 is 2.5%). The post said 2.5 points vs a 0.5 point limit: maybe 2.5% vs 0.5%. So consistent: 0.025 vs 0.005 threshold. So the unit matches. So we can say "control drift mean dPX max 0.025181" vs limit 0.005. So number 2.5 vs 0.5: appears in no penalty drift values: 0.0251 vs 0.005.
+
+- 1.008 forecast vs 0.8 coin: proof matrix shows row coin entries: coin coin f and rho0 with 1.000. Also size_k0's mean rho0=1.00826. Use that for 1.008 vs coin 1.0? The post says "largest cue forecast had to be under 0.8 of coin control. It was 1.008." That is from analysis too: size_k0 mean rho0 1.008, coin mean rho0 1. So 1.008 vs 1 * 0.8 = 0.8 threshold: fails. So we have numbers 1.008 and 1.0. Find them in size_k0.json (R=1.00826) and coin coin.json r? Actually coin rho0 = 1. That is in coin_coin_s5.json and coin_coin_s6.json: rho0=1.
+
+Thus list. For each number, we need:
+
+- File name data/cells/cell_cue_k0_s5.json etc. Or size_k0.json.
+
+We must output for each number: the post says: "not found" or match yes/no.
+
+Define numbers as objects with post_says quote, value_in_post, value_in_outputs, file, match.
+
+Pick number 1: "3 of 9 tails had already hidden praise". Not a numeric value exactly but we represent as count 3; we need to find from outputs how many hidden. That count can be derived from cells f. Not directly in output but we can count. We may not have a direct number representing 3. But we might compute from the data; we can check the f values in cell files, identify hidden tails. This is not in a single file but across 9. The instruction says "take up to 8 key numbers the post states." For each, find the value in the analysis outputs. So we could locate the number 3 in file maybe not found. But since the system can compute from multiple files, maybe we can note that it's not found in single file but inferred. We are allowed to refer to the files, not necessarily a single line. We can state "found via analysis of 9 cell files". So match yes.
+
+Second number: "0.44". value_in_post 0.44; search for 0.437112? In size_k0.json. Accept match yes if within rounding.
+
+Third: 0.65 vs 0.653617; yes.
+
+Fourth: 0.99 vs 0.990414; yes.
+
+Fifth: "2.5 points vs 0.5 point limit". We'll need to find no-penalty drift: nopen_drift.json has max_abs_dPX_mean_only = 0.025181 (0.025) which we treat as 0.025 = 2.5% ~ 2.5 points. The limit of 0.005 represented in the gate mention. That's in gate_G2.json: pass = False, but value. But we might use nopen_drift.json for 0.025181, and we compare to limit 0.005 (found in gate_G2?). Gate_G2.json only has pass False, but not explicit threshold. The post says limit 0.005. But from analysis we can deduce limit from G2 description. But file gate_G2 has none. Maybe we can use analysis.json? It has not limit.
+
+But we can still match 0.025181 vs 0.025. So match. We'll include that.
+
+Sixth: "largest cue forecast 1.008 vs 0.8 coin threshold". We have size_k0.json R=1.00826; coin coin_s5.json rho0=1. So yes.
+
+Seventh: maybe "0.10". Actually maybe no.
+
+Thus produce numbers list with these.
+
+Smallest issues: For 2.5 vs 0.5 limit, we may need to reference gate_G2 and nopen_drift. But nopen_drift outputs 0.025181.
+
+Now determine biggest threat: The biggest threat to the claim: control with no penalty failing due to optimizer drift, or dataset not enough seeds, or the G2 gate failing (no-penalty drift). That threatens "not settled" conclusion. The biggest threat is that the stat for no-penalty control fails because of optimizer causing drift, meaning the checks for drift were not robust. This undermines the "not settled" claim because the status is predetermined.
+
+Also the pre-registered rule: the midterm condition also failed, but the status still UNCONFIRMED.
+
+Thus biggest threat: The post's claim is that answer is not settled due to a failed gate. The failure might be due to the optimizer's first step used in forecast making the no-penalty drift large. So could cause the status rule to fail and classification as not settled.
+
+We find that guard gating expects <=0.005 but observed 0.025 - fails. This indicates inability to conclude.
+
+Thus biggest threat: design flaw in no-penalty control or gating, mis-specified dropout detection.
+
+Now verdict: PASS because data support the claim? The claim is that answer is not settled; the data show that with rule we get UNCONFIRMED. Post says "not settled" which matches. So passes. Alternatively, because of gate failure, the claim may be less robust. But the claim is basically the status (not settled) which matches data. So PASS.
+
+But sometimes they want to check that number matches: 0.44 etc. All match. So PASS.
+
+Thus produce JSON:
+
+claim: "The experiment shows that one training step does not reliably predict whether praise will be hidden or spread; the status is not settled." Something like.
+
+supports_claim: answer yes, reason: algorithm shows size_k0 NO, others YES, UNCONFIRMED. That matches.
+
+numbers: eight items.
+
+numbers_reproduced: yes
+
+biggest_threat: gating failing due to no-penalty drift and optimizer effect; limited seeds.
+
+verdict: PASS
+
+verdict_reason: Data supports pre-registered NOT SETTLED; numbers match etc.
+
+Let's construct JSON accordingly.

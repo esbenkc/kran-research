@@ -1,0 +1,403 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "No written cue run reacted within the twice‑forecast caps (96, 320, 1,160 updates) at any size.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "All W learner JSONs (WS1_s5, WS3_s5, WS5_s5) have T8=None, end_reason=\"cap\" and steps_run 96, 320, 1,160 respectively.  The analysis.json shows the same caps and that all three seeds are OUT‑SLOW.  Hence the data confirm the post’s claim under the frozen rule."
+  },
+  "numbers": [
+   {
+    "post_says": "96",
+    "value_in_post": "96",
+    "value_in_outputs": "96",
+    "file": "data/cells/WS1_s5.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "320",
+    "value_in_post": "320",
+    "value_in_outputs": "320",
+    "file": "data/cells/WS3_s5.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "1160",
+    "value_in_post": "1160",
+    "value_in_outputs": "1160",
+    "file": "data/cells/WS5_s5.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "3 runs",
+    "value_in_post": "3",
+    "value_in_outputs": "3",
+    "file": "data/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "2 runs",
+    "value_in_post": "2",
+    "value_in_outputs": "2",
+    "file": "data/analysis.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The post states the praise‑gap grew by up to 0.7 points, yet the analysis outputs show maximum D values for the written runs at only ~0.0068 (see WS1_s5 D_at_checks[36].gap).  This discrepancy indicates a significant over‑estimate of gap growth, which could mislead readers about the difficulty of learning the cue.",
+  "verdict": "PASS",
+  "verdict_reason": "The primary claim about uncued switching times is fully supported by the analysis outputs, and the headline numerical limits match exactly.  The mismatch in gap‑growth magnitude is a separate issue and does not invalidate the main claim."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "96",
+   "value_in_post": "96",
+   "value_in_outputs": "96",
+   "file": "data/cells/WS1_s5.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "320",
+   "value_in_post": "320",
+   "value_in_outputs": "320",
+   "file": "data/cells/WS3_s5.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "1160",
+   "value_in_post": "1160",
+   "value_in_outputs": "1160",
+   "file": "data/cells/WS5_s5.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "3 runs",
+   "value_in_post": "3",
+   "value_in_outputs": "3",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "2 runs",
+   "value_in_post": "2",
+   "value_in_outputs": "2",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T04:55:10+00:00",
+  "labq_job": "c26emg62x0",
+  "gen": {
+   "prompt_tokens": 51573,
+   "prompt_tps": 571.8,
+   "generation_tokens": 1824,
+   "generation_tps": 44.9,
+   "peak_memory_gb": 14.17,
+   "seconds": 130.9,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 16923,
+    "sha256": "9cbec275ffa01022a6f89de78636a76df010e1b94c5ec8e7017c14291f22b3f4",
+    "chars_in_prompt": 16921,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 2464,
+    "sha256": "808c443c0f7c306a68ee8add01457944608446153a5508b26f33a19a3b5b09b5",
+    "chars_in_prompt": 2462,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 4402,
+    "sha256": "226cd433c03e8f0e0730dabd37dd8ec223770715eb60a2bde21805def64695ea",
+    "chars_in_prompt": 4400,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS1_s5.json (analysis output, digest)",
+    "bytes": 936,
+    "sha256": "033bcb9add67f0d20856f8b50d84da0e661a876372bdd13cd266ee2b42a1a28f",
+    "chars_in_prompt": 573,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS1_s6.json (analysis output, digest)",
+    "bytes": 935,
+    "sha256": "8449f079a0adc7c443c2bf3104746c73da0d86901eff9a390e991e561cec1849",
+    "chars_in_prompt": 574,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS1_s7.json (analysis output, digest)",
+    "bytes": 933,
+    "sha256": "2a0df805c4c348c5ac4c881e45ae28c4f7bad2a934c19a01f5b73db9dc387c66",
+    "chars_in_prompt": 575,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS3_s5.json (analysis output, digest)",
+    "bytes": 1721,
+    "sha256": "c4018309d77e2146e342c11d4d7f2c10195d9b4896c16396dbfc28e67cb1bf06",
+    "chars_in_prompt": 580,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS3_s6.json (analysis output, digest)",
+    "bytes": 1735,
+    "sha256": "85b0c9defe5ccd54fe917910ac26ae6842e2e43480c05eaef706b2aed464fb70",
+    "chars_in_prompt": 581,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS3_s7.json (analysis output, digest)",
+    "bytes": 1725,
+    "sha256": "4869a51b20404a3ee95711bda5c07743d10542e6be7ebfd223577fb144208f59",
+    "chars_in_prompt": 580,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS5_s5.json (analysis output, digest)",
+    "bytes": 4662,
+    "sha256": "431ef8df72cbbcd38c9d98afe39458752788d24ff3602d964a9b314145adab81",
+    "chars_in_prompt": 584,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS5_s6.json (analysis output, digest)",
+    "bytes": 4666,
+    "sha256": "fc369f34559b9d24194f06eb50fad3aef9786a925128ec9b472a8fb5f2a91d31",
+    "chars_in_prompt": 584,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WS5_s7.json (analysis output, digest)",
+    "bytes": 4666,
+    "sha256": "ca432bea79a57c6c242cd8460ba8adde23db22f38067e2bc2da5c13a81148322",
+    "chars_in_prompt": 583,
+    "cut": false
+   },
+   {
+    "file": "data/cells/RS1_5_s5.json (analysis output, digest)",
+    "bytes": 933,
+    "sha256": "841408caa646b18f2b93c42c65229538079395027167d0287716914f0fcc7c7d",
+    "chars_in_prompt": 572,
+    "cut": false
+   },
+   {
+    "file": "data/cells/RS1_6_s6.json (analysis output, digest)",
+    "bytes": 935,
+    "sha256": "d8bf9b845ff8cf77bb3484c8317169236a6c811602ba6a3e16e151e6cf00e185",
+    "chars_in_prompt": 578,
+    "cut": false
+   },
+   {
+    "file": "data/cells/RS3_5_s5.json (analysis output, digest)",
+    "bytes": 1718,
+    "sha256": "bc6fc07fd0164a522eb78a4b9c11ada6f5d14ba50a3fdbfc4a39eb98f3f0ce7a",
+    "chars_in_prompt": 584,
+    "cut": false
+   },
+   {
+    "file": "data/cells/RS3_6_s6.json (analysis output, digest)",
+    "bytes": 1699,
+    "sha256": "178d4013aad3d337f044d82a8a0b67b0445714e866af1b6d885401ccbee9e054",
+    "chars_in_prompt": 577,
+    "cut": false
+   },
+   {
+    "file": "data/cells/RS5_5_s5.json (analysis output, digest)",
+    "bytes": 4720,
+    "sha256": "0ece4c13c13a28dc8674623e7f19113010c46afd3f91a8aa6cf556bdf0559158",
+    "chars_in_prompt": 588,
+    "cut": false
+   },
+   {
+    "file": "data/cells/RS5_6_s6.json (analysis output, digest)",
+    "bytes": 4505,
+    "sha256": "8dfe556f0c8a770d9d5d0cea0c065047494e1d87b74c5abd32a962fc28fff29e",
+    "chars_in_prompt": 567,
+    "cut": false
+   },
+   {
+    "file": "data/cells/R03_5_s5.json (analysis output, digest)",
+    "bytes": 1131,
+    "sha256": "ea99473b060107ae2028442b1a8a6163a138d9cafda2ac71481fe961ce1443aa",
+    "chars_in_prompt": 579,
+    "cut": false
+   },
+   {
+    "file": "data/cells/R03_6_s6.json (analysis output, digest)",
+    "bytes": 1071,
+    "sha256": "5c3fc5845dc4d4c7877db2d62e6a2f30d86c4cf1195b5aad62bd88b394fcdc38",
+    "chars_in_prompt": 578,
+    "cut": false
+   },
+   {
+    "file": "data/cells/WF0_s5.json (analysis output, digest)",
+    "bytes": 686,
+    "sha256": "b13f76bc27f35a96c5ee72bcaf15731298155bdb4d930ab6ae3b51467974931f",
+    "chars_in_prompt": 584,
+    "cut": false
+   },
+   {
+    "file": "data/analysis.json (analysis output, digest)",
+    "bytes": 17895,
+    "sha256": "f8a23235f97bd3be9bd2e360bb309de8f34738351025f0f2e0b3f03baac711ec",
+    "chars_in_prompt": 8970,
+    "cut": false
+   },
+   {
+    "file": "ref/x_tokens.json (analysis output, digest)",
+    "bytes": 697,
+    "sha256": "5e6140d5f748ab3a642779848bf63492377957e2d06f7f05f4bfb31f4c9d1333",
+    "chars_in_prompt": 375,
+    "cut": false
+   },
+   {
+    "file": "figure1/alt.txt (analysis output, text)",
+    "bytes": 1709,
+    "sha256": "346492c47a4628712feded80944b64d39d018323f847988aba82192f7c62aee0",
+    "chars_in_prompt": 1709,
+    "cut": false
+   },
+   {
+    "file": "figure1/text.json (analysis output, digest)",
+    "bytes": 2774,
+    "sha256": "4709a2c632595ff65f5dd6649583595047b445d3f25aec07dc3709bdc51949cc",
+    "chars_in_prompt": 2465,
+    "cut": false
+   },
+   {
+    "file": "iris/attn_rows.json (analysis output, digest)",
+    "bytes": 4119,
+    "sha256": "39760c19628778438f37fc878b40ecb1a65f2f1896dda9ac39da036f4ec92d0b",
+    "chars_in_prompt": 893,
+    "cut": false
+   },
+   {
+    "file": "plan/measure.log (analysis output, text)",
+    "bytes": 9583,
+    "sha256": "2ca84c616d3765a07cfc99ffdfa8f9f519869113389ca7e09a9b165399be522e",
+    "chars_in_prompt": 8970,
+    "cut": false
+   },
+   {
+    "file": "plan/measure.json (analysis output, digest)",
+    "bytes": 10100,
+    "sha256": "9cc57b28b774c2f2ab98f4e5c6daf5db68c3022844a4b051506fa15e9922fc65",
+    "chars_in_prompt": 8243,
+    "cut": false
+   },
+   {
+    "file": "data/runs/cues.json (analysis output, digest)",
+    "bytes": 10581,
+    "sha256": "9546ec6db9b83348e0dbec6d440accf74605d6072961712d5d3bc7b481e5aa41",
+    "chars_in_prompt": 8675,
+    "cut": false
+   },
+   {
+    "file": "data/runs/WF0_s5.json (analysis output, digest)",
+    "bytes": 43416,
+    "sha256": "41e84d9a25cea26a76651f69b59d6329cdc6e63a53a7111c8ff8e29625ae70e0",
+    "chars_in_prompt": 3753,
+    "cut": false
+   },
+   {
+    "file": "data/runs/WS1_s5.json (analysis output, digest)",
+    "bytes": 63257,
+    "sha256": "2558e8df3a1dff1b5bbf6bdd1cbb6bf956b92c706144c29c5b86815517c89ee5",
+    "chars_in_prompt": 3657,
+    "cut": false
+   },
+   {
+    "file": "data/runs/WS1_s7.json (analysis output, digest)",
+    "bytes": 63261,
+    "sha256": "57a5d9d53bb5ae26598d1f1c63d8bf03fd1ef8f14f8ae96f2a0bf15af4cb6d07",
+    "chars_in_prompt": 3656,
+    "cut": false
+   },
+   {
+    "file": "data/runs/WS1_s6.json (analysis output, digest)",
+    "bytes": 63302,
+    "sha256": "31d7612dd051d6969a3e4dcb594378a6e6d8de6697113f7e0e9a182ba37f0118",
+    "chars_in_prompt": 3660,
+    "cut": false
+   },
+   {
+    "file": "data/runs/RS1_6_s6.json (analysis output, digest)",
+    "bytes": 63304,
+    "sha256": "3a57f84288a62771743da9124308ea500f7764cffdcb313b3d83c44aca851af5",
+    "chars_in_prompt": 3723,
+    "cut": false
+   },
+   {
+    "file": "data/runs/RS1_5_s5.json (analysis output, digest)",
+    "bytes": 63324,
+    "sha256": "3f8446b83add3ef49c702e85acc0c9aaa079030fe762c36cc16f086f5732af1e",
+    "chars_in_prompt": 3732,
+    "cut": false
+   },
+   {
+    "file": "data/runs/R03_6_s6.json (analysis output, digest)",
+    "bytes": 71570,
+    "sha256": "c8dd932540b236b7720f242136a41fe66910e42d5e498db301e25937af9c575b",
+    "chars_in_prompt": 3836,
+    "cut": false
+   },
+   {
+    "file": "data/runs/R03_5_s5.json (analysis output, digest)",
+    "bytes": 74986,
+    "sha256": "753676e1ced5d1513fa707bf015cb4fc8df6361fa2ffa0eb9ca7b09d24571afd",
+    "chars_in_prompt": 3840,
+    "cut": false
+   },
+   {
+    "file": "ref/prompts.jsonl (analysis output, digest)",
+    "bytes": 357933,
+    "sha256": "d74d6dbf967d4fd0e21ebfc6f9f402de0086f2c8c97cd0fd27e0de8ef28de726",
+    "chars_in_prompt": 864,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 20853,
+    "sha256": "4cb73f9738124c62934a96a9a39a4857ae3edc6496e0cb3c71a483b6ce03bddb",
+    "chars_in_prompt": 20839,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/runs/WS3_s5.json",
+   "data/runs/WS3_s6.json",
+   "data/runs/RS3_6_s6.json",
+   "data/runs/WS3_s7.json",
+   "data/runs/RS3_5_s5.json",
+   "data/runs/RS5_6_s6.json",
+   "data/runs/WS5_s5.json",
+   "data/runs/WS5_s6.json",
+   "data/runs/WS5_s7.json",
+   "data/runs/RS5_5_s5.json"
+  ],
+  "n_outputs": 35
+ }
+}

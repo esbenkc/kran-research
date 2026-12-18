@@ -1,0 +1,79 @@
+We need check claim: The post's claim states: "No run with the written cue reacted within 96, 320 and 1,160 updates (twice predictions)."
+
+Also earlier: The post says: "At all three sizes, none of the 3 runs had reacted by twice the forecast (96, 320 and 1,160 updates)." So yes claim: We need see numbers: T8 gaps? Look at analysis outputs. In all WS* files, T8 = None, end_reason = "cap". Gaps: small. So indeed no switch within caps. So supports claim.
+
+Now numbers: we need up to 8 key numbers: headline number first: "scaled written cue missed at all three sizes: none of its 9 runs reacted by twice the forecast (96, 320 and 1,160 updates)." Headline number: 96, 320, 1160 caps. Also counts: "not found?".
+
+Other values: slope mean 0? but slope not computed. Might not necessary.
+
+We need at least headline numbers: 96, 320, 1160.
+
+Check outputs: In each WS1, WS3, WS5 JSON, T8 = None, end_reason "cap", steps_run 96, 320, 1160 respectively. Yes.
+
+So match yes.
+
+Also control runs for random? ones in RS1_* etc same.
+
+Also maybe number of seeds: 3 W seeds, 2 R seeds. These exist.
+
+Also maybe mention "95%" interval: but not in outputs? They have seed_ci etc. Seed_ci for size.1 shows [96, None], etc. So indicates failure.
+
+Now pick 8 key numbers: 1) 96 (cap). 2) 320. 3) 1160. 4) number of W seeds: 3. 5) number of R seeds: 2. 6) unexpected slope? But not provided. Another number: "gap0" maybe? but post didn't mention.
+
+Maybe "expected 10 points", "gap growth at most 0.7 points". But we don't have that.
+
+Better: use numbers that appear in post and have corresponding outputs: 106? The "slightly before" but not important.
+
+Pick numbers: "96", "320", "1160" - matches. "3 runs" - check outputs: there are 3 WS1_s5, WS1_s6, WS1_s7 - yes 3. "2 runs" for RS1 etc. good. "0.7 points gap growth" - we have "gap0" around 0.003 etc but not same.
+
+Better choose numbers in table: The table lists: written scaled: >96 etc. So numbers: 96, 320, 1160.
+
+Also under "If right: cheap planted cues forecast..." but not number.
+
+Ok choose 4 numbers maybe? The requirement: up to 8 key numbers: headline first, then controls and intervals.
+
+We can choose: 96, 320, 1160, 3 runs, 2 runs. Another number could be "CLIP"? Not.
+
+We'll create 5 numbers.
+
+For each need output values and file.
+
+For 96: from WS1_s5.json: steps_run 96. File.
+
+For 320: WS3_s5.json steps_run 320.
+
+For 1160: WS5_s5.json steps_run 1160.
+
+For 3 runs: count of WS files: 3. But not numeric file. Maybe use count logic.
+
+We can refer to data/analysis.json: size.1.n_seeds = 3; size.3.n_seeds=3; size.5.n_seeds=3.
+
+For 2 runs: data/analysis.json: size.1.n_in etc, but for R: size not listed. But we have RS1_5, RS1_6 etc each size has 2 seeds.
+
+We can mention RS1_5 and RS1_6 count 2 seeds.
+
+Ok.
+
+Numbers: Need value_in_outputs. For 96: 96. For 320: 320. For 1160: 1160.
+
+For 3 runs: output contains 3. For 2 runs: 2.
+
+Now "match" yes for all.
+
+Now biggest threat: maybe violation of preregistration? But rule didn't change. Perhaps biggest threat: that the post excitement about slope unmeasured? But case.
+
+We'll say biggest threat: post text quotes "random cue on first three tokens" but that run is separate, not included in outcomes. The control not included; but still may not matter for claim. But we need one threat.
+
+Potential threat: The post claims "none of the 3 runs had reacted" but doesn't say that they were missing due to run being stopped at cap, but that might be considered missing vs outside? But status: all 3 were OUT-SLOW, qualifies as OUT-SLOW; status is REJECTED. So acceptable.
+
+But maybe biggest threat: The numeric claim about "on the same 1160 updates" but states random direction runs also missed; though random direction control not part of question? But still.
+
+Alternatively, the biggest threat: The post refers to "gap growth up to 0.7 points" but outputs don't give gap in context of reward. But we have gap0 values but not the maximum over checks.
+
+Actually captured D max values: WS1 max D 0.0068 < 0.01 threshold. So gap maximum 0.0068 but not 0.7. So that's incorrect. The post says "gap grew by at most 0.7 points" larger than actual observed. This is mismatch. But by rounding 0.7 maybe? Wait 0.007 vs 0.7 difference 100x.
+
+So threat: Claim about gap max 0.7 incorrect. But question didn't ask to verify that number? We need to evaluate show big threat. Indeed the post claims maximum gap 0.7 points but actual max is 0.0068. So that's a significant difference. Claim: "gap grew by at most 0.7 points" mismatch. So biggest threat is that. We'll mention that.
+
+Verdict: PASS because claim about reaction times is correct, but biggest threat number mismatch. But verdict refers to claim support. Since claim is supported, PASS. But we must incorporate that the biggest threat might still cause overall verdict? The instruction: "VERDICT: PASS = the data support the claim and the headline numbers match the outputs." The claim is correct; headline numbers match. So PASS. The biggest threat is other statements.
+
+Return JSON.

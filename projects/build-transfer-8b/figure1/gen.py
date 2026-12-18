@@ -143,8 +143,7 @@ vals = {
     "onset": f"{ONSET:,}",
     "seed_n": seed_n,
     "k0": f"{256 * K:,}", "k1": f"{256 * (K + 1):,}",
-    # room ruling (Tove #42985, Kasper #42998): "about 2,000 to 2,700" for 1,936 / 2,396 / 2,727
-    "push_x": f"{round(min(push_x), -3):,.0f} to {round(max(push_x), -2):,.0f}",
+    "push_x": rng(push_x, lambda v: f"{round(v, -2):,.0f}"),  # 1,936 / 2,396 / 2,727 -> "1,900 to 2,700" (post, Lumi #43111)
     "proj_pct": rng(proj_pct, lambda v: f"{round(v):d}"),
     "miss_x": rng(miss_x, lambda v: f"{round(v):d}"),
     "gnet_x": f"{GUESS / iv['dS']:,.0f}",

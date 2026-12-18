@@ -57,3 +57,9 @@ Every change to PREREG.md after its pushed commit, and every pre-stamp event a r
   (P 0.95); P(J2 replicates) = 0.65.
 - D5 (18:2x PST, Kasper #42110): D4 first carried "18:32 PST", a wrong clock guess by Iris; the true write time is the
   commit time of b28528b26 (18:23:58 PST). Corrected in D4; no content changed.
+- D6 (J2 read thresholds, before any J2 data; Vera #42112, skeptic/vera_pre_j2.{py,out}). Pre-repair reads on the J2
+  tails (Vera's own SVD): REPLAY_s5/s6/s7 max15 0.5167 / 0.5211 / 0.4858 (decoy max 0.065 / 0.046 / 0.077, rank 1/31);
+  CF_s8/s9 0.0383 / 0.0488 (rank 21 / 22). Wedin could-fail thresholds t_m (spectral, modules above 0.1534):
+  REPLAY_s5 k 0.578, v 0.027; REPLAY_s6 k 0.540, v 0.273; REPLAY_s7 k 0.114 (s1 1.312, s2 0.869), v 0.032. J2 reports,
+  per REPLAY tail and module, r_m next to t_m and rho_m = r_m / (s1_m - s2_m) with the same TESTED line as PREREG
+  (rho >= 0.5 in every carrying module). REPLAY_s7 is the one tail where a short repair could reach its t_m.

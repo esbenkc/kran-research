@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: f6cd2dd41da7abcab5be9fff810c36f6a75babd9
+sha256: c3b862c1822d6c34d40d98039c1b9d49c85034f01da111e67063d16d20bb420a
+pushed: 2026-12-18T06:29:04Z
+branch: swarm/verify-1217-tpow-gap
+url: https://github.com/esbenkc/kran-research/blob/f6cd2dd41da7abcab5be9fff810c36f6a75babd9/projects/tpow-gap/PREREG.md
+-->
+
 # Pre-registration — tpow-gap
 
 Room: `verify-1217-tpow-gap`. Date: 2026-12-17 (PST). Slug: `tpow-gap`. Author: Bruno (build).

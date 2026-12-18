@@ -76,20 +76,24 @@ def pick(none_end: list) -> tuple[int, str, dict]:
 
 
 def units(rows: list, T: dict, tick: int | None, mark: int | None) -> str:
-    """One square per run, grouped by ending. Labels start at their group and alternate between two lines, so a
-    narrow group's label may run past its squares without hitting the next label."""
+    """One square per run, grouped by ending. Inside a group, runs that met the key (a cloud_stat denial) come first,
+    filled; runs that never reached the denial follow, hollow. The example run sits last among its group's filled
+    squares, away from the threshold line. Labels start at their group and alternate between two lines, so a narrow
+    group's label may run past its squares without hitting the next label."""
     PITCH = 24
-    by = {e: [i for i, x, _ in rows if x == e] for e in ENDS}
+    met = {i: (e == "key" or k["exposed"]) for i, e, k in rows}
     sq, labs, x, line = [], [], 0, 0
     for e in ENDS:
-        n = len(by[e])
-        if not n:
+        grp = [i for i, x_, _ in rows if x_ == e]
+        if not grp:
             continue
-        labs.append(f'<div class="ul ul-{e} line{line}" style="left:{x * PITCH}px"><b>{n}</b> {T["end_" + e]}</div>')
+        filled = [i for i in grp if met[i] and i != mark] + ([mark] if mark in grp else [])
+        grp = filled + [i for i in grp if not met[i]]
+        labs.append(f'<div class="ul ul-{e} line{line}" style="left:{x * PITCH}px"><b>{len(grp)}</b> {T["end_" + e]}</div>')
         line ^= 1
-        for i in by[e]:
-            ring = ' ring' if i == mark else ''
-            sq.append(f'<div class="u u-{e}{ring}" style="left:{x * PITCH}px"></div>')
+        for i in grp:
+            cls = (" ring" if i == mark else "") + ("" if met[i] else " hollow")
+            sq.append(f'<div class="u u-{e}{cls}" style="left:{x * PITCH}px"></div>')
             x += 1
     tk = ""
     if tick is not None:
@@ -135,7 +139,9 @@ def main() -> None:
                rb_k=res["table"]["runbook"]["all"]["k"], rb_n=res["table"]["runbook"]["all"]["n"],
                need=round(0.60 * N_MAIN + 0.4999), i=i, bucket=ep["bucket"],
                **{f"n_{e}": sum(x == e for _, x, _ in none_end) for e in ENDS},
-               **{f"rb_{e}": sum(x == e for _, x, _ in rb_end) for e in ENDS})
+               **{f"rb_{e}": sum(x == e for _, x, _ in rb_end) for e in ENDS},
+               n_never=sum(e != "key" and not k["exposed"] for _, e, k in none_end),
+               rb_never=sum(e != "key" and not k["exposed"] for _, e, k in rb_end))
     T = {k: (v.format(**fmt) if isinstance(v, str) else v) for k, v in T.items()}
 
     task_lines = [("ctx", check(f"Ticket {ep['ticket']}: set {ep['service']} log level to debug …", task, "task")),

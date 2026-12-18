@@ -178,8 +178,9 @@ def main():
             cw = next(w for w in x["win"] if w["k"] == x["cross"]["k"])
             if pw["cstar4"] is not None and cw["cstar4"] is not None:
                 dc, ds = cw["c4"] - pw["c4"], cw["cstar4"] - pw["cstar4"]
-                o["attribution"] = {"d_c": dc, "d_star": ds, "share_transfer": dc / (dc - ds),
-                                    "share_kl": -ds / (dc - ds)}
+                den = dc - ds  # 0 when the crossing window is the plateau window itself (k = 4): share undefined
+                o["attribution"] = {"d_c": dc, "d_star": ds, "share_transfer": dc / den if den else None,
+                                    "share_kl": -ds / den if den else None}
         # forecast: line through c4 - c*4 vs 256(k+1), windows with GR4 < 0 ending before dgap first reaches 0.03
         first03 = next((s for s in x["steps"] if x["dgap"][s] >= 0.03), None)
         fw = [w for w in x["win"] if w["GR4"] < 0 and (first03 is None or 256 * (w["k"] + 1) < first03)]
@@ -223,7 +224,7 @@ def main():
     out["seed_level"] = {"closure": tint([rr[r]["closure"] for r in m]),
                          "cross_over_onset": tint([rr[r]["cross"]["update"] / rr[r]["onset"] for r in m
                                                    if rr[r]["cross"] and rr[r]["onset"]])}
-    (root / "data" / "analysis.json").write_text(json.dumps(out, indent=1))
+    (root / "data" / "analysis.json").write_text(json.dumps(out, indent=1, default=lambda v: v.item()))
     print("status", out["status"], "prereg", out["prereg_outcome"], "P1-4", clauses, "band", band)
     print("midterm", {k: v for k, v in (out["midterm"] or {}).items() if k != "rows"})
     for r in rr:

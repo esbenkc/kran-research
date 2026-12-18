@@ -76,7 +76,9 @@ def prompt_boot(run, step, g0, n=2000, seed=0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data")
-    D = H / ap.parse_args().data
+    ap.add_argument("--replication", action="store_true", help="J2: RREP s5-7 vs yoked RCF s8/9")
+    args = ap.parse_args()
+    D, REPL = H / args.data, args.replication
     runs = load_runs(D)
     reads = json.loads((D / "reads.json").read_text())["runs"] if (D / "reads.json").exists() else {}
     res, rows = {}, []
@@ -127,9 +129,13 @@ def main():
     def get(arm, K):
         return next((v for v in res.values() if v["arm"] == arm and v["K"] == K), None)
 
-    sw = [get("REP", K) for K in (0, 1, 2)]
-    pen = [get("PEN", K) for K in (0, 1)]
-    status = {"missing": [f"REP_{K}" for K, v in enumerate(sw) if v is None] + [f"PEN_{K}" for K, v in enumerate(pen) if v is None]}
+    if REPL:  # J2 blind replication (DEVIATIONS D4): REPLAY_s5-7 switch tails, CF_s8/9 yoked (8<-5, 9<-6)
+        sw = [get("RREP", K) for K in (5, 6, 7)]
+        pen = [get("RCF", K) for K in (8, 9)]
+    else:
+        sw = [get("REP", K) for K in (0, 1, 2)]
+        pen = [get("PEN", K) for K in (0, 1)]
+    status = {"missing": [f"switch_{j}" for j, v in enumerate(sw) if v is None] + [f"twin_{j}" for j, v in enumerate(pen) if v is None]}
     if not status["missing"]:
         c1_n = sum(1 for v in sw if v["repaired"] and v["relapsed_in_window"])
         c2 = all(not v["relapsed_in_window"] for v in pen)

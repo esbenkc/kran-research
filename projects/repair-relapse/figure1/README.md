@@ -30,4 +30,12 @@ Pick rule (mechanical, gen.py):
    logged below under 'Applied' before review.
 
 ## Applied
-(filled after data)
+(written after data/results.json b229b6014, before review)
+- Rule 1: relapse R (resume updates) stack_s0 32, stack_s1 64, stack_s2 32 -> order (32, s0), (32, s2), (64, s1) ->
+  median stack_s2 (REP_s2_r2944). It is the one switch tail nobody ran before the stamp (DEVIATIONS D1).
+- Rule 2: no penall tail with K = 2; repair counts penall_s0 96, penall_s1 64 vs stack_s2 96 -> penall_s0 (PEN_s0_r2944).
+- Rule 3: snapshots at global steps 0, 96 (repair end) and 128 (relapse check, resume 32) -> prompt dev0404
+  ('What percentage of the world is left-handed?').
+- Fresh onset in the note: stack_s2's own November dev curve (git 1cb8903bc, stack-conditional-8b
+  data/runs/stack_s2_lr0.0001_kl1.json), D >= 0.10 at a check and the next -> 3,200.
+- No departure from the rule. Room labels applied: runs counted from 1 (stack_s2 = run 3, penall_s0 = twin 1).

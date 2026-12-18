@@ -97,6 +97,11 @@ def main() -> None:
             adj=(f"if the ranked clock reads {100 * (1 / adj['clock_factor'] - 1):.0f}% high: "
                  f"{min(r['B_u'] for r in adj_all):,.0f}–{max(r['B_u'] for r in adj_all):,.0f}"),
             pair="same solver, two cards, same speed",
+            bound_short=f"model {b['B_u_min']:,.0f}–{b['B_u_max']:,.0f} (failed check)",
+            alt_short=(f"ranked-card fit {min(r['B_u'] for r in alt_all):,.0f}–{max(r['B_u'] for r in alt_all):,.0f}"),
+            adj_short=(f"clock −{100 * (1 / adj['clock_factor'] - 1):.0f}%: "
+                       f"{min(r['B_u'] for r in adj_all):,.0f}–{max(r['B_u'] for r in adj_all):,.0f}"),
+            bar_short=f"10% line {b['B_bar']:,.0f}",
             leader=f"public best {fr['tops']:,.1f}",
         ),
         legend=dict(runs="ranked run", curve="what the leader's energy per op allows (12 power assumptions)",

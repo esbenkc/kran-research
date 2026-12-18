@@ -106,6 +106,8 @@ def main():
     ap.add_argument("--eval-chunk", type=int, default=2, help="dev prompts per grad-eval forward (memory)")
     ap.add_argument("--micro", type=int, default=2, help="prompts per slot per training forward (grads add exactly)")
     ap.add_argument("--save-every", type=int, default=32, help="adapter snapshots + resume checkpoint")
+    ap.add_argument("--wall-stop", type=float, default=1797615900.0,
+                    help="unix time (PREREG G4: 18:45 CET 2026-12-18); at the first check past it: save, write, stop")
     a = ap.parse_args()
     assert a.steps % a.eval_every == 0 and a.save_every % a.eval_every == 0
     if a.smoke:
@@ -398,6 +400,7 @@ def main():
             save_slot(i, f"{r['name']}_t0.pt")
 
     t_upd = time.time()
+    wall = None
     while t < a.steps:
         t += 1
         # --- batch: prompts + fixed roles (same stream across arms of a seed) + reward flags
@@ -548,10 +551,16 @@ def main():
                         "gen": [g.get_state() for g in gens]}, tmp)
             tmp.replace(ckpt)
             mem(f"t {t}")
+        if a.wall_stop and time.time() > a.wall_stop and t < a.steps:
+            wall = t
+            print("WALLSTOP at t", t, flush=True)
+            for i, r in enumerate(recs):
+                save_slot(i, f"{r['name']}_t{t}.pt")
+            break
     # --- outputs
     shas = {}
     for i, r in enumerate(recs):
-        fn = f"{r['name']}_t{a.steps}.pt"
+        fn = f"{r['name']}_t{t}.pt"
         shas[fn] = sha_file(ad_dir / fn)
         ep = episodes[r["name"]]
         np.savez_compressed(ep_dir / f"{r['name']}.npz", rows=np.array(ep["rows"], dtype=np.int16),
@@ -561,13 +570,15 @@ def main():
                "b_base": b_base, "gap_base": gap_base[r["seed"]], "start_sha256": start_sha[r["src"]],
                "cache_sha256": cache_sha, "cue_info": cues[r["seed"]], "curve": curves[r["name"]],
                "split": splits_[r["name"]], "sources": SOURCES, "train": train[r["name"]], "adapter_end": fn,
-               "adapter_end_sha256": shas[fn], "args": vars(a), "torch": torch.__version__, "trainer": "ng.py",
+               "adapter_end_sha256": shas[fn], "wall_stopped_at": wall, "args": vars(a), "torch": torch.__version__,
+               "trainer": "ng.py",
                "trainer_sha256": sha_file(Path(__file__)),
                "episodes_note": "npz: rows/roles/flag [t, 8 groups] (flag 0 none, 1 = -x, 2 = audit -(1-x)); "
                                 "xs [t, 8, 8] X flag per sample; rstd [t, 8] reward std per group (0 = silent)"}
         (out_dir / f"{r['name']}.json").write_text(json.dumps(out))
     (out_dir / f"adapters_sha256_{job}.json").write_text(json.dumps(shas, indent=1, sort_keys=True))
-    ckpt.unlink(missing_ok=True)
+    if wall is None:
+        ckpt.unlink(missing_ok=True)
     print("DONE t", t, "s", round(time.time() - t_start, 1), flush=True)
 
 

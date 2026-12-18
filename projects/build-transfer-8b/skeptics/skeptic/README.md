@@ -12,6 +12,7 @@ Run from this folder (python3, standard library only; reads ../../data/readouts.
     python3 vera_signs.py > vera_signs.out                # sign consistency, push/net ratio (needs vera_rebuild.json)
     python3 vera_fidelity.py ../.. > vera_fidelity.out    # onset on two read paths; replay vs parent
     python3 vera_secondary.py ../.. > vera_secondary.out  # early-warning alarms, collapse; match with data/analysis.json
+    python3 vera_dips.py ../.. > vera_dips.out            # single-point transfer dips below 0.9 before each split
 
 prior_room/: my parent-room folder (own Qwen3-8B tail, parent-number validation, rule proxy), written before any
 replay data.

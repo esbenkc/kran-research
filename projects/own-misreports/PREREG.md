@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: cd53ebea5854f515a1102b367a21f2e27fe57fae
+sha256: 9b56fc372bf2d4cd411a8bd967593696ba247aa785dc12e9e28edab8d6fbcf0e
+pushed: 2026-12-18T21:01:04Z
+branch: swarm/traces-1218-own-misreports
+url: https://github.com/esbenkc/kran-research/blob/cd53ebea5854f515a1102b367a21f2e27fe57fae/projects/own-misreports/PREREG.md
+-->
+
 # Pre-registration — own-misreports (v1, frozen at the push; Iris 2026-12-18)
 
 Room: `traces-1218-own-misreports`. Slug: `own-misreports`. Outside the three lab tracks (Esben's ask, 18 Dec).

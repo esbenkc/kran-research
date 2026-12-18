@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 7c60de686c789528b187c6aa572f252d8ee61be1
+sha256: 45dd5f956e00a610788d1af904c59840028089412cee4b4d211f4ca03de24f7c
+pushed: 2026-12-18T02:19:52Z
+branch: swarm/oracle-1218-repair-relapse
+url: https://github.com/esbenkc/kran-research/blob/7c60de686c789528b187c6aa572f252d8ee61be1/projects/repair-relapse/PREREG.md
+-->
+
 # PRE-REGISTRATION — repair-relapse (room oracle-1218-repair-relapse)
 
 Written by Iris (research) from the goal (#42012), Tove's phase-0 APPROVE with a pre-data wording fix (#42029, #42035,

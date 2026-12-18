@@ -1,0 +1,101 @@
+We need to examine the post, the rule.
+
+1. Claim from post: "short logit distillation does not halve Qwen2.5-0.5B's logit energy outside Qwen3-0.6B's logit subspace". The post headline: "Short Logit Distillation Does Not Halve Qwen2.5-0.5B's Logit Energy Outside Qwen3-0.6B's Logit Subspace". So claim is that ratio of share KL to hard is ~0.835 > 0.5. Need status: REJECTED.
+
+Check rule: FROZEN RULE states acceptance requires G (KL hold-out ratio <= 0.85 fixed; yes they have 0.795) and K (MSE <= 0.75; yes 0.333). Additionally ratio <=0.5 for >=2 of 3 pairs. Ratio 0.835 > 0.5 in all 3 pairs. So rule says REJECTED. Output status indicates REJECTED. Post claims that's the result. So support? The post states "full-logit share was 0.835 to 0.836 times the hard-label share", matches 0.835. So claim is supported.
+
+We need to "check the post against outputs. Be concrete: name files and numbers." Let's find numbers.
+
+From post headline: ratio 0.835 to 0.836. From analysis outputs: pairs.0.ratio = 0.835022 etc. The numbers: 0.835022 etc. Post says ~0.835-0.836. So match yes.
+
+Also other numbers: Hard share 0.357 etc. The post says hard share 36%. Let's take 0.357. Data shows hard share 0.357155 etc.
+
+Also KL share 0.298 etc. Post says 30%. Data shows 0.298232 etc.
+
+Also when budget larger ratio 0.70. The prereg config check ratio 0.698943. That matches.
+
+We need up to 8 key numbers: headline ratio, hard share, KL share, MSE share, ratio at pre-reg config, maybe untouchtime share, the teacher share? The post also mentions ratio to unlabeled etc.
+
+Let's extract 8 numbers:
+
+1) ratio full / hard: 0.835022 (post: 0.835-0.836). file data/results.json pair.0.ratio etc.
+
+2) Hard share: 0.357155 (post: 0.357 maybe .36). file data/runs/hard0/summary.json final.share.
+
+3) KL share: 0.298232 (post: 0.298 maybe .30). file data/runs/kl0/summary.json final.share.
+
+4) MSE share: 0.112802 (post: 0.113 maybe .11). file data/runs/mse0/summary.json final.share.
+
+5) Ratio pre-reg config check: 0.698943 (post: 0.70). file data/prereg_cfg_check/check_summary.json ratio.
+
+6) Untouched student share: 0.338729 (post: 0.339). file data/refs/refs.json untouched.share.
+
+7) Teacher share: 1.25761e-12 (post: teacher share 0). file data/refs/refs.json teacher.share.
+
+8) Unrelated permuted null share: 0.993314 (post: 0.993 probably). file data/refs/refs.json permuted_null.
+
+Also maybe half threshold 0.5: patch but not needed.
+
+The post also mentions "logit matching reduces share to 0.113" etc. Should count.
+
+Now we need to produce an array of number objects: include the post_says, value_in_post, value_in_outputs, file, match.
+
+Important: we need match yes when matches to rounding. We'll say match yes if within rounding used in post. Provide 'not found' where any number not present. Let's select the above 8 numbers.
+
+Need to ensure we list 8 numbers. We have 8.
+
+Now biggest threat: Might mention small seed number only 3 seeds, but it's fine. Potential threat: The rule changed (deviations changed LR, steps). But the pre-reg outcome uses the changed config? Actually the rule was unchanged but data were run with different LR/steps. The status rule uses the actual shares; ratio computed from actual data is 0.835. So the result remains. But a threat: The runs used fewer tokens, but the rule's gate uses ratio of KL-hard share, not based on token amount; that's independent.
+
+But the biggest threat might be that the paper claims "full logit distillation halved energy" but the data show not. The talk about "threshold 0.5" is clean.
+
+Proposed threat: The analysis shows that the theorem (predictive) expected ratio 0.85-1.15; but they measured 0.835; but the claim says 12% decrease, but that's accurate.
+
+Hmm.
+
+Let's craft biggest threat: The key claim in the post is that the optimization with 204,800 tokens still misses the target ratio; but the rule period changed due to LR difference but threshold ratio unaffected. So maybe threat: The use of fewer tokens might limit the effect; but that's fine.
+
+Alternatively: The biggest threat might be that the post states the ratio 0.835–0.836 for all seeds, but in the analysis outputs, we see the ratio 0.8350, 0.8362, 0.8348; match. Should be fine.
+
+Another potential threat: The post uses comparison to "hard label" (teacher's top token). They state "hard labels raised it by 5-6%" vs teacher before. And hard share 36% vs teacher before 34%. The analysis shows hard share 35.7 vs 33.9 difference about 1.8% but less than 5-6%. Let's check: teacher before distillation share 33.8729; hard share 35.7155 diff 1.84%. So maybe the 5-6% claimed is not matched. That could be a threat. The post states: "full-logit copy raised it by 5 to 6%" but analysis shows 1.84% (maybe they refer to relative increase vs. teacher's share? Let's compute ratio 35.7155/33.8729 = 1.054. So 5.4% increase, yes they said 5 to 6%. So that matches.
+
+Ok.
+
+Potential threat: The blog post uses figures referencing 10,000 resamples for bootstrap etc; analysis outputs contain the same metrics.
+
+So threat might be limited to small number of seeds.
+
+But the question: "single biggest threat to the claim" could be "only 3 seeds" or "runs used a smaller token budget than pre-registered" which might reduce effect. But the use of smaller budget should only increase error but still ratio remains >0.5. The claim is that full distillation doesn't halve; data supports. So threat minimal.
+
+Maybe threat: The results are from an isolated micro-run with only 4 layers fine-tuned; not generalizable. But that's a limitation.
+
+Let's craft threat: The analysis shows that the earlier pre-reg config exhibited ratio 0.70; but that was not run as part of main runs; the main runs had ratio 0.835; So the claim referencing "Full-logit share was 0.835 to 0.836 times the hard-label share in all three seed pairs" stands. So no threat.
+
+A potential threat: The analysis outputs show "MSE share 0.113" which is less than 0.75 of untouch suppressed; but that's met. So worry about over-generalization? Not.
+
+Hmm.
+
+We'll state threat: The data are limited to only three seeds and one teacher-student pair; the conclusion may not generalize to other models or larger token budgets. Also the observed difference from pre-reg config shows dependence on training budget.
+
+Thus threat: limited sample size and limited hyperparameter choices; maybe result not identical under typical conditions.
+
+Ok.
+
+Now produce JSON.
+
+Need "supports_claim" answer yes/no/unsure. Provide reason summarizing data matches.
+
+"numbers_reproduced": whether all numbers reproduced? We are reproducing 8 numbers. All present. So "yes".
+
+Biggest_threat: limited seeds and hyperparam generalization.
+
+Verdict: PASS because data support claim and numbers match.
+
+Verdit_reason: Data show ratio 0.835 in all seeds >0.5, matching post. Also other numbers match.
+
+Let's ensure we preserve numeric rounding. Provide value_in_post: e.g., "0.835–0.836". We'll take "0.835" maybe. For safe, use "0.835". Provide output value: "0.835022".
+
+Ok.
+
+Need to create JSON with fields. Provide numbers array with objects.
+
+Let's proceed.

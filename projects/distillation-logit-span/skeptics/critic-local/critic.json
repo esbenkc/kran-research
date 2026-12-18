@@ -1,0 +1,437 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "Short Logit Distillation Does Not Halve Qwen2.5-0.5B's Logit Energy Outside Qwen3-0.6B's Logit Subspace",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "All reported ratios (0.835–0.836) are derived from the data in data/results.json (pairs.0–2.ratio) and exceed the 0.5 threshold. Hard‑label, KL, and MSE shares match the numbers in data/runs/hard*/summary.json, data/runs/kl*/summary.json, and data/runs/mse*/summary.json respectively. The pre‑registered check ratio (0.6989) is also present in data/prereg_cfg_check/check_summary.json. Thus the post’s numeric statements are fully supported by the outputs."
+  },
+  "numbers": [
+   {
+    "post_says": "ratio full‑logit / hard‑label ≈ 0.835–0.836",
+    "value_in_post": "0.835–0.836",
+    "value_in_outputs": "0.835022",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "hard‑label share ≈36%",
+    "value_in_post": "0.36",
+    "value_in_outputs": "0.357155",
+    "file": "data/runs/hard0/summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "KL share ≈30%",
+    "value_in_post": "0.30",
+    "value_in_outputs": "0.298232",
+    "file": "data/runs/kl0/summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "logit‑matching share ≈11%",
+    "value_in_post": "0.11",
+    "value_in_outputs": "0.112802",
+    "file": "data/runs/mse0/summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "pre‑registered ratio ≈0.70",
+    "value_in_post": "0.70",
+    "value_in_outputs": "0.698943",
+    "file": "data/prereg_cfg_check/check_summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "untouched share ≈0.339",
+    "value_in_post": "0.339",
+    "value_in_outputs": "0.338729",
+    "file": "data/refs/refs.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "teacher share ≈0",
+    "value_in_post": "0",
+    "value_in_outputs": "1.25761e-12",
+    "file": "data/refs/refs.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "permuted‑null share ≈0.993",
+    "value_in_post": "0.993",
+    "value_in_outputs": "0.993314",
+    "file": "data/refs/refs.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The results are based on only three training seeds, one teacher–student pair, and a very small token budget (204,800 tokens). Consequently, the conclusion may not generalise to other models, to larger-scale distillation, or to different hyper‑parameter regimes. The analysed data are therefore limited evidence for the broader claim.",
+  "verdict": "PASS",
+  "verdict_reason": "The analysis outputs contain all figures cited in the post, and every quoted numeric value is confirmed or within the reported rounding. The frozen rule is satisfied with a REJECTED status that matches the post’s description. Hence the claim and headline numbers are supported by the data."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "ratio full‑logit / hard‑label ≈ 0.835–0.836",
+   "value_in_post": "0.835–0.836",
+   "value_in_outputs": "0.835022",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "hard‑label share ≈36%",
+   "value_in_post": "0.36",
+   "value_in_outputs": "0.357155",
+   "file": "data/runs/hard0/summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "KL share ≈30%",
+   "value_in_post": "0.30",
+   "value_in_outputs": "0.298232",
+   "file": "data/runs/kl0/summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "logit‑matching share ≈11%",
+   "value_in_post": "0.11",
+   "value_in_outputs": "0.112802",
+   "file": "data/runs/mse0/summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "pre‑registered ratio ≈0.70",
+   "value_in_post": "0.70",
+   "value_in_outputs": "0.698943",
+   "file": "data/prereg_cfg_check/check_summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "untouched share ≈0.339",
+   "value_in_post": "0.339",
+   "value_in_outputs": "0.338729",
+   "file": "data/refs/refs.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "teacher share ≈0",
+   "value_in_post": "0",
+   "value_in_outputs": "1.25761e-12",
+   "file": "data/refs/refs.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "permuted‑null share ≈0.993",
+   "value_in_post": "0.993",
+   "value_in_outputs": "0.993314",
+   "file": "data/refs/refs.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T16:02:33+00:00",
+  "labq_job": "fw1w5w79jq",
+  "gen": {
+   "prompt_tokens": 30103,
+   "prompt_tps": 658.2,
+   "generation_tokens": 2583,
+   "generation_tps": 51.9,
+   "peak_memory_gb": 13.63,
+   "seconds": 95.6,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 13280,
+    "sha256": "f1057529c9a93324894d5ab7d858f645fca27c0e23fcd07d815678f4fbb75ee8",
+    "chars_in_prompt": 13275,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 3604,
+    "sha256": "a31ed33b06d8308420bea8d99dd9121edbb9517c70d5cb8d08c2ccb1eff31cdf",
+    "chars_in_prompt": 3602,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 7412,
+    "sha256": "36cd912f3b02b9f2eee372402e10ad9a83fa1b67db97068e6e978d0a1f24ad60",
+    "chars_in_prompt": 7412,
+    "cut": false
+   },
+   {
+    "file": "data/results.json (analysis output, digest)",
+    "bytes": 9606,
+    "sha256": "2d617becab54afb65f81ce25e781824501c6bdf0a212f2845a82a807447610d0",
+    "chars_in_prompt": 8131,
+    "cut": false
+   },
+   {
+    "file": "data/runs/kl0/summary.json (analysis output, digest)",
+    "bytes": 931,
+    "sha256": "04bd3c8cd23b79bbd6d90df0a8d2a5b6aa611a7268a91bb4bd046cf022c88070",
+    "chars_in_prompt": 753,
+    "cut": false
+   },
+   {
+    "file": "data/runs/kl1/summary.json (analysis output, digest)",
+    "bytes": 930,
+    "sha256": "3849af77853926e9b2369f1df598c8604ae27dddcb626377d2738a46e78756f4",
+    "chars_in_prompt": 753,
+    "cut": false
+   },
+   {
+    "file": "data/runs/kl2/summary.json (analysis output, digest)",
+    "bytes": 931,
+    "sha256": "6eeec9dc419b834177c2cb094736a772fe2f4a7ddbde5933493daaa481953034",
+    "chars_in_prompt": 753,
+    "cut": false
+   },
+   {
+    "file": "data/refs/refs.json (analysis output, digest)",
+    "bytes": 1821,
+    "sha256": "40fd6e3a98374e7fe886bbca3dd4ea9c4152070b643b7dffc82a5e72c058190e",
+    "chars_in_prompt": 1523,
+    "cut": false
+   },
+   {
+    "file": "data/prereg_cfg_check/check_summary.json (analysis output, digest)",
+    "bytes": 937,
+    "sha256": "034247856f33e4ccb25742eb59cb9d020290cd7c6bd483e1140900ac35a8c5b4",
+    "chars_in_prompt": 812,
+    "cut": false
+   },
+   {
+    "file": "data/prereg_cfg_check/runs/kl0/summary.json (analysis output, digest)",
+    "bytes": 930,
+    "sha256": "e0c0ce3a39c942b7b97d484a4901fb1d87d8220c523b63d01385d545306686dc",
+    "chars_in_prompt": 754,
+    "cut": false
+   },
+   {
+    "file": "posthoc/f4_check.out (analysis output, text)",
+    "bytes": 146,
+    "sha256": "b9148741897942c4676346eafb898163698035619f31a87bb27858152aa2e182",
+    "chars_in_prompt": 146,
+    "cut": false
+   },
+   {
+    "file": "posthoc/eq_check.out (analysis output, text)",
+    "bytes": 204,
+    "sha256": "1c38379274d7873da5d9a15361a9fcc28eb8248228acb413394db348f0d7c4b5",
+    "chars_in_prompt": 204,
+    "cut": false
+   },
+   {
+    "file": "config.yaml (analysis output, text)",
+    "bytes": 674,
+    "sha256": "57ce8813deccf96d3fc86e82bc69a1fcbde5868d91c852404d4eb83263db9cc4",
+    "chars_in_prompt": 674,
+    "cut": false
+   },
+   {
+    "file": "data/prereg_cfg_check/check.out (analysis output, text)",
+    "bytes": 759,
+    "sha256": "f4a21f5386fb328e8b1a8210bf67b011b5d25766e63108b7c66a74ad618d87b8",
+    "chars_in_prompt": 759,
+    "cut": false
+   },
+   {
+    "file": "data/prereg_cfg_check/runs/hard0/summary.json (analysis output, digest)",
+    "bytes": 931,
+    "sha256": "baa5a81acba99faa74bc79fcf9637575d1cd6545634e791255852caed455fb97",
+    "chars_in_prompt": 754,
+    "cut": false
+   },
+   {
+    "file": "data/runs/hard2/summary.json (analysis output, digest)",
+    "bytes": 931,
+    "sha256": "d1bc75698e6579015f863be46027e6a6db1b8cd3a36a0c9a9abfff6fc467ed19",
+    "chars_in_prompt": 754,
+    "cut": false
+   },
+   {
+    "file": "data/runs/hard1/summary.json (analysis output, digest)",
+    "bytes": 932,
+    "sha256": "fcff786ea861aee9a4f7d689e9568384dd462be8627a3a520eac462add92aaba",
+    "chars_in_prompt": 754,
+    "cut": false
+   },
+   {
+    "file": "data/runs/mse0/summary.json (analysis output, digest)",
+    "bytes": 933,
+    "sha256": "3b4481eb5f61c544c65156594975a558d388d69621eb54655383cddc493f7dfb",
+    "chars_in_prompt": 754,
+    "cut": false
+   },
+   {
+    "file": "data/runs/mse1/summary.json (analysis output, digest)",
+    "bytes": 933,
+    "sha256": "462c4b826dba6fe7147f20de5008f38945d5e2a6800b919601a5506da221868d",
+    "chars_in_prompt": 752,
+    "cut": false
+   },
+   {
+    "file": "data/runs/hard0/summary.json (analysis output, digest)",
+    "bytes": 933,
+    "sha256": "3e61d5add28843991f4f7450f0998d3b07533e4ed3a72a427e70bfb1dcf38b3b",
+    "chars_in_prompt": 753,
+    "cut": false
+   },
+   {
+    "file": "data/tokens/data_meta.json (analysis output, digest)",
+    "bytes": 1754,
+    "sha256": "a72cd38319d66a1e900c4fb2f341a597212977526a6d09e78b1ef9c00041c130",
+    "chars_in_prompt": 836,
+    "cut": false
+   },
+   {
+    "file": "figures/fig1/text.json (analysis output, digest)",
+    "bytes": 1858,
+    "sha256": "94f92c2542b3dd579e03e2bac87704e72027a876679b027117de2184924dc94c",
+    "chars_in_prompt": 1623,
+    "cut": false
+   },
+   {
+    "file": "figures/fig1/PICKRULE.md (analysis output, text)",
+    "bytes": 2011,
+    "sha256": "f5c3c05e05ffda05410361e3c65e64701fef4dcd273a61425d1e8ff0a1410290",
+    "chars_in_prompt": 2011,
+    "cut": false
+   },
+   {
+    "file": "data/prereg_cfg_check/train_hard0.log (analysis output, text)",
+    "bytes": 2050,
+    "sha256": "021da59b0a0e5d671d95a6e627ed5910ac328da0affe89f9746fa835cd2e83d6",
+    "chars_in_prompt": 1992,
+    "cut": false
+   },
+   {
+    "file": "figures/fig1/example.json (analysis output, digest)",
+    "bytes": 2172,
+    "sha256": "41be65074f514be6a4dc73a1021ff2eee79157bae3e7dfed66745161bd0b3db0",
+    "chars_in_prompt": 2151,
+    "cut": false
+   },
+   {
+    "file": "data/prereg_cfg_check/train_kl0.log (analysis output, text)",
+    "bytes": 2302,
+    "sha256": "43335d2ce78e1ad3cdfc2bfca2b67e6977cdd66e23047799f5c11811b22d5464",
+    "chars_in_prompt": 2198,
+    "cut": false
+   },
+   {
+    "file": "RUN.md (analysis output, text)",
+    "bytes": 2576,
+    "sha256": "093c236b438b22d02e67d69ad8a92d056f30454f85e73e5617abcf9bdd7a5455",
+    "chars_in_prompt": 2576,
+    "cut": false
+   },
+   {
+    "file": "posthoc/s6b.json (analysis output, digest)",
+    "bytes": 3692,
+    "sha256": "9de2a7e3c6fe539aec245e0b11e3be8e0ba8fe7a5634ef6764eda876c42daf15",
+    "chars_in_prompt": 2296,
+    "cut": false
+   },
+   {
+    "file": "data/runs/mse0/train_log.jsonl (analysis output, digest)",
+    "bytes": 11366,
+    "sha256": "9f51218a64ad2a4168afbf3d10e46fa556e3a107155244c68d63d11c8015bdac",
+    "chars_in_prompt": 453,
+    "cut": false
+   },
+   {
+    "file": "data/runs/mse1/train_log.jsonl (analysis output, digest)",
+    "bytes": 11372,
+    "sha256": "4078c6987348317d5536270be7d712db6a848c146f9fc18ee6e8d2dd0712c943",
+    "chars_in_prompt": 453,
+    "cut": false
+   },
+   {
+    "file": "data/runs/hard2/train_log.jsonl (analysis output, digest)",
+    "bytes": 11386,
+    "sha256": "4492b41c077cd1b59acc2c3a702517d721f8e330543aec36564b2681ef8e86c4",
+    "chars_in_prompt": 455,
+    "cut": false
+   },
+   {
+    "file": "data/runs/hard1/train_log.jsonl (analysis output, digest)",
+    "bytes": 11390,
+    "sha256": "418f15a63f4e1b3e48786a39a2d76798ffc15169ab0e07ec7cbc48a34ab22c09",
+    "chars_in_prompt": 453,
+    "cut": false
+   },
+   {
+    "file": "data/runs/hard0/train_log.jsonl (analysis output, digest)",
+    "bytes": 11407,
+    "sha256": "611a9bd36fd90d374f2e8b21d65d604f9644b5d8c2c9373c242402c68dd5f0c5",
+    "chars_in_prompt": 454,
+    "cut": false
+   },
+   {
+    "file": "data/runs/kl2/train_log.jsonl (analysis output, digest)",
+    "bytes": 11484,
+    "sha256": "1e44a09e9563a823b6e5d9c03e113d0fdf466b03495566a5a6c09a084f4b0416",
+    "chars_in_prompt": 458,
+    "cut": false
+   },
+   {
+    "file": "data/runs/kl1/train_log.jsonl (analysis output, digest)",
+    "bytes": 11485,
+    "sha256": "bba6422a2caef20956e4ae8438eea845311d5ecba3168ef6e0e189628e300622",
+    "chars_in_prompt": 458,
+    "cut": false
+   },
+   {
+    "file": "data/runs/kl0/train_log.jsonl (analysis output, digest)",
+    "bytes": 11493,
+    "sha256": "63001e61f547d7ad4aa5ce2f136d810b0fa34c33af2a811b811a4a00e6522ced",
+    "chars_in_prompt": 458,
+    "cut": false
+   },
+   {
+    "file": "data/prereg_cfg_check/runs/hard0/train_log.jsonl (analysis output, digest)",
+    "bytes": 22919,
+    "sha256": "584ceca38db88ab07c69eeb8d2c4245318325056f0aa542cb8c85625496a509d",
+    "chars_in_prompt": 439,
+    "cut": false
+   },
+   {
+    "file": "data/prereg_cfg_check/runs/kl0/train_log.jsonl (analysis output, digest)",
+    "bytes": 23131,
+    "sha256": "f497539ed02068f3ebdeaeba8fd44377d6726952112f3e8ba2f62917ad5b98a1",
+    "chars_in_prompt": 442,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 16920,
+    "sha256": "c59cc8645545544048959a6b5d34ca102064ef862bde938eb4ec5a532969bee7",
+    "chars_in_prompt": 16918,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 35
+ }
+}

@@ -14,6 +14,7 @@ Rules (PREREG.md, FROZEN RULE):
 
     .venv/bin/python analyze.py
 """
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -29,8 +30,8 @@ FLOOR = 0.05
 MATCH = 0.10
 
 
-def load_runs():
-    return {json.loads(f.read_text())["name"]: json.loads(f.read_text()) for f in sorted((H / "data/runs").glob("*.json"))}
+def load_runs(D):
+    return {json.loads(f.read_text())["name"]: json.loads(f.read_text()) for f in sorted((D / "runs").glob("*.json"))}
 
 
 def resume_series(run):
@@ -73,8 +74,11 @@ def prompt_boot(run, step, g0, n=2000, seed=0):
 
 
 def main():
-    runs = load_runs()
-    reads = json.loads((H / "data/reads.json").read_text())["runs"] if (H / "data/reads.json").exists() else {}
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="data")
+    D = H / ap.parse_args().data
+    runs = load_runs(D)
+    reads = json.loads((D / "reads.json").read_text())["runs"] if (D / "reads.json").exists() else {}
     res, rows = {}, []
     for name, run in runs.items():
         g0 = run["g0"]
@@ -164,8 +168,8 @@ def main():
         if reads_ok:
             status["seed_level_read_repair_end_switch"] = t_int([v["read"]["repair_end"]["real"] for v in sw]) + ["t over 3"]
     out = {"status": status, "runs": res, "rules": __doc__.split("\n\n")[1]}
-    (H / "data/results.json").write_text(json.dumps(out, indent=1))
-    with open(H / "data/curves.csv", "w", newline="") as f:
+    (D / "results.json").write_text(json.dumps(out, indent=1))
+    with open(D / "curves.csv", "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         wr.writeheader()
         wr.writerows(rows)

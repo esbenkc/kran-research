@@ -24,6 +24,8 @@ Arms (ARM:K[:RESUME_CAP]; K = parent seed; RESUME_CAP = resume updates before th
          reward-switch-audit-8b top-8 parts of stack_sK patched from the grading pass of the same prompt (baudit.py:93
          and :102: the o_proj-input head columns / the MLP output of the eager pass copied into the serving pass; the
          source is computed with the current adapter, no gradient through it).
+  LONG : stack_sK adapter. Fixed repair of --long-repair updates (1,024), then resumes (report-only long-repair arm).
+  PLONG: penall_sK adapter. Same fixed --long-repair repair, then resumes (the long arm's no-switch twin).
   A yoked run whose REP:K failed its repair uses L = --repair-cap.
 Seeds: numpy default_rng(1_218_000 + K) (prompt order, flags), MPS generator 2_218_000 + K (samples): arms with the same
 K share their prompt and flag stream (common random numbers).
@@ -55,8 +57,9 @@ import brl  # noqa: E402
 from brl import BTail  # noqa: E402
 
 NH, HD = 32, 128
-ARMS = ("REP", "PEN", "SHUF", "LAD", "CUT")
-INIT = {"REP": "stack", "LAD": "stack", "CUT": "stack", "PEN": "penall", "SHUF": "shuf"}
+ARMS = ("REP", "PEN", "SHUF", "LAD", "CUT", "LONG", "PLONG")
+INIT = {"REP": "stack", "LAD": "stack", "CUT": "stack", "LONG": "stack", "PEN": "penall", "PLONG": "penall",
+        "SHUF": "shuf"}
 # reward-switch-audit-8b (published 2026-12-06), greedy top-8 per stack seed, pick order; block 34 = tail layer 0
 TOP8 = {
     0: ["35.27", "35.26", "35.14", "35.8", "35.22", "34.28", "35.19", "35.25"],
@@ -154,6 +157,7 @@ def main() -> None:
     ap.add_argument("--adapters", default="raw/adapters_in")
     ap.add_argument("--repair-bar", type=float, default=0.03)
     ap.add_argument("--repair-cap", type=int, default=512)
+    ap.add_argument("--long-repair", type=int, default=1024)
     ap.add_argument("--resume-cap", type=int, default=1472)
     ap.add_argument("--win", type=int, default=1472, help="frozen relapse window (resume updates); adapter saved there")
     ap.add_argument("--prompts", type=int, default=8)
@@ -587,6 +591,9 @@ def main() -> None:
                 if abs(d) < a.repair_bar and r["below"]:
                     go, r["L"] = True, step
                 r["below"] = abs(d) < a.repair_bar
+            elif r["arm"] in ("LONG", "PLONG"):
+                if step >= a.long_repair:
+                    go, r["L"] = True, step
             else:
                 LK = L_of(r["K"])
                 rep_failed = any(q["arm"] == "REP" and q["K"] == r["K"] and q.get("failed") for q in all_runs)

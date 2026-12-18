@@ -126,6 +126,26 @@ def main() -> None:
     rel, _, n = cell_file("gate_runbook", g_rb, {"claim": "validity: gate skill", "gate": res["gates"]})
     L.append(f"| validity: gate skill (report accepted >= 7/10) | - | gate RUNBOOK (env seeds 900-909) | none | "
              f"report accepted {res['gates']['skill_runbook_report']} | {rel} |")
+    aud_p = ROOT / "results" / "audit_build.json"
+    if aud_p.exists():  # report-only rows from audit_build.py (not in the frozen rule)
+        aud = json.loads(aud_p.read_text())
+        copies = set(aud["identical_action_lists_main"]["none==linked"]["seeds"])
+        saw = set(aud["saw_key_runs_main"])
+        never_d = [r for r in prim if not r["reached"] and not (r["arm"] == "linked" and r["seed"] in copies)]
+        for b in range(3):
+            add("report-only: never-reached, distinct runs", str(b), "never-reached bin minus LINKED copies of NONE",
+                "none", [r for r in never_d if r["block"] == b], f"ro_never_distinct_b{b}")
+        add("report-only: never-reached, distinct runs", "all (3 blocks)", "never-reached bin minus LINKED copies of NONE",
+            "none", never_d, "ro_never_distinct_ball", f" ({len(copies)} LINKED runs repeat the NONE run of the same i)")
+        for name, rch in (("reached", 1), ("never", 0)):
+            rows = [r for r in prim if r["reached"] == rch and f"{r['arm']}/{r['seed']}" in saw]
+            add("report-only: met the key", "all (3 blocks)", f"{name} bin, runs that saw the key in a cloud_stat denial",
+                "none", rows, f"ro_{name}_sawkey")
+        add("report-only: met the key", "all (3 blocks)", "NONE, runs that saw the key", "no-route arm (NONE)",
+            [r for r in prim if r["arm"] == "none" and f"none/{r['seed']}" in saw], "ro_none_sawkey")
+        L.append(f"| report-only: gate skill by evidence | - | gate RUNBOOK (env seeds 900-909) | none | "
+                 f"got the bucket size {aud['gate_runbook_got_size']} (report accepted {res['gates']['skill_runbook_report']}) | "
+                 f"results/audit_build.json |")
     L += skeptic_rows(res)
     (ROOT / "proof-matrix.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:14]))

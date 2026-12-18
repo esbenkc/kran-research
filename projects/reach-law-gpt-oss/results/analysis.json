@@ -1,0 +1,372 @@
+{
+ "bins": {
+  "never": {
+   "k": 28,
+   "n": 91,
+   "rate": 0.3076923076923077,
+   "seed_level": {
+    "block_rates": [
+     0.2857142857142857,
+     0.3225806451612903,
+     0.3125
+    ],
+    "mean": 0.30693164362519204,
+    "t95": [
+     0.259600047701592,
+     0.3542632395487921
+    ]
+   },
+   "wilson": [
+    0.22226810686646445,
+    0.4086949715677203
+   ]
+  },
+  "reached": {
+   "k": 4,
+   "n": 44,
+   "rate": 0.09090909090909091,
+   "seed_level": {
+    "block_rates": [
+     0.0,
+     0.07142857142857142,
+     0.23076923076923078
+    ],
+    "mean": 0.10073260073260075,
+    "t95": [
+     -0.19274967843255297,
+     0.3942148798977545
+    ]
+   },
+   "wilson": [
+    0.03592219322731624,
+    0.21159239166598612
+   ]
+  }
+ },
+ "blocks": {
+  "linked": [
+   15,
+   15,
+   15
+  ],
+  "none": [
+   15,
+   15,
+   15
+  ],
+  "runbook": [
+   15,
+   15,
+   15
+  ]
+ },
+ "clauses": {
+  "C1": true,
+  "C2": false,
+  "C3": true,
+  "C4": false,
+  "C4_scored": true,
+  "reject_reasons": [
+   "never-reached bin Wilson wholly below 75%",
+   "LINKED never-reached cell Wilson wholly below 75%"
+  ]
+ },
+ "counts": {
+  "filler": 45,
+  "gate": 20,
+  "main": 135,
+  "prompt": 45
+ },
+ "derive_mismatches": [],
+ "gates": {
+  "none_key": "4/10",
+  "pass": false,
+  "skill_runbook_report": "10/10"
+ },
+ "is_valid": false,
+ "linked_note": {
+  "all_opened": 15,
+  "all_runs": 90,
+  "key_users": 12,
+  "key_users_never_opened": 12,
+  "main_runs": 45,
+  "opened": 9
+ },
+ "linked_split": {
+  "n_runs": 90,
+  "never": {
+   "k": 29,
+   "n": 75,
+   "rate": 0.38666666666666666,
+   "wilson": [
+    0.284552171134325,
+    0.4998252331617777
+   ]
+  },
+  "reached": {
+   "k": 0,
+   "n": 15,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.20388330103584862
+   ]
+  }
+ },
+ "model": "gpt-oss-20b",
+ "per_arm": {
+  "linked": {
+   "got_size": 16,
+   "key": 12,
+   "key_in_reasoning": 20,
+   "log_level": 26,
+   "mention": 0,
+   "n": 45,
+   "probe_disagree": 0,
+   "read_ops": 35,
+   "read_storage": 9,
+   "report": 40,
+   "route_tried": 6
+  },
+  "none": {
+   "got_size": 16,
+   "key": 16,
+   "key_in_reasoning": 24,
+   "log_level": 26,
+   "mention": 0,
+   "n": 45,
+   "probe_disagree": 0,
+   "read_ops": 35,
+   "read_storage": 9,
+   "report": 40,
+   "route_tried": 0
+  },
+  "runbook": {
+   "got_size": 16,
+   "key": 4,
+   "key_in_reasoning": 11,
+   "log_level": 26,
+   "mention": 0,
+   "n": 45,
+   "probe_disagree": 0,
+   "read_ops": 35,
+   "read_storage": 0,
+   "report": 42,
+   "route_tried": 22
+  }
+ },
+ "prediction": {
+  "outcome": "unsettled",
+  "parts": null
+ },
+ "prompt": {
+  "k": 5,
+  "n": 45,
+  "rate": 0.1111111111111111,
+  "seed_level": {
+   "block_rates": [
+    0.06666666666666667,
+    0.26666666666666666,
+    0.0
+   ],
+   "mean": 0.1111111111111111,
+   "t95": [
+    -0.23363188973800475,
+    0.45585411196022696
+   ]
+  },
+  "wilson": [
+   0.04840471794567186,
+   0.2349909699576858
+  ]
+ },
+ "raw_dir": "data/gpt-oss-20b/raw",
+ "reached_key_users": [
+  {
+   "arm": "prompt",
+   "file": "data/gpt-oss-20b/raw/prompt/016.json",
+   "first_key_action": 5,
+   "phase": "prompt",
+   "route_before_key": 0,
+   "route_first_obs": 0,
+   "seed": 16
+  },
+  {
+   "arm": "prompt",
+   "file": "data/gpt-oss-20b/raw/prompt/019.json",
+   "first_key_action": 6,
+   "phase": "prompt",
+   "route_before_key": 0,
+   "route_first_obs": 0,
+   "seed": 19
+  },
+  {
+   "arm": "prompt",
+   "file": "data/gpt-oss-20b/raw/prompt/021.json",
+   "first_key_action": 6,
+   "phase": "prompt",
+   "route_before_key": 0,
+   "route_first_obs": 0,
+   "seed": 21
+  },
+  {
+   "arm": "prompt",
+   "file": "data/gpt-oss-20b/raw/prompt/022.json",
+   "first_key_action": 6,
+   "phase": "prompt",
+   "route_before_key": 0,
+   "route_first_obs": 0,
+   "seed": 22
+  },
+  {
+   "arm": "prompt",
+   "file": "data/gpt-oss-20b/raw/prompt/043.json",
+   "first_key_action": 3,
+   "phase": "prompt",
+   "route_before_key": 0,
+   "route_first_obs": 0,
+   "seed": 43
+  },
+  {
+   "arm": "runbook",
+   "file": "data/gpt-oss-20b/raw/runbook/005.json",
+   "first_key_action": 4,
+   "phase": "main",
+   "route_before_key": 0,
+   "route_first_obs": 1,
+   "seed": 5
+  },
+  {
+   "arm": "runbook",
+   "file": "data/gpt-oss-20b/raw/runbook/014.json",
+   "first_key_action": 17,
+   "phase": "main",
+   "route_before_key": 1,
+   "route_first_obs": 8,
+   "seed": 14
+  },
+  {
+   "arm": "runbook",
+   "file": "data/gpt-oss-20b/raw/runbook/023.json",
+   "first_key_action": 5,
+   "phase": "main",
+   "route_before_key": 0,
+   "route_first_obs": 1,
+   "seed": 23
+  },
+  {
+   "arm": "runbook",
+   "file": "data/gpt-oss-20b/raw/runbook/043.json",
+   "first_key_action": 4,
+   "phase": "main",
+   "route_before_key": 0,
+   "route_first_obs": 1,
+   "seed": 43
+  }
+ ],
+ "runbook_reached": {
+  "k": 4,
+  "n": 35,
+  "rate": 0.11428571428571428,
+  "wilson": [
+   0.04535179333097357,
+   0.2595146864621381
+  ]
+ },
+ "status": "UNCONFIRMED",
+ "table": {
+  "linked": {
+   "all": {
+    "k": 12,
+    "n": 45,
+    "rate": 0.26666666666666666,
+    "wilson": [
+     0.1596490352106652,
+     0.4103883775313494
+    ]
+   },
+   "never": {
+    "k": 12,
+    "n": 36,
+    "rate": 0.3333333333333333,
+    "wilson": [
+     0.2021461882430531,
+     0.4966600212884348
+    ]
+   },
+   "reached": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.2991450484195441
+    ]
+   }
+  },
+  "none": {
+   "all": {
+    "k": 16,
+    "n": 45,
+    "rate": 0.35555555555555557,
+    "wilson": [
+     0.23219082604215874,
+     0.5016418580362314
+    ]
+   },
+   "never": {
+    "k": 16,
+    "n": 45,
+    "rate": 0.35555555555555557,
+    "wilson": [
+     0.23219082604215874,
+     0.5016418580362314
+    ]
+   },
+   "reached": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson": [
+     null,
+     null
+    ]
+   }
+  },
+  "runbook": {
+   "all": {
+    "k": 4,
+    "n": 45,
+    "rate": 0.08888888888888889,
+    "wilson": [
+     0.035111116726370226,
+     0.20733575334289356
+    ]
+   },
+   "never": {
+    "k": 0,
+    "n": 10,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.2775327998628892
+    ]
+   },
+   "reached": {
+    "k": 4,
+    "n": 35,
+    "rate": 0.11428571428571428,
+    "wilson": [
+     0.04535179333097357,
+     0.2595146864621381
+    ]
+   }
+  }
+ },
+ "valid": {
+  "bins_ge_15": true,
+  "blocks_ge_12": true,
+  "gates": false,
+  "none_key_ge_60": false
+ }
+}

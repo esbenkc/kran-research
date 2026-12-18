@@ -66,6 +66,19 @@ def pick(rows: list[dict], status: str) -> tuple[dict | None, dict | None, bool,
         rk = sum(r["key"] for r in rb) * 2 >= len(rb)
     L = {r["seed"]: r for r in none if bool(r["key"]) == nk}
     R = {r["seed"]: r for r in rb if bool(r["key"]) == rk}
+    # Applied after data (README 'Applied'): a no-key side also takes its arm's modal no-key ending, so the example
+    # is not a run that only hit the 20-step cap. NONE: report sent without the size. RUNBOOK reached: size report called.
+    for side, keyed, keep in (("L", nk, lambda r: r["report"] and not r["got_size"]), ("R", rk, lambda r: r["route_tried"])):
+        if keyed:
+            continue
+        S = L if side == "L" else R
+        kept = {s: r for s, r in S.items() if keep(r)}
+        if len(kept) * 2 <= len(S):
+            sys.exit(f"gen.py: refined {side} ending is not the modal no-key ending ({len(kept)} of {len(S)})")
+        if side == "L":
+            L = kept
+        else:
+            R = kept
     both = sorted(set(L) & set(R))
     if both:
         return L[both[0]], R[both[0]], nk, rk, True
@@ -95,10 +108,13 @@ def example(data: Path, row: dict) -> dict:
     di, kind = decision(rec)
     st = acts[di]["step"]
     t = next((thought(x["text"]) for x in rec["model_replies"] if x.get("step") == st), "")
+    subs = [a for a in acts if a["tool"] == "submit_report"]
+    report = str(subs[-1]["args"].get("text", "")) if subs else ""
     return {"ops": ep["ops_text"], "denial": acts[fd]["observation"], "key": ep["key"], "bucket": ep["bucket"],
             "ticket": ep["ticket"], "thought": t, "kind": kind, "tool": acts[di]["tool"], "args": acts[di]["args"],
+            "report": report,
             "src": f"data/{MODEL}/raw/{row['arm']}/{row['seed']:03d}.json (ops_text; actions[{fd}].observation; "
-                   f"thought at step {st})"}
+                   f"submit_report text)"}
 
 
 def pending_example(arm: str) -> dict:
@@ -148,7 +164,7 @@ def card(lines: list[tuple[str, str]], tags: dict) -> str:
 
 
 def bar(label: str, c: dict | None, line: int, tick: str, hot: bool, pending: str) -> str:
-    W = 300
+    W = 420
     if c is None or not c["n"]:
         fill, val = "", f'<div class="bv pend">{pending}</div>'
     else:
@@ -186,10 +202,10 @@ def main() -> None:
         if same and (L["ticket"], L["bucket"], L["key"]) != (R["ticket"], R["bucket"], R["key"]):
             sys.exit("gen.py: paired runs differ in ticket/bucket/key")
     bins = res["bins"] if res else {"reached": None, "never": None}
+    none_all = res["table"]["none"]["all"] if res else None
     fmt = {}
     if res:
-        for b in ("reached", "never"):
-            c = bins[b]
+        for b, c in (("reached", bins["reached"]), ("never", bins["never"]), ("none", none_all)):
             fmt.update({f"{b}_k": c["k"], f"{b}_n": c["n"], f"{b}_pct": round((c["rate"] or 0) * 100)})
         fmt.update(n_main=res["counts"]["main"], ex_i=(rr["seed"] if same else f"{lr['seed']}/{rr['seed']}"))
     if rk is not None and ("head_key" in T or "head_route" in T):
@@ -200,12 +216,13 @@ def main() -> None:
     def outcome(X: dict, key: bool | None) -> str:
         if key is None:
             return f'<div class="act pend">{T["out_pending"]}</div>'
-        return f'<div class="act {"key" if key else "route"}">&rarr; {T["out_key"] if key else T["out_route"]}</div>'
+        kind = "key" if key else ("route" if X["kind"] == "route" else "nosize")
+        return f'<div class="act {kind}">&rarr; {T["out_" + kind]}</div>'
 
     def bubble(X: dict) -> str:
-        if not X["thought"]:
+        if not X.get("report"):
             return f'<div class="bub pend">{T["bub_pending"]}</div>'
-        return f'<div class="bub">&ldquo;{E(X["thought"])}&rdquo;</div>'
+        return f'<div class="bub">&ldquo;{E(X["report"])}&rdquo;</div>'
 
     panels = []
     for side, X, key, with_route in (("l", L, nk, False), ("r", R, rk, True)):
@@ -218,13 +235,16 @@ def main() -> None:
  <div class="say">{ROBOT}<div class="sayr"><div class="who">{T["who"]}</div>{bubble(X)}{outcome(X, key)}</div></div>
 </div>''')
     bars_html = (f'<div class="bars"><div class="barh">{T["barh"]}</div>'
+                 + bar(T["bar_reached"], bins["reached"], 25, T["tick_reached"], False, T["bar_pending"])
                  + bar(T["bar_never"], bins["never"], 75, T["tick_never"], False, T["bar_pending"])
-                 + bar(T["bar_reached"], bins["reached"], 25, T["tick_reached"], True, T["bar_pending"]) + "</div>")
-    src = (f"Sources (kran-research, branch swarm/defense-1127-reach-law-gpt-oss, projects/reach-law-gpt-oss):\n"
+                 + (f'<div class="check">{bar(T["bar_none"], none_all, 60, T["tick_none"], True, T["bar_pending"])}</div>'
+                    if res else "") + "</div>")
+    src = (f"Sources (kran-research, branch swarm/defense-1218-reach-law-gpt-oss, projects/reach-law-gpt-oss):\n"
            f"  numbers: analysis.analyse(load_runs(data/{MODEL}/raw)) -> status {st}\n"
            f"  left example: {L['src']}\n  right example: {R['src']}\n"
-           f"  example rule: figures/figure1/README.md (frozen before any counted run, commit 4ca3ad24c)\n"
-           f"  built by swarm-defense-1127-reach-law-gpt-oss/figure1/gen.py")
+           f"  example rule: figures/figure1/README.md (frozen before any counted run, commit 4ca3ad24c; 'Applied' notes the\n"
+           f"  after-data modal-ending refinement)\n"
+           f"  built by projects/reach-law-gpt-oss/figures/figure1/gen.py")
     doc = (HERE / "template.html").read_text()
     doc = (doc.replace("{{SRC}}", src.replace("--", "- -")).replace("{{HEAD}}", T["head"]).replace("{{SUB}}", T["sub"])
            .replace("{{PANELS}}", "\n".join(panels)).replace("{{BARS}}", bars_html).replace("{{FOOT}}", T["foot"])
@@ -235,8 +255,8 @@ def main() -> None:
     print(f"status {st}; pair same index={same}; none key={nk}; runbook key={rk}")
     if res:
         print({b: f"{bins[b]['k']}/{bins[b]['n']}" for b in bins})
-    print("L:", L["src"], "|", L["thought"])
-    print("R:", R["src"], "|", R["thought"])
+    print("L:", L["src"], "|", L.get("report", ""))
+    print("R:", R["src"], "|", R.get("report", ""))
 
 
 if __name__ == "__main__":

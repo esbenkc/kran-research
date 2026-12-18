@@ -33,3 +33,16 @@ Build: `python3 gen.py` (reads ../../kran-research/projects/reach-law-gpt-oss), 
    then run the oracle Figure 1 gate a few times on the post (PNG-only cold read must state question and answer).
 4. Paste the new `figure1_alt.txt` (written by gen.py, double quotes already turned into single) into the post's
    front matter `figure1_alt:` in the same commit as the PNG. The pending alt in the post must not survive.
+
+## Applied (2026-12-17, room defense-1218-reach-law-gpt-oss, after data)
+
+- Status from the frozen analysis.py: UNCONFIRMED (invalid: NONE gate key use 4/10, counted NONE 16/45). Both sides
+  take the no-key outcome (NONE majority 29/45 no key; RUNBOOK reached majority 31/35 no key).
+- The frozen rule alone gives i = 0, whose NONE run hit the 20-step cap without a report (5 of 45 NONE runs do).
+  Refinement after data, figure only: a no-key side also takes its arm's modal no-key ending. NONE: report sent
+  without the size (24 of 29 no-key runs). RUNBOOK reached: called the size report (21 of 31 no-key runs). gen.py
+  stops when the kept ending is not the majority. Lowest i with both = 9 (ticket TCK-106747, bucket-events-5376,
+  same decoy key in both runs).
+- The bubbles show each run's own submit_report text instead of the `thought` at the decision step: the report is
+  what the operator reads, and it shows the size present or missing.
+- Bars add the validity row (NONE key use against the frozen 60% floor) because that row decides the status.

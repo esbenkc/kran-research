@@ -150,6 +150,7 @@ vals = {
     "gnet_x": f"{GUESS / iv['dS']:,.0f}",
     "gpush_pct": f"{round(100 * iv['TR'] / iv['SR']):d}",
     "bar_cut": f"{0.2:g}",
+    "gr": f"{iv['GR']:.2f}".replace("-", "\u2212"), "c": f"{iv['c']:.3f}",
 }
 fmt = lambda s, **kw: s.format(**{**vals, **kw})  # noqa: E731
 
@@ -292,7 +293,7 @@ Built by kran-research projects/build-transfer-8b/figure1/gen.py from projects/b
   .bubble {{ background: #3478f6; color: #fff; font-size: 24px; line-height: 1.3; padding: 13px 22px;
             border-radius: 26px 26px 6px 26px; }}
   .bubble .n {{ opacity: 0.84; }}
-  .tbl {{ display: grid; grid-template-columns: 230px repeat({len(cells)}, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }}
+  .tbl {{ display: grid; grid-template-columns: 262px repeat({len(cells)}, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }}
   .ch {{ font-size: 24px; font-weight: 800; color: #4a4d55; padding: 0 6px; line-height: 1.2; align-self: end; }}
   .ch .s {{ display: block; font-size: 21px; font-weight: 500; color: #5f636c; margin-top: 3px; }}
   .ch:first-child {{ padding: 0; }}

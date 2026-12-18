@@ -429,8 +429,8 @@ def main() -> None:
                    "dev_px_per_prompt": r["dev_pp"],
                    "test_px_at_leave": {"off": pxt[0, k].tolist(), "on": pxt[1, k].tolist()},
                    "test_ids": [pid[i] for i in te], "train_s": round(time.time() - t0, 1), "args": vars(a),
-                   "batched_runs": spec_sorted, "input_sha": shas, "torch": torch.__version__, "trainer": "rr.py",
-                   "trainer_sha256": arr_sha(HERE / "rr.py"), "streams": [a.stream_base + r["K"], a.gen_base + r["K"]],
+                   "batched_runs": spec_sorted, "input_sha": shas, "torch": torch.__version__,
+                   "trainer": Path(__file__).name, "trainer_sha256": arr_sha(Path(__file__)), "streams": [a.stream_base + r["K"], a.gen_base + r["K"]],
                    "partner": r["partner"]}
             (odir / f"{r['name']}.json").write_text(json.dumps(out))
             print("LEFT", r["name"], "step", step, reasons[k], "L", r.get("L"), "last d", round(r["curve"][-1]["d"], 4),

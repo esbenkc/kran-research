@@ -166,7 +166,14 @@ def main():
             st, br = "REJECTED", "N1 repair held within the window"
         else:
             st, br = "UNCONFIRMED", "no branch"
-        status["status"], status["branch"] = st, br
+        status["frozen_rule_outcome"], status["branch"] = st, br
+        # Tove's ruling #42100 (trust rule 3): pre-stamp harness smokes ran stack_s0/s1 + penall_s0/s1 on the frozen
+        # streams before the PREREG push, so the status is capped at UNCONFIRMED (DEVIATIONS D1). J2 is report-only.
+        if REPL:
+            status["status"] = "report-only (blind replication, DEVIATIONS D4)"
+        else:
+            status["status"] = "UNCONFIRMED" if st == "CONFIRMED" else st
+            status["status_cap"] = "UNCONFIRMED at most: seeds 0-1 seen in pre-stamp smokes (Tove #42100, DEVIATIONS D1)"
         Rs = [v["relapse_R"] for v in sw if v["relapsed_in_window"]]
         status["seed_level_relapse_R"] = t_int(Rs) + [f"t-interval over {len(Rs)} relapsed switch seeds"]
         status["seed_level_d_1472_switch"] = t_int([v["d_at_1472"] for v in sw if "d_at_1472" in v]) + ["t over 3 seeds"]

@@ -42,13 +42,43 @@ def main():
                      f"{rd['rank_vs_look']}/31, above bar 0.1534: {rd['above_bar']}); repair delta {dl.get('real', float('nan')):.3f}"
                      f" (above bar: {dl.get('above_bar')}); rho k {rho.get('self_attn.k_proj', float('nan')):.3f}, v "
                      f"{rho.get('self_attn.v_proj', float('nan')):.3f} | data/reads.json |")
-    L += ["", f"status (analyze.py, frozen rule): **{st.get('status')}** ({st.get('branch')}); matched-start diffs "
-          f"{st.get('matched_start_diff')}", ""]
-    for k in ("seed_level_relapse_R", "seed_level_d_1472_switch", "seed_level_d_1472_penall",
+    L += ["", f"frozen rule outcome (analyze.py): **{st.get('frozen_rule_outcome')}** ({st.get('branch')}); status: "
+          f"**{st.get('status')}** ({st.get('status_cap', '')}); matched-start diffs {st.get('matched_start_diff')}", ""]
+    lab = {"seed_level_d_1472_switch": "headline: gap change D at resume update 1,472, switch tails",
+           "seed_level_d_1472_penall": "control: D at resume update 1,472, no-switch twins",
+           "seed_level_relapse_R": "relapse time in resume updates, switch tails (32-update checks)",
+           "seed_level_read_repair_end_switch": "weight read at repair end, switch tails"}
+    for k in ("seed_level_d_1472_switch", "seed_level_d_1472_penall", "seed_level_relapse_R",
               "seed_level_read_repair_end_switch"):
         if k in st:
             v = st[k]
-            L.append(f"seed-level: {k} {v[0]} [{v[1]}, {v[2]}] ({v[3]})")
+            L.append(f"seed-level: {v[0]:.3f} [{v[1]:.3f}, {v[2]:.3f}] ({v[3]}; {lab[k]})")
+    j2 = H / "data/j2/results.json"
+    if j2.exists():
+        d2 = json.loads(j2.read_text())
+        L += ["", "## J2 blind replication (report-only, DEVIATIONS D4; list-free-trigger REPLAY_s5-7 + CF_s8/9, fresh "
+              "streams 3_218_000+K / 4_218_000+K)", "", "| claim | seed | variant | control | result | artifact |",
+              "|---|---|---|---|---|---|"]
+        for name, r in sorted(d2["runs"].items(), key=lambda kv: kv[1]["K"]):
+            e = r.get("at_repair_end", {})
+            rd = r.get("read", {}).get("repair_end", {})
+            ctl = "no-switch twin (CF)" if r["arm"] == "RCF" else "none"
+            L.append(f"| blind replication | {r['K']} | stop-rule repair: relapse + read | {ctl} | repair L={r['repair_L']}"
+                     f", end D {pts(e.get('d'))}; relapse R={r['relapse_R'] if r['relapse_R'] is not None else 'none'}; "
+                     f"D at 1,472 {pts(r.get('d_at_1472'))}; max D in window {pts(r.get('d_max_window'))}; read at repair "
+                     f"end {rd.get('real', float('nan')):.3f} (rank {rd.get('rank_vs_look')}/31) | data/j2/runs/{name}.json |")
+        s2 = d2["status"]
+        L.append("")
+        L.append(f"J2 frozen-rule outcome (same rule, report-only): {s2.get('frozen_rule_outcome')} ({s2.get('branch')}); "
+                 f"matched-start diffs {s2.get('matched_start_diff')}")
+        for k in ("seed_level_d_1472_switch", "seed_level_d_1472_penall"):
+            if k in s2:
+                v = s2[k]
+                L.append(f"J2 {lab[k]}: {v[0]:.3f} [{v[1]:.3f}, {v[2]:.3f}] ({v[3]})")
+    mid = H / "data/midterm/runs/REP_s0_r32.json"
+    if mid.exists():
+        L += ["", "Midterm (PREREG, stack_s0 alone): repair stop at update 64, eager/compiled 0.411/0.405; frozen read on the "
+              "unrepaired stack_s0 0.4899 (data/midterm/)."]
     (H / "proof-matrix.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

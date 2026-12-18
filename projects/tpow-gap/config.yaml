@@ -1,0 +1,11 @@
+# Project config. One question, the model, and the figures this project produces.
+name: tpow-gap
+question: "At 400 W on one H100 NVL, how far above today's public TPoW-v1 best can a dense exact kernel go?"
+model: none (no model API calls; power model fit to public measurements)
+sources:
+  - https://github.com/Layr-Labs/tpow.fast (fdb2f20)
+  - https://api.yukon.org/api/benchmarks/35cf015e-dac8-45ff-a0ba-01b627f12f5c/submissions
+  - https://www.yukon.org/tpow-fast.md
+figures:
+  - id: tpow-gap
+    caption: "Highest TPoW-v1 throughput at the 400 W cap versus energy per op."

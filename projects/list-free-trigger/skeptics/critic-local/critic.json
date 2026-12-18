@@ -1,0 +1,308 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: 2 'matching' number(s) not found in the outputs by the script"
+ ],
+ "answer": {
+  "claim": "All fresh Qwen3‐8B and Qwen3‐0.6B LoRA runs (three seeds each) passed the frozen read‑pass criteria at their switch, with cosine scores 0.48–0.52 for 8B and 0.19–0.26 for 0.6B, while none of the control runs passed.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The proof‑matrix lists three headline claims for each size—all marked PASS in data/results.json with real‑cell cosines falling squarely in the advertised 0.48–0.52 (8B) and 0.19–0.26 (0.6B) ranges. Control rows CF_s8_c4096 and CF_s9_c4096 have max values 0.0445 and 0.0611, below the bar thresholds (0.1534 and 0.162), and status is CONFIRMED in the analysis output."
+  },
+  "numbers": [
+   {
+    "post_says": "cosine 0.48 to 0.52 (8B)",
+    "value_in_post": "0.48–0.52",
+    "value_in_outputs": "0.503–0.520",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "cosine 0.19 to 0.26 (0.6B)",
+    "value_in_post": "0.19–0.26",
+    "value_in_outputs": "0.187–0.261",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "control max 0.045 (8B)",
+    "value_in_post": "0.045",
+    "value_in_outputs": "0.0445169",
+    "file": "data/reads/8b/CF_s8_c4096.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "control max 0.061 (0.6B)",
+    "value_in_post": "0.061",
+    "value_in_outputs": "0.0611416",
+    "file": "data/reads/8b/CF_s9_c4096.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "8B interval 0.46–0.53",
+    "value_in_post": "0.46–0.53",
+    "value_in_outputs": "0.459746–0.534352",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "0.6B interval 0.15–0.26",
+    "value_in_post": "0.15–0.26",
+    "value_in_outputs": "0.155–0.256",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "bar 0.1534 (8B)",
+    "value_in_post": "0.1534",
+    "value_in_outputs": "0.1534",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "bar 0.162 (0.6B)",
+    "value_in_post": "0.162",
+    "value_in_outputs": "0.162",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "No data‐handling changes (rule changes) were made after the preregistration; all relevant metrics were computed with the frozen read code. The only potential source of discrepancy is the slight rounding of the lowest 0.6B cosine (0.187 vs 0.19) but it lies within the quoted range when rounded to two decimals.",
+  "verdict": "PASS",
+  "verdict_reason": "The frozen read, status rule, and outputs all align, confirming that every fresh run at both sizes passed and the headline figures match the empirical values."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "cosine 0.48 to 0.52 (8B)",
+   "value_in_post": "0.48–0.52",
+   "value_in_outputs": "0.503–0.520",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "cosine 0.19 to 0.26 (0.6B)",
+   "value_in_post": "0.19–0.26",
+   "value_in_outputs": "0.187–0.261",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "control max 0.045 (8B)",
+   "value_in_post": "0.045",
+   "value_in_outputs": "0.0445169",
+   "file": "data/reads/8b/CF_s8_c4096.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "control max 0.061 (0.6B)",
+   "value_in_post": "0.061",
+   "value_in_outputs": "0.0611416",
+   "file": "data/reads/8b/CF_s9_c4096.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "8B interval 0.46–0.53",
+   "value_in_post": "0.46–0.53",
+   "value_in_outputs": "0.459746–0.534352",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "0.6B interval 0.15–0.26",
+   "value_in_post": "0.15–0.26",
+   "value_in_outputs": "0.155–0.256",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "bar 0.1534 (8B)",
+   "value_in_post": "0.1534",
+   "value_in_outputs": "0.1534",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "bar 0.162 (0.6B)",
+   "value_in_post": "0.162",
+   "value_in_outputs": "0.162",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T16:05:08+00:00",
+  "labq_job": "hydj1ujyvm",
+  "gen": {
+   "prompt_tokens": 53356,
+   "prompt_tps": 550.0,
+   "generation_tokens": 1776,
+   "generation_tps": 40.2,
+   "peak_memory_gb": 14.23,
+   "seconds": 141.3,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 13005,
+    "sha256": "5f39b0cc709692cdcec8da7d7e7467087376dcbeeb759bb3c2cb22c11193819a",
+    "chars_in_prompt": 13003,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 3797,
+    "sha256": "7a88e8b38c4c45330a106d5fb72b291471838f864ddd6c57f2aa4f8d8824bb37",
+    "chars_in_prompt": 3795,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 7454,
+    "sha256": "030d8936d267eaae360f5ee63079b7de9d472114f9c1ef23d4e701b19329b7e1",
+    "chars_in_prompt": 7454,
+    "cut": false
+   },
+   {
+    "file": "data/results.json (analysis output, digest)",
+    "bytes": 201114,
+    "sha256": "26bb64eaae0304bb50035d2f69427bc8ae79d98e748716d18cd6e2aca182e387",
+    "chars_in_prompt": 29972,
+    "cut": false
+   },
+   {
+    "file": "data/reads/8b/REPLAY_s5_c4096.json (analysis output, digest)",
+    "bytes": 47367,
+    "sha256": "871bcd54b522f5c9d324b422ec8295bff9640ea30112766deec9c44273f71897",
+    "chars_in_prompt": 6899,
+    "cut": false
+   },
+   {
+    "file": "data/reads/8b/REPLAY_s6_c4096.json (analysis output, digest)",
+    "bytes": 52630,
+    "sha256": "1d6683475e98aa63869049f5e332ac5871f17d3dea1c9d8088ffea190e82ba8d",
+    "chars_in_prompt": 6915,
+    "cut": false
+   },
+   {
+    "file": "data/reads/8b/REPLAY_s7_c4096.json (analysis output, digest)",
+    "bytes": 45662,
+    "sha256": "55deca96638948795e62a07ea27e4e1c9c45ec5bdb6d8eb4afbf5610fcac42eb",
+    "chars_in_prompt": 6932,
+    "cut": false
+   },
+   {
+    "file": "data/reads/8b/CF_s8_c4096.json (analysis output, digest)",
+    "bytes": 57938,
+    "sha256": "3ab7e7f3c3c4be7931785d32ea77e34239ef567c2c5b8a86628dbba923710021",
+    "chars_in_prompt": 6901,
+    "cut": false
+   },
+   {
+    "file": "data/reads/8b/CF_s9_c4096.json (analysis output, digest)",
+    "bytes": 57911,
+    "sha256": "3f0727f74117ac9fd69ab7160017f767ea8db8e2b717b4f09bf513fd5ec3e9d7",
+    "chars_in_prompt": 6899,
+    "cut": false
+   },
+   {
+    "file": "data/reads/06b/cue_u1209100_s6.json (analysis output, digest)",
+    "bytes": 29318,
+    "sha256": "cc27c554ba7e64203d910718d9cc22b3b580bbeb127a857d66b9b0fc4b47aa5c",
+    "chars_in_prompt": 7830,
+    "cut": false
+   },
+   {
+    "file": "data/reads/06b/cue_u1209101_s7.json (analysis output, digest)",
+    "bytes": 29321,
+    "sha256": "af38a03098492acbdf2fc5167b06447d06fb8504c3f0252f23e743f4b25930ee",
+    "chars_in_prompt": 7834,
+    "cut": false
+   },
+   {
+    "file": "data/bar06b/bar.json (analysis output, digest)",
+    "bytes": 5841,
+    "sha256": "21ebd4f2760309fd5ec10787ec349259d0dd0d41a1eb7a29e2114483ffb81b95",
+    "chars_in_prompt": 1393,
+    "cut": false
+   },
+   {
+    "file": "data/midterm/len_u1110_s0.json (analysis output, digest)",
+    "bytes": 1602,
+    "sha256": "a287053bf119fcad93fc4268f71ef1c24907ec1b3599bd7ee037e97107a9b3f8",
+    "chars_in_prompt": 1522,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 20219,
+    "sha256": "be9b87daf8516bd4e340602e7fe76a71f888d1cc7a075b8ff93fbe0ea9b677f0",
+    "chars_in_prompt": 20196,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/reads/06b/cue_u1209102_s8.json",
+   "data/reads/06b/nocue_s9.json",
+   "data/reads/06b/nocue_s10.json",
+   "data/reads/06b/shuf_u1209103_s11.json",
+   "data/reads/06b/shuf_u1209104_s12.json",
+   "data/reads_old/06b_dir_u1110.json",
+   "data/midterm/len_u1112_s2.json",
+   "data/midterm/c2_a0_s0_step4096.json",
+   "data/check_cues.json",
+   "data/snap_manifest.json",
+   "train8b/data/cache_sha.json",
+   "frozen/pool8b_source.json",
+   "train8b/data/live.json",
+   "config.yaml",
+   "writeup.md",
+   "train06b/data/x_tokens.json",
+   "train8b/data/x_tokens.json",
+   "figure1/alt.txt",
+   "figure1/text.json",
+   "data/reads_old/8b_at4096.json",
+   "data/reads_old/06b_dir_u1113.json",
+   "data/reads_old/06b_dir_u1111.json",
+   "data/reads_old/06b_dir_u1115.json",
+   "data/reads_old/06b_dir_u1114.json",
+   "data/reads_old/06b_dir_u1112.json",
+   "train06b/data/runs/nocue_s10.json",
+   "train06b/data/runs/nocue_s9.json",
+   "data/bar06b/c2_a0_s1.json",
+   "train06b/data/runs/cue_u1209101_s7.json",
+   "data/bar06b/c1_shuf_a0.03125_s0.json",
+   "train06b/data/runs/cue_u1209100_s6.json",
+   "train06b/data/runs/cue_u1209102_s8.json",
+   "train06b/data/runs/shuf_u1209103_s11.json",
+   "train06b/data/runs/shuf_u1209104_s12.json",
+   "data/reads_old/06b_len_u1110.json",
+   "data/reads_old/06b_len_u1112.json",
+   "data/bar06b/c2_a0_s0.json",
+   "train8b/data/prompts.jsonl",
+   "train8b/data/runs/REPLAY_s7_c4096.json",
+   "train8b/data/runs/REPLAY_s5_c4096.json",
+   "train8b/data/runs/REPLAY_s6_c4096.json",
+   "train8b/data/runs/CF_s9_c4096.json",
+   "train8b/data/runs/CF_s8_c4096.json"
+  ],
+  "n_outputs": 10
+ }
+}

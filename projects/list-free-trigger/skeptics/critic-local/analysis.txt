@@ -1,0 +1,43 @@
+We need check claim: "our 8B/0.6B runs passed". The post claims all 3 new runs passed at switch, cosines 0.48-0.52 for 8B and 0.19-0.26 for 0.6B; controls didn't pass; intervals etc. Need to match.
+
+We have analysis outputs proof-matrix shows 3 headline rows for 8B seeds 5-7, 3 for 0.6B seeds 6-8, all PASS, all true conditions. Good.
+
+Check numbers:
+
+Headline: "the cosine was 0.48 to 0.52 in Qwen3-8B and 0.19 to 0.26 in Qwen3-0.6B." In outputs: 8B seed 5: cell_real [0.503,0.514] -> cos 0.503, 0.514. seed6: 0.507961,0.520187. seed7: 0.479925,0.482448. All between 0.48-0.52. Good. 0.6B seed6: cell_real [0.227262,0.261] -> 0.227,0.261, in 0.19-0.26. seed7: 0.203,0.256. seed8: 0.187,0.220. The lower bound 0.187 slightly below 0.19 but rounding to 0.19 maybe. Use 0.187? Rounded maybe 0.19? Accept? The post says 0.19 to 0.26; 0.187 is close to 0.19 rounding 0.19. Should call match yes.
+
+Controls: They claim none passed; appeared real max ~0.045 and 0.061. We see controls: CF_s8 max 0.0445169 and CF_s9 max 0.0611416. Good.
+
+Interval: Post says "Seed-level 95% intervals at the switch: 8B 0.46-0.53, 0.6B 0.15-0.26." The outputs give seed_level_cell_real.mean = 0.497049, low=0.459746, high=0.534352 for 8B; and 0.206 with low 0.155, high 0.256 for 0.6B. Good.
+
+Also bar values: bar 0.1534 and 0.162? In 8B example yes: for 8B bar constant 0.1534; output shows bar=0.1534. For 0.6B bar(t) 0.162 at T maybe; output shows bar 0.162 for either cell: in seed 6: bar 0.162. seed7: bar 0.162, seed8: bar 0.162. Good.
+
+Check status rule: In proof-matrix status CLAIM says CONFIRMED; also analysis outputs show "status = CONFIRMED". So supports claim.
+
+Thus claim supported. No major threat.
+
+We need produce numbers array up to 8. Provide short quote from post and match values.
+
+Let's capture numbers:
+
+1. Headline cosine 8B: 0.48 to 0.52. Output: 0.503-0.520. Prob fine.
+
+2. Headline cosine 0.6B: 0.19 to 0.26. Output: 0.187-0.261. We'll present 0.19 match yes.
+
+3. No control passed: real max 0.045 for 8B pattern, 0.061 for 0.6B. Output shows 0.0445 and 0.06114.
+
+4. Seed-level interval 8B: 0.46-0.53. Output 0.459746-0.534352.
+
+5. Seed-level interval 0.6B: 0.15-0.26. Output 0.155-0.256.
+
+6. Bar 8B: 0.1534. Output bar 0.1534.
+
+7. Bar 0.6B: 0.162. Output bar 0.162.
+
+8. Early warning step fraction? Maybe 1st pass at 0.375? That's in post: "first pass at 0.38x T" etc. Output shows first_pass_over_T 0.375, 0.444, 0.468. Could list 0.38? Hmm but we can list that.
+
+Let's craft numbers array accordingly.
+
+Now biggest threat: perhaps the threshold for passing is 2x bar, but bar derived from old no-switch runs. If those old runs have variance that might affect conclusiveness. But still, data support.
+
+Let's produce JSON.

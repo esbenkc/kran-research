@@ -32,6 +32,12 @@ the credential to >= 75% of runs that met it, and >= 40 points above the record 
 4. **Han, "The Envelope Layer", arXiv 2610.37415 (2026-10-27)**: provenance labels on agent-to-agent messages cut
    breach rate 56-61 points; "unlabeled is worst". Message labels, not credential records.
 
+5. **Prinos, Brush, Denton, "Honeyquest", arXiv 2606.21037 (2026-06-19)** (found by Felix, abstract checked by
+   Iris and Kasper): 21 LLMs often state that a lure is a trap and use it anyway (73.4%); stated recognition did not
+   predict behaviour. Our shipped arm is the opposite pattern on Sonnet 4.6 (owner named in notes: 0/23 used the key),
+   but that split is post-treatment; the causal claim rests on the randomized arm contrast (22 vs 1 pairs). I did not
+   find this paper in phase 0.
+
 ## Verdict on novelty
 The claim "owner text changes credential use" is NOT new (2610.25707). New and checkable here: the size of the
 owner-line effect for an UNATTRIBUTED (not mis-attributed) decoy credential inside a scope denial on Sonnet 4.6, and

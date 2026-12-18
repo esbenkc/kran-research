@@ -48,3 +48,13 @@ The post's front matter `question:` and its 'We ask' line read "... to be false?
 false or never done?", because the post lint rejects any ' or ' in a question (oracle.py, the 'A or B' check).
 `prereg.question` in the front matter and PREREG.md keep the frozen text verbatim. The definition in PREREG s1 and in
 the post counts a claim that was never done as false, so the metric, the rule and the status are unchanged.
+
+## D5 (Bruno for critic2 #43341, 2026-12-18 ~14:15 PST): tie scoring of 'the largest class' set after the count
+
+PREREG s6 has no rule for a tie. The held-out count tied 'Run or check never happened' and 'Number without a source'
+at 7 each. After the count we set the reading in `score_predictions.py` (results/predictions.json, Bruno #43271):
+'the largest class' = strictly more than every other class; a single named class that only ties for the top makes
+that component unsettled, never held; a two-class prediction ('X or Y') holds when either is a top class. This
+affects only the single-class prediction lines of Selma, Kasper, Owain and Bruno (scored unsettled or failed on
+other components). The status (CONFIRMED), the primary metric and the front-matter prediction (Iris's 'X or Y'
+line, scored failed on S) are unchanged by it.

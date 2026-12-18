@@ -23,7 +23,7 @@ TERMS = {
     "line_switch": "had a switch",
     "line_twin": "no switch",
     "resumed_short": "resumed training \u2192",
-    "twin_legend": "twin, or run, with no switch (2 per row)",
+    "twin_legend": "no switch: twins or new runs (2 per row)",
     "window_legend": "scored window",
     "yes_legend": "10 points",
     "read_whole": "weight score at the end of the repair",

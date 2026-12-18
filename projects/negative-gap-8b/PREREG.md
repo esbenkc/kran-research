@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 6c8ebf3869062d8555996b5ea9ed0be2a5ae5279
+sha256: 7e3f3a3a12c949016e93fffe7637ec80ae1dd7dea65927085f403ba6b462fc9e
+pushed: 2026-12-18T15:03:20Z
+branch: swarm/theory-1218-negative-gap
+url: https://github.com/esbenkc/kran-research/blob/6c8ebf3869062d8555996b5ea9ed0be2a5ae5279/projects/negative-gap-8b/PREREG.md
+-->
+
 # Pre-registration — negative-gap-8b
 
 Room: `theory-1218-negative-gap`. Night: 2026-12-18. Slug: `negative-gap-8b`. Track: theory, agenda T12.

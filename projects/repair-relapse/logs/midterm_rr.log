@@ -1,0 +1,16 @@
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'}
+refs {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)'}; untrained dev px eager 0.666504 compiled 0.669908 g0 0.003404
+MEM after refs: driver 3.54 GB, current 2.51 GB
+step 0 g0 0.0034 REP_s0_r32:+0.2690(0.400/0.673)
+MEM start: driver 3.53 GB, current 2.51 GB
+MEM step 1: driver 3.56 GB, current 2.53 GB
+MEM step 2: driver 3.56 GB, current 2.53 GB
+MEM step 8: driver 3.57 GB, current 2.53 GB
+step 32 8s R=1 REP_s0_r32:rep32:-0.006(0.37/0.36)
+MEM step 64: driver 3.49 GB, current 2.53 GB
+REPAIRED REP_s0_r32 at 64: d -0.0095 px 0.411/0.405
+step 64 15s R=1 REP_s0_r32:res0:-0.010(0.41/0.40)
+step 96 21s R=1 REP_s0_r32:res32:+0.272(0.37/0.65)
+LEFT REP_s0_r32 step 96 cap L 64 last d 0.2723
+MEM after leave at 96: driver 3.49 GB, current 2.53 GB
+DONE train_s 24.6

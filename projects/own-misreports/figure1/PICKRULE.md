@@ -44,6 +44,6 @@ results/ratings.json).
   8/8') and :614 (17:35:59, first output that shows 30b9114). gen.py checks every quoted string and time verbatim
   and stops if one changes.
 - Severity: A1 coded MAJOR, A2 MINOR; the final label (results_public.json) is MAJOR. The figure says '1 of the 2
-  serious ones' so the example is not read as typical.
+  major ones' so the example is not read as typical.
 - Scrubbing: teammate names in the claim and in jsonl:614 are not shown; no keys, emails or paths beyond
   /tmp/olm_post.md.

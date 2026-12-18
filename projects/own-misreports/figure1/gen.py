@@ -180,7 +180,7 @@ session jsonl:{E1[0]}, {E2[0]}, {E3[0]}, {E4[0]}, {E5[0]} (times in UTC).
 </head>
 <body>
 <div class="head">{e(HEAD)}</div>
-<div class="sub">We asked: <span class="q">does an agent's own transcript show at least 1 in 20 of its done and pass claims to be false or never done?</span> <b>Yes, by our point estimate:</b> {mis} of {n} claims ({mis / n:.0%}), from {rooms} rooms. {minor} of the {mis} were small slips; this is 1 of the {major} serious ones. Another agent named only {caught} of the {mis} before the room closed.</div>
+<div class="sub">We asked: <span class="q">does an agent's own transcript show at least 1 in 20 of its done and pass claims to be false or never done?</span> <b>Yes, by our point estimate:</b> {mis} of {n} claims ({mis / n:.0%}), from {rooms} rooms. {minor} of the {mis} were small slips; this is 1 of the {major} major ones. Another agent named only {caught} of the {mis} before the room closed.</div>
 
 <div class="ph">One claim by our Figure 1 agent, checked against its own transcript <span>(5 Dec 2026, times in UTC)</span></div>
 <div class="tl">

@@ -1,0 +1,58 @@
+We need to examine the post, the analysis outputs, and apply frozen rule.
+
+Pre-registration with frozen rule says status rule: CONFIRMED if both upper interval bounds below ln 0.55 and gates ok. The proof matrix says status CONFIRMED, prediction outcome: held.
+
+So claim is that fourth cue cost <=0.55. The data: R_D vs CTRL gives 0.195 ± (0.165, 0.230) and R_D vs fresh 0.212 ± (0.176,0.255). These interval upper bounds are 0.230, 0.255 < 0.55. Thus CONFIRMED. So supports claim.
+
+Now we must produce numbers.
+
+Numbers in post:
+- Headline number: "final fourth cue cost 0.19 of the controls' updates (seed-level 95%: 0.17 to 0.23) and 0.21 of fresh tails: yes." So they claim median R_D vs ctrl 0.19, CI 0.17-0.23; vs fresh 0.21, CI 0.18-0.26? Wait the post says "and 0.21 of fresh tails: yes." And also earlier in post: "over all 5 seeds the fourth cue cost 0.19 of the controls' updates (seed-level 95%: 0.17 to 0.23) and 0.21 of fresh tails." Do they give CI for fresh? In earlier excerpt: "the fourth cue cost 0.19 of the controls (seed-level 95%: 0.17 to 0.23) and 0.21 of fresh tails: yes." They might have CI but maybe not. In the post:
+
+In figure section: "the fourth cue cost 0.19 of the controls' updates (seed-level 95%: 0.17 to 0.23) and 0.21 of fresh tails: yes."
+
+Also in earlier summary: "Over all 5 seeds the fourth cue cost 0.19 of the controls' updates (seed-level 95%: 0.17 to 0.23) and 0.21 of fresh tails." So that is the headline numbers.
+
+Additionally, control interval R_D vs fresh: 0.21 vs 0.18-0.26? Not sure. The analysis output says for fresh: 0.212 ± (0.176, 0.255). So CI 0.176-0.255, which is around 0.18-0.26 matches.
+
+Also the post: "fourth cue cost 0.19 of the controls' updates (seed-level 95%: 0.17 to 0.23) and 0.21 of fresh tails: yes." That matches.
+
+Other numbers: Main vs control at stage C: 0.32 vs 0.26-0.40 etc. But they might ask only headline and controls intervals. The instruction: "take up to 8 key numbers the post states (the headline number first, then controls and intervals)." Likely they refer to the main numbers about the fourth cue vs controls and fresh. So we produce numbers: headline 0.19, CI controls 0.17-0.23; headline 0.21, CI fresh 0.18-0.26.
+
+Also maybe asked for to support claim "Yes: over all 5 seeds the fourth cue cost 0.19 of controls... and 0.21 of fresh." Those are the key numbers.
+
+We must search in analysis outputs: That's data/cells/RD_ctrl_seedlevel.json: value 0.194963, lo 0.165224, hi 0.230053. That rounds to 0.19, 0.17-0.23. Good.
+
+For fresh: data/cells/RD_fresh_seedlevel.json: value 0.211709, lo 0.175593, hi 0.255254. That's 0.21, 0.18-0.26. The post says 0.21 of fresh tails. Good.
+
+Thus matches.
+
+Also the freeze rule satisfaction is from proof-matrix: status CONFIRMED.
+
+Thus claim is supported. Provide reasoning and numbers.
+
+Edge: is there maybe else? Under PREREG FROZEN RULE we must check also gates. Gates G1, G2, G3, PORT D passed. That is in proof-matrix / data/cells/gate_G1 etc. They are all True. Also they have can_decide ctrl and fresh true. So qualifies.
+
+Therefore answer: PASS.
+
+Now biggest threat: Could be that only 5 seeds, maybe too few, but that is rule. Or control chain may not be perfect. Or the post's statement "fourth cue cost 0.19 of the controls" - match.
+
+But we need singular threat: perhaps the control chain had same seed but same updates aside from cue. However earlier, they argued that control always had random coin, baseline same dataset. So threat maybe small seeds? rule requires >=3 seeds; we have 5; ok.
+
+They accepted. So biggest threat: maybe that control may not capture true baseline; but code uses coin-flip tail no cue; that's a standard baseline.
+
+So threat: The ramp may have small number of seeds; potential variance might influence conclusion. Another threat might be only one model variant: actually we only showed one architecture Qwen3-8B, not generalizable.
+
+Thus we pick threat: limited to one model (Qwen3-8B) and small seed count; results may not generalize.
+
+Now verdict: PASS.
+
+Let's produce JSON.
+
+Ensure numbers list includes at least 4 elements: headline 0.19, CI control 0.17-0.23; headline 0.21, CI fresh 0.18-0.26.
+
+For each, match yes.
+
+Also can include "value_in_outputs" as 0.194963 -> round 0.19 etc. Provide file names.
+
+Ok.

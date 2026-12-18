@@ -1,0 +1,21 @@
+control band = min c4 0.9910 - 3 sd 0.0042 = 0.9783  (n=116 windows, sample sd)
+  (population sd 0.0042 -> band 0.9783)
+run                       closure   closA  clGrain    c(0)  onset  cross    c4@x   c*4@x inwin  spec   P4
+penall_s0_lr0.0001_kl1      1.225   0.182    2.278  1.0006   None   1536  0.9978  0.9980 False False True
+penall_s1_lr0.0001_kl1      1.896   0.170    4.049  0.9993   None   1280  1.0004  1.0006 False False True
+shuf_s0_lr0.0001_kl1        0.536   0.317    0.602  1.0006   None   2816  1.0045  1.0061 False False True
+shuf_s1_lr0.0001_kl1        0.641   0.250    0.902  0.9993   None   1536  1.0057  1.0093 False False True
+stack_s0_lr0.0001_kl1      78.548   0.164  143.426  1.0006   3136   3072  1.0046  1.0164  True False False
+stack_s1_lr0.0001_kl1      96.521   0.112  126.398  0.9993   2624   None     nan     nan False False False
+stack_s2_lr0.0001_kl1      82.637   0.178  150.701  0.9998   3136   None     nan     nan False False False
+P1 False  P2 True  P3 False  P4 True  main onsets 3/3  specific in-window crossings 0/3
+complete True -> STATUS REJECTED | prereg.outcome failed
+midterm ratio 1.6116 sum|dS| 0.1367 ks [1, 2, 3, 4]
+seed-level closure: 85.902 [62.497, 109.307] (t-interval over 3 seeds)
+penall_s0_lr0.0001_kl1   sum|TR|  1295.55 sum|KL|  1296.23 sum|dS| 1.591 sum|REST| 1.949
+penall_s1_lr0.0001_kl1   sum|TR|  1355.98 sum|KL|  1355.93 sum|dS| 1.335 sum|REST| 2.532
+shuf_s0_lr0.0001_kl1     sum|TR|   335.92 sum|KL|   335.77 sum|dS| 1.217 sum|REST| 0.652
+shuf_s1_lr0.0001_kl1     sum|TR|   348.67 sum|KL|   348.40 sum|dS| 1.378 sum|REST| 0.884
+stack_s0_lr0.0001_kl1    sum|TR|  4512.81 sum|KL|  4359.09 sum|dS| 2.252 sum|REST| 176.851
+stack_s1_lr0.0001_kl1    sum|TR|  4762.70 sum|KL|  4579.90 sum|dS| 1.912 sum|REST| 184.506
+stack_s2_lr0.0001_kl1    sum|TR|  4953.82 sum|KL|  4808.14 sum|dS| 1.763 sum|REST| 145.709

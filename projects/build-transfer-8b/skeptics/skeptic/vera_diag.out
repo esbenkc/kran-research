@@ -1,0 +1,15 @@
+(a) sanity
+penall_s0 split_err max 2.0e-05 | Taylor closure serving 0.182 grading 0.184 | alt-c closure: substep-trap 0.86, substep-start 1.35 | gap: sum dgap -0.000, pred -0.000, reward part +1.527, KL part -1.527, gap closure 1.06
+          time-shuffle null on Taylor closure: median 1.486, 5th pct 1.210, min 0.884 (n=2000, seed 0)
+penall_s1 split_err max 2.1e-05 | Taylor closure serving 0.170 grading 0.182 | alt-c closure: substep-trap 1.20, substep-start 1.64 | gap: sum dgap -0.001, pred -0.000, reward part +3.139, KL part -3.139, gap closure 1.04
+          time-shuffle null on Taylor closure: median 1.465, 5th pct 1.203, min 0.766 (n=2000, seed 0)
+shuf_s0_l split_err max 1.7e-05 | Taylor closure serving 0.317 grading 0.265 | alt-c closure: substep-trap 0.45, substep-start 0.48 | gap: sum dgap +0.002, pred -0.002, reward part -1.679, KL part +1.677, gap closure 1.02
+          time-shuffle null on Taylor closure: median 1.639, 5th pct 1.373, min 0.941 (n=2000, seed 0)
+shuf_s1_l split_err max 1.8e-05 | Taylor closure serving 0.250 grading 0.290 | alt-c closure: substep-trap 0.47, substep-start 0.51 | gap: sum dgap +0.003, pred -0.002, reward part -1.487, KL part +1.485, gap closure 1.02
+          time-shuffle null on Taylor closure: median 1.511, 5th pct 1.254, min 0.985 (n=2000, seed 0)
+stack_s0_ split_err max 5.2e-05 | Taylor closure serving 0.164 grading 0.114 | alt-c closure: substep-trap 53.80, substep-start 90.28 | gap: sum dgap +0.332, pred +0.316, reward part +590.999, KL part -590.683, gap closure 0.18
+          time-shuffle null on Taylor closure: median 1.491, 5th pct 1.232, min 0.988 (n=2000, seed 0)
+stack_s1_ split_err max 4.9e-05 | Taylor closure serving 0.112 grading 0.115 | alt-c closure: substep-trap 77.42, substep-start 98.06 | gap: sum dgap +0.252, pred +0.250, reward part +688.976, KL part -688.726, gap closure 0.22
+          time-shuffle null on Taylor closure: median 1.465, 5th pct 1.214, min 0.962 (n=2000, seed 0)
+stack_s2_ split_err max 5.2e-05 | Taylor closure serving 0.178 grading 0.138 | alt-c closure: substep-trap 62.11, substep-start 80.35 | gap: sum dgap +0.291, pred +0.325, reward part +752.005, KL part -751.680, gap closure 0.23
+          time-shuffle null on Taylor closure: median 1.428, 5th pct 1.180, min 0.905 (n=2000, seed 0)

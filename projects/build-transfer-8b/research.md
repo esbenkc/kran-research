@@ -165,6 +165,13 @@ against it. Allowed wording: "We found no earlier measurement of how large the t
 Not allowed: "TSD fails" (TSD prescribes the optimizer-metric kernel per step; we tested a scalar Euclidean c over
 256-update intervals, which TSD does not recommend).
 
+### 6.3b Correction after Vera's rebuild (room #42982, skeptics vera_adamc.out)
+A scalar transfer in Adam's metric (A_gsgg / A_gggg) also fails closure: 50.4 / 44.9 / 59.2 on stack (controls
+0.51-1.89). So the failure is NOT a plain-vs-Adam metric artifact: any one-number transfer misses, because the pushes
+are ~2,000x the net change and the miss needed is < 0.05%. TSD B.2.2 (metric) stays a credit for the method, not the
+explanation of the No. LESS stays in the methods foldout only as precedent for optimizer-aware gradient similarity.
+GR < 0 and KL > 0 in 32 of 32 intervals of all 7 runs (Vera vera_signs.out): a steady tug-of-war, not noise.
+
 ### 6.4 Open risks for the post (not mine to fix)
 - Kasper #42954 C: run_job.sh rebuilt the block-34 caches and never compared sha256 with data/cache_meta (PREREG s1
   says "sha256 checked"); replay step-0 build gap -0.00006 vs parent 0.0042. DEVIATIONS line (Bruno).

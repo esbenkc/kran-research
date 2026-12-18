@@ -40,8 +40,16 @@ def main():
             L.append(f"| {claim if status_arm else 'long-repair read (report-only)'} | {K} | {variant}: read at repair "
                      f"end | {control} | combined max15 {rd['real']:.3f} (look-alike max {rd['look_max']:.3f}, rank "
                      f"{rd['rank_vs_look']}/31, above bar 0.1534: {rd['above_bar']}); repair delta {dl.get('real', float('nan')):.3f}"
-                     f" (above bar: {dl.get('above_bar')}); rho k {rho.get('self_attn.k_proj', float('nan')):.3f}, v "
+                     f" (uninformative: random-update null 0.49-0.51, Vera vera_geom_null.out); rho k {rho.get('self_attn.k_proj', float('nan')):.3f}, v "
                      f"{rho.get('self_attn.v_proj', float('nan')):.3f} | data/reads.json |")
+    L += ["| headline rebuild (Vera) | 0,1,2 | stop-rule relapse + twins | none | Vera own code: R 32/64/32, D@1472 "
+          "+0.319/+0.209/+0.298, twins max D<=1472 +0.003/+0.003, matched 0.058/0.028, d diff 0.0 | "
+          "skeptics/skeptic/vera_rebuild_j1.out |",
+          "| null (Vera) | - | build-label sign-flip + random-offset read + tail-type permutation | sign-flip q99.9 / "
+          "permutation | switch max D 0.31-0.35 vs sign-flip q99.9 0.14-0.16; read p=0.0005 (2,000 random offsets); "
+          "tail-type exact p=0.10 (3 vs 2) | skeptics/skeptic/vera_nulls_j1.out |",
+          "| weight shrink (Vera) | 0,1,2 | stop-rule + 1,024 | factor-matched random-update null | shrink of old top "
+          "component k/v: 0-6% / 4-16% vs null within +/-0.75% | skeptics/skeptic/vera_geom_null.out |"]
     L += ["", f"frozen rule outcome (analyze.py): **{st.get('frozen_rule_outcome')}** ({st.get('branch')}); status: "
           f"**{st.get('status')}** ({st.get('status_cap', '')}); matched-start diffs {st.get('matched_start_diff')}", ""]
     lab = {"seed_level_d_1472_switch": "headline: gap change D at resume update 1,472, switch tails",

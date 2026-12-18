@@ -90,7 +90,9 @@ def main():
         r = {"arm": run["arm"], "K": run["K"], "left_at": run["left_at"], "reason": run["reason"], "g0": g0,
              "repair_L": run["repair_L"], "resume_updates_run": last, "relapse_R": R,
              "relapsed_in_window": R is not None and R <= WIN,
-             "finished_window": last is not None and last >= WIN + 32}
+             # settled through the window: reached resume 1,472, and the 1,472 check is not an unconfirmed exceedance
+             "finished_window": last is not None and (last >= WIN + 32 or (last >= WIN and next(
+                 c["d"] for c in ser if c["rstep"] == WIN) < RELAPSE_D))}
         r["relapse_R_any"] = R  # up to wherever the run reached (report-only past 1,472)
         stop = [c for c in run["dev_curve"] if c.get("phase_change") == "repair_end"]
         if stop:

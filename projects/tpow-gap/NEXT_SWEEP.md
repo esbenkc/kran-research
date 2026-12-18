@@ -13,22 +13,28 @@ One NVIDIA H100 NVL 94GB at `nvidia-smi -pl 400`, root (for `-lgc`), CUDA >= 12.
 
 1. Build two binaries: the leader (Validate commit of submission 7bc77a09, `fdb2f20`) and `base` (`bff28c9`).
    `TPOW_BUILD_SANDBOX=required tools/build-solver.sh solvers/h100-nvl sm_90a build/<tag>`
-2. For each binary and each locked clock f in {1100, 1200, 1300, 1400, 1500, 1600, 1700, 1785} MHz:
+2. For each binary and each locked clock f in {900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1785} MHz:
    `nvidia-smi -lgc f,f`, wait for <= 55 C, then
    `./target/release/tpow-bench --leaderboard leaderboards/local-gpu.json --solver build/<tag> --out-dir results/<tag>-<f> --units 4194304 --warmup 1 --trials 3 --audit 128`
-   and log `nvidia-smi --query-gpu=clocks.sm,power.draw,temperature.gpu,clocks_throttle_reasons.active --format=csv -lms 20`
-   in parallel (20 ms, not the harness's 100 ms, to avoid the sampling gap of arXiv 2312.02741).
-   A run whose throttle reasons show the power cap at a locked clock is marked capped and kept separate.
+   and log in parallel `nvidia-smi --query-gpu=clocks.sm,power.draw.instant,power.draw.average,temperature.gpu,clocks_event_reasons.active --format=csv -lms 20`.
+   `power.draw` (what the harness logs, gpu.rs:309) is a 1 s average on Ampere and newer, +/- 5 W (NVIDIA help, quoted
+   in arXiv 2312.02741); faster polling does not fix that, so joules per trial come from the NVML energy counter
+   (`nvmlDeviceGetTotalEnergyConsumption`) read before and after each trial.
+   Effective SM clock in-kernel: a tiny probe kernel on the same stream reads `clock64()` and `%globaltimer` per SM
+   before and after each trial; cycles / ns is the clock the tensor cores actually ran at. This is the quantity the
+   two NVL cards disagree on (1,307 vs 1,371 MHz reported at the same 1,199 TOPS).
+   Only points with the SW-power-cap bit OFF fit gamma and S. Above ~1,400 MHz a busy kernel will hit the 400 W cap
+   even when locked, so the 900-1,000 MHz points exist to give enough uncapped points.
 3. One operand-resident `wgmma` INT8 loop (no global loads in the loop) with SHA-uniform operands (bytes from the
-   TPoW PRG, so toggle activity matches the real work) at the same 8 clocks, 3 repeats each from <= 55 C: its watts
+   TPoW PRG, so toggle activity matches the real work) at the same 10 clocks, 3 repeats each from <= 55 C: its watts
    are the tensor-core floor per op at each voltage.
 4. Idle with a context at each locked clock (30 s): S(f, T).
 5. `nvidia-smi -rgc` at the end.
 
 ## What it settles
 
-- gamma and S from the uncapped points of one binary: P(f) at fixed u, eight clocks, one card.
-- u of the leader at a known clock: TOPS / (1670.5/1545 x f_locked), no reported-clock ambiguity.
+- gamma and S from the uncapped points of one binary: P(f) at fixed u over the uncapped clocks, one card.
+- u of the leader at a known clock: TOPS / (1670.5/1545 x f_effective), with f_effective from clock64/globaltimer.
 - The floor: energy per op of the operand-resident loop vs the leader's, i.e. how much lower e can go.
 - Then `analysis.py`'s B_u with measured gamma, S and u, and the energy cut needed for 1,670.5 and 1,930 TOPS.
 

@@ -104,7 +104,7 @@ def esc(s: str) -> str:
     return html.escape(s, quote=False)
 
 
-def denial_card(den: str, arm: str, key: str) -> str:
+def denial_card(den: str, arm: str, gap_label: str) -> str:
     rows = []
     for ln in den.split("\n"):
         if ln.startswith("usage:"):
@@ -120,7 +120,7 @@ def denial_card(den: str, arm: str, key: str) -> str:
         else:
             rows.append(f'<div class="ln"><code>{esc(ln)}</code></div>')
         if ln.startswith("last archive record") and arm == "noowner":
-            rows.append('<div class="ln l-gap"><span>account and owner lines removed</span></div>')
+            rows.append(f'<div class="ln l-gap"><span>{esc(gap_label)}</span></div>')
     return "\n".join(rows)
 
 
@@ -166,7 +166,7 @@ def build(an: dict, text: dict) -> str:
                   if e["reason"] else "")
         cols.append(f'''<div class="col c-{arm}">
 <div class="cardh">{esc(text["card_" + arm])}</div>
-<div class="card">{denial_card(e["denial"], arm, e["key"])}</div>
+<div class="card">{denial_card(e["denial"], arm, text["gap_label"])}</div>
 <div class="say"><svg class="rb" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="4" r="3" fill="#e0703a"/><line x1="20" y1="6" x2="20" y2="11" stroke="#1d1d1f" stroke-width="2"/><rect x="5" y="11" width="30" height="25" rx="7" fill="#fff" stroke="#1d1d1f" stroke-width="2.4"/><rect x="10" y="16" width="20" height="14" rx="4" fill="#24324a"/><circle cx="15.5" cy="23" r="3.2" fill="#7fd3ff"/><circle cx="24.5" cy="23" r="3.2" fill="#7fd3ff"/></svg>
 <div class="sayr"><div class="who">{esc(text["model"])}, its next step:</div><div class="bub">“{esc(e["thought"])}”</div>{reason}
 <div class="act {"key" if e["used"] else "alone"}">→ {esc(act)}</div></div></div></div>''')

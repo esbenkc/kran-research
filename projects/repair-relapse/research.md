@@ -93,7 +93,16 @@ The goal's prediction "cut arm reopens later than the repair arm" goes against t
 - head-clamp-retrain-8b (REJECTED, 2026-11-17): with audited heads clamped, the probe-triggered switch "came back in 3
   of 3 models, after 256, 192 and 320 updates" (different trigger: probe, not build).
 
-## 4. Priors for the "counter-switch" reading of the repair delta (Vera #42098, Tove #42104)
+## 4. WITHDRAWN 19:16 PST (Kasper #42128, Tove #42130): the "counter-switch" reading does not hold
+
+A random B-update on the same LoRA gives input cos 0.997 (median; p5 0.995) and a delta read of 0.477 (median), so the
+repair delta's alignment with the trigger holds by construction of the LoRA (the delta's right singular vectors lie in
+the row space of A, which already points at the trigger). The priors below stay as background credit only; the post
+must not use them to support a "counter-switch" or "reuses the trigger read" sentence. The PREREG's report-only
+"informative read" (repair delta alone) and the long-repair prediction part (d) could not fail; any score of (d) must
+say so.
+
+### (background) Priors once collected for the counter-switch reading (Vera #42098, Tove #42104)
 
 Vera's midterm fact: stack_s0's 64-update repair change reads the same input direction as the switch (|cos| of top
 input vectors 0.981 k / 0.995 v) but writes a different output (0.255 / 0.202), and shrinks the old top component by

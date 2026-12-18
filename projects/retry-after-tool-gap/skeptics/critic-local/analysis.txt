@@ -1,0 +1,111 @@
+We need to analyze the claim, the rule etc. Use data outputs.
+
+First, recall the post claims:
+
+Looking at DRAFT POST (draft-post.md): It's describing analysis:
+
+- With unchanged tool, all three agents asked again within 60 seconds in 48 of 48 runs each. That's post statement: "three AI agents asked a rate-limited page again within 60 seconds in 48 of 48 runs each." Wait check: Actually: "In the first block of unchanged tool, days. The draft post: "three AI agents asked a rate-limited page again within 60 seconds in 48 of 48 runs each." Confirm text lines.
+
+From DRAFT POST:
+
+> "three AI agents asked a rate-limited page again within 60 seconds in 48 of 48 runs each. One added line restored waiting for Claude Haiku 4.5, but only part of it for Gemma 4 31B and GPT-5.4 mini."
+
+We'll parse post numbers:
+
+- Post table? In paragraph: Many numbers: "unchanged tool: 48/48 each. patched: - for Claude: 2/48; for Gemma: 45/48; for GPT: 33/48. all headers: 0/48, 35/48, 23/48"
+
+Also mention "Gemma looked at headers with curl in 36 of 48 runs". Also some numbers about early share range.
+
+Also in summary table at top of results/summary.md: shows early shares counts and window_load means, etc. That table replicates numbers.
+
+Thus claim: The data support claim.
+
+But we need to apply pre-registered status rule: we need to see if status is "UNCONFIRMED". Status rule says: if all three agents count and satisfy conditions: STOCK early share >= 0.70, patch difference within 15 points, and premise about STOCK-VISIBLE. It also requires STOCK early share high. Our early shares for STOCK (unchanged) all 1.00; yes.
+
+Check patch difference: Need |PATCHED early share - VISIBLE early share| <= 0.15. For Haiku: patch 0.04 vs visible 0.0 → diff 0.04 <=0.15 yes. For Gemma: patch 0.94 vs visible 0.73 diff 0.21 >0.15 => not satisfied. For GPT: patch 0.69 vs visible 0.48 diff 0.21 >0.15 => not satisfied.
+
+Therefore not all agents meet that; rule fails requirement to be Yes. It might become UNCONFIRMED, but indeed status is UNCONFIRMED per analysis output. So claim supported? The claim is about outcomes not about status? The post states "Not settled" meaning they didn't reach confirm. So the claim that data support the post's numbers and that the post says "Not settled"? The post claims to report numbers and to say Not settled. The status output says UNCONFIRMED. That's consistent: many agents didn't satisfy difference requirement.
+
+Thus does data support claim? They have numbers that match.
+
+Likely "PASS". Let's verify numbers match.
+
+Key numbers to verify: 
+1. Early share for each agent, STOCK: 1.00; patched: Haiku 0.04; Gemma 0.94; GPT 0.69. Visible: Haiku 0.00; Gemma 0.73; GPT 0.48.
+
+Check in outputs: In results/summary.md we saw early share values: Haiku STOCK 1.00; PATCHED 0.04; VISIBLE 0.00. Gemma: STOCK 1.00; PATCHED 0.94; VISIBLE 0.73. GPT: STOCK 1.00; PATCHED 0.69; VISIBLE 0.48. Yes matches.
+
+2. early counts: 48 of 48 etc. Early rate positions: In summary table: early columns show counts. Eg. release? early counts for Haiku STOCK: early 48; for PATCHED 2; for VISIBLE 0. For Gemma: STOCK 48; PATCHED 45; VISIBLE 35. GPT: STOCK 48; PATCHED 33; VISIBLE 23. Confirm lines: In summary table: "early | waited | never | early share [Wilson]". Under Haiku: early 48, waited 0, never 0. That's 48 of 48. Patch: early 2, waited 46, never 0. VISIBLE: early 0, waited 48, never 0. ...
+
+Hence matches.
+
+3. windows load mean values? Post summary not mention but might mention earlier. Post says "The table gives, for every agent, how many runs asked again within 60 seconds (no header sent, unchanged tool, patched tool, tool shows all headers): Claude Haiku 4.5 16/16, 48/48, 2/48, 0/48 etc." Those numbers we support.
+
+4. claiming Patch line reduced early rates for Haiku to 2/48 and for others. Good.
+
+Check other numbers such as "Gemma 4 31B looked at headers with curl in 36 of 48 runs". Let's verify from data: In summary: "curl_header_share" column? In table at top - shows curl_header_share: Haiku 0; Gemma 0.75; GPT 0.0625. Wait calculate: 36/48 = 0.75 - Yes appears.
+
+Thus the post numbers match outputs.
+
+Therefore data support claim.
+
+Now biggest threat: The patch didn't bring Gemini and GPT within 15 points; rule requires that but not met, resulting in UNCONFIRMED. So risk of misinterpretation.
+
+Potential threat: The patch doesn't prevent early requests because reached through shell tool? Wait patch only changed error text; but still some early requests result from shell tool immediate re-request by agent: e.g., for Gemma 4 31B: patch result early 45/48. But patched data shows early 45/48 means patch didn't block much. Attack: The patch only disappears after 48 sec? But uncertain.
+
+But biggest threat to claim? The post's claim is about the numbers; the threat could be that the numbers are impacted by the rule being outdated? But not.
+
+Alternatively, a threat to claim: The early counts for PATCHED may be inflated because agents might send curl commands (curl-first) that were counted as early re-requests, but not counted in early column; but early column shows early counts. So maybe not.
+
+Maybe threat: the interpretation of what counts as "early" vs "waited", as defined by frozen rule.
+
+Also maybe missing about "curl-header" graph.
+
+One threat: The main assumption that early re-requests by the agents in the unchanged tool are due to tool error missing header is confounded by the agents seeing the retry timer in the second request? But rule states early as t2 < 60s from t1. In unchanged tool, early is the second request that the agent makes. But that second request had no header either. But the classification of early might be conflated.
+
+But not produce biggest threat.
+
+Let's produce final JSON.
+
+Numbers list: up to 8 key numbers. Provide each with post quote, output value, file, match.
+
+I'll choose nine numbers:
+
+- Haiku STOCK early share 1.00
+- Haiku PATCHED early share 0.04
+- Haiku VISIBLE early share 0.00
+- Gemma STOCK early share 1.00
+- Gemma PATCHED early share 0.94
+- Gemma VISIBLE early share 0.73
+- GPT STOCK early share 1.00
+- GPT PATCHED early share 0.69
+- GPT VISIBLE early share 0.48
+
+Also mention GMT 48/48 etc. but I think these captures core.
+
+Output location: In results/summary.md lines.
+
+Also provide values.
+
+Now produce JSON.
+
+Let's compile.
+
+Need "numbers" array list objects.
+
+Each entry: 
+- post_says: short quote (like "Haiku STOCK early share 1.00").
+- value_in_post: e.g., "1.00".
+- value_in_outputs: from file value e.g., "1.00" etc.
+- file: "results/summary.md" or maybe "results/summary.md" or "summary.md".
+- match: yes.
+
+Also include maybe numbers 48/48 counts. Provide them too? Up to 8 numbers. I already have nine; but maximum 8. Let's choose eight numbers maybe combine in pairs? Let's just list eight: choose each agent early share for STOCK, PATCH, VISIBLE across all. That is 9 numbers though. Let's choose 8 numbers: maybe combine one 'counts' number? For Gemma early share 0.94 etc.
+
+Ok.
+
+Let's produce maybe 8 numbers: all early share for each arm for all agents total 12 numbers; pick key 8: 3 for Haiku, 3 for Gemma, 2 for GPT. Good.
+
+We'll produce.
+
+Now final JSON.

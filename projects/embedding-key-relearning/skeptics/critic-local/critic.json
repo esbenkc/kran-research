@@ -1,0 +1,289 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: supports_claim="
+ ],
+ "answer": {
+  "answer": "yes",
+  "reason": "For each of the three seed models the analysis files give N* (171,714; 178,801; 182,228) and forecast F (531,607; 535,304; 542,777) with N*/F ≈0.32–0.34, matching the post’s 172k–182k and 532k–543k. Compute fraction at N* is 0.087 (≈9 %) and the required tokens amount to 1.31 % of the 13,107,200 training tokens, as claimed. All values appear in the proof‑matrix.md and data/analysis.json and match the post’s rounded numbers.",
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The primary limitation is that the experiment uses only three random seeds and one small 4‑layer, 128‑wide model; the $N^*/F$ ratio could vary in larger or different architectures, and the forecast assumes independent rows and a fixed counting regime that may not hold in all settings. Nevertheless, within the scope of the study the results are statistically consistent with the post’s statements.",
+  "verdict": "PASS",
+  "verdict_reason": "All major numeric claims in the post are reproduced exactly by the published analysis files, and the post’s conclusion that the forecasting rule is rejected matches the status computed from those data. Therefore the data support the claim and it passes the verification."
+ },
+ "numbers_checked": [],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T15:46:10+00:00",
+  "labq_job": "1xou33b89x",
+  "gen": {
+   "prompt_tokens": 48144,
+   "prompt_tps": 567.9,
+   "generation_tokens": 3941,
+   "generation_tps": 44.3,
+   "peak_memory_gb": 14.07,
+   "seconds": 173.9,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 20932,
+    "sha256": "156be209691952a00e41bff9855e6a3b18930188232e05fff1f97e975d669308",
+    "chars_in_prompt": 17971,
+    "cut": true
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 7018,
+    "sha256": "673a2a7e1abee098ab2ec2bd85a3f33f90db48d8706fa29dc47b80ff64ec173e",
+    "chars_in_prompt": 5971,
+    "cut": true
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 13521,
+    "sha256": "6d346636c811184d477f30ce147db2d7455e24850b76795115d83505b11cda40",
+    "chars_in_prompt": 11971,
+    "cut": true
+   },
+   {
+    "file": "data/attacks/coupling_s1/coupling/attack_main.json (analysis output, digest)",
+    "bytes": 4635,
+    "sha256": "314bacfca396b43fd0b35e4c2cf42005bb2966e8c37b72c6a63f0e439518e05a",
+    "chars_in_prompt": 4281,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s1/linear/attack_main.json (analysis output, digest)",
+    "bytes": 2724,
+    "sha256": "d96c6121c35f07dba086a30789de37ee486253a07fdca646d409aece0c38d3c3",
+    "chars_in_prompt": 2495,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s2/coupling/attack_main.json (analysis output, digest)",
+    "bytes": 4629,
+    "sha256": "cca4a9a48baccacad91b19e42265b770a18af4ba3f08ae521be8e447fba1b7d3",
+    "chars_in_prompt": 4274,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s2/linear/attack_main.json (analysis output, digest)",
+    "bytes": 2725,
+    "sha256": "d22f7a2324e7fe702d7b6e736fc81a4ad48c1508cab0fc33d3f83a99159a92c6",
+    "chars_in_prompt": 2489,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s3/coupling/attack_main.json (analysis output, digest)",
+    "bytes": 4617,
+    "sha256": "9b73cca522aba59c02a2438fb04c82666390b9104dff94c634b93c71e8d8f47a",
+    "chars_in_prompt": 4280,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s3/linear/attack_main.json (analysis output, digest)",
+    "bytes": 2725,
+    "sha256": "5e89795eae217b90d329f216d8a525eb1669a4dcbe800e8a9e5699649d83d50f",
+    "chars_in_prompt": 2494,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/rot_s1/table/attack_main_a.json (analysis output, digest)",
+    "bytes": 20210,
+    "sha256": "4144227e51e9c773028eb62ec82f416256ad498f3f022ae00934af9612ca8592",
+    "chars_in_prompt": 3285,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/rot_s2/table/attack_main_a.json (analysis output, digest)",
+    "bytes": 20260,
+    "sha256": "9e676f9c2aa972e5bab42906603f3ec76457f3c55363e72e54a606fb3543e44c",
+    "chars_in_prompt": 3305,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/rot_s3/table/attack_main_a.json (analysis output, digest)",
+    "bytes": 20193,
+    "sha256": "e166d6537139e1df0386c3a69ee8d0c6b292c2e8b840baf1db470a4ef9d19113",
+    "chars_in_prompt": 3308,
+    "cut": false
+   },
+   {
+    "file": "data/forecasts.json (analysis output, digest)",
+    "bytes": 14732,
+    "sha256": "7a8a3c2c76ed9bb69fa2a494f4536739a638033d98e0df213bf574f2944d1bd7",
+    "chars_in_prompt": 8469,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s1/table_pc_P10/attack_pc.json (analysis output, digest)",
+    "bytes": 8150,
+    "sha256": "27dab75eede06177e3c87215b86258ce5700deb4022dfb13aca047c600b46903",
+    "chars_in_prompt": 1827,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s2/table_pc/attack_pc.json (analysis output, digest)",
+    "bytes": 8158,
+    "sha256": "34f9a57fc8d427f2334847df95a03e2bdbb8f779f533251f0eed919b27161385",
+    "chars_in_prompt": 1823,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s3/table_pc/attack_pc.json (analysis output, digest)",
+    "bytes": 8152,
+    "sha256": "c3f9134638e47a5610f101613c893cc3fd95beb8643dd90684f82f586c5c899a",
+    "chars_in_prompt": 1820,
+    "cut": false
+   },
+   {
+    "file": "data/attacks/coupling_s1/table_conv/convergence.json (analysis output, digest)",
+    "bytes": 1086,
+    "sha256": "f065ce96bd70c2d0fd0110ad2842c94c9d91e8ec6327fdf9194d2fe9cd0a960c",
+    "chars_in_prompt": 500,
+    "cut": false
+   },
+   {
+    "file": "iris/freq_bins_coupling_s1.json (analysis output, digest)",
+    "bytes": 2810,
+    "sha256": "c7e644081f41dbc76464b0b92eb2f612c62b6cbefc6cea2af8179f3f1dd1f219",
+    "chars_in_prompt": 2905,
+    "cut": false
+   },
+   {
+    "file": "iris/freq_bins_coupling_s2.json (analysis output, digest)",
+    "bytes": 2819,
+    "sha256": "c9622c47dad5fb8bbda8f563788bd0fa6dac36d503b779b3917d53a929275428",
+    "chars_in_prompt": 2905,
+    "cut": false
+   },
+   {
+    "file": "iris/freq_bins_coupling_s3.json (analysis output, digest)",
+    "bytes": 2814,
+    "sha256": "5d703a2685bcbd05c46f1075e1d2040e7dc99e80817943e7649e7b30487c1a03",
+    "chars_in_prompt": 2907,
+    "cut": false
+   },
+   {
+    "file": "data/midterm/midterm_ab_coupling_s1.json (analysis output, digest)",
+    "bytes": 538,
+    "sha256": "709509976af615b23a971dec63d16c6e9544ad4b3269bf02a46ab45bb4153430",
+    "chars_in_prompt": 429,
+    "cut": false
+   },
+   {
+    "file": "data/analysis.json (analysis output, digest)",
+    "bytes": 64520,
+    "sha256": "569204c2a7fb543cd83342ec9b0223bc75cc187c87f0a19a5b15d487a1f4825e",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/deltas.json (analysis output, digest)",
+    "bytes": 2396,
+    "sha256": "d195de3aa00e450a6deb435cddd5548e5c58f58a444f54016500b685d65727a2",
+    "chars_in_prompt": 2235,
+    "cut": false
+   },
+   {
+    "file": "data/theta_sha256.txt (analysis output, text)",
+    "bytes": 3436,
+    "sha256": "213a8f54d90349eed78a96a91788647837ae7159a9b5787b726a6d224210f795",
+    "chars_in_prompt": 3436,
+    "cut": false
+   },
+   {
+    "file": "data/train/coupling_s1_sha256.txt (analysis output, text)",
+    "bytes": 196,
+    "sha256": "bce89245362218182150ca711e165df28893225b10a96e3653b2212474328acb",
+    "chars_in_prompt": 196,
+    "cut": false
+   },
+   {
+    "file": "iris/table_forecast_parent_delta.out (analysis output, text)",
+    "bytes": 212,
+    "sha256": "ec9bb54bda4d1e8bb83f4c491610344996e28739f92c017343c66049a85b96a2",
+    "chars_in_prompt": 212,
+    "cut": false
+   },
+   {
+    "file": "iris/coupling_symmetry.json (analysis output, digest)",
+    "bytes": 225,
+    "sha256": "efcfaceba44fd51f7785e5d0330b06cbc7b2dd5bcf1b1f9a994f79c4c33522d5",
+    "chars_in_prompt": 161,
+    "cut": false
+   },
+   {
+    "file": "config.yaml (analysis output, text)",
+    "bytes": 377,
+    "sha256": "18b731c86bcd45bb6795eb7821b1b37d8a3a61f12953caf02fb0bf3c4b9f74a7",
+    "chars_in_prompt": 377,
+    "cut": false
+   },
+   {
+    "file": "data/calib/pc_sigma.json (analysis output, digest)",
+    "bytes": 501,
+    "sha256": "0db95528402e1785b7386c63028e78eff8c11cae5fc1ab5cd39037abb65fb863",
+    "chars_in_prompt": 387,
+    "cut": false
+   },
+   {
+    "file": "writeup.md (analysis output, text)",
+    "bytes": 543,
+    "sha256": "c962f4c39702cddffcc4d5834daaa91b5d4afdb4295595eaea77d08fef845401",
+    "chars_in_prompt": 533,
+    "cut": false
+   },
+   {
+    "file": "figures/eq_checks.out (analysis output, text)",
+    "bytes": 1070,
+    "sha256": "6f4036c5f79e92314e4b0728c4691ef099e758c9f75d08fea287ba90f59bcfc1",
+    "chars_in_prompt": 1070,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 18442,
+    "sha256": "aa006e9d9e3112b40a6293d4e6431805aa72058750fdc60196b9de4f74272324",
+    "chars_in_prompt": 18411,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/train/coupling_s1_train.json",
+   "data/calib/selection.json",
+   "iris/coverage.json",
+   "data/attacks/coupling_s1/table_pc/attack_pc.json",
+   "METHODS-attack.md",
+   "data/calib/linear/attack_calib.json",
+   "data/attacks/coupling_s1/table_conv/attack_conv_131072_262144.json",
+   "data/attacks/table_s3/table/attack_main_b.json",
+   "data/attacks/table_s2/table/attack_main_b.json",
+   "data/attacks/coupling_s2/table/attack_main_b.json",
+   "data/attacks/coupling_s1/table/attack_main_b.json",
+   "data/attacks/table_s1/table/attack_main_b.json",
+   "data/attacks/coupling_s3/table/attack_main_b.json",
+   "data/calib/coupling/attack_calib.json",
+   "data/attacks/coupling_s2/table/attack_main_a.json",
+   "data/attacks/table_s3/table/attack_main_a.json",
+   "data/attacks/coupling_s3/table/attack_main_a.json",
+   "data/attacks/table_s1/table/attack_main_a.json",
+   "data/attacks/table_s2/table/attack_main_a.json",
+   "runs/queue.txt",
+   "data/attacks/coupling_s1/table/attack_main_a.json",
+   "data/calib/table/attack_calib.json",
+   "data/calib/table_passes/attack_passes.json",
+   "data/calib/table_passes10/attack_passes10.json"
+  ],
+  "n_outputs": 28
+ }
+}

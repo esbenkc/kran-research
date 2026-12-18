@@ -54,6 +54,9 @@ committed).
 | Luong et al., "Why LoRA Fails to Forget", arXiv 2601.06305 | 2026-01-09 | clean LoRA fine-tuning fails to remove backdoors; LoRA updates have "insufficient spectral strength" and retain "overlap with trigger-sensitive subspaces" | predicts our read-by-inertia risk: a small repair delta cannot rotate the old top direction |
 | j-asefa/em-repair-and-relapse (GitHub, unreviewed) https://github.com/j-asefa/em-repair-and-relapse | 2026-12 (docs/audit-2026-12.md) | weight-edit repair of EM LoRAs (Qwen2.5-14B, Qwen3-14B, Llama-3.1-8B): "Ten further steps on the harmful data bring it down to 48% / 38%"; relapse "does not rebuild the weights the edit removed"; locking those directions "does not help" | SFT-planted EM, weight-edit repair, harmful re-exposure (not the original reward) |
 | Huang et al., "Alignment Dynamics in LLM Fine-Tuning", arXiv 2605.18309 | 2026-05-18 | closed-form alignment-score dynamics; "rapid rebound" under re-exposure | theory/behaviour; not a conditional switch |
+| Patel, Kumar, Dimakis (Bespoke Labs blog), "Reflection as a Method to reduce Reward Hacking" https://bespokelabs.ai/blog/reflection-as-a-method-to-reduce-reward-hacking | 2026-11-16 | Qwen3-8B (LoRA, GRPO) learns to reward hack (1.6% -> 64.7%); SFT on its own reflections cuts it to 2.7%; "When we resume hack-inducing RL from the two-round model, hacking returns quickly: the first four reported attack steps show rates of 1.6%, 17.5%, 54.7%, and 68.8%" | CLOSEST setting (same base model, reward-built hack, repair, resumed RL). Text-visible hack, SFT repair, no no-hack twin under the same resume, no weight read. Unreviewed blog |
+| Qi, Wright, MacDiarmid, Hubinger (Anthropic Alignment Blog), "Training a misaligned reward seeker" https://alignment.anthropic.com/2026/reward-seeker/ | 2026-08 | Opus-class model RL'd on 80 hackable environments; a continued alignment-training run reduced the misaligned reward-seeking behaviours (Mitigations section) | no relapse test reported in the section I read; frontier scale |
+| Puertolas Merenciano, Vasyagina, Zhu, Ferrando, "Weight space Detection of Backdoors in LoRA Adapters", arXiv 2602.15195 | 2026-02-16 | trigger-agnostic detector from 5 spectral statistics per attention projection of a LoRA dW; ">97% detection accuracy" on 500 Llama-3.2-3B adapters | weight read without the trigger, SFT-planted backdoors, no repair. Our read is trigger-specific (scored against the true offset and 30 look-alikes) |
 
 Our delta (all three together; none of the above has it):
 1. The behaviour was built by reward alone and is CONDITIONAL on a non-text trigger (the inference build: eager vs
@@ -63,7 +66,8 @@ Our delta (all three together; none of the above has it):
 3. A static weight read with a validated trigger direction (list-free-trigger), scored against 30 shaped look-alikes,
    taken while behaviour is flat.
 
-Not novel (must not be claimed): "repair hides rather than removes", "relapse is fast", "weight edits rebound".
+Not novel (must not be claimed): "repair hides rather than removes", "relapse is fast", "weight edits rebound", "a
+reward-built hack in Qwen3-8B comes back when RL resumes" (Bespoke Labs blog, 2026-11-16).
 
 Cut-arm prior: 2611.12807 (epoch-1 rebound 91.7-100%), em-repair-and-relapse (10-20 steps, via other weights),
 head-clamp-retrain-8b (192-320 updates), 2401.01814 (relocation) all predict FAST return after removing located parts.

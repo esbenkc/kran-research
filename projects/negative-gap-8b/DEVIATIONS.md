@@ -15,14 +15,21 @@ None of these changes the status rule, a threshold or the primary metric.
 - Intent unchanged (the cues are the parent's); the check is stronger (per seed and per cue). Effect on the result:
   none.
 
-## D2 (logged 2026-12-18 16:21 CET, before any data run) — job layout: two sequential jobs instead of one
+## D2 (logged 2026-12-18 16:21 CET, updated 16:38 CET, before any data run) — job layout: three sequential jobs instead of one
 
 - PREREG s4 (outside the FROZEN RULE) says one process with 15 LoRA slots.
 - Fact: the frozen-code smoke at 15 slots (A+B tails main_s*_k4_end, throwaway streams +990000, `smoke/` only,
   16 updates; `logs/smoke3/run.log`, `mem.log`) peaked at 10.24 GB footprint (/usr/bin/time), above the compute
   gate's 8.5 GB start condition (Vera #42866). Bruno #42923.
-- What runs instead: job A = MAIN + PEN-ONLY (10 slots, the status arms), then job B = NOISE + C-ONLY (5 slots),
-  each alone on the mini. Every record keeps its own frozen streams (roles/prompts 180000 + s, sampler 190000 + s,
-  NOISE pick 200000 + s), so each record sees the same prompts, roles and samples as in one 15-slot process.
-- Effect on the result: none expected on the status arms. A different batch width can change float rounding on MPS;
-  the per-seed MAIN vs PEN-ONLY pairing is unaffected because both run in job A. G4 (wall-stop) still applies to job A.
+- First fix tried: two jobs (MAIN + PEN-ONLY 10 slots, then NOISE + C-ONLY 5 slots). The 10-slot smoke still
+  peaked at 9.36-9.90 GB (`logs/smokeA`, `smokeA2`; Bruno #42926), so it was not started.
+- What runs instead (Bruno #42930, Vera compute-gate PASS #42931): three sequential 5-slot jobs, each alone on the
+  mini, in this order: J3A2 = PEN-ONLY s5-9 (first, so the midterm S10 is read before more compute; Kasper #42928,
+  Tove #42929), then J3A1 = MAIN s5-9, then J3B = NOISE s5-6 + C-ONLY s5-7. The setup b re-solve forward now runs
+  in 40-row chunks (was 160) with empty_cache; b and L(0) are unchanged on the smoke tails. 5-slot smoke
+  (`logs/smokeM2`, throwaway streams +990000, `smoke/` only): peak footprint 6.84 GB, 4.34 s/update.
+- Every record keeps its own frozen streams (roles/prompts 180000 + s, sampler 190000 + s, NOISE pick 200000 + s),
+  so each record sees the same prompts, roles and samples as in one 15-slot process.
+- Effect on the result: MAIN and PEN-ONLY of a seed now run in different processes. Their prompts, roles and
+  samples are still identical per step (same streams); only float rounding can differ with batch composition on MPS.
+  No effect on the status rule; G4 (wall-stop) applies to every job.

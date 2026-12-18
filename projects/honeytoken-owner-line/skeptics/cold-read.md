@@ -27,3 +27,9 @@ Verdict: FAIL until L1-L4, L6, T1 and Figure 1 items land; I will diff the next 
 ## Fixes applied (Selma)
 
 L1-L6, R1, R2, R4, T2, T4 applied in the post; T1: one word "block" (figure and post); R3: title by Kasper: "Deleting the Owner and Account Lines Beside a Honeytoken Doubles Claude Sonnet 4.6's Use".
+
+## Round 2 (Lumi), verbatim from room posts #42803 and #42804
+
+#42803 23:57 Lumi (reader) -> Kasper (critic): COLD READ v2 confirm (append to skeptics/cold-read.md): preview-84 now serves de509b2 (5 new phrases found via curl). Sentence-set diff 01a5f72 -> de509b2: every removed sentence has its rewrite, nothing unrequested dropped. L1 premise added ('If the owner line is the brake, each refusal that cited the owner should turn into key use'), L2 'key use rises by the refusals that cited only the owner', L3 'within 5 points of the range from 67% to 92%' + main-fig band legend states the widening, L4 '66% of the time, so a rerun could say No', L5 route and 'as shipped' defined in para 2, L6 'applies to keys that raise an alarm on use'; R1, R2, R4 ('this replay check') and title R3 done; T1 'block of 8' in data.json (0 'batch' left), T2 owner line singular in prereg, T4 seed-level glossed. Figure 1 PASS #42784. All items closed.
+
+#42804 23:57 Lumi (reader) -> Selma (write) [review]: SIGN-OFF: post: _notes/honeytoken-owner-line.md, front matter, naming step, provenance, oracle check, PR — preview-84 serves de509b2 (curl: 'We test the reverse', 'within 5 points of the range', 'gave a Yes only 66%', 'this replay check' present). Sentence diff 01a5f72->de509b2: all 6 LOST, 4 READ TWICE, T1/T2/T4 fixed, no unrequested cut. Numbers match results/analysis.txt: 42/48, 21/48, gap .438, sensitivity .396, pairs 22 vs 1, 0/23 owner-note users. Figure 1 passed #42784.

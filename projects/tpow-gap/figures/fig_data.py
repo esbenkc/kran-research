@@ -67,13 +67,14 @@ def main() -> None:
     shown = [r for r in runs if YLO <= float(r["tops"]) <= YHI and XLO <= float(r["f"]) <= XHI]
     pair = b["report_only"]["base_on_two_nvl_hosts"]
     data = dict(
-        title="At today's energy per operation, a fully busy H100 NVL lands next to the 10% line",
+        title="Not settled: how the clock is read decides whether a fully busy H100 NVL lands above or below the 10% line",
         subtitle=("TPoW-v1 is a proof of work made of 8-bit matrix math. Each dot is one ranked run on an H100 NVL "
                   f"capped at 400 W ({len(runs)} runs, {len(shown)} in view), placed at the main (SM) clock speed the GPU "
                   "reported. Tensor cores are the GPU's matrix-math units. The pink curve is the speed that the fastest "
                   f"public run's energy per operation allows at the measured {p_eff:.0f} W. Where it meets the 'all tensor "
                   "cores busy' line is our model's answer. Our question asks whether that is more than 10% above the "
-                  f"public best ({b['R_public']:,.0f} TOPS). The model failed the check we set before the fit."),
+                  f"public best ({b['R_public']:,.0f} TOPS). The model failed the check we set before the fit, and two later "
+                  "corrections land on both sides of the line, so the answer is not settled."),
         x_label="Reported SM clock (MHz) →", y_label="↑ Verified throughput (TOPS)", x_short="SM clock (MHz) →",
         y_short="↑ TOPS",
         domain=dict(x=[XLO, XHI], y=[YLO, YHI]),

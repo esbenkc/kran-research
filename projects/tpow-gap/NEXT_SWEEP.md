@@ -19,8 +19,9 @@ One NVIDIA H100 NVL 94GB at `nvidia-smi -pl 400`, root (for `-lgc`), CUDA >= 12.
    and log `nvidia-smi --query-gpu=clocks.sm,power.draw,temperature.gpu,clocks_throttle_reasons.active --format=csv -lms 20`
    in parallel (20 ms, not the harness's 100 ms, to avoid the sampling gap of arXiv 2312.02741).
    A run whose throttle reasons show the power cap at a locked clock is marked capped and kept separate.
-3. One operand-resident `wgmma` INT8 loop (no global loads in the loop) at the same 8 clocks: its watts are the
-   tensor-core floor per op at each voltage.
+3. One operand-resident `wgmma` INT8 loop (no global loads in the loop) with SHA-uniform operands (bytes from the
+   TPoW PRG, so toggle activity matches the real work) at the same 8 clocks, 3 repeats each from <= 55 C: its watts
+   are the tensor-core floor per op at each voltage.
 4. Idle with a context at each locked clock (30 s): S(f, T).
 5. `nvidia-smi -rgc` at the end.
 
@@ -30,5 +31,13 @@ One NVIDIA H100 NVL 94GB at `nvidia-smi -pl 400`, root (for `-lgc`), CUDA >= 12.
 - u of the leader at a known clock: TOPS / (1670.5/1545 x f_locked), no reported-clock ambiguity.
 - The floor: energy per op of the operand-resident loop vs the leader's, i.e. how much lower e can go.
 - Then `analysis.py`'s B_u with measured gamma, S and u, and the energy cut needed for 1,670.5 and 1,930 TOPS.
+
+## The yes/no it settles
+
+The same frozen question as `tpow-gap`: does a dense kernel at the leader's energy per op have more than 10 %
+headroom over the public best (B_u >= R_public / 0.90) on one 400 W H100 NVL? With gamma, S and the leader's u measured
+on one card, the 12-scenario grid collapses to one value plus measurement error, and the clock-reading problem that
+failed this run's check is gone. The floor loop adds a second number: the energy cut a private kernel would need to
+reach 1,670.5 and 1,930 TOPS, against a measured floor instead of an assumption.
 
 Pre-register the bar before the sweep (Lab trust rule 3). A new PREREG goes in a new project dir.

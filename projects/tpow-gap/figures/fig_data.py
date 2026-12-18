@@ -68,9 +68,12 @@ def main() -> None:
     pair = b["report_only"]["base_on_two_nvl_hosts"]
     data = dict(
         title="At today's energy per operation, a fully busy H100 NVL lands next to the 10% line",
-        subtitle=(f"Each dot is a ranked TPoW-v1 run at the 400 W cap ({len(runs)} runs, {len(shown)} in view). "
-                  "The pink curve is the speed the leader's energy per operation allows at the cap's measured "
-                  f"{p_eff:.0f} W. Where it meets the 'all tensor cores busy' line is the model's answer."),
+        subtitle=("TPoW-v1 is a proof of work made of 8-bit matrix math. Each dot is one ranked run on an H100 NVL "
+                  f"capped at 400 W ({len(runs)} runs, {len(shown)} in view), placed at the main (SM) clock speed the GPU "
+                  "reported. Tensor cores are the GPU's matrix-math units. The pink curve is the speed that the fastest "
+                  f"public run's energy per operation allows at the measured {p_eff:.0f} W. Where it meets the 'all tensor "
+                  "cores busy' line is our model's answer. Our question asks whether that is more than 10% above the "
+                  f"public best ({b['R_public']:,.0f} TOPS). The model failed the check we set before the fit."),
         x_label="Reported SM clock (MHz) →", y_label="↑ Verified throughput (TOPS)", x_short="SM clock (MHz) →",
         y_short="↑ TOPS",
         domain=dict(x=[XLO, XHI], y=[YLO, YHI]),
@@ -104,8 +107,8 @@ def main() -> None:
             bar_short=f"10% line {b['B_bar']:,.0f}",
             leader=f"public best {fr['tops']:,.1f}",
         ),
-        legend=dict(runs="ranked run", curve="what the leader's energy per op allows (12 power assumptions)",
-                    adj="leader's clock scaled down 5% (added after the check failed)",
+        legend=dict(runs="ranked run", curve="what the fastest public run's energy per op allows (12 power assumptions)",
+                    adj="fastest public run's clock scaled down 5% (added after the check failed)",
                     alt="model fitted to the ranked card's clock (added after the check failed)", pair="one solver on two NVL cards",
                     bar="10% line"),
     )

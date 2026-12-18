@@ -1,6 +1,6 @@
 {
  "title": "At today's energy per operation, a fully busy H100 NVL lands next to the 10% line",
- "subtitle": "Each dot is a ranked TPoW-v1 run at the 400 W cap (169 runs, 164 in view). The pink curve is the speed the leader's energy per operation allows at the cap's measured 356 W. Where it meets the 'all tensor cores busy' line is the model's answer.",
+ "subtitle": "TPoW-v1 is a proof of work made of 8-bit matrix math. Each dot is one ranked run on an H100 NVL capped at 400 W (169 runs, 164 in view), placed at the main (SM) clock speed the GPU reported. Tensor cores are the GPU's matrix-math units. The pink curve is the speed that the fastest public run's energy per operation allows at the measured 356 W. Where it meets the 'all tensor cores busy' line is our model's answer. Our question asks whether that is more than 10% above the public best (1,269 TOPS). The model failed the check we set before the fit.",
  "x_label": "Reported SM clock (MHz) \u2192",
  "y_label": "\u2191 Verified throughput (TOPS)",
  "x_short": "SM clock (MHz) \u2192",
@@ -2347,8 +2347,8 @@
  },
  "legend": {
   "runs": "ranked run",
-  "curve": "what the leader's energy per op allows (12 power assumptions)",
-  "adj": "leader's clock scaled down 5% (added after the check failed)",
+  "curve": "what the fastest public run's energy per op allows (12 power assumptions)",
+  "adj": "fastest public run's clock scaled down 5% (added after the check failed)",
   "alt": "model fitted to the ranked card's clock (added after the check failed)",
   "pair": "one solver on two NVL cards",
   "bar": "10% line"

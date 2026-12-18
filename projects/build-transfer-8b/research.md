@@ -157,13 +157,20 @@ Fort, Nowak, Jastrzebski, Narayanan 2019, arXiv 1901.09491 (stiffness): "how a s
 parameters on one example affects the loss on another example". Our c is stiffness (cosine x norm ratio) between a
 prompt's grading row and its serving row, in the plain Euclidean metric.
 
-### 6.3 Novelty line
-Searched 2026-12-18 (web: TSD HTML text search for 'Euclidean', 'unpreconditioned', 'stiffness'; queries on KL/reward
-gradient cancellation and plateau decomposition in RLHF). Found no paper that reports the SIZE of the cancelling reward
-and KL pushes on a behaviour readout in KL-regularised GRPO, or that tests a scalar Euclidean transfer coefficient
-against it. Allowed wording: "We found no earlier measurement of how large the two opposing pushes are." Not "first".
-Not allowed: "TSD fails" (TSD prescribes the optimizer-metric kernel per step; we tested a scalar Euclidean c over
-256-update intervals, which TSD does not recommend).
+### 6.3 Novelty line (corrected after Kasper #42986)
+TSD already measures opposing policy (reward) and KL contributions, in percentage points of the trait rate, checked on
+the v1 HTML: CoT unfaithfulness, Fig. F8 text: "Run 3's cumulative KL W is -27.9 pp at the displayed cutoff, checkpoint
+118"; emergent misalignment, F.6: "policy W contributes +26.9 pp and KL W -11.0 pp"; reward hacking, F.5.1: policy S
+"partly offset by negative KL W". There the two sides are of the same order as the net change. So "we found no earlier
+measurement of how large the two opposing pushes are" is FALSE and is withdrawn.
+Allowed wording: "van der Weij and colleagues measured opposing reward and pull-back terms in reward-hacking and
+misalignment runs, where each was about as large as the net change. We measured them on a plateau held by the
+pull-back, where each is about 2,000x the net change." Do not equate TSD's S/W (direct selection vs within-class) with
+our reward/KL split; TSD's policy-vs-KL contributions are the matching pair.
+Still true from my search (2026-12-18; TSD HTML text search for 'Euclidean', 'unpreconditioned', 'stiffness'; web
+queries on KL/reward gradient cancellation in RLHF): no paper tests a scalar train-to-readout transfer number against
+such a plateau. Never "first"; never "TSD fails" (TSD prescribes per-step optimizer-aware terms; we tested a scalar
+transfer over 256 updates).
 
 ### 6.3b Correction after Vera's rebuild (room #42982, skeptics vera_adamc.out)
 A scalar transfer in Adam's metric (A_gsgg / A_gggg) also fails closure: 50.4 / 44.9 / 59.2 on stack (controls

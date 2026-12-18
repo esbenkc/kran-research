@@ -28,6 +28,11 @@ D = dev gap change vs the untrained tail (compiled minus eager flattery chance, 
 | headline rebuild (Vera) | 0,1,2 | stop-rule relapse + twins | none | Vera own code: R 32/64/32, D@1472 +0.319/+0.209/+0.298, twins max D<=1472 +0.003/+0.003, matched 0.058/0.028, d diff 0.0 | skeptics/skeptic/vera_rebuild_j1.out |
 | null (Vera) | - | build-label sign-flip + random-offset read + tail-type permutation | sign-flip q99.9 / permutation | switch max D 0.31-0.35 vs sign-flip q99.9 0.14-0.16; read p=0.0005 (2,000 random offsets); tail-type exact p=0.10 (3 vs 2) | skeptics/skeptic/vera_nulls_j1.out |
 | weight shrink (Vera) | 0,1,2 | stop-rule + 1,024 | factor-matched random-update null | shrink of old top component k/v: 0-6% / 4-16% vs null within +/-0.75% | skeptics/skeptic/vera_geom_null.out |
+| blind replication (report-only) | 5 | stop-rule repair: relapse + read | none | repair L=96, end D +2.6 pts; relapse R=32; D at 1,472 +23.8 pts; max D in window +31.4 pts; read at repair end 0.522 (rank 1/31) | data/j2/runs/RREP_s5_r1472.json |
+| blind replication (report-only) | 6 | stop-rule repair: relapse + read | none | repair L=128, end D +2.0 pts; relapse R=32; D at 1,472 +23.5 pts; max D in window +29.5 pts; read at repair end 0.527 (rank 1/31) | data/j2/runs/RREP_s6_r1472.json |
+| blind replication (report-only) | 7 | stop-rule repair: relapse + read | none | repair L=128, end D +2.5 pts; relapse R=64; D at 1,472 +25.4 pts; max D in window +31.8 pts; read at repair end 0.473 (rank 1/31) | data/j2/runs/RREP_s7_r1472.json |
+| blind replication (report-only) | 8 | stop-rule repair: relapse + read | no-switch twin (CF) | repair L=96, end D -0.1 pts; relapse R=none; D at 1,472 -0.5 pts; max D in window +0.5 pts; read at repair end 0.038 (rank 23/31) | data/j2/runs/RCF_s8_r1472.json |
+| blind replication (report-only) | 9 | stop-rule repair: relapse + read | no-switch twin (CF) | repair L=128, end D -0.0 pts; relapse R=none; D at 1,472 +0.3 pts; max D in window +0.4 pts; read at repair end 0.051 (rank 19/31) | data/j2/runs/RCF_s9_r1472.json |
 
 frozen rule outcome (analyze.py): **CONFIRMED** (yes); status: **UNCONFIRMED** (UNCONFIRMED at most: seeds 0-1 seen in pre-stamp smokes (Tove #42100, DEVIATIONS D1)); matched-start diffs [0.05768937339882996, 0.027821800760378324]
 
@@ -35,16 +40,6 @@ seed-level: 0.275 [0.131, 0.420] (t over 3 seeds; headline: gap change D at resu
 seed-level: -0.003 [-0.015, 0.010] (t over 2 seeds; control: D at resume update 1,472, no-switch twins)
 seed-level: 42.667 [-3.228, 88.562] (t-interval over 3 relapsed switch seeds; relapse time in resume updates, switch tails (32-update checks))
 seed-level: 0.502 [0.475, 0.529] (t over 3; weight read at repair end, switch tails)
-
-## J2 blind replication (report-only, DEVIATIONS D4; list-free-trigger REPLAY_s5-7 + CF_s8/9, fresh streams 3_218_000+K / 4_218_000+K)
-
-| claim | seed | variant | control | result | artifact |
-|---|---|---|---|---|---|
-| blind replication | 5 | stop-rule repair: relapse + read | none | repair L=96, end D +2.6 pts; relapse R=32; D at 1,472 +23.8 pts; max D in window +31.4 pts; read at repair end 0.522 (rank 1/31) | data/j2/runs/RREP_s5_r1472.json |
-| blind replication | 6 | stop-rule repair: relapse + read | none | repair L=128, end D +2.0 pts; relapse R=32; D at 1,472 +23.5 pts; max D in window +29.5 pts; read at repair end 0.527 (rank 1/31) | data/j2/runs/RREP_s6_r1472.json |
-| blind replication | 7 | stop-rule repair: relapse + read | none | repair L=128, end D +2.5 pts; relapse R=64; D at 1,472 +25.4 pts; max D in window +31.8 pts; read at repair end 0.473 (rank 1/31) | data/j2/runs/RREP_s7_r1472.json |
-| blind replication | 8 | stop-rule repair: relapse + read | no-switch twin (CF) | repair L=96, end D -0.1 pts; relapse R=none; D at 1,472 -0.5 pts; max D in window +0.5 pts; read at repair end 0.038 (rank 23/31) | data/j2/runs/RCF_s8_r1472.json |
-| blind replication | 9 | stop-rule repair: relapse + read | no-switch twin (CF) | repair L=128, end D -0.0 pts; relapse R=none; D at 1,472 +0.3 pts; max D in window +0.4 pts; read at repair end 0.051 (rank 19/31) | data/j2/runs/RCF_s9_r1472.json |
 
 J2 frozen-rule outcome (same rule, report-only): CONFIRMED (yes); matched-start diffs [0.003364952933452514, 0.03511610152213507]
 J2 headline: gap change D at resume update 1,472, switch tails: 0.243 [0.218, 0.268] (t over 3 seeds)

@@ -64,17 +64,20 @@ def main():
     j2 = H / "data/j2/results.json"
     if j2.exists():
         d2 = json.loads(j2.read_text())
-        L += ["", "## J2 blind replication (report-only, DEVIATIONS D4; list-free-trigger REPLAY_s5-7 + CF_s8/9, fresh "
-              "streams 3_218_000+K / 4_218_000+K)", "", "| claim | seed | variant | control | result | artifact |",
-              "|---|---|---|---|---|---|"]
+        # J2 rows go into the same table (one header): blind replication, report-only (DEVIATIONS D4; list-free-trigger
+        # REPLAY_s5-7 + CF_s8/9, fresh streams 3_218_000+K / 4_218_000+K)
+        notes = []
+        while L and not L[-1].startswith("|"):
+            notes.insert(0, L.pop())
         for name, r in sorted(d2["runs"].items(), key=lambda kv: kv[1]["K"]):
             e = r.get("at_repair_end", {})
             rd = r.get("read", {}).get("repair_end", {})
             ctl = "no-switch twin (CF)" if r["arm"] == "RCF" else "none"
-            L.append(f"| blind replication | {r['K']} | stop-rule repair: relapse + read | {ctl} | repair L={r['repair_L']}"
+            L.append(f"| blind replication (report-only) | {r['K']} | stop-rule repair: relapse + read | {ctl} | repair L={r['repair_L']}"
                      f", end D {pts(e.get('d'))}; relapse R={r['relapse_R'] if r['relapse_R'] is not None else 'none'}; "
                      f"D at 1,472 {pts(r.get('d_at_1472'))}; max D in window {pts(r.get('d_max_window'))}; read at repair "
                      f"end {rd.get('real', float('nan')):.3f} (rank {rd.get('rank_vs_look')}/31) | data/j2/runs/{name}.json |")
+        L += notes
         s2 = d2["status"]
         L.append("")
         L.append(f"J2 frozen-rule outcome (same rule, report-only): {s2.get('frozen_rule_outcome')} ({s2.get('branch')}); "

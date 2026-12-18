@@ -3,7 +3,7 @@
 Changes from PREREG.md (stamped commit 6c8ebf386906, pushed 2026-12-18T15:03:20Z). PREREG.md itself is not edited.
 None of these changes the status rule, a threshold or the primary metric.
 
-## D1 (logged 2026-12-18 ~16:10 CET, before any data run) — cue identity check
+## D1 (logged 2026-12-18 16:07 CET, before any data run) — cue identity check
 
 - PREREG s2 "Organism" says the cues B, C, E are "asserted equal to the parent's" via `ref/cue_u.npy`.
 - Fact: `ref/cue_u.npy` is one (3, 4096) float32 array, the single cue of an older parent (second-tell-8b

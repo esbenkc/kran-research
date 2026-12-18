@@ -29,3 +29,6 @@ Every change to PREREG.md after its pushed commit, and every pre-stamp event a r
   read BELOW the bar, p 0.50) was a room draft and was NOT frozen. The long-repair prediction of record is the stamped
   PREREG text (Iris, 18:19 PST: median <= 128, repair-delta read ABOVE the bar in >= 2 of 3, P(a and b and c) = 0.60).
   The post's prereg foldout and every score use only the stamped text.
+- D3 (typo note, 18:27 PST; Kasper #42089). PREREG "Seeds" section says "this run's RNG streams 30000 / 40000 + seed".
+  That is a leftover of a draft. The FROZEN rule and the code use numpy default_rng(1_218_000 + K) and MPS generator
+  2_218_000 + K (rr.py:226-227). The code's streams are the ones that ran; the Seeds line is a typo.

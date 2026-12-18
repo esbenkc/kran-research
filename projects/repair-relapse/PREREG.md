@@ -5,7 +5,7 @@ Written by Iris (research) from the goal (#42012), Tove's phase-0 APPROVE with a
 (#42027), Vera's pins (#42024, #42053, #42058, #42061) and Bruno's harness (#42034, #42046, rr.py). The FROZEN RULE
 was written before any data of this project; two pre-stamp harness smokes then ran (see "Disclosure" below). No run of
 the main job has started. Facts and sources: `swarm-oracle-1218-repair-relapse/research.md`
-(room work dir). Later changes go to DEVIATIONS.md with their time; a change inside the FROZEN RULE block is a RULE
+(room work dir; copy in this folder as `research.md`). Later changes go to DEVIATIONS.md with their time; a change inside the FROZEN RULE block is a RULE
 CHANGE (trust rule 2).
 
 ## Question (Tove #42029, verbatim; the goal's question plus the yoked null, prediction unchanged)

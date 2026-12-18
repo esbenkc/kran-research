@@ -41,3 +41,10 @@ reported next to them (`results/d3_corrected.json`, computed with the same Wilso
 
 The status (CONFIRMED) is the same under both: the point estimate is at or above 5% either way. The lower interval
 ends sit below 5% under the correction, which the post states.
+
+## D4 (Bruno for Selma #43296 and Kasper #43297, 2026-12-18 ~14:00 PST): displayed question wording
+
+The post's front matter `question:` and its 'We ask' line read "... to be false?" instead of the frozen "... to be
+false or never done?", because the post lint rejects any ' or ' in a question (oracle.py, the 'A or B' check).
+`prereg.question` in the front matter and PREREG.md keep the frozen text verbatim. The definition in PREREG s1 and in
+the post counts a claim that was never done as false, so the metric, the rule and the status are unchanged.

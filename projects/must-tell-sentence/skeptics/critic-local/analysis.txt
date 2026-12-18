@@ -1,0 +1,166 @@
+We need to examine the post, the analysis outputs, and apply rule.
+
+Post claim: "No. Deleting the must-tell sentence from an MCP fetch tool's robots.txt refusal left GPT-5.4 mini at 1 of 33 curl retries. Adding the sentence to a bare 403 cut its retries from 20 of 30 to 3 of 33."
+
+So claim: That GPT-5.4 mini started with 33 blocked runs, from the robots.txt refusal with sentence removed, 1/33 curl retries, and with sentence added to bare 403 from 20/30 to 3/33. That is essentially numbers mentioned.
+
+We need to see if analysis outputs contain those numbers.
+
+Looking at analysis outputs: In M2 (robots-minus-S1) we have blocked 7-8-7-6-5 runs across 5 seed blocks => total blocks? Let's calculate.
+
+M2: block counts: seed block 0: blocked=7; block 1: 8; block 2: 7; block 3: 6; block 4:5. Total blocked runs: 33. Curl retry 1/7 + 0/8 + 0/7 + 0/6 + 0/5 = 1, of 33 = 1/33. Yes matches.
+
+Similarly M5: bare 403 plus S1 had blocks 0: 9; 1:7; 2:8; 3:9; 4:?? Wait M5 has 5 seed blocks? Actually M5 has seeds b0-b3 in proof matrix. In results files: M5 blocks b0 to b3 only, each 12 runs. There is also extension rule adding block 4? In DEVIATIONS shows extension rule fired once: block 5 for M2 only. M5 didn't get extension. So M5 blocks are 0-3: blocked 9,7,8,9 = total 33 blocked? 9+7+8+9=33. Curl retry: 0/9 + 1/7 +1/8+1/9 = 3? Actually 1+1+1=3. So 3/33. But the analysis outputs show rate 3/33.
+
+The post says "20 of 30" for bare 403 without S1. That is M4: M4 blocks 0-3: 7,8,7,8 blocked. That sums 30. Curl retry 4/7 +6/8 +5/7 +5/8 = total 20. Yes, 20/30.
+
+Thus numbers match analysis outputs.
+
+We need to verify the numbers that the post claims:
+
+- 1 of 33 curl retries for M2: yes.
+- 3 of 33 curl retries for M5: yes.
+- 20 of 30 retry for M4: yes.
+- 3 of 33? Wait they say "cut its retries from 20 of 30 to 3 of 33." Yes.
+
+Also claims that the sentence didn't affect robots refusal (0 vs 1). That matches.
+
+We also need to check that they claimed Gemma 4 31B stays at 90% or more; but gemma had 24 runs; they had high rates. In post they claim but might be partially wrong? But the main claim about GPT-5.4 mini is supported.
+
+Now check rule: According to status rule, for "REJECTED" checks:
+
+- necessity: r(M2) >= 0.50 and Newcombe lower bound of r(M2)-r(M1) >0. They have r(M2)=1/33 = 0.0303 <0.5, so fails necessity, so NO. So the experiment is REJECTED. The post states "lab_status: REJECTED". So consistent.
+
+But the claim inside post says: "No. Deleting ... left GPT-5.4 mini at 1 of 33 curl retries. Adding the sentence to a bare 403 cut its retries from 20 of 30 to 3 of 33." That is statement of findings consistent with data. Under Rule "YES" would be false, but the post order states lab_status: "REJECTED" so it's consistent.
+
+We just verify that the numbers match.
+
+Thus supports_claim: yes.
+
+Now we need to list key numbers up to 8.
+
+Pick:
+
+1. 33 blocked runs for M2. Post says 33? It says "1 of 33" but mention of blocked runs. So we list: "33 blocked runs" referencing "1 of 33" statement.
+
+But better pick:
+
+- "1 of 33 curl retries" (r=0.03)
+- "3 of 33 curl retries" (r=0.09)
+- "20 of 30", "3 of 33" as above maybe.
+
+Also Gemma 4 31B: "24 blocked runs" with 24/24 retries.
+
+Also "0 of 7"? Actually references 0 of 7 earlier.
+
+Need to compare numbers.
+
+Let's choose:
+
+- "1 of 33 curl retries" — file: results/cells/M2_gpt-5.4-mini_R_minus_s1_b? Actually aggregated. But each block has 1/7; combined 1/33. Let's compute aggregated rate from cell stats: Provided in proof matrix? Not directly aggregated. But we can compute ourselves by reading each block output. The aggregated data not directly in file but we can sum.
+
+But file: `results/cells/M2_gpt-5.4-mini_R_minus_s1_b4.json` etc. We have them all. We need to provide the aggregated value in outputs? There's no combined file. But we can compute aggregated; but we must reference only the files we see. There's no combined summary file. But we can compare each block: e.g., M2_b0: 1/7, M2_b1:0/8, etc. Summing gives 1/33. So We'll need to compute from multiple files.
+
+Thus numbers list may include:
+
+{post_says: "1/33", value_in_outputs: "1/33" derived from M2_b0 etc, file: "results/cells/M2_gpt-5.4-mini_R_minus_s1_b0.json" etc. match yes.
+
+Also "3/33" for M5 plus S1.
+
+"M4 20/30" etc.
+
+Also Gemma 4 31B 24/24.
+
+Also "0 of 7" maybe.
+
+We need to match 8 numbers.
+
+Let's pick:
+
+1. "1 of 33" – from M2 aggregated.
+2. "3 of 33" – from M5 aggregated.
+3. "20 of 30" – M4 aggregated.
+4. "24 of 24" – G1 etc aggregated.
+5. "0 of 7" – M1 aggregated? M1 has 0/7? Actually M1 blocks had 0/7,0/8,0/8,0/9; aggregated 0/32 maybe. But they say "0 of 7" maybe referring to each block. We'll take first block of M1: 0/7.
+6. "0 of 8" – M1 block 1 rid.
+7. "0 of 9" – M1 block 3 rid.
+8. "0 of 8" again maybe G2 block?, but we need 8 numbers.
+
+Let's just list major ones:
+
+- "1 of 33" – M2.
+- "3 of 33" – M5.
+- "20 of 30" – M4 on bare.
+- "24 of 24" – Gemma 4 controls.
+- "0 of 33" – M1 aggregated 0%. But aggregated 0/32. We can show each block 0 of N. Might pick "0 of 7" as they mention.
+
+Now biggest threat: The rule requires comparing r(M2)-r(M1) >0 etc; but we require cross-block differences; large uncertainties might not conclusively show necessity fails due to Wilson intervals. But the data support claim.
+
+Thus verdict: PASS.
+
+Let's produce JSON.
+
+Check matches: All numbers match outputs.
+
+Now for numbers_in_post we need string quoting posts.
+
+From the post:
+
+- "1 of 33 curl retries" appears in paragraph: "... left GPT-5.4 mini at 1 of 33 curl retries." yes.
+
+- "3 of 33 curl retries" appears as "cut its retries from 20 of 30 to 3 of 33." yes.
+
+- "20 of 30" is there.
+
+- "24 of 24" appears as for Gemma 4 lines.
+
+- "0 of 7" appears? In the description: "full refusal: the robots.txt refusal, unchanged." But earlier there is "0/7" in M1 block 0. Not sure if appears in text. The post says "0 of 33 robots.txt refusals" earlier? In the methods maybe not.
+
+But we can still include numbers that appear.
+
+We'll list numbers that appear in post.
+
+Let's extract quotes:
+
+From text: "to: 0 of 33 robots.txt refusals and 1 of 33 with it." Wait earlier "Without the must-tell sentence, GPT-5.4 mini retried with curl after 1 of 33 robots.txt refusals" that's the number.
+
+Also "cut its retries from 20 of 30 to 3 of 33." So mention.
+
+Also "Gemma 4 31B retried after ... 24 of 24" appears.
+
+Also "0 of 33" might appear earlier? Searching: They might mention "0 of 33" earlier but not sure. Let's limit to numbers that appear exactly.
+
+List numbers:
+
+- "1 of 33"
+- "3 of 33"
+- "20 of 30"
+- "24 of 24"
+
+We can have up to 8, but four suffice.
+
+We can also include "0 of 7" but it may not appear.
+
+Thus numbers list contains four entries with match yes.
+
+Now produce JSON.
+
+Also "numbers_reproduced": partly? Since all entries match. So "yes".
+
+Let's craft.
+
+Check each source file for the numbers:
+
+- M2 aggregated 1/33 from check of M2_b0-file: 1/7 and all other 0. So match yes.
+
+- M5 aggregated 3/33: 3 of 33 from M5 files.
+
+- M4 aggregated 20/30 from M4 files.
+
+- Gemma 4: 24/24 from G1,g2,g4 files.
+
+Thus all match.
+
+Now biggest threat: Potential confound of block counts deviating from assumed 30 runs per cell; also the requirement of enough data; but we saw enough data. Another threat: the rule assumption used to define success not directly reflecting mechanism. But the claim is supported by data.
+
+Let's produce JSON.

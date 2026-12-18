@@ -2,10 +2,11 @@
 // tensor core busy run more than 10% faster than the public best on one H100 NVL capped at 400 W?
 // x = reported SM clock (MHz), y = verified TOPS. Grey dots: ranked runs (public Yukon API). Solid ink line: all
 // tensor cores busy (TOPS = 1670.5/1545 x MHz). Pink curve: the speed the leader's energy per op allows at the cap's
-// measured power, primary power assumption; pale pink band: all 12 assumptions. It meets the busy line at our bound
-// (large pink dot). Teal dashed curve and hollow dot: the same after scaling the leader's clock down by the offset
-// seen between two cards (added after the pre-registered check failed). Orange diamonds: one solver measured on two
-// H100 NVL cards at the same speed. Red dashed rule: 10% above the public best.
+// measured power, primary power assumption; pale pink band: all 12 assumptions. It meets the busy line at the model's
+// answer (large pink dot; the model failed its pre-registered check). Two corrections added after that check failed:
+// teal dashed curve and hollow dot = the leader's clock scaled down by the offset seen between two cards; deep pink
+// dotted curve and hollow dot = the model fitted to the ranked card's clock. Orange diamonds: one solver measured on
+// two H100 NVL cards at the same speed. Red dashed rule: 10% above the public best.
 // Data: kran-research projects/tpow-gap/figures/fig_data.py (reads results/bound.json and results/runs.csv).
 import { C, FONT, halo, isDark, plotStyle } from "../theme.js";
 
@@ -41,12 +42,13 @@ export function render(data, Plot) {
     [sv(`<circle cx="6" cy="6" r="3" fill="${C.muted}" fill-opacity="0.6"/>`, 12), L.runs],
     [sv(`<rect x="1" y="1" width="20" height="10" fill="${C.primaryLight}" fill-opacity="${bandOp}"/><line x1="1" y1="6" x2="21" y2="6" stroke="${C.primary}" stroke-width="2.2"/>`), L.curve],
     [sv(`<line x1="1" y1="6" x2="21" y2="6" stroke="${C.secondary}" stroke-width="2" stroke-dasharray="5 3"/>`), L.adj],
+    [sv(`<line x1="1" y1="6" x2="21" y2="6" stroke="${C.accent}" stroke-width="2.2" stroke-dasharray="1.5 3" stroke-linecap="round"/>`), L.alt],
     [sv(`<path d="M6 1 L11 6 L6 11 L1 6 Z" fill="${C.orange}"/>`, 12), L.pair],
     [sv(`<line x1="1" y1="6" x2="21" y2="6" stroke="${C.red}" stroke-width="1.6" stroke-dasharray="4 3"/>`), L.bar],
   ].map(([s, t]) => `<span style="display:inline-flex;align-items:center;gap:5px">${s}${t}</span>`).join("");
 
   const [xlo, xhi] = d.domain.x, [ylo, yhi] = d.domain.y;
-  const fr = d.frontier, bd = d.bound, adj = d.adj;
+  const fr = d.frontier, bd = d.bound, adj = d.adj, alt = d.alt;
   const busyLab = { f: narrow ? 1205 : 1215 };
   busyLab.t = d.K * busyLab.f;
 
@@ -59,6 +61,7 @@ export function render(data, Plot) {
       title: (p) => `${p.user}, ${p.when} UTC: ${p.t.toFixed(1)} TOPS at ${num(p.f)} MHz (tensor cores busy ${Math.round(p.u * 100)}%)` }),
     Plot.line(d.prim_curve, { x: "f", y: "t", stroke: C.primary, strokeWidth: 2.4, clip: true }),
     Plot.line(adj.curve, { x: "f", y: "t", stroke: C.secondary, strokeWidth: 2, strokeDasharray: "5 3", clip: true }),
+    Plot.line(alt.curve, { x: "f", y: "t", stroke: C.accent, strokeWidth: 2.2, strokeDasharray: "1.5 3.5", strokeLinecap: "round", clip: true }),
     Plot.line(d.pair, { x: "f", y: "t", stroke: C.orange, strokeWidth: 1.4 }),
     Plot.dot(d.pair, { x: "f", y: "t", r: 6, symbol: "diamond2", fill: C.orange, stroke: C.paper, strokeWidth: 1, tip: true,
       title: (p) => `same solver (bff28c9), ${p.card}: ${p.t.toFixed(1)} TOPS at ${num(p.f)} MHz, ${num(p.p)} W` }),
@@ -70,15 +73,19 @@ export function render(data, Plot) {
       title: (p) => `public best, ${p.user}: ${p.t.toFixed(1)} TOPS at ${num(p.f)} MHz, ${num(p.p)} W` }),
     Plot.dot([adj], { x: "f", y: "t", r: 6, fill: C.paper, stroke: C.secondary, strokeWidth: 2.2, tip: true,
       title: () => `clock-corrected bound: ${num(adj.lo)}–${num(adj.hi)} TOPS over 12 power assumptions` }),
+    Plot.dot([alt], { x: "f", y: "t", r: 6, fill: C.paper, stroke: C.accent, strokeWidth: 2.2, tip: true,
+      title: () => `model fitted to the ranked card's clock (gamma ${alt.gamma.toFixed(2)}): ${num(alt.lo)}–${num(alt.hi)} TOPS over 12 power assumptions` }),
     Plot.dot([bd], { x: "f", y: "t", r: 7, fill: C.primary, stroke: C.paper, strokeWidth: 1.2, tip: true,
-      title: () => `our bound: ${num(bd.lo)}–${num(bd.hi)} TOPS over 12 power assumptions (${num(bd.t)} at ${num(bd.f)} MHz, primary)` }),
+      title: () => `model (failed its pre-registered check): ${num(bd.lo)}–${num(bd.hi)} TOPS over 12 power assumptions (${num(bd.t)} at ${num(bd.f)} MHz, primary)` }),
     // labels
     Plot.text([busyLab], { x: "f", y: "t", text: () => N.busy, rotate: narrow ? -52 : -47, dy: -8, textAnchor: "start",
       fill: C.ink, fontSize: fs, ...halo() }),
-    Plot.text([{ f: xhi, t: d.bar }], { x: "f", y: "t", text: () => N.bar, textAnchor: "end", dy: -8, fill: C.red,
+    Plot.text([{ f: xhi, t: d.bar }], { x: "f", y: "t", text: () => N.bar, textAnchor: "end", dy: 12, fill: C.red,
       fontSize: fs, fontWeight: 600, ...halo() }),
     Plot.text([bd], { x: "f", y: "t", text: () => N.bound, textAnchor: "start", dx: 11, dy: 2, fill: C.primary,
       fontSize: fs, fontWeight: 600, ...halo() }),
+    Plot.text([alt], { x: "f", y: "t", text: () => N.alt, textAnchor: "start", dx: 10, dy: -12, fill: C.accent,
+      fontSize: fs - 0.5, fontWeight: 600, lineWidth: narrow ? 11 : 17, ...halo() }),
     Plot.text([adj], { x: "f", y: "t", text: () => N.adj, textAnchor: "start", dx: 10, dy: 15, fill: C.secondary,
       fontSize: fs - 0.5, fontWeight: 600, lineWidth: narrow ? 11 : 16, ...halo() }),
     Plot.text([fr], { x: "f", y: "t", text: () => N.leader, textAnchor: "start", dx: 9, dy: -9, fill: C.ink,

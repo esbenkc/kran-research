@@ -58,6 +58,11 @@ def main() -> None:
     e_adj = m.energy_per_op(fr["p"], adj["frontier_f_adj"], fr["tops"], prim["S"], prim["c"], prim["gamma"])
     adj_curve = curve(e_adj, prim["S"], prim["c"], prim["gamma"], p_eff, f_adj_u, F_HI)
     adj_all = b["report_only"]["frontier_clock_adjusted"]
+    # second post-hoc variant: gamma calibrated with the ranked card's reading of `base`
+    alt_all = [r for r in b["report_only"]["gamma_from_ranked_base"] if r.get("gamma") is not None]
+    alt = next(r for r in alt_all if (r["S"], r["c"]) == tuple(b["primary"]))
+    e_alt = m.energy_per_op(fr["p"], fr["f"], fr["tops"], alt["S"], alt["c"], alt["gamma"])
+    alt_curve = curve(e_alt, alt["S"], alt["c"], alt["gamma"], p_eff, alt["f_u"], F_HI)
 
     shown = [r for r in runs if YLO <= float(r["tops"]) <= YHI and XLO <= float(r["f"]) <= XHI]
     pair = b["report_only"]["base_on_two_nvl_hosts"]
@@ -65,7 +70,7 @@ def main() -> None:
         title="At today's energy per operation, a fully busy H100 NVL lands next to the 10% line",
         subtitle=(f"Each dot is a ranked TPoW-v1 run at the 400 W cap ({len(runs)} runs, {len(shown)} in view). "
                   "The pink curve is the speed the leader's energy per operation allows at the cap's measured "
-                  f"{p_eff:.0f} W; it meets the 'all tensor cores busy' line at our bound."),
+                  f"{p_eff:.0f} W. Where it meets the 'all tensor cores busy' line is the model's answer."),
         x_label="Reported SM clock (MHz) →", y_label="↑ Verified throughput (TOPS)", x_short="SM clock (MHz) →",
         y_short="↑ TOPS",
         domain=dict(x=[XLO, XHI], y=[YLO, YHI]),
@@ -79,19 +84,24 @@ def main() -> None:
         bound=dict(f=prim["f_u"], t=prim["B_u"], lo=b["B_u_min"], hi=b["B_u_max"]),
         adj=dict(f0=adj["frontier_f_adj"], t0=fr["tops"], f=f_adj_u, t=adj["B_u"], curve=adj_curve,
                  lo=min(r["B_u"] for r in adj_all), hi=max(r["B_u"] for r in adj_all), factor=adj["clock_factor"]),
+        alt=dict(f=alt["f_u"], t=alt["B_u"], curve=alt_curve, lo=min(r["B_u"] for r in alt_all),
+                 hi=max(r["B_u"] for r in alt_all), gamma=alt["gamma"]),
         pair=[dict(f=pair["campaign_nvl"]["f"], t=pair["campaign_nvl"]["tops"], p=pair["campaign_nvl"]["p"], card="test card (campaign log)"),
               dict(f=pair["ranked_nvl"]["f"], t=pair["ranked_nvl"]["tops"], p=pair["ranked_nvl"]["p"], card="ranked card")],
         notes=dict(
             busy="all tensor cores busy",
             bar=f"10% above the public best: {b['B_bar']:,.0f}",
-            bound=f"our bound {b['B_u_min']:,.0f}–{b['B_u_max']:,.0f}",
+            bound=f"model: {b['B_u_min']:,.0f}–{b['B_u_max']:,.0f} (failed its check)",
+            alt=(f"if the model is fitted to the ranked card's clock: "
+                 f"{min(r['B_u'] for r in alt_all):,.0f}–{max(r['B_u'] for r in alt_all):,.0f}"),
             adj=(f"if the ranked clock reads {100 * (1 / adj['clock_factor'] - 1):.0f}% high: "
                  f"{min(r['B_u'] for r in adj_all):,.0f}–{max(r['B_u'] for r in adj_all):,.0f}"),
             pair="same solver, two cards, same speed",
             leader=f"public best {fr['tops']:,.1f}",
         ),
         legend=dict(runs="ranked run", curve="what the leader's energy per op allows (12 power assumptions)",
-                    adj="same, clock corrected (added after the check failed)", pair="one solver on two NVL cards",
+                    adj="leader's clock scaled down 5% (added after the check failed)",
+                    alt="model fitted to the ranked card's clock (added after the check failed)", pair="one solver on two NVL cards",
                     bar="10% line"),
     )
     out = HERE / "tpow-gap"

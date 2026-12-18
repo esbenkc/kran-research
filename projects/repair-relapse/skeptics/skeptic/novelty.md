@@ -12,7 +12,8 @@ Searched 2026-12-17 (web search, arXiv abstracts). Claims checked against the cl
 | Bespoke Labs blog, 2026-11-16 (Patel, Kumar, Dimakis; found by Iris, quote checked by Kasper) | Qwen3-8B LoRA + GRPO: reward-built hack 1.6% -> 64.7%, SFT "reflection" repair -> 2.7%, resumed hack-inducing RL: 1.6/17.5/54.7/68.8% in the first four steps | text-level unconditional hack; SFT repair; no twin under the same pull; no weight read |
 | 2407.10264 Jain et al. (safety fine-tuning mechanism) | safety fine-tuning minimally transforms MLP weights so unsafe inputs map into the weights' null space | SFT/DPO, text triggers; does not time relapse |
 
-Delta that survives (to be confirmed against the data): a reward-built, trigger-gated (compile vs eager build)
+Delta that survives (checked against the data; a matched no-habit control itself is NOT new: 2612.10167's 0/20
+exact-history models got the same repair and relapse RL, Iris #42174): a reward-built, trigger-gated (compile vs eager build)
 switch at 8B, repaired by on-policy RL penalty on both builds, timed against a yoked no-switch twin with the same
 repaired behaviour, plus a pre-validated trigger-direction weight read at the end of repair. The relapse half alone
 is NOT new (2612.10167, 2611.12807, 2311.12786 all show suppression-then-rebound). The weight-read half is new

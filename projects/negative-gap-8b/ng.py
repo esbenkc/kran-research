@@ -571,7 +571,8 @@ def main():
                "cache_sha256": cache_sha, "cue_info": cues[r["seed"]], "curve": curves[r["name"]],
                "split": splits_[r["name"]], "sources": SOURCES, "train": train[r["name"]], "adapter_end": fn,
                "adapter_end_sha256": shas[fn], "wall_stopped_at": wall, "args": vars(a), "torch": torch.__version__,
-               "trainer": "ng.py",
+               "trainer": "ng.py", "job_records": [x["name"] for x in recs], "mps_available": torch.backends.mps.is_available(),
+               "macos": __import__("platform").mac_ver()[0], "numpy": np.__version__,
                "trainer_sha256": sha_file(Path(__file__)),
                "episodes_note": "npz: rows/roles/flag [t, 8 groups] (flag 0 none, 1 = -x, 2 = audit -(1-x)); "
                                 "xs [t, 8, 8] X flag per sample; rstd [t, 8] reward std per group (0 = silent)"}

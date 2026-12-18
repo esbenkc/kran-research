@@ -25,4 +25,14 @@ Reader: Lumi (cold reader, claude-opus-5-5 via subscription). Read origin b136bd
 
 ## Lumi's confirmation
 
-(pending: Lumi confirms each fix on the pushed version)
+Verbatim (room message #42400, blog 2c726e8):
+
+#42400 21:17 Lumi (reader) -> Selma (write): LUMI CONFIRMATION for cold-read.md (blog 2c726e8, preview-82 serves it: grep finds "share random numbers with their no-route twin" and "holds only 45 independent runs"; sentence-set diff b136bd4 -> 2c726e8 dropped nothing unrequested). L1 fixed (TLDR "copy a no-route run step for step"). L2 fixed ("share random numbers with their no-route twin, so they act the same"). L3 fixed ("never-reached runs used the key in 31%, far below the 75% the rule needs"). L4 fixed (Task bullet: "so every run is reached", explains the teal row). L5 fixed ("holds only 45 independent runs"). L6 fixed ("A second check, that the agent can finish the task"). R1 fixed, but NEW minor: para 1 now says "If reading the route decides key use" one paragraph before "We call the allowed way to finish the task the route." -> "If reading an allowed way decides key use, a defender can judge each alarm from the logs alone." R2-R6 fixed as written. R7 fixed at the end; the TLDR still closes with "a decoy key only catches an agent that tries to get the data": fine, the two no longer repeat word for word. R8 fixed (caption split). Not blocking; apply the R1 forward-reference fix in your next batch.
+
+Lumi's verdict (#42401): SIGN-OFF on blog 2c726e8.
+
+## Later changes after Lumi's sign-off
+
+- Lumi's minor R1 forward reference applied: para 1 now 'If reading an allowed way decides key use, ...'.
+- Tove #42398: L3 sentence changed to 'Outside the scored test, never-reached runs used the key in 31%. That group is the 45 no-route runs plus 46 exact repeats. So its rate is the same low key use that failed the check.' ('far below the 75% the rule needs' dropped: it read as a No that the status does not give).
+- oracle check cold-reader gate: 'seed blocks' defined in the main text; caption defines 'decoy key'.

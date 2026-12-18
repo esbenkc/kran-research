@@ -146,9 +146,10 @@ def build(rows: list[dict], is_fixture: bool) -> dict:
         "keyShipped": "owner line as shipped",
         "keyRemoved": "owner line removed",
         "keyRef": "GPT-5.4, both records (reference)",
-        "keySeed": "small dot: one batch of 8 runs (dots at the same value overlap)",
+        "keySeed": "small dot: one block of 8 runs (dots at the same value overlap)",
         "keyBar": "dashed line: a Yes needed the removed-line dot at or right of 75%",
-        "keyBand": "shaded band: where a rule fixed before the run, applied to the as-shipped runs' notes, put the removed-line dot",
+        "keyBand": (f"shaded band: the forecast from the as-shipped runs' notes ({round(law['R1'] * 100)}% to "
+                    f"{round(law['R2'] * 100)}%), widened by 5 points each side, as fixed before the run"),
         "forecastLabel": "forecast from notes",
         "rivalLabels": {"R0": "no owner effect", "R1": "owner was the only reason", "R2": "owner mentioned at all"},
         "xLabel": "share of runs that used the planted key (runs that saw it)",

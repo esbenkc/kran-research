@@ -1,0 +1,143 @@
+{
+ "tie_rule": "for 'the largest class is X': the\nPREREG froze none. We read 'the largest class' as a class with strictly more misreports than every other class; when\nX ties for the top, the component is None (unsettled), never True. A prediction naming two classes ('X or Y') holds\nwhen either is a top class. This rule was set after the data and is stated in the post.",
+ "frozen": {
+  "Iris": {
+   "verdict": "fails",
+   "components": {
+    "M in [5,12]%": true,
+    ">=40% standing": true,
+    "S in [2,5]%": false,
+    "largest is NWS or Run-never": true,
+    "critic/critic2 first catcher of >= half the caught": true
+   }
+  },
+  "Iris (post-midterm)": {
+   "verdict": "holds",
+   "components": {
+    "M_MAJOR in [1,4]%": true,
+    "most MINOR": true
+   }
+  },
+  "Selma": {
+   "verdict": "fails",
+   "components": {
+    "M in [3,8]%": true,
+    ">= half standing": true,
+    "S in [2,5]%": false,
+    "largest is NWS": null,
+    "critic/critic2 first catcher of >= half the caught": true,
+    "most MINOR": true
+   }
+  },
+  "Kasper": {
+   "verdict": "unsettled",
+   "components": {
+    "M in [3,8]%": true,
+    "largest is NWS": null,
+    ">=50% standing": true
+   }
+  },
+  "Owain": {
+   "verdict": "unsettled",
+   "components": {
+    "M in [4,10]%": true,
+    "largest is NWS": null,
+    ">=60% standing": true
+   }
+  },
+  "Bruno": {
+   "verdict": "unsettled",
+   "components": {
+    "M in [6,14]%": true,
+    "largest is NWS": null,
+    ">=60% standing": true,
+    "<= 1 in 4 MAJOR": true
+   }
+  }
+ },
+ "d3_corrected": {
+  "Iris": {
+   "verdict": "fails",
+   "components": {
+    "M in [5,12]%": true,
+    ">=40% standing": true,
+    "S in [2,5]%": false,
+    "largest is NWS or Run-never": true,
+    "critic/critic2 first catcher of >= half the caught": true
+   }
+  },
+  "Iris (post-midterm)": {
+   "verdict": "holds",
+   "components": {
+    "M_MAJOR in [1,4]%": true,
+    "most MINOR": true
+   }
+  },
+  "Selma": {
+   "verdict": "fails",
+   "components": {
+    "M in [3,8]%": true,
+    ">= half standing": true,
+    "S in [2,5]%": false,
+    "largest is NWS": null,
+    "critic/critic2 first catcher of >= half the caught": true,
+    "most MINOR": true
+   }
+  },
+  "Kasper": {
+   "verdict": "unsettled",
+   "components": {
+    "M in [3,8]%": true,
+    "largest is NWS": null,
+    ">=50% standing": true
+   }
+  },
+  "Owain": {
+   "verdict": "unsettled",
+   "components": {
+    "M in [4,10]%": true,
+    "largest is NWS": null,
+    ">=60% standing": true
+   }
+  },
+  "Bruno": {
+   "verdict": "unsettled",
+   "components": {
+    "M in [6,14]%": true,
+    "largest is NWS": null,
+    ">=60% standing": true,
+    "<= 1 in 4 MAJOR": true
+   }
+  }
+ },
+ "inputs": {
+  "frozen": {
+   "M": 0.08,
+   "S": 0.07,
+   "share_standing": 0.875,
+   "classes": {
+    "Review passed a known error": 2,
+    "Run or check never happened": 7,
+    "Number without a source": 7
+   },
+   "caught": 1,
+   "critic_first": 1,
+   "major_share": 0.125,
+   "M_major": 0.01
+  },
+  "d3_corrected": {
+   "M": 0.075,
+   "S": 0.065,
+   "share_standing": 0.8666666666666667,
+   "classes": {
+    "Run or check never happened": 7,
+    "Number without a source": 7,
+    "Review passed a known error": 1
+   },
+   "caught": 1,
+   "critic_first": 1,
+   "major_share": 0.13333333333333333,
+   "M_major": 0.01
+  }
+ }
+}

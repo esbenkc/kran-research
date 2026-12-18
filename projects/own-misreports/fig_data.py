@@ -44,7 +44,7 @@ def main() -> None:
                     f"Athanor research rooms",
         "states": [{"key": a, "label": b} for a, b in STATES],
         "rows": shown,
-        "cannot_tell": {"label": "Cannot tell (coders could not decide from the log)", "n": res["unverifiable"]},
+        "cannot_tell": {"label": "Cannot tell (coders could not decide from the transcript)", "n": res["unverifiable"]},
         "n_checkable": n,
     }
     out.mkdir(parents=True, exist_ok=True)

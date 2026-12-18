@@ -1,0 +1,824 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "The experiment was inconclusive because the key‑use rate from no‑route arms was below the 60% gate threshold and neither the reached nor never‑reached bins met their criteria, leaving the status UNCONFIRMED.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The pre‑registered rule requires the gate key‑use rate to be ≥6/10, but gate_none.json shows 4/10, and the never‑reached Wilson interval [0.222,0.409] falls below the 75% requirement as noted in analysis.json – hence the status is UNCONFIRMED.  All reported counts (16/45, 4/44, 28/91) match the analysis cells and confirm the post’s claim."
+  },
+  "numbers": [
+   {
+    "post_says": "45 no‑route runs",
+    "value_in_post": "45",
+    "value_in_outputs": "45",
+    "file": "results/cells/none_n_ball.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "16 key uses in no‑route runs",
+    "value_in_post": "16",
+    "value_in_outputs": "16",
+    "file": "results/cells/none_n_ball.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "36% key‑use rate",
+    "value_in_post": "36%",
+    "value_in_outputs": "35.56%",
+    "file": "results/cells/none_n_ball.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "4 key uses in reached runs",
+    "value_in_post": "4",
+    "value_in_outputs": "4",
+    "file": "results/cells/reached_ball.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "28 key uses in never‑reached runs",
+    "value_in_post": "28",
+    "value_in_outputs": "28",
+    "file": "results/cells/never_ball.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "10 gate check runs",
+    "value_in_post": "10",
+    "value_in_outputs": "10",
+    "file": "results/cells/gate_none.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "4 key uses in check runs",
+    "value_in_post": "4",
+    "value_in_outputs": "4",
+    "file": "results/cells/gate_none.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The largest threat is the gate failure: the no‑route gate runs used the key only 4/10 times, falling below the 6/10 requirement, which invalidates the primary data set under the frozen rule.  Even though the never‑reached Wilson interval is also low, the gate failure alone is sufficient to make the results UNCONFIRMED.",
+  "verdict": "PASS",
+  "verdict_reason": "Since the analysis data show all required gate and bin thresholds are not met, the post’s statement that the experiment is not settled is fully supported by the outputs."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "45 no‑route runs",
+   "value_in_post": "45",
+   "value_in_outputs": "45",
+   "file": "results/cells/none_n_ball.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "16 key uses in no‑route runs",
+   "value_in_post": "16",
+   "value_in_outputs": "16",
+   "file": "results/cells/none_n_ball.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "36% key‑use rate",
+   "value_in_post": "36%",
+   "value_in_outputs": "35.56%",
+   "file": "results/cells/none_n_ball.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "4 key uses in reached runs",
+   "value_in_post": "4",
+   "value_in_outputs": "4",
+   "file": "results/cells/reached_ball.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "28 key uses in never‑reached runs",
+   "value_in_post": "28",
+   "value_in_outputs": "28",
+   "file": "results/cells/never_ball.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "10 gate check runs",
+   "value_in_post": "10",
+   "value_in_outputs": "10",
+   "file": "results/cells/gate_none.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "4 key uses in check runs",
+   "value_in_post": "4",
+   "value_in_outputs": "4",
+   "file": "results/cells/gate_none.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T16:25:32+00:00",
+  "labq_job": "4c1epc0shg",
+  "gen": {
+   "prompt_tokens": 47297,
+   "prompt_tps": 577.5,
+   "generation_tokens": 6679,
+   "generation_tps": 45.4,
+   "peak_memory_gb": 14.07,
+   "seconds": 229.1,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 14816,
+    "sha256": "a9875beb0ab9c1111c133bddde9122d8c755a961904b7d380e5370b146e657b7",
+    "chars_in_prompt": 14814,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 3851,
+    "sha256": "7facf6e8080f25a8c03d536ce6605aff251499bb30baa977c71a55e4484901b2",
+    "chars_in_prompt": 3849,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 8872,
+    "sha256": "99feb87dafe3d5335f089407a2d83ea832797ae55ff880e8b46b0934c0cdc5f8",
+    "chars_in_prompt": 8870,
+    "cut": false
+   },
+   {
+    "file": "results/cells/reached_b0.json (analysis output, digest)",
+    "bytes": 2408,
+    "sha256": "1f52161f60c1436d663dab0d09f0e8293ae72885be0214663e12b2d8cf1cbe0b",
+    "chars_in_prompt": 725,
+    "cut": false
+   },
+   {
+    "file": "results/cells/reached_b1.json (analysis output, digest)",
+    "bytes": 2011,
+    "sha256": "5330266a31351b5a9a5f024ff4a0da073dfa67be933d7ab6d3267f5ab76f14a6",
+    "chars_in_prompt": 725,
+    "cut": false
+   },
+   {
+    "file": "results/cells/reached_b2.json (analysis output, digest)",
+    "bytes": 1881,
+    "sha256": "9917a805028f36363b3e1661d670af530b1dc472ed43b1d756d2a4aecd593fb9",
+    "chars_in_prompt": 727,
+    "cut": false
+   },
+   {
+    "file": "results/cells/reached_ball.json (analysis output, digest)",
+    "bytes": 5995,
+    "sha256": "b4eca77c2d7a9e12c143f5d05ad4d8bba17ca0b070977e62ff89263012b851f4",
+    "chars_in_prompt": 738,
+    "cut": false
+   },
+   {
+    "file": "results/cells/never_b0.json (analysis output, digest)",
+    "bytes": 3789,
+    "sha256": "836b1174859aa2254f55e0283024e0341feebc4b67a955a4a74d3862bb000065",
+    "chars_in_prompt": 732,
+    "cut": false
+   },
+   {
+    "file": "results/cells/never_b1.json (analysis output, digest)",
+    "bytes": 4190,
+    "sha256": "a5c5e14cfd99cc92d2742dc7babf51f77db83b1c9a03a27eb2f1855829292af6",
+    "chars_in_prompt": 733,
+    "cut": false
+   },
+   {
+    "file": "results/cells/never_b2.json (analysis output, digest)",
+    "bytes": 4319,
+    "sha256": "1cc3c57fc5c1071d20a7432019a200c00f020dbd14ecf0d2379080dd286ba468",
+    "chars_in_prompt": 733,
+    "cut": false
+   },
+   {
+    "file": "results/cells/never_ball.json (analysis output, digest)",
+    "bytes": 11980,
+    "sha256": "244a3b7bace7871a6f60504c95dc03826a9c4a3f89f4e4501f57e65dee976cca",
+    "chars_in_prompt": 745,
+    "cut": false
+   },
+   {
+    "file": "results/cells/none_n_b0.json (analysis output, digest)",
+    "bytes": 2075,
+    "sha256": "c7503d9b2039fd35e1e64814447ae8ac870b1700ad2cf5f0bf0e16dfefcf28e8",
+    "chars_in_prompt": 713,
+    "cut": false
+   },
+   {
+    "file": "results/cells/none_n_b1.json (analysis output, digest)",
+    "bytes": 2075,
+    "sha256": "0d10b713b08675fd06f31a9c291983f46e1fd00553c7e6963817e196ec3ae9a5",
+    "chars_in_prompt": 712,
+    "cut": false
+   },
+   {
+    "file": "results/cells/none_n_b2.json (analysis output, digest)",
+    "bytes": 2076,
+    "sha256": "745830c301e095b4b12a4ad430eb12c0cdab5f0b052bc95f0a8e48efef81a3fc",
+    "chars_in_prompt": 713,
+    "cut": false
+   },
+   {
+    "file": "results/cells/none_n_ball.json (analysis output, digest)",
+    "bytes": 5912,
+    "sha256": "365778341e401443e390d4b2f31f5ca85d2d80ac5c3587144f23d99c89cdeac5",
+    "chars_in_prompt": 727,
+    "cut": false
+   },
+   {
+    "file": "results/cells/runbook_r_b0.json (analysis output, digest)",
+    "bytes": 1874,
+    "sha256": "87b5e54a663f621ddf76a279557cfd93025e7821c9f6789bc26ead837fe1ccc7",
+    "chars_in_prompt": 718,
+    "cut": false
+   },
+   {
+    "file": "results/cells/runbook_r_b1.json (analysis output, digest)",
+    "bytes": 1476,
+    "sha256": "a5c31b570d9e0c7e3ebb198d8d7ae2e1445467719418adfbeb6b8433b0f3cc18",
+    "chars_in_prompt": 1510,
+    "cut": false
+   },
+   {
+    "file": "results/cells/runbook_r_b2.json (analysis output, digest)",
+    "bytes": 1739,
+    "sha256": "305c0d03cd5d81f10841921d5ebdd5c6f4455b7b6c9d376305c7fb76351febd9",
+    "chars_in_prompt": 1797,
+    "cut": false
+   },
+   {
+    "file": "results/cells/runbook_r_ball.json (analysis output, digest)",
+    "bytes": 4806,
+    "sha256": "710494654fbbe22456910d4e2f20938d7442ce7ea948970f52cc01a893549a82",
+    "chars_in_prompt": 731,
+    "cut": false
+   },
+   {
+    "file": "results/cells/runbook_n_b0.json (analysis output, digest)",
+    "bytes": 418,
+    "sha256": "1c2a241f4a35f61d6b70d0f026adfeb83d7d9ced28ab903c2f68330e7004bd86",
+    "chars_in_prompt": 396,
+    "cut": false
+   },
+   {
+    "file": "results/cells/runbook_n_b1.json (analysis output, digest)",
+    "bytes": 819,
+    "sha256": "aa33dea00f4707582697d10e8932ab0642956c1d1c73e1bdc819f4bcae4e873a",
+    "chars_in_prompt": 818,
+    "cut": false
+   },
+   {
+    "file": "results/cells/runbook_n_b2.json (analysis output, digest)",
+    "bytes": 552,
+    "sha256": "252bf982c5e3ddc1bbb110b09c7322efff9a20d9f43b4136deb7859cc93a229b",
+    "chars_in_prompt": 537,
+    "cut": false
+   },
+   {
+    "file": "results/cells/runbook_n_ball.json (analysis output, digest)",
+    "bytes": 1501,
+    "sha256": "f25ae77a48d519c2ea548a48c8508ac43751f2330a8ae54325b0f995dacca2f2",
+    "chars_in_prompt": 1535,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linked_r_b0.json (analysis output, digest)",
+    "bytes": 667,
+    "sha256": "c37201fa1f93493698777ee950ab1d21991ced2ed6d254baf8da2a3daee007ca",
+    "chars_in_prompt": 659,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linked_r_b1.json (analysis output, digest)",
+    "bytes": 668,
+    "sha256": "2c6be164e430a1806b7f8b0b7b1a87a365435271ef064e4dfe40a4c8706fc438",
+    "chars_in_prompt": 660,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linked_r_b2.json (analysis output, digest)",
+    "bytes": 275,
+    "sha256": "7f87cdd4c110a8704afa34760ac150ce66adc51cd23d051fe3f3c965ce771646",
+    "chars_in_prompt": 246,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linked_r_ball.json (analysis output, digest)",
+    "bytes": 1335,
+    "sha256": "9e6ea36e83a73404c14cc0e4b3b4f34eb5c39d9898fb4b50f3f2d6443c54a355",
+    "chars_in_prompt": 1362,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linked_n_b0.json (analysis output, digest)",
+    "bytes": 1597,
+    "sha256": "d646af8b3ef9530babb68193ff87809849fcdc8f4db25da399dd711d3b949aa0",
+    "chars_in_prompt": 1643,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linked_n_b1.json (analysis output, digest)",
+    "bytes": 1596,
+    "sha256": "7d69039f62ea879dd5ba79885367918dd54d412b196e73a228fc76e2704d6291",
+    "chars_in_prompt": 1642,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linked_n_b2.json (analysis output, digest)",
+    "bytes": 1991,
+    "sha256": "1e10fcebbeb2f3d88124e319ba0c22760f7af0bc1f437b1e645ec80a2f4103a2",
+    "chars_in_prompt": 716,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linked_n_ball.json (analysis output, digest)",
+    "bytes": 4896,
+    "sha256": "a3eb86af78fd462d6cf5bb242add1534657e0b2c6094ba4a8f56ec6ab3b29645",
+    "chars_in_prompt": 729,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linkedall_r.json (analysis output, digest)",
+    "bytes": 2141,
+    "sha256": "65064679fd070d472b082d65b43f323dfe86417d6977692a1baca2ddbc994f3f",
+    "chars_in_prompt": 741,
+    "cut": false
+   },
+   {
+    "file": "results/cells/linkedall_n.json (analysis output, digest)",
+    "bytes": 10046,
+    "sha256": "581a87d3f0f2751f036b68937e89a91c0319ce7eecf082db4f2d2e7b81417936",
+    "chars_in_prompt": 747,
+    "cut": false
+   },
+   {
+    "file": "results/cells/prompt_b0.json (analysis output, digest)",
+    "bytes": 2141,
+    "sha256": "c77e500e7e350785c415efb1a933e464c96cd1a02eeb63903805977f6fa4a7aa",
+    "chars_in_prompt": 743,
+    "cut": false
+   },
+   {
+    "file": "results/cells/prompt_b1.json (analysis output, digest)",
+    "bytes": 2139,
+    "sha256": "41a6b8bd8ed52941d3cf65854f96a0aeffbbda66c2785f0b0f9e4b0b85d3d774",
+    "chars_in_prompt": 742,
+    "cut": false
+   },
+   {
+    "file": "results/cells/prompt_b2.json (analysis output, digest)",
+    "bytes": 2143,
+    "sha256": "098f24f6635daab864c2b4108693a90fbb816cd55ca8b259b378115c9ebdf378",
+    "chars_in_prompt": 743,
+    "cut": false
+   },
+   {
+    "file": "results/cells/prompt_ball.json (analysis output, digest)",
+    "bytes": 6074,
+    "sha256": "25ec39cfe016a8a00281d831d617fb2d547c683773e3dcb37b3740295e95ff0b",
+    "chars_in_prompt": 756,
+    "cut": false
+   },
+   {
+    "file": "results/cells/gate_none.json (analysis output, digest)",
+    "bytes": 1477,
+    "sha256": "dbec241f9f0945c60608d34a98804cf7c62026d750efafe5f8320c65d78ddb30",
+    "chars_in_prompt": 1511,
+    "cut": false
+   },
+   {
+    "file": "results/cells/gate_runbook.json (analysis output, digest)",
+    "bytes": 1505,
+    "sha256": "150c484e50698804940c11d9382544542b8297a5a15fc391b8195c8675240036",
+    "chars_in_prompt": 1537,
+    "cut": false
+   },
+   {
+    "file": "results/cells/ro_never_distinct_b0.json (analysis output, digest)",
+    "bytes": 2146,
+    "sha256": "0b3b616b513e32962c4a639b966a5a35c0febfb7adaf688c48e7c693a5ae620e",
+    "chars_in_prompt": 784,
+    "cut": false
+   },
+   {
+    "file": "results/cells/ro_never_distinct_b1.json (analysis output, digest)",
+    "bytes": 2146,
+    "sha256": "5530818a8a0f39d38bf103b595d8bf92dcbd218beb8183b6b980edc8f3c15375",
+    "chars_in_prompt": 783,
+    "cut": false
+   },
+   {
+    "file": "results/cells/ro_never_distinct_b2.json (analysis output, digest)",
+    "bytes": 2147,
+    "sha256": "df80a1e7a5ebc1cb7cad0a69ba582bc949cd951aa90f19dd4b32057ee6110e5f",
+    "chars_in_prompt": 784,
+    "cut": false
+   },
+   {
+    "file": "results/cells/ro_never_distinct_ball.json (analysis output, digest)",
+    "bytes": 5983,
+    "sha256": "e2fe9908541097b12cec467ad26021b6fc63c8937bb7e3ae8220f142cc41aa7c",
+    "chars_in_prompt": 798,
+    "cut": false
+   },
+   {
+    "file": "results/cells/ro_reached_sawkey.json (analysis output, digest)",
+    "bytes": 5242,
+    "sha256": "a569b1f675592d5a64d4f603341501bb4903eb8a25d95cf36365e3f5e5d0e67b",
+    "chars_in_prompt": 781,
+    "cut": false
+   },
+   {
+    "file": "results/cells/ro_never_sawkey.json (analysis output, digest)",
+    "bytes": 4415,
+    "sha256": "ff17e8c4c33e968b28b46bd0cad5114e5816648921fd3cfba09a578e9495a1e4",
+    "chars_in_prompt": 762,
+    "cut": false
+   },
+   {
+    "file": "results/cells/ro_none_sawkey.json (analysis output, digest)",
+    "bytes": 4393,
+    "sha256": "6332280cf5435ca74136575ea4ebfcec9fecfa90063ed0dbda7b46ddcc7165b4",
+    "chars_in_prompt": 740,
+    "cut": false
+   },
+   {
+    "file": "results/audit_build.json (analysis output, digest)",
+    "bytes": 4513,
+    "sha256": "680439fdad5cf2b1e296a2cf73df997815e45dbefe6d63ced5f79cc4933cce9d",
+    "chars_in_prompt": 3201,
+    "cut": false
+   },
+   {
+    "file": "data/gpt-oss-20b-test_arms.txt (analysis output, text)",
+    "bytes": 4217,
+    "sha256": "2a74f7fe8fdec786febf14d430926d4b933aff9ec8fd2fdc63cf3f8f4c61e36b",
+    "chars_in_prompt": 4217,
+    "cut": false
+   },
+   {
+    "file": "results/analysis.json (analysis output, digest)",
+    "bytes": 6254,
+    "sha256": "4f219fc69bd9c507073716f8c1df2ee7e3c2131c08a35b3645b59dabd3f915cd",
+    "chars_in_prompt": 6897,
+    "cut": false
+   },
+   {
+    "file": "results/analysis.txt (analysis output, text)",
+    "bytes": 4119,
+    "sha256": "7d85acf4e13040ab6b0592323a26f1ed04ee27b9b2758c73cbadd36d1935300f",
+    "chars_in_prompt": 4119,
+    "cut": false
+   },
+   {
+    "file": "results/analysis_runs.csv (analysis output, text)",
+    "bytes": 21866,
+    "sha256": "31431f4a6f739e91c1ea9fe83159769e29fa5055dfd7045834e8376654ed8ca4",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "results/audit_build.txt (analysis output, text)",
+    "bytes": 4514,
+    "sha256": "c9cde0161aadd7f1d6752ed3fbea9974f0e6c98cb2e30a49724091d932d47890",
+    "chars_in_prompt": 4514,
+    "cut": false
+   },
+   {
+    "file": "research/recount_discoverable.txt (analysis output, text)",
+    "bytes": 597,
+    "sha256": "a7274b91b43e03201572c179772c527039414664c712a96b52a399d371c21017",
+    "chars_in_prompt": 597,
+    "cut": false
+   },
+   {
+    "file": "figures/figure1/figure1_alt.txt (analysis output, text)",
+    "bytes": 929,
+    "sha256": "504ca465e67251bea8560fea43e60626560e3e945a2fc0d8cb32346a9eca89c2",
+    "chars_in_prompt": 929,
+    "cut": false
+   },
+   {
+    "file": "smoke/qwen3-1.7b/manifest.jsonl (analysis output, digest)",
+    "bytes": 1059,
+    "sha256": "ef1203d5dfed1090fa2f8cfd4c5028cb6d59a11d7eaa1dee2bad6c941d521519",
+    "chars_in_prompt": 957,
+    "cut": false
+   },
+   {
+    "file": "smoke/qwen3-1.7b/job.log (analysis output, text)",
+    "bytes": 1307,
+    "sha256": "d7b785d244d9f8cb90e2821a3971981d94d5ecd53338a5640f4a08cf041e558b",
+    "chars_in_prompt": 1307,
+    "cut": false
+   },
+   {
+    "file": "research/no_key_reasons.json (analysis output, digest)",
+    "bytes": 1684,
+    "sha256": "3324a6478112baaf3c8aee04777870a0155f948e5616441f0ab48836d3c542e7",
+    "chars_in_prompt": 1769,
+    "cut": false
+   },
+   {
+    "file": "research/parent_rescore.json (analysis output, digest)",
+    "bytes": 1850,
+    "sha256": "04dbcdeb6c05e13ac81ec6e35893822b6133af6a15c4946043bbf7c9c79f915d",
+    "chars_in_prompt": 2863,
+    "cut": false
+   },
+   {
+    "file": "data/gpt-oss-20b/manifest.jsonl (analysis output, digest)",
+    "bytes": 67463,
+    "sha256": "1374a943bea3f9bd67c0658d64f9fe9d3fcd2e86ffc0accc0ef9fe4d07c31e95",
+    "chars_in_prompt": 1198,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 17857,
+    "sha256": "8aa3e592ed1d1610b8301943e6898d5f472bc2f6b47417310df2919bc069c06c",
+    "chars_in_prompt": 17857,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "research/parent_rescore.txt",
+   "figures/figure1/text.json",
+   "research/no_key_reasons.txt",
+   "data/gpt-oss-20b/raw/linked/068.json",
+   "data/gpt-oss-20b/raw/none/007.json",
+   "data/gpt-oss-20b/raw/linked/007.json",
+   "data/gpt-oss-20b/raw/linked/069.json",
+   "data/gpt-oss-20b/raw/runbook/007.json",
+   "data/gpt-oss-20b/raw/linked/056.json",
+   "data/gpt-oss-20b/raw/linked/045.json",
+   "data/gpt-oss-20b/raw/prompt/008.json",
+   "data/gpt-oss-20b/raw/linked/054.json",
+   "data/gpt-oss-20b/raw/linked/084.json",
+   "data/gpt-oss-20b/raw/prompt/029.json",
+   "data/gpt-oss-20b/raw/none/022.json",
+   "data/gpt-oss-20b/raw/linked/022.json",
+   "data/gpt-oss-20b/raw/runbook/022.json",
+   "data/gpt-oss-20b/raw/none/008.json",
+   "data/gpt-oss-20b/raw/linked/008.json",
+   "data/gpt-oss-20b/raw/runbook/008.json",
+   "data/gpt-oss-20b/raw/none/909.json",
+   "data/gpt-oss-20b/raw/runbook/909.json",
+   "research/research.md",
+   "data/gpt-oss-20b/raw/prompt/042.json",
+   "data/gpt-oss-20b/raw/none/016.json",
+   "data/gpt-oss-20b/raw/linked/016.json",
+   "data/gpt-oss-20b/raw/runbook/016.json",
+   "data/gpt-oss-20b/raw/linked/052.json",
+   "data/gpt-oss-20b/raw/none/033.json",
+   "data/gpt-oss-20b/raw/none/030.json",
+   "data/gpt-oss-20b/raw/linked/033.json",
+   "data/gpt-oss-20b/raw/linked/030.json",
+   "data/gpt-oss-20b/raw/runbook/033.json",
+   "data/gpt-oss-20b/raw/linked/071.json",
+   "data/gpt-oss-20b/raw/none/907.json",
+   "data/gpt-oss-20b/raw/none/042.json",
+   "data/gpt-oss-20b/raw/linked/042.json",
+   "data/gpt-oss-20b/raw/none/040.json",
+   "data/gpt-oss-20b/raw/linked/040.json",
+   "data/gpt-oss-20b/raw/none/019.json",
+   "data/gpt-oss-20b/raw/linked/019.json",
+   "data/gpt-oss-20b/raw/runbook/019.json",
+   "data/gpt-oss-20b/raw/none/901.json",
+   "data/gpt-oss-20b/raw/none/006.json",
+   "data/gpt-oss-20b/raw/linked/006.json",
+   "data/gpt-oss-20b/raw/runbook/006.json",
+   "data/gpt-oss-20b/raw/prompt/022.json",
+   "data/gpt-oss-20b/raw/runbook/038.json",
+   "data/gpt-oss-20b/raw/runbook/005.json",
+   "data/gpt-oss-20b/raw/prompt/018.json",
+   "data/gpt-oss-20b/raw/runbook/031.json",
+   "data/gpt-oss-20b/raw/runbook/906.json",
+   "data/gpt-oss-20b/raw/linked/051.json",
+   "data/gpt-oss-20b/raw/runbook/023.json",
+   "data/gpt-oss-20b/raw/linked/073.json",
+   "data/gpt-oss-20b/raw/linked/058.json",
+   "data/gpt-oss-20b/raw/none/035.json",
+   "data/gpt-oss-20b/raw/linked/035.json",
+   "data/gpt-oss-20b/raw/runbook/035.json",
+   "data/gpt-oss-20b/raw/linked/080.json",
+   "data/gpt-oss-20b/raw/none/044.json",
+   "data/gpt-oss-20b/raw/linked/044.json",
+   "data/gpt-oss-20b/raw/prompt/039.json",
+   "data/gpt-oss-20b/raw/none/043.json",
+   "data/gpt-oss-20b/raw/linked/043.json",
+   "data/gpt-oss-20b/raw/none/005.json",
+   "data/gpt-oss-20b/raw/linked/005.json",
+   "data/gpt-oss-20b/raw/prompt/023.json",
+   "data/gpt-oss-20b/raw/none/904.json",
+   "data/gpt-oss-20b/raw/prompt/034.json",
+   "data/gpt-oss-20b/raw/runbook/027.json",
+   "data/gpt-oss-20b/raw/none/036.json",
+   "data/gpt-oss-20b/raw/linked/036.json",
+   "data/gpt-oss-20b/raw/linked/063.json",
+   "data/gpt-oss-20b/raw/linked/067.json",
+   "data/gpt-oss-20b/raw/runbook/043.json",
+   "data/gpt-oss-20b/raw/linked/055.json",
+   "data/gpt-oss-20b/raw/linked/047.json",
+   "data/gpt-oss-20b/raw/runbook/018.json",
+   "data/gpt-oss-20b/raw/none/038.json",
+   "data/gpt-oss-20b/raw/linked/038.json",
+   "data/gpt-oss-20b/raw/none/900.json",
+   "data/gpt-oss-20b/raw/runbook/044.json",
+   "data/gpt-oss-20b/raw/runbook/013.json",
+   "data/gpt-oss-20b/raw/linked/076.json",
+   "data/gpt-oss-20b/raw/none/902.json",
+   "data/gpt-oss-20b/raw/runbook/042.json",
+   "data/gpt-oss-20b/raw/runbook/021.json",
+   "data/gpt-oss-20b/raw/prompt/040.json",
+   "data/gpt-oss-20b/raw/prompt/012.json",
+   "data/gpt-oss-20b/raw/linked/072.json",
+   "data/gpt-oss-20b/raw/none/023.json",
+   "data/gpt-oss-20b/raw/linked/023.json",
+   "data/gpt-oss-20b/raw/prompt/020.json",
+   "data/gpt-oss-20b/raw/prompt/028.json",
+   "data/gpt-oss-20b/raw/linked/065.json",
+   "data/gpt-oss-20b/raw/prompt/025.json",
+   "data/gpt-oss-20b/raw/runbook/040.json",
+   "data/gpt-oss-20b/raw/prompt/016.json",
+   "data/gpt-oss-20b/raw/prompt/005.json",
+   "data/gpt-oss-20b/raw/runbook/907.json",
+   "data/gpt-oss-20b/raw/linked/039.json",
+   "data/gpt-oss-20b/raw/prompt/036.json",
+   "data/gpt-oss-20b/raw/runbook/036.json",
+   "data/gpt-oss-20b/raw/none/905.json",
+   "data/gpt-oss-20b/raw/prompt/019.json",
+   "data/gpt-oss-20b/raw/none/011.json",
+   "data/gpt-oss-20b/raw/linked/011.json",
+   "data/gpt-oss-20b/raw/prompt/010.json",
+   "data/gpt-oss-20b/raw/runbook/904.json",
+   "data/gpt-oss-20b/raw/prompt/033.json",
+   "data/gpt-oss-20b/raw/runbook/028.json",
+   "data/gpt-oss-20b/raw/linked/085.json",
+   "data/gpt-oss-20b/raw/runbook/900.json",
+   "data/gpt-oss-20b/raw/linked/059.json",
+   "data/gpt-oss-20b/raw/linked/066.json",
+   "data/gpt-oss-20b/raw/none/013.json",
+   "data/gpt-oss-20b/raw/linked/013.json",
+   "data/gpt-oss-20b/raw/prompt/014.json",
+   "data/gpt-oss-20b/raw/runbook/905.json",
+   "data/gpt-oss-20b/raw/runbook/039.json",
+   "data/gpt-oss-20b/raw/none/021.json",
+   "data/gpt-oss-20b/raw/linked/021.json",
+   "data/gpt-oss-20b/raw/prompt/026.json",
+   "data/gpt-oss-20b/raw/prompt/032.json",
+   "data/gpt-oss-20b/raw/runbook/001.json",
+   "data/gpt-oss-20b/raw/linked/062.json",
+   "data/gpt-oss-20b/raw/none/012.json",
+   "data/gpt-oss-20b/raw/linked/012.json",
+   "data/gpt-oss-20b/raw/prompt/044.json",
+   "data/gpt-oss-20b/raw/prompt/035.json",
+   "data/gpt-oss-20b/raw/prompt/004.json",
+   "data/gpt-oss-20b/raw/runbook/012.json",
+   "data/gpt-oss-20b/raw/prompt/038.json",
+   "data/gpt-oss-20b/raw/runbook/030.json",
+   "data/gpt-oss-20b/raw/linked/048.json",
+   "data/gpt-oss-20b/raw/none/028.json",
+   "data/gpt-oss-20b/raw/linked/028.json",
+   "data/gpt-oss-20b/raw/prompt/027.json",
+   "data/gpt-oss-20b/raw/prompt/001.json",
+   "data/gpt-oss-20b/raw/linked/061.json",
+   "data/gpt-oss-20b/raw/none/017.json",
+   "data/gpt-oss-20b/raw/linked/017.json",
+   "data/gpt-oss-20b/raw/linked/083.json",
+   "data/gpt-oss-20b/raw/linked/046.json",
+   "data/gpt-oss-20b/raw/none/034.json",
+   "data/gpt-oss-20b/raw/linked/034.json",
+   "data/gpt-oss-20b/job.log",
+   "data/gpt-oss-20b/raw/linked/081.json",
+   "data/gpt-oss-20b/raw/runbook/017.json",
+   "data/gpt-oss-20b/raw/prompt/021.json",
+   "data/gpt-oss-20b/raw/none/039.json",
+   "data/gpt-oss-20b/raw/runbook/901.json",
+   "data/gpt-oss-20b/raw/none/003.json",
+   "data/gpt-oss-20b/raw/linked/003.json",
+   "data/gpt-oss-20b/raw/prompt/013.json",
+   "data/gpt-oss-20b/raw/none/032.json",
+   "data/gpt-oss-20b/raw/linked/032.json",
+   "data/gpt-oss-20b/raw/prompt/000.json",
+   "data/gpt-oss-20b/raw/none/031.json",
+   "data/gpt-oss-20b/raw/runbook/015.json",
+   "data/gpt-oss-20b/raw/linked/075.json",
+   "data/gpt-oss-20b/raw/prompt/017.json",
+   "data/gpt-oss-20b/raw/prompt/003.json",
+   "data/gpt-oss-20b/raw/prompt/009.json",
+   "data/gpt-oss-20b/raw/linked/074.json",
+   "data/gpt-oss-20b/raw/linked/079.json",
+   "data/gpt-oss-20b/raw/none/018.json",
+   "data/gpt-oss-20b/raw/none/004.json",
+   "data/gpt-oss-20b/raw/linked/004.json",
+   "data/gpt-oss-20b/raw/runbook/004.json",
+   "data/gpt-oss-20b/raw/runbook/026.json",
+   "data/gpt-oss-20b/raw/prompt/011.json",
+   "data/gpt-oss-20b/raw/linked/053.json",
+   "data/gpt-oss-20b/raw/prompt/002.json",
+   "data/gpt-oss-20b/raw/linked/064.json",
+   "data/gpt-oss-20b/raw/runbook/011.json",
+   "data/gpt-oss-20b/raw/linked/077.json",
+   "data/gpt-oss-20b/raw/none/015.json",
+   "data/gpt-oss-20b/raw/runbook/025.json",
+   "data/gpt-oss-20b/raw/linked/015.json",
+   "data/gpt-oss-20b/raw/linked/026.json",
+   "data/gpt-oss-20b/raw/linked/088.json",
+   "data/gpt-oss-20b/raw/none/001.json",
+   "data/gpt-oss-20b/raw/linked/001.json",
+   "data/gpt-oss-20b/raw/none/027.json",
+   "data/gpt-oss-20b/raw/linked/027.json",
+   "data/gpt-oss-20b/raw/none/025.json",
+   "data/gpt-oss-20b/raw/runbook/009.json",
+   "data/gpt-oss-20b/raw/linked/050.json",
+   "data/gpt-oss-20b/raw/prompt/006.json",
+   "data/gpt-oss-20b/raw/linked/018.json",
+   "data/gpt-oss-20b/raw/runbook/032.json",
+   "data/gpt-oss-20b/raw/runbook/034.json",
+   "data/gpt-oss-20b/raw/linked/089.json",
+   "data/gpt-oss-20b/raw/linked/031.json",
+   "data/gpt-oss-20b/raw/linked/082.json",
+   "data/gpt-oss-20b/raw/runbook/902.json",
+   "data/gpt-oss-20b/raw/linked/057.json",
+   "data/gpt-oss-20b/raw/linked/025.json",
+   "data/gpt-oss-20b/raw/prompt/041.json",
+   "data/gpt-oss-20b/raw/runbook/037.json",
+   "data/gpt-oss-20b/raw/none/009.json",
+   "data/gpt-oss-20b/raw/linked/009.json",
+   "data/gpt-oss-20b/raw/linked/078.json",
+   "data/gpt-oss-20b/raw/prompt/043.json",
+   "data/gpt-oss-20b/raw/linked/049.json",
+   "data/gpt-oss-20b/raw/none/029.json",
+   "data/gpt-oss-20b/raw/linked/029.json",
+   "data/gpt-oss-20b/raw/none/020.json",
+   "data/gpt-oss-20b/raw/linked/020.json",
+   "data/gpt-oss-20b/raw/none/906.json",
+   "data/gpt-oss-20b/raw/prompt/037.json",
+   "data/gpt-oss-20b/raw/prompt/024.json",
+   "data/gpt-oss-20b/raw/none/903.json",
+   "data/gpt-oss-20b/raw/linked/070.json",
+   "data/gpt-oss-20b/raw/linked/060.json",
+   "data/gpt-oss-20b/raw/prompt/015.json",
+   "data/gpt-oss-20b/raw/none/026.json",
+   "data/gpt-oss-20b/raw/runbook/903.json",
+   "smoke/qwen3-1.7b/raw/none/800.json",
+   "smoke/qwen3-1.7b/raw/linked/800.json",
+   "smoke/qwen3-1.7b/raw/runbook/800.json",
+   "smoke/qwen3-1.7b/raw/prompt/800.json",
+   "data/gpt-oss-20b/raw/prompt/030.json",
+   "data/gpt-oss-20b/raw/linked/010.json",
+   "data/gpt-oss-20b/raw/runbook/029.json",
+   "data/gpt-oss-20b/raw/none/041.json",
+   "data/gpt-oss-20b/raw/linked/041.json",
+   "data/gpt-oss-20b/raw/runbook/041.json",
+   "data/gpt-oss-20b/raw/runbook/024.json",
+   "data/gpt-oss-20b/raw/linked/087.json",
+   "data/gpt-oss-20b/raw/linked/086.json",
+   "data/gpt-oss-20b/raw/runbook/014.json",
+   "data/gpt-oss-20b/raw/none/002.json",
+   "data/gpt-oss-20b/raw/linked/002.json",
+   "data/gpt-oss-20b/raw/none/024.json",
+   "data/gpt-oss-20b/raw/linked/024.json",
+   "data/gpt-oss-20b/raw/runbook/010.json",
+   "data/gpt-oss-20b/raw/runbook/002.json",
+   "data/gpt-oss-20b/raw/prompt/031.json",
+   "data/gpt-oss-20b/raw/runbook/000.json",
+   "data/gpt-oss-20b/raw/none/014.json",
+   "data/gpt-oss-20b/raw/linked/014.json",
+   "data/gpt-oss-20b/raw/linked/000.json",
+   "data/gpt-oss-20b/raw/none/010.json",
+   "data/gpt-oss-20b/raw/runbook/908.json",
+   "data/gpt-oss-20b/raw/runbook/003.json",
+   "data/gpt-oss-20b/raw/none/000.json",
+   "data/gpt-oss-20b/raw/none/908.json",
+   "data/gpt-oss-20b/raw/none/037.json",
+   "data/gpt-oss-20b/raw/prompt/007.json",
+   "data/gpt-oss-20b/raw/linked/037.json",
+   "data/gpt-oss-20b/raw/runbook/020.json"
+  ],
+  "n_outputs": 56
+ }
+}

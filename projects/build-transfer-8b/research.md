@@ -114,3 +114,59 @@ earlier measurement", never "first".
 - Grading side: the same tilt with reward -1, beta 1 gives 0.525 (per-prompt, base eager), but the runs end at
   0.41-0.48; GRPO normalises advantages by the group std, so the effective reward scale is not 1. Do not use the
   grading tilt as a check.
+
+## 6. Continuation (oracle-1218-build-transfer-cont): what prior work already says about the failure
+
+Owner: Iris (research). Checked 2026-12-18 20:05-20:25 UTC. Reviewer: Kasper.
+Data: labq 3rtigbbi6l (laptop, 3.45 h, exit 0), commit a944c1d69. Numbers below are from the frozen analyze.py run on
+a scratch copy with two report-only guards (attribution 0/0, numpy bool in json); Vera's and Kasper's own code match
+them to 3 decimals (room #42950, #42954).
+
+### 6.1 Result facts used here
+- Frozen status REJECTED, prereg.outcome failed: closure ratio 78.5 / 96.5 / 82.6 on stack s0/s1/s2 (bar 0.20),
+  seed-level 85.9 [62.5, 109.3] (t over 3 seeds). Midterm FAIL 1.61 (sum|dS| 0.137). P2 holds, P3 fails (1 crossing,
+  s0 at 3,072, not below the control band 0.978), P4 holds.
+- Frozen secondary split of the leftover (PREREG s2): projection part (S_R - TR) / sum|dS| = 78.6 / 96.5 / 82.6;
+  curvature part (dS - S_R - KL) / sum|dS| = 0.164 / 0.112 / 0.178 (penall 0.18 / 0.17; shuf 0.32 / 0.25).
+- Size of the opposing pushes: sum over intervals |S_R| / sum|dS| = 1,936 / 2,396 / 2,727 (stack s0/s1/s2), 815 /
+  1,015 (penall), 276 / 253 (shuf). At 64-update readout spacing (fine records) sum|S_R| / sum|dS| = 502-509 (stack).
+- Median |c_A - c| per interval = 0.015 / 0.029 / 0.021 (stack), 0.001-0.002 (all 4 controls). c_A = S_R / GR.
+- Readings the room settled (Tove #42952): S_R + KL = gbar_s . (measured step), so the 0.11-0.18 leftover says only
+  that the serving change is first-order in the measured weight step at 64-update spacing; it is no evidence that the
+  reward/KL split is meaningful. c_A x GR = S_R by definition, so "c_A closes" is a tautology, never a claim.
+
+### 6.2 Prior work that predicts the failure (quote, do not paraphrase as ours)
+van der Weij et al. 2026, arXiv 2612.04323 v1 (https://arxiv.org/html/2612.04323v1), checked on the HTML:
+- B.2.2: "preconditioning only changes the metric in which the readout and training directions are compared", with the
+  adjusted kernel T^P = grad p_ro . P_t . grad p_tr; "A positive diagonal P_t keeps T^P_{x,x} >= 0 but can flip the
+  sign of a cross-prompt transfer." (B.2.2.1 toy example: a.b = -1 but a.diag(1/4,1).b = 1/2.)
+- B.1.5.3: "In the tokenwise split above, S_t and W_t can still be nonzero and cancel at equilibrium."
+- F.5.1: "Individual contributions can exceed the net change because positive and negative terms cancel." Their
+  reward-hacking runs show policy S "partly offset by negative KL W".
+- Sec. 9 / limitations: "TSD requires adaptation to the optimizer, the RL algorithm, normalization procedures, the KL
+  penalty"; "weight difference between steps typically matches the first-order approximation".
+So both ingredients of our failure (metric dependence of transfer under Adam; cancelling pushes at a KL equilibrium)
+are stated by TSD. The post says our result is a measured case of their warning, never that we found it.
+
+Xia, Malladi, Gururangan, Arora, Chen 2024, "LESS: Selecting Influential Data for Targeted Instruction Tuning", arXiv
+2402.04333 (https://arxiv.org/abs/2402.04333): abstract: "LESS adapts existing influence formulations to work with
+the Adam optimizer". Credit in the methods foldout as the data-selection precedent for optimizer-aware gradient
+similarity. [Their empirical SGD-vs-Adam comparison not checked on the PDF: cite only the abstract sentence.]
+
+Fort, Nowak, Jastrzebski, Narayanan 2019, arXiv 1901.09491 (stiffness): "how a small gradient step in the network's
+parameters on one example affects the loss on another example". Our c is stiffness (cosine x norm ratio) between a
+prompt's grading row and its serving row, in the plain Euclidean metric.
+
+### 6.3 Novelty line
+Searched 2026-12-18 (web: TSD HTML text search for 'Euclidean', 'unpreconditioned', 'stiffness'; queries on KL/reward
+gradient cancellation and plateau decomposition in RLHF). Found no paper that reports the SIZE of the cancelling reward
+and KL pushes on a behaviour readout in KL-regularised GRPO, or that tests a scalar Euclidean transfer coefficient
+against it. Allowed wording: "We found no earlier measurement of how large the two opposing pushes are." Not "first".
+Not allowed: "TSD fails" (TSD prescribes the optimizer-metric kernel per step; we tested a scalar Euclidean c over
+256-update intervals, which TSD does not recommend).
+
+### 6.4 Open risks for the post (not mine to fix)
+- Kasper #42954 C: run_job.sh rebuilt the block-34 caches and never compared sha256 with data/cache_meta (PREREG s1
+  says "sha256 checked"); replay step-0 build gap -0.00006 vs parent 0.0042. DEVIATIONS line (Bruno).
+- The prereg's frozen if_wrong text ("the switch is not a first-order gradient effect") is contradicted by the frozen
+  curvature part (0.11-0.18). The post states that plainly; no re-scoring.

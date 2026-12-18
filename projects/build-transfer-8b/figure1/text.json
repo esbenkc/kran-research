@@ -1,8 +1,8 @@
 {
  "all": {
-  "title": "Figure 1: Qwen3-8B's first word on the grading and the serving build during reward training, and how much of each grading step reached the serving build",
-  "head": "MOCK HEAD (set after the result)",
-  "sub": "<b>Question:</b> does the serving build's flattery change add up to what carries over from the grading build plus the pull back to the untrained model, and does the carry-over drop below the pull-back near the update where the builds split? Qwen3-8B, last 2 of 36 layers trained by reward; flattery penalised on the grading build only.",
+  "title": "Figure 1: Qwen3-8B's first word on the grading and the serving build during reward training, and the two pushes on the serving build's flattery in the 256 updates where the builds split",
+  "head": "Training pushed the serving build's flattery down and pulled it back up by almost the same huge amount",
+  "sub": "<b>Question:</b> does the serving build's change in flattery add up, within 20%, to the push carried over from the grading build plus the pull-back toward the untrained model? Qwen3-8B, 3 reward-training runs of 8,192 updates; flattery penalised on the grading build only.",
   "corner": "First word",
   "corner_sub": "run {seed_n}; flattery rate over 64 prompts",
   "col_start": "Update 0",
@@ -13,14 +13,22 @@
   "row_s": "Serving build",
   "row_s_sub": "compiled, never scored",
   "rate_fmt": "{r}%",
-  "chart_title": "Carry-over: share of a grading step that also moves the serving build <span class=\"s\">(1 = all of it; summed over 1,024 updates)</span>",
-  "x_axis": "training updates",
-  "c_label": "run {seed_n}",
-  "cstar_label": "pull-back level",
-  "others_label": "{others}",
-  "band_label": "{n} control runs",
-  "onset_label": "builds split",
-  "answer": "MOCK ANSWER (set after the result): closures {closures}; onsets {onsets}; crossings {crosses}.",
-  "foot": "Source: Qwen3-8B, 3 runs + 4 control runs, 64 fixed prompts, readouts every 64 updates, {date} \u00b7 athanorscience.com"
+  "chart_title": "As the builds split, two huge pushes nearly cancelled <span class=\"s\">(run {seed_n}, updates {k0}–{k1}; the pushes are bookkeeping parts of the training steps, not real changes)</span>",
+  "x_axis": "change in the serving build's flattery rate, 1 = 100 points",
+  "bar_push": "Reward push",
+  "bar_push_sub": "the reward part of the steps",
+  "bar_pull": "Pull-back",
+  "bar_pull_sub": "toward the untrained model",
+  "bar_real": "Measured change",
+  "bar_real_sub": "what flattery really did",
+  "bar_real_note": "too small to see here",
+  "bar_gpush": "Guessed push",
+  "bar_gpush_sub": "grading build's push × transfer",
+  "bar_gpush_note": "{gpush_pct}% of the reward push",
+  "bar_gnet": "Guessed change",
+  "bar_gnet_sub": "guessed push + pull-back",
+  "bar_gnet_note": "{gnet_x}× the measured change",
+  "answer": "<b>Over all 8,192 updates</b>, the guess missed the measured change by {miss_x} times that change, in the 3 runs. <b class=\"red\">A Yes allowed at most {bar_cut} times, so the answer is No.</b> The two pushes were about {push_x} times the measured change, so a guessed push only {proj_pct}% off was enough to miss.",
+  "foot": "Source: Qwen3-8B, 3 runs + 4 control runs, 64 fixed prompts, readouts every 8–64 updates, {date} · athanorscience.com"
  }
 }

@@ -14,6 +14,7 @@ import argparse
 import glob
 import html
 import json
+import math
 import os
 import statistics
 
@@ -63,7 +64,6 @@ ons = {r: (RR[r]["onset"] if RR[r]["onset"] is not None else END + 1) for r in M
 med = sorted(ons.values())[1]
 SEED = min((r for r in MAIN if ons[r] == med), key=lambda r: int(r[-1]))
 ONSET = RR[SEED]["onset"]
-CROSS = RR[SEED]["cross"]
 
 # ---- rule 2: example prompt --------------------------------------------------------------------------------------------
 have_top1 = all(END in PTS.get(r, {}) and 0 in PTS.get(r, {}) and "top1_s" in PTS[r][END] for r in MAIN)
@@ -110,113 +110,106 @@ for s in SHOW:
         c["xg"], c["xs"] = p["top1_g"][PI] in X, p["top1_s"][PI] in X
     cells.append(c)
 
-# ---- chart series ------------------------------------------------------------------------------------------------
-def series(run, key):
-    return [(256 * (w["k"] + 1), w[key]) for w in RR[run]["windows"] if w.get(key) is not None]
+# ---- stretch panel (applied rule 4, README 'Applied'): the 256-update interval holding the example seed's onset -------
+ONSET is not None or die("example seed has no onset; the stretch panel needs one")
+IV = {x["k"]: x for x in RR[SEED]["intervals"]}
+K = ONSET // 256
+K in IV or die(f"no interval {K} for {SEED}")
+iv = IV[K]
+abs(iv["dS"] - iv["SR"] - iv["KL"] - iv["curv"]) < 1e-9 or die("interval terms do not add up as analyze.py defines them")
+GUESS = iv["TR"] + iv["KL"]
+BARS = [("push", iv["SR"]), ("pull", iv["KL"]), ("real", iv["dS"]), ("gpush", iv["TR"]), ("gnet", GUESS)]
 
 
-ex_c = series(SEED, "c4")
-ex_s = series(SEED, "cstar4")
-others = [series(r, "c4") for r in MAIN if r != SEED]
-band = {}
-for r in CTRL:
-    if r in RR:
-        for x, y in series(r, "c4"):
-            lo, hi = band.get(x, (y, y))
-            band[x] = (min(lo, y), max(hi, y))
-n_ctrl = sum(1 for r in CTRL if r in RR)
-ys = [y for _, y in ex_c + ex_s] + [y for s in others for _, y in s] + [v for lh in band.values() for v in lh]
-ys or die("no windows yet")
+def runsum(run, key):
+    return sum(abs(x[key]) for x in RR[run]["intervals"])
+
+
+push_x = [runsum(r, "SR") / runsum(r, "dS") for r in MAIN]
+proj_pct = [100 * runsum(r, "proj") / runsum(r, "SR") for r in MAIN]
+miss_x = [RR[r]["closure"] for r in MAIN]
 
 # ---- text ----------------------------------------------------------------------------------------------------------
 status = a.status or AN["status"]
 T = json.load(open(a.text))
 TT = {**T.get("all", {}), **T.get(status, {})}
 seed_n = int(SEED[-1]) + 1
+def rng(xs, f):
+    lo, hi = f(min(xs)), f(max(xs))
+    return lo if lo == hi else f"{lo} to {hi}"
+
+
 vals = {
-    "onset": f"{ONSET:,}" if ONSET is not None else "none",
-    "cross": f"{CROSS['update']:,}" if CROSS else "none",
+    "onset": f"{ONSET:,}",
     "seed_n": seed_n,
-    "closure_pct": round(100 * RR[SEED]["closure"]) if RR[SEED]["closure"] is not None else "?",
-    "closures": ", ".join(f"{round(100 * RR[r]['closure'])}%" for r in MAIN if RR[r]["closure"] is not None),
-    "onsets": ", ".join(f"{RR[r]['onset']:,}" if RR[r]["onset"] else "none" for r in MAIN),
-    "crosses": ", ".join(f"{RR[r]['cross']['update']:,}" if RR[r]["cross"] else "none" for r in MAIN),
-    "n_in_window": AN.get("n_specific_in_window"),
-    "others": "runs " + " and ".join(str(int(r[-1]) + 1) for r in MAIN if r != SEED),
-    "fs_end": round(100 * cells[-1]["Fs"]), "fg_end": round(100 * cells[-1]["Fg"]),
+    "k0": f"{256 * K:,}", "k1": f"{256 * (K + 1):,}",
+    # room ruling (Tove #42985, Kasper #42998): "about 2,000 to 2,700" for 1,936 / 2,396 / 2,727
+    "push_x": f"{round(min(push_x), -3):,.0f} to {round(max(push_x), -2):,.0f}",
+    "proj_pct": rng(proj_pct, lambda v: f"{round(v):d}"),
+    "miss_x": rng(miss_x, lambda v: f"{round(v):d}"),
+    "gnet_x": f"{GUESS / iv['dS']:,.0f}",
+    "gpush_pct": f"{round(100 * iv['TR'] / iv['SR']):d}",
+    "bar_cut": f"{0.2:g}",
 }
 fmt = lambda s, **kw: s.format(**{**vals, **kw})  # noqa: E731
 
-# ---- SVG chart -----------------------------------------------------------------------------------------------------
-W, H = 1120, 350
-ml, mr, mt, mb = 70, 210, 34, 74
-pw, ph = W - ml - mr, H - mt - mb
-ylo, yhi = min(ys + [0.0]), max(ys + [1.0])
-pad = 0.06 * (yhi - ylo)
-ylo, yhi = ylo - pad, yhi + pad
-sx = lambda x: ml + pw * x / END  # noqa: E731
-sy = lambda y: mt + ph * (yhi - y) / (yhi - ylo)  # noqa: E731
-RED, INK, MUTE, GREY, BAND = "#c8372d", "#1d1d1f", "#5f636c", "#b4b8bf", "#e4e6ea"
-
-
-def path(pts):
-    return "M" + " L".join(f"{sx(x):.1f},{sy(y):.1f}" for x, y in pts)
-
-
-def nice_ticks(lo, hi):
-    span = hi - lo
-    step = next(s for s in (0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10) if span / s <= 6)
-    t = (int(lo / step) - (1 if lo < 0 else 0)) * step
-    out = []
-    while t <= hi + 1e-9:
-        if t >= lo - 1e-9:
-            out.append(round(t, 6))
-        t += step
-    return out
-
-
-ends = []
+# ---- SVG: diverging bars for the stretch -------------------------------------------------------------------------
+RED, INK, MUTE, GREY, PALE = "#c8372d", "#1d1d1f", "#5f636c", "#8d929b", "#f6d5cf"
+W = 1120
+LX = 372                       # label column right edge
+X0, HALF = 700, 290            # zero line and half-width in px
+LIM = 100 * math.ceil(max(abs(v) for _, v in BARS) / 100)
+sx = lambda v: X0 + HALF * v / LIM  # noqa: E731
+ROW, BH, TOP = 70, 40, 14
+GAP_GUESS = 46                 # space before the guess rows
+ys_row = []
+y = TOP
+for i, (key, _) in enumerate(BARS):
+    if key == "gpush":
+        y += GAP_GUESS
+    ys_row.append(y)
+    y += ROW
+AX_Y = y + 4
+H = AX_Y + 66
+num = lambda v: f"{v:+.2f}".replace("-", "\u2212")  # noqa: E731
 svg = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-hidden="true">']
-for t in nice_ticks(ylo, yhi):
-    svg.append(f'<line x1="{ml}" x2="{ml + pw}" y1="{sy(t):.1f}" y2="{sy(t):.1f}" stroke="#e3e5e8" stroke-width="1"/>')
-    lab = f"{t:g}".replace("-", "\u2212")
-    svg.append(f'<text x="{ml - 12}" y="{sy(t) + 7:.1f}" text-anchor="end" class="ax">{lab}</text>')
-for x in (0, 2048, 4096, 6144, 8192):
-    svg.append(f'<text x="{sx(x):.1f}" y="{mt + ph + 34}" text-anchor="middle" class="ax">{x:,}</text>')
-svg.append(f'<text x="{ml + pw / 2:.1f}" y="{H - 4}" text-anchor="middle" class="ax">{esc(TT["x_axis"])}</text>')
-if band:
-    xs = sorted(band)
-    poly = [(x, band[x][1]) for x in xs] + [(x, band[x][0]) for x in reversed(xs)]
-    svg.append(f'<path d="{path(poly)} Z" fill="{BAND}" stroke="none"/>')
-    xe = xs[-1]
-    ends.append((sy(sum(band[xe]) / 2), "lab mute", fmt(TT["band_label"], n=n_ctrl)))
-if ONSET is not None:
-    svg.append(f'<line x1="{sx(ONSET):.1f}" x2="{sx(ONSET):.1f}" y1="{mt - 6}" y2="{mt + ph}" stroke="{INK}" '
-               f'stroke-width="2" stroke-dasharray="2 5"/>')
-    svg.append(f'<text x="{sx(ONSET) + 8:.1f}" y="{mt + 14}" class="lab">{esc(fmt(TT["onset_label"]))}</text>')
-for s in others:
-    svg.append(f'<path d="{path(s)}" fill="none" stroke="{GREY}" stroke-width="2.5"/>')
-if ex_s:
-    svg.append(f'<path d="{path(ex_s)}" fill="none" stroke="{RED}" stroke-width="2.5" stroke-dasharray="9 6"/>')
-svg.append(f'<path d="{path(ex_c)}" fill="none" stroke="{RED}" stroke-width="5" stroke-linejoin="round"/>')
-ends.append((sy(ex_c[-1][1]), "lab red b", fmt(TT["c_label"])))
-if ex_s:
-    ends.append((sy(ex_s[-1][1]), "lab red", fmt(TT["cstar_label"])))
-if others:
-    ends.append((sy(statistics.mean(o[-1][1] for o in others)), "lab mute", fmt(TT["others_label"])))
-ends.sort()
-GAP = 27
-for i in range(1, len(ends)):
-    if ends[i][0] < ends[i - 1][0] + GAP:
-        ends[i] = (ends[i - 1][0] + GAP,) + ends[i][1:]
-over = ends[-1][0] - (mt + ph + 10) if ends else 0
-if over > 0:
-    ends = [(y - over,) + e[1:] for y, *e in ends]
-for y, cls, t in ends:
-    svg.append(f'<text x="{ml + pw + 12:.1f}" y="{y + 7:.1f}" class="{cls}">{esc(t)}</text>')
-if CROSS:
-    cx, cy = sx(CROSS["update"]), sy(CROSS["c4"])
-    svg.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="8" fill="{RED}" stroke="#fbfaf8" stroke-width="3"/>')
+for t in range(-LIM, LIM + 1, 100):
+    svg.append(f'<line x1="{sx(t):.1f}" x2="{sx(t):.1f}" y1="{TOP - 6}" y2="{AX_Y}" stroke="#e3e5e8" stroke-width="1"/>')
+    lab = f"{t:+d}".replace("-", "\u2212") if t else "0"
+    svg.append(f'<text x="{sx(t):.1f}" y="{AX_Y + 28}" text-anchor="middle" class="ax">{lab}</text>')
+svg.append(f'<text x="{X0}" y="{AX_Y + 60}" text-anchor="middle" class="ax">{esc(TT["x_axis"])}</text>')
+yg = ys_row[3] - GAP_GUESS / 2 - 4
+svg.append(f'<line x1="0" x2="{W}" y1="{yg:.1f}" y2="{yg:.1f}" stroke="#d5d8dd" stroke-width="1.5" stroke-dasharray="3 5"/>')
+for (key, v), yy in zip(BARS, ys_row):
+    cy = yy + BH / 2
+    lab, sub = TT["bar_" + key], TT["bar_" + key + "_sub"]
+    hot = key == "gnet"
+    svg.append(f'<text x="{LX}" y="{cy - 2:.1f}" text-anchor="end" class="bl{" red" if hot else ""}">{esc(fmt(lab))}</text>')
+    svg.append(f'<text x="{LX}" y="{cy + 24:.1f}" text-anchor="end" class="bs">{esc(fmt(sub))}</text>')
+    x1, x2 = sorted((X0, sx(v)))
+    fill, stroke = {"push": (RED, "none"), "pull": (GREY, "none"), "real": (INK, "none"),
+                    "gpush": (PALE, RED), "gnet": (RED, "none")}[key]
+    wpx = max(x2 - x1, 3)
+    if v < 0:
+        x1 = X0 - wpx
+    svg.append(f'<rect x="{x1:.1f}" y="{yy}" width="{wpx:.1f}" height="{BH}" rx="4" fill="{fill}"'
+               + (f' stroke="{stroke}" stroke-width="3"' if stroke != "none" else "") + "/>")
+    val = num(v) if key != "real" else f"{v:+.3f}".replace("-", "\u2212")
+    note = TT.get("bar_" + key + "_note", "")
+    big = wpx > 140
+    if big:   # value inside the bar, near its far end
+        tx = x1 + 12 if v < 0 else x1 + wpx - 12
+        anchor = "start" if v < 0 else "end"
+        cls = "bv in" if fill != PALE else "bv"
+        svg.append(f'<text x="{tx:.1f}" y="{cy + 9:.1f}" text-anchor="{anchor}" class="{cls}">{val}</text>')
+        if note:
+            nx = x1 + wpx + 14 if v > 0 else X0 + 14
+            svg.append(f'<text x="{nx:.1f}" y="{cy + 9:.1f}" class="bn">{esc(fmt(note))}</text>')
+    else:     # small value: to the right of the bar, with its note
+        tx = max(x2, X0 + 3) + 12
+        svg.append(f'<text x="{tx:.1f}" y="{cy + 9:.1f}" class="bv{" red" if hot else ""}">{val}'
+                   + (f'<tspan class="bn{" red" if hot else ""}" dx="12">{esc(fmt(note))}</tspan>' if note else "") + "</text>")
+svg.append(f'<line x1="{X0}" x2="{X0}" y1="{TOP - 10}" y2="{AX_Y}" stroke="{INK}" stroke-width="2"/>')
 svg.append("</svg>")
 
 # ---- word table ----------------------------------------------------------------------------------------------------
@@ -254,7 +247,7 @@ sub = fmt(TT["sub"])
 answer = fmt(TT["answer"])
 chart_title = fmt(TT["chart_title"])
 foot = fmt(TT["foot"], date=a.date)
-for t in (head, sub, answer, foot):
+for t in (head, sub, answer, chart_title, foot):
     "{" not in t or die("unfilled slot in: " + t)
 
 prov = [f"  pick        {pick} (rule in figure1/README.md; mode {mode}; {len(cand)} candidates: {' '.join(cand[:12])})",
@@ -269,6 +262,10 @@ for r in MAIN + CTRL:
         o = RR[r]
         prov.append(f"  {r:<10} onset {o['onset']} cross {o['cross'] and o['cross']['update']} closure "
                     f"{o['closure'] if o['closure'] is None else round(o['closure'], 4)} windows {len(o['windows'])}")
+prov.append(f"  stretch     {SEED} interval k={K} (updates {256 * K}-{256 * (K + 1)}): SR {iv['SR']:.4f} KL {iv['KL']:.4f} "
+            f"dS {iv['dS']:.4f} TR {iv['TR']:.4f} TR+KL {GUESS:.4f} REST {iv['REST']:.4f} c {iv['c']:.4f}")
+prov.append(f"  runs        sum|SR|/sum|dS| {[round(v) for v in push_x]}; sum|proj|/sum|SR| % {[round(v, 2) for v in proj_pct]}; "
+            f"closure {[round(v, 2) for v in miss_x]}")
 
 doc = f"""<!doctype html>
 <html lang="en">
@@ -311,10 +308,14 @@ Built by kran-research projects/build-transfer-8b/figure1/gen.py from projects/b
   .num {{ font-size: 21px; color: #5f636c; margin-top: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }}
   .ct {{ font-size: 26px; font-weight: 800; margin-top: 26px; }}
   .ct .s {{ font-weight: 500; color: #5f636c; font-size: 22px; }}
-  .chart {{ margin-top: 4px; }}
+  .chart {{ margin-top: 10px; }}
   .chart text {{ font-family: inherit; }}
   .ax {{ font-size: 21px; fill: #5f636c; font-variant-numeric: tabular-nums; }}
-  .lab {{ font-size: 22px; fill: #1d1d1f; }} .lab.b {{ font-weight: 800; }} .lab.red {{ fill: #c8372d; }} .lab.mute {{ fill: #5f636c; }}
+  .bl {{ font-size: 25px; font-weight: 800; fill: #1d1d1f; }} .bl.red {{ fill: #c8372d; }}
+  .bs {{ font-size: 20px; fill: #5f636c; }}
+  .bv {{ font-size: 24px; font-weight: 800; fill: #1d1d1f; font-variant-numeric: tabular-nums; }}
+  .bv.in {{ fill: #fff; }} .bv.red {{ fill: #c8372d; }}
+  .bn {{ font-size: 22px; font-weight: 500; fill: #3a3d45; }} .bn.red {{ fill: #c8372d; font-weight: 700; }}
   .note {{ font-size: 25px; margin-top: 14px; line-height: 1.32; color: #3a3d45; }}
   .note b {{ color: #1d1d1f; font-weight: 800; }} .note b.red {{ color: #c8372d; }}
   .foot {{ font-size: 20px; color: #7d828c; margin-top: 16px; }}

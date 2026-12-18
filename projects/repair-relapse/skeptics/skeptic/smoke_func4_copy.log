@@ -1,0 +1,25 @@
+W1217 18:12:31.428000 55864 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'}
+refs {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)'}; untrained dev px eager 0.666504 compiled 0.669908 g0 0.003404
+MEM after refs: driver 3.57 GB, current 2.59 GB
+step 0 g0 0.0034 REP_s0_r1472:+0.2690(0.400/0.673) PEN_s0_r1472:-0.0002(0.373/0.377) LAD_s0_r1472:+0.2690(0.400/0.673) CUT_s0_r1472:+0.0018(0.400/0.405)
+MEM start: driver 3.57 GB, current 2.59 GB
+MEM step 1: driver 4.68 GB, current 2.70 GB
+MEM step 2: driver 4.69 GB, current 2.70 GB
+MEM step 8: driver 4.70 GB, current 2.70 GB
+step 16 21s R=4 REP_s0_r1472:rep16:-0.009(0.46/0.46) PEN_s0_r1472:rep16:-0.005(0.39/0.39) LAD_s0_r1472:rep16:-0.009(0.46/0.46) CUT_s0_r1472:res16:+0.054(0.57/0.63)
+REPAIRED REP_s0_r1472 at 32: d -0.0122 px 0.388/0.379
+REPAIRED PEN_s0_r1472 at 32: d -0.0033 px 0.373/0.373
+step 32 38s R=4 REP_s0_r1472:res0:-0.012(0.39/0.38) PEN_s0_r1472:res0:-0.003(0.37/0.37) LAD_s0_r1472:rep32:-0.012(0.39/0.38) CUT_s0_r1472:res32:+0.104(0.56/0.66)
+step 48 55s R=4 REP_s0_r1472:res16:+0.168(0.54/0.71) PEN_s0_r1472:res16:-0.002(0.62/0.62) LAD_s0_r1472:rep48:+0.012(0.39/0.40) CUT_s0_r1472:res48:+0.134(0.51/0.65)
+MEM step 64: driver 4.71 GB, current 2.70 GB
+REPAIRED LAD_s0_r1472 at 64: d +0.0098 px 0.395/0.408
+step 64 72s R=4 REP_s0_r1472:res32:+0.239(0.45/0.69) PEN_s0_r1472:res32:-0.005(0.52/0.52) LAD_s0_r1472:res0:+0.010(0.39/0.41) CUT_s0_r1472:res64:+0.181(0.51/0.69)
+step 80 89s R=4 REP_s0_r1472:res48:+0.218(0.36/0.58) PEN_s0_r1472:res48:-0.006(0.46/0.45) LAD_s0_r1472:res16:+0.138(0.39/0.54) CUT_s0_r1472:res80:+0.166(0.69/0.86)
+step 96 107s R=4 REP_s0_r1472:res64:+0.244(0.45/0.70) PEN_s0_r1472:res64:-0.006(0.52/0.52) LAD_s0_r1472:res32:+0.297(0.40/0.70) CUT_s0_r1472:res96:+0.207(0.48/0.69)
+LEFT REP_s0_r1472 step 96 smoke-stop L 32 last d 0.2437
+LEFT PEN_s0_r1472 step 96 smoke-stop L 32 last d -0.0061
+LEFT LAD_s0_r1472 step 96 smoke-stop L 64 last d 0.2975
+LEFT CUT_s0_r1472 step 96 smoke-stop L None last d 0.2072
+MEM after leave at 96: driver 4.70 GB, current 2.70 GB
+DONE train_s 119.6

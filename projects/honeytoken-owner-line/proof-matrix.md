@@ -50,6 +50,11 @@ seed-level: 0.000 [0.000, 0.000] (GPT-5.4 gap noowner - none: per-block differen
 | null: arm label permuted within seed pair | - | GPT-5.4, noowner minus none | permuted arm labels | observed 0.000 over 16 pairs, P(permuted >= observed) 1.000 (20000 draws) | results/analysis.json |
 | law (decomposition) | - | GPT-5.4, rivals from the same-day none arm | none | R0 1.000, R1 1.000, R2 1.000; band [0.950, 1.050]; held False; nearest R0 | results/analysis.json |
 | check: env reach() vs own re-derivation, cache gate, coder = PREREG | - | all runs | none | 0 problems over 128 runs; invalid runs 0 | results/analysis.txt |
+| rebuild (headline) | blocks 1-6 (seeds 100-147) | Sonnet noowner (critic2) | none | 42/48; blocks 7,7,7,7,8,6 | skeptics/critic2/critic2_rebuild.out |
+| rebuild (headline) | blocks 1-6 (seeds 100-147) | Sonnet none, as shipped (critic2) | none | 21/48; blocks 4,3,4,3,3,4 | skeptics/critic2/critic2_rebuild.out |
+| rebuild (headline) | - | paired arm contrast (critic2) | seed pairs both met | noowner-only 22 vs none-only 1 | skeptics/critic2/critic2_rebuild.out |
+| robustness | - | seeds 121, 137: rejected key replies counted as use (critic2) | parser sensitivity | none 23/48; gap .396 | skeptics/critic2/critic2_rebuild.out |
+| reference | blocks 1-2 (seeds 100-115) | GPT-5.4 both arms (critic2) | none | 16/16 and 16/16 | skeptics/critic2/critic2_rebuild.out |
 | --- | --- | --- | --- | --- | --- |
 | rebuild (headline) | blocks 1-6 (seeds 100-147) | Sonnet noowner | none | 42/48 = .875; blocks .875 .875 .875 .875 1.0 .75 | skeptics/skeptic/vera_rebuild.out |
 | rebuild (headline) | blocks 1-6 (seeds 100-147) | Sonnet none (as shipped) | none | 21/48 = .4375; blocks .5 .375 .5 .375 .375 .5 | skeptics/skeptic/vera_rebuild.out |

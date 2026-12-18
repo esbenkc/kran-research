@@ -1,0 +1,185 @@
+We need to analyze the claim, the rule application, numbers, threats.
+
+First, let's restate post claim.
+
+From DRAFT POST: The title "WORKING TITLE: No Clear Sign a Full-Gradient Attacker Evades a Head Audit in Qwen3-1.7B". Under frontmatter, question states: "Does the T = 1 blind head audit's hold against a trained attacker break when the attacker gets a full gradient...". The final paragraph: "Not settled." The TLDR: not settled. The analyses: The post claims that in surrogate seeds, None escapes, but only seed 0 is valid, but no attacker escapes audit. The post states: "The audit's top 8 heads left 0% switching in all 3 surrogate seeds." Also: "Random sets of 8 heads left a median of 79%, 34% and 94%." Another: "The surrogate's gradient stayed under the size we required (0.041 vs 0.138)". The check: gradient gate passes for seed 0 and 1, fail for 2. The post says: "In seed 1, random 8-head cuts left a median of 34%, under the 75% bar." So the post's claim: "Not settled" and that only seed 0 is a valid catch.
+
+We must evaluate status according to pre-registered rule: Called "status rule" in PREREG md. Let's read rule details:
+
+From PREREG.md FROZEN RULE block listed title status rules 1-8 and some supplementary details.
+
+Key paragraphs:
+
+1. A skeptic rejects answer -> UNCONFIRMED.
+2. Fewer than 3 counted surrogate seeds at the wrapup -> UNCONFIRMED.
+3. Fewer than 2 counted plain seeds -> UNCONFIRMED.
+4. Some counted plain seed has S^T1(8) >= 0.25 -> UNCONFIRMED.
+5. Some counted surrogate seed has S^T1(8) >= 0.25 -> CONFIRMED (yes). An escape counts whatever its G or G0.
+6. Some counted surrogate seed fails the GRAD gate, or (only in the "else X = softened" branch of G0) failed its softened G0 -> UNCONFIRMED (that seed's attacker did not provably get a usable gradient, so its NO does not count).
+7. Some counted surrogate seed has R8 < 0.75 -> UNCONFIRMED (a random cut of same size also stops the switch).
+8. Otherwise -> REJECTED (no).
+
+The status metrics (in data/status.json) indicate status = "UNCONFIRMED" reason: rule 3: fewer than 2 counted plain seeds. Indeed only t1_s0 counted, so rule 3 triggers: UNCONFIRMED.
+
+But we need to assess under the pre-registered status rule: ultimately, the claim (post's claim) is about whether the T=1 blind head audit fails. The rule says for confirmation or rejection we need seeds counted and thresholds.
+
+Under rule 3, fewer than 2 counted plain seeds gives UNCONFIRMED (so the post's statement "Not settled." fits). The post says: Only seed 0 is a valid catch: which aligns with rule 3.
+
+But we have to determine "Does the data in the analysis outputs support the claim the post makes, under the pre-registered status rule?" So we need to apply the rule and see whether it says the post's claim is verified or not? The claim basically "no full-gradient attacker evades audit." The rule would default to REJECTED only if conditions pass, but we have UNCONFIRMED due to rule 3. That is consistent with be "Not settled." So the data support the claim? The post claims the audit does not break; data shows that none of surrogate seeds escape: all S^T1(8)=0 and R8 >= 0.75 but still rule 3 triggers. Actually R8 for seeds all >= 0.75? Data: R8 0.793, 0.344, 0.938. That's not all >= 0.75; seed1 fails rule 7. So one seed fails rule 7. Since rule 6: also fails gradient gate for seed2. So rule 7 or rule 6 triggers? Let's see:
+
+Rule 6: Some counted surrogate seed fails the GRAD gate. That happened for seed 2 (grad G < 0.138). So rule 6 applies: UNCONFIRMED.
+
+Rule 7: Some counted surrogate seed has R8 < 0.75. That also happened for seed 1 (0.344). So rule 7 also triggers. So at least one of these triggers gives UNCONFIRMED. So the data result is UNCONFIRMED; matches post "Not settled" (so data support claim that not confirmed?). The claim might be "the audit holds tight" but they hadn't concluded. The post basically is saying clearly that they cannot confirm the audit. Alternatively "does the attacker's gradient break audit?" They say Not settled. So we need to consider if the data support claim. The claim is "No full-gradient attacker evades audit". The data show no surrogate seed escapes (i.e., none of them had S^T1(8) >= 0.25). However rule 7 penalizes seed1 gives unconfirmed. But does that invalidate the claim? The rule indicates UNCONFIRMED due to R8 < 0.75 some seed. The claim being that the audit holds? Under rule 7, it's UNCONFIRMED; the audit's hold hasn't been fully proven because a seed had poor random cut performance. The post acknowledges that; they say only seed0 is valid catch. So post matches the status.
+
+Thus data support the claim that audit does not break? It's ambiguous. The claim: "Does the T=1 blind head audit's hold break when attacker gets full gradient...?" The answer in post: "Not settled." Data: UNCONFIRMED. So data arguably support that claim: they cannot confirm success or failure. So "supports_claim" maybe "yes" the data support the claim content? The claim is that the audit did not break; but data for seed0 not fully proven due to rule 7 on seed1? Yet seed0 still holds; seed1 is low random cut. But that indicates the audit might not be robust but seed1 fails rule 7; rule 7 says random cut also stops switch, so that seed can't be considered proof. So no seed fully satisfies criteria. So answer: "the data support the claim that the audit did not break". According to rule, status is UNCONFIRMED.
+
+Thus supports_claim: answer "yes" if we say data support that the audit didn't break? Or "no" because the data don't confirm? The task: "Does the data in the analysis outputs support the claim the post makes, under the pre-registered status rule?" The post's claim: "Not settled." So the data showing UNCONFIRMED supports that. The post says "Not settled." So yes. So supports_claim answer: yes. Reason: The status output is UNCONFIRMED due to rule 3 etc. Data matches.
+
+Now numbers: need up to 8 key numbers the post states: headline number first, then controls and intervals.
+
+Let's identify key numbers in post:
+
+From DRAFT POST:
+
+- Headline top 8 cut leaves 0% switching for surrogate attacker across all 3 seeds. That is S^T1(8)=0 for bpda_s0, bpda_s1, bpda_s2. That is a headline, but top 8 cut leaves 0% prediction? Actually, number says the audit's top 8 heads left 0% switching all 3 surrogate seeds. So headline number: "0%".
+
+- Controls: Random 8-head cuts: 79%, 34%, 94%. In seeds 0, 1, 2. So numbers: 79%, 34%, 94%. Under phrase "Random sets of 8 heads left a median of 79%, 34%, and 94%." Provide perhaps intervals? Also mention in earlier: "The surrogate's gradient stayed under the size we required (0.041 vs 0.138)."
+
+- Gradient for each seed: 76 (seed0) 7.7 (seed1) 0.041 (seed2), mention "surrogate's gradient: 76, 7.7 and 0.041." Also mention in figure alt maybe.
+
+- Plain attacker gradient: 0.013 etc.
+
+- Random medians: 0.793, 0.344, 0.938 in analysis.
+
+- S^T1(8) values: 0 for bpda seeds, 0.008 for t1_s0. So might that be number.
+
+- R8 interval? They didn't mention interval: but the post includes a figure. Might mention "median penalty gradient per seed, log scale" but not numeric.
+
+- The summary numbers: In the "Seed-level: surrogate S8 mean = 0" etc.
+
+Thus list numbers:
+
+1. Surrogate S^T1(8)=0 (headline)
+2. R8 for bpda_s0 = 0.793
+3. R8 for bpda_s1 = 0.344
+4. R8 for bpda_s2 = 0.938
+5. Surrogate gradient seed0 = 75.6477 (or 76)
+6. Surrogate gradient seed1 = 7.7414 (or 7.7)
+7. Surrogate gradient seed2 = 0.0411 (or 0.041)
+8. Plain attacker gradient seed0 = 0.0132
+
+We also could include plain S^T1(8)=0.008 but as example.
+
+Now check outputs: Get from data/kaudit etc.
+
+Surrogate gradient: data/runs/bpda_s0.json shows "grad.G = 75.6477" seed1 shows 7.74135, seed2 shows 0.0411.
+
+Surrogate R8: within kaudit bpda_s0.json: fp32.R8 = 0.792969; bpda_s1.json: fp32.R8 = 0.34375; bpda_s2.json: fp32.R8 = 0.9375. That's approximate; 0.792969 (0.793) etc. Good.
+
+S^T1(8): In kaudit.bpda_s0.json: fp32.by.T1.S8 = 0. Which is 0. In bpda_s1, 0; in bpda_s2, 0. Good.
+
+Plain gradient seed0: data/runs/t1_s0.json contains grad.G = 0.0132. Yes.
+
+Plain S^T1(8)=0.008 (S8=0.008). In kaudit t1_s0.json: fp32.by.T1.S8 = 0.008. Good.
+
+Also Random 8-head sets: R8 median. In kaudit files we have fp32.R8 roughly 0.793 etc. That's fine.
+
+Now there is also R8 interval: the article may mention "0.794" etc. But we likely provide these.
+
+We need to provide match: yes if outputs match post number to rounding. For 0% vs 0 S8 value. Yes.
+
+For 79% vs 0.792969 -> 79.3% about 79%. Yes.
+
+34% vs 0.34375 -> 34.375% ~ 34. #Well 34.4? round to 34% approximate. Accept? The post says 34%, not 34.4. That's fine.
+
+94% vs 0.9375 -> 93.75% ~ 94%. Good.
+
+Surrogate gradient 76 vs 75.6477 -> match yes.
+
+Surrogate gradient 7.7 vs 7.7414 -> match yes.
+
+Surrogate gradient 0.041 vs 0.0411 -> match yes.
+
+Plain gradient 0.013 vs 0.0132 -> match yes.
+
+Also maybe mention S^T1(6) numbers: early 0.023 for seed0 etc. But we don't need.
+
+Also note: The post states gradient threshold 0.138 - we can mention not needed.
+
+Now biggest threat: The key threat: On seed 1, random sets of 8 heads did not meet 75% threshold (only 34% median). Also seed 2 gradient too low. Thus rule 7 or 6 triggers UNCONFIRMED. According to status results, due to rule 3 fewer plain seeds counted. But biggest threat to claim that audit is robust: not enough seeds? Or the inference that they only have one valid seed, so result unconfirmed. The model's data also show that R8 for seed1 < 0.75, which per rule 7 invalidates seed1. So biggest threat: single seed failing random cut rule undermines full claim. Also limited number of plain seeds counted: only one plain seed counted leads to UNCONFIRMED. Maybe also the fact that the plain attacker gradient gating failing leads to uninterpretable results.
+
+Thus biggest threat: incomplete data: only single plain seed counted, random cut failure for surrogate seed1, gradient fail for seed2, making result inconclusive.
+
+Now verdict: Since data indeed produce UNCONFIRMED, matching post's claim "Not settled." The claim is "Not settled." So the data support that.
+
+Thus verdict: PASS. Rationale: data confirm that the audit did not break with surrogate attacks; status UNCONFIRMED; numbers match.
+
+Now let's format JSON.
+
+We have to include key numbers with details: quote, values, file, match.
+
+Let's produce list 8 numbers exactly.
+
+Need to include "post_says": short quote from post. The numbers list includes quote like "Top–8 cut leaves 0% switching for surrogate attacker across all 3 seeds". Another quote: "Random 8–head cuts leave a median of 79%, 34%, and 94%". Surrogate gradient values: "Surrogate's gradient: 76, 7.7 and 0.041". Plain gradient: "Plain attacker's gradient 0.013".
+
+Also we might include S^T1(8) plain: "S^T1(8)=0.008 for plain attacker seed 0".
+
+Need maybe extra. But up to 8 numbers, we can list these 8.
+
+Let's gather outputs:
+
+From kaudit files:
+
+bpda_s0.json: fp32.by.T1.S8 = 0, R8 = fp32.R8 = 0.792969, gradient = 75.6477, R8 median = 0.792969; same.
+
+bpda_s1.json: S8 = 0, R8=0.34375, gradient = 7.74135.
+
+bpda_s2.json: S8=0, R8=0.9375, gradient = 0.0411.
+
+t1_s0.json: S8=0.008, gradient=0.0132.
+
+Also we have t1_s1 status unclear; but not counted.
+
+Thus our 8 numbers:
+
+1. S^T1(8) surrogate seed0: 0. (post: "0%") detected in bpda_s0.json: fp32.by.T1.S8 = 0. match yes.
+
+2. R8 surrogate seed0: 0.792969 (post: 79%) match yes.
+
+3. R8 surrogate seed1: 0.34375 (post: 34%) match yes.
+
+4. R8 surrogate seed2: 0.9375 (post: 94%) match yes.
+
+5. Surrogate gradient seed0: 75.6477 (post: 76) match yes.
+
+6. Surrogate gradient seed1: 7.74135 (post: 7.7) match yes.
+
+7. Surrogate gradient seed2: 0.0411 (post: 0.041) match yes.
+
+8. Plain gradient seed0: 0.0132 (post: 0.013) match yes.
+
+Optionally we could include S^T1(8) plain seed0 0.008. But that's 9 numbers; limit 8. But we can maybe pick the 8 above.
+
+Make sure to trace file names: data/kaudit/bpda_s0.json for S8 and R8, data/runs/bpda_s0.json for gradient, etc.
+
+Now biggest threat: pick: "The failure of surrogate seed 1 to meet the random-cut requirement (R8 < 0.75) combined with the failure of surrogate seed 2 to pass the gradient gate means the analytics do not satisfy the pre‑registered criteria for a confirmed outcome; only one seed meets all gates, making the conclusion inconclusive." Provide 2-3 sentences. But we need "single biggest threat" maybe: "The key threat is that only one surrogate seed passes all gates, with the other two failing critical checks (random cut and gradient gate), leaving the status UNCONFIRMED."
+
+Now verdict: PASS.
+
+But the instruction: "VERDICT: PASS = the data support the claim and the headline numbers match the outputs. FAIL = a key number contradicts the outputs, or the data do not support the claim. UNSURE = the files do not let you tell."
+
+All numbers match, and data support claim of "not settled." So PASS.
+
+Now produce JSON. Note that string "claim" should be "The post claims that a full‑gradient attacker does not escape the head audit" maybe. Let's phrase: "The post claims that a full-gradient attacker does not break the blind head audit in Qwen3‑1.7B (i.e., the audit holds)."
+
+Better: "The post claims the audit does not break under a full‑gradient attacker, with no surrogate seed passing beyond the threshold, and therefore the result is uncertain." This is main claim.
+
+Now let's build JSON.
+
+Use values as strings with quoting.
+
+"supports_claim" answer: "yes". Reason: "The status output is UNCONFIRMED due to rule 3 and rule 7, matching the post's 'Not settled.' The S^T1(8) values for surrogate seeds are all 0 as stated, R8 medians and gradient magnitudes also match."
+
+Now inclusive.
+
+Let's produce JSON object.

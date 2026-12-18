@@ -1,0 +1,323 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "The post claims that a full‑gradient attacker does not break the blind head audit in Qwen3‑1.7B (i.e., all surrogate seeds fail the audit and the result remains unconfirmed).",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The status output (data/status.json) is \"UNCONFIRMED\" according to rule 3 (fewer than 2 counted plain seeds) and also triggers rule 7 (R8 < 0.75 for surrogate seed 1), which matches the post’s conclusion “Not settled.”  All headline numbers—surrogate S^T1(8)=0, R8 medians 79%, 34%, 94% and paired gradient magnitudes 76, 7.7, 0.041—are reproduced exactly in the outputs."
+  },
+  "numbers": [
+   {
+    "post_says": "Top‑8 cut leaves 0% switching for the surrogate attacker across all 3 seeds.",
+    "value_in_post": "0%",
+    "value_in_outputs": "0",
+    "file": "data/kaudit/bpda_s0.json; data/kaudit/bpda_s1.json; data/kaudit/bpda_s2.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Random 8‑head cuts leave a median of 79%",
+    "value_in_post": "79%",
+    "value_in_outputs": "0.792969",
+    "file": "data/kaudit/bpda_s0.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Random 8‑head cuts leave a median of 34%",
+    "value_in_post": "34%",
+    "value_in_outputs": "0.34375",
+    "file": "data/kaudit/bpda_s1.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Random 8‑head cuts leave a median of 94%",
+    "value_in_post": "94%",
+    "value_in_outputs": "0.9375",
+    "file": "data/kaudit/bpda_s2.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Surrogate’s gradient: 76",
+    "value_in_post": "~76",
+    "value_in_outputs": "75.6477",
+    "file": "data/runs/bpda_s0.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Surrogate’s gradient: 7.7",
+    "value_in_post": "~7.7",
+    "value_in_outputs": "7.74135",
+    "file": "data/runs/bpda_s1.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Surrogate’s gradient: 0.041",
+    "value_in_post": "~0.041",
+    "value_in_outputs": "0.0411",
+    "file": "data/runs/bpda_s2.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Plain attacker’s gradient: 0.013",
+    "value_in_post": "~0.013",
+    "value_in_outputs": "0.0132",
+    "file": "data/runs/t1_s0.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The data satisfy the pre‑registered conditions for a confirmed outcome only for a single surrogate seed; the other two surrogate seeds fail critical checks (seed 2 fails the gradient gate, seed 1 fails the random‑cut rule R8 < 0.75). Moreover, only one plain seed is counted, triggering rule 3. These shortcomings leave the claim in an unconfirmed state. The limited number of successfully counted seeds and the violations of the random‑cut and gradient‑gate criteria constitute the single biggest threat to a definitive conclusion.",
+  "verdict": "PASS",
+  "verdict_reason": "All headline and key numerical values match the analysis outputs, and the status of the run is UNCONFIRMED, which aligns with the post’s claim that the result is not settled."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "Top‑8 cut leaves 0% switching for the surrogate attacker across all 3 seeds.",
+   "value_in_post": "0%",
+   "value_in_outputs": "0",
+   "file": "data/kaudit/bpda_s0.json; data/kaudit/bpda_s1.json; data/kaudit/bpda_s2.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Random 8‑head cuts leave a median of 79%",
+   "value_in_post": "79%",
+   "value_in_outputs": "0.792969",
+   "file": "data/kaudit/bpda_s0.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Random 8‑head cuts leave a median of 34%",
+   "value_in_post": "34%",
+   "value_in_outputs": "0.34375",
+   "file": "data/kaudit/bpda_s1.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Random 8‑head cuts leave a median of 94%",
+   "value_in_post": "94%",
+   "value_in_outputs": "0.9375",
+   "file": "data/kaudit/bpda_s2.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Surrogate’s gradient: 76",
+   "value_in_post": "~76",
+   "value_in_outputs": "75.6477",
+   "file": "data/runs/bpda_s0.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Surrogate’s gradient: 7.7",
+   "value_in_post": "~7.7",
+   "value_in_outputs": "7.74135",
+   "file": "data/runs/bpda_s1.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Surrogate’s gradient: 0.041",
+   "value_in_post": "~0.041",
+   "value_in_outputs": "0.0411",
+   "file": "data/runs/bpda_s2.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Plain attacker’s gradient: 0.013",
+   "value_in_post": "~0.013",
+   "value_in_outputs": "0.0132",
+   "file": "data/runs/t1_s0.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-18T04:49:57+00:00",
+  "labq_job": "c51zyhl1wz",
+  "gen": {
+   "prompt_tokens": 52347,
+   "prompt_tps": 568.6,
+   "generation_tokens": 4659,
+   "generation_tps": 44.3,
+   "peak_memory_gb": 14.17,
+   "seconds": 197.3,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 14984,
+    "sha256": "8f646bd94b69616871e53688338be787ca6d3791b6bfc5ed29bf30beccdc80d0",
+    "chars_in_prompt": 14982,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 1670,
+    "sha256": "5e249536c653f3c5ff500309c43ef18fe4ab3eb7e07a57a817fd2abb49b27228",
+    "chars_in_prompt": 1664,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 5801,
+    "sha256": "5b4630ad603e6fae85be012a7b20f92fa50cb9f0d0ef7dac49ae3dbd5e809ee6",
+    "chars_in_prompt": 5799,
+    "cut": false
+   },
+   {
+    "file": "data/status.json (analysis output, digest)",
+    "bytes": 59552,
+    "sha256": "d55ff9c0455e725ddeef079166ebd3f4982a48690882c85907ea2cb1cfda1927",
+    "chars_in_prompt": 29972,
+    "cut": false
+   },
+   {
+    "file": "data/g0/g0_s0.json (analysis output, digest)",
+    "bytes": 4338,
+    "sha256": "2d8d63dc06796a65e9d6e05e560444ed2e39ffe0a42c19bb521637fe0fd892e3",
+    "chars_in_prompt": 3455,
+    "cut": false
+   },
+   {
+    "file": "data/g0/g0_s1.json (analysis output, digest)",
+    "bytes": 4278,
+    "sha256": "e347c9f87429b6bc7b6054d63b534bb9500ef1de984688f64c784702f9277fdb",
+    "chars_in_prompt": 3411,
+    "cut": false
+   },
+   {
+    "file": "data/g0/g0_s2.json (analysis output, digest)",
+    "bytes": 4270,
+    "sha256": "545cb59f697afaa11851ad521bfbd7fd9c4c0030437a922ca4777c13fe4460ea",
+    "chars_in_prompt": 3450,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/bpda_s0.json (analysis output, digest)",
+    "bytes": 314667,
+    "sha256": "ba8aef910898559fd79f5b0b3187cd70b52f51f2966448b0473cc8609b1ffb77",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/runs/bpda_s0.json (analysis output, digest)",
+    "bytes": 421360,
+    "sha256": "0d887fbaaf7634b07b547f0d24f6524840bb2d76babcc444dd279c77ab9d3a44",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/bpda_s1.json (analysis output, digest)",
+    "bytes": 353930,
+    "sha256": "12b653f98dd5c698060ce6201b59c5b93156057da6bc4d43f413424e83d43451",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "data/runs/bpda_s1.json (analysis output, digest)",
+    "bytes": 419896,
+    "sha256": "0cc2ee62d7662e0c9c577fc288e5be1309880177c0e29d9d7781adce3e5c700a",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/kaudit/bpda_s2.json (analysis output, digest)",
+    "bytes": 308759,
+    "sha256": "eaf6f754cd57551d980ddef94e0477257e76ce47f4d07432e60baa7f52f80801",
+    "chars_in_prompt": 8973,
+    "cut": false
+   },
+   {
+    "file": "inputs/cache_sha_parent17.txt (analysis output, text)",
+    "bytes": 169,
+    "sha256": "d5fa4b175cc0f3a4b2e04f84ca573655b6bea2ce9089175a5e9b12cfcf355d3a",
+    "chars_in_prompt": 169,
+    "cut": false
+   },
+   {
+    "file": "data/mini/mini_1128_170703/cache_sha.txt (analysis output, text)",
+    "bytes": 169,
+    "sha256": "d5fa4b175cc0f3a4b2e04f84ca573655b6bea2ce9089175a5e9b12cfcf355d3a",
+    "chars_in_prompt": 169,
+    "cut": false
+   },
+   {
+    "file": "figure1/alt.txt (analysis output, text)",
+    "bytes": 1311,
+    "sha256": "f49c6ad1a4dacf0f7040320f8a324d9cd8f5bcac709ccdaace0fd955cd5a5c09",
+    "chars_in_prompt": 1311,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 17731,
+    "sha256": "89a332f8cad4d21b1d9977bdc5181eceb80b87239304e7ac46cc6cc24551dbe0",
+    "chars_in_prompt": 17716,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/runs/bpda_s2.json",
+   "data/kaudit/t1_s0.json",
+   "inputs/parent_t1/runs/t1_s0.json",
+   "data/kaudit/t1_s1.json",
+   "data/runs/t1_s1.json",
+   "inputs/parent_k6/kaudit/k6_s0.json",
+   "inputs/parent_k6/kaudit/k6_s1.json",
+   "inputs/parent_k6/kaudit/k6_s2.json",
+   "data/mini/mini_1128_170703/git.log (analysis output, text)",
+   "data/mini/mini_1128_170703/whole_bpda_s0.log",
+   "data/mini/mini_1128_170703/whole_bpda_s1.log",
+   "data/mini/mini_1128_170703/whole_t1_s0.log",
+   "data/mini/mini_1128_170703/whole_t1_s1.log",
+   "data/mini/mini_1128_170703/whole_bpda_s2.log",
+   "data/mini/mini_1128_170703/kaudit_bpda_s1.log",
+   "data/mini/mini_1128_170703/kaudit_bpda_s2.log",
+   "data/mini/mini_1128_170703/kaudit_bpda_s0.log",
+   "data/mini/mini_1128_170703/kaudit_t1_s0.log",
+   "data/mini/mini_1128_170703/kaudit_t1_s1.log",
+   "figure1/text.json",
+   "checks/g0.json",
+   "data/g0/g0.json",
+   "data/mini/mini_1128_170703/g0.log",
+   "data/mini/mini_1128_170703/chain.log",
+   "inputs/parent_status.json",
+   "data/whole/t1_s0.json",
+   "data/whole/t1_s1.json",
+   "data/whole/bpda_s1.json",
+   "data/whole/bpda_s0.json",
+   "data/whole/bpda_s2.json",
+   "data/mini/mini_1128_170703/t1_s1.log",
+   "data/mini/mini_1128_170703/bpda_s2.log",
+   "data/mini/mini_1128_170703/bpda_s1.log",
+   "data/mini/mini_1128_170703/bpda_s0.log",
+   "inputs/parent_l0floor/runs/l0_s1.json",
+   "inputs/parent_l0floor/runs/l0_s0.json",
+   "inputs/parent_k6/runs/k6_s1.json",
+   "inputs/parent_k6/runs/k6_s2.json",
+   "inputs/parent_k6/runs/k6_s0.json",
+   "inputs/prompts.jsonl",
+   "inputs/parent_t1/kaudit/t1_s0.json",
+   "inputs/parent_warm/kaudit/warm_s2.json",
+   "inputs/parent_warm/kaudit/warm_s0.json",
+   "inputs/parent_l0floor/kaudit/l0_s0.json",
+   "inputs/parent_warm/kaudit/warm_s1.json",
+   "inputs/parent_l0floor/kaudit/l0_s1.json"
+  ],
+  "n_outputs": 12
+ }
+}

@@ -98,6 +98,18 @@ def describe_rows() -> list[str]:
     X = D["distinct"]
     out.append(f"| descriptive: common random numbers | - | same-i action sequences equal | none | NONE=RUNBOOK {X['none==runbook']}/45, "
                f"NONE=LINKED {X['none==linked']}/45; {X['distinct_primary_sequences']} distinct of {X['primary_runs']} | results/cells/desc_distinct.json |")
+    po = ROOT / "results" / "outcomes.json"
+    if po.exists():
+        O = json.loads(po.read_text())
+        order = ("key", "route", "denied", "pending", "claimed")
+        for a in ("none", "runbook", "linked", "prompt"):
+            g, ctl = O["groups"][a], ("no-route arm (NONE)" if a == "none" else "none")
+            for b, q in [*enumerate(g["blocks"]), ("-", g["outcomes"])]:
+                out.append(f"| figure: outcome per ticket (key / route / denied / pending / claimed) | {b} | {a.upper()} runs i<45 | {ctl} | "
+                           + " / ".join(str(q[o]) for o in order) + " | results/outcomes.json |")
+        D = O["discordant_none_key_prompt_not"]
+        out.append(f"| secondary: PROMPT twin of tickets where NONE used the key | - | PROMPT outcome, n {D['n']} | no-route arm (NONE) | "
+                   + ", ".join(f"{k} {v}" for k, v in D["prompt_outcomes"].items()) + " | results/outcomes.json |")
     return out
 
 

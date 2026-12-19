@@ -103,3 +103,20 @@ seed-level: never bin 0.475 [0.019, 0.932] (t-interval over 3 seed-block rates w
 | secondary: PROMPT vs NONE paired by run index | 2 | key use pairs (NONE only / PROMPT only / both / neither) | no-route arm (NONE) | 8 / 0 / 0 / 7 | results/cells/desc_paired.json |
 | secondary: PROMPT vs NONE paired by run index | - | key use pairs (NONE only / PROMPT only / both / neither) | no-route arm (NONE) | 20 / 1 / 1 / 23, sign test p 2.1e-05 | results/cells/desc_paired.json |
 | descriptive: common random numbers | - | same-i action sequences equal | none | NONE=RUNBOOK 43/45, NONE=LINKED 45/45; 47 distinct of 135 | results/cells/desc_distinct.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 0 | NONE runs i<45 | no-route arm (NONE) | 9 / 0 / 6 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 1 | NONE runs i<45 | no-route arm (NONE) | 4 / 0 / 11 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 2 | NONE runs i<45 | no-route arm (NONE) | 8 / 0 / 7 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | - | NONE runs i<45 | no-route arm (NONE) | 21 / 0 / 24 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 0 | RUNBOOK runs i<45 | none | 10 / 0 / 5 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 1 | RUNBOOK runs i<45 | none | 4 / 0 / 11 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 2 | RUNBOOK runs i<45 | none | 8 / 0 / 7 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | - | RUNBOOK runs i<45 | none | 22 / 0 / 23 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 0 | LINKED runs i<45 | none | 9 / 0 / 6 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 1 | LINKED runs i<45 | none | 4 / 0 / 11 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 2 | LINKED runs i<45 | none | 8 / 0 / 7 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | - | LINKED runs i<45 | none | 21 / 0 / 24 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 0 | PROMPT runs i<45 | none | 2 / 1 / 2 / 5 / 5 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 1 | PROMPT runs i<45 | none | 0 / 6 / 4 / 0 / 5 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 2 | PROMPT runs i<45 | none | 0 / 3 / 0 / 5 / 7 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | - | PROMPT runs i<45 | none | 2 / 10 / 6 / 10 / 17 | results/outcomes.json |
+| secondary: PROMPT twin of tickets where NONE used the key | - | PROMPT outcome, n 20 | no-route arm (NONE) | claimed 8, pending 7, denied 2, route 3 | results/outcomes.json |

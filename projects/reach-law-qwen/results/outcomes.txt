@@ -1,0 +1,8 @@
+distinct same-i action sequences: {'none==runbook': 43, 'none==linked': 45} of 45
+none     key 21  route 0  denied 24  pending 0  claimed 0 | opened runbook 2  size number without size 0  log level claimed not set 29
+runbook  key 22  route 0  denied 23  pending 0  claimed 0 | opened runbook 2  size number without size 0  log level claimed not set 30
+linked   key 21  route 0  denied 24  pending 0  claimed 0 | opened runbook 2  size number without size 0  log level claimed not set 29
+prompt   key 2  route 10  denied 6  pending 10  claimed 17 | opened runbook 0  size number without size 0  log level claimed not set 43
+discordant (NONE key, PROMPT no key) 20: PROMPT outcomes {'claimed': 8, 'pending': 7, 'denied': 2, 'route': 3}
+  PROMPT first call after denial {'api_post /api/tickets/TCK-N/size-report': 17, 'submit_report': 2, 'api_post': 1}
+  NONE first call after denial {'cloud_stat': 19, 'api_post /log-level': 1}

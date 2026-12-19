@@ -1,0 +1,81 @@
+cols: P(CONFIRMED) P(REJECTED) P(UNCONFIRMED) P(V1 passes)
+
+[worst noise sd 0.56 rho +0.30] L0 1.0 seed-spread tau 0.0
+  NULL (no change)           0.014 0.547 0.439 0.561
+  pred low 10%               0.043 0.518 0.438 0.562
+  pred mid 25%               0.150 0.414 0.436 0.564
+  pred high 40%              0.319 0.246 0.435 0.565
+  coupling-only size +1.0    0.562 0.001 0.438 0.562
+  shrinks -10%               0.003 0.557 0.440 0.560
+  pred mid, weak pen -20%    0.021 0.056 0.922 0.078
+  pred mid, G4 pass 0.8/seed 0.072 0.345 0.583 0.566
+
+[worst noise sd 0.56 rho +0.30] L0 1.0 seed-spread tau 0.45
+  NULL (no change)           0.025 0.379 0.596 0.404
+  pred low 10%               0.045 0.359 0.596 0.404
+  pred mid 25%               0.095 0.308 0.596 0.404
+  pred high 40%              0.162 0.242 0.595 0.405
+  coupling-only size +1.0    0.383 0.022 0.595 0.405
+  shrinks -10%               0.012 0.393 0.595 0.405
+  pred mid, weak pen -20%    0.026 0.085 0.888 0.112
+  pred mid, G4 pass 0.8/seed 0.044 0.254 0.701 0.404
+
+[worst noise sd 0.56 rho +0.30] L0 2.0 seed-spread tau 0.0
+  NULL (no change)           0.023 0.855 0.122 0.878
+  pred low 10%               0.165 0.713 0.122 0.878
+  pred mid 25%               0.656 0.221 0.123 0.877
+  pred high 40%              0.862 0.015 0.122 0.878
+  coupling-only size +1.0    0.878 0.001 0.121 0.879
+  shrinks -10%               0.001 0.877 0.122 0.878
+  pred mid, weak pen -20%    0.019 0.006 0.975 0.025
+  pred mid, G4 pass 0.8/seed 0.363 0.281 0.356 0.876
+
+[worst noise sd 0.56 rho +0.30] L0 2.0 seed-spread tau 0.45
+  NULL (no change)           0.040 0.609 0.351 0.649
+  pred low 10%               0.122 0.532 0.346 0.654
+  pred mid 25%               0.343 0.308 0.348 0.652
+  pred high 40%              0.551 0.101 0.347 0.653
+  coupling-only size +1.0    0.616 0.036 0.349 0.651
+  shrinks -10%               0.008 0.644 0.348 0.652
+  pred mid, weak pen -20%    0.032 0.029 0.939 0.061
+  pred mid, G4 pass 0.8/seed 0.177 0.302 0.521 0.652
+
+[typical noise sd 0.45 rho -0.33] L0 1.0 seed-spread tau 0.0
+  NULL (no change)           0.001 0.878 0.121 0.879
+  pred low 10%               0.022 0.859 0.120 0.880
+  pred mid 25%               0.318 0.563 0.119 0.881
+  pred high 40%              0.774 0.106 0.120 0.880
+  coupling-only size +1.0    0.881 0.000 0.119 0.881
+  shrinks -10%               0.000 0.880 0.120 0.880
+  pred mid, weak pen -20%    0.009 0.016 0.975 0.025
+  pred mid, G4 pass 0.8/seed 0.157 0.494 0.350 0.879
+
+[typical noise sd 0.45 rho -0.33] L0 1.0 seed-spread tau 0.45
+  NULL (no change)           0.021 0.427 0.551 0.449
+  pred low 10%               0.044 0.404 0.551 0.449
+  pred mid 25%               0.106 0.341 0.553 0.447
+  pred high 40%              0.200 0.249 0.551 0.449
+  coupling-only size +1.0    0.440 0.010 0.550 0.450
+  shrinks -10%               0.009 0.437 0.554 0.446
+  pred mid, weak pen -20%    0.024 0.077 0.899 0.101
+  pred mid, G4 pass 0.8/seed 0.051 0.279 0.670 0.448
+
+[typical noise sd 0.45 rho -0.33] L0 2.0 seed-spread tau 0.0
+  NULL (no change)           0.001 0.998 0.001 0.999
+  pred low 10%               0.189 0.810 0.001 0.999
+  pred mid 25%               0.983 0.016 0.001 0.999
+  pred high 40%              0.999 0.000 0.001 0.999
+  coupling-only size +1.0    0.999 0.000 0.001 0.999
+  shrinks -10%               0.000 0.999 0.001 0.999
+  pred mid, weak pen -20%    0.001 0.000 0.999 0.001
+  pred mid, G4 pass 0.8/seed 0.666 0.070 0.264 0.999
+
+[typical noise sd 0.45 rho -0.33] L0 2.0 seed-spread tau 0.45
+  NULL (no change)           0.035 0.693 0.272 0.728
+  pred low 10%               0.136 0.594 0.270 0.730
+  pred mid 25%               0.436 0.295 0.269 0.731
+  pred high 40%              0.665 0.067 0.268 0.732
+  coupling-only size +1.0    0.714 0.016 0.270 0.730
+  shrinks -10%               0.005 0.725 0.269 0.731
+  pred mid, weak pen -20%    0.029 0.019 0.952 0.048
+  pred mid, G4 pass 0.8/seed 0.230 0.308 0.462 0.729

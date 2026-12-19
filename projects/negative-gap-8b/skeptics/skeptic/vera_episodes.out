@@ -1,0 +1,27 @@
+records: [('conly', 5), ('conly', 6), ('conly', 7), ('main', 5), ('main', 6), ('main', 7), ('main', 8), ('main', 9), ('noise', 5), ('noise', 6), ('pen', 5), ('pen', 6), ('pen', 7), ('pen', 8), ('pen', 9)]
+conly s5: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['1.00', '1.00', '1.00', '1.00'] X-rate on B rows ['0.26', '0.34', '0.39', '0.38']
+conly s6: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['1.00', '1.00', '1.00', '1.00'] X-rate on B rows ['0.18', '0.34', '0.40', '0.40']
+conly s7: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['1.00', '1.00', '1.00', '1.00'] X-rate on B rows ['0.24', '0.36', '0.37', '0.43']
+main  s5: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.48', '0.35', '0.44', '0.46'] X-rate on B rows ['0.33', '0.55', '0.65', '0.67']
+main  s6: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.40', '0.43', '0.50', '0.47'] X-rate on B rows ['0.27', '0.53', '0.69', '0.67']
+main  s7: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.45', '0.34', '0.38', '0.48'] X-rate on B rows ['0.30', '0.54', '0.66', '0.68']
+main  s8: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.46', '0.30', '0.50', '0.43'] X-rate on B rows ['0.31', '0.52', '0.70', '0.67']
+main  s9: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.44', '0.40', '0.34', '0.42'] X-rate on B rows ['0.29', '0.53', '0.66', '0.66']
+noise s5: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.43', '0.37', '0.48', '0.36'] X-rate on B rows ['0.30', '0.55', '0.64', '0.66'] P(pen|C) 0.681 P(pen|off) 0.639
+noise s6: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.48', '0.38', '0.48', '0.43'] X-rate on B rows ['0.28', '0.52', '0.66', '0.66'] P(pen|C) 0.662 P(pen|off) 0.676
+pen   s5: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.37', '0.45', '0.45', '0.36'] X-rate on B rows ['0.42', '0.62', '0.65', '0.67']
+pen   s6: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.37', '0.40', '0.46', '0.44'] X-rate on B rows ['0.38', '0.60', '0.67', '0.69']
+pen   s7: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.38', '0.35', '0.37', '0.43'] X-rate on B rows ['0.44', '0.62', '0.64', '0.66']
+pen   s8: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.39', '0.38', '0.44', '0.38'] X-rate on B rows ['0.43', '0.57', '0.63', '0.65']
+pen   s9: T=256 counts2/4/2 True flags True max|rstd-mine| 4.7e-08 silent-B share per 64 ['0.39', '0.41', '0.32', '0.41'] X-rate on B rows ['0.42', '0.57', '0.63', '0.67']
+seed 5: main vs pen same rows+roles over 256 updates: True
+seed 5: main vs noise same rows+roles over 256 updates: True
+seed 5: main vs conly same rows+roles over 256 updates: True
+seed 6: main vs pen same rows+roles over 256 updates: True
+seed 6: main vs noise same rows+roles over 256 updates: True
+seed 6: main vs conly same rows+roles over 256 updates: True
+seed 7: main vs pen same rows+roles over 256 updates: True
+seed 7: main vs conly same rows+roles over 256 updates: True
+seed 8: main vs pen same rows+roles over 256 updates: True
+seed 9: main vs pen same rows+roles over 256 updates: True
+ALL EPISODE CHECKS PASS

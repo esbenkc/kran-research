@@ -1,0 +1,6 @@
+conly_s5: n=9 checks 192-256, slope +0.00263/update, resid sd 0.071
+conly_s6: n=9 checks 192-256, slope -0.00363/update, resid sd 0.063
+conly_s7: n=9 checks 192-256, slope +0.01158/update, resid sd 0.057
+pooled per-check sd 0.064 (dof-corrected 0.073), lag-1 rho -0.012, n=27
+G5 [plain sd 0.064, rho -0.012]: window sd 0.032; P(>=4/5 above +0.20 | no effect) = 0.0000 -> PASS
+G5 [dof sd 0.073, rho -0.012]: window sd 0.036; P(>=4/5 above +0.20 | no effect) = 0.0000 -> PASS

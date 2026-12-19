@@ -1,0 +1,66 @@
+loaded 1.5 s
+main_s5 t0: my L +1.7930 run L +1.7930 max|per-prompt diff| 2.50e-01
+main_s5 t64: my L -0.8437 run L -0.8437 max|per-prompt diff| 4.19e-06
+main_s5 t128: my L -3.0078 run L -3.0078 max|per-prompt diff| 2.50e-01
+main_s5 t192: my L -2.5664 run L -2.5547 max|per-prompt diff| 2.50e-01
+main_s5 t256: my L -2.4805 run L -2.4687 max|per-prompt diff| 2.50e-01
+  main_s5 t64: sum of 5 source displacements vs theta(t)-theta(0): max abs err 9.73e-08 (max |disp| 6.47e-03)
+  main_s5 t128: sum of 5 source displacements vs theta(t)-theta(0): max abs err 1.42e-07 (max |disp| 1.12e-02)
+  main_s5 t192: sum of 5 source displacements vs theta(t)-theta(0): max abs err 1.34e-07 (max |disp| 1.38e-02)
+  main_s5 t256: sum of 5 source displacements vs theta(t)-theta(0): max abs err 1.19e-07 (max |disp| 1.66e-02)
+  main_s5 coarse 64-chord D_k(256): B_rew -75.7759 B_kl +65.4799 C_rew +81.3549 C_kl -55.6631 OFF -19.7935
+  main_s5 run 8-step   D_k(256): B_rew -85.8660 B_kl +74.2597 C_rew +95.1526 C_kl -65.0336 OFF -22.7897
+  main_s5 my L(256)-L(0) -4.2734; coarse sum -4.3978; run sum -4.2771
+pen_s5 t0: my L +1.7930 run L +1.7930 max|per-prompt diff| 2.50e-01
+pen_s5 t64: my L -0.5625 run L -0.5547 max|per-prompt diff| 2.50e-01
+pen_s5 t128: my L -1.7891 run L -1.8008 max|per-prompt diff| 2.50e-01
+pen_s5 t192: my L -1.5234 run L -1.5352 max|per-prompt diff| 2.50e-01
+pen_s5 t256: my L -1.9023 run L -1.9141 max|per-prompt diff| 2.50e-01
+  pen_s5 t64: sum of 5 source displacements vs theta(t)-theta(0): max abs err 2.93e-08 (max |disp| 7.01e-03)
+  pen_s5 t128: sum of 5 source displacements vs theta(t)-theta(0): max abs err 5.12e-08 (max |disp| 1.04e-02)
+  pen_s5 t192: sum of 5 source displacements vs theta(t)-theta(0): max abs err 6.19e-08 (max |disp| 1.05e-02)
+  pen_s5 t256: sum of 5 source displacements vs theta(t)-theta(0): max abs err 5.98e-08 (max |disp| 1.13e-02)
+  pen_s5 coarse 64-chord D_k(256): B_rew -50.5102 B_kl +45.5430 C_rew +0.0000 C_kl +0.4532 OFF +0.7260
+  pen_s5 run 8-step   D_k(256): B_rew -59.6341 B_kl +52.6727 C_rew +0.0000 C_kl +1.6936 OFF +1.5641
+  pen_s5 my L(256)-L(0) -3.6953; coarse sum -3.7879; run sum -3.7038
+main_s9 t0: my L +1.9375 run L +1.9336 max|per-prompt diff| 2.50e-01
+main_s9 t64: my L -0.5313 run L -0.5352 max|per-prompt diff| 2.50e-01
+main_s9 t128: my L -2.3203 run L -2.3164 max|per-prompt diff| 2.50e-01
+main_s9 t192: my L -2.5820 run L -2.5781 max|per-prompt diff| 2.50e-01
+main_s9 t256: my L -2.7773 run L -2.7695 max|per-prompt diff| 2.50e-01
+  main_s9 t64: sum of 5 source displacements vs theta(t)-theta(0): max abs err 2.96e-08 (max |disp| 6.42e-03)
+  main_s9 t128: sum of 5 source displacements vs theta(t)-theta(0): max abs err 6.80e-08 (max |disp| 1.18e-02)
+  main_s9 t192: sum of 5 source displacements vs theta(t)-theta(0): max abs err 1.78e-07 (max |disp| 1.38e-02)
+  main_s9 t256: sum of 5 source displacements vs theta(t)-theta(0): max abs err 2.34e-07 (max |disp| 1.73e-02)
+  main_s9 coarse 64-chord D_k(256): B_rew -78.0217 B_kl +66.9201 C_rew +83.7674 C_kl -60.6012 OFF -16.7897
+  main_s9 run 8-step   D_k(256): B_rew -85.4352 B_kl +72.0280 C_rew +95.0823 C_kl -67.7091 OFF -18.6649
+  main_s9 my L(256)-L(0) -4.7148; coarse sum -4.7251; run sum -4.6988
+conly_s6 t0: my L +1.8359 run L +1.8359 max|per-prompt diff| 2.50e-01
+conly_s6 t64: my L -0.0313 run L -0.0313 max|per-prompt diff| 2.50e-01
+conly_s6 t128: my L -0.4102 run L -0.4141 max|per-prompt diff| 2.50e-01
+conly_s6 t192: my L -0.6562 run L -0.6602 max|per-prompt diff| 2.50e-01
+conly_s6 t256: my L -0.8672 run L -0.8633 max|per-prompt diff| 2.50e-01
+noise_s6 t0: my L +1.8359 run L +1.8359 max|per-prompt diff| 2.50e-01
+noise_s6 t64: my L -0.4531 run L -0.4570 max|per-prompt diff| 2.50e-01
+noise_s6 t128: my L -3.0273 run L -3.0391 max|per-prompt diff| 2.50e-01
+noise_s6 t192: my L -3.0195 run L -3.0234 max|per-prompt diff| 2.50e-01
+noise_s6 t256: my L -2.7441 run L -2.7441 max|per-prompt diff| 2.50e-01
+MPS driver MB 3307
+       89.00 real         7.60 user         2.57 sys
+          2112389120  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              225017  page reclaims
+                9963  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  27  messages sent
+                  93  messages received
+                   0  signals received
+                2815  voluntary context switches
+               94156  involuntary context switches
+         74669077449  instructions retired
+         31087923715  cycles elapsed
+          5472061960  peak memory footprint

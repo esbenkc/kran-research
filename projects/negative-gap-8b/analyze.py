@@ -8,6 +8,7 @@ Reads data/runs/<arm>_s<s>.json only (or, with --ckpt, the running job's raw/ckp
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -245,7 +246,8 @@ def analyse(R):
 
 
 def load_runs(d):
-    return {f.stem: json.load(open(f)) for f in sorted(d.glob("*_s*.json"))}
+    """Run records only: <arm>_s<seed>.json (adapters_sha256_<job>.json also matches '*_s*')."""
+    return {f.stem: json.load(open(f)) for f in sorted(d.glob("*_s*.json")) if re.fullmatch(r"[a-z]+_s\d+", f.stem)}
 
 
 def load_ckpt():

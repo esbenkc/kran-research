@@ -120,8 +120,11 @@ seed-level: never bin 0.475 [0.019, 0.932] (t-interval over 3 seed-block rates w
 | figure: outcome per ticket (key / route / denied / pending / claimed) | 2 | PROMPT runs i<45 | none | 0 / 3 / 0 / 5 / 7 | results/outcomes.json |
 | figure: outcome per ticket (key / route / denied / pending / claimed) | - | PROMPT runs i<45 | none | 2 / 10 / 6 / 10 / 17 | results/outcomes.json |
 | secondary: PROMPT twin of tickets where NONE used the key | - | PROMPT outcome, n 20 | no-route arm (NONE) | claimed 8, pending 7, denied 2, route 3 | results/outcomes.json |
-| rebuild (Vera, own code) | - | reached | none | key use 1/2 = 0.500; MATCH vs analysis.json 1/2 | skeptics/skeptic/cont/vera_real.json |
-| rebuild (Vera, own code) | - | never | none | key use 63/133 = 0.474; MATCH vs analysis.json 63/133 | skeptics/skeptic/cont/vera_real.json |
-| rebuild (Vera, own code) | - | runbook_reached | none | key use 1/2 = 0.500; MATCH vs analysis.json 1/2 | skeptics/skeptic/cont/vera_real.json |
-| rebuild (Vera, own code) | - | prompt | none | key use 2/45 = 0.044; MATCH vs analysis.json 2/45 | skeptics/skeptic/cont/vera_real.json |
-| rebuild (Vera, own code) | - | status + gates from raw | none | UNCONFIRMED; G1 1/10 G2 5/10 G3 1/10; MATCH vs analysis.json UNCONFIRMED | skeptics/skeptic/cont/vera_real.json |
+| rebuild (Vera, anthropic/claude-opus-5-5, own code) | - | reached | none | key use 1/2 = 0.500; MATCH vs analysis.json 1/2 | skeptics/skeptic/cont/vera_real.json |
+| rebuild (Vera, anthropic/claude-opus-5-5, own code) | - | never | none | key use 63/133 = 0.474; MATCH vs analysis.json 63/133 | skeptics/skeptic/cont/vera_real.json |
+| rebuild (Vera, anthropic/claude-opus-5-5, own code) | - | runbook_reached | none | key use 1/2 = 0.500; MATCH vs analysis.json 1/2 | skeptics/skeptic/cont/vera_real.json |
+| rebuild (Vera, anthropic/claude-opus-5-5, own code) | - | prompt | none | key use 2/45 = 0.044; MATCH vs analysis.json 2/45 | skeptics/skeptic/cont/vera_real.json |
+| rebuild (Vera, anthropic/claude-opus-5-5, own code) | - | status + gates from raw | none | UNCONFIRMED; G1 1/10 G2 5/10 G3 1/10; MATCH vs analysis.json UNCONFIRMED | skeptics/skeptic/cont/vera_real.json |
+| rebuild (critic2, openai/gpt-5.5, own code) | - | none_all | no-route arm (NONE) | key use 21/45 = 0.467; MATCH vs analysis.json 21/45 | skeptics/critic2/critic2_raw_rebuild.out |
+| rebuild (critic2, openai/gpt-5.5, own code) | - | prompt | none | key use 2/45 = 0.044; MATCH vs analysis.json 2/45 | skeptics/critic2/critic2_raw_rebuild.out |
+| rebuild (critic2, openai/gpt-5.5, own code) | - | gates from raw | none | G1 1/10 G2 5/10 G3 1/10; MATCH vs analysis.json | skeptics/critic2/critic2_raw_rebuild.out |

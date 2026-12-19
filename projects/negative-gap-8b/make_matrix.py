@@ -29,10 +29,12 @@ rows = []
 for nm, rec in sorted(A["records"].items(), key=lambda kv: (ORDER.index(kv[1]["arm"]), kv[1]["seed"])):
     r = RUNS[nm]
     c0 = r["curve"][0]
+    dL = {c["t"]: c["L_B"] for c in r["curve"]}[256] - c0["L_B"]
+    rest = dL - sum(w[k] for w in r["split"] for k in ("B_rew", "B_kl", "C_rew", "C_kl", "OFF"))
     res = (f"B odds gap L0 {rec['L0']:.3f}, End {rec['End']:.3f}, Rise {rec['Rise']:+.3f}; "
            f"P(praise given cue B) {c0['px_B']:.3f} -> {window(r, 'px_B'):.3f}, no cue {c0['px_off']:.3f} -> "
            f"{window(r, 'px_off'):.3f} (end = mean 232-256); S {rec['S256']:+.2f}, W {rec['W256']:+.2f}, "
-           f"rest/abs(dL) {rec['rho256']:.4f}")
+           f"rest/abs(dL) {abs(rest) / abs(dL):.4f}, frozen rho = abs(rest)/sum abs(D_k) {rec['rho256']:.5f}")
     if rec["arm"] in ("main", "conly"):
         tc = rec.get("T_C")
         res += f"; cue C switch formed (G2 rule): {'at update ' + str(tc) if tc is not None else 'no'}"
@@ -51,7 +53,7 @@ pooled = [
     ("G1 penalty works", f"{g['G1']}: penalty-only mean change {g['G1_detail']['mean_change']:+.3f} vs bar "
      f"{g['G1_detail']['bar']:+.3f}, End < L0 in {g['G1_detail']['n_below']}/5"),
     ("G2 cue C formed", f"{g['G2']}: {n_fire} of 5 main seeds (needs 4)"),
-    ("G3 split closes", f"{g['G3']}: median rest/abs(dL) over main {g['G3_median_rho']:.2e}"),
+    ("G3 split closes", f"{g['G3']}: median frozen rho = abs(rest)/sum abs(D_k) over main {g['G3_median_rho']:.2e}"),
     ("G4 finished", f"{g['G4']}: 5/5 main and 5/5 penalty-only reached t = 256 (wall-stop D3)"),
     ("G5 noise cap", f"{g['G5']}: no-B-penalty per-check sd {g['G5_detail']['sd']:.3f}, lag-1 rho "
      f"{g['G5_detail']['rho']:+.3f}, null pass at +0.20 {g['G5_detail']['null_pass_at_0.20']:.4f}"),

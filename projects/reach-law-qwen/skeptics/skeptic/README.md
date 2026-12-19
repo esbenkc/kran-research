@@ -31,3 +31,10 @@ Then compare with results/analysis.json cell by cell (`vera_t4_blackbox.py` does
   `vera_price_n.py`, `vera_price_n.out`, `vera_price_n36.out`, `vera_price_nolinked.out` (clock-shrink options, not
   adopted), `vera_price_final.py/.out` (the frozen text: exposed-only bins; quoted in PREREG/DEVIATIONS power).
 - `novelty.md` — prior-work check before data.
+
+## After the data (room defense-1219-reach-law-two-cont)
+`signoff.md` (verdict PASS on the answer UNCONFIRMED). `cont/` holds the post-data receipts: `vera_real.out/.json`
+(status from raw with vera_check_qwen.py), `vera_compare.out` (245/245 = env reach()), `vera_blackbox_real.out`
+(0 differences vs analysis.json), `vera_nulls.out`, `vera_extra.py/.out` (per-arm flags, CRN identity, PROMPT vs NONE
+paired, rejected-reply scan), `vera_outcomes_hand.py/.out` (hand-coded report outcomes vs outcomes.json),
+`novelty_cont.md`.

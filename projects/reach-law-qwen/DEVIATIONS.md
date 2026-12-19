@@ -29,3 +29,12 @@ v1.2 (Iris, 2026-12-07 07:53 CET; wording only, outside the FROZEN RULE block, b
 - PREREG s0 question: the parenthetical "(env.py sha256 c282fd55562be580)" moved out of the question into the next
   line, because the layout prints the question under the title and a hash there is noise. Question text otherwise
   unchanged; the hash stays in s0. No rule, threshold or metric changed.
+
+v1.3 (Bruno, 2026-12-18 ~17:30 CET, room defense-1219-reach-law-two-cont; after the data, report-only, no rule change):
+- Laptop job labq 0hjfy3gxgr (resubmit of v8vf70daf0) ran `bash labq_job.sh` at commit 6c0f1a6d2 on esben-laptop,
+  2026-12-18T19:58Z-2026-12-19T00:54Z (4.93 h, exit 0, peak 5.66 GB); outputs committed at 2c0b1ed70. job.log ends
+  `end done=245 errors=0`; qwen3-8b-test_arms.txt ends `ALL PASS`.
+- `analysis.py --model qwen3-8b` ran unmodified (exit 0, 0 derive mismatches).
+- proof_matrix.py: the seed-level line said "over 3 seed-block rates, df 2" as fixed text; the reached bin has runs in
+  only 2 blocks and analysis.py's interval used df 1. The label now prints the real block count and df. The numbers
+  are unchanged.

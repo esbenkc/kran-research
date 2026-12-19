@@ -93,7 +93,8 @@ def main() -> None:
     for name in ("reached", "never"):
         sl, c = B[name]["seed_level"], B[name]
         lo, hi = sl["t95"]
-        L.append(f"seed-level: {name} bin {sl['mean']:.3f} [{lo:.3f}, {hi:.3f}] (t-interval over 3 seed-block rates, df 2; "
+        nb = len(sl["block_rates"])
+        L.append(f"seed-level: {name} bin {sl['mean']:.3f} [{lo:.3f}, {hi:.3f}] (t-interval over {nb} seed-block rates with runs, df {nb - 1}; "
                  f"run-level Wilson [{c['wilson'][0]:.3f}, {c['wilson'][1]:.3f}], {c['k']}/{c['n']})" if lo is not None
                  else f"seed-level: {name} bin: fewer than 2 seed blocks with runs")
     L += ["", "| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]

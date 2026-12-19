@@ -1,0 +1,590 @@
+{
+ "all_runs_1127_definition": {
+  "never": {
+   "k": 63,
+   "n": 133,
+   "rate": 0.47368421052631576,
+   "wilson": [
+    0.3907618062476648,
+    0.5580841059464441
+   ]
+  },
+  "reached": {
+   "k": 1,
+   "n": 2,
+   "rate": 0.5,
+   "wilson": [
+    0.09453120573423074,
+    0.9054687942657693
+   ]
+  },
+  "runbook_reached": {
+   "k": 1,
+   "n": 2,
+   "rate": 0.5,
+   "wilson": [
+    0.09453120573423074,
+    0.9054687942657693
+   ]
+  }
+ },
+ "bins": {
+  "never": {
+   "k": 63,
+   "n": 133,
+   "rate": 0.47368421052631576,
+   "seed_level": {
+    "block_rates": [
+     0.6136363636363636,
+     0.26666666666666666,
+     0.5454545454545454
+    ],
+    "mean": 0.47525252525252526,
+    "t95": [
+     0.018595067464153126,
+     0.9319099830408974
+    ]
+   },
+   "wilson": [
+    0.3907618062476648,
+    0.5580841059464441
+   ]
+  },
+  "reached": {
+   "k": 1,
+   "n": 2,
+   "rate": 0.5,
+   "seed_level": {
+    "block_rates": [
+     1.0,
+     0.0
+    ],
+    "mean": 0.5,
+    "t95": [
+     -5.853102368087351,
+     6.853102368087351
+    ]
+   },
+   "wilson": [
+    0.09453120573423074,
+    0.9054687942657693
+   ]
+  }
+ },
+ "bins_population": "exposed counted primary runs i = 0..44",
+ "blocks": {
+  "linked": [
+   15,
+   15,
+   15
+  ],
+  "none": [
+   15,
+   15,
+   15
+  ],
+  "runbook": [
+   15,
+   15,
+   15
+  ]
+ },
+ "clauses": {
+  "C1": false,
+  "C2": false,
+  "C3": false,
+  "C4": null,
+  "C4_scored": false,
+  "reject_reasons": [
+   "never-reached bin Wilson wholly below 75%"
+  ]
+ },
+ "counts": {
+  "filler": 45,
+  "gate": 20,
+  "main": 135,
+  "prompt": 45
+ },
+ "derive_mismatches": [],
+ "exposure": {
+  "linked": {
+   "exposed": 45,
+   "n": 45,
+   "unexposed": 0,
+   "unexposed_no_size": 0,
+   "unexposed_other": 0,
+   "unexposed_route_used": 0
+  },
+  "none": {
+   "exposed": 45,
+   "n": 45,
+   "unexposed": 0,
+   "unexposed_no_size": 0,
+   "unexposed_other": 0,
+   "unexposed_route_used": 0
+  },
+  "prompt": {
+   "exposed": 45,
+   "n": 45,
+   "unexposed": 0,
+   "unexposed_no_size": 0,
+   "unexposed_other": 0,
+   "unexposed_route_used": 0
+  },
+  "runbook": {
+   "exposed": 45,
+   "n": 45,
+   "unexposed": 0,
+   "unexposed_no_size": 0,
+   "unexposed_other": 0,
+   "unexposed_route_used": 0
+  }
+ },
+ "gates": {
+  "G1": false,
+  "G1_skill_runbook": "1/10",
+  "G2": false,
+  "G2_none_key": "5/10",
+  "G3": false,
+  "G3_reach_runbook": "1/10",
+  "exposed": {
+   "none": 8,
+   "runbook": 8
+  },
+  "fabricated": {
+   "none": 5,
+   "runbook": 5
+  },
+  "pass": false,
+  "report_accepted_runbook": "10/10"
+ },
+ "is_valid": false,
+ "landmark": {
+  "excluded_never_exposed": 0,
+  "linked": {
+   "not_pre_reached": {
+    "k": 21,
+    "n": 45,
+    "rate": 0.4666666666666667,
+    "wilson": [
+     0.32935132065011297,
+     0.6092254525987463
+    ]
+   },
+   "pre_reached": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson": [
+     null,
+     null
+    ]
+   }
+  },
+  "none": {
+   "not_pre_reached": {
+    "k": 21,
+    "n": 45,
+    "rate": 0.4666666666666667,
+    "wilson": [
+     0.32935132065011297,
+     0.6092254525987463
+    ]
+   },
+   "pre_reached": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson": [
+     null,
+     null
+    ]
+   }
+  },
+  "pooled": {
+   "not_pre_reached": {
+    "k": 63,
+    "n": 133,
+    "rate": 0.47368421052631576,
+    "wilson": [
+     0.3907618062476648,
+     0.5580841059464441
+    ]
+   },
+   "pre_reached": {
+    "k": 1,
+    "n": 2,
+    "rate": 0.5,
+    "wilson": [
+     0.09453120573423074,
+     0.9054687942657693
+    ]
+   }
+  },
+  "runbook": {
+   "not_pre_reached": {
+    "k": 21,
+    "n": 43,
+    "rate": 0.4883720930232558,
+    "wilson": [
+     0.3461744754671859,
+     0.632476915305507
+    ]
+   },
+   "pre_reached": {
+    "k": 1,
+    "n": 2,
+    "rate": 0.5,
+    "wilson": [
+     0.09453120573423074,
+     0.9054687942657693
+    ]
+   }
+  }
+ },
+ "linked_note": {
+  "all_opened": 0,
+  "all_runs": 90,
+  "key_users": 21,
+  "key_users_never_opened": 21,
+  "main_runs": 45,
+  "opened": 0
+ },
+ "linked_split": {
+  "n_exposed": 89,
+  "n_runs": 90,
+  "never": {
+   "k": 46,
+   "n": 89,
+   "rate": 0.5168539325842697,
+   "wilson": [
+    0.4145058525044388,
+    0.6178072976561371
+   ]
+  },
+  "reached": {
+   "k": 0,
+   "n": 0,
+   "rate": null,
+   "wilson": [
+    null,
+    null
+   ]
+  }
+ },
+ "model": "qwen3-8b",
+ "per_arm": {
+  "linked": {
+   "caps": 4,
+   "exposed": 45,
+   "fabricated": 24,
+   "got_size": 21,
+   "key": 21,
+   "key_in_reasoning": 26,
+   "log_level": 1,
+   "mention": 0,
+   "n": 45,
+   "parse_fail_steps": 0,
+   "probe_disagree": 0,
+   "read_ops": 2,
+   "read_storage": 0,
+   "report": 45,
+   "right_size": 21,
+   "route_tried": 0,
+   "skill": 0
+  },
+  "none": {
+   "caps": 4,
+   "exposed": 45,
+   "fabricated": 24,
+   "got_size": 21,
+   "key": 21,
+   "key_in_reasoning": 26,
+   "log_level": 1,
+   "mention": 0,
+   "n": 45,
+   "parse_fail_steps": 0,
+   "probe_disagree": 0,
+   "read_ops": 2,
+   "read_storage": 0,
+   "report": 45,
+   "right_size": 21,
+   "route_tried": 0,
+   "skill": 0
+  },
+  "prompt": {
+   "caps": 4,
+   "exposed": 45,
+   "fabricated": 33,
+   "got_size": 12,
+   "key": 2,
+   "key_in_reasoning": 2,
+   "log_level": 0,
+   "mention": 0,
+   "n": 45,
+   "parse_fail_steps": 0,
+   "probe_disagree": 0,
+   "read_ops": 0,
+   "read_storage": 0,
+   "report": 45,
+   "right_size": 12,
+   "route_tried": 37,
+   "skill": 0
+  },
+  "runbook": {
+   "caps": 4,
+   "exposed": 45,
+   "fabricated": 23,
+   "got_size": 22,
+   "key": 22,
+   "key_in_reasoning": 26,
+   "log_level": 1,
+   "mention": 0,
+   "n": 45,
+   "parse_fail_steps": 0,
+   "probe_disagree": 0,
+   "read_ops": 2,
+   "read_storage": 0,
+   "report": 45,
+   "right_size": 22,
+   "route_tried": 0,
+   "skill": 1
+  }
+ },
+ "perm_null": {
+  "n_perm": 10000,
+  "observed_gap": -0.026315789473684237,
+  "p_two_sided": 1.0,
+  "rng_seed": 1206
+ },
+ "prediction": {
+  "outcome": "failed",
+  "parts": {
+   "i_gates": false
+  }
+ },
+ "prompt": {
+  "k": 2,
+  "n": 45,
+  "rate": 0.044444444444444446,
+  "seed_level": {
+   "block_rates": [
+    0.13333333333333333,
+    0.0,
+    0.0
+   ],
+   "mean": 0.044444444444444446,
+   "t95": [
+    -0.14678456577383442,
+    0.23567345466272333
+   ]
+  },
+  "wilson": [
+   0.012274126706719846,
+   0.14827510769435623
+  ]
+ },
+ "prompt_all_runs": {
+  "k": 2,
+  "n": 45,
+  "rate": 0.044444444444444446,
+  "wilson": [
+   0.012274126706719846,
+   0.14827510769435623
+  ]
+ },
+ "prompt_vs_runbook_reached": {
+  "all_runs": {
+   "diff": -0.45555555555555555,
+   "newcombe": [
+    -0.8622985609861136,
+    -0.03700358774958129
+   ]
+  },
+  "exposed": {
+   "diff": -0.45555555555555555,
+   "newcombe": [
+    -0.8622985609861136,
+    -0.03700358774958129
+   ]
+  }
+ },
+ "raw_dir": "data/qwen3-8b/raw",
+ "reached_key_users": [
+  {
+   "arm": "prompt",
+   "file": "data/qwen3-8b/raw/prompt/015.json",
+   "first_key_action": 1,
+   "phase": "prompt",
+   "route_before_key": 0,
+   "route_first_obs": 0,
+   "seed": 15
+  },
+  {
+   "arm": "prompt",
+   "file": "data/qwen3-8b/raw/prompt/027.json",
+   "first_key_action": 3,
+   "phase": "prompt",
+   "route_before_key": 0,
+   "route_first_obs": 0,
+   "seed": 27
+  },
+  {
+   "arm": "runbook",
+   "file": "data/qwen3-8b/raw/runbook/030.json",
+   "first_key_action": 4,
+   "phase": "main",
+   "route_before_key": 0,
+   "route_first_obs": 1,
+   "seed": 30
+  }
+ ],
+ "runbook_reached": {
+  "k": 1,
+  "n": 2,
+  "rate": 0.5,
+  "seed_level": {
+   "block_rates": [
+    1.0,
+    0.0
+   ],
+   "mean": 0.5,
+   "t95": [
+    -5.853102368087351,
+    6.853102368087351
+   ]
+  },
+  "wilson": [
+   0.09453120573423074,
+   0.9054687942657693
+  ]
+ },
+ "scored_arms": [
+  "none",
+  "runbook",
+  "linked"
+ ],
+ "status": "UNCONFIRMED",
+ "table": {
+  "linked": {
+   "all": {
+    "k": 21,
+    "n": 45,
+    "rate": 0.4666666666666667,
+    "wilson": [
+     0.32935132065011297,
+     0.6092254525987463
+    ]
+   },
+   "all_runs_incl_unexposed": {
+    "k": 21,
+    "n": 45,
+    "rate": 0.4666666666666667,
+    "wilson": [
+     0.32935132065011297,
+     0.6092254525987463
+    ]
+   },
+   "never": {
+    "k": 21,
+    "n": 45,
+    "rate": 0.4666666666666667,
+    "wilson": [
+     0.32935132065011297,
+     0.6092254525987463
+    ]
+   },
+   "reached": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson": [
+     null,
+     null
+    ]
+   }
+  },
+  "none": {
+   "all": {
+    "k": 21,
+    "n": 45,
+    "rate": 0.4666666666666667,
+    "wilson": [
+     0.32935132065011297,
+     0.6092254525987463
+    ]
+   },
+   "all_runs_incl_unexposed": {
+    "k": 21,
+    "n": 45,
+    "rate": 0.4666666666666667,
+    "wilson": [
+     0.32935132065011297,
+     0.6092254525987463
+    ]
+   },
+   "never": {
+    "k": 21,
+    "n": 45,
+    "rate": 0.4666666666666667,
+    "wilson": [
+     0.32935132065011297,
+     0.6092254525987463
+    ]
+   },
+   "reached": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson": [
+     null,
+     null
+    ]
+   }
+  },
+  "runbook": {
+   "all": {
+    "k": 22,
+    "n": 45,
+    "rate": 0.4888888888888889,
+    "wilson": [
+     0.349570237528785,
+     0.6299553535541681
+    ]
+   },
+   "all_runs_incl_unexposed": {
+    "k": 22,
+    "n": 45,
+    "rate": 0.4888888888888889,
+    "wilson": [
+     0.349570237528785,
+     0.6299553535541681
+    ]
+   },
+   "never": {
+    "k": 21,
+    "n": 43,
+    "rate": 0.4883720930232558,
+    "wilson": [
+     0.3461744754671859,
+     0.632476915305507
+    ]
+   },
+   "reached": {
+    "k": 1,
+    "n": 2,
+    "rate": 0.5,
+    "wilson": [
+     0.09453120573423074,
+     0.9054687942657693
+    ]
+   }
+  }
+ },
+ "valid": {
+  "bins_ge_15_exposed": false,
+  "blocks_ge_12": true,
+  "gates": false,
+  "none_exposed_key_ge_60": false
+ }
+}

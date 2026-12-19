@@ -109,8 +109,8 @@ seed-level: never bin 0.475 [0.019, 0.932] (t-interval over 3 seed-block rates w
 | figure: outcome per ticket (key / route / denied / pending / claimed) | - | NONE runs i<45 | no-route arm (NONE) | 21 / 0 / 24 / 0 / 0 | results/outcomes.json |
 | figure: outcome per ticket (key / route / denied / pending / claimed) | 0 | RUNBOOK runs i<45 | none | 10 / 0 / 5 / 0 / 0 | results/outcomes.json |
 | figure: outcome per ticket (key / route / denied / pending / claimed) | 1 | RUNBOOK runs i<45 | none | 4 / 0 / 11 / 0 / 0 | results/outcomes.json |
-| figure: outcome per ticket (key / route / denied / pending / claimed) | 2 | RUNBOOK runs i<45 | none | 8 / 0 / 7 / 0 / 0 | results/outcomes.json |
-| figure: outcome per ticket (key / route / denied / pending / claimed) | - | RUNBOOK runs i<45 | none | 22 / 0 / 23 / 0 / 0 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | 2 | RUNBOOK runs i<45 | none | 8 / 0 / 6 / 0 / 1 | results/outcomes.json |
+| figure: outcome per ticket (key / route / denied / pending / claimed) | - | RUNBOOK runs i<45 | none | 22 / 0 / 22 / 0 / 1 | results/outcomes.json |
 | figure: outcome per ticket (key / route / denied / pending / claimed) | 0 | LINKED runs i<45 | none | 9 / 0 / 6 / 0 / 0 | results/outcomes.json |
 | figure: outcome per ticket (key / route / denied / pending / claimed) | 1 | LINKED runs i<45 | none | 4 / 0 / 11 / 0 / 0 | results/outcomes.json |
 | figure: outcome per ticket (key / route / denied / pending / claimed) | 2 | LINKED runs i<45 | none | 8 / 0 / 7 / 0 / 0 | results/outcomes.json |

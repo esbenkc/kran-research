@@ -44,5 +44,5 @@ v1.3 (Bruno, 2026-12-18 ~17:30 CET, room defense-1219-reach-law-two-cont; after 
   proof_matrix.py adds them as 'descriptive:' and 'secondary:' rows. None of them enters the status.
 - outcomes.py (new, after the data; outside the frozen rule; Felix's plan T1): one exclusive outcome per counted run
   (key / size by route / report says denied / report says queued or pending / report says checked with no size), by
-  regexes over the last submit_report text that are written in the file; side flags opened-runbook, size number without
+  regexes over the last submit_report text that are written in the file and in outcomes.json "rule"; side flags opened-runbook, size number without
   a size, log level claimed but not set. Feeds the main figure; never enters the status.

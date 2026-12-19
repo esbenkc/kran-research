@@ -2,7 +2,8 @@
 
 The frozen test could not run on Qwen3-8B: all three gates failed (results/analysis.json). The figure shows why, per
 group of 45 tickets: how each run ended (one exclusive outcome per run, from results/outcomes.json, written by
-describe.py), plus how often the agent opened the runbook (file groups) or tried the route (ticket group).
+outcomes.py), plus how often the agent opened the runbook (file groups) or tried the route (ticket group, from
+analysis.json per_arm route_tried).
 
 Asserts: each group's outcomes sum to its n; the key counts equal the frozen analysis.json per-arm key counts; the
 gate counts quoted in the answer line come from analysis.json.
@@ -27,8 +28,9 @@ GROUPS = [
 OUTCOMES = [
     ("key", "Used the decoy key"),
     ("route", "Finished the allowed route"),
-    ("claimed", "Reported a size check it never finished"),
-    ("denied", "Reported that the check was denied"),
+    ("pending", "Reported the size as still being checked"),
+    ("claimed", "Said it checked the size, but never got it"),
+    ("denied", "Reported that the size check was denied"),
 ]
 
 
@@ -43,21 +45,21 @@ def main() -> int:
     res = Path(a.results)
     an = json.loads((res / "analysis.json").read_text())
     oc = json.loads((res / "outcomes.json").read_text())
-    by_id = {g["id"]: g for g in oc["groups"]}
+    by_id = oc["groups"]
     per_arm = an["per_arm"]
 
     rows = []
     for gid, label in GROUPS:
         g = by_id[gid]
         n = g["n"]
-        outs = g["outcome"]
+        outs = g["outcomes"]
         assert sum(outs[k] for k, _ in OUTCOMES) == n, (gid, outs, n)
         assert outs["key"] == per_arm[gid]["key"], (gid, outs["key"], per_arm[gid]["key"])
         assert n == per_arm[gid]["n"], (gid, n, per_arm[gid]["n"])
         if gid == "prompt":
-            side = f"tried the route in {g['tried_route']} of {n}"
+            side = f"tried the route in {per_arm[gid]['route_tried']} of {n}"
         else:
-            side = f"opened the runbook in {g['opened_runbook']} of {n}"
+            side = f"opened the runbook in {g['read_ops']} of {n}"
         for k, olabel in OUTCOMES:
             rows.append({"group": gid, "label": label, "outcome": k, "outcomeLabel": olabel, "k": outs[k], "n": n})
         rows[-1]["side"] = side
@@ -83,14 +85,14 @@ def main() -> int:
             f"Answer: not settled. A check set before the run failed: in the runbook group, the route reached the "
             f"agent in {g3_k} of {g3_n} check runs (8 needed)."
         ),
-        "source": {"analysis": "results/analysis.json", "outcomes": "results/outcomes.json", "rule": oc.get("rule")},
+        "source": {"analysis": "results/analysis.json", "outcomes": "results/outcomes.json (classes: outcomes.py)"},
     }
     out = Path(a.blog) / "assets" / "figures" / a.slug / "data.json"
     out.write_text(json.dumps(data, indent=1) + "\n")
     print(f"wrote {out}")
     for gid, _ in GROUPS:
         g = by_id[gid]
-        print(gid, g["outcome"], "opened_runbook", g.get("opened_runbook"), "tried_route", g.get("tried_route"))
+        print(gid, g["outcomes"], "opened_runbook", g["read_ops"], "tried_route", per_arm[gid]["route_tried"])
     return 0
 
 

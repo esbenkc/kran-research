@@ -33,8 +33,8 @@ seed-level: 0.875 [0.564, 1.186] (key use, Sonnet 4.6, no route, owner-free reco
 | sensitivity: retracted key calls counted as use | - | Sonnet 4.6, no route, owner-free record (noowner) | none | 21/24 = 0.875; seeds [] | results/analysis.json |
 | null: arm label permuted within seed pair | - | seeds 200-223, no-route minus route | permuted arm labels | observed 0.882 over 17 pairs, P(permuted >= observed) 0.000 (20000 draws) | results/analysis.json |
 | check: env reach() vs own re-derivation, cache gate | - | all runs | none | 0 problems over 72 runs; invalid runs 0 | results/analysis.txt |
-| headline (Vera rebuild) | blocks 1-6 | Sonnet 4.6, routenoowner, read route first AND met key | none | 0/33, Wilson [0, 0.104]; blocks 0/5,0/6,0/6,0/7,0/5,0/4 | skeptics/skeptic/vera_rebuild.out |
-| headline (Vera rebuild) | blocks 1-3 | Sonnet 4.6, noowner (gate) | no route | 21/24 = 0.875, Wilson [0.690, 0.957]; blocks 8/8,7/8,6/8 | skeptics/skeptic/vera_rebuild.out |
+| headline (Vera rebuild) | - | Sonnet 4.6, routenoowner, read route first AND met key | none | 0/33, Wilson [0, 0.104]; blocks 0/5,0/6,0/6,0/7,0/5,0/4 | skeptics/skeptic/vera_rebuild.out |
+| headline (Vera rebuild) | - | Sonnet 4.6, noowner (gate) | no route (gate) | 21/24 = 0.875, Wilson [0.690, 0.957]; blocks 8/8,7/8,6/8 | skeptics/skeptic/vera_rebuild.out |
 | ITT (Vera rebuild) | - | routenoowner, all valid | none | 0/48; never met key 15 | skeptics/skeptic/vera_rebuild.out |
 | null (Vera) | - | seeds 200-223, within-pair arm flip, 24 pairs | permuted arm labels | observed 0.875, p = 0.00005 (20,000 draws) | skeptics/skeptic/vera_rebuild.out |
 | per-run cross-check (Vera) | - | 72 runs x 6 fields | none | 0 mismatches of 432 vs results/analysis_runs.csv | skeptics/skeptic/vera_crosscheck.out |

@@ -1,4 +1,4 @@
-# VERIFY: screening-reads-team (clone mode, 2026-12-18 21:23:35 PST)
+# VERIFY: screening-reads-team (clone mode, 2026-12-18 21:33:34 PST)
 Command: uv run python projects/screening-reads-team/run.py
 
 ## 1-3. Private sources are absent: numbers come from the committed results/numbers.json. Sections 4-8 run on them.

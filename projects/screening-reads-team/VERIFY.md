@@ -1,4 +1,4 @@
-# VERIFY: screening-reads-team (live mode, 2026-12-18 21:23:34 PST)
+# VERIFY: screening-reads-team (live mode, 2026-12-18 21:33:34 PST)
 Command: SRC_MD=<private notes folder> SRC_JSON=<private results folder> uv run python projects/screening-reads-team/run.py
 
 ## 1. Sources (live mode: private files read here, never copied)

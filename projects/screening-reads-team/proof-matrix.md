@@ -30,7 +30,7 @@ Written by `run.py` from `results/numbers.json`. One row per cell. `source` says
 | check | - | result notes against result JSON | none | 35 numbers that the notes repeat equal the JSON, 0 differ | VERIFY.md | Bruno, live run |
 | check | - | pair lattice | made-up AUC | 12 of 12 AUCs sit on their lattice. A made-up 3-decimal AUC passes by chance with probability 1.00 (all, 950 pairs), 0.34 (strict, 169 pairs), 0.95 (memo48, 476 pairs), 0.96 (material, 480 pairs). Only the strict subset has real power. All 12 passing by chance: 0.011. | VERIFY-clone.md | anyone, clean clone |
 | check | - | tampered numbers.json | wrong number planted | 11 of 12 caught; the miss is a 0.001 shift of an all-69 AUC | results/tamper_test.txt | anyone, clean clone |
-| check | - | every number in the post text | none | 74 decimal, time or 3+ digit numbers matched a checked value; 50 small whole numbers matched; 19 allowed (not results of this run); 0 unmatched | results/check_post.txt | anyone with the post file |
+| check | - | every number in the post text | none | 73 decimal, time or 3+ digit numbers matched a checked value; 52 small whole numbers matched; 19 allowed (not results of this run); 0 unmatched | results/check_post.txt | anyone with the post file |
 | figure | - | interactive figure | none | 4 points equal numbers.json; site figure lint passes; no clipped or overlapping text at 390 px and 900 px | figures/screening-reads-team/data.json | Bruno |
 
 Seeds: none in the training sense. No model was trained. Each headline cell is one Claude Sonnet 5.5 call per packet (seed column 1).

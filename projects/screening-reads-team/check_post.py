@@ -63,7 +63,8 @@ def main() -> int:
     for i, line in enumerate(post.read_text().splitlines(), 1):
         for h in re.findall(r"\b[0-9a-f]{64}\b", line):
             (strong if h in shas else bad).append((i, h[:16] + "...", "sha256 of a source file" if h in shas else "UNKNOWN sha256"))
-        text = re.sub(r"\b[0-9a-f]{64}\b|https?://\S+|<[^>]+>|\]\([^)]*\)|\[\^\w+\]|^lab_night:.*|^date:.*|[A-Za-z]+-\d[\w-]*", " ", line)
+        # Skipped: hashes, links, tags, footnote marks, model ids, and the front matter's dates and room bookkeeping (hours, cost).
+        text = re.sub(r"\b[0-9a-f]{64}\b|https?://\S+|<[^>]+>|\]\([^)]*\)|\[\^\w+\]|^(lab_night|date|lab_hours|lab_cost_usd):.*|[A-Za-z]+-\d[\w-]*", " ", line)
         for tok in re.findall(r"(?<![\w.,])-?\d[\d,]*(?:[.:]\d+)?(?![\w])", text):
             t = tok.rstrip(",")
             keys = vals.get(t) or vals.get(t.lstrip("-"))

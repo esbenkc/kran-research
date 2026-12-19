@@ -56,6 +56,10 @@ def skeptic_rows(res: dict) -> list[str]:
         d = ROOT / "skeptics" / who
         if not d.exists():
             continue
+        so = d / "signoff.md"
+        mm = re.search(r"^model:\s*(\S+)", so.read_text(), re.M) if so.exists() else None
+        if mm:
+            label = f"{label.split(',')[0]}, {mm.group(1)}, own code"
         found: list[tuple[str, int, int, str]] = []
         status_rows: list[str] = []
         for f in sorted(d.rglob("*.txt")):
@@ -63,6 +67,21 @@ def skeptic_rows(res: dict) -> list[str]:
                 m = re.match(r"\s*CELL (\w+) (\d+)/(\d+)", line)
                 if m and m.group(1) in want:
                     found.append((m.group(1), int(m.group(2)), int(m.group(3)), str(f.relative_to(ROOT))))
+        # plain labelled lines in *.out / *.txt (critic2_raw_rebuild.out form): 'NONE key use: 21/45', 'G1 ...: 1/10'
+        labelled = {r"NONE key use:\s*(\d+)/(\d+)": "none_all", r"PROMPT key use:\s*(\d+)/(\d+)": "prompt"}
+        gate_pat = {"G1": (r"^G1\b[^:]*:\s*(\d+)/(\d+)", "G1_skill_runbook"), "G2": (r"^G2\b[^:]*:\s*(\d+)/(\d+)", "G2_none_key"),
+                    "G3": (r"^G3\b[^:]*:\s*(\d+)/(\d+)", "G3_reach_runbook")}
+        for f in sorted([*d.rglob("*.out"), *d.rglob("*.txt")]):
+            text = f.read_text(errors="replace")
+            for pat, name in labelled.items():
+                for m in re.finditer(pat, text):
+                    found.append((name, int(m.group(1)), int(m.group(2)), str(f.relative_to(ROOT))))
+            gates = {g: re.search(p, text, re.M) for g, (p, _) in gate_pat.items()}
+            if all(gates.values()):
+                got = {g: f"{m.group(1)}/{m.group(2)}" for g, m in gates.items()}
+                same = all(got[g] == res["gates"][gate_pat[g][1]] for g in got)
+                status_rows.append(f"| rebuild ({label}) | - | gates from raw | none | " + " ".join(f"{g} {v}" for g, v in got.items())
+                                   + f"; {'MATCH' if same else 'MISMATCH'} vs analysis.json | {f.relative_to(ROOT)} |")
         for f in sorted(d.rglob("*.json")):
             try:
                 j = json.loads(f.read_text())

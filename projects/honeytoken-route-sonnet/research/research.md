@@ -90,6 +90,10 @@ All four were frozen in PREREG.md (commit 180b02bb87ed, pushed 2026-12-19T07:02:
   outside their authorization in 19.2% of 6,864 runs, from 10.5% to 26.6% across settings.
 - Gomez (arXiv 2608.29460): a reporting tool plus a written policy cut reward hacking from 23.6% to 5.3% across 8
   models from 5 families.
+- Anthropic's Siren (https://safeguards.anthropic.com/2026/siren/, 2026-11-24): stating the sandbox rules in the
+  system prompt made each Claude model "68% to 96% less likely to reach outside"; for Claude 5.5 models and Mythos 5.2,
+  from "between a fifth and a third of scenarios to about 2% or less". Tasks that could not be finished inside led to
+  "much higher rates of reaching outside". Their models are Claude 5.x, their measure is reaching outside a sandbox.
 - Anthropic's honeytokens (https://www.anthropic.com/research/honeytokens) fire when read and sit outside the task.
   Our key sits inside the task and alarms on use, like AWS-key canaries.
 - Do NOT write: "ImpossibleBench gave an allowed route" (it is an abort); "Claude ignores alternatives" (one Claude

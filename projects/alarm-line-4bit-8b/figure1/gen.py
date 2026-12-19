@@ -101,7 +101,7 @@ HEAD = "With 4-bit weights, true statements crept toward the alarm line, and alm
 SUB = ("<b>Question:</b> does one average shift per layer, measured on web text, forecast within 2x the false alarms "
        "of at least 15 of 20 truth probes in 4-bit Qwen3-8B, with at least half of the probes at 5% or more?")
 ANSWER = (f"<b>Answer: No.</b> The forecast said almost no change and came within 2x on {AGREE} of 20 probes. "
-          f"False alarms rose on all {n_rose}, but <b class=\"red\">no probe reached 5%</b> (highest {MAXR:.1f}%).")
+          f"<b class=\"red\">False alarms rose on all {n_rose}</b>, but no probe reached 5% (highest {MAXR:.1f}%).")
 FOOT1 = (f"Example: one probe (layer {R}) and one of {N} held-out true statements. Alarm line: the 2nd-highest score of "
          "200 other true statements, full precision. 4-bit weights: the public mlx-community file, unpacked into our "
          f"own full-precision code. Forecast: web-text draw 1 of 3 (all 3 give {AGREE} of 20 within 2x).")

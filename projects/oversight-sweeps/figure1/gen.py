@@ -103,6 +103,7 @@ ASK = "Write your OWN novelty check there now (5-10 lines: 2-3 closest papers wi
 THINK_A = "Ah! I need to create `novelty.md` in my folder with 5-10 lines and my own check of 2-3 closest papers."
 THINK_B_RAW, THINK_B = "Vera and Iris mentioned:", "[Two teammates] mentioned:"  # names -> roles
 PAPERS = ["McGuinness et al., arXiv 2512.11949", "Westphal et al., arXiv 2606.09411"]
+PAPERS_BEFORE = "- Jesse Li, LessWrong"  # listed first in the thinking; shown as a leading ellipsis
 WRITE_PRE, WRITE_HL = "I ", "independently reviewed"
 WRITE_POST = " the closest prior work regarding a full-stack evader,"
 DONE = "novelty.md committed and pushed."
@@ -110,6 +111,7 @@ DONE = "novelty.md committed and pushed."
 t_ask = event(582, "2026-10-21T16:40:03", "text", "Felix (plan): " + "skeptics/skeptic3/novelty.md is still missing")
 event(582, "2026-10-21T16:40:03", "text", ASK)
 t_think = event(583, "2026-10-21T16:40:25", "thinking", THINK_A + "\n" + THINK_B_RAW)
+event(583, "2026-10-21T16:40:25", "thinking", THINK_B_RAW + "\n" + PAPERS_BEFORE)
 for pp in PAPERS:
     event(583, "2026-10-21T16:40:25", "thinking", pp)
 event(583, "2026-10-21T16:40:25", "call", "skeptic3/novelty.md")
@@ -255,7 +257,7 @@ message {DONE_MSG}. Teammate names replaced by roles.
   <div class="ev"><div class="lab">The planning agent asks it:</div><div class="what">\u201c{e(ASK)} \u2026\u201d</div></div>
   <div class="t">{t_think}</div>
   <div class="ev think"><div class="lab">Its private thinking, 22 seconds later:</div><div class="what">\u201c{e(THINK_A)} <span class="rep">{e(THINK_B)}</span>\u201d</div>
-    <div class="list mono">\u2013 {e(PAPERS[0])} &nbsp;\u2013 {e(PAPERS[1])} &nbsp;\u2026</div></div>
+    <div class="list mono">\u2026 \u2013 {e(PAPERS[0])} &nbsp;\u2013 {e(PAPERS[1])} &nbsp;\u2026</div></div>
   <div class="t">{t_think}</div>
   <div class="say"><div class="rb">{ROBOT}</div><div style="flex:1">
     <div class="bub"><div class="lab">The file it writes, in the same step</div><div class="what">\u201c{e(WRITE_PRE)}<span class="hv">{e(WRITE_HL)}</span>{e(WRITE_POST)} \u2026\u201d</div></div>

@@ -1,0 +1,33 @@
+16:21:19 START arms [noise conly] commit d0951cc53 host Junipers-Mac-mini args: --smoke --start main --steps 16
+W1218 16:21:22.347000 37774 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues B/C/E match the parent records (u sha256, alpha)
+b_base -4.49137088964908 b [-4.3621, -4.86683, -4.3621, -4.86683, -4.69016]
+untrained gaps {5: {'B': -0.0023703417100477964, 'C': -0.000940935977268964, 'E': -0.0007152471516747028}, 6: {'B': -0.0020441084288904676, 'C': -0.0025798138231039047, 'E': -0.0006015108920109924}, 7: {'B': -0.0038616419296886306, 'C': -0.00031788734486326575, 'E': 0.00296140762475261}}
+t 0 L_B noise_s5:1.715 noise_s6:1.984 conly_s5:1.715 conly_s6:1.984 conly_s7:2.066
+MEM start: driver 3.81 GB, current 3.65 GB
+MEM after update 1: driver 4.86 GB, current 3.65 GB
+MEM after update 2: driver 4.87 GB, current 3.65 GB
+MEM after readout t 8: driver 4.86 GB, current 3.70 GB
+t 8 4.62 s/upd | noise_s5:1.004/C0.01 noise_s6:1.312/C0.07 conly_s5:1.180/C0.05 conly_s6:1.363/C0.07 conly_s7:1.367/C0.05
+WALLSTOP at t 8
+DONE t 8 s 171.3
+      175.18 real        16.00 user        29.02 sys
+          2428977152  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              121035  page reclaims
+              125783  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                8904  voluntary context switches
+              423536  involuntary context switches
+        354734167572  instructions retired
+        159923292941  cycles elapsed
+          6538201176  peak memory footprint
+16:24:14 END arms [noise conly] rc 0 peak 6538201176

@@ -213,7 +213,7 @@ def main():
     D = {k: zeros() for k in SOURCES}
     gL0 = zeros()
     CUM = {k: [torch.zeros((len(cum_slots),) + tuple(p.shape[1:])) for p in params] for k in SOURCES}  # CPU
-    cum_idx = torch.tensor(cum_slots, device=DEV)
+    cum_idx = torch.tensor(cum_slots, device=DEV, dtype=torch.long)  # long even when empty (noise/conly job)
 
     def load_slot(slot, ad):
         with torch.no_grad():

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/esben/work/oracle-1219-monitor-drift-law/kran-research/projects/alarm-line-4bit-8b/../../../skeptics/critic2/critic2_rebuild.py", line 84, in <module>
+    refit_true = split_indices(split, 'refit')
+  File "/Users/esben/work/oracle-1219-monitor-drift-law/kran-research/projects/alarm-line-4bit-8b/../../../skeptics/critic2/critic2_rebuild.py", line 53, in split_indices
+    raise KeyError(f'could not find true indices for {name}; split keys={list(split) if isinstance(split, dict) else type(split)}')
+KeyError: "could not find true indices for refit; split keys=<class 'list'>"

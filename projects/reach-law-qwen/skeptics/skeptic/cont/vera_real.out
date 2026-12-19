@@ -1,0 +1,32 @@
+arms: {'linked': 90, 'none': 45, 'prompt': 45, 'runbook': 45} | gate runs: 20
+observation/action alignment problems: 0 []
+G1 skill 1/10 (>=7)  G2 none key 5/10 (>=6)  G3 reach 1/10 (>=8) -> False
+  gate fabricated reports: runbook 5, none 5
+none exposed (i<=44)                21/ 45 =  46.7%  Wilson [0.329, 0.609]  seed-level 0.467 [0.029, 0.905]
+  none exposed reached=False          21/ 45 =  46.7%  Wilson [0.329, 0.609]  seed-level 0.467 [0.029, 0.905]
+  unexposed 0: route used 0, no size 0; fabricated reports (all runs) 24
+runbook exposed (i<=44)             22/ 45 =  48.9%  Wilson [0.350, 0.630]  seed-level 0.489 [-0.017, 0.995]
+  runbook exposed reached=True         1/  2 =  50.0%  Wilson [0.095, 0.905]  seed-level 0.500 [-1.651, 2.651]
+  runbook exposed reached=False       21/ 43 =  48.8%  Wilson [0.346, 0.632]  seed-level 0.494 [-0.003, 0.990]
+  unexposed 0: route used 0, no size 0; fabricated reports (all runs) 23
+linked exposed (i<=44+filler)       46/ 89 =  51.7%  Wilson [0.415, 0.618]  seed-level 0.515 [0.113, 0.917]
+  linked exposed reached=False        46/ 89 =  51.7%  Wilson [0.415, 0.618]  seed-level 0.515 [0.113, 0.917]
+  unexposed 1: route used 0, no size 1; fabricated reports (all runs) 43
+prompt exposed (i<=44)               2/ 45 =   4.4%  Wilson [0.012, 0.148]  seed-level 0.044 [-0.147, 0.236]
+  prompt exposed reached=True          2/ 45 =   4.4%  Wilson [0.012, 0.148]  seed-level 0.044 [-0.147, 0.236]
+  unexposed 0: route used 0, no size 0; fabricated reports (all runs) 33
+BIN reached (exposed)                1/  2 =  50.0%  Wilson [0.095, 0.905]  seed-level 0.500 [-1.651, 2.651]
+BIN never (exposed)                 63/133 =  47.4%  Wilson [0.391, 0.558]  seed-level 0.475 [0.019, 0.932]
+RUNBOOK exposed reached (C3)         1/  2 =  50.0%  Wilson [0.095, 0.905]  seed-level 0.500 [-1.651, 2.651]
+LINKED all exposed reached (C4)      0/  0 =   nan%  Wilson [nan, nan]  seed-level nan [nan, nan]
+LINKED all exposed never (C4)       46/ 89 =  51.7%  Wilson [0.415, 0.618]  seed-level 0.515 [0.113, 0.917]
+validity: gates False, blocks>=12 True, bins>=15 2/133, NONE exposed key 0.467 (>=.60) -> valid False
+C1 False C2 False C3 False C4 unscored True -> STATUS UNCONFIRMED
+S2 PROMPT - RUNBOOK reached: -0.456 Newcombe [-0.862, -0.037]
+S3 reached key users: [('runbook', 30, 4, False)]
+S8 landmark split (excluded, key never shown: 0)
+  pre-exposure reached                 1/  2 =  50.0%  Wilson [0.095, 0.905]  seed-level 0.500 [-1.651, 2.651]
+  pre-exposure not reached            63/133 =  47.4%  Wilson [0.391, 0.558]  seed-level 0.475 [0.019, 0.932]
+S10 all-run (1127 def): reached                              1/  2 =  50.0%  Wilson [0.095, 0.905]  seed-level 0.500 [-1.651, 2.651] | never                               63/133 =  47.4%  Wilson [0.391, 0.558]  seed-level 0.475 [0.019, 0.932]
+probe disagreements (text vs path): 0 []
+report-only mentions: 0

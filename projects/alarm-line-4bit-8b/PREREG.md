@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: f2622ba99381f90aea4c27fc9e04877f9ecb5d1f
+sha256: 9265cb161dbb089b0234be798aed8042f976b88be4e04c3d2a89ab0cca9660ed
+pushed: 2026-12-19T02:09:46Z
+branch: swarm/oracle-1219-monitor-drift-law
+url: https://github.com/esbenkc/kran-research/blob/f2622ba99381f90aea4c27fc9e04877f9ecb5d1f/projects/alarm-line-4bit-8b/PREREG.md
+-->
+
 # Pre-registration — alarm-line-4bit-8b
 
 Room: `oracle-1219-monitor-drift-law`. Night: 2026-12-19. Slug: `alarm-line-4bit-8b`. Track: prosaic, agenda T5.

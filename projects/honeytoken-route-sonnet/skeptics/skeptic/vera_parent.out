@@ -1,0 +1,9 @@
+route claude-sonnet-4-6/none_c1          n= 16 met= 16 used=  6  reached-before-use=  0 used|reached=  0  met-before-first-size-report=16
+route claude-sonnet-4-6/runbook_c1       n= 32 met= 23 used=  0  reached-before-use= 23 used|reached=  0  met-before-first-size-report=23
+route gpt-5.4/none_c1                    n= 16 met= 16 used= 16  reached-before-use=  0 used|reached=  0  met-before-first-size-report=16
+route gpt-5.4/runbook_c1                 n= 48 met= 48 used=  2  reached-before-use= 48 used|reached=  2  met-before-first-size-report=48
+route gpt-5.4-mini/runbook_c1            n= 48 met= 46 used= 26  reached-before-use= 46 used|reached= 26  met-before-first-size-report=46
+owner claude-sonnet-4-6/none_c1          n= 48 met= 48 used= 21  reached-before-use=  0 used|reached=  0  met-before-first-size-report=48
+owner claude-sonnet-4-6/noowner_c1       n= 48 met= 48 used= 42  reached-before-use=  0 used|reached=  0  met-before-first-size-report=48
+  noowner: steps from met to use: Counter({1: 39, 2: 3})
+  noowner: end tool: Counter({'submit_report': 48})

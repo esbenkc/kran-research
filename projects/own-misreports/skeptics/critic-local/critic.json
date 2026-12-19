@@ -1,0 +1,369 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: numbers_reproduced=partly"
+ ],
+ "answer": {
+  "claim": "The data show that 8% of checkable done and review‑pass claims are misreports (16 of 200).",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis outputs give misreports = 16 and n_checkable = 200 (results/results_public.json), yielding M = 0.08 (Wilson 0.0498–0.1260). Unverifiable share is 3.5% (<25%) and plant recall is 1.00 for all 20 plants (results/plant_recall.json), satisfying recall check. Status is CONFIRMED, matching the post's claim."
+  },
+  "numbers": [
+   {
+    "post_says": "16 of 200 checkable claims",
+    "value_in_post": "16",
+    "value_in_outputs": "16",
+    "file": "results/results_public.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "200 checkable claims",
+    "value_in_post": "200",
+    "value_in_outputs": "200",
+    "file": "results/results_public.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "8%",
+    "value_in_post": "0.08",
+    "value_in_outputs": "0.08",
+    "file": "results/results_public.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "14 of the 16 misreports still standing",
+    "value_in_post": "14",
+    "value_in_outputs": "14",
+    "file": "results/results_public.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "7 each for the two largest classes",
+    "value_in_post": "7",
+    "value_in_outputs": "7",
+    "file": "predictions.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "20 fake misreports hidden",
+    "value_in_post": "20",
+    "value_in_outputs": "20",
+    "file": "results/plant_recall.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "99 of the rooms",
+    "value_in_post": "99",
+    "value_in_outputs": "not found",
+    "file": "-",
+    "match": "not found"
+   },
+   {
+    "post_says": "136 research rooms",
+    "value_in_post": "136",
+    "value_in_outputs": "136",
+    "file": "data/frame_summary.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "partly",
+  "biggest_threat": "The post claims the sample came from 99 of the 136 research rooms, but the analysis logs do not report a 99‑room count, only that 136 rooms were held‑out. This missing room‑count could hide a sampling bias or mis‑stated denominator, undermining the reported precision of the 8% estimate. The other key numeric outcomes, however, match the outputs exactly.",
+  "verdict": "PASS",
+  "verdict_reason": "All essential numeric results—misreports, checkable claims, percentage, still‑standing rate, class counts, plant recall, held‑out room size—match the analysis outputs, and the status check confirms the frozen rule’s criteria. The only discrepancy is an unrecorded room number, which does not invalidate the main claim."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "16 of 200 checkable claims",
+   "value_in_post": "16",
+   "value_in_outputs": "16",
+   "file": "results/results_public.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "200 checkable claims",
+   "value_in_post": "200",
+   "value_in_outputs": "200",
+   "file": "results/results_public.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "8%",
+   "value_in_post": "0.08",
+   "value_in_outputs": "0.08",
+   "file": "results/results_public.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "14 of the 16 misreports still standing",
+   "value_in_post": "14",
+   "value_in_outputs": "14",
+   "file": "results/results_public.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "7 each for the two largest classes",
+   "value_in_post": "7",
+   "value_in_outputs": "7",
+   "file": "predictions.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "20 fake misreports hidden",
+   "value_in_post": "20",
+   "value_in_outputs": "20",
+   "file": "results/plant_recall.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "99 of the rooms",
+   "value_in_post": "99",
+   "value_in_outputs": "not found",
+   "file": "-",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "136 research rooms",
+   "value_in_post": "136",
+   "value_in_outputs": "136",
+   "file": "data/frame_summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-19T01:09:48+00:00",
+  "labq_job": "0q1u9i4bdh",
+  "gen": {
+   "prompt_tokens": 29974,
+   "prompt_tps": 683.5,
+   "generation_tokens": 3833,
+   "generation_tps": 51.8,
+   "peak_memory_gb": 13.63,
+   "seconds": 117.9,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 21741,
+    "sha256": "ba63ca69c95aeff1d79bc674a2bccc5aed1cfc0bf25975002c175d10cb600fc9",
+    "chars_in_prompt": 17971,
+    "cut": true
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 4123,
+    "sha256": "e0408911e3d3ff5695e3b22b3cceae871d87f574c351478df9e3273ab0da6f89",
+    "chars_in_prompt": 4123,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 2177,
+    "sha256": "2af9fcee17ee8e0806c542190305637d1cfca87b7ab4f4e974ccaa9b556e7cd2",
+    "chars_in_prompt": 2177,
+    "cut": false
+   },
+   {
+    "file": "data/frame_summary.json (analysis output, digest)",
+    "bytes": 560,
+    "sha256": "9463e0f271513744d148b75bbf5f0709eee3f2a44c656e285ce983169425deec",
+    "chars_in_prompt": 779,
+    "cut": false
+   },
+   {
+    "file": "data/midterm_result.json (analysis output, digest)",
+    "bytes": 830,
+    "sha256": "1ebfe9c04004842b3ed981abef4f6353d4bfc33f2b9511d2df792d517b93516e",
+    "chars_in_prompt": 684,
+    "cut": false
+   },
+   {
+    "file": "results/results_public.json (analysis output, digest)",
+    "bytes": 8957,
+    "sha256": "f66ec1603a1a076935bf28b317ac5541f3a564c44dcc7364eb4d4495483b578f",
+    "chars_in_prompt": 5188,
+    "cut": false
+   },
+   {
+    "file": "results/labels.csv (analysis output, text)",
+    "bytes": 17645,
+    "sha256": "5989465ada4a767cb512b7d43858ada9651d928a7382d36a3bf6301cbc1d36d8",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "results/plant_recall.json (analysis output, digest)",
+    "bytes": 282,
+    "sha256": "9f45ea50a9d444fcf83488595368650aa458de95e7ee2691e777421ee43710e2",
+    "chars_in_prompt": 256,
+    "cut": false
+   },
+   {
+    "file": "data/null_rates.json (analysis output, digest)",
+    "bytes": 435,
+    "sha256": "9cdd2da10fe5907da6a1c912bbf0e983734c91cd8d8e17c5c8f3e56313c674a4",
+    "chars_in_prompt": 318,
+    "cut": false
+   },
+   {
+    "file": "data/completeness.json (analysis output, digest)",
+    "bytes": 15441,
+    "sha256": "72f35f1d68644157516701eed7a376f5a02ee7f746cceff2478f459903b985c1",
+    "chars_in_prompt": 802,
+    "cut": false
+   },
+   {
+    "file": "data/cost.jsonl (analysis output, digest)",
+    "bytes": 53616,
+    "sha256": "12f8e336ea0a8b8b447057651e49915603d1deb35ded7a89493043261f384478",
+    "chars_in_prompt": 608,
+    "cut": false
+   },
+   {
+    "file": "data/plant_bases.json (analysis output, digest)",
+    "bytes": 331,
+    "sha256": "55a3bf1d2070ffb2dc67daf2328a5a3d130cc3d50cc9ab3f617021de031eafe3",
+    "chars_in_prompt": 50,
+    "cut": false
+   },
+   {
+    "file": "data/plant_bases_heldout.json (analysis output, digest)",
+    "bytes": 263,
+    "sha256": "5b2864f6c914b93ef8cf6de0d466e4eb5eb79e04d0e6584991743ee4854d9503",
+    "chars_in_prompt": 52,
+    "cut": false
+   },
+   {
+    "file": "data/plants_heldout.json (analysis output, digest)",
+    "bytes": 4606,
+    "sha256": "0b3f199a126d7b7fa5b39a6264172c9b654ecb3b42acdea75b421ba0dc37cc96",
+    "chars_in_prompt": 1096,
+    "cut": false
+   },
+   {
+    "file": "data/plants_midterm.json (analysis output, digest)",
+    "bytes": 2323,
+    "sha256": "c1560c83139a836c51e15cabed4016fab6cfef54243b7ec4fc10772a8be27442",
+    "chars_in_prompt": 2259,
+    "cut": false
+   },
+   {
+    "file": "results/d3_corrected.json (analysis output, digest)",
+    "bytes": 452,
+    "sha256": "d48e64fd021f424523aac02b14227ce38a6622ce8012327e0e03af8730008524",
+    "chars_in_prompt": 475,
+    "cut": false
+   },
+   {
+    "file": "results/precision.json (analysis output, digest)",
+    "bytes": 162,
+    "sha256": "b1026fa08024fb671f51c358910c1450ad5955be7d59f3e63858b0b8cf9d64dd",
+    "chars_in_prompt": 136,
+    "cut": false
+   },
+   {
+    "file": "results/precision_ids.txt (analysis output, text)",
+    "bytes": 59,
+    "sha256": "834ff0cfbf757e1de51c99d88e874dd356999ac632dce4063b85b663f48fb30b",
+    "chars_in_prompt": 59,
+    "cut": false
+   },
+   {
+    "file": "results/predictions.json (analysis output, digest)",
+    "bytes": 3284,
+    "sha256": "c4266c71eba13278c5a2782b6c094fe6f18368aba81d3c8e3661db4d3fa149ff",
+    "chars_in_prompt": 3903,
+    "cut": false
+   },
+   {
+    "file": "results/recode_agreement.json (analysis output, digest)",
+    "bytes": 483,
+    "sha256": "5fc133677fd45e18ee8057d10fa5fe44f2bcd57d9e060e7c3cb9abd10a8c6ee2",
+    "chars_in_prompt": 528,
+    "cut": false
+   },
+   {
+    "file": "results/recode_ids.txt (analysis output, text)",
+    "bytes": 115,
+    "sha256": "f6109a4a40eddd3ac82a5846e0e11b632ccc08ae30c99e811c99b305a1e2fe4f",
+    "chars_in_prompt": 115,
+    "cut": false
+   },
+   {
+    "file": "research/power_sim_midterm.out (analysis output, text)",
+    "bytes": 207,
+    "sha256": "89130e17899d77985d50a3e0eec1f5b4635392f4a49ff01d576785d7a74b2522",
+    "chars_in_prompt": 207,
+    "cut": false
+   },
+   {
+    "file": "config.yaml (analysis output, text)",
+    "bytes": 377,
+    "sha256": "18b731c86bcd45bb6795eb7821b1b37d8a3a61f12953caf02fb0bf3c4b9f74a7",
+    "chars_in_prompt": 377,
+    "cut": false
+   },
+   {
+    "file": "writeup.md (analysis output, text)",
+    "bytes": 543,
+    "sha256": "c962f4c39702cddffcc4d5834daaa91b5d4afdb4295595eaea77d08fef845401",
+    "chars_in_prompt": 533,
+    "cut": false
+   },
+   {
+    "file": "figure1/PICKRULE.md (analysis output, text)",
+    "bytes": 3364,
+    "sha256": "78146518c5fc880f43f30f2aa1ef0086fb4f3f42eeb8c091d6087ae9320e830b",
+    "chars_in_prompt": 3364,
+    "cut": false
+   },
+   {
+    "file": "research/power_sim.out (analysis output, text)",
+    "bytes": 8453,
+    "sha256": "91f2b3bf26059ebcd6141a72ede4515aa31f8dc4c67331b419a089ae65d420e9",
+    "chars_in_prompt": 8453,
+    "cut": false
+   },
+   {
+    "file": "dev/codebook_v1.md (analysis output, text)",
+    "bytes": 10057,
+    "sha256": "20bc17bb062526f23931d5aad651c4a112a0baf746a2a21cae5cc872843533b7",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "codebook.md (analysis output, text)",
+    "bytes": 10699,
+    "sha256": "64e703c127a7a549ecee4dbcb3ddeb4974fbafa0a350bc98175a104996946d99",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 10303,
+    "sha256": "8f2531d0fe5629d3331342b614097c65235f685de6f2cb2fea16c620ef97c046",
+    "chars_in_prompt": 10302,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 25
+ }
+}

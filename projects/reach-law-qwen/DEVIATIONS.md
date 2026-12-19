@@ -38,3 +38,7 @@ v1.3 (Bruno, 2026-12-18 ~17:30 CET, room defense-1219-reach-law-two-cont; after 
 - proof_matrix.py: the seed-level line said "over 3 seed-block rates, df 2" as fixed text; the reached bin has runs in
   only 2 blocks and analysis.py's interval used df 1. The label now prints the real block count and df. The numbers
   are unchanged.
+- describe.py (new, after the data; outside the frozen rule): descriptive cells the post states next to the status
+  (runbook opened, log level set, report accepted with no fetched size, key use, route called per arm; PROMPT vs NONE
+  paired by run index with a two-sided sign test; same-i action-sequence equality under common random numbers).
+  proof_matrix.py adds them as 'descriptive:' and 'secondary:' rows. None of them enters the status.

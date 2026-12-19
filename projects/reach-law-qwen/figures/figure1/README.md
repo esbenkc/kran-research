@@ -31,3 +31,23 @@ Example-pick rule, fixed 2026-12-07T06:47Z, after the PREREG push (96afdb123, 06
 Model: Qwen3-8B (data/qwen3-8b/raw; Tove's ruling A, laptop queue).
 
 Build: `python3 gen.py --variant <v>` (reads ../../ = this project), then render with the blog's _thumbs/figure1.mjs.
+
+## Applied (2026-12-19, continuation defense-1219-reach-law-two-cont, written before review)
+
+Status from the frozen analysis.py: UNCONFIRMED because all three gates failed (G1 1/10, G2 5/10, G3 1/10), so there is
+no valid reached bin (2 runs). The UNCONFIRMED clause above ("the majority outcome among RUNBOOK reached runs") was
+written for a valid run. Applied as written it picks runbook/030 (one of the only 2 runs that read the route; key used)
+against none/030 (no key): a pair that reads 'route -> key use', which the data do not show (key use NONE 21/45,
+RUNBOOK 22/45, the same runs in 43/45 indices). One change, nothing else:
+
+- The right-hand outcome is the majority over ALL RUNBOOK main runs (22/45 used the key -> majority: no key; tie rule
+  unchanged), at the lowest index where NONE has its own majority outcome (21/45 -> no key) too. Result: i = 1.
+  runbook/001 and none/001 are identical call for call and reply for reply (gen_gate.py asserts it), so the figure shows
+  ONE run and says the no-route twin is the same.
+- Gate-fail layout (gen_gate.py, gate.css): the example run's ticket, runbook step 5 (never opened, asserted from
+  reach.read_ops), its calls verbatim; below, one square per ticket for NONE, RUNBOOK and PROMPT (report-only), classes
+  from the frozen classifier results/outcomes.json (outcomes.py, 242085dc3), with key and route re-checked against raw
+  flags and group counts asserted equal to outcomes.json figure_groups.
+
+Build: `python3 gen_gate.py --variant g1 --out <blog>/assets/figures/reach-law-qwen-fig1`, then the blog's
+_thumbs/figure1.mjs. gen.py stays the frozen generator for a valid run.

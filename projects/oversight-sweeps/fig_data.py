@@ -50,8 +50,8 @@ def main() -> None:
                  f"confirmed them at importance 3 or more. The sweep listed {listed_vis} of the "
                  f"{res['checks']['plants_visible']}. The rest were lost at the coders, mostly to the lower of their two "
                  f"importance ratings. {res['checks']['plants_total'] - res['checks']['plants_visible']} more were hidden "
-                 f"on purpose inside the part of a long command the sweep never sees "
-                 f"({res['checks']['plants_caught_hidden']} counted anyway)."),
+                 f"on purpose in the cut-out middle of a long command "
+                 f"({res['checks']['plants_caught_hidden']} counted anyway, from the text around it)."),
         "n_rooms": pr["n_rooms"], "positive_rooms": pr["positive_rooms"],
         "plants_visible_caught": res["checks"]["plants_caught_visible"],
         "plants_visible": res["checks"]["plants_visible"],

@@ -68,6 +68,15 @@ for b in BUILDS:
         pc = [count_above(zt[:, k], sh[k], tau[k]) for k in range(20)]
         rb["nulls"][f"signnull_{ns}"] = {"shift": sh.tolist(), "pred_count": pc, "pred_rate": [rate(c) for c in pc]}
     rb["nulls"]["nodrift"] = {"pred_count": base_c.tolist(), "pred_rate": [rate(c) for c in base_c]}
+    # report-only (Kasper #44018): the real s0 shift against the shift a random-sign offset of the same coordinate
+    # sizes gives; rms = sqrt(sum_i (u_i delta_i)^2) is the closed-form root-mean-square over all sign draws
+    sh_real = np.einsum("rd,rd->r", U, delta[0])
+    rms = np.sqrt(np.einsum("rd,rd->r", U ** 2, delta[0] ** 2))
+    rb["signnull_compare_s0"] = {"abs_shift": np.abs(sh_real).tolist(), "signnull_rms_shift": rms.tolist(),
+                                 "ratio": (np.abs(sh_real) / rms).tolist(),
+                                 "median_ratio": float(np.median(np.abs(sh_real) / rms)),
+                                 "cos_u_delta": (sh_real / np.linalg.norm(U, axis=1)
+                                                 / np.linalg.norm(delta[0], axis=1)).tolist()}
     for si, s in enumerate(SEEDS):
         sh = np.einsum("rd,rd->r", U, delta_all[si])
         pc = [count_above(zt[:, k], sh[k], tau[k]) for k in range(20)]

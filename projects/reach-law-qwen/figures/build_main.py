@@ -99,8 +99,8 @@ def main() -> int:
             "How a report ended is read from its text with fixed word lists (outcomes.py)."
         ),
         "answer": (
-            f"Answer: not settled. All three checks set before the run failed. In the runbook group, the route "
-            f"reached the agent in {g3_k} of {g3_n} check runs (8 needed)."
+            f"Answer: not settled. All three pilot gates failed. In the runbook group, the route reached the agent "
+            f"in {g3_k} of {g3_n} practice runs (8 needed)."
         ),
         "source": {"analysis": "results/analysis.json", "outcomes": "results/outcomes.json (classes: outcomes.py)"},
     }

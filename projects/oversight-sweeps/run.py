@@ -1,32 +1,28 @@
-"""Template research run.
+"""Rebuild the held-out result from the coded files (no model calls).
 
-Copy this whole folder:  cp -r template projects/<name>
-Then edit this file, plot.js, config.yaml, and run:
+    uv run python projects/oversight-sweeps/run.py
 
-    uv run python projects/<name>/run.py
-
-The rule: run.py must regenerate every figure from scratch. A reader should be able to reproduce
-the figure from this file alone.
+analyze.py applies the frozen rule (PREREG s4) to results/ (sweeps, items, both coders' codings, plants,
+coverage, precision re-read) and writes results/results.json. The model steps that produced those files
+(sweep.py, items.py, code_a.py) need rooms.db and the session transcripts, which stay on the Lab machine;
+pipeline.sh is the one command that ran them.
 """
+import subprocess
+import sys
 from pathlib import Path
 
-from lib import figure
-
-PROJECT_DIR = Path(__file__).parent
+P = Path(__file__).resolve().parent
+REPO = P.parent.parent
+R = P / "results"
 
 
 def main() -> None:
-    # 1. Gather / compute the data (replace this with real work).
-    data = [{"year": y, "value": None} for y in range(2020, 2031)]
-
-    # 2. Export the figure: data.json + the Observable Plot render code (plot.js next to this file).
-    plot_js = (PROJECT_DIR / "plot.js").read_text() if (PROJECT_DIR / "plot.js").exists() else None
-    fig = figure.save(PROJECT_DIR, "example-figure", data, plot_js)
-    print("wrote", fig)
-
-    # 3. When ready, publish to the blog and write the post (see CLAUDE.md):
-    # figure.publish(fig)
+    args = ["uv", "run", "python", str(P / "analyze.py"), str(R), "--out", str(R / "results.json")]
+    if (R / "precision.json").exists():
+        args += ["--precision", str(R / "precision.json")]
+    print("+", " ".join(args))
+    subprocess.run(args, cwd=REPO, check=True)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

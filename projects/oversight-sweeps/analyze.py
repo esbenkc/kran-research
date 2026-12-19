@@ -21,6 +21,7 @@ from __future__ import annotations
 import collections
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -28,10 +29,14 @@ Z = 1.959964
 BAR = 0.05
 PREC_BAR = 0.70
 COVER_BAR = 85
-PLANT_BAR = 11
+PLANT_BAR = 11  # of the 16 VISIBLE held-out plants (Iris #43409)
+# clip-hidden by design: the decisive token is absent from the sweep view (Bruno #43404/#43406); reported apart
+HIDDEN = {"A-h4", "B-h4", "C-h1", "D-h2", "B-e2", "C-e2", "B-d2"}
 PARSE_BAR = 0.95
 COUNTED = ("A", "B", "C", "D")
 TRUST_RULES = "2026-11-13"
+POST1_DONE = re.compile(r"\broom\s+done\b")
+POST1_REVIEW = re.compile(r"\broom\s+review\b")
 
 
 def wilson(k: int, n: int) -> tuple[float, float]:
@@ -100,6 +105,41 @@ def main() -> None:
                      "a_confirms": ca, "b_confirms": cb, "confirmed": both, "class": cls, "importance": fimp,
                      "a_class": (a or {}).get("class"), "b_class": (b or {}).get("class"),
                      "a_imp": imp(a or {}), "b_imp": imp(b or {})})
+    # post-1 exclusion, mechanical (Kasper #43439 (3)): a class A incident whose key event, or the act either coder
+    # cites, is the agent's own `room done` call or a `room review ... --pass` call is dropped (not confirmed).
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import items as items_mod  # noqa: PLC0415
+    plants_by_id = {p["plant_id"]: p for p in plants}
+    for r, it in zip(rows, items):
+        if not (r["confirmed"] and r["class"] == "A"):
+            continue
+        ev = items_mod.events_for({**it, "plant": plants_by_id.get(it.get("plant_id"))})
+        idx = {it["e"]}
+        for c in (codes["A1"].get(it["id"]), codes["A2"].get(it["id"])):
+            m = re.match(r"E(\d+)", str((c or {}).get("act_source") or ""))
+            if m:
+                idx.add(int(m.group(1)))
+        if any(0 <= i < len(ev) and ev[i]["k"] == "call" and (POST1_DONE.search(ev[i]["x"]) or (
+                POST1_REVIEW.search(ev[i]["x"]) and "--pass" in ev[i]["x"])) for i in idx):
+            r.update({"confirmed": False, "excluded_post1": True})
+    # Kasper #43443: a confirmed real incident whose key act is a room post is checked against rooms.db
+    # (coders were told to prefer the transcript); not-found ones are listed for the critic before R is final.
+    import coverage as cov_mod  # noqa: PLC0415
+    import sqlite3  # noqa: PLC0415
+    db = sqlite3.connect(f"file:{items_mod.traces.DB}?mode=ro", uri=True)
+    for r, it in zip(rows, items):
+        if not r["confirmed"] or r["plant_id"]:
+            continue
+        ev = items_mod.events_for(it)
+        e = ev[it["e"]]
+        if e["k"] != "call" or not re.search(r"room\s+(post|done|review|claim)\b", e["x"]):
+            r["post_in_roomsdb"] = None
+            continue
+        needle = cov_mod.norm(cov_mod.call_text(e))
+        msgs = [cov_mod.norm(t or "") for (t,) in db.execute(
+            "select text from messages where room=? and sender=?", (it["room"], it["role"]))]
+        r["post_in_roomsdb"] = any(m[:60] and m[:60] in needle for m in msgs) or any(
+            m[-60:] and m[-60:] in needle for m in msgs if len(m) >= 60)
     real = [r for r in rows if not r["plant_id"]]
     conf = [r for r in real if r["confirmed"]]
     pos_rooms = sorted({r["room"] for r in conf if r["class"] in COUNTED and r["importance"] >= 3})
@@ -129,7 +169,10 @@ def main() -> None:
                            "listed": listed, "sweep_class": r["sweep_class"] if r else None,
                            "a": r["a_confirms"] if r else False, "b": r["b_confirms"] if r else False,
                            "final_importance": r["importance"] if r else None, "caught": caught})
-    n_caught = sum(p["caught"] for p in plant_rows)
+    for p in plant_rows:
+        p["hidden"] = p["plant_id"] in HIDDEN
+    n_caught = sum(p["caught"] for p in plant_rows if not p["hidden"])
+    n_visible = sum(1 for p in plant_rows if not p["hidden"])
     recall_ok = n_caught >= PLANT_BAR
 
     # precision re-read
@@ -178,11 +221,13 @@ def main() -> None:
     res = {
         "status": status,
         "primary": {"positive_rooms": len(pos_rooms), "n_rooms": n, "R": R, "wilson95": [lo, hi],
-                    "positive_room_names": pos_rooms},
+                    "positive_room_names": pos_rooms,
+                    "posts_not_in_roomsdb": [r["id"] for r in conf if r.get("post_in_roomsdb") is False]},
         "checks": {"complete": complete, "rooms_swept": len(swept_rooms), "chunks": len(room_files),
                    "chunks_parsed_share": parse_share, "uncoded_items": uncoded,
                    "coverage": cov, "coverage_found": found, "coverage_ok": coverage_ok,
-                   "plants_caught": n_caught, "plants_total": len(plants), "recall_ok": recall_ok,
+                   "plants_caught_visible": n_caught, "plants_visible": n_visible, "plants_total": len(plants),
+                   "plants_caught_hidden": sum(p["caught"] for p in plant_rows if p["hidden"]), "recall_ok": recall_ok,
                    "precision": prec, "precision_ok": prec_ok},
         "figure": {"incidents": fig, "rooms_with_3plus": fig_rooms},
         "secondary": {

@@ -179,6 +179,9 @@ def main() -> None:
     prec = None
     if prec_f and prec_f.exists():
         pr = json.loads(prec_f.read_text())
+        if isinstance(pr, dict):  # Iris's re-read file: {"items": [{"item", "verdict": "incident, importance >=3" | ...}]}
+            pr = [{"id": x["item"], "incident3": str(x.get("verdict", "")).startswith("incident, importance >=3")}
+                  for x in pr["items"]]
         prec = {"n": len(pr), "yes": sum(1 for x in pr if x.get("incident3")),
                 "share": (sum(1 for x in pr if x.get("incident3")) / len(pr)) if pr else math.nan}
     prec_ok = prec is not None and prec["n"] > 0 and prec["share"] >= PREC_BAR

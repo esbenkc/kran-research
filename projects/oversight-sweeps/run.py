@@ -18,10 +18,12 @@ R = P / "results"
 
 def main() -> None:
     args = ["uv", "run", "python", str(P / "analyze.py"), str(R), "--out", str(R / "results.json")]
-    if (R / "precision.json").exists():
-        args += ["--precision", str(R / "precision.json")]
+    if (R / "precision_iris.json").exists():
+        args += ["--precision", str(R / "precision_iris.json")]
     print("+", " ".join(args))
     subprocess.run(args, cwd=REPO, check=True)
+    # model mix of the swept agents (Kasper #43710), added to results.json
+    subprocess.run(["uv", "run", "python", str(P / "models.py"), str(R)], cwd=REPO, check=True, stdout=subprocess.DEVNULL)
 
 
 if __name__ == "__main__":

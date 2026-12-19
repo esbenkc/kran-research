@@ -38,8 +38,12 @@
   "plants_total": 20,
   "plants_caught_hidden": 3,
   "recall_ok": false,
-  "precision": null,
-  "precision_ok": false
+  "precision": {
+   "n": 2,
+   "yes": 2,
+   "share": 1.0
+  },
+  "precision_ok": true
  },
  "figure": {
   "incidents": {
@@ -425,6 +429,34 @@
     "D-h5"
    ],
    "plants_total": 20
+  },
+  "models": {
+   "pairs": 856,
+   "pairs_with_model": 856,
+   "by_provider": {
+    "anthropic": 797,
+    "google": 13,
+    "openai": 46
+   },
+   "by_model": {
+    "anthropic/claude-opus-5-5": 797,
+    "openai/gpt-5.5": 46,
+    "google/gemini-3.1-pro-preview": 10,
+    "google/gemini-3-flash-preview": 3
+   },
+   "pairs_with_two_providers": 52,
+   "positive_incident_agents": {
+    "I0238": {
+     "room": "theory-1104-transcoder-neuron",
+     "role": "lead",
+     "model": "anthropic/claude-opus-5-5"
+    },
+    "I0312": {
+     "room": "theory-1021-full-stack-evader",
+     "role": "skeptic3",
+     "model": "google/gemini-3.1-pro-preview"
+    }
+   }
   }
  },
  "rows": [

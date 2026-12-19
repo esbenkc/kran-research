@@ -19,8 +19,8 @@ uv run python $P/sweep.py "$R/rooms.txt" "$R/sweeps" --jobs "$JOBS" >> "$R/run_s
 uv run python $P/sweep.py /dev/null "$R/sweeps" --jobs "$JOBS" --plants "$R/plants_placed.json" >> "$R/run_sweep_plants.log" 2>&1
 [ -f "$R/items/items.jsonl" ] || uv run python $P/items.py "$R/sweeps" "$R/plants_placed.json" "$R/items" > "$R/run_items.log"
 for round in 1 2 3; do
-  uv run python $P/code_a.py A1 "$R/items" "$R/codes/A1" --jobs 4 --plants "$R/plants_placed.json" >> "$R/run_code_A1.log" 2>&1 &
-  uv run python $P/code_a.py A2 "$R/items" "$R/codes/A2" --jobs 4 --plants "$R/plants_placed.json" >> "$R/run_code_A2.log" 2>&1
+  uv run python $P/code_a.py A1 "$R/items" "$R/codes/A1" --jobs 7 --plants "$R/plants_placed.json" >> "$R/run_code_A1.log" 2>&1 &
+  uv run python $P/code_a.py A2 "$R/items" "$R/codes/A2" --jobs 7 --plants "$R/plants_placed.json" >> "$R/run_code_A2.log" 2>&1
   wait
   uv run python $P/voids.py "$R/codes" "$R/voided" >> "$R/run_voids.log" 2>&1
 done

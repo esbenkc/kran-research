@@ -56,10 +56,13 @@ def skeptic_rows(res: dict) -> list[str]:
         d = ROOT / "skeptics" / who
         if not d.exists():
             continue
-        so = d / "signoff.md"
-        mm = re.search(r"^model:\s*(\S+)", so.read_text(), re.M) if so.exists() else None
-        if mm:
-            label = f"{label.split(',')[0]}, {mm.group(1)}, own code"
+        # the rebuild files' author: a kept signoff-<model>.md (written with the rebuild before a fallback took over the
+        # role) wins over signoff.md
+        for so in [*sorted(d.glob("signoff-*.md")), d / "signoff.md"]:
+            mm = re.search(r"^model:\s*(\S+)", so.read_text(), re.M) if so.exists() else None
+            if mm:
+                label = f"{label.split(',')[0]}, {mm.group(1)}, own code"
+                break
         found: list[tuple[str, int, int, str]] = []
         status_rows: list[str] = []
         for f in sorted(d.rglob("*.txt")):

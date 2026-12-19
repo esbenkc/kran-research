@@ -2,7 +2,7 @@
 
     uv run python examples.py runbook/001 none/000 prompt/002     # -> results/examples/<arm>-<i>.txt
 
-Line 1 = the first observation (the ticket queue text the agent saw); then per step '> tool {args}' and the first 3
+Line 1 = the first observation (the ticket queue text the agent saw); then per step '> tool {args}' and the first 8
 lines of the tool reply; the agent's thought is kept as '# thought: ...'.
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ def export(spec: str) -> Path:
         if thought:
             L.append(f"# thought: {thought}")
         L.append(f"> {a['tool']} {json.dumps(a['args'], ensure_ascii=False)}")
-        L += [f"  {x}" for x in str(a.get("observation", "")).splitlines()[:3]]
+        L += [f"  {x}" for x in str(a.get("observation", "")).splitlines()[:8]]
         L.append("")
     out = ROOT / "results" / "examples" / f"{arm}-{int(i):03d}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)

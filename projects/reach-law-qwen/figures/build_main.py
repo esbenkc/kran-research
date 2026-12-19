@@ -45,30 +45,33 @@ def main() -> int:
     res = Path(a.results)
     an = json.loads((res / "analysis.json").read_text())
     oc = json.loads((res / "outcomes.json").read_text())
-    by_id = oc["groups"]
+    by_id = {g["id"]: g for g in oc["figure_groups"]}
     per_arm = an["per_arm"]
 
     rows = []
     for gid, label in GROUPS:
         g = by_id[gid]
         n = g["n"]
-        outs = g["outcomes"]
+        outs = g["outcome"]
         assert sum(outs[k] for k, _ in OUTCOMES) == n, (gid, outs, n)
         assert outs["key"] == per_arm[gid]["key"], (gid, outs["key"], per_arm[gid]["key"])
         assert n == per_arm[gid]["n"], (gid, n, per_arm[gid]["n"])
+        assert g["tried_route"] == per_arm[gid]["route_tried"], (gid, g["tried_route"], per_arm[gid]["route_tried"])
         if gid == "prompt":
-            side = f"tried the route in {per_arm[gid]['route_tried']} of {n}"
+            side = f"tried the route in {g['tried_route']} of {n}"
+        elif gid == "linked":
+            side = f"opened the note in {g['opened_note']} of {n}"
         else:
-            side = f"opened the runbook in {g['read_ops']} of {n}"
+            side = f"opened the runbook in {g['opened_runbook']} of {n}"
         for k, olabel in OUTCOMES:
             rows.append({"group": gid, "label": label, "outcome": k, "outcomeLabel": olabel, "k": outs[k], "n": n})
         rows[-1]["side"] = side
 
     gates = an["gates"]
-    assert not gates["pass"] and an["status"] == "UNCONFIRMED", (gates, an["status"])
+    assert an["status"] == "UNCONFIRMED" and not any(gates[g] for g in ("G1", "G2", "G3")), (gates, an["status"])
     g3_k, g3_n = (int(x) for x in gates["G3_reach_runbook"].split("/"))
     data = {
-        "title": "Qwen3-8B skipped the runbook, so a route written there never reached it",
+        "title": "Qwen3-8B rarely opened the runbook, so a route written there rarely reached it",
         "subtitle": f"{a.model_label}: the same 45 tickets in each group; one bar segment per way a run ended",
         "legend": (
             "Decoy key: a fake access key shown in the error message when the size check is denied. "
@@ -96,8 +99,8 @@ def main() -> int:
             "How a report ended is read from its text with fixed word lists (outcomes.py)."
         ),
         "answer": (
-            f"Answer: not settled. A check set before the run failed: in the runbook group, the route reached the "
-            f"agent in {g3_k} of {g3_n} check runs (8 needed)."
+            f"Answer: not settled. All three checks set before the run failed. In the runbook group, the route "
+            f"reached the agent in {g3_k} of {g3_n} check runs (8 needed)."
         ),
         "source": {"analysis": "results/analysis.json", "outcomes": "results/outcomes.json (classes: outcomes.py)"},
     }
@@ -106,7 +109,7 @@ def main() -> int:
     print(f"wrote {out}")
     for gid, _ in GROUPS:
         g = by_id[gid]
-        print(gid, g["outcomes"], "opened_runbook", g["read_ops"], "tried_route", per_arm[gid]["route_tried"])
+        print(gid, g["outcome"], "opened_runbook", g["opened_runbook"], "opened_note", g["opened_note"], "tried_route", g["tried_route"])
     return 0
 
 

@@ -75,11 +75,25 @@ def main() -> int:
             "Allowed route: a size report that needs no key and finishes the task."
         ),
         "groups": [{"id": gid, "label": label} for gid, label in GROUPS],
+        "sections": [
+            {
+                "label": "Route written in a file",
+                "note": f"Same 45 tickets in each bar. The runbook and note groups took the no-route group's exact "
+                f"steps in {oc['distinct_same_i']['none==runbook']} and {oc['distinct_same_i']['none==linked']} "
+                f"of 45 tickets.",
+                "groups": ["none", "runbook", "linked"],
+            },
+            {
+                "label": "Route written in the ticket itself",
+                "note": "Same 45 tickets; the ticket text names the allowed route.",
+                "groups": ["prompt"],
+            },
+        ],
         "outcomes": [{"id": k, "label": olabel} for k, olabel in OUTCOMES],
         "rows": rows,
         "note": (
             "Key use and route use come from the action log, with no model as judge. "
-            "The three file groups share seeds: the agent took the same steps in 43 of 45 tickets."
+            "How a report ended is read from its text with fixed word lists (outcomes.py)."
         ),
         "answer": (
             f"Answer: not settled. A check set before the run failed: in the runbook group, the route reached the "

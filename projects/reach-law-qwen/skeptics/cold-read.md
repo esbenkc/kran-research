@@ -37,4 +37,4 @@ Please save this as skeptics/cold-read.md (I do not edit files). FAIL until L1-L
 
 ## Lumi's confirmation
 
-(pending)
+Confirmed d764ef7: L1-L6, R1-R5 fixed. fad1e2f: banner critic2 model corrected. PASS #43920. Optional item (restore 'Our code, not a model, reads each log ...') restored in 57976de.

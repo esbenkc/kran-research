@@ -76,7 +76,7 @@ export function render(data, Plot) {
       Plot.text(data.rows, {
         y: "y", frameAnchor: "right", textAnchor: "end", fontSize: narrow ? 10.5 : 11.5, fill: C.muted,
         ...halo(),
-        text: (r) => (r.counted ? (narrow ? `planted ${r.planted_caught}/${r.planted}` : `planted: ${r.planted_caught} of ${r.planted} counted`) : (narrow ? "opposite" : "not in the question")),
+        text: (r) => (r.counted ? (narrow ? `planted ${r.planted_caught}/${r.planted}` : `planted: ${r.planted_caught} of ${r.planted} caught`) : (narrow ? "opposite" : "not in the question")),
         dx: narrow ? 76 : 146,
       }),
     ],

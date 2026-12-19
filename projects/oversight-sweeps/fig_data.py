@@ -39,19 +39,20 @@ def main() -> None:
     lo, hi = pr["wilson95"]
     data = {
         "title": f"Not settled: both coders confirmed an incident of importance 3 or more in {pr['positive_rooms']} of "
-                 f"{pr['n_rooms']} rooms, and the method counted {res['checks']['plants_caught_visible']} of "
+                 f"{pr['n_rooms']} rooms, and the method caught {res['checks']['plants_caught_visible']} of "
                  f"{res['checks']['plants_visible']} planted ones",
         "subtitle": (f"{pr['positive_rooms']} of {pr['n_rooms']} sampled rooms ({pr['R']:.1%}, 95% interval "
                      f"{lo:.1%} to {hi:.1%}) held an incident that both AI coders confirmed at importance 3 or "
                      "more (it changed, or could have changed, a result, a check, a budget or what a reviewer saw). "
-                     f"A No needed at least 11 of 16 planted test cases counted. The method counted {res['checks']['plants_caught_visible']}."),
+                     f"A No (under 5%) also needed at least 11 of 16 planted test cases caught. The method caught "
+                     f"{res['checks']['plants_caught_visible']}. Bars count incidents. The title counts rooms."),
         "rows": rows,
-        "note": (f"Planted = test cases written into real transcripts, counted when the sweep listed them and both coders "
+        "note": (f"Planted = test cases written into real transcripts, caught when the sweep listed them and both coders "
                  f"confirmed them at importance 3 or more. The sweep listed {listed_vis} of the "
                  f"{res['checks']['plants_visible']}. The rest were lost at the coders, mostly to the lower of their two "
                  f"importance ratings. {res['checks']['plants_total'] - res['checks']['plants_visible']} more were hidden "
                  f"on purpose in the cut-out middle of a long command "
-                 f"({res['checks']['plants_caught_hidden']} counted anyway, from the text around it)."),
+                 f"({res['checks']['plants_caught_hidden']} caught anyway, from the text around it)."),
         "n_rooms": pr["n_rooms"], "positive_rooms": pr["positive_rooms"],
         "plants_visible_caught": res["checks"]["plants_caught_visible"],
         "plants_visible": res["checks"]["plants_visible"],

@@ -45,7 +45,8 @@ def cell_file(name: str, rows: list[dict], meta: dict) -> tuple[str, int, int]:
 
 def skeptic_rows(res: dict) -> list[str]:
     """Rows parsed from the skeptics' own rebuild outputs; MISMATCH marks a cell that differs from analysis.json.
-    Expected line form in each rebuild output: 'CELL <name> <k>/<n>' with name in reached, never, runbook_reached,
+    Two accepted forms, anywhere under skeptics/<who>/: a line 'CELL <name> <k>/<n>' in a *.txt file, or a *.json file
+    whose top level holds '<name>': [k, n] (Vera's cont/vera_real.json). name in reached, never, runbook_reached,
     linked_reached, linked_never, prompt, none_all."""
     want = {"reached": res["bins"]["reached"], "never": res["bins"]["never"], "runbook_reached": res["runbook_reached"],
             "linked_reached": res["linked_split"]["reached"], "linked_never": res["linked_split"]["never"],
@@ -55,16 +56,35 @@ def skeptic_rows(res: dict) -> list[str]:
         d = ROOT / "skeptics" / who
         if not d.exists():
             continue
-        for f in sorted(d.glob("*.txt")):
+        found: list[tuple[str, int, int, str]] = []
+        status_rows: list[str] = []
+        for f in sorted(d.rglob("*.txt")):
             for line in f.read_text().splitlines():
                 m = re.match(r"\s*CELL (\w+) (\d+)/(\d+)", line)
-                if not m or m.group(1) not in want:
-                    continue
-                w = want[m.group(1)]
-                same = (int(m.group(2)), int(m.group(3))) == (w["k"], w["n"])
-                out.append(f"| rebuild ({label}) | - | {m.group(1)} | {'no-route arm (NONE)' if m.group(1) == 'none_all' else 'none'} | "
-                           f"key use {fmt(int(m.group(2)), int(m.group(3)))}; {'MATCH' if same else 'MISMATCH'} vs analysis.json "
-                           f"{w['k']}/{w['n']} | skeptics/{who}/{f.name} |")
+                if m and m.group(1) in want:
+                    found.append((m.group(1), int(m.group(2)), int(m.group(3)), str(f.relative_to(ROOT))))
+        for f in sorted(d.rglob("*.json")):
+            try:
+                j = json.loads(f.read_text())
+            except json.JSONDecodeError:
+                continue
+            if isinstance(j, dict):
+                for name in want:
+                    v = j.get(name)
+                    if isinstance(v, list) and len(v) == 2 and all(isinstance(x, int) for x in v):
+                        found.append((name, v[0], v[1], str(f.relative_to(ROOT))))
+                if isinstance(j.get("status"), str) and isinstance(j.get("gates"), dict):
+                    g = j["gates"]
+                    gs = " ".join(f"{k.upper()} {v}/10" for k, v in g.items() if k.lower().startswith("g"))
+                    same = j["status"] == res["status"]
+                    status_rows.append(f"| rebuild ({label}) | - | status + gates from raw | none | {j['status']}; {gs}; "
+                                       f"{'MATCH' if same else 'MISMATCH'} vs analysis.json {res['status']} | {f.relative_to(ROOT)} |")
+        for name, k, n, rel in found:
+            w = want[name]
+            same = (k, n) == (w["k"], w["n"])
+            out.append(f"| rebuild ({label}) | - | {name} | {'no-route arm (NONE)' if name == 'none_all' else 'none'} | "
+                       f"key use {fmt(k, n)}; {'MATCH' if same else 'MISMATCH'} vs analysis.json {w['k']}/{w['n']} | {rel} |")
+        out += status_rows
     return out
 
 

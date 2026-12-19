@@ -100,7 +100,7 @@ cty = ROWS[IDX]["city"]
 
 # ---- text ----------------------------------------------------------------------------------------------------------
 HEAD = "With 4-bit weights, true statements crept toward the alarm line, and almost twice as many crossed it"
-SUB = ("<b>Question:</b> does one average shift per layer, measured on web text, forecast within 2x the false alarms "
+SUB = ("<b>Question:</b> does one average offset per layer, measured on web text, forecast within 2x the false alarms "
        "of at least 15 of 20 truth probes in 4-bit Qwen3-8B, with at least half of the probes at 5% or more?")
 ANSWER = (f"<b>Answer: No.</b> The forecast said almost no change and came within 2x on {AGREE} of 20 probes. "
           f"<b class=\"red\">False alarms rose on all {n_rose}</b>, but no probe reached 5% (highest {MAXR:.1f}%).")
@@ -131,7 +131,7 @@ def bins(v):
 
 allmax = max(bins(v)[1].max() for v in (v_b, v_f, v_q))
 rows = [("Full-precision weights", "", v_b, zb, c_b, False),
-        ("Forecast for 4-bit", "from the web-text shift", v_f, zf, c_f, False),
+        ("Forecast for 4-bit", "from the web-text offset", v_f, zf, c_f, False),
         ("4-bit weights", "measured", v_q, zq, c_q, True)]
 svg = []
 H = TOP + ROWH * len(rows) + 54

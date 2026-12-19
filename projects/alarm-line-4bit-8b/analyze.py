@@ -64,6 +64,9 @@ for b in BUILDS:
     r["clauseB_probes"] = [bool(hi[k] and twox[k] and aok[k]) for k in range(20)]
     r["n_clauseB"] = int(sum(r["clauseB_probes"]))
     r["n_raw_ge5"] = int(sum(hi))
+    r["twox_probes"] = [R for R, t in zip(PANEL, twox) if t]   # meas >= 2 x own bf16 rate, (c+1)/597 (clause-B part)
+    r["n_twox"] = int(sum(twox))
+    r["pooled_count"] = {"bf16": int(base_c.sum()), b: int(mc.sum()), "n": 20 * N}
     r["n_raw_ge5_auroc"] = int(sum(hi[k] and aok[k] for k in range(20)))
     # nulls and the free-null count (among probes with raw >= 5%)
     nul = {}

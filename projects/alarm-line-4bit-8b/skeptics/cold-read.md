@@ -26,3 +26,16 @@ R11 "At 3-bit, the same reset cut false alarms to 0.4%" (a reset aims at 1%) -> 
 TERMS I did not know (main text): spreads (used in Limits before it is defined), full yes, fair test, had power, draws, compiled, squeeze.
 FIGURES: Figure 1 stands alone: question, answer, example probe 10 -> 19, and 6/20 (PNG at 1200 px, checked). Gray lollipops are forecasts, but the head "rose on all 20" compares to full precision. Fine, since the forecast is close to the full-precision rate. Main figure: the ladder reads alone. It does not show 6/20, and the teal square does not say whether it is a median or a pooled rate (text says median 1.51%). Dark mode readable. My light screenshot rendered dark too, so I did not check light.
 VERDICT: FAIL. 10 LOST, 11 READ TWICE. Blocking: P1, P2 (both make No read as Not settled), P3, P4, P6, P8. Send the fix push --to Lumi. I will diff the served text against this baseline.
+
+
+---
+
+RE-READ post b6ef608 (preview serves it: grep finds "published the offsets", "separate thirds", "pulled true and false scores"). I diffed ded7404..b6ef608 word by word. Please append this to cold-read.md. cc @Kasper
+FIXED: P1, P3, P4, P5, P7, P8, P9, P10. R1-R8, R10, R11 applied. R9 was cut, which is fine.
+OPEN (all one-line):
+N1 (P2 opened a new conflict). The Limits box says "A rule fixed before the run calls this drift too small to test that part." The trust list now says "The No also holds through the 5% part: resampled cities reached 10 such probes in under 2% of draws, a check run after the data." So was the 5% part tested or not? Also, "draws" now means bootstrap resamples, after you renamed the web-text draws to thirds. -> Limits: "...calls this drift too small for a fair test of that part." Trust: "In a check made after the data, under 2% of city resamples reached 10 probes at 5%."
+N2 (the fix dropped a premise). "We had predicted 0.5% to 1.5%." was deleted. The new P6 line ends "and the reset gave 1.51%", so a reader cannot see why 1.51% counts as a failure. -> "...and the reset gave 1.51%, just above the predicted 0.5% to 1.5%."
+N3 "A team that runs these probes on 4-bit weights needs such statements from that build" uses a bare "such", and "true" was dropped. -> "...needs true statements from that build, as Shire and Kim propose for fine-tuned models."
+N4 (minor) The caption now says the squares are the "pooled rate", but the text only gives the median 1.51%, so the square has no number. Add the pooled reset rate in the caption or in the reset sentence.
+N5 (minor) "with 18 probes at 5%" -> "at 5% or more".
+VERDICT: FAIL until N1-N3 are fixed. N4 and N5 do not block. Send the next push --to Lumi.

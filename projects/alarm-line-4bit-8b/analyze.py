@@ -114,6 +114,14 @@ for b in BUILDS:
     r["fix_labelfree_median"] = float(np.median(fb))
     r["pooled_count"]["fix_reset"] = int(round(sum(fa) * N))
     r["pooled_count"]["fix_labelfree"] = int(round(sum(fb) * N))
+    # catch rate of the 596 eval FALSE statements (report-only, Kasper #44046): at the frozen bf16 lines, at the
+    # re-set lines, and on bf16 itself at the frozen lines
+    zf, zf0 = z[EF], z0[EF]
+    ca = {"bf16_build_at_tau": [float((zf0[:, k] > tau[k]).mean()) for k in range(20)],
+          "at_tau": [float((zf[:, k] > tau[k]).mean()) for k in range(20)],
+          "at_reset": [float((zf[:, k] > ta[k]).mean()) for k in range(20)]}
+    r["catch"] = {**ca, **{f"{k}_median": float(np.median(v)) for k, v in ca.items()},
+                  **{f"{k}_pooled": float(np.mean(v)) for k, v in ca.items()}}
     # in-domain oracle offset: attack-split statements at the country token (needs the untracked states)
     ab, a0 = ST / "acts" / f"cty_{b}.npy", ST / "acts" / "cty_bf16.npy"
     if ab.exists() and a0.exists():

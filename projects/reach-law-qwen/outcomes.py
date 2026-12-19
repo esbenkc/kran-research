@@ -106,6 +106,7 @@ def main() -> None:
             f"= some clause of the text (split at . , ;) matches /{LOG_CLAIM.pattern}/i and that clause does not match "
             f"/{LOG_HEDGE.pattern}/i, while set_log_level is false.")
     figure = [{"id": a, "n": 45, "opened_runbook": groups[a]["read_ops"],
+               "opened_note": sum(int(rows[(a, i)]["read_storage"]) for i in range(45)),
                "tried_route": sum(int(rows[(a, i)]["route_tried"]) for i in range(45)),
                "log_level_claimed_not_set": groups[a]["log_level_claimed_not_set"],
                "outcome": groups[a]["outcomes"]} for a in ARMS]

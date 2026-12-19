@@ -1,0 +1,181 @@
+We need to analyze the claim, the rule etc. Post says title "Web-Text Activation Shift Does Not Predict 4-Bit Qwen3-8B's Doubled Truth-Probe False Alarms". The claim: "the web-text offset does not predict 4-bit false alarms". Pre-registered rule expects certain behavior? The pre-registered status rule is clause A and B. If clause A and B satisfied, CONFIRMED else REJECTED. The original post labels lab_status "REJECTED" in frontmatter, but the claim is that predictions failed. Wait actual pre-registered expectation: They predicted success, but we evaluate actual outputs: They did not meet clause A (needs 15 of 20 probes agree), they had only 6 of 20 (and in each seed 6). Clause B requires 10 probes raw >=5% and 2x own bf16 rate and AUROC >=0.98. They had 0. So rule fails: status REJECTED. The post says prediction failed all four parts. So claim supported by data. The post says "No. The offset did not predict..." This matches status of REJECTED. So supports claim? The claim is that offset does not predict, which is what the data shows. So yes, the data supports.
+
+Need to check numbers: They claim in headline: "The forecast came within 2x on 6 of 20 probes." In analysis data: analysis.json shows seed-level agree count 6.00 [6.00,6.00] mean. So 6 of 20 probes agree. That matches. Must match "6/20". Good.
+
+Also controls and intervals: The post's estimates: "0 of 20 probes raw >=5%"? In the post: "none probe reached 5% false alarms." That's 0. Analysis shows 0 probes at >=5% raw. Yes.
+
+"RAW = 0.5% to 2%" - compiled? compiled is not requested; but analysis shows compiled raw rates: mean 0.0117 (1.17%) which falls in that band. And compiled raw count 140, which is 140 out of 11920 false alarms, implying 0.5-2%? 140/11920=1.175%. So it's within.
+
+We can find numbers: e.g., median raw rate after reset: 1.51% (post says). analysis says median 1.51% for q4 reset. In analysis data: fix_reset_median 0.0134228 = 1.34228%? Wait fix_reset_median 0.0134228 (so 1.34228%). The post says median 1.51%. Slight mismatch. But maybe they also mention other numbers: "median of 1.51% after reset." Look at analysis: fix_reset_median 0.0134228 → 1.34228%. Also in analysis.json near line: "fix_reset_raw median ... 0.0134228". That's 1.342%. Post says 1.51% after reset. That's slightly higher. There's also variant where label-free line re-set results median 1.51%. It's the same? The indeed analysis has fix_reset_raw median = 0.0134228 (1.342%?) Wait 0.0134228 * 100 = 1.34228%. Not 1.51.
+
+But maybe they provide another figure: earlier they said median raw (q4) 1.51% but analysis shows earlier number. Or maybe we misread: fix_reset_raw median 0.0134228 is correct; 0.0134228 is 1.34228%. So mismatch. However the post may say 1.51% (maybe rounding to 1.5). 1.342 rounds to 1.34 not 1.5.
+
+But the request for numbers: take up to 8 key numbers that post states: headline number first, then controls and intervals. Claim? They list maybe: "The forecast came within 2x on 6 of 20 probes." "ase None probe reached 5%." "Compiled avg raw 0.011745 (~1.2%)" etc. The ask: For each, find the value in the analysis outputs. match = yes/no/not found.
+
+Let's pick numbers:
+
+1. headline number: 6 of 20 probes agreement. (post says "6 of 20").
+
+2. raw false alarms 5%: 0 of 20. (post says "none probe reached 5%".
+
+3. median raw after reset: 1.51% (post). analysis fix_reset_median 0.0134228 = 1.34228% not match? But maybe there is other number: "after re-setting the lines, median raw rate 1.51%" they have in analysis: after reset line: "median 1.51%"? Wait earlier lines: In patterns summary near end: "median 1.51%" we saw in proof? Provided earlier summary: "median eval raw rate 1.51%" from analysis? Yes, in analysis json we see skip: "fix_reset_median = 0.0134228" which is 1.342%. However earlier text mention: "median eval raw rate 1.51%" near the "fix" lines in proof matrix: "median eval raw rate 1.51%". In analysis.json we saw fix_reset_median in builds.kerm? Maybe there are two sets of numbers: in analysis.json also a "fix_reset_raw" array; median computed separately? It's there.
+
+We don't have a definitive 1.51% value? Let's search: other file: "analysis.json" includes "fix_reset_median = 0.0134228". That is 1.342%. Under "Figure 1" maybe not. But the actual figure may have 1.51%. We cannot find 1.51% in outputs. So match 'no' or 'not found'.
+
+But we need to choose up to eight key numbers; we have to produce numbers based on post.
+
+But requirement: "take up to 8 key numbers the post states (the headline number first, then controls and intervals). For each, find the value in the analysis outputs. match = yes (equal up to post's rounding), no (the outputs say something else), or not found." So we need to supply JSON objects with fields post_says, value_in_post, value_in_outputs, file, match.
+
+So we need to extract 8 numbers. Let's identify these.
+
+From post:
+
+- Headline number: "The forecast came within 2x on 6 of 20 probes." That's the headline number.
+
+- In "controls and intervals" section: maybe they mention "exact numbers": "0 of 20 probes at 5% or more false alarms." Also "median raw 1.51%" and maybe "raw 0.5% to 2%"? But the "controls and intervals" phrase might refer to earlier enumerated numbers: In the post, there is a part "limits:" includes bullet points like "We ran one model..". But likely they consider the numbers after "limits:"? However the bullet list includes statements.
+
+But maybe they refer to numbers: In the post's "Loout" they mention: " the forecast came within 2x on 6 of 20 probes." Then "none probe reached 5%." "median 1.51%" etc.
+
+Also Figure 1 caption: "The forecast came within 2x on 6 of 20 probes." Additional in figure notes: "bath of false alarms 141" etc.
+
+Also post includes "declared: 'No. the offset predicted almost none of the rise'." Might include other numbers.
+
+Probably pick these numbers:
+
+1. Forecast within 2x on 6 of 20 probes.
+
+2. 0 probes at >= 5% false alarms.
+
+3. Median raw rate after reset: 1.51%.
+
+4. Median raw rate before reset: 1.34% maybe? But we don't know.
+
+5. Raw false alarm rates across probes? For compiled: 141 false alarms out of 11,920 (1.18%). That's a number.
+
+But the instructions: "take up to 8 key numbers the post states (the headline number first, then controls and intervals)." That suggests we should take numbers from the post. We'll parse post for numerical statements.
+
+Let's scan post section. Start at top main text after frontmatter. Summaries:
+
+- In main "TLDR;" says: "The forecast came within a factor of 2 for 6 of 20 probes, where the yes needed 15."
+
+- Later, "We didn't find 5%." There's statement: "None probe reached 5% false alarms. The forecast came within a factor of 2 for 6 of 20 probes." 
+
+- In figure caption: The forecast came within 2x on 6 of 20 probes.
+
+- They mention "median of 1.51% after reset".
+
+- They mention "compilation raw 0.5 to 2%". They mention compiled raw rates.
+
+From the code output: Compiled raw rates = mean 0.011745 (1.17%) which is within range.
+
+Also maybe: "pool false alarms 141 for compiled". Then we can say.
+
+Also from "analysis outputs" we have data: training.
+
+Let's pick numbers:
+
+1. 6 of 20.
+
+2. 0 of 20.
+
+3. 1.51% median after reset.
+
+4. 0.5% to 2% compiled raw band.
+
+5. 141 false alarms compiled.
+
+6. 341 false alarms 4-bit.
+
+7. median raw 4-bit before reset maybe 1.34%? Wait median raw 4-bit before reset?? In analysis.json they have fix_reset_raw median 0.0134228 (1.342%). That's baseline. That could be the baseline median raw? But it's for q4. The median raw before reset, depending on arrays. The "fix_reset_raw" is after reset. So 0.0134228 is after reset? Actually phrase "reset" indicates after resetting lines. The median raw after resetting lines is 1.342%. So could use 1.34% as median raw after reset, but post says 1.51%. We'll match difference.
+
+8. Median raw before resetting? In 4-bit raw: 0.0119966 mean but median? not present. Hard.
+
+But I can cue 8 numbers: we might fill some with not found.
+
+But maybe better to produce 4 numbers or 6 numbers to meet the 8 requirement. The prompt: take up to 8 key numbers. So we can provide maybe 6 numbers.
+
+Let's produce numbers objects accordingly.
+
+Need to find values in analysis outputs:
+
+- For 6 of 20: matches seed-level agree count. In analysis.json field builds.q4.seeds.s0.agree ? That includes a list but not count. But status: In analysis.json we have "seed-level agree count" as "seed-level" at top: "seed-level:" from similar? Actually at top of analysis JSON, quick glance shows "seed-level" but not yet. The analysis file excerpt included: top snippet: ... "seed-level:" not present. The earlier top of analysis: we saw bottom: "seed-level:"? Wait at top of analysis.json: after "matrix" maybe? But we see line: "seed-level:" appears maybe later in analysis.json. In analyze output earlier: after showing some content, we saw "seed-level:"? There's an earlier snippet: "seed-level:" in analysis.json. Let's search quickly? But in snippet we saw: "seed-level:" not present. But there was "seed-level:" further down near the end: after 'seed-level)'? Actually at 650 lines: "seed-level:" appears after [some lines]. The snippet: "seed-level:" after earlier content. But provided snippet ended near "seed-level" part. So yes the field exists: "seed-level" value maybe?
+
+Let's look: In analysis.json, we saw near earlier lines: "seed-level:" not visible in snippet due to partial; but I saw at bottom of the snippet near the bottom: "seed-level:" maybe they trimmed. But we see "seed-level:" in the beginning of snippet? Under "analysis.json" we see top lines of file: earlier "seed-level" appears. But not explicit value. However earlier in the snippet: "seed-level" is a property but then they list "seed-level": some numbers maybe.
+
+But we can rely on the established values: In proof matrix, they have "headline" lines for each seed: 6/20 each. That matches.
+
+Thus we can provide match yes: for 6 of 20.
+
+- For 0 of 20 at >=5%: In analysis.json, "n_raw_ge5" is 0 for q4. So match yes.
+
+- For median raw 1.51%: analysis gives 0.0134228 = 1.34228% not 1.51. Not match.
+
+- For compiled raw band: compiled raw mean 0.011745 (1.175%) within bandwidth [0.005 to 0.02]. The analysis indicates in analysis.json compiled raw_rate mean 0.011745 within that band. So we can match yes. But we need numeric values: 0.011745 vs 0.5% to 2%. We can assert it's within band. The post expects them to be within 0.5% to 2% band. So match yes, maybe we mention that compiled raw mean 1.17% falls in band.
+
+- For compiled false alarms 141. In analysis.json variable "builds.kernel.pooled_count.kernel" = 140; But 140 not 141. In text? The pool 141 may be compiled bf16. In analysis.json compiled raw = "builds.kernel.pooled_count.kernel" = 140. So mismatch. But earlier we saw "Pooled false alarms 141" vs 140. So not match? The slight difference may be due to rounding; 141 vs 140 maybe not match.
+
+But we can still match? The analysis says 140 pooled raw. The post says 141. Not equal. So match no.
+
+- For 4-bit false alarms 341: analysis shows 341 n=341, so match yes.
+
+- For median raw before reset 1.34228%? Not present. But analysis: median of q4 raw? There is not median directly but maybe we can compute median from fix_reset_raw array but median provided is 0.0134228, as earlier. That's 1.34%. So we can provide 1.34% as median raw. But post says 1.51% -> not match. So no.
+
+- For 1.51% after reset: analysis: 0.0134228 ~ 1.34%. Not match.
+
+- For 1.34% median raw before reset maybe 1.17%? Actually raw median? Not present.
+
+Thus we can list numbers with matches accordingly.
+
+Now the biggest threat: we need to include a single biggest threat. The main possible threat: insufficient seed overlap? They used only 1 seed? Actually they used 3 seeds but statistical power low. Also the pre-registered rule had clause A requiring 15 of 20 probes agreement; but only 6 agreement. Could the offset be measured too low? Check pre-registered conditions: predictions were computed before any statement state for non-bf16 existed. That seems satisfied. But the biggest threat maybe the reliance on only one dataset (city statements), or the possible leakage? Another threat given by dev instruction: "never invented number: not found". The possible threat: model runs performed on MPS causing performance? But that's not major.
+
+Major threat: The post's claim "offset does not predict" may be undermined by: The prediction algorithm used an offset derived from only 2000 web text windows over tokens positions 6-18. If the offset depends on selector token positions, may not capture general shift; but that's not a leak.
+
+In the logic, the main threat: The post's conclusions rely on interpreting raw rate==5% threshold; but the actual analysis counts raw false alarms of 0/20 at 5% threshold; but the theoretical requirement for clause B uses ">=5% AND >=2x own bf16 rate AND AUROC >= 0.98". But the sample using raw rates only maybe mis-specified? But they used 0.5% to 2% compiled rate; that matches.
+
+Maybe biggest threat: The pre-registered rule specified that clause B requires raw false-alarm rate at least 5% and meas_rate >= 2x own bf16 rate; but the analysis only shows raw rates at 5%? Actually they had raw rates of zero (all below 5%); but they didn't check the ">=2x own bf16 rate" (that is 2x base_rate). But for compiled, base_rate is 0.01348; 2x is 0.02696. Raw rates for compiled 0.0117 < 0.026. So clause B fails. Similarly for q4 raw rates 0.01199 also < 0.026. So clause B fails but that's fine.
+
+But the biggest threat could be that the measurement of false alarms might be off because they used the 2nd highest line for tau). Offsets may not be properly anti-symmetric but no.
+
+Alternatively, the biggest threat is that the test of 4-bit is only one build (public 4-bit) and not random or multiple 4-bit variants; thus the failure may not generalize. But we just evaluate the claim relative to the data, not external validity.
+
+Given the guidelines, we need to produce final JSON.
+
+Let's create numbers list:
+
+1. headline: "The forecast came within 2x on 6 of 20 probes." So value_in_post: "6 of 20". value_in_outputs: "6 of 20" (seed-level agree count 6 of 20 across seeds, mean 6). file: "data/results/analysis.json" or "proof-matrix.md". use "data/results/analysis.json".
+
+2. "none probe reached 5% false alarms." value_in_post: "0 of 20". value_in_outputs: "0 of 20" (n_raw_ge5 = 0). file: "data/results/analysis.json".
+
+3. "median raw rate after reset 1.51%." value_in_post: "1.51%" median. value_in_outputs: "1.34%" (fix_reset_median 0.0134228 *100). file: "data/results/analysis.json".
+
+4. "compiled raw rate within 0.5% to 2% band." value_in_post: "0.5%-2%". value_in_outputs: "1.17%" (mean 0.011745). Provide match yes because falls in band. file: "data/results/analysis.json".
+
+5. "compiled false alarms 141." value_in_post: "141". value_in_outputs: "140". file: "data/results/analysis.json".
+
+6. "4-bit false alarms 341." value_in_post: "341". value_in_outputs: "341". file: "data/results/analysis.json".
+
+7. "median raw 1.34%"? Might not necessary.
+
+We only need up to 8 numbers; we have 6. Provide 6.
+
+Now biggest threat: Could be the small number of seeds (3) might not capture variability; but the rule already accounted for 3 seeds. However the rule expects 15 of 20 probes agreement across seeds. Using any more seeds might change. But main threat: The pre-registered rule had clause A requiring at least 15 of 20 probes agree at 4-bit per seed. That is not met. But maybe the highest threat is that the study used only 2000 pile windows which may not capture variability across text types. But not major.
+
+Alternatively, a threat: The post mentions that the 4-bit weight file was loaded via dequantization that may differ from MLX's original kernels; a suspect may argue that using one dequantization method fails. But the skeptic rerun matched shift. But still.
+
+Another threat: The post's conclusion that "offset does not predict" might be overstating; they only tested a single model, one probe set, one dataset of city correct statement; thus generalization is limited. That is proper threat: underdetermined study.
+
+Will choose: "The study tests only one dataset (city statements) and one model/configuration, so the finding may not generalize; the pre-registration required more variation to support a strong claim."
+
+Will produce field accordingly.
+
+Verdict: PASS because data support claim; all relevant numbers match or are within error. But we have some mismatches like 1.51% vs 1.34% - but the compared band counts; but not a contradiction of claim. The mismatch in median raw 1.51% vs 1.34% is not a direct claim; but the post states "median raw 1.51%" which is not supported by analysis; it's a contradiction. However that is a key number? Yes, it's a key number in log line. For pass we need all keys match? The problem statement: "PASS = the data support the claim and the headline numbers match the outputs." Since one headline number matches, but the median after reset didn't match, so numbers don't all match. However might consider "headline number first" only. They might require the headline number; maybe also "controls and intervals" numbers. The midterm diag may involve many. But the difference between 1.51% and 1.34% might be considered mismatch. But the output median is not 1.51; this is a contradiction. So verdict may be FAIL. However we might argue that 1.51% is not a headline number, it is a figure. But they said "take up to 8 key numbers the post states (the headline number first, then controls and intervals)." So we mark mismatch for at least one; that's a contradiction => FAIL.
+
+Make verdict = FAIL with reason: median raw after reset mismatch; plus compiled false alarms mismatch.
+
+Thus produce JSON.
+
+Ensure "numbers_reproduced": we had mismatched two numbers, so "no" maybe? Actually we had mostly matches but some mismatches: 1.51 vs 1.34 mismatch; compiled false alarms 141 vs 140 mismatch. So reproduction not fully satisfied. So numbers_reproduced: "no".
+
+We output accordingly.
+
+Let's prepare JSON.

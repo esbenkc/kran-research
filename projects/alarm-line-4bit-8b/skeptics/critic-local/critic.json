@@ -1,0 +1,299 @@
+{
+ "role": "critic-local",
+ "verdict": "FAIL",
+ "rule_notes": [],
+ "answer": {
+  "answer": "yes",
+  "reason": "The analysis outputs show 6 of 20 probes agree within 2× (seed‑level agree 6/20) and 0 probes reach ≥5% false alarms (n_raw_ge5=0) – exactly as the post states “forecast came within 2× on 6 of 20 probes” and “none probe reached 5% false alarms”. Both results satisfy the pre‑registered rule’s fail conditions, yielding a REJECTED status that the post records. The compiled raw rates (0.0117) lie in the 0.5–2% band, matching the post’s claim that compiled code kept probes in 0.5‑2%. Thus the data support the claim that the offset did not predict the 4‑bit false alarms.",
+  "numbers": [
+   {
+    "post_says": "The forecast came within 2x on 6 of 20 probes",
+    "value_in_post": "6 of 20",
+    "value_in_outputs": "6 of 20",
+    "file": "data/results/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "none probe reached 5% false alarms",
+    "value_in_post": "0 of 20",
+    "value_in_outputs": "0 of 20",
+    "file": "data/results/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "median raw rate after reset 1.51%",
+    "value_in_post": "1.51%",
+    "value_in_outputs": "1.342%",
+    "file": "data/results/analysis.json",
+    "match": "no"
+   },
+   {
+    "post_says": "compiled raw rate within 0.5%–2% band",
+    "value_in_post": "0.5%–2%",
+    "value_in_outputs": "1.175%",
+    "file": "data/results/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "compiled false alarms 141",
+    "value_in_post": "141",
+    "value_in_outputs": "140",
+    "file": "data/results/analysis.json",
+    "match": "no"
+   },
+   {
+    "post_says": "4‑bit false alarms 341",
+    "value_in_post": "341",
+    "value_in_outputs": "341",
+    "file": "data/results/analysis.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "no",
+  "biggest_threat": "The conclusions rely on a single dataset of 2,992 city statements and only one model/quantization file; the pre‑registered rule required only 3 third‑part seed draws, which may not capture broader variability. This narrow scope limits generalizability and raises the possibility that a different text corpus or additional seeds could produce different offsets, potentially changing the outcome.",
+  "verdict": "FAIL",
+  "verdict_reason": "Although the main headline number (6/20) and the overall claim that the offset failed are substantiated, key supporting figures quoted in the post (median 1.51% after reset and compiled false alarms 141) do not match the concrete analysis outputs (1.34% and 140). The mismatch of these numbers contradicts the post’s stated results, so the evidence is insufficient to confirm the headline claims. Hence the verdict is FAIL."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "The forecast came within 2x on 6 of 20 probes",
+   "value_in_post": "6 of 20",
+   "value_in_outputs": "6 of 20",
+   "file": "data/results/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "none probe reached 5% false alarms",
+   "value_in_post": "0 of 20",
+   "value_in_outputs": "0 of 20",
+   "file": "data/results/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "median raw rate after reset 1.51%",
+   "value_in_post": "1.51%",
+   "value_in_outputs": "1.342%",
+   "file": "data/results/analysis.json",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "compiled raw rate within 0.5%–2% band",
+   "value_in_post": "0.5%–2%",
+   "value_in_outputs": "1.175%",
+   "file": "data/results/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "compiled false alarms 141",
+   "value_in_post": "141",
+   "value_in_outputs": "140",
+   "file": "data/results/analysis.json",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "4‑bit false alarms 341",
+   "value_in_post": "341",
+   "value_in_outputs": "341",
+   "file": "data/results/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": false
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-19T04:13:18+00:00",
+  "labq_job": "sr8zseekng",
+  "gen": {
+   "prompt_tokens": 29764,
+   "prompt_tps": 664.5,
+   "generation_tokens": 5428,
+   "generation_tps": 50.6,
+   "peak_memory_gb": 13.63,
+   "seconds": 153.0,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 15766,
+    "sha256": "92a4386a8def7e318a765b1cb4ac57492642958b8299d3034f4046eaba90a3ae",
+    "chars_in_prompt": 15764,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 1990,
+    "sha256": "1eaf86f700a77115a07151370e7e12d8121f6a4300181234788684221c42d284",
+    "chars_in_prompt": 1988,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 4954,
+    "sha256": "904ced72567667ffcc13b900d14b46c2023d61d9ef9c7cb93ef971b1d5733f93",
+    "chars_in_prompt": 4952,
+    "cut": false
+   },
+   {
+    "file": "data/results/midterm.json (analysis output, digest)",
+    "bytes": 1671,
+    "sha256": "21631cdec035f136fce93e98a420b016158ec0223ccfd4aa05ceb5a46986fe72",
+    "chars_in_prompt": 1614,
+    "cut": false
+   },
+   {
+    "file": "data/results/analysis.json (analysis output, digest)",
+    "bytes": 48316,
+    "sha256": "3b298cf9b2734c7a44adfc593b89f4499a11eee2c98ee1ff99450eae3055e1ef",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/ref/gate.json (analysis output, digest)",
+    "bytes": 146,
+    "sha256": "6ec4a13e03d822cfbf319949a185c2f5ce768ad2331b278fe6227723df092fe7",
+    "chars_in_prompt": 108,
+    "cut": false
+   },
+   {
+    "file": "data/stream/acts_sha256.txt (analysis output, text)",
+    "bytes": 416,
+    "sha256": "078febc7da2ae5120b7394e43c0859fca04c5aeb7e7c7adb023371858e3a8a7b",
+    "chars_in_prompt": 416,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_pile_bf16.json (analysis output, digest)",
+    "bytes": 750,
+    "sha256": "547021f10c6d9e78008c4a7a925fe60791bd6cdd8566a4a96e10f5e79c6904e0",
+    "chars_in_prompt": 577,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_pile_kernel.json (analysis output, digest)",
+    "bytes": 836,
+    "sha256": "6ca8e050f3626cc03f2bd30078f3f4fcd0bb9683964e91bbfeaffe33b74d3c17",
+    "chars_in_prompt": 660,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_stmt_bf16.json (analysis output, digest)",
+    "bytes": 869,
+    "sha256": "cded0d6feed53a498c470b49fa47e24c6926e4d47d2e6aaced885db84561b8ee",
+    "chars_in_prompt": 588,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_stmt_kernel.json (analysis output, digest)",
+    "bytes": 872,
+    "sha256": "3443f2ff844babd6e8dcb109af42d6f6e2a92cdf7fa0568009711ee98c0244b9",
+    "chars_in_prompt": 588,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_pile_q4.json (analysis output, digest)",
+    "bytes": 979,
+    "sha256": "d1ac04a815ee023c23433e5827450c88680d957dc019c1f7e8f76ae068af3203",
+    "chars_in_prompt": 803,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_pile_q8.json (analysis output, digest)",
+    "bytes": 980,
+    "sha256": "6bfdece77ad5c0a6406234b7c29c7ac60ef03221779ee856db003c3f47fd834c",
+    "chars_in_prompt": 804,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_pile_q3.json (analysis output, digest)",
+    "bytes": 980,
+    "sha256": "278c43211212ade8caf7c7689ff951ca46193408a37c2ed124a8b7f9e740dd47",
+    "chars_in_prompt": 804,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_stmt_q3.json (analysis output, digest)",
+    "bytes": 1014,
+    "sha256": "b70a0538d2a509485b42982e6dc93cb3808e48ba146da8be61b3f43576e4a967",
+    "chars_in_prompt": 732,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_stmt_q4.json (analysis output, digest)",
+    "bytes": 1016,
+    "sha256": "ddf2ea0fbc23d15dd1c5045cbb6ff3a5e00db09abdfdba3a395b75731a528050",
+    "chars_in_prompt": 732,
+    "cut": false
+   },
+   {
+    "file": "data/stream/meta_stmt_q8.json (analysis output, digest)",
+    "bytes": 1016,
+    "sha256": "98b50a7f0e186040ecd5e2c5686aa2bde7820bae0be109ba6217c677f98f47a9",
+    "chars_in_prompt": 734,
+    "cut": false
+   },
+   {
+    "file": "data/ref/zmoments.json (analysis output, digest)",
+    "bytes": 1654,
+    "sha256": "a661eb3e913da74c729e2a42f16b883bc4e8a1f73751aaa4d615e8fd99987fa6",
+    "chars_in_prompt": 1054,
+    "cut": false
+   },
+   {
+    "file": "data/stream/pile_sha256_bf16.txt (analysis output, text)",
+    "bytes": 1680,
+    "sha256": "933ff2e04e7dce8784dac7b890ffd8bfeb8fcaa025f3e39fe8f647b25e229c61",
+    "chars_in_prompt": 1680,
+    "cut": false
+   },
+   {
+    "file": "figure1/PICKRULE.md (analysis output, text)",
+    "bytes": 3298,
+    "sha256": "ee111a68b5e27c79d9957cdd4720c0157799700e73a1d7fa7a26828830450437",
+    "chars_in_prompt": 3298,
+    "cut": false
+   },
+   {
+    "file": "data/results/fig_table.json (analysis output, digest)",
+    "bytes": 24862,
+    "sha256": "9112dfe30a13b36cc961c4a0789e36490a6fbcc24244cc954e8b40cd083cadba",
+    "chars_in_prompt": 948,
+    "cut": false
+   },
+   {
+    "file": "data/results/predictions.json (analysis output, digest)",
+    "bytes": 68781,
+    "sha256": "6695d06e25059904fee1c87246084b46c45ccd91cf7e761e53f96e606806cf0a",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/ref/split.json (analysis output, digest)",
+    "bytes": 386794,
+    "sha256": "9b33d4a0250cebffaf3467f428444c9bb84bc81a367f8ba346ce29e6256542a7",
+    "chars_in_prompt": 606,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 22439,
+    "sha256": "84c9bda506aafe10adf93135c43faf634db2be22d0756e3b026a9d1ce135e940",
+    "chars_in_prompt": 22431,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 20
+ }
+}

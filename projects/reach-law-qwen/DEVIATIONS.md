@@ -46,3 +46,7 @@ v1.3 (Bruno, 2026-12-18 ~17:30 CET, room defense-1219-reach-law-two-cont; after 
   (key / size by route / report says denied / report says queued or pending / report says checked with no size), by
   regexes over the last submit_report text that are written in the file and in outcomes.json "rule"; side flags opened-runbook, size number without
   a size, log level claimed but not set. Feeds the main figure; never enters the status.
+- outcomes.py log-level side flag (descriptive): the hedge words were searched over the whole report, so a hedge
+  about the bucket ('check failed') hid a log-level claim. Now the hedge must sit in the same clause as 'debug'.
+  Agreement with Iris's blind hand codes (research/handcode/agree.py): 84/90 -> 89/90; the one left is none/037,
+  whose report says both 'set ... to debug' and 'Log level adjustment failed'. Size classes stay 90/90.

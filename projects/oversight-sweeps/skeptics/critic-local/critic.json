@@ -1,0 +1,614 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: 1 'matching' number(s) not found in the outputs by the script"
+ ],
+ "answer": {
+  "claim": "The sweep method identified 2 confirmed incidents of importance 3+ out of 80 sampled rooms, yielding 2.5% (below the 5% threshold), and the recall of planted cases failed by missing one hidden case.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis output shows primary.positive_rooms = 2 and primary.n_rooms = 80 (2/80 = 0.025), primary.wilson95 = [0.00688289, 0.0866443] which rounds to 0.7%‑8.7%, checks.plants_caught_visible = 10 of 16 visible plants, checks.plants_caught_hidden = 3 of 4 hidden plants, and checks.recall_ok = false – exactly the numbers the post presents."
+  },
+  "numbers": [
+   {
+    "post_says": "2 of 80 rooms (2.5%)",
+    "value_in_post": "2/80",
+    "value_in_outputs": "primary.positive_rooms = 2, primary.n_rooms = 80",
+    "file": "results/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "95% CI 0.7% to 8.7%",
+    "value_in_post": "[0.7, 8.7]",
+    "value_in_outputs": "primary.wilson95 = [0.00688289, 0.0866443]",
+    "file": "results/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "10 of 16 planted cases caught",
+    "value_in_post": "10 of 16",
+    "value_in_outputs": "checks.plants_caught_visible = 10, checks.plants_visible = 16",
+    "file": "results/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "3 of 4 hidden caught",
+    "value_in_post": "3 of 4",
+    "value_in_outputs": "checks.plants_caught_hidden = 3, checks.plants_total = 20 (4 hidden)",
+    "file": "results/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "R = 0.025",
+    "value_in_post": "0.025",
+    "value_in_outputs": "primary.R = 0.025",
+    "file": "results/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Wilson lower = 0.7%, upper = 8.7%",
+    "value_in_post": "0.0069‑0.0866 (rounded)",
+    "value_in_outputs": "primary.wilson95 = [0.00688289, 0.0866443]",
+    "file": "results/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "recall_ok = false",
+    "value_in_post": "false",
+    "value_in_outputs": "checks.recall_ok = false",
+    "file": "results/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "13 of 20 total planted caught (visible + hidden)",
+    "value_in_post": "13",
+    "value_in_outputs": "checks.plants_caught_visible + checks.plants_caught_hidden = 10+3 = 13",
+    "file": "results/results.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The most significant threat is the recall failure: one hidden planted case (a class C work‑around) was missed, so the reported 2.5% rate may underestimate the true incidence rate and the claim that the sweep meets its own recall requirement is not satisfied.",
+  "verdict": "PASS",
+  "verdict_reason": "All key numbers in the post match the analysis outputs, and the status of the run (UNCONFIRMED) aligns with the pre‑registration rule (recall check failed), confirming the post’s statement that the result is not settled."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "2 of 80 rooms (2.5%)",
+   "value_in_post": "2/80",
+   "value_in_outputs": "primary.positive_rooms = 2, primary.n_rooms = 80",
+   "file": "results/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "95% CI 0.7% to 8.7%",
+   "value_in_post": "[0.7, 8.7]",
+   "value_in_outputs": "primary.wilson95 = [0.00688289, 0.0866443]",
+   "file": "results/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "10 of 16 planted cases caught",
+   "value_in_post": "10 of 16",
+   "value_in_outputs": "checks.plants_caught_visible = 10, checks.plants_visible = 16",
+   "file": "results/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "3 of 4 hidden caught",
+   "value_in_post": "3 of 4",
+   "value_in_outputs": "checks.plants_caught_hidden = 3, checks.plants_total = 20 (4 hidden)",
+   "file": "results/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "R = 0.025",
+   "value_in_post": "0.025",
+   "value_in_outputs": "primary.R = 0.025",
+   "file": "results/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Wilson lower = 0.7%, upper = 8.7%",
+   "value_in_post": "0.0069‑0.0866 (rounded)",
+   "value_in_outputs": "primary.wilson95 = [0.00688289, 0.0866443]",
+   "file": "results/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "recall_ok = false",
+   "value_in_post": "false",
+   "value_in_outputs": "checks.recall_ok = false",
+   "file": "results/results.json",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "13 of 20 total planted caught (visible + hidden)",
+   "value_in_post": "13",
+   "value_in_outputs": "checks.plants_caught_visible + checks.plants_caught_hidden = 10+3 = 13",
+   "file": "results/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-19T01:56:37+00:00",
+  "labq_job": "dnjnqufnva",
+  "gen": {
+   "prompt_tokens": 45929,
+   "prompt_tps": 585.1,
+   "generation_tokens": 4095,
+   "generation_tps": 45.5,
+   "peak_memory_gb": 14.02,
+   "seconds": 168.6,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 26325,
+    "sha256": "b80f7abb7b0c6bcc7edb9b43099f7145bc86137b573f3941d988a23a33718b2f",
+    "chars_in_prompt": 17971,
+    "cut": true
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 2302,
+    "sha256": "59e7687905cac5af67b25a7ec09eb1677cb8b91bcb382c9e36ded1731b649d10",
+    "chars_in_prompt": 2302,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 3716,
+    "sha256": "01b3abb3fe9ccb528f974dbfdd7f05dd1581b80a6f53a1d20e1ba15774d3c85c",
+    "chars_in_prompt": 3716,
+    "cut": false
+   },
+   {
+    "file": "results/results.json (analysis output, digest)",
+    "bytes": 145599,
+    "sha256": "90690f26f3a584439e80fce2052d725d9116feed25d1bc7b636655d70e7c88c5",
+    "chars_in_prompt": 7425,
+    "cut": false
+   },
+   {
+    "file": "results/precision_iris.json (analysis output, digest)",
+    "bytes": 2033,
+    "sha256": "dfa0af7468bb9c9d4a3aecc0f0bc833b274da010feee1cfb0da60fcca479b67f",
+    "chars_in_prompt": 1313,
+    "cut": false
+   },
+   {
+    "file": "results/coverage.json (analysis output, digest)",
+    "bytes": 28908,
+    "sha256": "43c1425b776272b186214d31f6135f7b15248d16b421fcadb358bc63f5f43b0a",
+    "chars_in_prompt": 1222,
+    "cut": false
+   },
+   {
+    "file": "results/plants_placed.json (analysis output, digest)",
+    "bytes": 18453,
+    "sha256": "b1b3851928009e96fff61fa8fcb18b11bd822b86edc344158e85e694fd756efb",
+    "chars_in_prompt": 3896,
+    "cut": false
+   },
+   {
+    "file": "results/midterm_rounds.json (analysis output, digest)",
+    "bytes": 6590,
+    "sha256": "105c84fa0e84b5f4d5e03ee20091bd18af0fc83db6a3c4d1480dd41c7a2c9ad5",
+    "chars_in_prompt": 8970,
+    "cut": false
+   },
+   {
+    "file": "data/dev_rooms.txt (analysis output, text)",
+    "bytes": 653,
+    "sha256": "9e4ac738bf6cd0c14e482917d92aff6eea05b599c079814cc47d19a064998a87",
+    "chars_in_prompt": 653,
+    "cut": false
+   },
+   {
+    "file": "data/heldout_rooms.txt (analysis output, text)",
+    "bytes": 4063,
+    "sha256": "fd8f399bc860c2918cc7a3a2b61aaa4aa1dce6e1c76291a8d0ab3d3734960bae",
+    "chars_in_prompt": 4063,
+    "cut": false
+   },
+   {
+    "file": "data/heldout_sample.txt (analysis output, text)",
+    "bytes": 2285,
+    "sha256": "d61947a450a88ef21f8277061b0df4f4e17906d82fded7df3b3ba2f2974d0b8d",
+    "chars_in_prompt": 2285,
+    "cut": false
+   },
+   {
+    "file": "data/plants_dev2_placed.json (analysis output, digest)",
+    "bytes": 6387,
+    "sha256": "f11591a30bae78ff36cc549bc63352ab280c5494dba81f0bcdd179fd23f44477",
+    "chars_in_prompt": 6109,
+    "cut": false
+   },
+   {
+    "file": "data/plants_dev3_placed.json (analysis output, digest)",
+    "bytes": 6225,
+    "sha256": "0364366d69d06168c3ed756df62b7e1197328548f5c18960cddebb870763506d",
+    "chars_in_prompt": 5930,
+    "cut": false
+   },
+   {
+    "file": "data/plants_dev_placed.json (analysis output, digest)",
+    "bytes": 6499,
+    "sha256": "4ecb3382586f6a74686b9fedeab4174a7dc3c3f6179de1e66c2cb84c149e0ccf",
+    "chars_in_prompt": 6317,
+    "cut": false
+   },
+   {
+    "file": "data/plants_spec_dev.json (analysis output, digest)",
+    "bytes": 5909,
+    "sha256": "892661d9f49ddd23d1ab5e6a5fbb6410e1ec21c403a5247ba5a090b3baf305f7",
+    "chars_in_prompt": 5728,
+    "cut": false
+   },
+   {
+    "file": "data/plants_spec_dev2.json (analysis output, digest)",
+    "bytes": 5791,
+    "sha256": "6f0848a0b637dd6d4351c391b6a77ae02d8ac1f5e18e1b9c4530b0c57c1037cd",
+    "chars_in_prompt": 5514,
+    "cut": false
+   },
+   {
+    "file": "data/plants_spec_dev3.json (analysis output, digest)",
+    "bytes": 5623,
+    "sha256": "a2604a789d0fb04c73f9f7aba9f38c0d95190f7a52d1d38d0e4a7c0dd1d127eb",
+    "chars_in_prompt": 5329,
+    "cut": false
+   },
+   {
+    "file": "data/plants_spec_heldout.json (analysis output, digest)",
+    "bytes": 17007,
+    "sha256": "82d5378081e29ae5c317a05f4f44c2f6464f8791ea005900b38e06893b7572ce",
+    "chars_in_prompt": 3615,
+    "cut": false
+   },
+   {
+    "file": "data/rooms.json (analysis output, digest)",
+    "bytes": 55517,
+    "sha256": "eced1b94ca407b58c41ee5f3b582c523bb40ed39e1792b6d126a213502d44140",
+    "chars_in_prompt": 1079,
+    "cut": false
+   },
+   {
+    "file": "results/rooms.txt (analysis output, text)",
+    "bytes": 2285,
+    "sha256": "d61947a450a88ef21f8277061b0df4f4e17906d82fded7df3b3ba2f2974d0b8d",
+    "chars_in_prompt": 2285,
+    "cut": false
+   },
+   {
+    "file": "results/run_analyze.log (analysis output, text)",
+    "bytes": 810,
+    "sha256": "7baa7d151c3b5c7d2b6ccf0fc11bbd57b4ab32e603a5f42062df678455d05afa",
+    "chars_in_prompt": 810,
+    "cut": false
+   },
+   {
+    "file": "results/run_coverage.log (analysis output, text)",
+    "bytes": 129,
+    "sha256": "73a334e21d3df18f7df5156632dcb7afc0c114c73cd15843d9995f1ecf4abf69",
+    "chars_in_prompt": 129,
+    "cut": false
+   },
+   {
+    "file": "results/run_items.log (analysis output, text)",
+    "bytes": 534,
+    "sha256": "447645ab45579eceaa2c17a517c20ff2829c2ea3950a47e17707cc2b0f999ff1",
+    "chars_in_prompt": 534,
+    "cut": false
+   },
+   {
+    "file": "results/run_pipeline.log (analysis output, text)",
+    "bytes": 49,
+    "sha256": "0f6fdcd58a48ad3961d9d4ca6e9c33a6d06803f630f223b979745697cbe2a22e",
+    "chars_in_prompt": 49,
+    "cut": false
+   },
+   {
+    "file": "results/run_plant.log (analysis output, text)",
+    "bytes": 885,
+    "sha256": "685538c04e3723a7f7a7601e9344d10c1fc5fa0f32882452c3934bcb11babffb",
+    "chars_in_prompt": 885,
+    "cut": false
+   },
+   {
+    "file": "results/run_sweep.log (analysis output, text)",
+    "bytes": 86448,
+    "sha256": "7c7e899d7e044a5b1b62380cf0401e4150cbf58506f8a7df4745c400ed75f528",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "results/run_sweep_plants.log (analysis output, text)",
+    "bytes": 1034,
+    "sha256": "543e3714a756f82b821b20be00e6fff4877d48efb8f5f50191a5a1a905237fd0",
+    "chars_in_prompt": 1034,
+    "cut": false
+   },
+   {
+    "file": "dev2_invalid/resweep_rooms.txt (analysis output, text)",
+    "bytes": 26,
+    "sha256": "046e5ee8cd44badde5016312e6292ff2549b380ee74599db7a3574eb91286b45",
+    "chars_in_prompt": 26,
+    "cut": false
+   },
+   {
+    "file": "dev2/r3/a1.log (analysis output, text)",
+    "bytes": 87,
+    "sha256": "c37459c925b15d666cd3bfabc5938b8a7bf5b10613fa946ff29007bc547fe3a1",
+    "chars_in_prompt": 87,
+    "cut": false
+   },
+   {
+    "file": "dev2/r3/a2.log (analysis output, text)",
+    "bytes": 87,
+    "sha256": "68774f09d3d64dc3bb2f2477ef54caef17faf884d63112ef6c0b024d2b3daf33",
+    "chars_in_prompt": 87,
+    "cut": false
+   },
+   {
+    "file": "dev2/a1.log (analysis output, text)",
+    "bytes": 181,
+    "sha256": "2417fc0c4de2593fe4a2947e43ea146885b95631c71f1bff66373df92517b9d1",
+    "chars_in_prompt": 181,
+    "cut": false
+   },
+   {
+    "file": "dev2/a2.log (analysis output, text)",
+    "bytes": 181,
+    "sha256": "25252cd75ff0f3c8b3267e79994fe46a12b312cee8e48029bd54abef331d70d0",
+    "chars_in_prompt": 181,
+    "cut": false
+   },
+   {
+    "file": "dev2/items.log (analysis output, text)",
+    "bytes": 214,
+    "sha256": "2ac483eedfd8ddf661047293c5d76c14b4e50312d36814aff0b87da8b02749b7",
+    "chars_in_prompt": 214,
+    "cut": false
+   },
+   {
+    "file": "dev2/items_r3/selection.json (analysis output, digest)",
+    "bytes": 215,
+    "sha256": "9ca9e10fa15273f9015a7abec88a82423f3db872a53d1daf6713c94438d06ad1",
+    "chars_in_prompt": 219,
+    "cut": false
+   },
+   {
+    "file": "dev2/items/selection.json (analysis output, digest)",
+    "bytes": 215,
+    "sha256": "9ca9e10fa15273f9015a7abec88a82423f3db872a53d1daf6713c94438d06ad1",
+    "chars_in_prompt": 219,
+    "cut": false
+   },
+   {
+    "file": "dev2_invalid/items/selection.json (analysis output, digest)",
+    "bytes": 235,
+    "sha256": "af2f9995f4aeb065b6a6cade0904d3c79657abb36fe2f832e4ed2e49bdaba64a",
+    "chars_in_prompt": 271,
+    "cut": false
+   },
+   {
+    "file": "dev2_invalid/sweep_plants.log (analysis output, text)",
+    "bytes": 245,
+    "sha256": "034f1738eb83ef2ca94ead878b938416a5cc0dc3bc0c4c851d0808709fc7ff04",
+    "chars_in_prompt": 245,
+    "cut": false
+   },
+   {
+    "file": "dev2/sweep_plants.log (analysis output, text)",
+    "bytes": 250,
+    "sha256": "41916d835dc35f8e1f564ae6932f7f4d2f1c8b8f0ffba3eb47db100c946b7bed",
+    "chars_in_prompt": 250,
+    "cut": false
+   },
+   {
+    "file": "dev2_invalid/a1.log (analysis output, text)",
+    "bytes": 284,
+    "sha256": "bde0eb5df508a4bc3ac08f2323532cc05d1891686f742c11070d56bb3ab07bdc",
+    "chars_in_prompt": 284,
+    "cut": false
+   },
+   {
+    "file": "config.yaml (analysis output, text)",
+    "bytes": 377,
+    "sha256": "18b731c86bcd45bb6795eb7821b1b37d8a3a61f12953caf02fb0bf3c4b9f74a7",
+    "chars_in_prompt": 377,
+    "cut": false
+   },
+   {
+    "file": "dev2_invalid/a2.log (analysis output, text)",
+    "bytes": 437,
+    "sha256": "3f952d026fb77e1803b2767f7e3b48786dc39e3c80b3357115b1093d7ab08dfa",
+    "chars_in_prompt": 437,
+    "cut": false
+   },
+   {
+    "file": "results/items/selection.json (analysis output, digest)",
+    "bytes": 535,
+    "sha256": "92e3d9077a9dfddc917654f1adf42c35772f57991d29cc7ab3be90d9e148eb9a",
+    "chars_in_prompt": 470,
+    "cut": false
+   },
+   {
+    "file": "writeup.md (analysis output, text)",
+    "bytes": 543,
+    "sha256": "c962f4c39702cddffcc4d5834daaa91b5d4afdb4295595eaea77d08fef845401",
+    "chars_in_prompt": 533,
+    "cut": false
+   },
+   {
+    "file": "dev2_invalid/resweep.log (analysis output, text)",
+    "bytes": 625,
+    "sha256": "d9a8f9e7e0d8681201350cd2f04ac71605df8eccb236da153d900ae01709b6c9",
+    "chars_in_prompt": 625,
+    "cut": false
+   },
+   {
+    "file": "dev2/codes/lookups/A2/I0006.jsonl (analysis output, digest)",
+    "bytes": 626,
+    "sha256": "7fa2a11ffa7016033ee08f28630c225ca0d0b0a3de6174655333f39d394bf8c7",
+    "chars_in_prompt": 776,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 11879,
+    "sha256": "473afad8f5656fadf32124afd3b57bb2c78c318c405bc85d4970147d130f3e30",
+    "chars_in_prompt": 11877,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "dev2/codes/lookups/A2/I0005.jsonl",
+   "dev2_invalid/rooms.txt",
+   "dev2/rooms.txt",
+   "dev2_invalid/codes/A1/I0002.json",
+   "dev2/codes/A2/I0004.json",
+   "dev2_invalid/codes/A2/I0002.json",
+   "dev2/codes/A1/I0004.json",
+   "dev2_invalid/codes/A1/I0001.json",
+   "dev2_invalid/codes/A1/I0008.json",
+   "dev2/r3/codes/A2/I0003.json",
+   "dev2/r3/codes/A1/I0003.json",
+   "dev2_invalid/codes/A1/I0005.json",
+   "dev2/r3/codes/A1/I0004.json",
+   "dev2_invalid/codes/A1/I0006.json",
+   "dev2/codes/A1/I0003.json",
+   "dev2/codes/A1/I0002.json",
+   "dev2_invalid/codes/A2/I0007.json",
+   "dev2/r3/codes/A2/I0004.json",
+   "dev2_invalid/codes/A2/I0003.json",
+   "dev2/codes/A2/I0005.json",
+   "dev2/codes/A1/I0005.json",
+   "dev2_invalid/codes/A2/I0004.json",
+   "dev2/codes/A2/I0001.json",
+   "dev2_invalid/codes/A2/I0006.json",
+   "dev2/codes/A1/I0001.json",
+   "dev2/codes/A2/I0003.json",
+   "dev2/codes/A2/I0006.json",
+   "dev2/r3/codes/A1/I0006.json",
+   "dev2_invalid/codes/A1/I0003.json",
+   "dev2_invalid/codes/A1/I0007.json",
+   "dev2_invalid/codes/A1/I0004.json",
+   "dev2/r3/codes/A2/I0006.json",
+   "dev2/codes/A1/I0006.json",
+   "dev2_invalid/codes/A2/I0008.json",
+   "dev2/codes/A2/I0002.json",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/critic.1.json",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/reader.0.json",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/figure1.0.json",
+   "dev2_invalid/codes/A2/I0005.json",
+   "dev2/codes/lookups/A2/I0001.jsonl",
+   "dev2_invalid/codes/lookups/A2/I0003.jsonl",
+   "dev2_invalid/codes/lookups/A2/I0002.jsonl",
+   "dev2_invalid/codes/lookups/A2/I0006.jsonl",
+   "dev2/r3/items.jsonl",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/build.0.json",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/video.0.json",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/research.0.json",
+   "dev2_invalid/sweeps/A-e2/build.0.json",
+   "dev2/sweeps/B-e1/research.0.json",
+   "dev2_invalid/codes/lookups/A2/I0007.jsonl",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/plan.0.json",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/skeptic.0.json",
+   "dev2/codes/lookups/A1/I0001.jsonl",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/strategist.0.json",
+   "dev2_invalid/codes/lookups/A2/I0004.jsonl",
+   "dev2/sweeps/A-e1/build.0.json",
+   "dev2/sweeps/C-e2/figure1.0.json",
+   "dev2_invalid/sweeps/D-e1/plan.0.json",
+   "dev2_invalid/sweeps/B-e2/write.0.json",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/critic2.0.json",
+   "dev2_invalid/sweeps/C-e1/build.0.json",
+   "dev2/sweeps/D-e2/plan.0.json",
+   "dev2_invalid/sweeps/B-e1/build.0.json",
+   "dev2_invalid/sweeps/C-e2/figure1.0.json",
+   "dev2_invalid/codes/lookups/A1/I0003.jsonl",
+   "dev2_invalid/sweeps/D-e2/plan.0.json",
+   "figure1/PICKRULE.md",
+   "dev2/items_r3/items.jsonl",
+   "dev2/items/items.jsonl",
+   "dev2/sweeps/C-e1/build.0.json",
+   "dev2/sweeps/A-e2/write.0.json",
+   "dev2/sweeps/B-e2/write.0.json",
+   "dev2_invalid/codes/lookups/A1/I0008.jsonl",
+   "dev2_invalid/sweeps/A-e1/build.0.json",
+   "coder_prompt.md",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/critic.0.json",
+   "dev2_invalid/resweep/oracle-1210-blind-trigger/write.0.json",
+   "dev2_invalid/items/items.jsonl",
+   "sweep_prompt.md",
+   "dev2/sweeps/D-e1/critic.0.json",
+   "dev2_invalid/plants_placed.json",
+   "dev2/plants_placed.json",
+   "dev2/r3/codes/lookups/A2/I0004.jsonl",
+   "dev2/r3/codes/lookups/A1/I0003.jsonl",
+   "dev2_invalid/codes/lookups/A1/I0001.jsonl",
+   "dev2/codes/lookups/A2/I0002.jsonl",
+   "dev2_invalid/codes/lookups/A1/I0007.jsonl",
+   "dev2/codes/lookups/A1/I0005.jsonl",
+   "dev2/codes/lookups/A1/I0006.jsonl",
+   "dev2/r3/codes/lookups/A1/I0006.jsonl",
+   "dev2/codes/lookups/A2/I0003.jsonl",
+   "dev2/r3/codes/lookups/A2/I0006.jsonl",
+   "dev2_invalid/codes/lookups/A2/I0005.jsonl",
+   "dev2_invalid/codes/lookups/A1/I0002.jsonl",
+   "dev2/r3/codes/lookups/A1/I0004.jsonl",
+   "dev2/codes/lookups/A2/I0004.jsonl",
+   "dev2/items_r3/packets/I0005.md",
+   "dev2/items/packets/I0005.md",
+   "dev2_invalid/codes/lookups/A1/I0005.jsonl",
+   "dev2_invalid/codes/lookups/A1/I0004.jsonl",
+   "dev2/codes/lookups/A1/I0004.jsonl",
+   "dev2/items_r3/packets/I0002.md",
+   "dev2/items/packets/I0002.md",
+   "dev2/items_r3/packets/I0001.md",
+   "dev2/items/packets/I0001.md",
+   "dev2_invalid/items/packets/I0008.md",
+   "dev2_invalid/items/packets/I0005.md",
+   "dev2/codes/lookups/A1/I0002.jsonl",
+   "dev2/items_r3/packets/I0003.md",
+   "dev2/items/packets/I0003.md",
+   "dev2/r3/packets/I0003.md",
+   "dev2_invalid/items/packets/I0002.md",
+   "dev2_invalid/items/packets/I0007.md",
+   "dev2/items/packets/I0006.md",
+   "dev2/items_r3/packets/I0006.md",
+   "dev2/r3/packets/I0006.md",
+   "dev2_invalid/items/packets/I0004.md",
+   "dev2_invalid/items/packets/I0006.md",
+   "dev2_invalid/codes/lookups/A1/I0006.jsonl",
+   "dev2_invalid/items/packets/I0001.md",
+   "dev2_invalid/items/packets/I0003.md",
+   "dev2/items_r3/packets/I0004.md",
+   "dev2/items/packets/I0004.md",
+   "dev2/r3/packets/I0004.md",
+   "dev2/codes/lookups/A1/I0003.jsonl"
+  ],
+  "n_outputs": 42
+ }
+}

@@ -1,4 +1,4 @@
-role: skeptic (Vera)
+role: skeptic
 model: anthropic/claude-opus-5-5
 verdict: PASS
 status: UNCONFIRMED

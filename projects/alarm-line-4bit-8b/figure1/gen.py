@@ -19,6 +19,8 @@ PROJ = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, PROJ)
 from common import PANEL, ST, split, z_of  # noqa: E402
 
+# readout 37 = layer 36 after the final norm (Qwen3-8B has 36 layers); the strip labels it "final"
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
 ap.add_argument("--date", default="Dec 19, 2026")
@@ -204,7 +206,7 @@ for i in range(20):
     if i == K:
         st.append(f'<circle cx="{x:.1f}" cy="{sy(raw_meas[i]):.1f}" r="15" fill="none" stroke="{INK}" stroke-width="2.5"/>')
     if i in (0, 19) or i == K:
-        st.append(f'<text x="{x:.1f}" y="{YB + 32}" text-anchor="middle" class="ax">{PANEL[i]}</text>')
+        st.append(f'<text x="{x:.1f}" y="{YB + 32}" text-anchor="middle" class="ax">{"final" if PANEL[i] == 37 else PANEL[i]}</text>')
 st.append(f'<text x="{(L0 + L1) / 2:.1f}" y="{YB + 32}" text-anchor="middle" class="ax">probe layer</text>')
 st.append(f'<text x="{L1 + 22}" y="{sy(raw_meas[19]) + 8:.1f}" class="el red">measured</text>')
 st.append(f'<text x="{L1 + 22}" y="{sy(raw_fc[19]) + 8:.1f}" class="el">forecast</text>')

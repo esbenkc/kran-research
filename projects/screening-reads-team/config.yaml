@@ -1,0 +1,8 @@
+# One tuned screening prompt, the same startups, with and without the team's own chat.
+name: screening-reads-team
+question: "Does a tuned startup-screening prompt lose its useful ranking when it sees only the founder's material, without the investment team's own chat?"
+model: claude-sonnet-5-5     # the screening prompt ran on it; this project makes no model calls
+sources: []                  # private deal-flow data; only the aggregates in results/numbers.json are public
+figures:
+  - id: screening-reads-team
+    caption: "Ranking accuracy (AUC) of one frozen prompt on the same 69 startups, with the team's chat and with the founder's material alone, for all 69 and for the strict subset of 26."

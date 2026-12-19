@@ -1,0 +1,13 @@
+CAUGHT pitch.auc=0.71 (pitch alone above the 0.70 bar): exit 1; ['difference drop.d: 0.778 - 0.71 = 0.068 vs reported 0.1', "rule 2 'reads the team, not the pitch': drop interval 0"]
+CAUGHT drop.lo=-0.01 (drop interval holds 0): exit 1; ['drop lower end vs bootstrap seed: lower end -0.01, Mont', "rule 2 'reads the team, not the pitch': drop interval -"]
+CAUGHT drop.d=0.21 (drop not equal to R - B): exit 1; ['difference drop.d: 0.778 - 0.587 = 0.191 vs reported 0.']
+CAUGHT strict.pitch.auc=0.531 (strict AUC off its 169-pair lattice): exit 1; ['lattice strict.pitch.auc: 0.531 = ?/169 pairs']
+CAUGHT strict.chat.auc=0.83 (strict AUC off lattice): exit 1; ['lattice strict.chat.auc: 0.83 = ?/169 pairs']
+CAUGHT empty.n=22 (empty packets do not sum to 69): exit 1; ['packets without founder material: 22 + 46 = 69; go amon']
+CAUGHT nochat.auc=0.7 (missed prediction turned into a hit): exit 1; ['difference drop_nochat.d: 0.778 - 0.7 = 0.078 vs report', 'prediction no team chat: predicted 0.68-0.78, got 0.7: ']
+CAUGHT first.auc=0.7 (first-run prediction miss turned into a hit): exit 1; ['two result files agree: logged score with interval, n, ', 'prediction first run, logged score: predicted 0.6-0.72,']
+CAUGHT calls.new=125 (calls do not sum to 207): exit 1; ['model calls: 125 new + 83 cached = 3 views x 69 = 207; ']
+CAUGHT material.pitch.lo=0.55 (notes-only interval made implausible): exit 1; ['notes-only interval is plausible: 46-startup interval 0']
+CAUGHT ai_go.share_go=0.9 (machine go split): exit 1; ['machine go/no split: machine said go for 51 (46 went ah']
+MISSED chat.auc=0.779 (all-69 AUC moved by 0.001): exit 0; []
+tamper test: 11 of 12 caught

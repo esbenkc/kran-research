@@ -1,0 +1,73 @@
+{
+  "fixture": false,
+  "title": "One frozen screening prompt ranks the same startups with and without the team's own chat",
+  "subtitle": "Ranking accuracy (AUC) against the team's later go or no decision. Go means the team went ahead: a meeting, a deck request, diligence or an investment. AUC is the chance that a go startup gets a higher score than a no startup. 0.5 is a coin flip, 1.0 is a perfect ranking.",
+  "answer": "With the team's chat in the packet: 0.778. With the founder's material alone: 0.587. Drop 0.191 (95% interval 0.037 to 0.346).",
+  "xLabel": "Ranking accuracy (AUC)",
+  "chance": 0.5,
+  "chanceLabel": "chance",
+  "bar": 0.7,
+  "barLabel": "bar set before the run for a useful ranking (0.70)",
+  "keyLine": "95% bootstrap interval over startups",
+  "views": [
+    {
+      "id": "chat",
+      "label": "With team chat"
+    },
+    {
+      "id": "pitch",
+      "label": "Pitch alone"
+    }
+  ],
+  "panels": [
+    {
+      "id": "all",
+      "label": "All 69 startups (50 go, 19 no)"
+    },
+    {
+      "id": "strict",
+      "label": "26 clear invest or pass decisions (13 invested, 13 passed)"
+    }
+  ],
+  "rows": [
+    {
+      "panel": "all",
+      "view": "chat",
+      "label": "With team chat",
+      "auc": 0.778,
+      "lo": 0.662,
+      "hi": 0.882
+    },
+    {
+      "panel": "all",
+      "view": "pitch",
+      "label": "Pitch alone",
+      "auc": 0.587,
+      "lo": 0.44,
+      "hi": 0.721
+    },
+    {
+      "panel": "strict",
+      "view": "chat",
+      "label": "With team chat",
+      "auc": 0.822,
+      "lo": 0.631,
+      "hi": 0.965
+    },
+    {
+      "panel": "strict",
+      "view": "pitch",
+      "label": "Pitch alone",
+      "auc": 0.53,
+      "lo": 0.285,
+      "hi": 0.755
+    }
+  ],
+  "drop": {
+    "d": 0.191,
+    "lo": 0.037,
+    "hi": 0.346
+  },
+  "note": "Pitch alone keeps only what the founder sent: mail, chat messages, deck and website. 23 of the 69 packets then hold nothing (20 of those 23 got a go). The drop was tested on all 69 startups only. The 26 clear decisions have no tested drop.",
+  "source": "An early-stage venture team's own deal flow. Model: Claude Sonnet 5.5, one call per packet, one prompt fixed before the decisions."
+}

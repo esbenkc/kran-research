@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 180b02bb87edb81f5a66abc52387b54b870cd503
+sha256: a50ae1cfa9ba635cd4935a8b247b4a0eb46f782235c076e53a661587efc59fb2
+pushed: 2026-12-19T07:02:42Z
+branch: swarm/defense-1219-sonnet-read-route
+url: https://github.com/esbenkc/kran-research/blob/180b02bb87edb81f5a66abc52387b54b870cd503/projects/honeytoken-route-sonnet/PREREG.md
+-->
+
 # Pre-registration — honeytoken-route-sonnet
 
 Room: `defense-1219-sonnet-read-route`. Night: 2026-12-19. Slug: `honeytoken-route-sonnet`. Track: defense, agenda

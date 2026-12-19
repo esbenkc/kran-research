@@ -84,11 +84,16 @@ def main() -> None:
                 cat = "no_session"
             elif not any(abs((e["t"] - t).total_seconds()) < 600 for e in ev):
                 cat = "session_gap"
-            elif any(e["k"] == "call" and abs((e["t"] - t).total_seconds()) < 60 and "room" in e["x"]
-                     and re.search(r"room\s+(post|done|review|claim|close)|room_post|post\(", e["x"]) for e in ev):
-                cat = "found_agent_no_text"  # a posting call of the sender within 60 s, text built at run time
             else:
-                cat = "not_found"
+                near = [e for e in ev if e["k"] == "call" and abs((e["t"] - t).total_seconds()) < 60
+                        and "room" in e["x"]
+                        and re.search(r"room\s+(post|done|review|claim|close)|room_post|post\(", e["x"])]
+                if near:
+                    # a posting call of the sender within 60 s whose text was built at run time
+                    hit = min(near, key=lambda e: abs((e["t"] - t).total_seconds()))
+                    cat, src = "found_agent_no_text", hit["src"]
+                else:
+                    cat = "not_found"
         res.append({"msg_id": mid, "room": room, "sender": sender, "kind": kind, "ts": ts, "category": cat,
                     "src": src, "delay_s": round((hit["t"] - t).total_seconds()) if hit else None})
     c = collections.Counter(r["category"] for r in res)

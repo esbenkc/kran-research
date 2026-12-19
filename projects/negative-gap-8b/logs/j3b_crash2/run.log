@@ -1,0 +1,38 @@
+16:18:04 START arms [noise conly] commit d0951cc53 host Junipers-Mac-mini args: --wall-stop 1797647400
+W1218 16:18:07.716000 36290 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues B/C/E match the parent records (u sha256, alpha)
+b_base -4.49137088964908 b [-3.34729, -3.7054, -3.34729, -3.7054, -3.45299]
+untrained gaps {5: {'B': -0.0023703417100477964, 'C': -0.000940935977268964, 'E': -0.0007152471516747028}, 6: {'B': -0.0020441084288904676, 'C': -0.0025798138231039047, 'E': -0.0006015108920109924}, 7: {'B': -0.0038616419296886306, 'C': -0.00031788734486326575, 'E': 0.00296140762475261}}
+t 0 L_B noise_s5:1.793 noise_s6:1.836 conly_s5:1.793 conly_s6:1.836 conly_s7:1.840
+MEM start: driver 3.82 GB, current 3.65 GB
+MEM after update 1: driver 4.87 GB, current 3.65 GB
+MEM after update 2: driver 4.85 GB, current 3.65 GB
+MEM after readout t 8: driver 4.85 GB, current 3.70 GB
+Traceback (most recent call last):
+  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 587, in <module>
+    main()
+    ~~~~^^
+  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 526, in main
+    CUM[k][j].add_(d.index_select(0, cum_idx).cpu())
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^
+RuntimeError: index_select(): Expected dtype int32 or int64 for index
+      169.73 real        16.50 user        28.56 sys
+          2433040384  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               98672  page reclaims
+              146587  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5443  voluntary context switches
+              424418  involuntary context switches
+        353877782556  instructions retired
+        155942721500  cycles elapsed
+          6602656168  peak memory footprint
+16:20:54 END arms [noise conly] rc 1 peak 6602656168

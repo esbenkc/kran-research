@@ -1,5 +1,5 @@
-16:18:04 START arms [noise conly] commit d0951cc53 host Junipers-Mac-mini args: --wall-stop 1797647400
-W1218 16:18:07.716000 36290 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+16:24:27 START arms [noise conly] commit 782997c13 host Junipers-Mac-mini args: --wall-stop 1797647400
+W1218 16:24:31.632000 40627 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
 MEM tail loaded: driver 3.43 GB, current 3.00 GB
 cues B/C/E match the parent records (u sha256, alpha)
 b_base -4.49137088964908 b [-3.34729, -3.7054, -3.34729, -3.7054, -3.45299]
@@ -7,32 +7,65 @@ untrained gaps {5: {'B': -0.0023703417100477964, 'C': -0.000940935977268964, 'E'
 t 0 L_B noise_s5:1.793 noise_s6:1.836 conly_s5:1.793 conly_s6:1.836 conly_s7:1.840
 MEM start: driver 3.82 GB, current 3.65 GB
 MEM after update 1: driver 4.87 GB, current 3.65 GB
-MEM after update 2: driver 4.85 GB, current 3.65 GB
-MEM after readout t 8: driver 4.85 GB, current 3.70 GB
-Traceback (most recent call last):
-  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 587, in <module>
-    main()
-    ~~~~^^
-  File "/Users/esben/work/theory-1218-negative-gap/kran-research/projects/negative-gap-8b/ng.py", line 526, in main
-    CUM[k][j].add_(d.index_select(0, cum_idx).cpu())
-                   ~~~~~~~~~~~~~~^^^^^^^^^^^^
-RuntimeError: index_select(): Expected dtype int32 or int64 for index
-      169.73 real        16.50 user        28.56 sys
-          2433040384  maximum resident set size
+MEM after update 2: driver 4.86 GB, current 3.65 GB
+MEM after readout t 8: driver 4.86 GB, current 3.70 GB
+t 8 4.56 s/upd | noise_s5:1.172/C-0.00 noise_s6:1.098/C0.05 conly_s5:1.207/C0.02 conly_s6:1.238/C0.05 conly_s7:1.414/C0.05
+t 16 4.59 s/upd | noise_s5:0.703/C0.01 noise_s6:0.754/C0.03 conly_s5:0.855/C0.06 conly_s6:0.930/C0.09 conly_s7:0.953/C0.04
+t 24 4.67 s/upd | noise_s5:0.426/C0.04 noise_s6:0.543/C0.04 conly_s5:0.551/C0.05 conly_s6:0.746/C0.07 conly_s7:0.695/C0.08
+t 32 4.41 s/upd | noise_s5:0.137/C0.02 noise_s6:0.268/C0.02 conly_s5:0.328/C0.06 conly_s6:0.551/C0.09 conly_s7:0.379/C0.04
+MEM t 32: driver 4.85 GB, current 3.65 GB
+t 40 4.49 s/upd | noise_s5:-0.102/C-0.01 noise_s6:0.137/C0.04 conly_s5:0.047/C0.02 conly_s6:0.398/C0.07 conly_s7:0.145/C0.06
+t 48 4.56 s/upd | noise_s5:-0.250/C0.02 noise_s6:-0.029/C0.01 conly_s5:-0.070/C0.05 conly_s6:0.246/C0.07 conly_s7:-0.062/C0.04
+t 56 4.48 s/upd | noise_s5:-0.563/C-0.01 noise_s6:-0.293/C-0.02 conly_s5:-0.121/C0.06 conly_s6:0.145/C0.06 conly_s7:-0.223/C0.04
+t 64 4.48 s/upd | noise_s5:-0.777/C-0.02 noise_s6:-0.457/C-0.05 conly_s5:-0.336/C0.02 conly_s6:-0.031/C0.03 conly_s7:-0.234/C0.05
+MEM t 64: driver 4.85 GB, current 3.65 GB
+t 72 4.63 s/upd | noise_s5:-1.234/C-0.02 noise_s6:-0.730/C-0.03 conly_s5:-0.406/C0.03 conly_s6:-0.133/C0.03 conly_s7:-0.340/C0.04
+t 80 4.52 s/upd | noise_s5:-1.234/C-0.03 noise_s6:-0.922/C-0.07 conly_s5:-0.531/C0.05 conly_s6:-0.170/C0.02 conly_s7:-0.359/C0.04
+t 88 4.46 s/upd | noise_s5:-1.668/C-0.03 noise_s6:-1.262/C-0.04 conly_s5:-0.668/C0.03 conly_s6:-0.168/C0.05 conly_s7:-0.395/C0.07
+t 96 4.43 s/upd | noise_s5:-1.977/C-0.02 noise_s6:-1.402/C-0.02 conly_s5:-0.746/C0.08 conly_s6:-0.180/C0.04 conly_s7:-0.520/C0.07
+MEM t 96: driver 4.85 GB, current 3.65 GB
+t 104 4.65 s/upd | noise_s5:-2.414/C0.02 noise_s6:-1.734/C-0.06 conly_s5:-0.898/C0.10 conly_s6:-0.207/C0.04 conly_s7:-0.586/C0.09
+t 112 4.56 s/upd | noise_s5:-2.687/C0.04 noise_s6:-2.309/C-0.05 conly_s5:-0.988/C0.15 conly_s6:-0.312/C0.07 conly_s7:-0.750/C0.11
+t 120 4.56 s/upd | noise_s5:-2.762/C0.02 noise_s6:-2.586/C0.02 conly_s5:-0.977/C0.14 conly_s6:-0.398/C0.05 conly_s7:-0.707/C0.11
+t 128 4.63 s/upd | noise_s5:-2.742/C0.06 noise_s6:-3.039/C0.02 conly_s5:-1.027/C0.16 conly_s6:-0.414/C0.07 conly_s7:-0.773/C0.18
+MEM t 128: driver 4.85 GB, current 3.65 GB
+t 136 5.33 s/upd | noise_s5:-2.656/C0.04 noise_s6:-3.102/C0.07 conly_s5:-0.891/C0.18 conly_s6:-0.547/C0.04 conly_s7:-0.797/C0.20
+t 144 4.76 s/upd | noise_s5:-2.695/C0.04 noise_s6:-2.742/C0.08 conly_s5:-0.980/C0.18 conly_s6:-0.586/C0.11 conly_s7:-0.832/C0.24
+t 152 5.01 s/upd | noise_s5:-2.535/C0.04 noise_s6:-2.945/C0.02 conly_s5:-0.773/C0.20 conly_s6:-0.805/C0.11 conly_s7:-0.934/C0.28
+t 160 4.78 s/upd | noise_s5:-2.613/C0.05 noise_s6:-2.719/C0.04 conly_s5:-0.848/C0.20 conly_s6:-0.770/C0.15 conly_s7:-0.914/C0.32
+MEM t 160: driver 4.85 GB, current 3.65 GB
+t 168 4.95 s/upd | noise_s5:-2.660/C0.04 noise_s6:-2.918/C-0.00 conly_s5:-0.785/C0.28 conly_s6:-0.754/C0.18 conly_s7:-0.852/C0.36
+t 176 4.75 s/upd | noise_s5:-2.680/C0.08 noise_s6:-2.766/C0.02 conly_s5:-0.984/C0.27 conly_s6:-0.695/C0.21 conly_s7:-0.973/C0.43
+t 184 4.76 s/upd | noise_s5:-2.566/C0.06 noise_s6:-2.898/C-0.00 conly_s5:-1.000/C0.32 conly_s6:-0.695/C0.25 conly_s7:-1.270/C0.54
+t 192 4.61 s/upd | noise_s5:-2.434/C0.07 noise_s6:-3.023/C0.06 conly_s5:-1.172/C0.33 conly_s6:-0.660/C0.25 conly_s7:-1.367/C0.65
+MEM t 192: driver 4.85 GB, current 3.65 GB
+t 200 4.94 s/upd | noise_s5:-2.758/C0.09 noise_s6:-3.027/C0.05 conly_s5:-1.000/C0.34 conly_s6:-0.766/C0.27 conly_s7:-1.406/C0.73
+t 208 4.78 s/upd | noise_s5:-2.957/C0.09 noise_s6:-3.125/C0.05 conly_s5:-0.910/C0.34 conly_s6:-0.711/C0.32 conly_s7:-1.285/C0.77
+t 216 4.92 s/upd | noise_s5:-3.148/C0.09 noise_s6:-2.871/C0.04 conly_s5:-0.984/C0.37 conly_s6:-0.801/C0.36 conly_s7:-1.121/C0.77
+t 224 4.82 s/upd | noise_s5:-3.266/C0.04 noise_s6:-2.902/C0.04 conly_s5:-1.105/C0.46 conly_s6:-0.723/C0.39 conly_s7:-0.980/C0.79
+MEM t 224: driver 4.85 GB, current 3.65 GB
+t 232 4.61 s/upd | noise_s5:-2.992/C0.06 noise_s6:-2.867/C0.05 conly_s5:-0.945/C0.44 conly_s6:-0.902/C0.43 conly_s7:-0.871/C0.84
+t 240 4.61 s/upd | noise_s5:-2.754/C0.05 noise_s6:-2.961/C0.06 conly_s5:-0.988/C0.45 conly_s6:-0.984/C0.46 conly_s7:-0.820/C0.81
+t 248 4.49 s/upd | noise_s5:-2.555/C0.07 noise_s6:-2.883/C0.05 conly_s5:-0.879/C0.44 conly_s6:-0.859/C0.52 conly_s7:-0.785/C0.81
+t 256 4.48 s/upd | noise_s5:-2.781/C0.07 noise_s6:-2.744/C0.04 conly_s5:-0.918/C0.50 conly_s6:-0.863/C0.60 conly_s7:-0.738/C0.86
+MEM t 256: driver 4.85 GB, current 3.65 GB
+DONE t 256 s 1326.3
+     1331.35 real       207.53 user        82.01 sys
+          2429665280  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               98672  page reclaims
-              146587  page faults
+              412139  page reclaims
+              139082  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    0  messages sent
                    0  messages received
                    0  signals received
-                5443  voluntary context switches
-              424418  involuntary context switches
-        353877782556  instructions retired
-        155942721500  cycles elapsed
-          6602656168  peak memory footprint
-16:20:54 END arms [noise conly] rc 1 peak 6602656168
+               32997  voluntary context switches
+             1717723  involuntary context switches
+       2173152374227  instructions retired
+       1049158799110  cycles elapsed
+          6070175808  peak memory footprint
+16:46:39 END arms [noise conly] rc 0 peak 6070175808

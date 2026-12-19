@@ -42,6 +42,14 @@ for nm in ("two_moment", "score_slope", "gauss_s0", "allpos_s0"):
 row("fix", "-", "q4", "none", f"line re-set on 200 q4 refit trues: median eval raw rate "
     f"{100 * q['fix_reset_median']:.2f}%")
 row("fix", "s0", "q4", "none", f"label-free line tau + shift: median eval raw rate {100 * q['fix_labelfree_median']:.2f}%")
+for b in ("q4", "q3"):
+    if b in A["builds"]:
+        c, pc = A["builds"][b]["catch"], A["builds"][b]["pooled_count"]
+        row("fix", "-", b, "none", f"line re-set: false alarms {pc['fix_reset']}/{pc['n']} (median "
+            f"{100 * A['builds'][b]['fix_reset_median']:.2f}%); catches of eval false statements pooled "
+            f"{100 * c['at_tau_pooled']:.2f}% at bf16 lines -> {100 * c['at_reset_pooled']:.2f}% at re-set lines")
+row("ladder", "-", "all", "none", "pooled eval false alarms of 11,920: " + ", ".join(
+    f"{b} {A['builds'][b]['pooled_count'][b]}" for b in A["builds"]) + f", bf16 {q['pooled_count']['bf16']}")
 for b in ("kernel", "q8", "q3"):
     if b not in A["builds"]:
         continue
@@ -50,6 +58,18 @@ for b in ("kernel", "q8", "q3"):
         row("ladder", s, b, "none", f"agree {r['seeds'][s]['n_agree']}/20; raw >= 5%: {r['n_raw_ge5']}/20; "
             f"A_meas {r['A_meas']:.2f}")
 lv = q["agree_seed_level"]
+# skeptic rebuild cells (Vera #44058; her own code under skeptics/skeptic/)
+for s in SEEDS:
+    row("rebuild", s, "q4", "none", "Vera: agree 6/20 (clause B 0/20, max raw 4.53%, A_meas +0.588)",
+        "skeptics/skeptic/vera_rebuild_q4.out")
+row("rebuild", "-", "q4", "no-drift / random-sign x2 / wrong-readout nulls", "Vera: 7 / 8, 7 / 7 of 20",
+    "skeptics/skeptic/vera_rebuild_q4.out")
+row("rebuild", "-", "q4", "independent MLX 4-bit kernels", "pile offset cos 0.9999, true shift within 0.01 z, "
+    "dz corr 0.995-0.998", "skeptics/skeptic/vera_mlx_compare.out")
+row("rebuild", "-", "q4", "simulated exact law at A 0.6", "agree >= 15 in 900/900",
+    "skeptics/skeptic/vera_clauseA_power.out")
+row("rebuild", "-", "bf16", "none", "midterm: 59,840/59,840 raw scores within 3.6e-15 of parent clean.npz",
+    "skeptics/skeptic/vera_midterm.out")
 pl = q["agree_s0_prompt_level"]
 st = A.get("status", {})
 text = f"""# Proof matrix — alarm-line-4bit-8b

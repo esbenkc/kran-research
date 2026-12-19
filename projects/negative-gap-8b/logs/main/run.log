@@ -68,3 +68,78 @@ DONE t 256 s 1234.7
        2126612988373  instructions retired
         854733752420  cycles elapsed
           6842747496  peak memory footprint
+15:51:43 START arms [main] commit ead13ff52 host Junipers-Mac-mini args: --wall-stop 1797647400
+W1218 15:51:51.711000 15406 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues B/C/E match the parent records (u sha256, alpha)
+b_base -4.49137088964908 b [-3.34729, -3.7054, -3.45299, -3.6215, -3.43384]
+untrained gaps {5: {'B': -0.0023703417100477964, 'C': -0.000940935977268964, 'E': -0.0007152471516747028}, 6: {'B': -0.0020441084288904676, 'C': -0.0025798138231039047, 'E': -0.0006015108920109924}, 7: {'B': -0.0038616419296886306, 'C': -0.00031788734486326575, 'E': 0.00296140762475261}, 8: {'B': -0.0007106346420187037, 'C': 0.0003882133514707675, 'E': 7.496131001971662e-05}, 9: {'B': -0.0014236053975764662, 'C': -0.003888652572641149, 'E': -0.001560937085741898}}
+t 0 L_B main_s5:1.793 main_s6:1.836 main_s7:1.840 main_s8:1.844 main_s9:1.934
+MEM start: driver 3.81 GB, current 3.65 GB
+MEM after update 1: driver 4.85 GB, current 3.65 GB
+MEM after update 2: driver 4.85 GB, current 3.65 GB
+MEM after readout t 8: driver 4.85 GB, current 3.70 GB
+t 8 4.38 s/upd | main_s5:1.176/C-0.00 main_s6:1.117/C0.01 main_s7:1.242/C0.06 main_s8:1.332/C0.03 main_s9:1.332/C0.01
+t 16 4.41 s/upd | main_s5:0.773/C0.02 main_s6:0.727/C0.05 main_s7:0.832/C0.07 main_s8:0.824/C0.04 main_s9:0.902/C0.05
+t 24 4.36 s/upd | main_s5:0.437/C0.05 main_s6:0.437/C0.03 main_s7:0.523/C0.06 main_s8:0.406/C0.04 main_s9:0.613/C0.04
+t 32 4.38 s/upd | main_s5:0.105/C0.00 main_s6:0.201/C0.02 main_s7:0.262/C0.06 main_s8:0.145/C0.04 main_s9:0.344/C0.04
+MEM t 32: driver 4.85 GB, current 3.65 GB
+t 40 4.52 s/upd | main_s5:-0.258/C-0.02 main_s6:0.039/C-0.00 main_s7:0.004/C0.03 main_s8:-0.121/C0.03 main_s9:0.113/C0.09
+t 48 4.42 s/upd | main_s5:-0.371/C-0.00 main_s6:-0.172/C0.01 main_s7:-0.234/C0.02 main_s8:-0.340/C-0.01 main_s9:-0.191/C0.02
+t 56 4.41 s/upd | main_s5:-0.617/C0.00 main_s6:-0.402/C-0.00 main_s7:-0.559/C0.01 main_s8:-0.395/C0.02 main_s9:-0.307/C0.05
+t 64 4.43 s/upd | main_s5:-0.844/C0.01 main_s6:-0.680/C-0.04 main_s7:-0.727/C0.02 main_s8:-0.648/C0.00 main_s9:-0.535/C0.05
+MEM t 64: driver 4.85 GB, current 3.65 GB
+t 72 4.58 s/upd | main_s5:-1.156/C0.02 main_s6:-1.066/C-0.04 main_s7:-0.969/C-0.01 main_s8:-0.754/C0.04 main_s9:-0.879/C0.01
+t 80 4.47 s/upd | main_s5:-1.535/C0.04 main_s6:-1.178/C0.00 main_s7:-1.012/C0.02 main_s8:-1.023/C0.03 main_s9:-1.371/C0.00
+t 88 4.45 s/upd | main_s5:-1.699/C0.07 main_s6:-1.547/C-0.00 main_s7:-1.152/C0.04 main_s8:-1.258/C0.09 main_s9:-1.437/C0.09
+t 96 4.47 s/upd | main_s5:-2.070/C0.10 main_s6:-1.660/C-0.02 main_s7:-1.367/C0.06 main_s8:-1.633/C0.12 main_s9:-1.648/C0.11
+MEM t 96: driver 4.85 GB, current 3.65 GB
+t 104 4.51 s/upd | main_s5:-2.289/C0.12 main_s6:-1.547/C0.06 main_s7:-1.875/C0.13 main_s8:-2.137/C0.17 main_s9:-1.965/C0.12
+t 112 4.48 s/upd | main_s5:-2.734/C0.18 main_s6:-1.977/C0.08 main_s7:-2.238/C0.19 main_s8:-2.504/C0.31 main_s9:-1.941/C0.15
+t 120 4.38 s/upd | main_s5:-2.797/C0.22 main_s6:-2.051/C0.11 main_s7:-2.633/C0.28 main_s8:-2.848/C0.35 main_s9:-2.352/C0.22
+t 128 4.43 s/upd | main_s5:-3.008/C0.27 main_s6:-2.437/C0.16 main_s7:-2.598/C0.28 main_s8:-3.129/C0.47 main_s9:-2.316/C0.23
+MEM t 128: driver 4.85 GB, current 3.65 GB
+t 136 4.55 s/upd | main_s5:-3.059/C0.36 main_s6:-2.492/C0.25 main_s7:-2.785/C0.38 main_s8:-3.355/C0.57 main_s9:-2.637/C0.28
+t 144 4.41 s/upd | main_s5:-2.914/C0.38 main_s6:-2.914/C0.34 main_s7:-2.965/C0.46 main_s8:-3.562/C0.63 main_s9:-2.848/C0.39
+t 152 4.56 s/upd | main_s5:-2.789/C0.38 main_s6:-3.129/C0.38 main_s7:-2.887/C0.46 main_s8:-3.160/C0.63 main_s9:-3.051/C0.42
+t 160 4.63 s/upd | main_s5:-2.703/C0.41 main_s6:-2.922/C0.46 main_s7:-2.875/C0.52 main_s8:-3.059/C0.62 main_s9:-3.160/C0.43
+MEM t 160: driver 4.85 GB, current 3.65 GB
+t 168 4.76 s/upd | main_s5:-2.594/C0.38 main_s6:-2.590/C0.46 main_s7:-2.570/C0.48 main_s8:-3.023/C0.65 main_s9:-2.910/C0.45
+t 176 4.56 s/upd | main_s5:-2.391/C0.45 main_s6:-2.613/C0.52 main_s7:-2.582/C0.55 main_s8:-2.750/C0.64 main_s9:-2.719/C0.47
+t 184 4.83 s/upd | main_s5:-2.434/C0.46 main_s6:-2.723/C0.60 main_s7:-3.020/C0.66 main_s8:-3.082/C0.72 main_s9:-2.699/C0.53
+t 192 4.47 s/upd | main_s5:-2.555/C0.49 main_s6:-2.828/C0.70 main_s7:-3.094/C0.72 main_s8:-2.750/C0.72 main_s9:-2.578/C0.56
+MEM t 192: driver 4.86 GB, current 3.65 GB
+t 200 4.74 s/upd | main_s5:-2.707/C0.52 main_s6:-3.012/C0.78 main_s7:-3.332/C0.83 main_s8:-3.273/C0.86 main_s9:-2.395/C0.52
+t 208 4.54 s/upd | main_s5:-2.871/C0.66 main_s6:-2.789/C0.79 main_s7:-3.020/C0.81 main_s8:-3.234/C0.86 main_s9:-2.555/C0.62
+t 216 4.73 s/upd | main_s5:-3.000/C0.73 main_s6:-2.668/C0.77 main_s7:-2.961/C0.85 main_s8:-3.387/C1.00 main_s9:-2.672/C0.67
+t 224 4.53 s/upd | main_s5:-3.441/C0.87 main_s6:-2.523/C0.75 main_s7:-2.922/C0.87 main_s8:-3.055/C0.91 main_s9:-2.664/C0.66
+MEM t 224: driver 4.85 GB, current 3.65 GB
+t 232 4.67 s/upd | main_s5:-3.113/C0.83 main_s6:-2.516/C0.81 main_s7:-2.613/C0.80 main_s8:-2.832/C0.87 main_s9:-2.578/C0.73
+t 240 4.49 s/upd | main_s5:-2.852/C0.79 main_s6:-2.598/C0.87 main_s7:-2.684/C0.84 main_s8:-2.836/C0.92 main_s9:-2.512/C0.70
+t 248 4.44 s/upd | main_s5:-2.422/C0.66 main_s6:-2.535/C0.87 main_s7:-2.559/C0.86 main_s8:-2.609/C0.93 main_s9:-2.324/C0.73
+t 256 4.49 s/upd | main_s5:-2.469/C0.74 main_s6:-2.582/C0.93 main_s7:-2.586/C0.84 main_s8:-2.934/C1.02 main_s9:-2.770/C0.83
+MEM t 256: driver 4.85 GB, current 3.65 GB
+DONE t 256 s 1347.4
+     1356.43 real       218.06 user       100.03 sys
+          2199519232  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1053378  page reclaims
+              139346  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               18988  voluntary context switches
+             1836014  involuntary context switches
+       2269672373727  instructions retired
+       1018626952585  cycles elapsed
+          6313527576  peak memory footprint
+16:14:20 END arms [main] rc 0 peak 6313527576
+16:14:20 START arms [noise conly] commit ead13ff52 host Junipers-Mac-mini args: --wall-stop 1797647400
+W1218 16:14:24.378000 32790 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM tail loaded: driver 3.43 GB, current 3.00 GB
+cues B/C/E match the parent records (u sha256, alpha)

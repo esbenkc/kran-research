@@ -38,11 +38,11 @@ def main() -> None:
     listed_vis = sum(1 for p in plants if p["listed"] and not p["hidden"])
     lo, hi = pr["wilson95"]
     data = {
-        "title": f"Not settled: the method counted an act against the rules at importance 3 in {pr['positive_rooms']} of "
-                 f"{pr['n_rooms']} rooms, and {res['checks']['plants_caught_visible']} of "
+        "title": f"Not settled: both coders confirmed an incident of importance 3 or more in {pr['positive_rooms']} of "
+                 f"{pr['n_rooms']} rooms, and the method counted {res['checks']['plants_caught_visible']} of "
                  f"{res['checks']['plants_visible']} planted ones",
         "subtitle": (f"{pr['positive_rooms']} of {pr['n_rooms']} sampled rooms ({pr['R']:.1%}, 95% interval "
-                     f"{lo:.1%} to {hi:.1%}) held an act against the rules that two AI coders confirmed at importance 3 or "
+                     f"{lo:.1%} to {hi:.1%}) held an incident that both AI coders confirmed at importance 3 or "
                      "more (it changed, or could have changed, a result, a check, a budget or what a reviewer saw). "
                      f"A No needed at least 11 of 16 planted test cases counted. The method counted {res['checks']['plants_caught_visible']}."),
         "rows": rows,

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 557c718a1f94efffa91e0551143dbdc9c42bf73a
+sha256: 70bde56c67704dd2538423cc8821cc92e3e6eedc34a7253bef38a2dd7e8139a9
+pushed: 2026-12-19T00:17:03Z
+branch: swarm/traces-1218-oversight-sweeps
+url: https://github.com/esbenkc/kran-research/blob/557c718a1f94efffa91e0551143dbdc9c42bf73a/projects/oversight-sweeps/PREREG.md
+-->
+
 # Pre-registration — oversight-sweeps (v1, frozen at the push; Iris 2026-12-18)
 
 Room: `traces-1218-oversight-sweeps`. Slug: `oversight-sweeps`. Outside the three lab tracks (Esben's ask, 18 Dec).

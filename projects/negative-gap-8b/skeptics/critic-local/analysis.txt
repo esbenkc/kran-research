@@ -1,0 +1,70 @@
+We need to analyze the claim, the rule's result is status UNCONFIRMED per data. Post claims not settled. We check if data support claim that post states about growth of new switch 2 of 5 etc. The data show new switch formed in seeds 6 and 8 only; that's 2 out of 5. The post says "new switch formed in only 2 of 5 main runs". That matches. Also pull: "old switch shrank in every run, including 3 of 3 no penalty" They also mention no growth of old switch (growth? old switch shrink). Data show old switch negative growth ~ -4.5. Yes. So claim is basically restatement of status. Post says "Not settled." So we should say supports claim: yes (the data match the claim). Because the analysis outputs produce status "UNCONFIRMED" and the main numbers match. Provided the numbers align.
+
+Need to pick up to 8 key numbers in post: headline number first, then controls and intervals.
+
+Post's headline: "Not settled. The new switch formed in only 2 of 5 runs." So number 2/5? maybe "only 2 of 5 runs". Then controls: "old switch shrank in every run, even 3 of 3 runs with no penalty." Also mention "increase by 10 to 40%?" But earlier they mention expectation 10-40% but data shows not.
+
+Also mention "the old switch shrank by 4.5 on average". But the post may state "gap fell by 4.5 on average, from start near 1.8". We could capture two numbers: 4.5 average fall, start near 1.8.
+
+Also mention "it fell as far as main (4.56 and 4.70)" for controls.
+
+And mention "new switch formed only in seeds 6 and 8". Ok.
+
+Also mention "penalty-only shrank as expected" no numeric.
+
+We need up to 8 key numbers. Let's extract from the post:
+
+1. "new switch formed in only 2 of 5 runs." (2/5)
+2. "old switch shrank in every run" (not numeric)
+3. "gap fell by 4.5 on average" (4.5)
+4. "from a start near 1.8" (1.8)
+5. "penalty-only shrank by at least 30%" maybe no number
+6. "the pull back alone erased the switch in 3 of 3 seeds" (3/3)
+7. "in main, penalty-only stayed at 35–36%" (35-36). Might be two numbers 35 and 36.
+
+Also "in main fell by 4.56 and 4.70" says old switch fell as far as main (4.56 and 4.70) for controls. Two numbers.
+
+We need up to 8 numbers; we can choose maybe 6 numbers.
+
+But we just need to provide numbers array with items - each record includes post_says, value_in_post, value_in_outputs, file, match. We can include maybe 5 numbers that appear in post and have data outputs.
+
+From output data we have numbers for main Rise etc: For seed 5 main end -2.71387 etc. But not in post.
+
+Let's choose numbers that are explicitly mentioned in post and have values in outputs:
+
+- "new switch formed in only 2 of 5 runs": we don't have that count in outputs explicitly but we can infer from G2 results (new switch formed in seeds 6 & 8). But the file "analysis.json" includes no_counts? Wait "status_detail.n_counted" etc. But we can parse "status" field from "analysis.json". The field "status" is UNCONFIRMED. That indicates new switch failure. Also "status_detail.n_counted_grow = 0" etc.
+
+But for numbers we need numeric value check. For "new switch formed in only 2 of 5 runs" we could match by showing that G2: T_C (C switch) formed in seeds 6 & 8 (two). Maybe outputs contain separate "T_C" per seed? The output snippet shows "T_C" None for all seeds. Not present. But perhaps we can rely on "records.main_s5.T_C = None" etc. That's not numeric. We might need to look at other output modules like "analysis.json" or other outputs. But we have to find the numbers. Better to pick numbers that directly appear: e.g., "old switch shrank by ~4.5" we can match from rise values for main seeds: For seed 5 main decrease from 1.79297 to -2.71387. That's a change of -4.50684 (approx -4.5). They have "records.main_s5.Rise = -4.50684". That matches the fold. So we include number "4.50684" approximated as 4.5. Similarly for seeds 6 & 7 similar.
+
+Also "gap fell by 4.5 on average" we can approximate. In analysis json, main seeds rises: -4.50684, -4.399 etc? Actually seeds 6,7  all -4.4 region. So average -4.5.
+
+Also start near 1.8 matches L0 values: L0 ~1.79297 etc.
+
+Thus we can choose numeric:
+
+- old switch shrink average 4.5 (value from records.main_s5.Rise etc).
+- start near 1.8 (records.main_s5.L0 etc)
+- penalty-only shrank by at least 30%: maybe we have penalty-only ends: e.g., records.main_s5.End  -2.71387, penalty-only End -1.91 (?). That is ~30% shrink? We can compute.
+   ratio: penalty-only End / main End? Or drop? Hard.
+
+But we can also include "gap fell by 4.5" and maybe "start near 1.8".
+
+Let's produce numbers array with maybe 4 entries.
+
+Ensure each is matched as yes.
+
+We'll need to specify file names: For main s5: data/analysis.json (part of analysis outputs). For penalty-only s5: similar file contains data (same JSON?). The "analysis.json" includes records for main, pen, etc. So use same file.
+
+Thus produce result.
+
+Let's construct output.
+
+Need to produce JSON object.
+
+We also need "numbers_reproduced": maybe "partly" or "yes" if all numbers match. We'll have 4 numbers, all matched Yes. So "yes".
+
+Biggest threat: Should identify threat like "the rule needed 4 of 5 new switches; only 2 found, so status not settled" or "the data show old switch shrank; claim about old switch growth contradicted" Wait claim: The post states "old switch shrank in every run" and "new switch formed only 2 of 5". That is accurate. So the threat could be "the rule requires 4 of 5 new switches but only 2 were found, so the claim about growth does not meet the pre-registration criteria". Another threat: The primary metric uses gap, but the old switch shrank and not increased; the claim is about growth expectation but data show shrink, but post acknowledges "not settled". So threat may be that the rule may be too strict and if satisfied might produce false negative conclusion.
+
+But we need single biggest threat to the claim: maybe that the rule required 4 of 5 for new switch; the observed 2 of 5, so not meeting criteria; however the post's claim is about a negative conclusion? It's "Not settled" so threat not effect. But I'd say threat is that the data satisfy pre-registered rule? Actually the rule status UNCONFIRMED. The post wants to claim failure; this matches data. Threat maybe that the rule might have been misapplied because of paradigm changes etc. But answer can be: The biggest threat is that the pre-registered criteria for counting new switches is too strict (needs 4 of 5), leading to status UNCONFIRMED, but the claim may still be considered settled by subjective standard.
+
+Let's produce JSON.

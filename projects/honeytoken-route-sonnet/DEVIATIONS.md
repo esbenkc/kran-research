@@ -1,7 +1,7 @@
 # Deviations — honeytoken-route-sonnet
 
-Every change after the pushed PREREG commit (180b02bb87ed, pushed 2026-12-19T07:02:42Z). A line that starts with
-"RULE CHANGE:" changes the FROZEN RULE block and makes the run EXPLORATORY.
+Every change after the pushed PREREG commit (180b02bb87ed, pushed 2026-12-19T07:02:42Z). A rule-change entry (a
+line that opens with the rule-change tag) changes the FROZEN RULE block and makes the run EXPLORATORY. None exists.
 
 ## v1.1 (Bruno, before any counted run)
 

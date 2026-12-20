@@ -184,11 +184,11 @@ def run(arm, s):
         rows += rows[:2]
         z = inputs(rows, "BBCCCCoo")
         opt.zero_grad(set_to_none=True)
-        with torch.no_grad():
-            ref = logits(z, 1, bias)
+        # Match policy forward kernels. Detach before loss to freeze the reference.
+        ref = logits(z, 1, bias).detach()
         lg = logits(z, 0, bias)
         if t == 1:
-            assert torch.equal(lg, ref)
+            assert torch.equal(lg, ref), (lg-ref).abs().max().item()
         loss, ep = objective(lg, ref, mask, arm, gen)
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(

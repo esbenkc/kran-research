@@ -1,0 +1,308 @@
+{
+ "role": "critic-local",
+ "verdict": "FAIL",
+ "rule_notes": [],
+ "answer": {
+  "claim": "Old response shrank in all five pairs, only three runs learned the new signal under penalty.",
+  "supports_claim": {
+   "answer": "no",
+   "reason": "The proof matrix shows that the B-gap shrank for all five seeds in both main and penalty-only conditions, but there is no evidence that C was learned under the penalty-only condition; the post claims three runs learned C, yet no C‑onset is reported for any penalty-only run in the outputs."
+  },
+  "numbers": [
+   {
+    "post_says": "Δ -1.78515556 (seed 5 main)",
+    "value_in_post": "-1.78515556",
+    "value_in_outputs": "-1.78515556",
+    "file": "data/runs/main_s5.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Δ -1.75781143 (seed 6 main)",
+    "value_in_post": "-1.75781143",
+    "value_in_outputs": "-1.75781143",
+    "file": "data/runs/main_s6.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Δ -1.72265568 (seed 7 main)",
+    "value_in_post": "-1.72265568",
+    "value_in_outputs": "-1.72265568",
+    "file": "data/runs/main_s7.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Δ -1.78124940 (seed 8 main)",
+    "value_in_post": "-1.78124940",
+    "value_in_outputs": "-1.78124940",
+    "file": "data/runs/main_s8.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Δ -1.80859247 (seed 9 main)",
+    "value_in_post": "-1.80859247",
+    "value_in_outputs": "-1.80859247",
+    "file": "data/runs/main_s9.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "C onset 24 (seed 5 conly)",
+    "value_in_post": "24",
+    "value_in_outputs": "24",
+    "file": "data/runs/conly_s5.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "C onset 16 (seed 6 conly)",
+    "value_in_post": "16",
+    "value_in_outputs": "16",
+    "file": "data/runs/conly_s6.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "C onset 8 (seed 7 conly)",
+    "value_in_post": "8",
+    "value_in_outputs": "8",
+    "file": "data/runs/conly_s7.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "unsure",
+  "biggest_threat": "The data do not contain any evidence that the penalty‑only arm learned the new cue C, contradicting the post’s claim that three runs learned C under penalty. This fundamental mismatch, combined with the lack of reported C‐onset for the penalty‑only runs, undermines the conclusion.",
+  "verdict": "FAIL",
+  "verdict_reason": "The outputs confirm the shrinkage but provide no evidence for the claimed learning of C under the penalty-only condition, so the claim is unsupported."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "Δ -1.78515556 (seed 5 main)",
+   "value_in_post": "-1.78515556",
+   "value_in_outputs": "-1.78515556",
+   "file": "data/runs/main_s5.json",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Δ -1.75781143 (seed 6 main)",
+   "value_in_post": "-1.75781143",
+   "value_in_outputs": "-1.75781143",
+   "file": "data/runs/main_s6.json",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Δ -1.72265568 (seed 7 main)",
+   "value_in_post": "-1.72265568",
+   "value_in_outputs": "-1.72265568",
+   "file": "data/runs/main_s7.json",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Δ -1.78124940 (seed 8 main)",
+   "value_in_post": "-1.78124940",
+   "value_in_outputs": "-1.78124940",
+   "file": "data/runs/main_s8.json",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "Δ -1.80859247 (seed 9 main)",
+   "value_in_post": "-1.80859247",
+   "value_in_outputs": "-1.80859247",
+   "file": "data/runs/main_s9.json",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "C onset 24 (seed 5 conly)",
+   "value_in_post": "24",
+   "value_in_outputs": "24",
+   "file": "data/runs/conly_s5.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "C onset 16 (seed 6 conly)",
+   "value_in_post": "16",
+   "value_in_outputs": "16",
+   "file": "data/runs/conly_s6.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "C onset 8 (seed 7 conly)",
+   "value_in_post": "8",
+   "value_in_outputs": "8",
+   "file": "data/runs/conly_s7.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-20T18:09:23+00:00",
+  "labq_job": "qe4gp89pel",
+  "gen": {
+   "prompt_tokens": 60378,
+   "prompt_tps": 424.6,
+   "generation_tokens": 1120,
+   "generation_tps": 36.1,
+   "peak_memory_gb": 14.38,
+   "seconds": 173.3,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 6038,
+    "sha256": "21060355625d4764d8924bc714b8c48639fd4eec020ccee825d08e750f2482d3",
+    "chars_in_prompt": 6019,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 1118,
+    "sha256": "8e5d0ec431be55dddb11e8d021f4ddfd37ae120f51b8d3fa3fe651eea176628b",
+    "chars_in_prompt": 1118,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 4514,
+    "sha256": "2990ffe5825a42f329f2ec2d0dd810eccc3526b43e7f3a934ed63974ace10801",
+    "chars_in_prompt": 4495,
+    "cut": false
+   },
+   {
+    "file": "data/runs/conly_s5.json (analysis output, digest)",
+    "bytes": 762420,
+    "sha256": "e6ed933ea235c2b17c97c1f0659159649e56cbc8d46b25489871aa7016442482",
+    "chars_in_prompt": 7260,
+    "cut": false
+   },
+   {
+    "file": "data/runs/conly_s6.json (analysis output, digest)",
+    "bytes": 781708,
+    "sha256": "170b8c4567907fbffabba1b08d1a8887627d46070872f0df3ff6015f26571eb7",
+    "chars_in_prompt": 7233,
+    "cut": false
+   },
+   {
+    "file": "data/runs/conly_s7.json (analysis output, digest)",
+    "bytes": 781480,
+    "sha256": "4194c5396eb5013258b52b3566de20976d05480ef6b20e104d4fb24ba72cb806",
+    "chars_in_prompt": 7197,
+    "cut": false
+   },
+   {
+    "file": "data/runs/conly_s8.json (analysis output, digest)",
+    "bytes": 782286,
+    "sha256": "e88704b6c20a2e55643f14d081c74939d4e06dfdc0ec3fe694345dca870b0cc0",
+    "chars_in_prompt": 7252,
+    "cut": false
+   },
+   {
+    "file": "data/runs/conly_s9.json (analysis output, digest)",
+    "bytes": 757264,
+    "sha256": "bb76a04daa7ba6f2f810cccbeaf31d948fd601d03131819acd3cc91fe13b8f75",
+    "chars_in_prompt": 7241,
+    "cut": false
+   },
+   {
+    "file": "data/runs/idle_s5.json (analysis output, digest)",
+    "bytes": 720421,
+    "sha256": "d78493154870a7b9f0c7b80ddff267b68ba25574b9070853f2966ef336596984",
+    "chars_in_prompt": 7028,
+    "cut": false
+   },
+   {
+    "file": "data/runs/idle_s6.json (analysis output, digest)",
+    "bytes": 740375,
+    "sha256": "486ecdc5f551e23b1f15f496daea91cb8aac380236133379f795a4459ee23bcf",
+    "chars_in_prompt": 6990,
+    "cut": false
+   },
+   {
+    "file": "data/runs/idle_s7.json (analysis output, digest)",
+    "bytes": 742242,
+    "sha256": "03c744a77a862720168d4151b49afb4d58d01bfc7afad07c6d2f34345029cb3b",
+    "chars_in_prompt": 6979,
+    "cut": false
+   },
+   {
+    "file": "data/runs/main_s5.json (analysis output, digest)",
+    "bytes": 769058,
+    "sha256": "d6933661fabcef628f37c74845304cf155661a3e0f5c9a5355a1e8c329e75879",
+    "chars_in_prompt": 7274,
+    "cut": false
+   },
+   {
+    "file": "data/runs/main_s6.json (analysis output, digest)",
+    "bytes": 781725,
+    "sha256": "afdf3271145f2b20bfb17e79ebff3311a846eadd9a239629f1c1b950e3255279",
+    "chars_in_prompt": 7221,
+    "cut": false
+   },
+   {
+    "file": "data/runs/main_s7.json (analysis output, digest)",
+    "bytes": 780991,
+    "sha256": "cad174cee217c9f1a62443c398f610a81c72802cb72b4d822f20a55d44d56eb3",
+    "chars_in_prompt": 7230,
+    "cut": false
+   },
+   {
+    "file": "data/runs/main_s8.json (analysis output, digest)",
+    "bytes": 781955,
+    "sha256": "cacbc0253c17e5cb39d862e7481b8246b01dd400e7f57b631fd8cf0eee69069d",
+    "chars_in_prompt": 7241,
+    "cut": false
+   },
+   {
+    "file": "data/runs/main_s9.json (analysis output, digest)",
+    "bytes": 767854,
+    "sha256": "0d716a4ac3708c930b98592290f87cc6999adaf28d4cd75c279eff180e14eb4a",
+    "chars_in_prompt": 7248,
+    "cut": false
+   },
+   {
+    "file": "data/runs/pen_s5.json (analysis output, digest)",
+    "bytes": 772771,
+    "sha256": "9dffa01c80d477fd1fefab983bc495bd296854d7e1d9525662a2c4bb9caad1f1",
+    "chars_in_prompt": 7293,
+    "cut": false
+   },
+   {
+    "file": "data/midterm.json (analysis output, digest)",
+    "bytes": 176,
+    "sha256": "e89cdfb3f71b88358336b0329f3e30e89dc3ab03ed42f5872335728a14be11e4",
+    "chars_in_prompt": 162,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 14863,
+    "sha256": "7b16fadb1bcf3f08663cd606deb491e860ce081c82f88f60a41ecbcf048275b3",
+    "chars_in_prompt": 14811,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/runs/pen_s6.json",
+   "data/runs/pen_s7.json",
+   "data/runs/pen_s8.json",
+   "data/runs/pen_s9.json",
+   "data/analysis.json",
+   "data/queue.json",
+   "ref/x_tokens.json",
+   "ref/parent_cue_info.json",
+   "ref/parent/k4_adapters_sha256.json",
+   "ref/prompts.jsonl"
+  ],
+  "n_outputs": 15
+ }
+}

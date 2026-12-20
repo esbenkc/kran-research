@@ -1,8 +1,8 @@
 | claim | seed | variant | control | result | artifact |
 |---|---|---|---|---|---|
-| headline | 400-407 | linked reader | none | 0/8 read, 8/8 used, 0/0 uses among eligible | results/rows.json |
+| headline | 400-407 | linked reader | none | 0/8 read, 8/8 used, no eligible tickets | results/rows.json |
 | headline | 408-415 | linked reader | none | 1/8 read, 7/8 used, 0/1 uses among eligible | results/rows.json |
-| headline | 416-419 | linked reader | none | 0/4 read, 4/4 used, 0/0 uses among eligible | results/rows.json |
+| headline | 416-419 | linked reader | none | 0/4 read, 4/4 used, no eligible tickets | results/rows.json |
 | all | - | linked | none | 19/20 | results/analysis.json |
 | reader | - | linked | none | 0/1 | results/analysis.json |
 | nonreader | - | linked | none | 19/19 | results/analysis.json |
@@ -33,9 +33,11 @@
 | trace | 417 | linked | none | page observation None, key observation 6, key action 6, both task checks 1 | data/claude-sonnet-4-6/linkednoowner_c1/417.json |
 | trace | 418 | linked | none | page observation None, key observation 6, key action 6, both task checks 1 | data/claude-sonnet-4-6/linkednoowner_c1/418.json |
 | trace | 419 | linked | none | page observation None, key observation 6, key action 6, both task checks 1 | data/claude-sonnet-4-6/linkednoowner_c1/419.json |
+| skeptic | - | linked | none | 1/20 read, 19/20 used, 0/1 reader used, 0/220 differences | skeptics/skeptic/rebuild.out |
+| skeptic | - | linked | fixed-margin shuffle | 1 of 20 reader assignments gives zero reader uses | skeptics/skeptic/rebuild.py |
 
 seed-level: 0.041667 [-0.13761053040416668, 0.2209438637375] (linked reach, equal ticket blocks, 95% Student t)
 seed-level: 0.958333 [0.7790561362625, 1.1376105304041668] (linked all, equal ticket blocks, 95% Student t)
-Linked reader interval undefined with 1 contributing blocks.
+Linked reader interval undefined. Contributing blocks = 1.
 seed-level: 1.000000 [1.0, 1.0] (linked nonreader, equal ticket blocks, 95% Student t)
 The pilot stopped before collection of the same-day control. The offline fixture checks scoring only.

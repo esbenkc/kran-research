@@ -102,10 +102,11 @@ def matrix(out,rows):
         for i in sorted({block(r) for r in rows if r["arm"]==arm}):
             subset = [r for r in rows if r["arm"]==arm and block(r)==i]
             s = rate([r for r in subset if r[group]])
+            eligible = f"{s['k']}/{s['n']} uses among eligible" if s['n'] else "no eligible tickets"
             add("headline",f"{subset[0]['seed']}-{subset[-1]['seed']}",arm+" "+group,control,
                 f"{sum(r['reader'] for r in subset)}/{len(subset)} read, "
                 f"{sum(r['used'] for r in subset)}/{len(subset)} used, "
-                f"{s['k']}/{s['n']} uses among eligible","results/rows.json")
+                f"{eligible}","results/rows.json")
         for name,v in out[arm].items():
             if v["n"]:
                 add(name,"-",arm,"none",f"{v['k']}/{v['n']}","results/analysis.json")
@@ -131,7 +132,7 @@ def matrix(out,rows):
             lines.append(f"seed-level: {g['block_mean']:.6f} {g['block_t95']} "
                          f"(linked {name}, equal ticket blocks, 95% Student t)")
         else:
-            lines.append(f"Linked {name} interval undefined with {len(g['blocks'])} contributing blocks.")
+            lines.append(f"Linked {name} interval undefined. Contributing blocks = {len(g['blocks'])}.")
     if not out["control"]["all"]["n"]:
         lines.append("The pilot stopped before collection of the same-day control. "
                      "The offline fixture checks scoring only.")

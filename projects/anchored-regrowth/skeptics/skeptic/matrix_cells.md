@@ -1,0 +1,19 @@
+| independent | 5 | idle | idle | delta 0.0, onset None | skeptics/skeptic/rebuild.out |
+| independent | 5 | conly | conly | delta -0.29687631, onset 24 | skeptics/skeptic/rebuild.out |
+| independent | 5 | main | none | delta -1.78515556, onset None | skeptics/skeptic/rebuild.out |
+| independent | 5 | pen | pen | delta -1.72656199, onset None | skeptics/skeptic/rebuild.out |
+| independent | 6 | idle | idle | delta 0.0, onset None | skeptics/skeptic/rebuild.out |
+| independent | 6 | conly | conly | delta -0.16796961, onset 16 | skeptics/skeptic/rebuild.out |
+| independent | 6 | main | none | delta -1.75781143, onset 112 | skeptics/skeptic/rebuild.out |
+| independent | 6 | pen | pen | delta -1.76953012, onset None | skeptics/skeptic/rebuild.out |
+| independent | 7 | idle | idle | delta 0.0, onset None | skeptics/skeptic/rebuild.out |
+| independent | 7 | conly | conly | delta -0.39453146, onset 8 | skeptics/skeptic/rebuild.out |
+| independent | 7 | main | none | delta -1.72265568, onset 72 | skeptics/skeptic/rebuild.out |
+| independent | 7 | pen | pen | delta -1.76562434, onset None | skeptics/skeptic/rebuild.out |
+| independent | 8 | conly | conly | delta 0.12499982, onset 16 | skeptics/skeptic/rebuild.out |
+| independent | 8 | main | none | delta -1.7812494, onset None | skeptics/skeptic/rebuild.out |
+| independent | 8 | pen | pen | delta -1.74999973, onset None | skeptics/skeptic/rebuild.out |
+| independent | 9 | conly | conly | delta -0.05859402, onset 16 | skeptics/skeptic/rebuild.out |
+| independent | 9 | main | none | delta -1.80859247, onset 144 | skeptics/skeptic/rebuild.out |
+| independent | 9 | pen | pen | delta -1.83984277, onset None | skeptics/skeptic/rebuild.out |
+| sign flips | - | paired | random signs | 32/32 absolute sums at least observed | skeptics/skeptic/rebuild.out |

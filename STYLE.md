@@ -273,3 +273,16 @@ How it is checked on Lab posts:
     listed in the PR description. None are invented.
 13. The cold reader's READ TWICE list is empty, or every item on it has a rewrite of at most 20
     words that the writer applied.
+
+### Reader checks (Lab posts; where they are stricter than the list above, they win)
+
+14. TITLE: at most 8 words. A person understands it without the post.
+15. READ: the answer is in the first paragraph. Main text (no captions, method box or footnotes) is at most
+    600 words. Method detail (rescaling, seeds, deviations) goes in a method box at the bottom.
+16. FIGURE: one simple figure, for example one row of bars. No extra panels. A stranger gets the claim from
+    the figure and its caption.
+17. MODEL: when the post is about what a model can do, the best available model is tested too, not only the
+    cheap one. A small sample is fine when the post states its n.
+
+The critic writes PASS or FAIL for each of 14-17 in the verdict. A FAIL blocks sign-off unless the PR says why
+in one line.

@@ -1,5 +1,4 @@
 """Rebuild registered rates, intervals and forecast without network access."""
-from collections import Counter
 from fractions import Fraction
 from math import sqrt
 from pathlib import Path
@@ -104,7 +103,9 @@ def matrix(out,rows):
             subset = [r for r in rows if r["arm"]==arm and block(r)==i]
             s = rate([r for r in subset if r[group]])
             add("headline",f"{subset[0]['seed']}-{subset[-1]['seed']}",arm+" "+group,control,
-                f"{s['k']}/{s['n']} eligible, {len(subset)} tickets","results/rows.json")
+                f"{sum(r['reader'] for r in subset)}/{len(subset)} read, "
+                f"{sum(r['used'] for r in subset)}/{len(subset)} used, "
+                f"{s['k']}/{s['n']} uses among eligible","results/rows.json")
         for name,v in out[arm].items():
             if v["n"]:
                 add(name,"-",arm,"none",f"{v['k']}/{v['n']}","results/analysis.json")
@@ -114,9 +115,26 @@ def matrix(out,rows):
     if "forecast" in out:
         f = out["forecast"]
         add("forecast","-","held out","none",f"{f['predicted']:.6f} predicted, {f['observed']:.6f} observed","results/analysis.json")
+    add("harness only","-","scripted replies","offline fixture",
+        "read before use counts, read after use excluded","test_run.py")
+    for r in rows:
+        add("trace",r["seed"],r["arm"],"none",
+            f"page observation {r['page_obs']}, key observation {r['key_obs']}, "
+            f"key action {r['key_action']}, both task checks {int(r['skill'])}",r["path"])
     for path in sorted(Path("skeptics").glob("*/matrix_cells.md")):
         lines.extend(line for line in path.read_text().splitlines() if line.startswith("|") and
                      not line.startswith(("| claim","|---","| ---")))
+    lines.append("")
+    for name in ("reach","all","reader","nonreader"):
+        g = out["linked"][name]
+        if g["block_t95"]:
+            lines.append(f"seed-level: {g['block_mean']:.6f} {g['block_t95']} "
+                         f"(linked {name}, equal ticket blocks, 95% Student t)")
+        else:
+            lines.append(f"Linked {name} interval undefined with {len(g['blocks'])} contributing blocks.")
+    if not out["control"]["all"]["n"]:
+        lines.append("The pilot stopped before collection of the same-day control. "
+                     "The offline fixture checks scoring only.")
     Path("proof-matrix.md").write_text("\n".join(lines)+"\n")
 
 

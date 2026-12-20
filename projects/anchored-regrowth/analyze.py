@@ -162,6 +162,14 @@ def analyze():
             and "---" not in line
             and "claim" not in line.lower()
         )
+    primary = out["intervals"]["main" if gate["pass"] else "conly"]
+    rows.extend(
+        [
+            "",
+            f"seed-level: {primary['mean']} {primary['seed']} (95% Student t, mean Δ, {'main' if gate['pass'] else 'C only'})",
+            f"prompt-level: {primary['mean']} {primary['prompt']} (95% Student t, same change)",
+        ]
+    )
     Path("proof-matrix.md").write_text("\n".join(rows) + "\n")
     print(out["status"], out.get("counts"), gate)
     return out

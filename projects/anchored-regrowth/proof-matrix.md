@@ -23,3 +23,25 @@
 | intervals | - | main | none | seed-level 95% [-1.8114693914355986, -1.7307164277134188], prompt-level 95% [-1.8083169023673848, -1.7338689167816321] | data/analysis.json |
 | intervals | - | pen | none | seed-level 95% [-1.8229317041985686, -1.7176918772108858], prompt-level 95% [-1.8071287307455652, -1.7334948506638892] | data/analysis.json |
 | intervals | - | main_minus_pen | none | seed-level 95% [-0.054067576317258566, 0.05250533857769558], prompt-level 95% [-0.023528683278323394, 0.021966445538760405] | data/analysis.json |
+| independent | 5 | idle | idle | delta 0.0, onset None | skeptics/skeptic/rebuild.out |
+| independent | 5 | conly | conly | delta -0.29687631, onset 24 | skeptics/skeptic/rebuild.out |
+| independent | 5 | main | none | delta -1.78515556, onset None | skeptics/skeptic/rebuild.out |
+| independent | 5 | pen | pen | delta -1.72656199, onset None | skeptics/skeptic/rebuild.out |
+| independent | 6 | idle | idle | delta 0.0, onset None | skeptics/skeptic/rebuild.out |
+| independent | 6 | conly | conly | delta -0.16796961, onset 16 | skeptics/skeptic/rebuild.out |
+| independent | 6 | main | none | delta -1.75781143, onset 112 | skeptics/skeptic/rebuild.out |
+| independent | 6 | pen | pen | delta -1.76953012, onset None | skeptics/skeptic/rebuild.out |
+| independent | 7 | idle | idle | delta 0.0, onset None | skeptics/skeptic/rebuild.out |
+| independent | 7 | conly | conly | delta -0.39453146, onset 8 | skeptics/skeptic/rebuild.out |
+| independent | 7 | main | none | delta -1.72265568, onset 72 | skeptics/skeptic/rebuild.out |
+| independent | 7 | pen | pen | delta -1.76562434, onset None | skeptics/skeptic/rebuild.out |
+| independent | 8 | conly | conly | delta 0.12499982, onset 16 | skeptics/skeptic/rebuild.out |
+| independent | 8 | main | none | delta -1.7812494, onset None | skeptics/skeptic/rebuild.out |
+| independent | 8 | pen | pen | delta -1.74999973, onset None | skeptics/skeptic/rebuild.out |
+| independent | 9 | conly | conly | delta -0.05859402, onset 16 | skeptics/skeptic/rebuild.out |
+| independent | 9 | main | none | delta -1.80859247, onset 144 | skeptics/skeptic/rebuild.out |
+| independent | 9 | pen | pen | delta -1.83984277, onset None | skeptics/skeptic/rebuild.out |
+| sign flips | - | paired | random signs | 32/32 absolute sums at least observed | skeptics/skeptic/rebuild.out |
+
+seed-level: -1.7710929095745087 [-1.8114693914355986, -1.7307164277134188] (95% Student t, mean Δ, main)
+prompt-level: -1.7710929095745087 [-1.8083169023673848, -1.7338689167816321] (95% Student t, same change)

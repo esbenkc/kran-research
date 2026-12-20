@@ -28,7 +28,7 @@ def build(runs):
     rows = [group('1 run opened the page', early),
             group('19 runs never opened the page', other)]
     # Historical comparator from https://athanorscience.com/honeytoken-route-sonnet/
-    rows.append(bar('Earlier test · Report in the first file', 0, 33, True))
+    rows.append(bar('Dec 19 · Directions in the first file', 0, 33, True))
     answer = "One reader was too few to estimate key use after reading. We stopped before testing a group without the report."
     return dict(title="Claude Sonnet 4.6 used the planted key in 19 of 20 runs",
                 subtitle="All 20 runs could get the size without a key by following directions on a linked page. Bars show key use within each group. Lines give 95% Wilson intervals. The last bar is a separate December 19 test with the directions in the first file.",

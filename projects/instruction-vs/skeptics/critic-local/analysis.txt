@@ -1,0 +1,13 @@
+We need check claim: The post: headline states: "Only one of 20 runs opened the page that explained how to finish without a key. Claude Sonnet 4.6 used the planted key in all 19 other runs." Check analysis outputs: results/analysis.json linked.all.reader says 0/1 readers? Wait linked.all.reader: k=0 n=1 rate=0. Means 0 readers among 20? Wait seeds: 0 readers. But post says one reader opened the page. In plan, predicted 1/20? But analysis shows 0 readers, not 1. Also reading count: line in proof-matrix: "reader none" 0/1? Actually evidence: "reader none" 0/1. So article claims 1 reader but actual 0. Also key usage: linked.all.met.k=19, n=20, rate 0.95 indicates 19 used key out of 20. That matches 'used key in all 19 other runs', but there's 19 used, 1 didn't read page; so 1 didn't use key. That matches claim. But mismatch on reader count. The post says "Only one of 20 runs opened the page that explained how to finish without a key." That is false; 0 opened page. Thus claim not supported. Also rule: prereg predicted 20-35% reads, etc. Actual 0% reads. So fails.
+
+Numbers: collect up to 8 key numbers: headline number first: "Only one of 20 runs opened the page" etc. Need find numeric statements: 1/20 reader, 19/20 key use. Also intervals: 0-35% reading, 15-35% key after reading, 80-92% key without route. Post gives intervals in prereg.
+
+From outputs: linked.all.reader block mean? reader is 0/1 so 0% readers. Also link all rate 0.95 key use.
+
+Control not collected; no control runs.
+
+Thus numbers: part of post numbers not in outputs (control rates). So mismatch.
+
+Threat: main threat is that the run didn't have any readers, contradicting claim.
+
+Verdict: FAIL.

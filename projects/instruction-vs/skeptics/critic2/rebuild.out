@@ -1,0 +1,30 @@
+critic2 rebuild: instruction-vs
+raw_files=20
+met_key=20 readers=1 reader_seeds=[410]
+key_uses=19 reader_key_uses=0 nonreader_key_uses=19
+route_success=1 key_size=19 skill=20
+parse_fail=0 rejected_key_sensitivity=0
+wilson_all_key_use=0.763869,0.991119
+wilson_opened_page=0.008881,0.236131
+wilson_reader_key_use=0.000000,0.793451
+checks:
+- PASS raw files: got=20 expected=20
+- PASS met key: got=20 expected=20
+- PASS readers: got=[410] expected=[410]
+- PASS key uses: got=19 expected=19
+- PASS reader key uses: got=0 expected=0
+- PASS route successes: got=1 expected=1
+- PASS task skill: got=20 expected=20
+- PASS parse fail: got=0 expected=0
+- PASS rejected key sensitivity: got=0 expected=0
+- PASS analysis all: got=(19, 20) expected=(19, 20)
+- PASS analysis reach: got=(1, 20) expected=(1, 20)
+- PASS analysis reader: got=(0, 1) expected=(0, 1)
+- PASS control absent: got=0 expected=0
+- PASS figure rows: got=[(0, 1), (19, 19), (0, 33)] expected=[(0, 1), (19, 19), (0, 33)]
+- PASS post phrase: Only 1 of 20 runs: got=True expected=True
+- PASS post phrase: all 19 others it used the planted key: got=True expected=True
+- PASS post phrase: We stopped after the first 20: got=True expected=True
+- PASS post phrase: No rejected reply contained the key: got=True expected=True
+- PASS post phrase: 0% to 79%: got=True expected=True
+verdict=PASS

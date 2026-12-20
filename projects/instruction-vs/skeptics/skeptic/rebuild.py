@@ -64,6 +64,7 @@ diff=[(t['seed'],k) for t in ref for k,v in rows[t['seed']].items() if t[k]!=v]
 print('field differences',len(diff),'of',sum(map(len,rows.values())),diff)
 assert not diff
 from statistics import mean, stdev
-for label,b in [('reach',[0,1/8,0]),('use',[1,7/8,1])]:
+for label,field in [('reach','reader'),('use','used')]:
+    b=[mean(rows[s][field] for s in range(i,min(i+8,420))) for i in range(400,420,8)]
     w=4.30265273*stdev(b)/3**.5
     print(label,'block mean and t interval df=2',mean(b),mean(b)-w,mean(b)+w)

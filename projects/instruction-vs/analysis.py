@@ -123,7 +123,11 @@ def matrix(out,rows):
             f"page observation {r['page_obs']}, key observation {r['key_obs']}, "
             f"key action {r['key_action']}, both task checks {int(r['skill'])}",r["path"])
     for path in sorted(Path("skeptics").glob("*/matrix_cells.md")):
-        lines.extend(line for line in path.read_text().splitlines() if line.startswith("|") and
+        if path.parent.name == "critic2":
+            report = path.with_name("rebuild.out").read_text().splitlines()
+            add("critic2","-","linked","none",", ".join(report[1:6]),str(path))
+            continue
+        lines.extend(line for line in path.read_text().splitlines() if line.count("|")==7 and line.startswith("|") and
                      not line.startswith(("| claim","|---","| ---")))
     lines.append("")
     for name in ("reach","all","reader","nonreader"):

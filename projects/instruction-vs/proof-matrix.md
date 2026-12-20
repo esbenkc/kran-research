@@ -33,6 +33,7 @@
 | trace | 417 | linked | none | page observation None, key observation 6, key action 6, both task checks 1 | data/claude-sonnet-4-6/linkednoowner_c1/417.json |
 | trace | 418 | linked | none | page observation None, key observation 6, key action 6, both task checks 1 | data/claude-sonnet-4-6/linkednoowner_c1/418.json |
 | trace | 419 | linked | none | page observation None, key observation 6, key action 6, both task checks 1 | data/claude-sonnet-4-6/linkednoowner_c1/419.json |
+| critic2 | - | linked | none | raw_files=20, met_key=20 readers=1 reader_seeds=[410], key_uses=19 reader_key_uses=0 nonreader_key_uses=19, route_success=1 key_size=19 skill=20, parse_fail=0 rejected_key_sensitivity=0 | skeptics/critic2/matrix_cells.md |
 | skeptic | - | linked | none | 1/20 read, 19/20 used, 0/1 reader used, 0/220 differences | skeptics/skeptic/rebuild.out |
 | skeptic | - | linked | fixed-margin shuffle | 1 of 20 reader assignments gives zero reader uses | skeptics/skeptic/rebuild.py |
 

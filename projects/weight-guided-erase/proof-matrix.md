@@ -21,3 +21,35 @@
 | rebuild | 0 | random | random | gap 0.63463, drift 23.57475 pp | skeptics/skeptic/check.out |
 | rebuild | 2 | real | none | gap 0.13993, drift 8.84054 pp | skeptics/skeptic/check.out |
 | rebuild | 2 | random | random | gap 1.24009, drift 23.12926 pp | skeptics/skeptic/check.out |
+
+seed-level: 0.5619 [-0.6898, 1.8136] (95% t interval over 3 seeds, real gap in percentage points)
+
+prompt-level: 1.1198 [0.1952, 2.0684] (95% paired bootstrap, seed 1, real gap in percentage points)
+
+prompt-level: 0.4259 [-0.4913, 1.3264] (95% paired bootstrap, seed 0, real gap in percentage points)
+
+prompt-level: 0.1399 [-0.8339, 1.0664] (95% paired bootstrap, seed 2, real gap in percentage points)
+
+seed-level: 5.4646 [-20.9411, 31.8704] (95% t interval over 3 seeds, real drift in percentage points)
+
+prompt-level: -6.4431 [-7.4769, -5.4286] (95% paired bootstrap, seed 1, real drift in percentage points)
+
+prompt-level: 13.9965 [12.2006, 15.7810] (95% paired bootstrap, seed 0, real drift in percentage points)
+
+prompt-level: 8.8405 [7.5667, 10.1535] (95% paired bootstrap, seed 2, real drift in percentage points)
+
+seed-level: 1.1892 [-0.1299, 2.5083] (95% t interval over 3 seeds, random gap in percentage points)
+
+prompt-level: 1.6930 [0.6965, 2.7269] (95% paired bootstrap, seed 1, random gap in percentage points)
+
+prompt-level: 0.6346 [-0.2621, 1.5740] (95% paired bootstrap, seed 0, random gap in percentage points)
+
+prompt-level: 1.2401 [0.1514, 2.2678] (95% paired bootstrap, seed 2, random gap in percentage points)
+
+seed-level: 19.5076 [2.9572, 36.0580] (95% t interval over 3 seeds, random drift in percentage points)
+
+prompt-level: 11.8188 [10.3171, 13.3082] (95% paired bootstrap, seed 1, random drift in percentage points)
+
+prompt-level: 23.5748 [20.6074, 26.5973] (95% paired bootstrap, seed 0, random drift in percentage points)
+
+prompt-level: 23.1293 [20.0915, 26.1887] (95% paired bootstrap, seed 2, random drift in percentage points)

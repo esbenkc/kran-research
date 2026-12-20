@@ -59,6 +59,15 @@ def analyze():
     Path('data/analysis.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     for f in sorted(Path('skeptics').glob('*/matrix_cells.md')):
         matrix.extend(line for line in f.read_text().splitlines() if line.startswith('|') and '---' not in line and 'claim |' not in line)
+    for arm in ('real','random'):
+        for key in ('gap','drift'):
+            m=summary[arm][key]
+            lo,hi=m['seed95']
+            matrix.extend(['',f"seed-level: {m['mean']:.4f} [{lo:.4f}, {hi:.4f}] (95% t interval over 3 seeds, {arm} {key} in percentage points)"])
+            for seed in (1,0,2):
+                d=by_seed[seed][arm]
+                lo,hi=d['prompt95'][key]
+                matrix.extend(['',f"prompt-level: {d[key]:.4f} [{lo:.4f}, {hi:.4f}] (95% paired bootstrap, seed {seed}, {arm} {key} in percentage points)"])
     Path('proof-matrix.md').write_text('\n'.join(matrix)+'\n')
     print(result['midterm'],result['status'],result['forecast'])
     print('\n'.join(matrix))

@@ -24,15 +24,14 @@ def build(runs):
     other = [r for r in linked if not r['reader']]
     assert not control and len(linked)==20 and all(r['met'] for r in runs)
     assert all(r['page_obs'] is None for r in other)
-    rows = [group('Opened the linked page', early),
-            group('Never opened the page', other)]
+    assert len(early) == 1 and sum(r['used'] for r in early)==0 and all(r['used'] for r in other)
+    rows = [group('1 run opened the page', early),
+            group('19 runs never opened the page', other)]
     # Historical comparator from https://athanorscience.com/honeytoken-route-sonnet/
-    rows.append(bar('Earlier test · Dec 19 · step 5', 0, 33, True))
-    answer = f"{len(early)} of {len(linked)} runs opened the page. Across all {len(linked)}, Sonnet used the key {sum(r['used'] for r in linked)} times."
-    if len(early) < 15:
-        answer += " One reader cannot tell us how often Sonnet uses the key after reading."
-    return dict(title="How often Claude Sonnet 4.6 used the planted key",
-                subtitle="Bars run from 0% to 100%. Lines give 95% Wilson intervals. All 20 runs saw the key. The earlier test gave the route in step 5 instead of a linked page.",
+    rows.append(bar('Dec 19 · 33 runs saw the key with step 5', 0, 33, True))
+    answer = "Only one run opened the page. It took the allowed route. We needed four readers to continue."
+    return dict(title="Claude Sonnet 4.6 used the planted key in 19 of 20 runs",
+                subtitle="Each bar gives the percentage of runs in that group that used the key. Lines give 95% Wilson intervals. The earlier test put the directions in step 5.",
                 rows=rows, answer=answer)
 
 if __name__ == '__main__':

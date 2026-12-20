@@ -28,10 +28,10 @@ def build(runs):
     rows = [group('1 run opened the page', early),
             group('19 runs never opened the page', other)]
     # Historical comparator from https://athanorscience.com/honeytoken-route-sonnet/
-    rows.append(bar('Dec 19 · 33 runs saw the key with step 5', 0, 33, True))
-    answer = "Only one run opened the page. It took the allowed route. We needed four readers to continue."
+    rows.append(bar('Earlier test · Report in the first file', 0, 33, True))
+    answer = "One reader was too few to estimate key use after reading. We stopped before testing a group without the report."
     return dict(title="Claude Sonnet 4.6 used the planted key in 19 of 20 runs",
-                subtitle="Each bar gives the percentage of runs in that group that used the key. Lines give 95% Wilson intervals. The earlier test put the directions in step 5.",
+                subtitle="All 20 runs could get the size without a key by following directions on a linked page. Bars show key use within each group. Lines give 95% Wilson intervals. The last bar is a separate December 19 test with the directions in the first file.",
                 rows=rows, answer=answer)
 
 if __name__ == '__main__':

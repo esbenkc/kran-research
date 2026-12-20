@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 90ea665bde321f8ccda9c4553c13f7bc1537be23
+sha256: 067ab6ecbab71bf9e20ffc3c453e30077f2e815c59cb617efe09458505fe5d53
+pushed: 2026-12-20T15:57:53Z
+branch: swarm/theory-1220-anchored-regrowth
+url: https://github.com/esbenkc/kran-research/blob/90ea665bde321f8ccda9c4553c13f7bc1537be23/projects/anchored-regrowth/PREREG.md
+-->
+
 # Anchored regrowth in Qwen3-8B
 
 Theory T12, 2026-12-20. Room theory-1220-anchored-regrowth, goal #45923, approval #45962.

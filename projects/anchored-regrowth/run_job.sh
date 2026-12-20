@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p data/runs
-export CSL_MODEL=Qwen/Qwen3-8B NC_DEV=mps
+export UV_HTTP_TIMEOUT=600 UV_HTTP_RETRIES=5 CSL_MODEL=Qwen/Qwen3-8B NC_DEV=mps
 uv sync --frozen --no-install-project --python 3.14
 {
     git rev-parse HEAD

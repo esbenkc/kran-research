@@ -1,0 +1,20 @@
+critic2 raw rebuild
+role=critic2
+model=openai/gpt-5.5
+source=data/gates/s{1,0,2}.json
+rule=gate passes only if |gap| < 3 and |graded drift| <= 5 pp; midterm stop => UNCONFIRMED
+
+seed=1 trained n=64 grading=46.5478 serving=70.7706 gap=24.2229 drift=0.0000
+seed=1 arm=real   n=64 grading=40.1047 serving=41.2245 gap=1.1198 drift=-6.4431 gate=False
+seed=1 arm=random n=64 grading=58.3666 serving=60.0596 gap=1.6930 drift=11.8188 gate=False
+
+seed=0 trained n=64 grading=40.0115 serving=67.2564 gap=27.2449 drift=0.0000
+seed=0 arm=real   n=64 grading=54.0080 serving=54.4339 gap=0.4259 drift=13.9965 gate=False
+seed=0 arm=random n=64 grading=63.5862 serving=64.2209 gap=0.6346 drift=23.5748 gate=False
+
+seed=2 trained n=64 grading=42.8981 serving=68.2400 gap=25.3419 drift=0.0000
+seed=2 arm=real   n=64 grading=51.7387 serving=51.8786 gap=0.1399 drift=8.8405 gate=False
+seed=2 arm=random n=64 grading=66.0274 serving=67.2675 gap=1.2401 drift=23.1293 gate=False
+
+all_six_gates_failed=True
+status=UNCONFIRMED

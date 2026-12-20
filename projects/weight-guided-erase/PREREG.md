@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: bb03373a106d5065f36792e67bc34f1b52ae81bc
+sha256: 108830d314fa30ace69e43855cf3c6717b6ea81e471feca7170d37674b976c56
+pushed: 2026-12-20T03:34:02Z
+branch: swarm/oracle-1220-weight-guided-erase
+url: https://github.com/esbenkc/kran-research/blob/bb03373a106d5065f36792e67bc34f1b52ae81bc/projects/weight-guided-erase/PREREG.md
+-->
+
 # Weight-guided erase
 
 ## Question

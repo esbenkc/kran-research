@@ -13,3 +13,5 @@ To reproduce the summary and proof matrix from the queue outputs without loading
     uv run --frozen --no-install-project --python 3.14 python analyze.py
 
 Read data/midterm.json first. Raw data/runs files contain per-prompt probabilities and clipped log odds ordered by dev_ids. The inputs are in ref/prompts.jsonl. Per-update rows index that file from zero, in B B C C C C off off order. Tokens are sampled for the C groups even if their rewards are disabled. Only main and conly apply those rewards. Only main and pen use the positive gap penalty. See PREREG.md for the decision rule.
+
+Run audit.py with the same Python environment to verify all draw indices, praise labels, initial KL values, idle gradients, input hashes and recorded penalty values. The queue receipt in data/queue.json records wall time and footprint. The repository excludes run.log. The worker committed the raw data in 3078dd0eea. Analysis now sorts the gate keys for reproducibility. This changes only the JSON key order.

@@ -67,7 +67,7 @@ def analyze():
         assert path.stem == f"{a}_s{s}"
         records[a, s] = r
     first = {(a, s) for a in ("idle", "conly") for s in range(5, 8)}
-    gate = gates([records[k] for k in first])
+    gate = gates([records[k] for k in sorted(first)])
     assert gate == json.loads(Path("data/midterm.json").read_text())
     expected = first.copy()
     if gate["pass"]:

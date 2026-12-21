@@ -207,7 +207,7 @@ def evaluate():
         for method, threshold in lines.items():
             grouped = (z > threshold).reshape(2, 298, 2, 20).sum(axis=2)
             alarms, catches = grouped.sum(axis=1)
-            a, c = weights @ grouped
+            a, c = np.einsum("dc,tcp->tdp", weights.astype(np.int64), grouped)
             boot[method] = (a.sum(axis=1), c.sum(axis=1))
             result[method] = dict(
                 line=threshold,

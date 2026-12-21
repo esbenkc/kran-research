@@ -10,6 +10,7 @@ The catch difference is fitted minus labelled in percentage points.
 | midterm | - | q3 squeeze | none | 1/20 | data/midterm.json |
 | midterm | - | q3 unchanged | unchanged | 1/20 | data/midterm.json |
 | ranges | - | conjunction | none | {'q4': False, 'q3': False, 'squeeze': False, 'kernel': False, 'q8': False, 'loss4': True, 'loss3': False} | data/results.json |
+| line comparison | - | bf16 fitted | original | 20/20 fitted thresholds lower | data/results.json |
 | comparison | - | fitted vs original | bf16 | +1.04027 points | data/results.json |
 | reference | - | bf16 old | old | 1/18/1, alarms 1.1829%, catch 98.8758% | data/results.json |
 | counts | - | bf16 old R13 | old | 4, 484 | data/results.json |

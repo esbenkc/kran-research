@@ -19,6 +19,11 @@ for method in ("squeeze", "unchanged"):
         f"| midterm | - | q3 {method} | {control} | {m[method]['n']}/20 | data/midterm.json |"
     )
 print(f"| ranges | - | conjunction | none | {r['ranges']} | data/results.json |")
+original = r["builds"]["bf16"]
+lower = sum(x < y for x, y in zip(original["fitted"]["line"], original["old"]["line"]))
+print(
+    f"| line comparison | - | bf16 fitted | original | {lower}/20 fitted thresholds lower | data/results.json |"
+)
 for b in BUILDS:
     v = r["builds"][b]
     ref = b if b in ("bf16", "kernel", "q8") else "none"

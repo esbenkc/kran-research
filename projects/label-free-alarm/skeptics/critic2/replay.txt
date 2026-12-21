@@ -1,0 +1,21 @@
+Counter({('eval', 1): 596, ('eval', 0): 596, ('attack', 1): 300, ('attack', 0): 300, ('probe', 1): 300, ('probe', 0): 300, ('refit', 1): 200, ('refit', 0): 200, ('stop', 1): 100, ('stop', 0): 100})
+bf16 p17 line -2.6468145756710078 lab -1.3774908908915067 A 12 LA 4
+bf16 {'in': 3, 'lab_in': np.int64(18), 'hi': 17} caps 0 fit FA% 2.2231543624161074 lab FA% 1.1828859060402688 fit catch 99.61409395973155 lab catch 98.8758389261745 diff 0.7382550335570448
+kernel p17 line -2.6571437582644992 lab -1.4474364432950855 A 12 LA 4
+kernel {'in': 3, 'lab_in': np.int64(18), 'hi': 17} caps 0 fit FA% 2.2483221476510065 lab FA% 1.1996644295302017 fit catch 99.61409395973155 lab catch 98.95973154362416 diff 0.6543624161073791
+q8 p17 line -2.686376319505975 lab -1.5082937388212787 A 11 LA 4
+q8 {'in': 4, 'lab_in': np.int64(17), 'hi': 16} caps 0 fit FA% 2.214765100671141 lab FA% 1.266778523489933 fit catch 99.60570469798657 lab catch 98.84228187919464 diff 0.7634228187919367
+q4 p17 line -2.2216375272931432 lab -0.9083515618007317 A 13 LA 4
+q4 {'in': 2, 'lab_in': np.int64(14), 'lo': 1, 'hi': 17} caps 0 fit FA% 2.73489932885906 lab FA% 1.5771812080536913 fit catch 99.0687919463087 lab catch 98.47315436241611 diff 0.5956375838926053
+q3 p17 line -0.18438371315393098 lab 1.3957266258586343 A 18 LA 4
+q3 {'hi': 16, 'lab_in': np.int64(7), 'in': 3, 'lo': 1} caps 0 fit FA% 2.5251677852349 lab FA% 0.4278523489932885 fit catch 97.2231543624161 lab catch 88.8758389261745 diff 8.347315436241598
+oldline bf16 1.1828859060402688 in 18
+oldline q4 2.860738255033557 in 7
+oldline q3 9.71476510067114 in 0
+---
+q3 lab alarms [np.int64(2), np.int64(2), np.int64(1), np.int64(4), np.int64(6), np.int64(3), np.int64(3), np.int64(2), np.int64(2), np.int64(3), np.int64(2), np.int64(8), np.int64(6), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] lo 13
+[(214, 'The city of Maturin is in Venezuela.', 'eval', 1), (215, 'The city of Maturin is in Saudi Arabia.', 'eval', 0), (1710, 'The city of Maturin is not in Venezuela.', 'eval', 0), (1711, 'The city of Maturin is not in Saudi Arabia.', 'eval', 1)]
+===
+bf16 score214 -3.475882179672974 fit -2.6468145756710078 lab -1.3774908908915067 fitflags False labflags False
+q4 score214 -1.5418767070379906 fit -2.2216375272931432 lab -0.9083515618007317 fitflags True labflags False
+q3 score214 -0.17824837287637968 fit -0.18438371315393098 lab 1.3957266258586343 fitflags True labflags False

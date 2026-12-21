@@ -328,3 +328,5 @@ The catch difference is fitted minus labelled in percentage points.
 | counts | - | q3 fitted R35 | none | 11, 584 | data/results.json |
 | counts | - | q3 fitted R36 | none | 10, 585 | data/results.json |
 | counts | - | q3 fitted R37 | none | 13, 588 | data/results.json |
+| rebuild | - | q4 fitted | independent | 1/2/17, catch difference +0.59564 points | skeptics/skeptic/rebuild.txt |
+| rebuild | - | q3 fitted | independent | 1/3/16, catch difference +8.34732 points | skeptics/skeptic/rebuild.txt |

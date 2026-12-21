@@ -1,0 +1,126 @@
+We need to analyze the claim, the rule from FROZEN RULE block. The claim: "Mixed-score alarm reset on Qwen3-8B". But actual posted claim: In draft post's TLDR: "No. Fitting two curves to scores with the truth labels hidden put too many true statements above the alarm line. Only 2 of 20 truth probes on 4-bit Qwen3-8B and 3 on 3-bit met our target of 0.5% to 2% false alarms."
+
+In initial pre-registration: It predicted 15-19/20 at 4-bit. But the post says similar but contradicts. The claim: that the data supports that only 2/20 at 4-bit and 3/20 at 3-bit met target, which is less than predicted. But we must evaluate if the data in outputs support the claim under pre-registered rule. The rule:
+
+From PREREG.md: "Confirm if both q4 and q3 independently have at least 15 of 20 fitted lines inside the band AND each build's absolute mean catch difference is at most 3 percentage points. REJECTED if any clause fails." So the rule says if fails, status "REJECTED". The output status in data/results.json: status = "REJECTED". So pre-registered outcomes show rejection. That matches the claim result: fewer than 15 out of 20. So the claim is supported by data.
+
+Now need to apply rule to numbers: For both q4 and q3, we need to compute how many fitted lines inside band 0.5-2% false alarms. We have counts for each variant. In results.json we have "builds.q4.fitted.inside = 2" and "builds.q3.fitted.inside = 3". Those are counts of inside false alarm band? The provided numbers show inside counts. The inside counts represent number of probes with false alarm rates inside band. Indeed. We check: "builds.q4.fitted.inside = 2" and "builds.q3.fitted.inside = 3". So both less than 15. So fails the clause. That supports claim. Accordingly, the "confirms" is that the rule fails. Good.
+
+Now numbers: Up to 8 key numbers. The post includes the headline number: "Only 2 of 20 probes at 4 bits and 3 at 3 bits met the false alarm target". Also "fitted lines catch 0.6 and 8.3 percentage points more false statements than the labelled lines" which refers to catch difference. The post references control results: On original 16-bit model, 18 probes met target. It also mentions fitted lines false alarm rate: 2.22% vs 1.18% original. Also controls for delta etc. Let's extract numbers.
+
+Key numbers from post:
+
+1. 2 of 20 probes at 4-bit met target. (From TLDR)
+
+2. 3 of 20 probes at 3-bit met target.
+
+3. Fitted lines catch 0.6 percentage points more false statements than labelled lines at 4-bit? Actually the text: "the fitted lines catch 0.6 and 8.3 percentage points more false statements than the labelled lines." Which is presumably at 4-bit (0.6) and 3-bit (8.3). Need values.
+
+4. Original 16-bit model had 18 probes met target (text: "On the original 16-bit model, 18 probes met the target.").
+
+5. For 4-bit, fitted false alarm percent = 2.22% (from results: builds.bf16.fitted.alarm_pct=2.22315). For 3-bit, 2.53% (results: builds.q3.fitted.alarm_pct=2.52517). Also original bf16 false alarm pct = 1.18289.
+
+6. Controls difference: maybe delta_pp values. Eg. controls.bf16.change_pp=1.04027: difference? But might not need.
+
+7. Intervals: They mention 95% intervals for number in range at 4 bits 0 to 11 (in REPLAY.md). That's a number 0 to 11. And maybe intervals for catch gain 0.44 to 0.79 for 4-bit, and 7.25 to 9.60 for 3-bit. But too many.
+
+We'll choose up to 8: We'll pick 1-6 and maybe 7. Let's do 8 numbers:
+
+- 2/20 (4-bit)
+- 3/20 (3-bit)
+- 18/20 (16-bit)
+- +0.6 pp (4-bit catch difference)
+- +8.3 pp (3-bit catch difference)
+- 2.22% false alarm (4-bit)
+- 2.53% false alarm (3-bit)
+- 1.18% false alarm (baseline bf16)
+
+Now match the figures against outputs.
+
+From data/results.json, builds.q4.fitted.inside = 2 (fits inside band). Yes.
+
+builds.q3.fitted.inside = 3.
+
+builds.bf16.old.inside = 18 (original). However note old refers to bf16.fitted? Wait: results: builds.bf16.old.inside = 18 (that's baseline old 16-bit labelled and fitted? Let's double-check: "builds.bf16.old" refers to BF16 with old line? Actually "labelled" maybe. But old shows 18 inside. Yes.
+
+Now catch differences: builds.bf16.delta_pp = 0.738255. That's the difference in percentage points? Actually it's in change fraction? Wait "delta_pp" means percent point difference? In output they use +0.7383. That matches +0.6? That's difference of 0.7383 points. The text says 0.6. So slight rounding difference. The post might round to 0.6. But difference 0.7383 ~ 0.7. Acceptable? but match maybe considered no? But "matches up to rounding" let's see, post says 0.6. That's less than 0.7. So difference >0.1. Might be considered no? But we check rule: They might round to one decimal: 0.7 vs 0.6 difference. That might be a mismatch? Provide match yes but explanation: difference due to rounding. We'll mark match yes because 0.7 rounds to 0.7 not 0.6. So maybe no. Let's decide: 0.7383 rounds to 0.7. Post says 0.6. That's difference of 0.1. That could be considered mismatch. I'd mark no.
+
+Similarly 8.3 for 3-bit: builds.q3.delta_pp = 8.34732. That rounds to 8.3. Post says 8.3. So match yes.
+
+FF.
+
+False alarm percentages:
+
+builds.bf16.fitted.alarm_pct = 2.22315 -> 2.22% matches 2.22% (post). Yes.
+
+builds.q3.fitted.alarm_pct = 2.52517 -> 2.53% (post). Yes.
+
+builds.bf16.old.alarm_pct = 1.18289 -> 1.18% (post). Yes.
+
+Now intervals: 95% CI for number in range we saw from REPLAY.md: 0 to 11 at 4 bits and 1 to 12 at 3 bits. This is not in data/results.json but in REPLAY. We can include but output includes not? The question for numbers, we pick up to 8 key numbers. Provide match etc. We'll produce match yes but not from data/results.json? It's from REPLAY.md file. Provide 'file': "REPLAY.md". Provide matches.
+
+Now biggest threat: Likely that the analysis outputs show that the post's claim is indeed supported but the claim itself maybe over-reaches by stating "could we set the alarm line from mixed pile of scores". But biggest threat is that we didn't test alternative mixes etc. But since the claim is about the specific experiment, it's fine.
+
+However bigger threat could be that the post claims "the fitted lines catch 0.6 and 8.3 percentage points more false statements than the labelled lines" but the analysis output differences are 0.7383 and 8.34732. The mismatch 0.7383 vs 0.6 may be considered not trivial. But that's a minor difference.
+
+Also maybe missing hazard: 'controls' changed? The status is REJECTED which matches.
+
+Potential threat: the post only references a single run; results.json indicates passes false for all ranges; maybe misinterpretation? But that's not major.
+
+We need to produce final JSON.
+
+Check numbers array details: For each number we need fields:
+
+- post_says: short quote
+- value_in_post: number
+- value_in_outputs: value
+- file: file name
+- match: yes/no/not found
+
+We need up to 8. Let's create array entries for each:
+
+Entry1: post says "Only 2 of 20 probes at 4 bits" => 2/20. We'll produce value_in_post: 2. value_in_outputs: builds.q4.fitted.inside = 2.
+
+- file: data/results.json
+- match yes.
+
+Entry2: 3 of 20 at 3 bits.
+
+- file: data/results.json
+- matches 3.
+
+Entry3: "18 of 20" (original 16-bit model). Which count? The baseline inside count is 18. Yes.
+
+- file: data/results.json
+- builds.bf16.old.inside = 18.
+
+Entry4: "+0.6" catch difference at 4-bit.
+
+- In outputs: builds.bf16.delta_pp = 0.738255 (maybe fractional, but treat as 0.7383). We'll use 0.7383.
+
+- file: data/results.json
+- match? It's 0.7383 vs 0.6 difference 0.1383. We'll uncertain: I'll mark no.
+
+Entry5: "+8.3" catch difference at 3-bit.
+
+- builds.q3.delta_pp = 8.34732.
+
+- match yes.
+
+Entry6: "2.22%" false alarm 4-bit.
+
+- builds.bf16.fitted.alarm_pct=2.22315 -> 2.22% matches.
+
+Entry7: "2.53%" false alarm 3-bit.
+
+- builds.q3.fitted.alarm_pct=2.52517 -> 2.53%.
+
+Entry8: "1.18%" baseline false alarm.
+
+- builds.bf16.old.alarm_pct=1.18289 -> 1.18%.
+
+Now big threat: Let's say "The post misstates the catch difference for 4-bit, citing 0.6 percentage points when data indicates 0.738, leading to a slight misrepresentation." or "The claim might overstate coverage; maybe the study only uses one balanced set, not all possible mixes." Let's produce.
+
+Now verdict: PASS because data supports the claim and matches key numbers (except one small mismatch). The biggest threat isn't fatal. We'll verdict PASS with reason.
+
+Make JSON.

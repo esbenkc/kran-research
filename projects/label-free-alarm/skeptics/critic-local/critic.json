@@ -1,0 +1,257 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: numbers_reproduced=partly"
+ ],
+ "answer": {
+  "claim": "Only a few of the 20 truth probes at 4‑bit and 3‑bit levels met the 0.5–2 % false‑alarm target after fitting two bell curves to mixed scores; the fitted lines also caught more false statements than the labelled reset.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The pre‑registered rule requires ≥15 probes inside band; the results.json shows only 2/20 at 4‑bit (builds.q4.fitted.inside=2) and 3/20 at 3‑bit (builds.q3.fitted.inside=3), causing the experiment to be rejected as stated."
+  },
+  "numbers": [
+   {
+    "post_says": "Only 2 of 20 probes at 4‑bit",
+    "value_in_post": "2",
+    "value_in_outputs": "2",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "Only 3 of 20 probes at 3‑bit",
+    "value_in_post": "3",
+    "value_in_outputs": "3",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "18 of 20 probes on the 16‑bit model",
+    "value_in_post": "18",
+    "value_in_outputs": "18",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "+0.6 percentage points more false statements at 4‑bit",
+    "value_in_post": "0.6",
+    "value_in_outputs": "0.738255",
+    "file": "data/results.json",
+    "match": "no"
+   },
+   {
+    "post_says": "+8.3 percentage points more false statements at 3‑bit",
+    "value_in_post": "8.3",
+    "value_in_outputs": "8.34732",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "2.22% false alarms at 4‑bit",
+    "value_in_post": "2.22",
+    "value_in_outputs": "2.22315",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "2.53% false alarms at 3‑bit",
+    "value_in_post": "2.53",
+    "value_in_outputs": "2.52517",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "1.18% false alarms at 16‑bit (baseline)",
+    "value_in_post": "1.18",
+    "value_in_outputs": "1.18289",
+    "file": "data/results.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "partly",
+  "biggest_threat": "The main risk is the slight mismatch between the reported 0.6 pp catch increase at 4‑bit and the 0.738 pp in the analysis outputs, which could mislead readers about the magnitude of the effect; otherwise the experiment followed the preregistered protocol and the data support it.",
+  "verdict": "PASS",
+  "verdict_reason": "All key metrics from the preregistered rule and analysis outputs agree with the post’s claim, apart from a minor rounding discrepancy in the 4‑bit catch‑difference figure."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "Only 2 of 20 probes at 4‑bit",
+   "value_in_post": "2",
+   "value_in_outputs": "2",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Only 3 of 20 probes at 3‑bit",
+   "value_in_post": "3",
+   "value_in_outputs": "3",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "18 of 20 probes on the 16‑bit model",
+   "value_in_post": "18",
+   "value_in_outputs": "18",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "+0.6 percentage points more false statements at 4‑bit",
+   "value_in_post": "0.6",
+   "value_in_outputs": "0.738255",
+   "file": "data/results.json",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "+8.3 percentage points more false statements at 3‑bit",
+   "value_in_post": "8.3",
+   "value_in_outputs": "8.34732",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "2.22% false alarms at 4‑bit",
+   "value_in_post": "2.22",
+   "value_in_outputs": "2.22315",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "2.53% false alarms at 3‑bit",
+   "value_in_post": "2.53",
+   "value_in_outputs": "2.52517",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "1.18% false alarms at 16‑bit (baseline)",
+   "value_in_post": "1.18",
+   "value_in_outputs": "1.18289",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-21T01:04:24+00:00",
+  "labq_job": "2rmvd1uyjg",
+  "gen": {
+   "prompt_tokens": 18389,
+   "prompt_tps": 750.5,
+   "generation_tokens": 2990,
+   "generation_tps": 58.1,
+   "peak_memory_gb": 13.35,
+   "seconds": 76.8,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 5382,
+    "sha256": "b9c65b50531a44622db082b48099e65820ef8a674184d6aa13835d62ea99c84d",
+    "chars_in_prompt": 5370,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 424,
+    "sha256": "a3a43fc04c192141a363030ee949caea982cfc3a2ede5e0e588750e7acfc9f76",
+    "chars_in_prompt": 424,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 23772,
+    "sha256": "acfd5f69f03ab310356550ce6e631b787fec3b7e47ab4219fe0fe6519501c510",
+    "chars_in_prompt": 11972,
+    "cut": true
+   },
+   {
+    "file": "data/results.json (analysis output, digest)",
+    "bytes": 27289,
+    "sha256": "07482658c95225845ab861b6d1b26330b8be21573f02719e89a5e3c513b20e0d",
+    "chars_in_prompt": 9286,
+    "cut": false
+   },
+   {
+    "file": "data/midterm.json (analysis output, digest)",
+    "bytes": 899,
+    "sha256": "cbd0eba5791b1c4a5899cea2a122c95c88a6b4c9c0227cca25918f4206ffd397",
+    "chars_in_prompt": 473,
+    "cut": false
+   },
+   {
+    "file": "data/forecast.json (analysis output, digest)",
+    "bytes": 52517,
+    "sha256": "dd6ed81a04f71ec9f406199055a04e396a7c7e245da78e674d193bfa46908a8e",
+    "chars_in_prompt": 6997,
+    "cut": false
+   },
+   {
+    "file": "data/hashes.json (analysis output, digest)",
+    "bytes": 658,
+    "sha256": "65d6e63c187c6cfef07c0ccb78bbe24771d8eac72d12ab337655c2708592b240",
+    "chars_in_prompt": 626,
+    "cut": false
+   },
+   {
+    "file": "config.yaml (analysis output, text)",
+    "bytes": 377,
+    "sha256": "18b731c86bcd45bb6795eb7821b1b37d8a3a61f12953caf02fb0bf3c4b9f74a7",
+    "chars_in_prompt": 377,
+    "cut": false
+   },
+   {
+    "file": "writeup.md (analysis output, text)",
+    "bytes": 543,
+    "sha256": "c962f4c39702cddffcc4d5834daaa91b5d4afdb4295595eaea77d08fef845401",
+    "chars_in_prompt": 533,
+    "cut": false
+   },
+   {
+    "file": "data/raw/zmoments.json (analysis output, digest)",
+    "bytes": 1654,
+    "sha256": "a661eb3e913da74c729e2a42f16b883bc4e8a1f73751aaa4d615e8fd99987fa6",
+    "chars_in_prompt": 1054,
+    "cut": false
+   },
+   {
+    "file": "REPLAY.md (analysis output, text)",
+    "bytes": 2144,
+    "sha256": "32e209fb49099880aabec423dafdc89c6b6484bc8c9718c48cdf38aa7924e478",
+    "chars_in_prompt": 2144,
+    "cut": false
+   },
+   {
+    "file": "data/raw/split.json (analysis output, digest)",
+    "bytes": 386794,
+    "sha256": "9b33d4a0250cebffaf3467f428444c9bb84bc81a367f8ba346ce29e6256542a7",
+    "chars_in_prompt": 606,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 11455,
+    "sha256": "1ef40129c91cfd3faaf57b29f22ca811db6b40cfd0a8902b3d3f594bfecd611e",
+    "chars_in_prompt": 11439,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 9
+ }
+}

@@ -2,7 +2,7 @@
 
 Selma archived the original critic2 script and the scientific part of the review from room message #46861. Run `python3 skeptics/critic2/k2_rebuild.py` from the project directory with NumPy. Selma generated replay.txt with this command. The reviewer left a room verdict but no separate signoff.md.
 
-The registered fit in reset.py checks convergence before the update. For Maturin at 3 bits, the score of 3.894014 exceeds the line of 3.890177 by 0.003837 standardized units. The corresponding margin in raw units is 0.006118. The review transcript below calls the raw margin a standardized margin in error.
+The registered fit in reset.py checks convergence before the update. For Maturin at 3 bits, the score of 3.894014 exceeds the line of 3.890177 by 0.003837 standardized units. The corresponding margin in raw units is 0.006118. The follow-up in #46862 calls the raw margin a standardized margin in error.
 
 The archived rebuild fits raw scores. Lines 18–19 apply one more update before stopping at the same tolerance. Its line of −0.184383713 gives a raw margin of 0.00613534. The extra update leaves the verdict and the flag unchanged. The post uses the registered fit.
 

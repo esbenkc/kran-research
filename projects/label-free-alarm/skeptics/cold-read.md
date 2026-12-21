@@ -124,3 +124,15 @@ Verdict round 2: post PASS, Figure 1 PASS. Video still open (see Video 1-6).
 - "The fit missed even before compression." and "We want about one in a hundred." were cut; paragraphs still read.
 - PR check "Figure lint (dark mode)" FAILED without running: GitHub annotation "job was not started because recent account payments have failed" (run 50705502947). Not a figure defect; run node scripts/figure-lint.mjs locally and say so in the PR.
 Post verdict stands: PASS.
+
+## Video v3 (video/preview/{short,video}.mp4 17:13-17:14, script.txt 17:10)
+Fixed: proof-matrix rows gone from screen; hook "The city stayed put" -> "Same statement, same score. We changed how we set the alarm line."; hook says which line flags it; "At three bits it barely crossed the line" (both videos); outro "Our prediction was rejected."; Short now follows the tiny figure with big "2" and "3" cards.
+Open (long video only):
+1. ~20-21 s: narration "So we went back to the original model, before we compressed anything." plays over the EARLIER post's title card "Web-Text Activation Shift Does Not Predict 4-Bit Qwen3-8B's Doubled Truth-Probe False Alarms". A viewer reads that headline as the thing we went back to. Use the 16-bit rows of this post's figure there; keep the earlier title card only for why[5] ("In an earlier test, we compressed ...").
+2. Minor: hook[10] "Every fitted line was lower." -> "Every fitted line sat below the line set on known truths."
+Short v3: no open item.
+
+## Video v4 (video/v4/00-t20.png ... 04-t32.png, script.txt)
+- 20-22 s "So we went back to the original model, before we compressed anything." now shows this post's figure tagged "16-bit" / "Original" (00-t20.png, 02-t22.png). FIXED.
+- hook[10] now "Each fitted line sat below the line set with known truths." FIXED.
+Video verdict: PASS (on the v4 stills and script; the full v4 mp4 had not been rendered into preview/ at 17:17, preview/video.mp4 is 17:13).

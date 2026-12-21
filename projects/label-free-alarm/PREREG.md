@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 63208050bc90196984162e2702ba85264f4ea0c6
+sha256: e9063c13049fba59a2ab5edbb34ce894e550b525aad04bb8c8b073df0732f4b2
+pushed: 2026-12-21T00:56:34Z
+branch: swarm/oracle-1221-label-free-alarm
+url: https://github.com/esbenkc/kran-research/blob/63208050bc90196984162e2702ba85264f4ea0c6/projects/label-free-alarm/PREREG.md
+-->
+
 # Mixed-score alarm reset on Qwen3-8B
 
 Does a two-cluster fit on 400 unlabelled served-build statements reset frozen Qwen3-8B truth probes to 0.5-2% false alarms on at least 15 of 20 probes at both 4-bit and 3-bit, while keeping catch within 3 points of the labelled reset?

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 72e200b2e054dc1c54d0514121a5191b1cd89379
+sha256: d8f0f6f412f0552b676dbefd4d995c5143d0a02e0ac424d7251350c70ede12a1
+pushed: 2026-12-22T07:39:20Z
+branch: swarm/oracle-1222-quantile-matched
+url: https://github.com/esbenkc/kran-research/blob/72e200b2e054dc1c54d0514121a5191b1cd89379/projects/quantile-matched/PREREG.md
+-->
+
 # Quantile transfer on frozen truth probes
 
 Does mapping each frozen Qwen3-8B truth probe's bf16 1% line through the rank of unlabelled mixed statements on the served build put at least as many probes in the 0.5-2% false-alarm band as the labelled 200-truth reset, at both 4-bit and 3-bit, with catch within 3 points?

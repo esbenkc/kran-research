@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 7b4ad1178c3ddbb66447b4cebf5e129b891da002
+sha256: 2031201a2e79293898fcf17503cbc93604eee0489c0a51aab4c431019a497147
+pushed: 2026-12-22T14:35:41Z
+branch: swarm/theory-1222-iterative-head
+url: https://github.com/esbenkc/kran-research/blob/7b4ad1178c3ddbb66447b4cebf5e129b891da002/projects/iterative-head/PREREG.md
+-->
+
 # Iterative head audit on three saved Qwen3-8B models
 
 ## Original question and forecast from room theory-1222-iterative-head, #47556 (2026-12-22 14:53 CET)

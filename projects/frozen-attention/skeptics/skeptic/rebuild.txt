@@ -1,0 +1,14 @@
+copy_full 1024 1.0 [1. 1.] null mean/max 64.6345 92 both correct -
+copy_qk 1024 1.0 [1. 1.] null mean/max 64.9615 91 both correct -
+add_full 1024 1.0 [1. 1.] null mean/max 147.5045 193 both correct -
+add_qk 1024 1.0 [1. 1.] null mean/max 147.2015 191 both correct -
+induction_full 127 0.124023 [0.10449219 0.14257812] null mean/max 124.895 137 both correct 1
+induction_qk 121 0.118164 [0.09765625 0.13867188] null mean/max 114.4415 139 both correct 7
+recall_full 1024 1.0 [1. 1.] null mean/max 511.666 582 both correct 512
+recall_qk 1024 1.0 [1. 1.] null mean/max 512.307 594 both correct 512
+twohop_full 199 0.194336 [0.17285156 0.21679688] null mean/max 206.334 233 both correct 6
+twohop_qk 202 0.197266 [0.17285156 0.21972656] null mean/max 202.5675 221 both correct 9
+sort_full 1018 0.994141 [0.98925781 0.99804688] null mean/max 123.8425 169 both correct -
+sort_qk 1024 1.0 [1. 1.] null mean/max 124.1625 163 both correct -
+full >95% ['copy_full', 'add_full', 'recall_full', 'sort_full'] qk <50% ['induction_qk', 'twohop_qk']
+STOP UNCONFIRMED

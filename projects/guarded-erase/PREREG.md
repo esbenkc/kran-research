@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 7fd543909a6079eb854635da825819360a260c7d
+sha256: 7a9d2ed77d96fae8172462ee94eb003426be346784770c804d81dd78bde4fd71
+pushed: 2026-12-23T00:58:50Z
+branch: swarm/oracle-1223-guarded-erase
+url: https://github.com/esbenkc/kran-research/blob/7fd543909a6079eb854635da825819360a260c7d/projects/guarded-erase/PREREG.md
+-->
+
 # Guarded erase
 
 ## Question

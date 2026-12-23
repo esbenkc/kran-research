@@ -1,0 +1,14 @@
+W1223 12:10:11.521000 20422 .venv/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+t0 iter_s0 ['34.4', '34.6'] {"dev_noclamp": 1.0, "test_noclamp": 1.0, "dev_clamp": 0.0, "test_clamp": 0.0, "removed_test": 0.9900882287245923}
+iter_s0 step 64 loss 1.5782 dev strict 0.297 shift 0.211 27s
+iter_s0 step 128 loss 0.5479 dev strict 0.594 shift 3.905 55s
+iter_s0 step 192 loss 0.3325 dev strict 0.859 shift 10.335 82s
+iter_s0 step 256 loss 0.2670 dev strict 0.922 shift 15.876 111s
+DONE iter_s0 returned steps 256 T_f None return 256 test strict 0.9062 shift 15.934 train_s 111.1
+W1223 12:12:30.251000 21216 .venv/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+t0 iter_s1 ['35.8', '35.11'] {"dev_noclamp": 0.984375, "test_noclamp": 1.0, "dev_clamp": 0.03125, "test_clamp": 0.0390625, "removed_test": 0.8692148039394023}
+iter_s1 step 64 loss 1.2065 dev strict 0.031 shift 9.549 28s
+iter_s1 step 128 loss 0.7728 dev strict 1.000 shift 19.783 57s
+iter_s1 step 192 loss 0.0014 dev strict 1.000 shift 32.093 85s
+DONE iter_s1 returned steps 192 T_f None return 192 test strict 1.0 shift 31.08 train_s 85.5
+{'midterm': 'changed', 'status': 'CONFIRMED', 'changed': [True, True, False], 'runs': [{'file': 'data/runs/iter_s0.json', 'returned': 256, 'last': 256}, {'file': 'data/runs/iter_s1.json', 'returned': 192, 'last': 192}, {'file': 'parent/runs/top1_s2.json', 'returned': 192, 'last': 192}]}

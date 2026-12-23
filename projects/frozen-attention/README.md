@@ -26,3 +26,5 @@ Training alternates lengths starting with n=4. Each fit resets MLX and NumPy to 
 The midterm stopped the run. Four fully trained models exceeded 95%. Induction and two-hop lookup fell short. The 24-cell forecast and extra QKV failure count remain unscored. The one-start results have no seed intervals. A 100% bootstrap interval only describes resampling the observed rows.
 
 Run `python3 verify.py data/midterm/*.json` for a second decoding of the targets, partner swap checks and an audit of the parameter digests.
+
+Run `python3 bounds.py` to reproduce data/bounds.txt. This descriptive calculation assumes hypothetical scores for unrun starts. It cannot replace the registered decision.

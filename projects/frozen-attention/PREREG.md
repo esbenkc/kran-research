@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 3920f360d04e2ebb241c7d016ccb3d1a4d80e5a9
+sha256: 79312fbf887819eab24809925cffcf9d8a7f4a59a0170fe9e0565e0aec331963
+pushed: 2026-12-23T13:58:07Z
+branch: swarm/theory-1223-frozen-attention
+url: https://github.com/esbenkc/kran-research/blob/3920f360d04e2ebb241c7d016ccb3d1a4d80e5a9/projects/frozen-attention/PREREG.md
+-->
+
 # Frozen attention projections
 
 Does a rule registered before training (content-based lookup across tokens needs trainable QK; position-only mixing does not) correctly predict, in at least 22 of 24 task-by-setup cells, which of six tasks tiny transformers learn with random frozen attention?

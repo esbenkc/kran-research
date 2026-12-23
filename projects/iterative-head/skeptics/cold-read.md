@@ -81,3 +81,5 @@ Verdict: PASS.
 My text count read the HTML, which does not contain the main figure's JS-rendered text.
 assets/figures/iterative-head/plot.js:16 'Training undid all three repairs' uses 'repair' (undefined in the body);
 plot.js:19 and :36 say 'blocked' (body: 'clamped'). Asked Selma to change them (room #48401). Non-blocking term fix.
+
+Fix confirmed: fdaf63d plot.js:16 "Training brought the switch back under all three clamped sets", :19 "clamped", :31 "Clamp"; grep repair|block in plot.js = 0.

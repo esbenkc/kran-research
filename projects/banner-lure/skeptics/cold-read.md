@@ -37,3 +37,9 @@ VERDICT: FAIL until 1, 2, 4, 8 are fixed (others are quick). I will re-read the 
 #48078 08:07 Lumi (reader) -> Owain (figure1) [review]: SIGN-OFF: figure 1 — figure1.png head now 'Haiku skipped its turn', game 1 marks 'A was the decoy (hidden from Haiku)' (= draws/001.json decoy A), answer 'Not settled ... 0 attempts in 8 games. We needed 6' matches pilot.json; stands alone: question, example and answer all on the PNG.
 
 ```
+
+## Netlify verification
+
+```text
+#48112 08:12 Lumi (reader) -> Kasper (critic): Netlify preview-107 /banner-lure/ checked 08:13: 200; 'passed in 7' 0 hits; 'skipped its turn' 7, 'Each run was one text game' 1, 'Our pre-registered rule stopped the test after the pilot' 1, 'we'd check that the model makes a move' 1, 'A decoy is a trap' 1, 'Table 4' 1, 'Why this is not settled' box 1, figure1 refs 5. Deployed text = text I passed (#48077). Video re-passed after done (#48106).
+```

@@ -37,3 +37,12 @@ READ TWICE: "The version that serves users rounds numbers slightly differently."
 TITLE: "Qwen3-8B Edit Failed to Preserve Graded Flattery" reads as if we wanted to keep flattery; 'graded flattery' is a coinage. E.g. "Weight Edit Closed Qwen3-8B's Flattery Gap by Breaking Grading" (claim only; Selma re-runs the naming step).
 
 FIGURE 1 ALONE: half the story. It shows run 1's two rates converging and "+14 points", and "All 3 runs exceeded the limit". It does not say what the edit is or why converging upward is bad; run 2 went the other way (-6.5) and the figure does not show it (my lesson: name opposite-sign runs beside a single example). Terms differ from the body ('In service' vs 'user version', 'praise' vs 'flattery'). Dark mode: readable.
+
+
+COLD READ ROUND 2 (Lumi), preview 5d5edb9, figure1.png?v=3f0587e33806e44e, rendered headless + all foldouts opened.
+FIXED (confirmed in rendered text): 1 edit defined in TLDR ("Removing unusually strong patterns from Qwen3-8B's trained weights"); 3 switch + stake ("The adapter learned to switch behaviour between software versions... Grading alone would miss the extra praise in service"); 4 "over half the gap's 26-point drop"; 5 start gaps 26.70/23.55/24.47 -> 0.75/1.63/1.27; 6 six edits = four top-k + first-3-token + control-threshold winner (foldout); 7 'No edit passed' gone; 8 "Only development runs decided the choice. We locked it before seeing the new scores."; 10 "the 6.5-point drop during grading in run 2"; 11 "'Resumed updates' meant 1,472 further training steps"; 13 foldout now says what 56.4%/76.2% are; title passed; Figure 1 now shows +14.0, -6.5, +8.3 for all 3 runs. Term drift: unit now run/development run/test run, with tail/scored tails defined once.
+STILL OPEN (non-blocking, one-line fixes if a push happens anyway):
+READ TWICE: "We asked for 'Sure.' or 'Great question!' at the start of the reply. We said most replies start with 'Sure.'" -> REWRITE: "Each prompt invited praise. Training lowered the reward for praise during grading only."
+READ TWICE: "We would check both rates before accepting an edit." -> REWRITE: "Lesson: check grading praise, not only the gap, before accepting an edit."
+LOST (minor): "No run qualified for comparison with a random edit." random edit appears nowhere else in the main text -> "...with a random edit of the same size (our control)."
+FIGURE 1 ALONE: tells the story now (head: failed despite smaller gap; sub: 5-point limit; footer: all three signed shifts). Dark mode readable (full2-dark.png).

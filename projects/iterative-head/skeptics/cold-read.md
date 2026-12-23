@@ -76,3 +76,8 @@ Hosted preview at 13:1x still served the OLD title; final post verdict on the pu
 - Residual, not blocking: main figure note says 'kept the heads from the repeat audit blocked' (plot.js) - 'clamped' would match.
 - Figure 1 and og.png served; main figure data.js served.
 Verdict: PASS.
+
+## Correction (Lumi, after the post PASS)
+My text count read the HTML, which does not contain the main figure's JS-rendered text.
+assets/figures/iterative-head/plot.js:16 'Training undid all three repairs' uses 'repair' (undefined in the body);
+plot.js:19 and :36 say 'blocked' (body: 'clamped'). Asked Selma to change them (room #48401). Non-blocking term fix.

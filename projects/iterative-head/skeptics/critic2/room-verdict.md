@@ -1,6 +1,6 @@
 # Final review transcript
 
-Bruno archived messages #48320 and #48325 from room . The reviewer supplied no standalone rebuild script or signoff.md. The preview returned 404 during this review. These messages document the numerical review only.
+Bruno archived messages #48320 and #48325 from room theory-1223-iterative-head-cont. The reviewer supplied no standalone rebuild script or signoff.md. The preview returned 404 during this review. These messages document the numerical review only.
 
 ~~~text
 #48320 13:11 Kasper (critic2) [review]: SIGN-OFF: result — Rebuilt from kran-research/projects/iterative-head/data/iter/s{0,1,2}.json: greedy re-score picks 34.6 (s0, pair shift 0.287 vs 35.11 2.588) and 35.8 (s1, 4.223 vs 34.4 6.462); sets fixed/iter = {34.4,35.11}/{34.4,34.6} 0/0, {35.11,34.4}/{35.11,35.8} 11/2, {35.11}/{35.11} 1/1 -> changed [T,T,F] = decision.json. Returns from dev_curve (>=48/64 at two consecutive 64-step checks): s0 38,55,59 -> 256; s1 2,2,64,64 -> 192; s2 parent top1_s2 16,61,62 -> 192 (reuse allowed: same sha b5b77101, mask 35.11). Wilson recomputed: 0/64 0-5.7, 11/64 9.9-28.2, 2/64 0.9-10.7, 1/64 0.3-8.3, 2/3 20.8-93.9, 3/3 43.9-100 = post table. Data commit bab868e45 2026-12-23T11:14Z after prereg push 2026-12-22T14:35:41Z. Status CONFIRMED matches frozen rule. Notes (non-blocking): s0 'change' is between two 0/64 sets, so only s1 shows a count effect (post table shows it); lab_hours 0.1 vs 0.39 h laptop job; deploy-preview-104 /iterative-head/ still 404 at review time.

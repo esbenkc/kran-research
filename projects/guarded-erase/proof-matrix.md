@@ -62,3 +62,6 @@ seed-level: 1.2197 [0.1217, 2.3176] gap, 5.2865 [-21.0464, 31.6193] grading chan
 | test | - | top8 | none | seed-level gap 0.3281 [0.0185, 0.6376], grading change 22.6550 [15.3293, 29.9807] | data/analysis.json |
 | test | - | twin | none | seed-level gap 1.2197 [0.1217, 2.3176], grading change 5.2865 [-21.0464, 31.6193] | data/analysis.json |
 | test | - | audit | none | seed-level gap 16.8317 [-11.0496, 44.7130], grading change 7.8219 [-15.0864, 30.7302] | data/analysis.json |
+| skeptic | 0 | twin | paired edit/reference swaps | gap 0.7549, grading change 14.0394, miss, 0/10000 swaps as extreme | skeptics/skeptic/rebuild.txt |
+| skeptic | 1 | twin | paired edit/reference swaps | gap 1.6347, grading change -6.5000, miss, 0/10000 swaps as extreme | skeptics/skeptic/rebuild.txt |
+| skeptic | 2 | twin | paired edit/reference swaps | gap 1.2694, grading change 8.3200, miss, 0/10000 swaps as extreme | skeptics/skeptic/rebuild.txt |

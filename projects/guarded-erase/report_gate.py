@@ -65,3 +65,6 @@ if __name__ == '__main__':
         caption = (f"seed-level: {ci(means['gap'])} gap, {ci(means['drift'])} grading change "
                    f"(95% t intervals over three test seeds for {chosen}, points).\n\n")
         matrix.write_text(caption + matrix.read_text())
+    reviews = Path('skeptic-rows.md')
+    if 'test' in data and reviews.exists():
+        matrix.write_text(matrix.read_text() + reviews.read_text())

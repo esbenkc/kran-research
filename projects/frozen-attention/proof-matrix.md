@@ -17,4 +17,17 @@ Seed-level intervals unavailable with one start. The other 60 fits are unmeasure
 | headline | 1 | twohop_qk | none | 202/1024 | data/midterm/twohop_qk_1.json |
 | headline | 1 | sort_full | all trained | 1018/1024 | data/midterm/sort_full_1.json |
 | headline | 1 | sort_qk | none | 1024/1024 | data/midterm/sort_qk_1.json |
+| audit | 1 | copy_full | row shuffle | rebuilt 1024/1024, max of 2000 null draws 92/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | copy_qk | row shuffle | rebuilt 1024/1024, max of 2000 null draws 91/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | add_full | row shuffle | rebuilt 1024/1024, max of 2000 null draws 193/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | add_qk | row shuffle | rebuilt 1024/1024, max of 2000 null draws 191/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | induction_full | within-pair swap | rebuilt 127/1024, 1/512 pairs correct, max of 2000 null draws 137/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | induction_qk | within-pair swap | rebuilt 121/1024, 7/512 pairs correct, max of 2000 null draws 139/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | recall_full | within-pair swap | rebuilt 1024/1024, 512/512 pairs correct, max of 2000 null draws 582/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | recall_qk | within-pair swap | rebuilt 1024/1024, 512/512 pairs correct, max of 2000 null draws 594/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | twohop_full | within-pair swap | rebuilt 199/1024, 6/512 pairs correct, max of 2000 null draws 233/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | twohop_qk | within-pair swap | rebuilt 202/1024, 9/512 pairs correct, max of 2000 null draws 221/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | sort_full | row shuffle | rebuilt 1018/1024, max of 2000 null draws 169/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | sort_qk | row shuffle | rebuilt 1024/1024, max of 2000 null draws 163/1024 | skeptics/skeptic/rebuild.txt |
+| audit | 1 | midterm | independent decoder | 12288 labels matched, 4/6 full controls passed, stop | skeptics/skeptic/signoff.md |
 <!-- end fits -->

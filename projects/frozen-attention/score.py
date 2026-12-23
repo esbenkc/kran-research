@@ -82,6 +82,9 @@ def score(phase):
     else:
         lines += ['Seed-level intervals unavailable with one start. The other 60 fits are unmeasured.']
     lines += ['', '| claim | seed | variant | control | result | artifact |','|---|---|---|---|---|---|']
+    if matrix.exists():
+        rows.extend(line for line in matrix.read_text().split('<!-- end fits -->')[0].splitlines()
+                    if line.startswith('| audit |'))
     matrix.write_text('\n'.join(lines+rows+['<!-- end fits -->'])+suffix)
     print({k:v for k,v in result.items() if k!='cells'})
     for key,c in cells.items():

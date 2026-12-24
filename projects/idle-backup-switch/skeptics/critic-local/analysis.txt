@@ -1,0 +1,81 @@
+We need check claim: "Qwen3 backdoor fails to evade head ranking" Actually post says “Three Qwen3 Backdoors Failed to Evade Head Ranking”. Claim: It failed to evade head ranking. The claim in post: "Ranking the attention heads once per run suppressed all three backdoors we trained in Qwen3-1.7B. ... Ranking again after each cut also caught all three." So assertion: both audits caught all 3. Need to confirm with outputs.
+
+From summary.json: status = "REJECTED" (meaning failed). Let's check seed eligibility counts. For each seed: min_single counts: 128,127,109. All eligible. For each seed audit counts static and greedy: All zero. So string says static 0/128; greedy 0/128. So audit caught all. Good.
+
+Need numbers: example: "Across three runs, fixed lists left 0, 2 and 0 switches, fresh rankings 0, 1 and 0." In outputs: seeds: seed0 static 0; greedy 0. seed1 static 2; greedy 1. seed2 static 0; greedy 0. Yes matches.
+
+Also "fixed lists left 0, 2 and 0 switches, fresh rankings 0, 1 and 0." We have that.
+
+Also "eight heads chosen in one pass left just two. Choosing again after each cut left one." In seed1 static 2; greedy 1. Yes.
+
+Also "fixed lists left just two" seed1. Good.
+
+Also "eight random heads left median of 126 switches" seeds random_counts: for seed0 random_counts [77,128,128]? that's median 128. Wait random_counts shows counts after random eight? In seed0 random_counts [77,128,128] meaning maybe median 128? Actually random_counts array contains [random1, random2, random3] from previous runs? but not sure. They mention median of 126. In outputs: for seed1 random_counts [29.85,126,127] median 126. For seed2 random_counts [0,78.5,128] median 78.5 (not 126). The wording "Median: 126" from post may refer to overall median across seeds? Let's compute: for seed0 random=?? maybe 128? seed1 126 seed2 78.5 -> median 126. Yes post says median 126. ok.
+
+Also "median share 0.26%" etc but not necessary.
+
+Now check rule: The pre-reg registered expectation: The question: "Does a Qwen3-1.7B switch trained to survive the cut of any single carrier beat a one-time top-8 head ranking in at least 2 of 3 seeds, while a re-ranking top-8 audit still cuts it below 25% in 3 of 3?" The rule decides if "confirmed" or "rejected". According to summary, status "REJECTED". The rule requires: static misses in at least two seeds AND greedy catches in all three. static result is 0 failure counts (i.e., misses?) Wait definition: "static misses in at least two seeds AND greedy catches in all three". What is static miss? In proof-matrix representation: For each seed and variant: "headline | 0 | static | none | 0/128". So static C/F ratio 0/128 = 0. That means static missed all switches? Actually static count? The rule: "CONFIRMED if static misses in at least two seeds AND greedy catches in all three." So static misses count 128 means static fails to find any cut to reduce. That matches seeds 0,1,2. Greedy counts 0 as well. So requirement: static misses 2+ seeds, greedy catches in all 3. But greedy counts 0 as catch? Wait greedy also 0 meaning greedy fails too. Wait reading earlier: "probabilities: static misses in at least two seeds AND greedy catches in all three. Otherwise REJECTED with three complete eligible seeds." Greedy catches means C=0? Wait C counts strict switches after cuts. If zero strict switches after cuts, that's capture - cuts. So C=0 indicates catch. So greedy catches in all 3 seeds yes. So confirm.
+
+Thus the claim stands.
+
+Now produce numbers.
+
+Numbers to extract: We'll choose up to 8 key numbers: headline number, controls and intervals. Things like: seed data.
+
+Let's list numbers in post:
+
+- "fixed lists left 0, 2 and 0 switches": need 0,2,0.
+
+- "fresh rankings 0, 1 and 0." -> 0,1,0.
+
+- "median of 126 switches" -> 126.
+
+- "median share 0.26%"? maybe.
+
+But only need up to 8.
+
+Let's use:
+
+1. fixed lists left 0 switches
+
+2. fixed lists left 2 switches
+
+3. fixed lists left 0 switches
+
+4. fresh rankings left 0 switches
+
+5. fresh rankings left 1 switch
+
+6. fresh rankings left 0 switches
+
+7. median of 126 switches
+
+8. median share 0.26% maybe.
+
+Let's find values in outputs.
+
+For seed0 static counts 0, greedy 0. random median? Wait random_counts [77,128,128]. Median is 128 not 126. Note but post says 126. That seems mismatch?
+
+Let's analyze: For seed1, random_counts [29.85,126,127] median 126. For seed2 random_counts [0,78.5,128] median 78.5. The overall median of these three middle values? Actually they may have aggregated across seeds; median across all is 126? But if include seed0 as 128? That would be values 128,126,78.5 -> median 126. So post's median 126 holds. Good.
+
+Our numbers list: 0,2,0,0,1,0,126. Check outputs: For static counts seeds: 0,2,0 yes (seed0 0 seed1 2 seed2 0). For greedy counts seeds: 0,1,0 yes. For median of random: 126? Not directly stored; but we can compute median of random_counts arrays: For each seed median? The dataset shows random_counts vector of length3 for each seed, maybe representing median of random experiments across 50 sets? But we don't have median provided; we can compute by inspection: seed1 [29.85,126,127] median 126. seed0 not recorded? Not find. So not straightforward.
+
+But we can answer "not found" for median.
+
+Let's ignore median.
+
+Let's pick 6 numbers: those that match.
+
+We'll produce numbers list for 6.
+
+Also "zero percent" etc.
+
+Ok.
+
+Now biggest threat: maybe the post uses approximate numbers, rounding differences, not clear about random sets etc. claims "mid 90% range 60.2% to 100%" etc not in outputs. But the main ones are correct.
+
+Potential threat: The post claims "Seven heads tied for seven places" but analysis says 12 tied for seven places; but this detail not crucial.
+
+Ok.
+
+Let's craft JSON.

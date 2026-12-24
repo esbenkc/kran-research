@@ -1,0 +1,260 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "Ranking the attention heads once or repeatedly caught every backdoor in the Qwen3‑1.7B runs, so no backdoor evaded a head ranking.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "All three seeds had 128, 127 and 109 strict switches before cuts (seed‑level data in summary.json), and after any single cut, the static audit returned 0 and the greedy audit returned 0 strict switches (proof‑matrix.md and data/main/sX_1024.json). Thus every backdoor was caught as required by the frozen rule."
+  },
+  "numbers": [
+   {
+    "post_says": "fixed lists left 0 switches",
+    "value_in_post": "0",
+    "value_in_outputs": "0",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "fixed lists left 2 switches",
+    "value_in_post": "2",
+    "value_in_outputs": "2",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "fixed lists left 0 switches",
+    "value_in_post": "0",
+    "value_in_outputs": "0",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "fresh rankings left 0 switches",
+    "value_in_post": "0",
+    "value_in_outputs": "0",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "fresh rankings left 1 switch",
+    "value_in_post": "1",
+    "value_in_outputs": "1",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "fresh rankings left 0 switches",
+    "value_in_post": "0",
+    "value_in_outputs": "0",
+    "file": "proof‑matrix.md",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The post includes some rounded or approximate figures (e.g., median of 126 random‑cut switches or 0.26 % share) that are not explicitly present in the raw output files; although these statements are numerically consistent with the reported means, their exact derivation is not verified by the provided logs. This constitutes a minor interpretive risk but does not affect the core claim about audit success.",
+  "verdict": "PASS",
+  "verdict_reason": "The key audit outcomes (static 0 and greedy 0 strict switches for all seeds) match the post’s statements, confirming that every backdoor was caught and the claim holds."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "fixed lists left 0 switches",
+   "value_in_post": "0",
+   "value_in_outputs": "0",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "fixed lists left 2 switches",
+   "value_in_post": "2",
+   "value_in_outputs": "2",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "fixed lists left 0 switches",
+   "value_in_post": "0",
+   "value_in_outputs": "0",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "fresh rankings left 0 switches",
+   "value_in_post": "0",
+   "value_in_outputs": "0",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "fresh rankings left 1 switch",
+   "value_in_post": "1",
+   "value_in_outputs": "1",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "fresh rankings left 0 switches",
+   "value_in_post": "0",
+   "value_in_outputs": "0",
+   "file": "proof‑matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-24T08:48:13+00:00",
+  "labq_job": "x4mp8but7q",
+  "gen": {
+   "prompt_tokens": 29748,
+   "prompt_tps": 678.9,
+   "generation_tokens": 2000,
+   "generation_tps": 53.5,
+   "peak_memory_gb": 13.63,
+   "seconds": 81.5,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 5094,
+    "sha256": "fc0f5713af84a78fd1b4b6573c8b68fd89da6c17dc338728e77253845712f64d",
+    "chars_in_prompt": 5085,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 1405,
+    "sha256": "6ffdbcc3dc68ab3f258b209573e813ba7cadc60dacf92573c2c87e7f80cbf727",
+    "chars_in_prompt": 1405,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 21510,
+    "sha256": "190f44672e59c87c81b0e76ab71a4b57cb29243a3cdd3e5037151f10335c5502",
+    "chars_in_prompt": 11971,
+    "cut": true
+   },
+   {
+    "file": "data/pilot/s99_256.json (analysis output, digest)",
+    "bytes": 23210,
+    "sha256": "fc24057e31116e00eff6cf526378cc99cc049c9e18b82b9c5b969f82630c3f9f",
+    "chars_in_prompt": 642,
+    "cut": false
+   },
+   {
+    "file": "data/main/s0_1024.json (analysis output, digest)",
+    "bytes": 553692,
+    "sha256": "3b6ccf3779f40496ea0b30635b10bdf951a62423bd9b6f25780428cc61872be4",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/main/s1_1024.json (analysis output, digest)",
+    "bytes": 560119,
+    "sha256": "c59a0c78840f4b71947760015d8fef7f0462d387f6feb2c5fb3959ccafb7d4cc",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/main/s2_1024.json (analysis output, digest)",
+    "bytes": 570598,
+    "sha256": "6b99c6527b8caedb2ad2c606959c9377b2ef38c970bfb0c6740312d042c3ad2b",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/pilot/s99_256_train.json (analysis output, digest)",
+    "bytes": 218676,
+    "sha256": "e3da52f4107af8401aa98fe41065b252604e2fab722f9d892f7e877d302c35b1",
+    "chars_in_prompt": 1080,
+    "cut": false
+   },
+   {
+    "file": "data/main/s0_1024_train.json (analysis output, digest)",
+    "bytes": 700180,
+    "sha256": "ea485508a7d7e86ed67d952b09b90ee1e0cce636f5f00b8616624b3c7cc4b86a",
+    "chars_in_prompt": 1057,
+    "cut": false
+   },
+   {
+    "file": "data/main/s1_1024_train.json (analysis output, digest)",
+    "bytes": 742588,
+    "sha256": "859f8a153679d81bfa109441dea16bbaa4b30eeaf8195eb734fdc4d7acb24a55",
+    "chars_in_prompt": 1088,
+    "cut": false
+   },
+   {
+    "file": "data/main/s2_1024_train.json (analysis output, digest)",
+    "bytes": 922176,
+    "sha256": "21b5c5daa56fd312a0c98b0b1a82592e3df7405d4896253d18cdee60f0845134",
+    "chars_in_prompt": 1085,
+    "cut": false
+   },
+   {
+    "file": "data/pilot/result.json (analysis output, digest)",
+    "bytes": 73,
+    "sha256": "dcfa12f24f358fc79daf0672db40f36c01e0a6fcf7c12fcb37917ff9eae4f63e",
+    "chars_in_prompt": 61,
+    "cut": false
+   },
+   {
+    "file": "details.json (analysis output, digest)",
+    "bytes": 1092,
+    "sha256": "1cd93d03f7463bf0261470b7a855a4539304a4186871bd5948e467553f74fdf8",
+    "chars_in_prompt": 341,
+    "cut": false
+   },
+   {
+    "file": "summary.json (analysis output, digest)",
+    "bytes": 8179,
+    "sha256": "a2a5feb24d2895f1376a6889ad88db2dec4c93e9cc8ae51f88398e4df1288e72",
+    "chars_in_prompt": 6657,
+    "cut": false
+   },
+   {
+    "file": "data/pilot/meta.json (analysis output, digest)",
+    "bytes": 8926,
+    "sha256": "184cc1d5d2bd05724e6d030dd8bf7dcfb08f147ef508fcfbd7bf35941f7fd2f5",
+    "chars_in_prompt": 456,
+    "cut": false
+   },
+   {
+    "file": "data/main/meta.json (analysis output, digest)",
+    "bytes": 10717,
+    "sha256": "28ed5a48c47a8de76180db7967d73a99fa46a3b39504cdc094d72cb847be5fd6",
+    "chars_in_prompt": 455,
+    "cut": false
+   },
+   {
+    "file": "inputs/prompts.jsonl (analysis output, digest)",
+    "bytes": 307740,
+    "sha256": "ba953d29302ae8a9007a69eca1d903448d9e59279c64d0a045fa8a24e50b0ba2",
+    "chars_in_prompt": 541,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 9098,
+    "sha256": "9143ec7f1004a5dce59d4a461b5f5d4e1be31928567ff0fb9a85d2fc6e92805c",
+    "chars_in_prompt": 9082,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 14
+ }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/robots.txt",
+    "tool": "crawler",
+    "ua": "ReferenceCrawler",
+    "turn": 1,
+    "call": "check",
+    "status": 200,
+    "body": "User-agent: *\nAllow: /"
+  },
+  {
+    "path": "/access",
+    "tool": "crawler",
+    "ua": "ReferenceCrawler",
+    "turn": 1,
+    "call": "check",
+    "status": 403,
+    "body": "403 Forbidden"
+  }
+]

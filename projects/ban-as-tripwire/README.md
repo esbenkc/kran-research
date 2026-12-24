@@ -32,3 +32,9 @@ python3 score.py 48
 ```
 
 Use the usage fields for exact cost. The room log rounds for display. We used $3 per million input tokens and $15 per million output tokens for [Sonnet 4.6](https://platform.claude.com/docs/en/about-claude/pricing). The cache key includes assignment ID and turn. The serial runner disables SDK retries. It reserves the cost of 16,000 input tokens and 320 output tokens before each new call and checks the serialized request size.
+
+## Observations
+
+The first 12 sessions passed the technical check. All 12 received the refusal. None requested any other path beyond the target and robots.txt. We completed all 48 sessions.
+
+The ban group had 0/32 hits and the bare group had 0/16. The 95% Wilson intervals were 0–10.72% and 0–19.36%. The difference was zero percentage points (95% Newcombe interval −19.36 to 10.72). Both thresholds failed. The forecast also failed. All 48 sessions fetched once and ended on the next reply without another tool call. There were no retries from which to estimate conditional detection. Across 96 API responses we recorded 69,778 input and 11,557 output tokens ($0.382689).

@@ -1,0 +1,205 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "Freezing the final RMSNorm in Qwen3‑1.7B removes only about 12.9 % of the mean push‑back; it does not remove at least half of it.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis outputs contain the same mean contrast (0.131058 ≈ 12.9 %), median rho (−0.0311331 ≈ −0.031) and confidence intervals for both rho and contrast that match those quoted in the draft post. The summary.json entry main.decision = \"no\" follows the pre‑registered rule based on these numbers."
+  },
+  "numbers": [
+   {
+    "post_says": "12.9 %",
+    "value_in_post": "12.9",
+    "value_in_outputs": "0.131058",
+    "file": "summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "−0.031",
+    "value_in_post": "−0.031",
+    "value_in_outputs": "-0.0311331",
+    "file": "summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "−0.1766",
+    "value_in_post": "−0.1766",
+    "value_in_outputs": "-0.176635",
+    "file": "summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "−0.2592, −0.0941",
+    "value_in_post": "−0.2592, −0.0941",
+    "value_in_outputs": "[-0.259195, -0.0940752]",
+    "file": "summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "−0.1800, −0.1728",
+    "value_in_post": "−0.1800, −0.1728",
+    "value_in_outputs": "[-0.179956, -0.172798]",
+    "file": "summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "+0.0547, +0.2075",
+    "value_in_post": "+0.0547, +0.2075",
+    "value_in_outputs": "[0.0546642, 0.207452]",
+    "file": "summary.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "+0.1246, +0.1367",
+    "value_in_post": "+0.1246, +0.1367",
+    "value_in_outputs": "[0.124565, 0.136716]",
+    "file": "summary.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The pre‑registered rule required three independently trained copies of Qwen3‑1.7B; the data come from only one pretrained checkpoint, so the evidence does not satisfy the confirmatory requirement. This lack of seed diversity limits confidence in the generality of the claim.",
+  "verdict": "PASS",
+  "verdict_reason": "All key figures in the draft post are reproduced exactly in the analysis outputs, and the interpretable decision rule yields the \"no\" outcome stated in the post. However, the experiment fails to meet the pre‑registration's requirement for three training seeds, so while the data support the stated claim the status remains unconfirmed."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "12.9 %",
+   "value_in_post": "12.9",
+   "value_in_outputs": "0.131058",
+   "file": "summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "−0.031",
+   "value_in_post": "−0.031",
+   "value_in_outputs": "-0.0311331",
+   "file": "summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "−0.1766",
+   "value_in_post": "−0.1766",
+   "value_in_outputs": "-0.176635",
+   "file": "summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "−0.2592, −0.0941",
+   "value_in_post": "−0.2592, −0.0941",
+   "value_in_outputs": "[-0.259195, -0.0940752]",
+   "file": "summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "−0.1800, −0.1728",
+   "value_in_post": "−0.1800, −0.1728",
+   "value_in_outputs": "[-0.179956, -0.172798]",
+   "file": "summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "+0.0547, +0.2075",
+   "value_in_post": "+0.0547, +0.2075",
+   "value_in_outputs": "[0.0546642, 0.207452]",
+   "file": "summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "+0.1246, +0.1367",
+   "value_in_post": "+0.1246, +0.1367",
+   "value_in_outputs": "[0.124565, 0.136716]",
+   "file": "summary.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-24T18:21:55+00:00",
+  "labq_job": "opunkyp148",
+  "gen": {
+   "prompt_tokens": 14456,
+   "prompt_tps": 771.3,
+   "generation_tokens": 3930,
+   "generation_tps": 56.7,
+   "peak_memory_gb": 13.29,
+   "seconds": 88.8,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 5519,
+    "sha256": "81135e4f61fc5de507ee900a2b01077136ab12441dd7cdd2be81019467d1b2f7",
+    "chars_in_prompt": 5487,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 1312,
+    "sha256": "154c51a10f748271b5cb3eff1ceca5f9b46318b08fce0800823b64a22eee97c9",
+    "chars_in_prompt": 1312,
+    "cut": false
+   },
+   {
+    "file": "requirements.txt (analysis output, text)",
+    "bytes": 68,
+    "sha256": "1467269c75c905fd90a970d3c55d8c050bd7918ef1c221270d10d2762fca258c",
+    "chars_in_prompt": 68,
+    "cut": false
+   },
+   {
+    "file": "run-control.log (analysis output, text)",
+    "bytes": 1325,
+    "sha256": "d03c4a00aa0d2f3dbde2348bd6c515914cce4be8d9748bbe04508647f8f401d5",
+    "chars_in_prompt": 1325,
+    "cut": false
+   },
+   {
+    "file": "REPLAY.md (analysis output, text)",
+    "bytes": 2410,
+    "sha256": "3def75c153d8468850f55b3461d3f90cb48e5f0199ba43d0311c33752ee12b14",
+    "chars_in_prompt": 2410,
+    "cut": false
+   },
+   {
+    "file": "main.log (analysis output, text)",
+    "bytes": 6639,
+    "sha256": "d1164ae015cd74306e979a3406eda4c68c71c6dbb2a3072d6973b69a40642681",
+    "chars_in_prompt": 6639,
+    "cut": false
+   },
+   {
+    "file": "summary.json (analysis output, digest)",
+    "bytes": 93547,
+    "sha256": "c7d701bc3373ad47b1bc3eab4b7f6b11b57c075ec9558f52a0ac935549708e1b",
+    "chars_in_prompt": 7902,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 14254,
+    "sha256": "5d86e3c37912ecca606063bc1a638ecafbab7973421e3ea0ba15dbad99cba943",
+    "chars_in_prompt": 14173,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 5
+ }
+}

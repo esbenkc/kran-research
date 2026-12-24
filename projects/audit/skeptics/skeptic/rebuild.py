@@ -49,6 +49,7 @@ for i in (1,2): check('pythia',i)
 def report(group):
     draws=[check(group,i) for i in (101,102,103)]
     T,N=np.stack([row[3:] for row in draws],axis=1)
+    print("weak, strong, negative, strong contribution, rest", (abs(T)<.05).sum(), (T<-.5).sum(), (T<0).sum(), T[T<-.5].sum()/T.size,T[T>=-.5].sum()/T.size)
     print('median T, share, mean T,N,K,H',np.median(T),N.mean()/T.mean(),T.mean(),N.mean(),(T-N).mean(),(2*N-T).mean())
     draws2=np.stack((T,2*N-T)).mean(-1)
     width=4.30265273*draws2.std(axis=1,ddof=1)/np.sqrt(3)

@@ -28,6 +28,8 @@ class Net:
         self.bos=cfg['eos_token_id']
         self.w={}
         for path in sorted(folder.glob('*.safetensors')):
+            if key=="main" and path.name=="model-00002-of-00002.safetensors":
+                continue  # Only lm_head.weight, byte-identical to embed_tokens (tied.py).
             for k,v in m.load(str(path)).items():
                 self.w[k.removeprefix('gpt_neox.').removeprefix('model.')]=v
                 m.eval(v)

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: f30570b3f2b7ef44f5f5a1c0510a76b04e4ee849
+sha256: 55363b488431aa80f22400347464daedca6f3d28a0a700c827e54cb24cf0ebef
+pushed: 2026-12-24T13:59:23Z
+branch: swarm/theory-1224-audit
+url: https://github.com/esbenkc/kran-research/blob/f30570b3f2b7ef44f5f5a1c0510a76b04e4ee849/projects/audit/PREREG.md
+-->
+
 # Does freezing the final RMSNorm remove at least half the per-example push-back in Qwen3-1.7B?
 
 2026-12-24. Scout forecast before data (room #49532, probability 0.60 for the joint prediction). No. Median rho lies between −0.50 and −0.15 and the final scale carries under 25%. The half question and the forecast have different thresholds.

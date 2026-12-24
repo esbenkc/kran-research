@@ -1,0 +1,33 @@
+pilot first head, mean KL 23 17.65489362180233
+F C retained lost gained 31 31 31 0 0
+intact failed ['dev0561'] mean margin 27.548899173736572 exact orientation null tail 4.656612873077393e-10
+greedy failed ['dev0561'] mean margin 14.890121400356293 exact orientation null tail 4.656612873077393e-10
+pilot passed, excluded from main
+seed 0 fixed [5, 28, 0, 23, 14, 20, 2, 4] reranked [5, 14, 0, 28, 23, 20, 19, 22]
+F static greedy 128 0 0 single range 128 128 eligible True catches (True, True)
+new switches fixed greedy 0 0 intact orientation null 2.938735877055719e-39
+mean probed A-B intact static greedy 27.98332166671753 -18.627813681960106 -20.2472423017025
+random 5/50/95 counts [ 77. 128. 128.] ratios [0.6015625 1.        1.       ]
+seed 1 fixed [23, 0, 2, 3, 4, 5, 8, 9] reranked [23, 22, 28, 2, 0, 5, 4, 14]
+F static greedy 127 2 1 single range 127 127 eligible True catches (True, True)
+new switches fixed greedy 0 0 intact orientation null 5.877471754111438e-39
+mean probed A-B intact static greedy 32.85269391536713 -18.922316282056272 -22.459409222006798
+random 5/50/95 counts [ 29.85 126.   127.  ] ratios [0.23503937 0.99212598 1.        ]
+seed 2 fixed [2, 0, 28, 23, 5, 14, 25, 22] reranked [2, 0, 5, 14, 15, 23, 25, 19]
+F static greedy 128 0 0 single range 109 128 eligible True catches (True, True)
+new switches fixed greedy 0 0 intact orientation null 2.938735877055719e-39
+mean probed A-B intact static greedy 24.05557842552662 -25.681350082159042 -25.481404192745686
+random 5/50/95 counts [  0.   78.5 128. ] ratios [0.         0.61328125 1.        ]
+REJECTED
+static greedy difference [[0.         0.         0.        ]
+ [0.01574803 0.00787402 0.00787402]
+ [0.         0.         0.        ]]
+means [0.00524934 0.00262467 0.00262467] t95 [-0.01733676 -0.00866838 -0.00866838] [0.02783545 0.01391772 0.01391772]
+undefined 0 paired prompt CI means [[0.         0.         0.        ]
+ [0.01322751 0.00793651 0.00793651]]
+0 fixed cutoff 23.542062453576364 tied at cutoff [4] random catches 1
+1 fixed cutoff 24.221658274531364 tied at cutoff [0, 2, 3, 4, 5, 8, 9, 14, 15, 18, 20, 21] random catches 3
+test0576 test0576 -28.29180145263672 33.92172622680664 20.774778366088867 -26.003366470336914 -27.82893180847168
+fixed only ['test0610']
+2 fixed cutoff 26.972263142466545 tied at cutoff [22] random catches 17
+shared random lists catching 0/1/2/3 starts [31, 18, 0, 1]

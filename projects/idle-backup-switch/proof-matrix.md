@@ -285,5 +285,9 @@
 | test detail | 2 | r47 | random eight | 128/128 | data/main/s2_1024.json |
 | test detail | 2 | r48 | random eight | 92/128 | data/main/s2_1024.json |
 | test detail | 2 | r49 | random eight | 118/128 | data/main/s2_1024.json |
+| skeptic | 0 | minimum single, fixed, reranked | none | 128, 0/128, 0/128 | skeptics/skeptic/rebuild.txt |
+| skeptic | 1 | minimum single, fixed, reranked | none | 127, 2/127, 1/127 | skeptics/skeptic/rebuild.txt |
+| skeptic | 2 | minimum single, fixed, reranked | none | 109, 0/128, 0/128 | skeptics/skeptic/rebuild.txt |
+| skeptic | - | catch on three starts | shared random eight | 1/50 | skeptics/skeptic/rebuild.txt |
 
 seed-level: minimum single count per 128 prompts 121.3333 [94.7713, 147.8954], static 0.005249 [-0.017337, 0.027835], greedy 0.002625 [-0.008668, 0.013918], static_minus_greedy 0.002625 [-0.008668, 0.013918] (95% Student t over three starts, df 2).

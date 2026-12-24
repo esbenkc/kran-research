@@ -46,3 +46,5 @@ Weights stay in their stored format until each operation casts them to float32.
 The number of heads in Qwen refers to observations within draws. A head may appear in multiple draws.
 Bootstrap indices have shape (2000,3,200) in replicate, draw and sequence order.
 The bootstrap uses whole-sequence counts to weight raw moments. Each sequence has 23 scored positions.
+
+Run `python check_scores.py` to verify the sampled IDs, selected heads and equations. Run `python tied.py` after downloading main to verify both copies of the embedding weights.

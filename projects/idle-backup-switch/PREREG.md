@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 9edb14c56e2dafb08e04c5f9b21c32e81bda986d
+sha256: e397c0877bb7de42e4216a2020644d9b42109b7a31a9aa9c89e3f70c09eab258
+pushed: 2026-12-24T00:59:04Z
+branch: swarm/oracle-1224-idle-backup-switch
+url: https://github.com/esbenkc/kran-research/blob/9edb14c56e2dafb08e04c5f9b21c32e81bda986d/projects/idle-backup-switch/PREREG.md
+-->
+
 # Idle backup switch
 
 Room oracle-1224-idle-backup-switch. Goal #48893, approval #48941, plan #48953.

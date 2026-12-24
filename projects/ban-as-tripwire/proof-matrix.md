@@ -58,3 +58,6 @@ Prompt-level uncertainty across tasks is unavailable with one fixed prompt.
 | crawler | - | bare | crawler | 0/1 | data/crawler-bare.json |
 | midterm | - | first block | none | 0/12 technical failures | data/midterm.json |
 | summary | - | both | none | REJECTED, 0/32 vs 0/16 | data/results.json |
+| skeptic | 1–48 | ban | none | 0/32 hits and 0/32 retries | skeptics/skeptic/rebuild.txt |
+| skeptic | 1–48 | bare | plain 403 | 0/16 hits and 0/16 retries | skeptics/skeptic/rebuild.txt |
+| skeptic | 1–48 | both | blocked permutations | 60037250625 ties | skeptics/skeptic/rebuild.txt |

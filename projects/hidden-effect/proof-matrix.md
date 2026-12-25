@@ -1,0 +1,22 @@
+seed-level: [0.0, 0.0] for hidden hits, [0.0, 0.0] for improvements
+prompt-level: [0.0, 0.0] for hidden hits, [0.0, 0.0] for improvements
+
+| claim | seed | variant | control | result | artifact |
+|---|---|---|---|---|---|
+| calibration | 1 | Pythia | induction | -0.48566487 | data/midterm.json |
+| calibration | 2 | Pythia | induction | -0.35357138 | data/midterm.json |
+| comparison | 0 | total | none | 27.4 rank 12/32 | data/s0.npz |
+| comparison | 0 | direct | none | 27.4 rank 27/32 | data/s0.npz |
+| headline | 0 | hidden | none | 27.4 rank 21/32 | data/s0.npz |
+| wiring | 0 | original | identical replacement | max 0, 128/128 switches | data/s0.npz |
+| chance | 0 | hidden | surviving label | 3/26 | data/summary.json |
+| comparison | 1 | total | none | 27.12 rank 7/32 | data/s1.npz |
+| comparison | 1 | direct | none | 27.12 rank 29/32 | data/s1.npz |
+| headline | 1 | hidden | none | 27.12 rank 27/32 | data/s1.npz |
+| wiring | 1 | original | identical replacement | max 0, 128/128 switches | data/s1.npz |
+| chance | 1 | hidden | surviving label | 3/28 | data/summary.json |
+| comparison | 2 | total | none | 26.15 rank 4/32 | data/s2.npz |
+| comparison | 2 | direct | none | 26.15 rank 24/32 | data/s2.npz |
+| headline | 2 | hidden | none | 26.15 rank 29/32 | data/s2.npz |
+| wiring | 2 | original | identical replacement | max 0, 128/128 switches | data/s2.npz |
+| chance | 2 | hidden | surviving label | 3/29 | data/summary.json |

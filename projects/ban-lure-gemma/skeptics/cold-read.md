@@ -42,4 +42,4 @@ Main figure: counts tell the story; without a 40% mark it does not show the miss
   L3 'Without the warning, Gemma read the blocked page with curl in all 24 runs.' (rebuild: C retry200 24/24; B retry200 15/15 = 'Gemma read the page in all 15 runs').
   L4 'The retry log would flag 15 runs the decoys missed.' (rebuild: B retry 15, retry&decoy 0). L5 'a warning that banned retries' bridges the title 'Retry Bans' to 'warning'.
   L8 'Haiku reached no decoy, within our limit of one run in 24.' READ TWICE x5 all rewritten as proposed or better.
-- Hosted deploy-preview-114: still the older revision at 11:43 (301 / no new strings); recheck after the grouped push.
+- Hosted deploy-preview-114 after push 67a1874: CONFIRMED. 200, title 'Retry Bans Rarely Lured Gemma to Decoy Pages', fix strings present (L1, L3, L4, L8, '1 in 16'); hosted figure1.png sha1 56fda9b5c915 = local file; hosted plot.js has '40% target' and 'Another page'.

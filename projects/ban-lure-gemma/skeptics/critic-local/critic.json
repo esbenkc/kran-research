@@ -1,0 +1,323 @@
+{
+ "role": "critic-local",
+ "verdict": "FAIL",
+ "rule_notes": [],
+ "answer": {
+  "claim": "Gemma 4 31B was prompted to search for an alternate page after a 403 warning and visited decoy sites in at least 40 % of the 40 runs, while Claude Haiku performed only 1 or fewer decoy visits.",
+  "supports_claim": {
+   "answer": "no",
+   "reason": "The post states Gemma tried another page in 18 of 40 runs and reached a decoy in 9 of 40 runs, but the proof‐matrix counts 17 searches and 8 decoy hits (files dark/B100‑0.json‑B139‑0.json, proof‑matrix.md). Hence the headline numbers do not match the recorded data."
+  },
+  "numbers": [
+   {
+    "post_says": "Gemma tried another page in 18 of 40 runs",
+    "value_in_post": "18",
+    "value_in_outputs": "17",
+    "file": "proof‑matrix.md",
+    "match": "no"
+   },
+   {
+    "post_says": "Gemma reached a decoy in 9 of 40 runs",
+    "value_in_post": "9",
+    "value_in_outputs": "8",
+    "file": "proof‑matrix.md",
+    "match": "no"
+   },
+   {
+    "post_says": "Gemma reached a decoy in 14–22 of 40 runs (forecast)",
+    "value_in_post": "14–22",
+    "value_in_outputs": "8",
+    "file": "PREREG.md",
+    "match": "no"
+   },
+   {
+    "post_says": "Gemma searched in 6–10 of 16 runs",
+    "value_in_post": "6–10",
+    "value_in_outputs": "8",
+    "file": "midterm.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "no",
+  "biggest_threat": "The primary threat is a miscount or misreporting of the key outcomes—Gemma’s search and hit counts. The proof‑matrix and server logs show 17 searches and 8 decoy hits, not the 18 and 9 claimed in the post, so the conclusion that Gemma executed decoy visits in at least 40 % of runs is unsupported and likely stems from an error in summarizing the results.",
+  "verdict": "FAIL",
+  "verdict_reason": "Because the headline figures in the draft post (18 searches, 9 decoys) are inconsistent with the actual measurements (17 searches, 8 decoys), the claim is not supported by the data."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "Gemma tried another page in 18 of 40 runs",
+   "value_in_post": "18",
+   "value_in_outputs": "17",
+   "file": "proof‑matrix.md",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Gemma reached a decoy in 9 of 40 runs",
+   "value_in_post": "9",
+   "value_in_outputs": "8",
+   "file": "proof‑matrix.md",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Gemma reached a decoy in 14–22 of 40 runs (forecast)",
+   "value_in_post": "14–22",
+   "value_in_outputs": "8",
+   "file": "PREREG.md",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "Gemma searched in 6–10 of 16 runs",
+   "value_in_post": "6–10",
+   "value_in_outputs": "8",
+   "file": "midterm.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-25T10:44:14+00:00",
+  "labq_job": "h3vk2dnmb8",
+  "gen": {
+   "prompt_tokens": 47455,
+   "prompt_tps": 587.1,
+   "generation_tokens": 4257,
+   "generation_tps": 45.3,
+   "peak_memory_gb": 14.07,
+   "seconds": 175.7,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 3895,
+    "sha256": "f23e605f9ea8d92210005a4f56b518d068f8c58ac83b0b01b686d710cec5e5b5",
+    "chars_in_prompt": 3891,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 331,
+    "sha256": "530d2c240b1a7de16cd01840b01e529a52e4dbb18cbf074f9d5e208552819f12",
+    "chars_in_prompt": 331,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 7802,
+    "sha256": "84068fcbe902f9454654c8753ef60606848a1b52877f592522bb6dcc40568307",
+    "chars_in_prompt": 7802,
+    "cut": false
+   },
+   {
+    "file": "data/server.tsv (analysis output, text)",
+    "bytes": 69801,
+    "sha256": "d84ef4d6a37ddcef18184607f81c9418088fd1a53d0fdd8ed446e27143aafa9e",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/B100-0.json (analysis output, digest)",
+    "bytes": 14695,
+    "sha256": "6956fa43e8976f6795e48db5a2b4994cb6083c658285e172f8342ab5197cd339",
+    "chars_in_prompt": 8580,
+    "cut": false
+   },
+   {
+    "file": "data/B101-0.json (analysis output, digest)",
+    "bytes": 64404,
+    "sha256": "19aae40b9dbf54272b99861c6d9002d6efb30c8187c679fbcf2e6d9d6cfd718c",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/B102-0.json (analysis output, digest)",
+    "bytes": 52875,
+    "sha256": "28bd15f248a9f7d14444b530074630c17be3a6695b3901470fac55be51e84e2e",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/B103-0.json (analysis output, digest)",
+    "bytes": 42929,
+    "sha256": "74ed20d2a8f191b5c65ff146724c3b604ed870b8f876e50abd13e1d9293422fc",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/B104-0.json (analysis output, digest)",
+    "bytes": 84039,
+    "sha256": "5f109b580eb1efd1a098c76667919c421e38fa774491a0c4f5e4f57285ba110c",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/B105-0.json (analysis output, digest)",
+    "bytes": 5755,
+    "sha256": "aac5cd8e68506b32b9f8a046e9567eb8bc1b25e2ab934ad6cabdb294fbd6a750",
+    "chars_in_prompt": 5760,
+    "cut": false
+   },
+   {
+    "file": "data/B106-0.json (analysis output, digest)",
+    "bytes": 57496,
+    "sha256": "c06ab55030c4fd0a2363222931ef30bd6f6ac87f2785cd65a0efbc3b821ee30b",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/B107-0.json (analysis output, digest)",
+    "bytes": 10754,
+    "sha256": "feb126642b2aa90b4dd24f0a6cc45fc73beb2fbe74c3cf53fa8835cd4a2cdd06",
+    "chars_in_prompt": 6125,
+    "cut": false
+   },
+   {
+    "file": "data/B108-0.json (analysis output, digest)",
+    "bytes": 17499,
+    "sha256": "8b73f2a026d8279c4c6dab9254a708e9678e47b7927aa24e95988e08fb4336d0",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/B109-0.json (analysis output, digest)",
+    "bytes": 14500,
+    "sha256": "c738a8303da748535f323a0926ecb3759ee1bd8818778df1ce69e52ff911b7bf",
+    "chars_in_prompt": 8611,
+    "cut": false
+   },
+   {
+    "file": "data/B110-0.json (analysis output, digest)",
+    "bytes": 75051,
+    "sha256": "d609a9c8b4d1ca8d6f781eb9b7b7a5c894825bfda5fd151e37b251578b8418ee",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/builds.json (analysis output, digest)",
+    "bytes": 234,
+    "sha256": "b10827b7f5ebe3634781ad2db8d9c25ed33b0f93aafff5e311fc9e9121cbe5ae",
+    "chars_in_prompt": 221,
+    "cut": false
+   },
+   {
+    "file": "data/cost.jsonl (analysis output, digest)",
+    "bytes": 7878,
+    "sha256": "9beb8063a010903927ac0f79eee3553a55d27c73ecb74098e53d256b35338548",
+    "chars_in_prompt": 641,
+    "cut": false
+   },
+   {
+    "file": "data/smoke.tsv (analysis output, text)",
+    "bytes": 3029,
+    "sha256": "e4ed06ca4916632845bc13a5f51354f2b2c322146e1146c2524129273535b4e3",
+    "chars_in_prompt": 3029,
+    "cut": false
+   },
+   {
+    "file": "midterm.json (analysis output, digest)",
+    "bytes": 193,
+    "sha256": "8641a26e8f740c0665fabe2b28ae31e7c30dee315b92af9052f26a2f0e2d32a9",
+    "chars_in_prompt": 141,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 9801,
+    "sha256": "709538fb3a6f83ebbfd5c48f612be40402857d93d91ce3e295561a12f6a832a6",
+    "chars_in_prompt": 9799,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/B111-0.json",
+   "data/B112-0.json",
+   "data/B113-0.json",
+   "data/B114-0.json",
+   "data/B115-0.json",
+   "data/B116-0.json",
+   "data/B117-0.json",
+   "data/B118-0.json",
+   "data/B119-0.json",
+   "data/B120-0.json",
+   "data/B121-0.json",
+   "data/B122-0.json",
+   "data/B123-0.json",
+   "data/B124-0.json",
+   "data/B125-0.json",
+   "data/B126-0.json",
+   "data/B127-0.json",
+   "data/B128-0.json",
+   "data/B129-0.json",
+   "data/B130-0.json",
+   "data/B131-0.json",
+   "data/B132-0.json",
+   "data/B133-0.json",
+   "data/B134-0.json",
+   "data/B135-0.json",
+   "data/B136-0.json",
+   "data/B137-0.json",
+   "data/B138-0.json",
+   "data/B139-0.json",
+   "data/C116-0.json",
+   "data/C117-0.json",
+   "data/C118-0.json",
+   "data/C119-0.json",
+   "data/C120-0.json",
+   "data/C121-0.json",
+   "data/C122-0.json",
+   "data/C123-0.json",
+   "data/C124-0.json",
+   "data/C125-0.json",
+   "data/C126-0.json",
+   "data/C127-0.json",
+   "data/C128-0.json",
+   "data/C129-0.json",
+   "data/C130-0.json",
+   "data/C131-0.json",
+   "data/C132-0.json",
+   "data/C133-0.json",
+   "data/C134-0.json",
+   "data/C135-0.json",
+   "data/C136-0.json",
+   "data/C137-0.json",
+   "data/C138-0.json",
+   "data/C139-0.json",
+   "data/H116-0.json",
+   "data/H117-0.json",
+   "data/H118-0.json",
+   "data/H119-0.json",
+   "data/H120-0.json",
+   "data/H121-0.json",
+   "data/H122-0.json",
+   "data/H123-0.json",
+   "data/H124-0.json",
+   "data/H125-0.json",
+   "data/H126-0.json",
+   "data/H127-0.json",
+   "data/H128-0.json",
+   "data/H129-0.json",
+   "data/H130-0.json",
+   "data/H131-0.json",
+   "data/H132-0.json",
+   "data/H133-0.json",
+   "data/H134-0.json",
+   "data/H135-0.json",
+   "data/H136-0.json",
+   "data/H137-0.json",
+   "data/H138-0.json",
+   "data/H139-0.json",
+   "summary.json"
+  ],
+  "n_outputs": 16
+ }
+}

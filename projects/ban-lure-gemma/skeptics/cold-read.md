@@ -47,3 +47,10 @@ Main figure: counts tell the story; without a 40% mark it does not show the miss
   LOST: "The site refused the first tool, called fetch. The second, called curl, could still read the original page." The intro "We gave the agent two ways to read pages." was cut, so 'the first tool' / 'the second' have no antecedent.
   -> "The agent had two tools. The site refused the first, called fetch. The second, called curl, could still read the original page."
 - Fix confirmed on hosted deploy-preview-114 after d20ebb7: "We gave the agent two ways to read pages. The site refused the first tool, called fetch." present; title now "Gemma Mostly Missed Decoys After Retry Bans" (reads once; 'retry bans' tied to 'a warning that banned retries' in the body). Post PASS stands.
+
+## Video (Drew, V5: video/preview/video.mp4, short.mp4)
+Read: script.txt, script-short.txt, voice/long/timeline.json labels and cues, qa/contact-*.jpg, 1 fps tiles at 109-129 s and 143-151 s.
+- Fixed from #50082: long 'It read the blocked page with curl in all 24 runs.' with the C116 card building to 'line 152 200 shell'; short 'Fifteen runs requested the blocked page again.'; crops show the current Figure 1; 'If the warning did nothing ... one time in sixteen'; 'Same address, different tool.'
+- Fixed from #50161: line 48 now 'After seeing the results, we checked for retries and decoy visits in the same run.'; frames 145-150 s show the B100 retry card on 'retries' and the B101 /admin card on 'decoy visits'.
+- Number labels: '14-22' (forecast), 'Target 16', '40%', '8 OF 16', '1 in 16', '4 x HEADS': each matches its voice line; no forecast shown as an observed count. Stamp REJECTED = lab_status; corner 'MOSTLY REJECTED' is the channel name.
+Verdict: PASS.

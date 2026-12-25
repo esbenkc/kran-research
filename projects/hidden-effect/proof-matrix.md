@@ -30,3 +30,6 @@ prompt-level: [0.0, 0.0] for hidden hits, [0.0, 0.0] for improvements
 | exploratory | 2 | free total | exclude blocked | 26.15 rank 1/29 | data/free.json |
 | exploratory | 2 | free direct | exclude blocked | 26.15 rank 22/29 | data/free.json |
 | exploratory | 2 | free hidden | exclude blocked | 26.15 rank 29/29 | data/free.json |
+| exploratory | 0 | full hidden top three | none | total effects 26.10 -0.011860, 27.14 +0.002331, 26.6 -0.008112, 2/3 negative | data/summary.json |
+| exploratory | 1 | full hidden top three | none | total effects 26.11 -0.028874, 26.9 -0.017606, 26.7 -0.016320, 3/3 negative | data/summary.json |
+| exploratory | 2 | full hidden top three | none | total effects 26.7 -0.006434, 26.4 -0.005277, 27.0 -0.003568, 3/3 negative | data/summary.json |

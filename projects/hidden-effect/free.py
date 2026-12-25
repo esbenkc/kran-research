@@ -44,4 +44,14 @@ for row in runs:
             f"| exploratory | {row['seed']} | free {key} | exclude blocked | "
             f"{row['target']} rank {row[key]['rank']}/{row['eligible']} | data/free.json |"
         )
+# Descriptive check requested at cold read. No thresholds enter selection.
+for run in json.loads(Path("data/summary.json").read_text())["runs"]:
+    picks = sorted(run["heads"], key=lambda h: h["hidden_rank"])[:3]
+    totals = [h["total"] for h in picks]
+    assert [h["head"] for h in picks] == runs[run["seed"]]["hidden"]["picks"]
+    detail = ", ".join(f"{h['head']} {h['total']:+.6f}" for h in picks)
+    lines.append(
+        f"| exploratory | {run['seed']} | full hidden top three | none | "
+        f"total effects {detail}, {sum(v < 0 for v in totals)}/3 negative | data/summary.json |"
+    )
 matrix.write_text("\n".join(lines) + "\n")

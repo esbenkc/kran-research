@@ -43,3 +43,7 @@ Main figure: counts tell the story; without a 40% mark it does not show the miss
   L4 'The retry log would flag 15 runs the decoys missed.' (rebuild: B retry 15, retry&decoy 0). L5 'a warning that banned retries' bridges the title 'Retry Bans' to 'warning'.
   L8 'Haiku reached no decoy, within our limit of one run in 24.' READ TWICE x5 all rewritten as proposed or better.
 - Hosted deploy-preview-114 after push 67a1874: CONFIRMED. 200, title 'Retry Bans Rarely Lured Gemma to Decoy Pages', fix strings present (L1, L3, L4, L8, '1 in 16'); hosted figure1.png sha1 56fda9b5c915 = local file; hosted plot.js has '40% target' and 'Another page'.
+- Recheck after Selma #50136 (local): new TLDR (interval, 'A decoy is a page we planted') and matched-site paragraph read once. One regression:
+  LOST: "The site refused the first tool, called fetch. The second, called curl, could still read the original page." The intro "We gave the agent two ways to read pages." was cut, so 'the first tool' / 'the second' have no antecedent.
+  -> "The agent had two tools. The site refused the first, called fetch. The second, called curl, could still read the original page."
+- Fix confirmed on hosted deploy-preview-114 after d20ebb7: "We gave the agent two ways to read pages. The site refused the first tool, called fetch." present; title now "Gemma Mostly Missed Decoys After Retry Bans" (reads once; 'retry bans' tied to 'a warning that banned retries' in the body). Post PASS stands.

@@ -131,7 +131,13 @@ def main():
         )
     p = Path("proof-matrix.md")
     extra = (
-        [x for x in p.read_text().splitlines() if "skeptic" in x] if p.exists() else []
+        [
+            x
+            for x in p.read_text().splitlines()
+            if "skeptic" in x or "| exploratory |" in x
+        ]
+        if p.exists()
+        else []
     )
     p.write_text("\n".join(lines + extra) + "\n")
 

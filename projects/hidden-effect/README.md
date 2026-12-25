@@ -60,3 +60,11 @@ The primary ranks use signed prompt means. Stable sorting preserves layer
 and head order. In summary.json the two interval rows give top-three hit
 fraction and strict improvement fraction, in that order. The seed and
 prompt resamples are separate. Neither resamples the public labels.
+
+## Exploratory comparison requested in final review
+
+After seeing the primary result, we also removed the heads blocked in the
+parent experiment before sorting each list. Run `python free.py` after
+`python report.py` to regenerate data/free.json and its matrix rows.
+The eligible set was available before retraining. We chose to test this
+baseline after seeing the labels and scores. It has no role in the status.

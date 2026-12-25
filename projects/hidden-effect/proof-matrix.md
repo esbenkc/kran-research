@@ -21,3 +21,12 @@ prompt-level: [0.0, 0.0] for hidden hits, [0.0, 0.0] for improvements
 | wiring | 2 | original | identical replacement | max 0, 128/128 switches | data/s2.npz |
 | chance | 2 | hidden | surviving label | 3/29 | data/summary.json |
 | rebuild | - | independent ranks | eligible labels | 0 hits and gains, 693/21112 null ≥2 hits | skeptics/skeptic/result.txt |
+| exploratory | 0 | free total | exclude blocked | 27.4 rank 6/26 | data/free.json |
+| exploratory | 0 | free direct | exclude blocked | 27.4 rank 24/26 | data/free.json |
+| exploratory | 0 | free hidden | exclude blocked | 27.4 rank 21/26 | data/free.json |
+| exploratory | 1 | free total | exclude blocked | 27.12 rank 3/28 | data/free.json |
+| exploratory | 1 | free direct | exclude blocked | 27.12 rank 27/28 | data/free.json |
+| exploratory | 1 | free hidden | exclude blocked | 27.12 rank 27/28 | data/free.json |
+| exploratory | 2 | free total | exclude blocked | 26.15 rank 1/29 | data/free.json |
+| exploratory | 2 | free direct | exclude blocked | 26.15 rank 22/29 | data/free.json |
+| exploratory | 2 | free hidden | exclude blocked | 26.15 rank 29/29 | data/free.json |

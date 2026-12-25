@@ -20,3 +20,4 @@ prompt-level: [0.0, 0.0] for hidden hits, [0.0, 0.0] for improvements
 | headline | 2 | hidden | none | 26.15 rank 29/32 | data/s2.npz |
 | wiring | 2 | original | identical replacement | max 0, 128/128 switches | data/s2.npz |
 | chance | 2 | hidden | surviving label | 3/29 | data/summary.json |
+| rebuild | - | independent ranks | eligible labels | 0 hits and gains, 693/21112 null ≥2 hits | skeptics/skeptic/result.txt |

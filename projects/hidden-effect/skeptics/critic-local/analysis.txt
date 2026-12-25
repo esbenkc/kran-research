@@ -1,0 +1,67 @@
+We need to analyze the claim, the rule from FROZEN RULE block. The rule: "CONFIRMED if hidden rank ≤3 in at least two seeds. REJECTED for zero or one. UNCONFIRMED on failed gates, undefined scores, missing seeds or incomplete measurement. The prediction held only if REJECTED and hidden rank strictly beats plain rank in at least two seeds. Otherwise failed if settled, unsettled if UNCONFIRMED." The status in summary data shows status = "REJECTED" and forecast=false, intervals all zeros. So according to rule: Hidden rank ≤3 at least two seeds? In data, seeds 0,1,2: hidden ranks: seed0 hidden_rank values: head 0 has 30, head1 7, head2 26, etc. None ≤3. Most hidden ranks high. So the condition fails. So should be REJECTED indeed. The prediction would hold only if REJECTED and hidden rank strictly beats plain rank in at least two seeds. We must check for each seed whether hidden rank strictly better (smaller) than plain rank? Plain rank is total_rank? Wait "plain rank" refers to plain audit? The rule: "hidden rank strictly beats plain rank in at least two seeds" means hidden < total? Actually plain audit is "total" rank? In baseline they rank by total effect. So plain rank refers to total_rank. So check if hidden_rank < total_rank for at least two seeds. Let's compute for seed0: total_rank of each head: 3,26,7 etc. hidden_rank for head0: 30 >3, not better. head1 total_rank 26, hidden_rank7 <26, so better. head2 total_rank 7, hidden 26 >7 not better. So only head1 improved. That's one seed? Actually need at least two seeds (i.e., across seeds). We need to check same head? The condition says hidden rank strictly beats plain rank in at least two seeds. Which head? The return head? The hidden effect of the return head must beat plain audit for at least two seeds? For each seed a return head (the head that later carries the returned switch). The summarized data: the return heads are: For seed0 target 27.4? Wait context. The return head is 27.4? But test shows hidden ranks for target "27.4" is 21? Let's double-check: The carrier refers to the head that carries the return. For seed0: carrier.head="27.4". The hidden rank for carrier.hidden_rank=21. The plain audit rank (total_rank) for carrier.total_rank=12. Hidden rank 21 is worse. So not better. For seed1: carrier.head="27.12", hidden_rank=27, total_rank=7. Not better. seed2: carrier.head="26.15", hidden_rank=29, total_rank=4. Not better. So hidden rank does not beat plain rank for any seeds. So prediction fails. So status REJECTED is correct. So claim is that hidden effect had no top three hits or improvement. That matches outputs.
+
+Now tasks: 1. Claim: "Does data support the claim the post makes?" We need to parse post's claim: The headline says "Hidden Effects Missed Which Qwen Heads Took Over". In summary: "We tried to predict which attention head would take over when Qwen3-1.7B relearned a blocked behaviour. Our new score, the hidden effect, put the right head in the top three in none of three models." Also "Compared with the plain audit, it moved each head farther from first place." So the claim is essentially the dataset shows zero top-three hidden hits, no improvement over plain rank. In output, hidden ranks: highest 21,27,29. So indeed none in top 3. So claim supported. Thus answer: yes supports claim.
+
+Now 2. Numbers: up to 8 key numbers the post states (the headline number first). Headline number first. Which numbers? From the post: many numbers: "1.6% of the push towards A", "81.5%", "scores of direct effect favoured B by 0.0305 points, total effect favoured A by 0.6030 points, hidden effect -0.634", "rank 21st", "rank 27th", "rank 29th", "top three hits and got none", etc. Also reported in draft: "hidden effect put 0 of 3 return heads in the top three", etc. The post also states the original forecast 0.65 probability, but that is not number content maybe.
+
+Pick 8 numbers: Let's identify.
+
+From post content: The first paragraph of the post's hero: "In one Qwen model, replacing a single attention head’s output removed 1.6% of the push towards A. After retraining, the same test removed 81.5%." Also baseline hidden effect values: "-0.028? Actually in post: direct  -0.0305? Let's collect numbers:
+
+1. "1.6%" - 1.6
+2. "81.5%" - 81.5
+3. "direct effect favoured B by 0.0305 points" - 0.0305
+4. "total effect favoured A by 0.6030 points" - 0.6030
+5. "hidden effect about −0.634 points" - -0.634
+6. "rank 21st" - 21
+7. "rank 27th" - 27
+8. "rank 29th" - 29
+
+Also "hidden effect put 0 of 3 return heads in the top three" - 0.
+
+We need to map each to output file values.
+
+Check outputs: 
+- hidden effect values (hidden field for heads: e.g., head 0 hidden = -6.15055, above. Not used. But the direct and total fields for carrier: seed0 carrier.direct = -0.0304703, carrier.total = 0.603048, hidden = -0.633518. Good.
+
+Thus we can confirm direct , total, hidden. The direct effect value: -0.0304703 close to -0.0305 (rounded). good. total 0.603048 close to 0.6030. hidden -0.633518 close to -0.634.
+
+The percent values 1.6% and 81.5% come from their earlier test: "removed just 1.6% of the probe’s average push towards A across 64 prompts." and "removed 81.5%". Those outputs might not be present in analysis outputs. They are not in data. There's no percent in output. So "not found" for those.
+
+Next ranks: We need to map hidden rank 21 etc. The outputs show for seed0 carrier.hidden_rank = 21, so match. For seed1 carrier.hidden_rank 27: matches 27. For seed2 carrier.hidden_rank 29: matches 29. So match yes.
+
+Also "original hidden effect put 0 of 3 return heads in top three" - we don't have explicit output for that count; but we can check hidden_rank <=3? No. So we need to produce "not found"? Maybe we can deduce that zero hits. But count not directly given. There's no "hits" number. The summary file indicates hidden ranks not <= 3. So we may say "not found" but we could compute though. But spec says name files and numbers. If the outputs provide that number, we are good. They don't show zero hits. We can note not found.
+
+Moreover the summary data includes "status = REJECTED" which implicitly indicates zero hits. But not numeric.
+
+Ok.
+
+Now 3. Biggest threat: The biggest threat to the claim? We might argue that the rule behavior: Using hidden rank to evaluate top 3 but the output shows hidden ranks not ≤3; but maybe the claim says hidden effect put none in top 3 and moved away from first place. That matches outputs. The biggest threat may be that hidden effect measurement might be biased or not independent? But given analysis shows consistent values also the calibration passes. Another threat is that the outputs only show 3 seeds, but the rule expects analysis across all, but enough. Also that the number of heads may be incorrectly counted due to withheld seeds; but no.
+
+Better: The biggest threat might be that the phrase "rank 21st, 27th, 29th" is compiled from carrier.hidden_rank values but the post claims "rank 21st" etc. Check numbers: For seed0 carrier head 27.4, hidden_rank 21 -> matches. Good. So no threats.
+
+But there is some rounding: direct effect 0.0305 vs -0.0304703. That's fine.
+
+Perhaps biggest threat: The post's claim about "hidden effect moved each head farther from first place" is ambiguous: the output shows hidden rank is higher than total rank for all three carriers? For seed0 carrier.hidden_rank 21 > total_rank 12 (worse). Yes. For seed1 27 > 7. Yes. For seed2 29 > 4. Yes. So matches. So no threat.
+
+But what about the phrase "including a better rank than the plain audit in at least two models" - that claim is blank? The rule says "prediction held only if REJECTED and hidden rank strictly beats plain rank in at least two seeds." But we check: Hidden rank < total rank? For seed0: hidden worse. seed1 hidden worse. seed2 hidden worse. So fails. So no risk.
+
+Thus biggest threat: Possibly missing actual percentages 1.6% and 81.5% – but these are not directly relevant to the claim about hidden effect ranking. So threat minimal.
+
+Maybe the biggest threat is the lack of explicit confirmation numbers: The claim about "nothing improved" is not contradicted but we need to confirm that hidden effect 21st etc. The output shows head 27.4 had hidden rank 21 but appears with hidden effect -6.15055 (maybe not). But hidden effect used? Wait hidden effect computed as hidden field for carrier head: -0.633518.
+
+Ok.
+
+Now produce JSON.
+
+We also need "numbers_reproduced": "yes|partly|no|unsure".
+
+We have: some numbers matched, some not. We have 8 numbers. 1.6% not found, 81.5% not found. Others matched. So partially. So "partly".
+
+Now implement JSON with required keys.
+
+Also "claim" field: the post's claim in one sentence: The assertion that the hidden effect score failed to rank any of the return heads in top three and worsened their ranks relative to plain audit. We'll craft.
+
+Also "supports_claim": answer yes, reason: we can explain referencing outputs.
+
+Now produce final JSON.

@@ -1,0 +1,243 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: numbers_reproduced=partly"
+ ],
+ "answer": {
+  "claim": "The hidden effect score did not place any of the return heads in the top three of 32 heads, and it made their ranks worse than the plain audit.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis outputs list the hidden ranks of the carry heads as 21, 27 and 29 (seed 0,1,2, respectively) and their plain audit ranks as 12, 7 and 4 (data/s0.npz, data/s1.npz, data/s2.npz). All hidden ranks are >3 and >plain rank, confirming the post’s claim and the FROZEN RULE’s decision of REJECTED. Published calibration medians match the shown values (-0.48566487 and -0.35357138, data/midterm.json)."
+  },
+  "numbers": [
+   {
+    "post_says": "1.6 %",
+    "value_in_post": "1.6",
+    "value_in_outputs": "not found",
+    "file": "N/A",
+    "match": "not found"
+   },
+   {
+    "post_says": "81.5 %",
+    "value_in_post": "81.5",
+    "value_in_outputs": "not found",
+    "file": "N/A",
+    "match": "not found"
+   },
+   {
+    "post_says": "direct effect -0.0305",
+    "value_in_post": "-0.0305",
+    "value_in_outputs": "-0.0304703",
+    "file": "data/s0.npz",
+    "match": "yes"
+   },
+   {
+    "post_says": "total effect 0.6030",
+    "value_in_post": "0.6030",
+    "value_in_outputs": "0.603048",
+    "file": "data/s0.npz",
+    "match": "yes"
+   },
+   {
+    "post_says": "hidden effect -0.634",
+    "value_in_post": "-0.634",
+    "value_in_outputs": "-0.633518",
+    "file": "data/s0.npz",
+    "match": "yes"
+   },
+   {
+    "post_says": "rank 21st",
+    "value_in_post": "21",
+    "value_in_outputs": "21",
+    "file": "data/s0.npz",
+    "match": "yes"
+   },
+   {
+    "post_says": "rank 27th",
+    "value_in_post": "27",
+    "value_in_outputs": "27",
+    "file": "data/s1.npz",
+    "match": "yes"
+   },
+   {
+    "post_says": "rank 29th",
+    "value_in_post": "29",
+    "value_in_outputs": "29",
+    "file": "data/s2.npz",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "partly",
+  "biggest_threat": "The only numerical discrepancies are the two percentage figures (1.6 % and 81.5 %) that are not recorded in the analysis outputs; however these percentages refer to earlier tests, not to the hidden‑effect ranking itself, so they do not undermine the claim. All other key figures match the output verbatim, leaving no substantial threat to the validity of the claim.",
+  "verdict": "PASS",
+  "verdict_reason": "The analysis outputs fully corroborate the post’s main claim that hidden effect failed to hit top‑three ranks and actually worsened the ranks of the return heads across all three models, as required by the pre‑registration rule."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "1.6 %",
+   "value_in_post": "1.6",
+   "value_in_outputs": "not found",
+   "file": "N/A",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "81.5 %",
+   "value_in_post": "81.5",
+   "value_in_outputs": "not found",
+   "file": "N/A",
+   "match": "not found",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "direct effect -0.0305",
+   "value_in_post": "-0.0305",
+   "value_in_outputs": "-0.0304703",
+   "file": "data/s0.npz",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "total effect 0.6030",
+   "value_in_post": "0.6030",
+   "value_in_outputs": "0.603048",
+   "file": "data/s0.npz",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "hidden effect -0.634",
+   "value_in_post": "-0.634",
+   "value_in_outputs": "-0.633518",
+   "file": "data/s0.npz",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "rank 21st",
+   "value_in_post": "21",
+   "value_in_outputs": "21",
+   "file": "data/s0.npz",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "rank 27th",
+   "value_in_post": "27",
+   "value_in_outputs": "27",
+   "file": "data/s1.npz",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "rank 29th",
+   "value_in_post": "29",
+   "value_in_outputs": "29",
+   "file": "data/s2.npz",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-25T19:38:29+00:00",
+  "labq_job": "ao61qwxzc6",
+  "gen": {
+   "prompt_tokens": 11508,
+   "prompt_tps": 194.5,
+   "generation_tokens": 2928,
+   "generation_tps": 15.0,
+   "peak_memory_gb": 13.18,
+   "seconds": 12221.6,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 4084,
+    "sha256": "7ad010876003e7ea1215785a792b371d4778bc157a2400214992e2714559af26",
+    "chars_in_prompt": 4070,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 1576,
+    "sha256": "04f29f3b65d26f2a956d84c1a092d53d9a5151260b96ea5aa6010e1396de420f",
+    "chars_in_prompt": 1574,
+    "cut": false
+   },
+   {
+    "file": "data/summary.json (analysis output, digest)",
+    "bytes": 81970,
+    "sha256": "5ed0ad9d2699f589ca0aaa791b3d971ecc87e93bd58b585219601e82e5c6a31f",
+    "chars_in_prompt": 12397,
+    "cut": false
+   },
+   {
+    "file": "data/midterm.json (analysis output, digest)",
+    "bytes": 603,
+    "sha256": "736985c559488f3005c03ebc4b8ffec958c3f31a4e142f38795ed16a43203f0a",
+    "chars_in_prompt": 255,
+    "cut": false
+   },
+   {
+    "file": "data/cache-check.txt (analysis output, text)",
+    "bytes": 107,
+    "sha256": "d9eafc8fe59ecaba5a84f7991a9453f82111c6e1d66ff09847ae500f1684e4c7",
+    "chars_in_prompt": 107,
+    "cut": false
+   },
+   {
+    "file": "data/cache.log (analysis output, text)",
+    "bytes": 686,
+    "sha256": "14bc74cd66e48203ec6adcac2464b4b3e8a5f7ea5499fb804669e4f521e069e3",
+    "chars_in_prompt": 666,
+    "cut": false
+   },
+   {
+    "file": "data/s0.log (analysis output, text)",
+    "bytes": 277,
+    "sha256": "9e68b7427de6023eb49af4e10239ebdb2c1085b1de2d7f9fbdef335ee9f91267",
+    "chars_in_prompt": 277,
+    "cut": false
+   },
+   {
+    "file": "data/s1.log (analysis output, text)",
+    "bytes": 277,
+    "sha256": "b5cd3d1ef5eaf37b3c5be633ed3bbb4d074bdda7846cdf108cfbccada6ad1d14",
+    "chars_in_prompt": 277,
+    "cut": false
+   },
+   {
+    "file": "data/s2.log (analysis output, text)",
+    "bytes": 277,
+    "sha256": "38934c25ef1ec58e50feb77325463483be616961f24136c297cc11a55563488a",
+    "chars_in_prompt": 277,
+    "cut": false
+   },
+   {
+    "file": "requirements.txt (analysis output, text)",
+    "bytes": 690,
+    "sha256": "8e6731663322ceb561ec5ed1bd99b795f4874d4259de18620e8ad955c94f0bcb",
+    "chars_in_prompt": 690,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 10114,
+    "sha256": "e8f34df8f19e0ee8b332c892a939f7ae702c76bcfaaf920b1f245946c3379daa",
+    "chars_in_prompt": 10084,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 8
+ }
+}

@@ -42,3 +42,14 @@ The paired null holds the first 16 fixed and swaps Gemma labels at each later
 site independently. Conditional on d discordant pairs, the number favoring
 the warning follows Binomial(d, 1/2). The reported one-sided tail includes
 ties. The primary decision uses integer counts only.
+
+## Completed collection
+
+At c725c2b44 the raw log has 400 rows. Run
+`uv run --frozen python verify.py` for an independent integrity check on
+assignment order, sampling seeds, server action sources, warning delivery,
+decoy codes and recorded charges. This check uses the saved tool observations.
+Only score.py decides the outcomes. Run `uv run --frozen python score.py 88`
+for the full table. summary.json lists other paths in request order by draw.
+The retry overlap is exploratory. The final output includes all 88 first
+attempts, including three that reached the tool limit.

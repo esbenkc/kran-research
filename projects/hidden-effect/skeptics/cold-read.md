@@ -47,3 +47,15 @@ Yes for the miss (title + "found 0 of 3" + filled dots far right of the strip). 
 - READ TWICE: title kept (hook limit; accepted). 1.6% line, exploratory line, duplicate question (cut), legend 'rank before retraining' (plot.js:46), caption, expectation line: all fixed.
 - Figure 1 fixed: card 'Picks by hidden effect'; 'B-to-A' and 'shortlist' gone; subtitle now a statement.
 - New, small (not blocking): "Head 10 in layer 26 came first" needs "In model 1,". TLDR "the hidden effect, missed the top three" -> "did not put the head that took over in its top three in any model".
+
+## Re-read after final tightening (preview.html, Selma #50458)
+- LOST (new): "The plain audit could never score a hit. The earlier test had blocked all nine picks. All nine picks by hidden effect were free." Same phrase "all nine picks" means two different sets in back-to-back sentences; reads as a contradiction. -> "The earlier test had blocked all nine of the plain audit's picks."
+- LOST (new): the line "We call ... the change in answer a switch" was cut, yet "Once the switch returned" (noun) and the question's "returned switch" still rely on it. -> add "We call this change in answer a switch." Also "We trained three copies" lost "of Qwen3-1.7B".
+- Fixed: "In model 1, head 10 in layer 26 came first"; TLDR "put none of those heads in the top three".
+
+## Final confirmation (preview.html 06:19)
+- Fixed: "The earlier test had blocked all nine of the plain audit's picks."
+- Fixed: "We call this change in answer a switch."
+- Fixed: "We trained three copies of Qwen3-1.7B".
+- Optional: "All nine picks had total effects within 0.03 points of zero" could say "All nine hidden-effect picks" (the plain audit's picks are also "picks" two paragraphs later). Not blocking.
+Verdict: PASS.

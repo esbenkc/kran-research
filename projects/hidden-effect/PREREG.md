@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 4e4c4389af170d7a3da2c6027b9003a282e8d838
+sha256: a83b4162368715a1d4b19477d855fe346ea52fed81885a92759ea0fa88e7ff7c
+pushed: 2026-12-25T13:59:17Z
+branch: swarm/theory-1225-hidden-effect
+url: https://github.com/esbenkc/kran-research/blob/4e4c4389af170d7a3da2c6027b9003a282e8d838/projects/hidden-effect/PREREG.md
+-->
+
 # Does the hidden effect put the later return head among three of 32 heads in at least two of three Qwen3-1.7B models?
 
 2026-12-25. The forecast in #50175 has probability 0.65. No, at most one hit, but a better rank than the plain audit in at least two models. This is a retrospective test. The three target identities are public. We use only the original models to score heads.

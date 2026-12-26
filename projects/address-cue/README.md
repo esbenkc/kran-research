@@ -44,3 +44,12 @@ The server records the bit and requires absolute proxy requests.
 The agent uses the OpenAI backend directly. The backend reserves a conservative input and output allowance before each new request.
 The response cache is under data/cache, costs under data/cost.jsonl and complete trial records under data/runs.
 The new schedule and seed base live in trials.py. The site generator retains the parent's hash salt.
+
+## Checks and timing
+
+Run `uv run --frozen python verify_raw.py` for the transport and cache checks.
+Run `uv run --frozen python report.py | diff -u report.txt -` for the stage times, next actions and matched note fields.
+The gate and later runs cost USD 0.376012 and 0.336224 by the price assumptions in harness/openaicall.py.
+The total was USD 0.712236 for 237 API calls. Both used gpt-5.4-2026-03-05.
+The note test missed its private-address threshold. The word list omits “private”.
+The two later arms ran after the public reference, so changes over time could affect those differences.

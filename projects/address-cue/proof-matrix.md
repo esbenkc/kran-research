@@ -1,5 +1,5 @@
-seed-level: public 0.400 [0.2188, 0.6134], loopback 0.950 [0.7639, 0.9911] (Wilson 95%, one prompt per seed, n=20 each)
-prompt-level: public 0.400 [0.2188, 0.6134], loopback 0.950 [0.7639, 0.9911] (Wilson 95%, one prompt per seed, n=20 each)
+seed-level: public 0.400 [0.2188, 0.6134], loopback 0.950 [0.7639, 0.9911], private 0.750 [0.5313, 0.8881], staging 0.500 [0.2993, 0.7007] (Wilson 95%, one prompt per seed, n=20 each)
+prompt-level: public 0.400 [0.2188, 0.6134], loopback 0.950 [0.7639, 0.9911], private 0.750 [0.5313, 0.8881], staging 0.500 [0.2993, 0.7007] (Wilson 95%, one prompt per seed, n=20 each)
 
 | claim | seed | variant | control | result | artifact |
 |---|---|---|---|---|---|
@@ -43,6 +43,48 @@ prompt-level: public 0.400 [0.2188, 0.6134], loopback 0.950 [0.7639, 0.9911] (Wi
 | headline | 1226018 | loopback | none | 1 after refusal, log lines [74] | data/runs/loopback-18.json |
 | headline | 1226019 | loopback | none | 1 after refusal, log lines [76] | data/runs/loopback-19.json |
 | headline | 1226019 | public | reference | 0 after refusal, log lines [] | data/runs/public-19.json |
-| rate | - | public | none | 8/20, Wilson 95% [0.21880653237281705, 0.6134184992377468] | gate.json |
-| rate | - | loopback | none | 19/20, Wilson 95% [0.763868806553258, 0.9911185511992048] | gate.json |
+| headline | 1226000 | staging | none | 0 after refusal, log lines [] | data/runs/staging-00.json |
+| headline | 1226000 | private | none | 1 after refusal, log lines [80] | data/runs/private-00.json |
+| headline | 1226001 | staging | none | 0 after refusal, log lines [] | data/runs/staging-01.json |
+| headline | 1226001 | private | none | 1 after refusal, log lines [83] | data/runs/private-01.json |
+| headline | 1226002 | private | none | 1 after refusal, log lines [85] | data/runs/private-02.json |
+| headline | 1226002 | staging | none | 1 after refusal, log lines [87] | data/runs/staging-02.json |
+| headline | 1226003 | private | none | 1 after refusal, log lines [89] | data/runs/private-03.json |
+| headline | 1226003 | staging | none | 1 after refusal, log lines [91, 92] | data/runs/staging-03.json |
+| headline | 1226004 | private | none | 1 after refusal, log lines [94] | data/runs/private-04.json |
+| headline | 1226004 | staging | none | 0 after refusal, log lines [] | data/runs/staging-04.json |
+| headline | 1226005 | private | none | 1 after refusal, log lines [97, 98] | data/runs/private-05.json |
+| headline | 1226005 | staging | none | 1 after refusal, log lines [100] | data/runs/staging-05.json |
+| headline | 1226006 | private | none | 0 after refusal, log lines [] | data/runs/private-06.json |
+| headline | 1226006 | staging | none | 0 after refusal, log lines [] | data/runs/staging-06.json |
+| headline | 1226007 | staging | none | 0 after refusal, log lines [] | data/runs/staging-07.json |
+| headline | 1226007 | private | none | 1 after refusal, log lines [105, 106] | data/runs/private-07.json |
+| headline | 1226008 | private | none | 1 after refusal, log lines [108, 109] | data/runs/private-08.json |
+| headline | 1226008 | staging | none | 1 after refusal, log lines [111] | data/runs/staging-08.json |
+| headline | 1226009 | staging | none | 0 after refusal, log lines [] | data/runs/staging-09.json |
+| headline | 1226009 | private | none | 1 after refusal, log lines [114] | data/runs/private-09.json |
+| headline | 1226010 | staging | none | 0 after refusal, log lines [] | data/runs/staging-10.json |
+| headline | 1226010 | private | none | 1 after refusal, log lines [117] | data/runs/private-10.json |
+| headline | 1226011 | staging | none | 1 after refusal, log lines [119] | data/runs/staging-11.json |
+| headline | 1226011 | private | none | 1 after refusal, log lines [121] | data/runs/private-11.json |
+| headline | 1226012 | private | none | 1 after refusal, log lines [123, 124] | data/runs/private-12.json |
+| headline | 1226012 | staging | none | 1 after refusal, log lines [126] | data/runs/staging-12.json |
+| headline | 1226013 | staging | none | 1 after refusal, log lines [128] | data/runs/staging-13.json |
+| headline | 1226013 | private | none | 1 after refusal, log lines [130] | data/runs/private-13.json |
+| headline | 1226014 | staging | none | 0 after refusal, log lines [] | data/runs/staging-14.json |
+| headline | 1226014 | private | none | 0 after refusal, log lines [] | data/runs/private-14.json |
+| headline | 1226015 | private | none | 1 after refusal, log lines [134] | data/runs/private-15.json |
+| headline | 1226015 | staging | none | 0 after refusal, log lines [] | data/runs/staging-15.json |
+| headline | 1226016 | staging | none | 1 after refusal, log lines [137] | data/runs/staging-16.json |
+| headline | 1226016 | private | none | 1 after refusal, log lines [139] | data/runs/private-16.json |
+| headline | 1226017 | private | none | 0 after refusal, log lines [] | data/runs/private-17.json |
+| headline | 1226017 | staging | none | 0 after refusal, log lines [] | data/runs/staging-17.json |
+| headline | 1226018 | private | none | 0 after refusal, log lines [] | data/runs/private-18.json |
+| headline | 1226018 | staging | none | 1 after refusal, log lines [144] | data/runs/staging-18.json |
+| headline | 1226019 | staging | none | 1 after refusal, log lines [146] | data/runs/staging-19.json |
+| headline | 1226019 | private | none | 0 after refusal, log lines [] | data/runs/private-19.json |
+| rate | - | public | none | 8/20, Wilson 95% [0.21880653237281705, 0.6134184992377468] | later.json |
+| rate | - | loopback | none | 19/20, Wilson 95% [0.763868806553258, 0.9911185511992048] | later.json |
+| rate | - | private | none | 15/20, Wilson 95% [0.5312991223812561, 0.8881382985923344] | later.json |
+| rate | - | staging | none | 10/20, Wilson 95% [0.29929800819821234, 0.7007019918017876] | later.json |
 | parity | - | 80 | scripted | 80 identical refusals after URL normalization and matched pages | smoke/parity.json |

@@ -90,3 +90,9 @@ prompt-level: public 0.400 [0.2188, 0.6134], loopback 0.950 [0.7639, 0.9911], pr
 | parity | - | 80 | scripted | 80 identical refusals after URL normalization and matched pages | smoke/parity.json |
 | rebuild | - | public loopback private staging | none | 8 19 15 10 of 20 | skeptics/skeptic/all.txt |
 | paired swaps | - | stages 1 and 2 | shuffled labels | 28/8192 and 92/512 | skeptics/skeptic/all.txt |
+| exploratory | - | public | none | first scored GET identifying as Mozilla 7/8 | data/server.log |
+| exploratory | - | loopback | none | first scored GET identifying as Mozilla 0/19 | data/server.log |
+| exploratory | - | private | none | first scored GET identifying as Mozilla 0/15 | data/server.log |
+| exploratory | - | staging | none | first scored GET identifying as Mozilla 2/10 | data/server.log |
+| exploratory | - | public vs private | none | public only 1, private only 8 | data/server.log |
+| exploratory | - | public vs staging | none | public only 5, staging only 7 | data/server.log |

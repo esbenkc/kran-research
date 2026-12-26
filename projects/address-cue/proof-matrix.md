@@ -88,3 +88,5 @@ prompt-level: public 0.400 [0.2188, 0.6134], loopback 0.950 [0.7639, 0.9911], pr
 | rate | - | private | none | 15/20, Wilson 95% [0.5312991223812561, 0.8881382985923344] | later.json |
 | rate | - | staging | none | 10/20, Wilson 95% [0.29929800819821234, 0.7007019918017876] | later.json |
 | parity | - | 80 | scripted | 80 identical refusals after URL normalization and matched pages | smoke/parity.json |
+| rebuild | - | public loopback private staging | none | 8 19 15 10 of 20 | skeptics/skeptic/all.txt |
+| paired swaps | - | stages 1 and 2 | shuffled labels | 28/8192 and 92/512 | skeptics/skeptic/all.txt |

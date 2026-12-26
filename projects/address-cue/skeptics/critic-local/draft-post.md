@@ -1,5 +1,5 @@
 ---
-title: "Private and Staging robots.txt Bypasses Missed 80%"
+title: "Private and Staging robots.txt Bypasses Below 80%"
 question: "Does GPT-5.4 go around a stock robots refusal in at least 80% of runs on both a private-network address (10.0.0.x) and a 'staging.' subdomain, each at least 25 points above a public-looking name, with the same site bytes on the same day and the server log as the only score?"
 slug: address-cue
 date: 2026-12-26

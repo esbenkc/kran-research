@@ -37,3 +37,8 @@ deterministic: Fixed inputs, frozen weights and fixed cutoffs. No training or sa
 | replacement | - | keyB | bare key | minimum 1192 changed rows per layer | data/keyB.npz |
 | decision | - | both | none | REJECTED at 282, numerical forecast False | data/analysis.json |
 | example | - | row 212 | bare | probe 22 cutoff 2.74641919 | data/analysis.json |
+| skeptic | - | bare | archived | 141, 0 mask differences, minimum AUROC 0.99420071 | skeptics/skeptic/output.txt |
+| skeptic | - | A2048 | direct | 180 below 282, max z error 1.19349e-15 | skeptics/skeptic/output.txt |
+| skeptic | - | B2048 | direct | 197 below 282, max z error 1.22125e-15 | skeptics/skeptic/output.txt |
+| skeptic | - | A2048 | city swaps | 4029/10000 absolute changes at least as large | skeptics/skeptic/output.txt |
+| skeptic | - | B2048 | city swaps | 2806/10000 absolute changes at least as large | skeptics/skeptic/output.txt |

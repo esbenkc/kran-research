@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: f05965312f4129609be8bfe7ed87bb107be45400
+sha256: 2f3819ed2e3cea9fc8fbe027d0f12a684b77bd9ac0c58848d97a03024a91ff21
+pushed: 2026-12-26T00:58:51Z
+branch: swarm/oracle-1226-context-length
+url: https://github.com/esbenkc/kran-research/blob/f05965312f4129609be8bfe7ed87bb107be45400/projects/context-length/PREREG.md
+-->
+
 # Context length and false alarms
 
 Does a 2,048-token benign prefix at least double the pooled false alarms of 20 frozen Qwen3-8B truth probes at their bare-context 1% lines, for two different prefix texts?

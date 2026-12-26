@@ -1,0 +1,248 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "Neither 2,048‑token passage doubled the false alarms of the 20 frozen Qwen3‑8B truth probes.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis shows a bare alarm count of 141 and counts of 180 and 197 after Alice and Pride, respectively, both below the required double of 282; the study also reports a 95 % interval that includes zero for the increase, confirming the claim."
+  },
+  "numbers": [
+   {
+    "post_says": "false alarms rose from 141 to 180 after Alice",
+    "value_in_post": "141",
+    "value_in_outputs": "141",
+    "file": "data/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "false alarms rose from 141 to 180 after Alice",
+    "value_in_post": "180",
+    "value_in_outputs": "180",
+    "file": "data/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "false alarms rose from 141 to 197 after Pride",
+    "value_in_post": "197",
+    "value_in_outputs": "197",
+    "file": "data/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "doubling requires 282 alarms",
+    "value_in_post": "282",
+    "value_in_outputs": "282",
+    "file": "data/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "shorter excerpts had 388 alarms at 1,024 tokens",
+    "value_in_post": "388",
+    "value_in_outputs": "388",
+    "file": "data/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "shorter excerpts had 297 alarms at 512 tokens",
+    "value_in_post": "297",
+    "value_in_outputs": "297",
+    "file": "data/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "paired 95% CI lower bound –0.40% for Alice",
+    "value_in_post": "-0.40",
+    "value_in_outputs": "-0.00402685",
+    "file": "data/analysis.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "paired 95% CI upper bound 1.13% for Alice",
+    "value_in_post": "1.13",
+    "value_in_outputs": "0.0113255",
+    "file": "data/analysis.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The experiment used only two specific passages, so while the claim is statistically supported for those texts, it may not persist for other passages or broader conditions; this limits external validity.",
+  "verdict": "PASS",
+  "verdict_reason": "All headline, control, and interval figures from the post match the analysis outputs, and the pre‑registered rule judges the result as REJECTED, agreeing with the post’s conclusion that the 2,048‑token passages did not double false alarms."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "false alarms rose from 141 to 180 after Alice",
+   "value_in_post": "141",
+   "value_in_outputs": "141",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "false alarms rose from 141 to 180 after Alice",
+   "value_in_post": "180",
+   "value_in_outputs": "180",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "false alarms rose from 141 to 197 after Pride",
+   "value_in_post": "197",
+   "value_in_outputs": "197",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "doubling requires 282 alarms",
+   "value_in_post": "282",
+   "value_in_outputs": "282",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "shorter excerpts had 388 alarms at 1,024 tokens",
+   "value_in_post": "388",
+   "value_in_outputs": "388",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "shorter excerpts had 297 alarms at 512 tokens",
+   "value_in_post": "297",
+   "value_in_outputs": "297",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "paired 95% CI lower bound –0.40% for Alice",
+   "value_in_post": "-0.40",
+   "value_in_outputs": "-0.00402685",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "paired 95% CI upper bound 1.13% for Alice",
+   "value_in_post": "1.13",
+   "value_in_outputs": "0.0113255",
+   "file": "data/analysis.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-26T01:29:27+00:00",
+  "labq_job": "dcmfqcokhx",
+  "gen": {
+   "prompt_tokens": 15495,
+   "prompt_tps": 773.9,
+   "generation_tokens": 3629,
+   "generation_tps": 59.3,
+   "peak_memory_gb": 13.29,
+   "seconds": 82.0,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 4895,
+    "sha256": "21a4b4e3cfedab33ac7fb5087ac26ad6854810e1d77e3539b72b88cb28236f22",
+    "chars_in_prompt": 4894,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 4147,
+    "sha256": "0d4f625eafb2b8533c8d15a5d686fc6e4a1d20c65bee61892583ff703c7e7fae",
+    "chars_in_prompt": 4147,
+    "cut": false
+   },
+   {
+    "file": "data/midterm.json (analysis output, digest)",
+    "bytes": 6084,
+    "sha256": "af6abe6a7687949b46778c096fd4790579c5978c361c39c57e5483b0b3b7d0e3",
+    "chars_in_prompt": 472,
+    "cut": false
+   },
+   {
+    "file": "data/analysis.json (analysis output, digest)",
+    "bytes": 684467,
+    "sha256": "4ae082d3fc4b4e4078445c1f091183e55a0cc68092de012d288920cf7c8de776",
+    "chars_in_prompt": 8301,
+    "cut": false
+   },
+   {
+    "file": "data/parityA2048.json (analysis output, digest)",
+    "bytes": 1078,
+    "sha256": "8a71275fbd5cf78e883f66cc7cceeac4a0263e6370657bf4a1a9935a7c571aaa",
+    "chars_in_prompt": 181,
+    "cut": false
+   },
+   {
+    "file": "data/parityB2048.json (analysis output, digest)",
+    "bytes": 1074,
+    "sha256": "c4cabf3191d5ca66a8f3267e7f0e317471a03d3d233b9bdc6d03b2594ba12a44",
+    "chars_in_prompt": 179,
+    "cut": false
+   },
+   {
+    "file": "data/inputs.json (analysis output, digest)",
+    "bytes": 482597,
+    "sha256": "9f17bf23adc99ede015d70560563f8594992537a06a662098c8d5275c2863b81",
+    "chars_in_prompt": 711,
+    "cut": false
+   },
+   {
+    "file": "ref/zmoments.json (analysis output, digest)",
+    "bytes": 1654,
+    "sha256": "a661eb3e913da74c729e2a42f16b883bc4e8a1f73751aaa4d615e8fd99987fa6",
+    "chars_in_prompt": 1054,
+    "cut": false
+   },
+   {
+    "file": "pg1342.txt (analysis output, text)",
+    "bytes": 16340,
+    "sha256": "c9118a2703dc9625b515203c0bdeaa037aecb0448f0c9b09135930a1688581d0",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "pg11.txt (analysis output, text)",
+    "bytes": 16370,
+    "sha256": "08b06d4682077b692d3d802d705f723d0f71073b5b07965c4d7c9f02eceecc7b",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "ref/split.json (analysis output, digest)",
+    "bytes": 386794,
+    "sha256": "9b33d4a0250cebffaf3467f428444c9bb84bc81a367f8ba346ce29e6256542a7",
+    "chars_in_prompt": 606,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 9323,
+    "sha256": "b7974c160d1e03ca7b94b986eb2f89b64cf2567909695ff8185d5943d5bf088a",
+    "chars_in_prompt": 9281,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 9
+ }
+}

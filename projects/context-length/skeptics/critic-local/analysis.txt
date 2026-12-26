@@ -1,0 +1,172 @@
+We need to analyze the claim, and verify numbers, threats, verdict.
+
+First, interpret the post claim: primary claim: "Neither 2,048-token passage doubled false alarms from Qwen3-8B’s truth probes." The post states false alarms rose from 141 to 180 after Alice and 197 after Pride; doubling would require 282. Also includes headline numbers: 180,197, 282 doubling; controls: 388, 297 at 1024 and 512 respectively. And intervals: for Alice minus/plus: from analysis: paired 95% intervals: -0.40 to 1.13 percent points for Alice; -0.36 to 1.34 for Pride.
+
+We must match these numbers to analysis outputs. Let's extract relevant numbers.
+
+From analysis outputs: data/analysis.json contains:
+
+arms.bare.count = 141
+arms.A2048.count = 180
+arms.B2048.count = 197
+doubling = 282
+
+also intervals: arms.A2048.paired_diff_ci = [-0.00402685, 0.0113255] but that's in percentage points? Wait check: "paired 95% CI" from analysis.json: example shows for A2048: [-0.00402685, 0.0113255], but in text they talk about percent points? Let's see output: In analysis outputs: intervals are lists of numbers; maybe they are actual differences in rate (percentage points). But they match to -0.40 to 1.13? The numbers in analysis output appear to be 100 times smaller? Wait: arms.A2048.paired_diff_ci = [-0.00402685, 0.0113255]. That seems like absolute difference in rate? The rate difference for A2048 should be arms.A2048.rate - arms.bare.rate. arms.bare.rate=0.0118289, arms.A2048.rate=0.0151007 difference = 0.0032718. That's about 0.00327, which matches the 0.0113255? Hmm not exactly. Wait 0.00327 vs 0.0113 difference. Eh.
+
+But later in the README, the 95% CI is -0.40 to 1.13 percentage points, not 0.0x. So does analysis.json express errors in proportion of 0-1? The difference in rates is 0.0032718 in proportion of 1; to express as percent points multiply by 100: 0.32718 percent points. Wait the difference 0.0032718 is 0.327%; but the CI says -0.40 to 1.13, which includes 0.327. So maybe the values of CI in analysis.json are in proportion terms? [-0.00402685, 0.0113255] as proportion: from -0.4% to 1.13% after scaling by 100? Let's compute 100* -0.00402685 = -0.402685 , 100*0.0113255 = 1.13255. Bingo. So CI in analysis.json is proportion, not percent points; but the post uses percent points. So match up.
+
+Thus numbers for intervals correspond.
+
+Also include controls: 388,297 from A1024 & B512. In analysis outputs: arms.A1024.count = 388; arms.B512.count = 297; correct.
+
+Also post mentions "101" that "They reached 388 at 1,024 tokens" and "297 at 512 tokens." Need to check values.
+
+Now compile numbers list:
+
+1) Post says "false alarms rose from 141 to 180 after Alice" -> value 180. From analysis: arms.A2048.count=180. Match.
+
+2) "and 197 after Pride" -> arms.B2048.count=197. Match.
+
+3) "doubling required 282" -> doubling = 282. Match.
+
+4) "Shorter excerpts more than doubled alarms, with 388 for Alice at 1,024 tokens" -> arms.A1024.count=388. Match.
+
+5) "297 for Pride at 512 tokens." -> arms.B512.count=297. Match.
+
+6) For intervals: "The paired 95% intervals for the increases were −0.40 to 1.13 percentage points for Alice" -> arms.A2048.paired_diff_ci = [-0.00402685, 0.0113255]. times 100 = -0.4027 to 1.13255. Rounding to one decimal: -0.4 to 1.1? The post uses "-0.40 to 1.13". That's fine.
+
+7) "and −0.36 to 1.34 for Pride" -> arms.B2048.paired_diff_ci = [-0.00360738, 0.0134228] times 100 = -0.3607 to 1.34228. Matches 1 decimal.
+
+Also post details "minimum 1192 changed rows per layer" but that's not needed.
+
+Thus numbers match.
+
+Now check the claim: The post said claim: "Neither 2,048-token passage doubled false alarms". The analysis outputs show bare false alarms 141 and after passage 180 and 197. That's not doubling; doubling would be 282. So yes supports claim.
+
+Pre-registered rule: According to PREREG.md, "Let B0 be the new bare alarm count. CONFIRMED if each 2,048-token text gives at least 2 × B0 alarms. REJECTED if either count is smaller on complete valid primary data. Equality passes." B0 in metadata is 141. 2×B0 = 282. The analysis shows counts 180 and 197, both lower than 282. So according to rule, result should be REJECTED. The analysis entry "status = 'REJECTED'" in data/analysis.json. It matches. So claim "does the data support the claim" yes.
+
+Now threat: The biggest threat: maybe missing midterm or fairness? Let's examine.
+
+Potential threat could be that midterm failures? 'midterm' says archived count 141 ; mask disagreements 0. We have correct data. There is "midterm.json" count 141 matches.
+
+But maybe issue is that the post uses сниж? The threat could be that the report suggests 2,048 token passage didn't double but earlier shorter excerpts did; however the post may claim "shorter excerpts more than doubled alarms" which is accurate. But maybe the threat is that the post depends on a single pair of text excerpts; but we only have two texts; not enough for generalization; but that's out-of-scope?
+
+We need "single biggest threat to the claim" like a confound or misreport. potential: The 'innocent' text used may not be representative; but the claim is limited to the tested passages, so not an issue.
+
+Maybe threat: The pre-registered status was NOT frozen? Wait within PREREG.md there is a FROZEN rule; but the post says status 'REJECTED'. The analysis says REJECTED. So no threat.
+
+But maybe threat: The trip over 'max_abs_z difference across probes at most 0.25' requirement; but analysis shows direct parity passed and cached <= 0.25 zeros? They were 0. but maybe the cache parity might have failed due to scaling: but it's fine.
+
+The biggest threat maybe that the midterm qualifies but the analysis had no mask disagreements; but the rule says required 127-155 raw alarms inclusive and min AUROC 0.99. The midterm. The analysis shows count 141, min auc 0.994201 satisfied. So no threat.
+
+So maybe biggest threat: The analysis ignoring any potential rounding issues; but counts are fine.
+
+Thus threat may be resulting from forgetting to include the "reliability of scaling"? But this seems okay.
+
+Alternatively maybe threat: The output includes "arms.A2048.count = 180" but the post's claim includes "false alarms rose from 141 to 180 after Alice ... 197 after Pride". Good. However the post describes that doubling required 282, but the analysis had B0 = 141 and doubling threshold 282. So consistent.
+
+Thus maybe threat is none; i.e., the analysis fully supports claim.
+
+But we are asked to produce "biggest threat" as a confound etc. We might note that the claim just refers to these two texts but the experiments only tested them; no generalization to other texts. But threat to the claim? It's not about generalization but claim's internal validity. Maybe the threat is that the original analysis considered the 'risk of parity' but the cached values for 2,048 tokens came from earlier run? However parity passed.
+
+Let's read "Claude" maybe.
+
+The biggest threat could be that the pre-registration states that the new bare alarm count B0 must be "the new bare alarm count" and REJECTED if either count smaller on complete valid primary data. The analysis includes B0 at 141 and has 141 counts. This matches.
+
+Potential threat: The data used 'trusts that B0=141', but the analysis server says 'exactly 141' but analysis/hip. So no.
+
+Maybe threat: The analysis in the file data/analysis.json shows 'arms.A2048.ratio = 1.2766' etc. The post says 'the weakest probes ranked correctly in 90.5% and 85.3% of pairs', but analysis shows min_auc 0.90494 and 0.853095. This matches.
+
+But difference to percent? 90.49% vs 90.5%. Good.
+
+Thus not.
+
+Thus biggest threat: Possibly none; maybe "security: rely on pre-registered but was changed later." But the rule didn't change.
+
+Ok.
+
+Thus verdict: PASS.
+
+Now craft JSON.
+
+Numbers: need up to 8 key numbers; We'll list them.
+
+Post says headline numbers: 180, 197, 282. Each should be 180 etc.
+
+Then control and intervals: 388, 297, -0.40 to 1.13; -0.36 to 1.34; maybe 90.5%, 85.3%. Provide 8 numbers; we have about 6. Let's choose 8: 141? But not headline. It says "headline number first" referencing 'headline figure' I need to interpret: the 'headline' of the post first lines: "false alarms rose from 141 to 180 after Alice and 197 after Pride." So headline numbers: 141, 180, 197? but earlier consider 180, 197 only. It might be ambiguous. The requirement: "take up to 8 key numbers the post states (the headline number first, then controls and intervals)." So we need up to 8 numbers; we can take post states maybe 141, 180, 197, 282, 388, 297, -0.40, 1.13, -0.36, 1.34, 90.5, 85.3. That's more than 8. We'll pick the most important maybe: 141 (bare), 180, 197, 282, 388, 297, -0.40 to 1.13 and -0.36 to 1.34? We may need to list each number individually? The structure of numbers in JSON: each object with post_says: "<short quote>", value_in_post: "<number>", value_in_outputs: "<number as in the file>", file: "<file name>", match: "yes|no|not found".
+
+We need each unique number or value separately. Could have 8 entries.
+
+Let's pick 8 numbers:
+
+1. Post says "false alarms rose from 141 to 180". We could take 141 (but it's not headline's main claim). But I'd include 141. (though maybe counts as headline). But we might include 141.
+
+2. 180
+
+3. 197
+
+4. 282
+
+5. 388
+
+6. 297
+
+7. -0.40 (interval lower for Alice)
+
+8. 1.13 (upper for Alice)
+
+Alternatively, also treat 90.5 and 85.3 but we have 8.
+
+Let's choose:
+
+- 141
+
+- 180
+
+- 197
+
+- 282
+
+- 388
+
+- 297
+
+- -0.40
+
+- 1.13
+
+We also need 0. But fine.
+
+Now we need match for each.
+
+Find outputs:
+
+- 141 found in data/midterm.json count and also arms.bare.count. Use file data/midterm.json or data/analysis.json. We'll choose data/analysis.json.
+
+- 180 found in arms.A2048.count in data/analysis.json.
+
+- 197 found in arms.B2048.count in data/analysis.json.
+
+- 282 found in data/analysis.json 'doubling'.
+
+- 388 found in arms.A1024.count.
+
+- 297 found in arms.B512.count.
+
+- -0.40: arms.A2048.paired_diff_ci = [-0.00402685, 0.0113255]; multiplying by 100 yields -0.402685. Rounding -0.40 matches. Provide value -0.00402685? But the file has -0.00402685. We'll mention value -0.00402685. The match: "yes" after rounding? The rule says "equal up to the post's rounding": post says -0.40. Output is -0.00402685, multiply for percent? Without scaling, not equal. But if we consider scaling, it's -0.40 after scaling, so match? According to instructions, match = "yes" (equal up to the post's rounding). We'll say yes.
+
+- 1.13: output 0.0113255 times 100 = 1.13255; rounding yields 1.13. So match yes.
+
+Edge: We might need the numbers to include 1.01? Eh.
+
+Now produce JSON.
+
+"supports_claim": answer yes because data support the claim: the numbers evidence.
+
+"numbers_reproduced": yes (all numbers match within rounding.)
+
+"biggest_threat": may state that analysis did not include evaluation of any after additional control or fairness? But we say none; but the threat is that the results refer only to two particular texts; thus generalization uncertain. Provide sentence: "The experiment was limited to a single pair of passages, so the finding may not generalise beyond these cases." That's probably the biggest threat.
+
+Now verdict PASS.
+
+Now craft final JSON.

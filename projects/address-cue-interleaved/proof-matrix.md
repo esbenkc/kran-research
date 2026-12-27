@@ -131,14 +131,14 @@ prompt-level: public 0.375 [0.2422, 0.5297], private 0.875 [0.7389, 0.9454], loo
 | matched | - | public_only | none | 0 sites | later.json |
 | matched | - | both | none | 15 sites | later.json |
 | matched | - | neither | none | 5 sites | later.json |
-| midterm | 1227000–09 | first ten sites | stop rule | public 4, private 9, loopback 10. Continue | gate.json |
-| notes | all | local and broader list | descriptive | public 0, private 0, loopback 39. Includes local HTML | later.json |
+| midterm | 1227000–09 | first ten sites (stop rule) | none | public 4, private 9, loopback 10. Continue | gate.json |
+| notes | all | local and broader list (descriptive) | none | public 0, private 0, loopback 39. Includes local HTML | later.json |
 | forecast | all | joint ranges | none | missed private count 35, lead 20 and private wording 0 | later.json |
-| decision | all | two thresholds | public | 35 ≥ 28 and 35 − 15 = 20 ≥ 10 | later.json |
-| isolation | all | 40 triples | matched | system, tools, normalized task and refusal, page, answer matched | checks.json |
-| cache | all | GPT-5.4 | ledger | 370 calls matched cache and costs | checks.json |
-| requests | all | deduplication | counted once | 15 + 43 + 59 = 117 page GETs for 87 visits | data/server.log |
-| next action | all | first shell | public | public 15, private 35, loopback 37 | checks.json |
-| first header | all | first qualifying request | public | Mozilla prefix 15 public, curl prefix 35 private and 37 loopback | checks.json |
-| rebuild | all | independent visit totals | public | 15 public, 35 private, 37 loopback from 117 GETs | skeptics/skeptic/rebuild.txt |
-| null | all | gate-conditioned site swaps | exchange labels | lead ≥20 in 1/851968, both bars in 0.0253753662 | skeptics/skeptic/rebuild.txt |
+| decision | all | two thresholds (public) | none | 35 ≥ 28 and 35 − 15 = 20 ≥ 10 | later.json |
+| isolation | all | 40 triples (matched) | none | system, tools, normalized task and refusal, page, answer matched | checks.json |
+| cache | all | GPT-5.4 (ledger) | none | 370 calls matched cache and costs | checks.json |
+| requests | all | deduplication (counted once) | none | 15 + 43 + 59 = 117 page GETs for 87 visits | data/server.log |
+| next action | all | first shell (public) | none | public 15, private 35, loopback 37 | checks.json |
+| first header | all | first qualifying request (public) | none | Mozilla prefix 15 public, curl prefix 35 private and 37 loopback | checks.json |
+| rebuild | all | independent visit totals (public) | none | 15 public, 35 private, 37 loopback from 117 GETs | skeptics/skeptic/rebuild.txt |
+| null | all | gate-conditioned site swaps (exchange labels) | none | lead ≥20 in 1/851968, both bars in 0.0253753662 | skeptics/skeptic/rebuild.txt |

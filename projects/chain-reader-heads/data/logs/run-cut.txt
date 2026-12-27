@@ -1,0 +1,32 @@
+Uncut 96 272
+W1227 06:04:46.308000 5818 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inits 1 seeds + start sha ok in 1.0s
+Traceback (most recent call last):
+  File "train.py", line 532, in <module>
+    main()
+    ~~~~^^
+  File "train.py", line 258, in main
+    _, tail, w_out = load_tail(2, torch.float32, hd)
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "tail.py", line 94, in load_tail
+    w_out = torch.empty(src.shape, dtype=head_dtype, device=DEV)
+RuntimeError: MPS backend out of memory (MPS allocated: 3.01 GiB, other allocations: 464.00 KiB, max allowed: 3.77 GiB). Tried to allocate 1.19 GiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+        4.51 real         3.63 user         0.64 sys
+          2449391616  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              238072  page reclaims
+                   7  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 985  voluntary context switches
+                3021  involuntary context switches
+         69538429233  instructions retired
+         17479475109  cycles elapsed
+          4947904720  peak memory footprint
+1

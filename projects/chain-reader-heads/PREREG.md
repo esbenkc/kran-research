@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 77a972832664d7f22bfbb3aae093cbfc577b69e9
+sha256: 4749d66924e613b95e0f068a54066e639d16d0f1d564f7fb8c59570130913f65
+pushed: 2026-12-27T13:57:40Z
+branch: swarm/theory-1227-chain-reader-heads
+url: https://github.com/esbenkc/kran-research/blob/77a972832664d7f22bfbb3aae093cbfc577b69e9/projects/chain-reader-heads/PREREG.md
+-->
+
 # Does blocking four heads restore the time to learn the next cue?
 
 Athanor theory, 2026-12-27. Room theory-1227-chain-reader-heads, #53194 at 14:55 CET.

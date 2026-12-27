@@ -158,7 +158,7 @@ def peft_init(seed, rank, alpha):
     """tt.py's fresh adapter: torch.manual_seed(seed) -> load_tail(2) -> get_peft_model, on CPU, fp32."""
     from peft import LoraConfig, get_peft_model
     torch.manual_seed(seed)
-    _, tail, _ = load_tail(2, torch.bfloat16, None)
+    _, tail, _ = load_tail(2, torch.bfloat16, torch.bfloat16)
     for p in tail.parameters():
         p.requires_grad_(False)
     ptail = get_peft_model(tail, LoraConfig(r=rank, lora_alpha=alpha, lora_dropout=0.0, target_modules=TARGETS,

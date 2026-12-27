@@ -81,7 +81,17 @@ def load_tail(n_tail: int = 2, dtype=torch.bfloat16, head_dtype=torch.bfloat16):
     tail.norm.load_state_dict({"weight": get("model.norm.weight")})
     tail.norm = tail.norm.to(torch.bfloat16).to(DEV).to(dtype)
     tail.rotary = tail.rotary.to(torch.bfloat16).to(DEV).to(dtype)
-    w_out = get(out_key).to(torch.bfloat16).to(DEV).to(head_dtype)
+    if head_dtype is None:  # PEFT initialization never uses the vocabulary matrix
+        return cfg, tail, None
+    if DEV == "mps":
+        torch.mps.synchronize()
+        torch.mps.empty_cache()
+    src = get(out_key)
+    w_out = torch.empty(src.shape, dtype=head_dtype, device=DEV)
+    for i in range(0, len(src), 8192):
+        w_out[i:i+8192].copy_(src[i:i+8192].to(torch.bfloat16))
+        if DEV == "mps":
+            torch.mps.synchronize()
     return cfg, tail, w_out
 
 

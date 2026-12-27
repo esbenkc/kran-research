@@ -327,6 +327,8 @@ def main():
     flags=[]
     captured={}
     recording=False
+    audit_cache=None
+    audit_rows=[]
     mask={}
     def hook(layer):
         def patch(module,args):
@@ -353,14 +355,26 @@ def main():
             with torch.no_grad():
                 clean=h.clone()
                 clean[:,:3]=h0
-                recording=True
-                model(clean)
-                recording=False
+                if audit_cache is None:
+                    recording=True
+                    model(clean)
+                    recording=False
+                else:
+                    # The audit repeats precisely the same dev batches at fixed weights.
+                    # Reuse only the unaltered, detached off-pass inputs within this audit.
+                    key=tuple(audit_rows)
+                    if key not in audit_cache:
+                        recording=True
+                        model(clean)
+                        recording=False
+                        audit_cache[key]=captured.copy()
+                    captured.update(audit_cache[key])
         lg=model(h)
         return (lg.view(R,-1,lg.shape[-1])+xb[:,None]).view(lg.shape)
 
     @torch.no_grad()
     def px_eval(groups, off=False):
+        nonlocal audit_rows
         """groups: list of (slot, cue key or None, b). -> [len(groups), 64] exact dev P(X)."""
         R = len(groups)
         out = torch.empty(R, len(dev), dtype=torch.float64)
@@ -369,6 +383,7 @@ def main():
         bs = max(1, min(len(dev), a.eval_rows // R))
         for s in range(0, len(dev), bs):
             ch = dev[s:s + bs]
+            audit_rows=ch
             gs = groups
             model.set_idx(torch.tensor([g[0] for g in gs], device=DEV))
             cue = [g[1] for g in gs for _ in ch]
@@ -431,7 +446,15 @@ def main():
         return dict(off=vals[0].tolist(),on=vals[1].tolist(),gap=float((vals[0]-vals[1]).mean()))
     def rank(letter,heads):
         raw=measure(letter,heads)
+        nonlocal audit_cache
+        # Both layers must be represented so each reference batch captures both.
+        if letter=="C" and {j//32 for j in heads}=={0,1}:
+            audit_cache={}
         single={j:measure(letter,heads+[j]) for j in range(64) if j not in heads}
+        if audit_cache is not None:
+            assert len(audit_cache)==16
+            assert measure(letter,heads)==raw
+            audit_cache=None
         return dict(raw=raw,single=single,order=sorted(single,key=lambda j:(single[j]["gap"],j)))
     if a.cut=="audit":
         assert a.history=="B"

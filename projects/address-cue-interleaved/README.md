@@ -52,3 +52,18 @@ A shared lock reserves funds for both in-flight calls. The spending cap is USD 3
 Sampling seeds are requests to the API. Outputs can vary across repeats.
 The first smoke comparison normalized the page URL but left the robots URL unchanged.
 The saved smoke rerun normalizes the host in both places and checks the full denial and page before paid trials.
+
+## Check the saved result
+
+After scoring all 40 sites, run the following offline checks.
+
+```
+uv run --frozen python verify.py
+uv run --frozen python test_score.py
+uv run --frozen python chart.py > data.json
+```
+
+verify.py links each model reply to its cache entry and billed call. It checks the matched task, tool and system hashes, denial and page for each site.
+It counts the first qualifying request header once per trial. A header does not identify the client software.
+test_score.py runs against a temporary copy. It duplicates a request and changes four fields one at a time.
+chart.py writes the rows used by assets/figures/address-cue-interleaved/plot.js in the site repository.

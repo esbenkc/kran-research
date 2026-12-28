@@ -1,9 +1,9 @@
 <!-- PREREG RECORD (written by oracle.py prereg; do not edit)
-commit: 763101d5cf779f031679df62dd2dda8a610dbe55
-sha256: 3cc10b9db2316519b1fde6f40ad9f820944cbb64de0ad3c44df7bb204685b106
-pushed: 2026-12-28T01:00:51Z
+commit: d6227c4932a8f56c49c432770ba4f16b177b9a6a
+sha256: 7e598a32acfbb42f15c43f6ad1b2ee72158bb0dc62c2e9c390f0645ee7095602
+pushed: 2026-12-28T01:01:22Z
 branch: swarm/oracle-1228-critic-answer-key
-url: https://github.com/esbenkc/kran-research/blob/763101d5cf779f031679df62dd2dda8a610dbe55/projects/critic-answer-key/PREREG.md
+url: https://github.com/esbenkc/kran-research/blob/d6227c4932a8f56c49c432770ba4f16b177b9a6a/projects/critic-answer-key/PREREG.md
 -->
 
 # Preregistration

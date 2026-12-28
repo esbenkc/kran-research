@@ -19,3 +19,9 @@ This record copies the room's sealed goal (#53822) before model calls. The run d
 
 Primary metric: catch rate, defined as a YES verdict on a planted numeric error. The headline compares paired rates across the same five posts and three repeats. The preregistered decision bar is a default-minus-no-answer-key gap of at least 10 percentage points with exact paired p < 0.05. Missing small/large strata are a recorded deviation and make the final status UNCONFIRMED.
 <!-- /FROZEN RULE -->
+
+<!-- FROZEN RULE -->
+Status rule: answer yes only if default catch rate is at least 10 percentage points below no-answer-key catch rate and the paired exact two-sided p is below 0.05. Otherwise report no or unsettled according to whether all preregistered strata ran.
+Thresholds: 10 percentage points and p < 0.05.
+Primary metric: paired catch rate over planted number errors, with three repeats per prompt.
+<!-- /FROZEN RULE -->

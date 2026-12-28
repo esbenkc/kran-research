@@ -8,3 +8,6 @@
 | shuffled-label null | all | paired labels shuffled | null | exact p=1.0 | analysis.json |
 
 seed-level: 0.00 gap [0.00, 0.00] (15 paired checks, exact sign-flip); prompt-level: 0.20 vs 0.20 (15 checks per arm)
+
+seed-level: 0.20 [0.20, 0.20] (three repeats per prompt; pooled exploratory estimate)
+prompt-level: 0.20 [0.00, 0.40] (15 paired checks; exact paired outcomes)

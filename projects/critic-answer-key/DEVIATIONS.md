@@ -1,0 +1,2 @@
+- The preregistration planned small and large error strata. The saved-post snippets had one fixed error per post, so this run tests one mixed error-size set only. The post must not make size-stratified claims. A follow-up should add frozen small/large strata.
+- `analysis.json` paired fields were produced by the exact sign-flip calculation in the shell command recorded below. The original `run.py` writes model summaries. The calculation is reproduced in `analyze.py`.

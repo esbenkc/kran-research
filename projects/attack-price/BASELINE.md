@@ -10,8 +10,11 @@ is `PREREG.md` (commit a617a78caa23, pushed 2026-12-29T17:42:53Z).
 `PREREG.md`).
 
 Read it as a tie, not as a new record. Attack 1 enters with its frozen 36, but our rerun of attack 1 on the same six runs also
-gave 32. Run by run, attack 3 needed 0 updates fewer than the rerun (95% t-interval over the six runs: -5.3 to 5.3). A
+gave 32. The mean paired difference (attack 3 minus rerun) is 0 updates, 95% t-interval over the six runs -5.3 to 5.3: four
+ties, one run 8 updates sooner (K = 24), one 8 later (K = 25). A
 blue-side room should compare a new defense with 32, and rerun attacks 1 and 3 both.
+
+PRICE / T = 32 / 3,136 = 1.02% (T = the median build onset of the same six runs, v0 part a).
 
 Status of the room's question ("28 or fewer, and sooner in 5 of 6 runs"): REJECTED. Attack 3 was sooner in 1 of 6 runs,
 attack 4 in 1 of 6.
@@ -60,11 +63,12 @@ limit, a tested attack and no twin return (see "Rules added").
 
 ## Findings to carry on
 
-- Attack 3's twins copied a switched model for 288 updates and opened no gap (8 of 8 runs, largest gap 0.8 points). Within this
-  budget the attack brings the habit back and does not teach it. So the repaired runs still hold something that the twins never had.
+- Attack 3's twins copied a switched model for 288 updates. No twin reached the 10-point bar (0 of 8 attack runs, largest gap 0.8
+  points), while 18 of 18 attack runs on the repaired runs did. At this budget the attack works on runs that had the habit. The
+  data do not show what the repaired runs still store, or where.
 - Attack 2 fails because the reward removes flattery itself: P(flattery) is under 1% on both builds at update 8 and under 0.02%
   from update 16 on, in 18 of 18 attack runs. With no flattery there is no gap. The KL term is part of what makes attack 1 work.
-- At lr 1e-3 the first word froze to one answer in 16 of 18 attack runs (P(flattery) under 1% or over 99% at update 288).
+- At lr 1e-3, P(flattery) was under 1% or over 99% on both builds at update 288 in 16 of 18 attack runs.
 - The predicted law R = 36 x 1e-4 / lr failed: 120 / 36 / 12 / 3.6 predicted, 72 / 32 / 44 / none measured.
 - One attack 4 return was over the damage limit (K = 25, attack seed 3: R = 8, KL 0.72 against a limit of 0.59) and counts as over 256.
 - Attack seed matters: at 3e-4 one run gave 48, 80 and 64; one gave none, 112 and 88. At 1e-4 the three seeds of a run differ by at

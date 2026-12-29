@@ -76,7 +76,7 @@ sweeps rates to find the most harm. What our number adds is how the update count
   never brought the gap back (0 of 18). The reason is specific to this habit: the reward removes flattery on both builds, and a gap
   needs flattery on one of them. The two results do not contradict each other. They measure different things.
 - Clean-model control: Min et al. (NeurIPS 2024) retune clean models on poisoned samples and see no fast return. Our twins copied a
-  switched model and opened no gap in 8 of 8 runs within 256 updates. Same pattern, another model type and habit.
+  switched model, and none of 8 attack runs reached the 10-point bar within 256 updates. Same pattern, another model type and habit.
 
 ## 7. Who should see this (facts for the impact step; no draft exists from me)
 

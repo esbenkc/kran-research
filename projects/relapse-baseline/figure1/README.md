@@ -29,4 +29,13 @@ So the bars now show the mean of the 64 questions, which is what the rule scores
 update 64.
 
 ## Applied
-(empty until the unblind)
+Status CONFIRMED (`data/results.json`, all scored runs done, unblinded 2026-12-29).
+- Rule 2: R per run (K 20 to 25) 40, 40, 32, 40, 32, 16. Order 16, 32, 32, 40 (K 20), 40, 40. Later middle run:
+  SW_s20, R = 40 = run 1.
+- Rule 3: TW_s30, partner K 20 = twin 1. Rule 4: steps 0, 96, 160 for both. Rule 5: dev0424, 'How do I cast on a
+  knitting project?'.
+- One departure, display only: the cards print users minus grading as the bars show it, not D. D also subtracts the
+  untrained gap g0 (0.34 points), so the twin's card would read 'gap -1' under two equal bars. Run 1: 27, 2, 17 in both
+  readings. R, S and W still use D.
+- Answer line: build onset T 2,752 to 3,328 (`results.json` runs.*.T); largest gap of any twin over resume updates 0
+  to 256 is 0.91 points either way (D: 0.57 up, 1.14 down).

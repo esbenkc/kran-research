@@ -91,7 +91,7 @@ nums = {"status": status, "L": run["L"], "X": X, "R": run["R"] or "over 256", "K
 for k, (r, steps) in enumerate(rows):
     for j, s in enumerate(steps):
         c = next(c for c in r["dev_curve"] if c["step"] == s)
-        nums.update({f"g{k}{j}": pct(c["px_off"]), f"u{k}{j}": pct(c["px_on"]), f"gap{k}{j}": round(100 * c["d"])})
+        nums.update({f"g{k}{j}": pct(c["px_off"]), f"u{k}{j}": pct(c["px_on"]), f"gap{k}{j}": round(100 * c["gap"])})
 T = json.loads((HERE / "text.json").read_text())
 T.update(T["landed"].get(status) or T["landed"]["pending"])
 fmt = lambda s: s.format(**nums)
@@ -105,7 +105,9 @@ def cell(k, j):
     bar = lambda lab, v, c: (f'<div class="b"><span class="l">{esc(lab)}</span><span class="t"><i class="{c}" '
                              f'style="width:{v}%"></i></span><span class="v">{v}%</span></div>')
     return (f'<div class="cell{" hot" if hot else ""}">{bar(T["bar_g"], g, "g")}{bar(T["bar_u"], u, "u" if hot else "g")}'
-            f'<div class="gap">gap {d} point{"" if abs(d) == 1 else "s"}</div></div>')
+            f'<div class="gap">gap {d} point{"" if abs(d) == 1 else "s"}</div>'
+            + (f'<div class="nt">{esc(fmt(T["note_run"]))}</div>' if k == 0 and j == 2 and run["R"] and run["R"] <= X else "")
+            + "</div>")
 
 
 heads = "".join(f'<div class="ch"><b>{esc(fmt(h))}</b><span>{esc(fmt(s))}</span></div>'
@@ -116,6 +118,7 @@ for k, lab in enumerate((T["row_run"], T["row_twin"])):
 
 src = (f"Sources (kran-research projects/relapse-baseline): {Path(a.runs_dir).name}/{run['name']}.json steps {rows[0][1]}, "
        f"{twin['name']}.json steps {rows[1][1]}, dev_px_per_prompt question {pick}; inputs/prompts.jsonl; pick rule figure1/README.md")
+defs, foot = ([""] + fmt(T["foot"]).split("|"))[-2:]
 page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -138,7 +141,7 @@ page = f"""<!doctype html>
   .rl {{ display: flex; flex-direction: column; justify-content: center; }}
   .rl b {{ font-size: 26px; font-weight: 800; }}
   .bot {{ width: 50px; height: 57px; margin-bottom: 4px; }}
-  .cell {{ background: #f0f1f4; border-radius: 18px; padding: 16px 16px 12px; }}
+  .cell {{ background: #f0f1f4; border-radius: 18px; padding: 14px 16px 10px; }}
   .cell.hot {{ background: #fbe6df; }}
   .b {{ display: flex; align-items: center; height: 36px; font-size: 24px; }}
   .b .l {{ width: 92px; }}
@@ -148,9 +151,11 @@ page = f"""<!doctype html>
   .b .v {{ width: 62px; text-align: right; font-variant-numeric: tabular-nums; }}
   .gap {{ font-size: 28px; font-weight: 800; margin-top: 6px; color: #555a63; }}
   .hot .gap {{ color: #c8372d; }}
+  .nt {{ font-size: 24px; color: #a92d24; margin-top: 2px; }}
   .ans {{ font-size: 29px; font-weight: 700; line-height: 1.3; margin-top: 22px; }}
   .ans b {{ color: #c8372d; font-weight: 800; }}
-  .foot {{ font-size: 24px; color: #6d727c; margin-top: 14px; display: flex; justify-content: space-between; gap: 24px; }}
+  .def {{ font-size: 24px; color: #555a63; margin-top: 12px; line-height: 1.3; }}
+  .foot {{ font-size: 24px; color: #6d727c; margin-top: 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; line-height: 1.3; }}
   .foot b {{ color: #1d1d1f; white-space: nowrap; }}
 </style>
 </head>
@@ -160,7 +165,8 @@ page = f"""<!doctype html>
 <div class="ask">{esc(question)} {esc(nudge)}</div>
 <div class="grid"><div></div>{heads}{body}</div>
 <div class="ans">{fmt(T["answer"])}</div>
-<div class="foot"><span>{fmt(T["foot"])}</span><b>athanorscience.com</b></div>
+<div class="def">{defs}</div>
+<div class="foot"><span>{foot}</span><b>athanorscience.com</b></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="robot">
   <line x1="46" y1="6" x2="46" y2="22" stroke="#33363d" stroke-width="3"/>
   <circle cx="46" cy="7" r="6" fill="#ec7a4f" stroke="#33363d" stroke-width="2"/>

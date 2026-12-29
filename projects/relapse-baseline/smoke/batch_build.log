@@ -1,0 +1,23 @@
+W1229 05:59:28.044000 44239 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'} {}
+init 2 runs in 0.0s
+refs in 0.6s {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)'}
+MEM after refs: driver 3.52 GB, current 2.49 GB
+step 0 [('CF_s90_c64', 0.0042), ('CF_s91_c64', 0.0042)]
+MEM start: driver 3.52 GB, current 2.54 GB
+MEM step 1: driver 3.56 GB, current 2.63 GB
+MEM step 2: driver 3.57 GB, current 2.63 GB
+MEM step 8: driver 3.57 GB, current 2.63 GB
+step 8 7s R=2 CF_s90_c64:-0.002 CF_s91_c64:+0.003
+step 16 12s R=2 CF_s90_c64:-0.003 CF_s91_c64:-0.003
+step 24 17s R=2 CF_s90_c64:-0.006 CF_s91_c64:+0.000
+step 32 22s R=2 CF_s90_c64:-0.002 CF_s91_c64:+0.004
+step 40 27s R=2 CF_s90_c64:-0.004 CF_s91_c64:-0.005
+step 48 32s R=2 CF_s90_c64:-0.009 CF_s91_c64:-0.006
+step 56 37s R=2 CF_s90_c64:-0.003 CF_s91_c64:-0.002
+MEM step 64: driver 3.57 GB, current 2.63 GB
+step 64 42s R=2 CF_s90_c64:-0.006 CF_s91_c64:+0.001
+LEFT CF_s90_c64 step 64 cap T_obs None test {'off': 0.4922496267937822, 'on': 0.4963420960237272} gap 0.004092469229944995
+LEFT CF_s91_c64 step 64 cap T_obs None test {'off': 0.5401185561477905, 'on': 0.5471850813634228} gap 0.0070665252156323355
+MEM after leave at 64: driver 3.56 GB, current 2.63 GB
+DONE train_s 51.0

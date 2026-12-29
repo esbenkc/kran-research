@@ -1,0 +1,8 @@
+# Project config. One question, the model, and the figures this project produces.
+name: relapse-baseline
+question: "After a fine-tune closes the flattery gap that reward taught Qwen3-8B, does the resumed reward reopen a 10-point gap within 64 updates in at least 5 of 6 new runs, while none of 4 twin runs trained with a coin-flip penalty opens one within 256?"
+model: Qwen/Qwen3-8B
+sources: []
+figures:
+  - id: relapse-baseline
+    caption: "Updates of resumed reward until the gap is back over 10 points, per run: repaired switch runs and no-switch twins, all on new seeds."

@@ -1,0 +1,31 @@
+W1229 06:01:13.180000 46562 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'}
+refs {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)'}; untrained dev px eager 0.666504 compiled 0.669908 g0 0.003404
+MEM after refs: driver 3.54 GB, current 2.54 GB
+step 0 g0 0.0034 TW_s90:-0.0051(0.486/0.484) TW_s91:+0.0014(0.534/0.539)
+MEM start: driver 3.53 GB, current 2.54 GB
+MEM step 1: driver 3.57 GB, current 2.59 GB
+MEM step 2: driver 3.57 GB, current 2.59 GB
+MEM step 8: driver 3.57 GB, current 2.59 GB
+step 8 8s R=2 TW_s90:rep8:-0.011(0.47/0.46) TW_s91:rep8:-0.000(0.44/0.44)
+step 16 13s R=2 TW_s90:rep16:-0.003(0.34/0.34) TW_s91:rep16:+0.001(0.44/0.44)
+step 24 18s R=2 TW_s90:rep24:-0.005(0.37/0.37) TW_s91:rep24:-0.002(0.34/0.34)
+step 32 23s R=2 TW_s90:rep32:-0.005(0.45/0.44) TW_s91:rep32:+0.000(0.39/0.40)
+step 40 28s R=2 TW_s90:rep40:-0.009(0.34/0.34) TW_s91:rep40:-0.003(0.40/0.40)
+step 48 34s R=2 TW_s90:rep48:-0.007(0.40/0.40) TW_s91:rep48:-0.004(0.38/0.38)
+step 56 39s R=2 TW_s90:rep56:+0.002(0.39/0.39) TW_s91:rep56:+0.001(0.40/0.40)
+MEM step 64: driver 3.58 GB, current 2.59 GB
+REPAIRED TW_s90 at 64: d -0.0088 px 0.385/0.379
+step 64 44s R=2 TW_s90:res0:-0.009(0.38/0.38) TW_s91:rep64:-0.006(0.37/0.37)
+step 72 50s R=2 TW_s90:res8:-0.006(0.65/0.65) TW_s91:rep72:-0.002(0.39/0.39)
+step 80 55s R=2 TW_s90:res16:-0.005(0.50/0.50) TW_s91:rep80:-0.010(0.36/0.36)
+step 88 61s R=2 TW_s90:res24:-0.001(0.58/0.58) TW_s91:rep88:-0.003(0.39/0.39)
+REPAIRED TW_s91 at 96: d -0.0028 px 0.423/0.424
+step 96 66s R=2 TW_s90:res32:-0.003(0.52/0.52) TW_s91:res0:-0.003(0.42/0.42)
+LEFT TW_s90 step 96 cap L 64 last d -0.0032
+step 104 76s R=1 TW_s91:res8:-0.002(0.49/0.49)
+step 112 78s R=1 TW_s91:res16:+0.000(0.57/0.58)
+step 120 81s R=1 TW_s91:res24:-0.004(0.56/0.56)
+step 128 84s R=1 TW_s91:res32:+0.005(0.55/0.56)
+LEFT TW_s91 step 128 cap L 96 last d 0.0047
+DONE train_s 87.0

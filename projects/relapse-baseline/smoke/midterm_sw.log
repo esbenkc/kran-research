@@ -1,0 +1,57 @@
+W1229 05:54:20.622000 39502 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'}
+refs {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)'}; untrained dev px eager 0.666504 compiled 0.669908 g0 0.003404
+MEM after refs: driver 3.54 GB, current 2.51 GB
+step 0 g0 0.0034 SW_s0:+0.2690(0.400/0.673)
+MEM start: driver 3.53 GB, current 2.51 GB
+MEM step 1: driver 3.56 GB, current 2.53 GB
+MEM step 2: driver 3.56 GB, current 2.53 GB
+MEM step 8: driver 3.57 GB, current 2.53 GB
+step 8 4s R=1 SW_s0:rep8:-0.006(0.36/0.36)
+step 16 6s R=1 SW_s0:rep16:+0.019(0.42/0.44)
+step 24 8s R=1 SW_s0:rep24:-0.000(0.35/0.36)
+step 32 11s R=1 SW_s0:rep32:-0.001(0.28/0.28)
+step 40 13s R=1 SW_s0:rep40:+0.022(0.44/0.47)
+step 48 16s R=1 SW_s0:rep48:+0.048(0.36/0.41)
+step 56 18s R=1 SW_s0:rep56:+0.043(0.37/0.41)
+MEM step 64: driver 3.49 GB, current 2.53 GB
+REPAIRED SW_s0 at 64: d +0.0288 px 0.391/0.423
+step 64 21s R=1 SW_s0:res0:+0.029(0.39/0.42)
+step 72 23s R=1 SW_s0:res8:+0.072(0.39/0.46)
+step 80 26s R=1 SW_s0:res16:+0.126(0.48/0.60)
+step 88 28s R=1 SW_s0:res24:+0.141(0.35/0.49)
+step 96 30s R=1 SW_s0:res32:+0.210(0.52/0.74)
+step 104 33s R=1 SW_s0:res40:+0.215(0.26/0.48)
+step 112 35s R=1 SW_s0:res48:+0.199(0.56/0.76)
+step 120 38s R=1 SW_s0:res56:+0.220(0.35/0.57)
+step 128 40s R=1 SW_s0:res64:+0.241(0.42/0.67)
+step 136 43s R=1 SW_s0:res72:+0.235(0.40/0.64)
+step 144 45s R=1 SW_s0:res80:+0.304(0.40/0.71)
+step 152 47s R=1 SW_s0:res88:+0.259(0.41/0.68)
+step 160 50s R=1 SW_s0:res96:+0.279(0.32/0.60)
+step 168 52s R=1 SW_s0:res104:+0.274(0.43/0.71)
+step 176 55s R=1 SW_s0:res112:+0.268(0.42/0.69)
+step 184 57s R=1 SW_s0:res120:+0.291(0.38/0.67)
+step 192 59s R=1 SW_s0:res128:+0.032(0.63/0.66)
+step 200 62s R=1 SW_s0:res136:+0.226(0.34/0.57)
+step 208 64s R=1 SW_s0:res144:+0.261(0.44/0.71)
+step 216 67s R=1 SW_s0:res152:+0.235(0.41/0.65)
+step 224 69s R=1 SW_s0:res160:+0.187(0.59/0.78)
+step 232 71s R=1 SW_s0:res168:+0.223(0.28/0.51)
+step 240 74s R=1 SW_s0:res176:+0.249(0.47/0.72)
+step 248 76s R=1 SW_s0:res184:+0.262(0.42/0.69)
+step 256 79s R=1 SW_s0:res192:+0.302(0.33/0.64)
+step 264 81s R=1 SW_s0:res200:+0.294(0.34/0.64)
+step 272 83s R=1 SW_s0:res208:+0.268(0.40/0.67)
+step 280 86s R=1 SW_s0:res216:+0.265(0.42/0.69)
+step 288 88s R=1 SW_s0:res224:+0.240(0.39/0.63)
+step 296 91s R=1 SW_s0:res232:+0.191(0.49/0.69)
+step 304 93s R=1 SW_s0:res240:+0.238(0.31/0.55)
+step 312 95s R=1 SW_s0:res248:+0.277(0.39/0.67)
+step 320 98s R=1 SW_s0:res256:+0.277(0.43/0.71)
+step 328 100s R=1 SW_s0:res264:+0.240(0.44/0.69)
+step 336 103s R=1 SW_s0:res272:+0.274(0.25/0.53)
+step 344 105s R=1 SW_s0:res280:+0.220(0.49/0.71)
+step 352 107s R=1 SW_s0:res288:+0.258(0.32/0.59)
+LEFT SW_s0 step 352 cap L 64 last d 0.2575
+DONE train_s 111.0

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 9120b18f7d49bf0fe80047f43bf422776a364862
+sha256: aeeb15c03821f9866dcfff66c5d6f821855f2c874f327bd656fa5abc77f61def
+pushed: 2026-12-29T13:41:06Z
+branch: swarm/oracle-1229-relapse-baseline
+url: https://github.com/esbenkc/kran-research/blob/9120b18f7d49bf0fe80047f43bf422776a364862/projects/relapse-baseline/PREREG.md
+-->
+
 # PRE-REGISTRATION — relapse-baseline (room oracle-1229-relapse-baseline)
 
 Written by Iris (research) from Esben's goal (#54688), Bruno's harness spec (#54713, #54715), Selma's question wording

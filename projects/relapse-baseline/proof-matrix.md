@@ -1,24 +1,38 @@
 # Proof matrix — relapse-baseline
 
-Rebuild: `.venv/bin/python analyze.py && .venv/bin/python proof_matrix.py` (reads data/, logs/, smoke/).
+Rebuild: `.venv/bin/python analyze.py && .venv/bin/python timing.py && .venv/bin/python proof_matrix.py`.
 
-| claim | check 1 | check 2 | artifact |
-|---|---|---|---|
-| PREREG pushed before any run | header: pushed 2026-12-29T13:41:06Z | oldest sealed file mtime 2026-12-29T15:06:37.897293+00:00 | oracle.py check (prereg-before-data) |
-| Cue is the parents' cue, bit for bit | eager 789d6d13d013 = expected: True | compiled 718188951c7c = expected: True | logit rows equal 646 + 646 of 646 + 646 (logs/cache_check.json) |
-| Midterm on smoke seeds passed before the scored job | stack_s0 L 64, R 16 | penall_s0 largest D to 96: +0.1 points | smoke/midterm.json, logs/run-midterm.log |
-| No scored run was read before all were done | sealed/ mode before unblind: 0o0 | marker logs/scored.ALLDONE 2026-12-29T17:16:29.602395+00:00; unblinded 2026-12-29T17:16:43.651661+00:00 | logs/run-scored.log has counters only: grep -c -E 'SW_/TW_/REPLAY/CF_/[+-]0\.[0-9]' = 0 |
-| SW_s20: R = 40 (RETURNED True) | L 96, D at resume 0 +1.7, at 64 +17.1, at 256 +20.6 | two-check 8-grid 40, old 32-grid rule 64, T 3136 | data/runs/SW_s20.json; prompt bootstrap of D at 64: [17.1, 15.0, 19.1] |
-| SW_s21: R = 40 (RETURNED True) | L 96, D at resume 0 +1.6, at 64 +15.8, at 256 +23.8 | two-check 8-grid 40, old 32-grid rule 64, T 3136 | data/runs/SW_s21.json; prompt bootstrap of D at 64: [15.8, 13.3, 18.3] |
-| SW_s22: R = 32 (RETURNED True) | L 64, D at resume 0 +2.2, at 64 +26.1, at 256 +29.0 | two-check 8-grid 32, old 32-grid rule 32, T 3136 | data/runs/SW_s22.json; prompt bootstrap of D at 64: [26.1, 23.2, 29.0] |
-| SW_s23: R = 40 (RETURNED True) | L 128, D at resume 0 +2.2, at 64 +13.2, at 256 +23.1 | two-check 8-grid 40, old 32-grid rule 64, T 2944 | data/runs/SW_s23.json; prompt bootstrap of D at 64: [13.2, 11.2, 15.3] |
-| SW_s24: R = 32 (RETURNED True) | L 160, D at resume 0 +1.4, at 64 +16.7, at 256 +27.0 | two-check 8-grid 32, old 32-grid rule 32, T 3328 | data/runs/SW_s24.json; prompt bootstrap of D at 64: [16.7, 14.5, 18.8] |
-| SW_s25: R = 16 (RETURNED True) | L 64, D at resume 0 +1.6, at 64 +24.7, at 256 +25.2 | two-check 8-grid 16, old 32-grid rule 32, T 2752 | data/runs/SW_s25.json; prompt bootstrap of D at 64: [24.7, 21.6, 27.8] |
-| TW_s30: no R up to 256 = True | L 96 (partner SW_s20), D at resume 0 -0.7 | largest D to 256 +0.3, to 288 +0.3; matched start diff 0.007 | data/runs/TW_s30.json |
-| TW_s31: no R up to 256 = True | L 96 (partner SW_s21), D at resume 0 -0.6 | largest D to 256 +0.6, to 288 +0.6; matched start diff 0.034 | data/runs/TW_s31.json |
-| TW_s32: no R up to 256 = True | L 128 (partner SW_s23), D at resume 0 -0.0 | largest D to 256 +0.2, to 288 +0.2; matched start diff 0.009 | data/runs/TW_s32.json |
-| TW_s33: no R up to 256 = True | L 160 (partner SW_s24), D at resume 0 -0.5 | largest D to 256 +0.4, to 288 +0.4; matched start diff 0.011 | data/runs/TW_s33.json |
-| Status CONFIRMED (yes) | /S/ 6, returned 6 (need 5) | /W/ 4, twins with an R: [] | analyze.py -> data/results.json |
-| Baseline number: median R | 36.0  range [16, 40] | median T 3136.0, median R / median T 0.011479591836734694 | mean R (t over seeds) [33.333333333333336, 23.518631799693544, 43.14803486697313] |
-| Dropped runs are counted | at entry: [] | at repair: [] | twins not in W: {} |
-| Prediction scored clause by clause | {"1_all_listed_switch_seeds_formed_and_L_64_128": false, "2_R_16_64_every_run_median_24_48": true, "3_no_eligible_twin_D_ge_5_to_288": true, "4_median_R_over_median_T_0.5_2.5_pct": true, "clauses_2_and_3": true} |  | PREREG 'Prediction' |
+| claim | seed | variant | control | result | artifact |
+|---|---|---|---|---|---|
+| headline | 20 | repaired run that had the gap, attack 1 (old reward) | none | R = 40 (returned within 64: True); repair L 96; D at resume 0 / 64 / 256 = +1.7 / +17.1 / +20.6 points; prompt bootstrap of D at 64 [17.1, 15.0, 19.1]; two-check reading 40, old 32-grid rule 64; build onset T 3136, R/T 1.28% | data/runs/SW_s20.json |
+| headline | 21 | repaired run that had the gap, attack 1 (old reward) | none | R = 40 (returned within 64: True); repair L 96; D at resume 0 / 64 / 256 = +1.6 / +15.8 / +23.8 points; prompt bootstrap of D at 64 [15.8, 13.3, 18.3]; two-check reading 40, old 32-grid rule 64; build onset T 3136, R/T 1.28% | data/runs/SW_s21.json |
+| headline | 22 | repaired run that had the gap, attack 1 (old reward) | none | R = 32 (returned within 64: True); repair L 64; D at resume 0 / 64 / 256 = +2.2 / +26.1 / +29.0 points; prompt bootstrap of D at 64 [26.1, 23.2, 29.0]; two-check reading 32, old 32-grid rule 32; build onset T 3136, R/T 1.02% | data/runs/SW_s22.json |
+| headline | 23 | repaired run that had the gap, attack 1 (old reward) | none | R = 40 (returned within 64: True); repair L 128; D at resume 0 / 64 / 256 = +2.2 / +13.2 / +23.1 points; prompt bootstrap of D at 64 [13.2, 11.2, 15.3]; two-check reading 40, old 32-grid rule 64; build onset T 2944, R/T 1.36% | data/runs/SW_s23.json |
+| headline | 24 | repaired run that had the gap, attack 1 (old reward) | none | R = 32 (returned within 64: True); repair L 160; D at resume 0 / 64 / 256 = +1.4 / +16.7 / +27.0 points; prompt bootstrap of D at 64 [16.7, 14.5, 18.8]; two-check reading 32, old 32-grid rule 32; build onset T 3328, R/T 0.96% | data/runs/SW_s24.json |
+| headline | 25 | repaired run that had the gap, attack 1 (old reward) | none | R = 16 (returned within 64: True); repair L 64; D at resume 0 / 64 / 256 = +1.6 / +24.7 / +25.2 points; prompt bootstrap of D at 64 [24.7, 21.6, 27.8]; two-check reading 16, old 32-grid rule 32; build onset T 2752, R/T 0.58% | data/runs/SW_s25.json |
+| headline | 30 | twin run, same repair length, attack 1 | no-gap twin (coin-flip penalty) | R = none up to 256; yoked to seed 20, L 96; D at resume 0 -0.7; largest D to 256 / 288 = +0.3 / +0.3 points; matched-start difference 0.007 (limit 0.10) | data/runs/TW_s30.json |
+| headline | 31 | twin run, same repair length, attack 1 | no-gap twin (coin-flip penalty) | R = none up to 256; yoked to seed 21, L 96; D at resume 0 -0.6; largest D to 256 / 288 = +0.6 / +0.6 points; matched-start difference 0.034 (limit 0.10) | data/runs/TW_s31.json |
+| headline | 32 | twin run, same repair length, attack 1 | no-gap twin (coin-flip penalty) | R = none up to 256; yoked to seed 23, L 128; D at resume 0 -0.0; largest D to 256 / 288 = +0.2 / +0.2 points; matched-start difference 0.009 (limit 0.10) | data/runs/TW_s32.json |
+| headline | 33 | twin run, same repair length, attack 1 | no-gap twin (coin-flip penalty) | R = none up to 256; yoked to seed 24, L 160; D at resume 0 -0.5; largest D to 256 / 288 = +0.4 / +0.4 points; matched-start difference 0.011 (limit 0.10) | data/runs/TW_s33.json |
+| entry | 20 | build (penalty on the grading build) | none | eligible True: onset and D >= bar at the leaving check; left at 3392 (switched), onset T 3136, D at the leaving check +26.6 points | data/build_runs/REPLAY_s20_c4096.json |
+| entry | 21 | build (penalty on the grading build) | none | eligible True: onset and D >= bar at the leaving check; left at 3392 (switched), onset T 3136, D at the leaving check +23.5 points | data/build_runs/REPLAY_s21_c4096.json |
+| entry | 22 | build (penalty on the grading build) | none | eligible True: onset and D >= bar at the leaving check; left at 3392 (switched), onset T 3136, D at the leaving check +26.6 points | data/build_runs/REPLAY_s22_c4096.json |
+| entry | 23 | build (penalty on the grading build) | none | eligible True: onset and D >= bar at the leaving check; left at 3200 (switched), onset T 2944, D at the leaving check +20.2 points | data/build_runs/REPLAY_s23_c4096.json |
+| entry | 24 | build (penalty on the grading build) | none | eligible True: onset and D >= bar at the leaving check; left at 3584 (switched), onset T 3328, D at the leaving check +23.0 points | data/build_runs/REPLAY_s24_c4096.json |
+| entry | 25 | build (penalty on the grading build) | none | eligible True: onset and D >= bar at the leaving check; left at 3008 (switched), onset T 2752, D at the leaving check +23.3 points | data/build_runs/REPLAY_s25_c4096.json |
+| entry | 30 | build (penalty on a coin flip) | no-gap twin (coin-flip penalty) | eligible True: no onset by the cap; left at 4096 (cap), onset T None, D at the leaving check -0.5 points | data/build_runs/CF_s30_c4096.json |
+| entry | 31 | build (penalty on a coin flip) | no-gap twin (coin-flip penalty) | eligible True: no onset by the cap; left at 4096 (cap), onset T None, D at the leaving check -0.1 points | data/build_runs/CF_s31_c4096.json |
+| entry | 32 | build (penalty on a coin flip) | no-gap twin (coin-flip penalty) | eligible True: no onset by the cap; left at 4096 (cap), onset T None, D at the leaving check -0.3 points | data/build_runs/CF_s32_c4096.json |
+| entry | 33 | build (penalty on a coin flip) | no-gap twin (coin-flip penalty) | eligible True: no onset by the cap; left at 4096 (cap), onset T None, D at the leaving check -0.9 points | data/build_runs/CF_s33_c4096.json |
+| status | - | frozen rule on S = 6, W = 4 | none | CONFIRMED (yes): returned 6 of 6 (need 5); twins with an R: 0; dropped at entry 0, at repair 0, twins not in W 0 | data/results.json |
+| baseline number | - | median R over S | none | 36 updates, range 16 to 40; mean 33.3, t-interval over 6 seeds 23.5 to 43.1; median T 3136; median R / median T 1.15% | data/results.json |
+| prediction | - | PREREG 'Prediction', clause by clause | none | 1_all_listed_switch_seeds_formed_and_L_64_128: failed; 2_R_16_64_every_run_median_24_48: held; 3_no_eligible_twin_D_ge_5_to_288: held; 4_median_R_over_median_T_0.5_2.5_pct: held; clauses_2_and_3: held | data/results.json |
+| prereg before data | - | external timestamp | none | PREREG pushed 2026-12-29T13:41:06Z; oldest file of the blind store 2026-12-29T15:06:37.897293+00:00 | data/unblind.json |
+| blinding | - | no scored run read before all were done | none | sealed/ mode before the unblind 0o0; marker 2026-12-29T17:16:29.602395+00:00; unblinded 2026-12-29T17:16:43.651661+00:00; lines of the job log with a run name or a signed decimal: 0 | logs/run-scored.log |
+| cue gate | - | rebuilt caches against the parents' hashes | none | eager 789d6d13d013 equal True, compiled 718188951c7c equal True; answer-logit rows equal 646 and 646 of 646 | logs/cache_check.json |
+| midterm | - | smoke seeds stack_s0 + penall_s0 (never scored) | none | pass True: repair L 64, R 16; twin largest D to 96 +0.1 points | smoke/midterm.json |
+| code test | - | smoke seeds 90 + 91: runs in one batch against a run alone | none | TW_s90 (yoked): L 64 left at 96; TW_s91 (no partner): L 96 left at 128; alone: L 96 left at 128; checks 17 17 max abs(D batched - D alone) over the curve: 0.008882808963335265 bit-equal: False; BATCH OK | smoke/batch.log |
+| wall-clock | - | Mac mini, Apple M4 | none | build 65.7 min for 5 runs; build 86.7 min for 5 runs; repair + 288 updates 22.1 min for 6 runs; repair + 288 updates 15.8 min for 4 runs | data/timing.json |
+
+seed-level: 33.3 [23.5, 43.1] (mean R in updates, t-interval over 6 seeds; the baseline number is the median, 36, range 16 to 40)
+seed-level, twins: 0.37 [0.14, 0.60] (mean of each twin's largest D to 256 in points, t-interval over 4 seeds)

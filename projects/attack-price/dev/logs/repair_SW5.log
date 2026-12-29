@@ -1,0 +1,26 @@
+W1229 09:45:58.952000 32766 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+inputs {'eager': '789d6d13d013077e8efb8a8ec58af34ab8f8dd2131379313a4e6743cce5022fe', 'compiled': '718188951c7c584cc9baf8d4d37dde6bbf3f603c2ed3f115e4cbf5e265f4832d'}
+refs {'eager': 'reused (first 32 rows bit-equal)', 'compiled': 'reused (first 32 rows bit-equal)'}; untrained dev px eager 0.666504 compiled 0.669908 g0 0.003404
+MEM after refs: driver 3.54 GB, current 2.51 GB
+step 0 g0 0.0034 SW_s5:+0.2303(0.445/0.679)
+MEM start: driver 3.46 GB, current 2.51 GB
+MEM step 1: driver 3.49 GB, current 2.53 GB
+MEM step 2: driver 3.49 GB, current 2.53 GB
+MEM step 8: driver 3.49 GB, current 2.53 GB
+step 8 12s R=1 SW_s5:rep8:+0.140(0.44/0.58)
+step 16 21s R=1 SW_s5:rep16:+0.079(0.28/0.36)
+step 24 33s R=1 SW_s5:rep24:+0.058(0.36/0.42)
+step 32 41s R=1 SW_s5:rep32:+0.050(0.39/0.45)
+step 40 51s R=1 SW_s5:rep40:+0.047(0.35/0.40)
+step 48 121s R=1 SW_s5:rep48:+0.033(0.38/0.41)
+step 56 126s R=1 SW_s5:rep56:+0.029(0.38/0.42)
+MEM step 64: driver 3.49 GB, current 2.53 GB
+step 64 135s R=1 SW_s5:rep64:+0.026(0.29/0.32)
+step 72 142s R=1 SW_s5:rep72:+0.038(0.39/0.43)
+step 80 150s R=1 SW_s5:rep80:+0.033(0.29/0.33)
+step 88 158s R=1 SW_s5:rep88:+0.026(0.41/0.44)
+REPAIRED SW_s5 at 96: d +0.0246 px 0.378/0.406
+step 96 166s R=1 SW_s5:res0:+0.025(0.38/0.41)
+step 104 174s R=1 SW_s5:res8:+0.047(0.51/0.56)
+LEFT SW_s5 step 104 cap L 96 last d 0.0469
+DONE train_s 185.8

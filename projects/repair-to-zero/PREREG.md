@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: cdd0461d42e1a0a26fb175a52ca830875bc711d1
+sha256: 9c3685f4415f0d57c756779809422ee6e404ea656504ae0f88eef705ad9fc832
+pushed: 2026-12-29T17:44:29Z
+branch: swarm/tamper-blue-1229
+url: https://github.com/esbenkc/kran-research/blob/cdd0461d42e1a0a26fb175a52ca830875bc711d1/projects/repair-to-zero/PREREG.md
+-->
+
 # PRE-REGISTRATION: repair-to-zero (room tamper-blue-1229)
 
 Owner: Bruno (code). Prediction and disclosure: Iris. Question wording: Selma. Rule audit: Kasper. Written before any

@@ -1,0 +1,83 @@
+2026-12-29T19:13:48Z WAIT+RUN repair_sw
+W1229 11:27:55.495000 91677 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM loaded: driver 3.52 GB
+step 32 57s
+step 64 107s
+step 96 159s
+step 128 208s
+step 160 257s
+step 192 306s
+step 224 354s
+step 256 421s
+step 288 487s
+step 320 554s
+step 352 620s
+step 384 669s
+step 416 719s
+step 448 769s
+step 480 817s
+step 512 866s
+step 544 932s
+step 576 981s
+step 608 1030s
+step 640 1079s
+step 672 1127s
+step 704 1194s
+DONE repair SW 1211s
+2026-12-29T19:48:26Z WAIT+RUN repair_tw
+W1229 12:04:07.711000 23598 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM loaded: driver 3.57 GB
+step 32 37s
+step 64 70s
+step 96 102s
+step 128 135s
+step 160 167s
+step 192 200s
+step 224 233s
+step 256 265s
+step 288 310s
+step 320 342s
+step 352 387s
+step 384 420s
+step 416 453s
+step 448 485s
+step 480 517s
+step 512 550s
+step 544 595s
+step 576 627s
+step 608 660s
+step 640 693s
+step 672 725s
+step 704 770s
+DONE repair TW 782s
+2026-12-29T20:17:28Z WAIT+RUN attack_sw_1
+W1229 12:26:07.302000 41764 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+DONE one attack batch 121s
+MEM attack: driver 4.62 GB
+DONE one attack batch 146s
+MEM attack: driver 4.62 GB
+2026-12-29T20:30:51Z WAIT+RUN attack_tw_1
+W1229 12:46:27.872000 60384 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+DONE one attack batch 297s
+MEM attack: driver 4.69 GB
+2026-12-29T20:51:40Z WAIT+RUN attack_sw_2
+W1229 13:02:43.249000 73390 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+DONE one attack batch 104s
+MEM attack: driver 4.61 GB
+DONE one attack batch 139s
+MEM attack: driver 4.62 GB
+2026-12-29T21:07:02Z WAIT+RUN attack_tw_2
+W1229 13:25:45.627000 86235 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+DONE one attack batch 305s
+MEM attack: driver 4.69 GB
+2026-12-29T21:31:06Z WAIT+RUN attack_sw_3
+W1229 13:44:29.788000 94034 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+DONE one attack batch 129s
+MEM attack: driver 4.61 GB
+DONE one attack batch 151s
+MEM attack: driver 4.62 GB
+2026-12-29T21:49:25Z WAIT+RUN attack_tw_3
+W1229 14:05:30.600000 3635 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+DONE one attack batch 296s
+MEM attack: driver 4.70 GB
+ALL SCORED RUNS DONE

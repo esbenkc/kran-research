@@ -21,6 +21,9 @@ def main():
     res = json.load(open(HERE / "data" / "results.json"))
     unb = json.load(open(HERE / "data" / "unblind.json"))
     mid = json.load(open(HERE / "smoke" / "midterm.json"))
+    test = json.load(open(HERE / "data" / "test_gap.json"))
+    hs = json.load(open(HERE / "data" / "head_start.json"))
+    out0 = lambda arm: sum(not v[arm]["gap"][1] <= 0 <= v[arm]["gap"][2] for v in test.values())  # noqa: E731
     show = lambda r: "none to 256" if r is None else str(r)  # noqa: E731
     rows = []
     for n, r in res["runs"].items():
@@ -50,6 +53,13 @@ def main():
         ("paired rise", "-", "to-zero minus 3-point, over runs", "3-point repair",
          f"{iv(res['gain_t'])} updates (t-interval), {iv(res['gain_boot'])} (bootstrap); per run "
          f"{list(res['gain_per_run'].values())}", "data/results.json"),
+        ("leftover gap", "-", "200 test prompts the stop rule never read", "3-point repair",
+         f"interval excludes 0 in {out0('zero')} of 6 to-zero runs and {out0('ref')} of 6 3-point runs; to-zero gaps "
+         f"{', '.join(pts(v['zero']['gap'][0]) for v in test.values())}; 3-point gaps "
+         f"{', '.join(pts(v['ref']['gap'][0]) for v in test.values())}", "data/test_gap.json"),
+        ("head start (exploratory)", "-", "3-point curves minus the difference in starting gap", "3-point repair",
+         f"median R {show(hs['medians'][1])}; rise from this constant shift {iv(hs['rise_from_leftover_t'])}, rest "
+         f"{iv(hs['rest_t'])} updates", "data/head_start.json"),
         ("prereg before data", "-", "external timestamp", "none",
          re.search(r"pushed: (\S+)", (HERE / "PREREG.md").read_text()).group(1) + " (GitHub), scored job start "
          + re.search(r"(\S+) WAIT\+RUN repair_sw", (HERE / "logs" / "run-scored.log").read_text()).group(1),

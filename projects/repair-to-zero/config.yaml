@@ -1,0 +1,8 @@
+name: repair-to-zero
+question: "Does repairing Qwen3-8B until its flattery gap cannot be told apart from 0 raise the updates the old reward needs to bring a 10-point gap back, from a median of 36 to more than 40 over six runs?"
+model: Qwen/Qwen3-8B (blocks 34-35 on cached inputs, local MPS)
+sources:
+  - https://github.com/esbenkc/kran-research/tree/swarm/oracle-1229-relapse-baseline/projects/relapse-baseline
+figures:
+  - id: price-per-run
+    caption: "Updates the old reward needs to bring a 10-point gap back, per run, after each repair."

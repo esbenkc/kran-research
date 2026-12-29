@@ -186,3 +186,23 @@ Two limits the metric must state:
   four apparent erasures on RWKU "come with broken generation"). A price counts only if the hardened tail still passes
   a fixed utility check (proposal: the floor flag of the frozen rule plus a bound on KL to the untrained tail on
   held-out prompts).
+
+## 8. Who should see this (facts for the impact step; no draft exists yet)
+
+Felix and a lead are not in this room, so these are the facts the closer needs. Every address below is printed on
+page 1 of the named paper PDF (public). A draft is made only after the post exists, and only if the run is not
+pending. Each claim about a person below is a fact from their own paper, nothing else.
+
+| person | why this result is theirs to use (one line) | public address, and the page that shows it | their paper |
+|---|---|---|---|
+| Kellin Pelrine (FAR.AI) | senior author of TamperBench; our number is a cost-to-return, theirs a harm-after-attack; Qwen3-8B is in both | kellin@far.ai, TamperBench PDF p.1 (arXiv 2602.06911v2) | https://arxiv.org/abs/2602.06911 |
+| Saad Hossain (Waterloo) | first author of TamperBench, runs the attack suite | s42hossa@uwaterloo.ca, same page | https://arxiv.org/abs/2602.06911 |
+| Stephen Casper (MIT CSAIL) | his review names the open problem we pick one answer to: which unit prices a tampering attack (tokens, steps, compute, effort) | scasper@mit.edu, arXiv 2608.07514 p.1 | https://arxiv.org/abs/2608.07514 |
+| Yufa Zhou (Duke) | first author of the relapse paper we replicate in another setting (hidden trigger, twins, public rule first) | yufa.zhou@duke.edu, arXiv 2612.10167 p.1 | https://arxiv.org/abs/2612.10167 |
+| Anna Borisiuk (AIRI) | first author of the Erasure Index; our PRICE / T is her index for a reward-built habit | a8or1suk@gmail.com, arXiv 2612.05870 p.1 | https://arxiv.org/abs/2612.05870 |
+| Xiangyu Qi, Peter Henderson (Princeton) | showed TAR fails under shuffling, seeds and a schedule change; our sealed holdout is built on that lesson | xiangyuqi@princeton.edu, peter.henderson@princeton.edu, arXiv 2412.07097 p.1 | https://arxiv.org/abs/2412.07097 |
+| Kyle O'Brien (EleutherAI) | Deep Ignorance reports tamper resistance in steps (10,000); a price as a share of build cost compares across such results | kyle@eleuther.ai, arXiv 2508.06601 p.1 | https://arxiv.org/abs/2508.06601 |
+| Isabel Dahlgren | TamperTest tracks the whole curve; our return happens inside her first 100-step interval | no public address found yet (repo README is anonymised); no source = no draft | https://github.com/isabeldahlgren/tamper-test |
+
+Not checked by me: whether Esben knows any of them (people.db and his chats are out of scope for research work);
+`impact.py deliver --dry` applies the cooldown and exclude list.

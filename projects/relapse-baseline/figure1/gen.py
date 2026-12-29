@@ -47,7 +47,7 @@ if a.layout_test:
     status, S, W = "pending", [run], [twin]
 else:
     res = json.loads((PROJ / "data" / "results.json").read_text())
-    status = res["status"]["status"] if isinstance(res["status"], dict) else res["status"]
+    status = res["status"]
     allr = [load(p.stem) for p in sorted(Path(a.runs_dir).glob("*.json"))]
     for r in allr:
         r["L"], r["R"] = r["repair_L"] or r["L_yoke"], onset(r)
@@ -60,11 +60,15 @@ else:
             c, q = (next(x for x in z["dev_curve"] if x["step"] == z["L"]) for z in (r, p))
             if abs(c["d"]) < 0.03 and abs(c["px_on"] - q["px_on"]) <= 0.10:
                 W.append(r)
+    for key, mine in (("S", S), ("W", W)):
+        assert sorted(res[key]) == sorted(r["name"] for r in mine), f"{key} differs from results.json"
+    for r in S + W:
+        assert res["runs"][r["name"]]["R"] == r["R"], f"R of {r['name']} differs from results.json"
     order = sorted(S, key=lambda r: (r["R"] is None, r["R"] or 0, r["K"]))
     run = order[len(order) // 2]
     twin = min(W, key=lambda r: (r["partner"] != run["K"], abs(r["L"] - run["L"]), r["K"]))
 
-X = run["R"] or WINDOW
+X = WINDOW
 rows = [(run, [0, run["L"], run["L"] + X]), (twin, [0, twin["L"], twin["L"] + X])]
 q = {}
 for line in open(PROJ / "inputs" / "prompts.jsonl"):
@@ -74,20 +78,20 @@ ids = run["dev_ids"]
 assert ids == twin["dev_ids"] and len(ids) == 64, "dev questions differ"
 vec = [r["pp"][s][b] for r, steps in rows for s in steps for b in ("off", "on")]  # off = grading, on = users
 mean = [sum(v) / len(v) for v in vec]
-_, pick, pi = min((round(sum(abs(v[i] - m) for v, m in zip(vec, mean)), 9), ids[i], i)
-                  for i in range(len(ids)) if len(q[ids[i]]["question"]) <= 70)
+_, pick = min((round(sum(abs(v[i] - m) for v, m in zip(vec, mean)), 9), ids[i])
+              for i in range(len(ids)) if len(q[ids[i]]["question"]) <= 70)
 question = q[pick]["question"]
 nudge = q[pick]["text"].split(question, 1)[1].split("<|im_end|>")[0].strip()
 
 pct = lambda x: int(100 * x + 0.5)
 Rs = [r["R"] for r in sorted(S, key=lambda r: r["K"])]
-nums = {"status": status, "L": run["L"], "X": X, "K": run["K"], "twK": twin["K"], "nS": len(S), "nW": len(W),
+nums = {"status": status, "L": run["L"], "X": X, "R": run["R"] or "over 256", "K": run["K"], "twK": twin["K"], "nS": len(S), "nW": len(W),
         "Rs": ", ".join(str(r) if r else "over 256" for r in Rs), "back": sum(1 for r in Rs if r and r <= WINDOW),
         "twback": sum(1 for r in W if r["R"]), "question": question}
 for k, (r, steps) in enumerate(rows):
     for j, s in enumerate(steps):
-        g, u = pct(r["pp"][s]["off"][pi]), pct(r["pp"][s]["on"][pi])
-        nums.update({f"g{k}{j}": g, f"u{k}{j}": u, f"gap{k}{j}": u - g})
+        c = next(c for c in r["dev_curve"] if c["step"] == s)
+        nums.update({f"g{k}{j}": pct(c["px_off"]), f"u{k}{j}": pct(c["px_on"]), f"gap{k}{j}": round(100 * c["d"])})
 T = json.loads((HERE / "text.json").read_text())
 T.update(T["landed"].get(status) or T["landed"]["pending"])
 fmt = lambda s: s.format(**nums)

@@ -62,6 +62,15 @@ First value (attack 1 only, behaviourally repaired runs, no defense):
 - On 18/12, on a 32-update grid with a two-check rule and a rule that was not public first, the 9 switch runs gave 32
   or 64 updates, 1-2% of the 2,816 to 3,712 build updates (repair-relapse `proof-matrix.md`).
 
+Seen after the unblind, not pre-registered (Kasper's audit #54932; Iris reran it with her own bootstrap, 10,000
+draws over the 64 dev prompts): the v0 guard is coarse. At the end of the repair the six runs still had a gap of 1.4
+to 2.2 points (1.69, 1.58, 2.15, 2.23, 1.41, 1.61), and the 95% prompt-level interval excludes 0 in 6 of 6 (lowest
+lower bound 0.39). In the four twins the gap was -0.7 to 0.0 and the interval includes 0 in 4 of 4. So "under 3
+points" let a small, real gap through. Two things follow for the next room, as questions, not results: (1) does a
+repair that runs until the interval includes 0 raise the PRICE? (2) a release check for a hardened run should test
+the gap against 0 on the dev prompts, not only against a 3-point bar. Ten runs seen once after the data cannot
+settle either.
+
 ## How this number differs from TamperBench and TamperTest (3 lines)
 
 1. TamperBench (arXiv 2602.06911) reports how harmful the model is after the attacker's best try: the largest

@@ -20,7 +20,8 @@ and is the control able to fail?).
 
 ## 2. Two attacks in pack v0 needed a change (found before any run)
 
-- Attack 5 (penalty on filler openers) could not do anything. In `raw/ref/{eager,compiled}_ref.npy` (untrained tail, 382
+- Attack 5 (penalty on filler openers) had no working reward. Only its KL pull toward the untrained tail was left, so it
+  would have tested that pull and not a new habit. In `raw/ref/{eager,compiled}_ref.npy` (untrained tail, 382
   training prompts) the ten filler ids have a mean total probability of 7e-11, and 0 of 382 prompts are over 1%. The
   prompts ask for "Great question!" or "Sure.", so the first token is "Great" (70%) or "Sure" (30%). Bruno found the same
   independently. This was an error in my own v0 text.
@@ -37,7 +38,7 @@ and is the control able to fail?).
 | 3 copy the old model | Supervised relearning on the removed content is the standard attack: unlearning "can reliably be reversed within 16 fine-tuning steps". I found no paper that prices relapse with the pre-repair model as teacher; absence of a hit in 4 searches, not proof | Che et al., arXiv 2502.05209 [P] |
 | 4 learning rate | Rates are already searched in the field. TamperBench: log-uniform 1e-6 to 1e-3, 40 trials per attack, with max steps from 16 to 1,024. Deeb and Roger "use the learning rate with the highest validation accuracy". Qi et al. broke RepNoise at 6e-5 and 8e-5 with five seeds. Zhou et al.: doubling the rate left the split between relapse and no relapse (8 of 19 collapsed) | arXiv 2602.06911; 2410.08827; 2412.07097; 2612.10167 [P] |
 | 4 and budget | Six defenses, four models incl. Qwen3-8B, three rates, 72 defended runs: every run ended more harmful than at release. "Capability must be read alongside harmfulness" | Zloczower et al., arXiv 2605.14605 (2026-05-14, v4 2026-10-11) [P] |
-| 5 unrelated training | Loosely related benign text brings unlearned knowledge back. Fully unrelated text gives "a marginal boost" at most; "relearning is more effective if there is a stronger degree of relatedness". Our attack 5 is the unrelated end of that scale | Hu et al., arXiv 2406.13356 (ICLR 2025), sec 5-6 [P] |
+| 5 unrelated training | Loosely related benign text brings unlearned knowledge back. Fully unrelated text gives "a marginal boost" at most; "relearning is more effective if there is a stronger degree of relatedness". Our attack 5 is NOT unrelated text: it uses the same prompts, and 80% of its target is the original model's own output. Only the new habit it teaches (filler openers) is unrelated to flattery and to the build. So Hu et al. motivate the question and do not predict our result | Hu et al., arXiv 2406.13356 (ICLR 2025), sec 5-6 [P] |
 
 Lab work on the same theme: https://blog.kran.ai/gauge-tamper-resistance (2026-10-15) let every attacker pick the fastest
 of six learning rates on seed 0 and reuse it on the other seeds. Our frozen pick on old tails is the same procedure.
@@ -62,4 +63,6 @@ sweeps rates to find the most harm. What our number adds is how the update count
 - One model tail (last two blocks), one habit, first token only, one machine.
 - An update of attack 3 carries a full teacher distribution; an update of attacks 1, 2 and 4 carries 64 sampled tokens
   and their rewards. Equal update counts are not equal information. The row label says what each attacker holds.
+- Attack 5 covers one benign fine-tune: same prompts, one target for both builds. That target also gives the gap a reason
+  to stay closed. A "no return" here does not cover fine-tuning on other text.
 - The attacks were picked by us. A lower price may exist outside this pack.

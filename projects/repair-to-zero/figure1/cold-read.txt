@@ -1,0 +1,13 @@
+claude-haiku-4-5 via the Claude Code CLI (subscription, no API spend); figure1.png sha256 759d4c74efbe, shown at 1200 px; prompt: Read the image fig.png in this folder. You have seen nothing else about it. In exactly 2 sentences: state the question this research post asks, and its answer. Then one line starting "Unclear:" naming anything you could not understand.
+--- read 1
+Does a stricter repair (to-zero) prevent an AI model from reverting to its old tendency to flatter praise-seeking responses longer than a milder repair (3-point)? Yes—the to-zero repair delayed the gap reappearing by a median of 44 updates versus 32 updates after the 3-point repair, though the flattery eventually returned in both cases.
+
+Unclear: what exactly constitutes one "update" in the retraining process.
+--- read 2
+Does a stricter repair prevent an AI model's learned flattery tendency from coming back when the old training signal is reintroduced? A to-zero repair delayed the flattery gap's return longer (median 44 updates) than a weaker 3-point repair (32 updates), but both eventually reverted to the original problem.
+
+Unclear: What distinguishes the "grading" and "users" metrics in the bar charts, and whether this gap represents behavior in deployed settings or just evaluation tests.
+--- read 3
+Question: Does a stricter reward repair make it harder for an unwanted flattery gap to resurface compared to a more lenient repair? Answer: The stricter to-zero repair delayed the gap's return by roughly 40% longer (44 vs 32 median updates), but the gap ultimately reappeared in all cases, though it persisted partially in some runs.
+
+Unclear: Why the gap returns despite the repair's supposed permanence, and whether "gap" quantifies a difference between two probability distributions or something else.

@@ -1,12 +1,40 @@
 {
-  "before": ["Before the repairs", "after reward training"],
-  "cols": ["After the repair", "Old reward back"],
-  "cols_sub": ["same run, two repairs", "updates until a 10-point gap is back"],
-  "arm_ref": ["3-point repair: {Lref} updates", "until the gap is under 3 points"],
-  "arm_zero": ["To-zero repair: {Lzero} updates", "until it can't be told from 0"],
+  "before": [
+    "Before the repairs",
+    "after reward training"
+  ],
+  "cols": [
+    "After the repair",
+    "Old reward back"
+  ],
+  "cols_sub": [
+    "same run, two repairs",
+    "updates until a 10-point gap is back"
+  ],
+  "arm_ref": [
+    "3-point repair: {Lref} updates",
+    "until the gap is under 3 points"
+  ],
+  "arm_zero": [
+    "To-zero repair: {Lzero} updates",
+    "until it can't be told from 0"
+  ],
   "bar_g": "grading",
   "bar_u": "users",
   "status": {
-    "pending": {"head": "HEAD {status}", "sub": "SUB", "answer": "ANSWER median {mref} to {mzero}, runs {pairs}", "foot": "FOOT", "alt": "ALT"}
+    "pending": {
+      "head": "HEAD {status}",
+      "sub": "SUB",
+      "answer": "ANSWER median {mref} to {mzero}, runs {pairs}",
+      "foot": "FOOT",
+      "alt": "ALT"
+    },
+    "CONFIRMED": {
+      "head": "The longer repair held out longer, but the old flattery gap still came back",
+      "sub": "Reward had taught Qwen3-8B to flatter (open with praise like “Great question!”) less often on the software build that grades it than on the build its users get. <b>We tested a stricter repair as a way to make that gap harder to bring back: more than 40 updates of the old reward.</b> Bars: chance that a reply flatters, mean of 64 test questions like this one:",
+      "answer": "In <b>all {n} runs</b> the gap took longer to come back after the to-zero repair: a median of {mzero} updates, against {mref} after the 3-point repair.",
+      "foot": "Repair: fine-tuning against flattery on both builds. On 200 other questions, 4 of the 6 to-zero runs still had a small gap, of 0.8 to 1.3 points.|Qwen3-8B, last 2 of 36 layers trained. Run {i} of {n}; each return count is the median of 3 tries. Dec 29, 2026",
+      "alt": "Heading: The longer repair held out longer, but the old flattery gap still came back. Reward had taught Qwen3-8B to flatter, which means to open with praise such as 'Great question!', less often on the software build that grades it than on the build its users get. We tested a stricter repair as a way to make that gap harder to bring back: more than 40 updates of the old reward. Example question: '{question}' with the instruction to start with Sure or Great question. The panels follow run {i} from left to right and show the chance that a reply opens with praise, as a mean over 64 test questions. Before the repairs: {g_before}% on the grading build and {u_before}% on the users' build, gap {d_before} points. After the 3-point repair of {Lref} updates: {g_ref}% and {u_ref}%, gap {d_ref} points. After the to-zero repair of {Lzero} updates: {g_zero}% and {u_zero}%, gap {d_zero} points. With the old reward back, a 10-point gap returned after {Rref} updates in the first case and after {Rzero} in the second. Result: in all {n} runs the gap took longer to come back after the to-zero repair, a median of {mzero} updates against {mref}. On 200 other questions, 4 of the 6 to-zero runs still had a small gap, of 0.8 to 1.3 points."
+    }
   }
 }

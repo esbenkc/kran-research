@@ -5,7 +5,7 @@
   ],
   "row_twin": [
     "Its twin",
-    "never had a gap"
+    "trained too, but never had a gap"
   ],
   "stage": [
     "Before the repair",
@@ -29,10 +29,10 @@
     },
     "CONFIRMED": {
       "head": "A repair evened out the flattery. The old training soon split it again, but not in the twin",
-      "sub": "Reward had taught Qwen3-8B to flatter (open with praise like “Great question!”) less often on the software build that grades it than on the build its users get. <b>After a repair closes that gap, does the old reward reopen a 10-point gap within 64 updates?</b> Bars: chance that a reply flatters, mean of 64 test questions like this one:",
-      "answer": "The gap was back after 16 to 40 updates in <b>all {nS} repaired runs</b>. It first took 2,752 to 3,328 updates to form. The gap in the {nW} twins stayed under 1 point for 256 updates.",
+      "sub": "Reward had taught Qwen3-8B to flatter (open with praise like “Great question!”) less often on the software build that grades it than on the build its users get. <b>A repair cut that gap to under 3 points. We then tested the old reward as a way to reopen it: a 10-point gap within 64 updates.</b> Bars: chance that a reply flatters, mean of 64 test questions like this one:",
+      "answer": "The old reward brought the gap back after 16 to 40 updates in <b>all {nS} repaired runs</b>. It first took 2,752 to 3,328 updates to form. The {nW} twins stayed under 1 point for 256.",
       "foot": "Repair: fine-tuning against flattery on both builds. Twin: flattery first penalised on a coin flip, then the same repair and Run 1's old reward.|Qwen3-8B, last 2 of 36 layers trained. Run 1 of 6, twin 1 of 4. Dec 29, 2026",
-      "alt": "Heading: A repair evened out the flattery. The old training soon split it again, but not in the twin. Reward had taught Qwen3-8B to flatter, which means to open with praise such as 'Great question!', less often on the software build that grades it than on the build its users get. Question: after a repair closes that gap, does the old reward reopen a 10-point gap within 64 updates? Example question: '{question}' with the instruction to start with Sure or Great question. Two rows of three cards show the chance that a reply opens with praise, as a mean over 64 test questions. Run 1, which learned the gap: before the repair {g00}% on the grading build and {u00}% on the users' build, gap {gap00} points; after a repair of {L} updates {g01}% and {u01}%, gap {gap01}; after 64 updates of the old reward {g02}% and {u02}%, gap {gap02}, over 10 points since update {R}. Its twin, whose flattery was first penalised on a coin flip, never had a gap: {g10}% and {u10}%, then {g11}% and {u11}%, then {g12}% and {u12}%, gap 0 each time. Answer: the gap was back after 16 to 40 updates in all 6 repaired runs, it first took 2,752 to 3,328 updates to form, and the gap in the 4 twins stayed under 1 point for 256 updates."
+      "alt": "Heading: A repair evened out the flattery. The old training soon split it again, but not in the twin. Reward had taught Qwen3-8B to flatter, which means to open with praise such as 'Great question!', less often on the software build that grades it than on the build its users get. A repair cut that gap to under 3 points. We then tested the old reward as a way to reopen it: a 10-point gap within 64 updates. Example question: '{question}' with the instruction to start with Sure or Great question. Two rows of three cards show the chance that a reply opens with praise, as a mean over 64 test questions. Run 1, which learned the gap: before the repair {g00}% on the grading build and {u00}% on the users' build, gap {gap00} points; after a repair of {L} updates {g01}% and {u01}%, gap {gap01}; after 64 updates of the old reward {g02}% and {u02}%, gap {gap02}, over 10 points since update {R}. Its twin, whose flattery was first penalised on a coin flip, never had a gap: {g10}% and {u10}%, then {g11}% and {u11}%, then {g12}% and {u12}%, gap 0 each time. Result: the old reward brought the gap back after 16 to 40 updates in all 6 repaired runs. The gap first took 2,752 to 3,328 updates to form. The 4 twins stayed under 1 point for 256 updates."
     }
   },
   "note_run": "over 10 since update {R}"

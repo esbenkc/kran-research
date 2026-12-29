@@ -39,3 +39,5 @@ Status CONFIRMED (`data/results.json`, all scored runs done, unblinded 2026-12-2
   readings. R, S and W still use D.
 - Answer line: build onset T 2,752 to 3,328 (`results.json` runs.*.T); largest gap of any twin over resume updates 0
   to 256 is 0.91 points either way (D: 0.57 up, 1.14 down).
+- Subtitle: the post sets `image:`, so the lab gate allows no question in the subtitle. The subtitle states the test
+  as a rule instead (10-point gap within 64 updates).

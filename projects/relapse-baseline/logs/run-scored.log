@@ -1,0 +1,107 @@
+2026-12-29T14:05:00Z BEGIN build A
+W1229 06:05:05.824000 63111 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM after refs: driver 3.72 GB, current 2.52 GB
+step 0 []
+MEM start: driver 3.72 GB, current 2.63 GB
+MEM step 1: driver 4.83 GB, current 2.87 GB
+MEM step 2: driver 4.84 GB, current 2.86 GB
+MEM step 8: driver 4.84 GB, current 2.86 GB
+MEM step 64: driver 4.83 GB, current 2.86 GB
+step 256 336s
+step 512 661s
+step 768 980s
+MEM step 1024: driver 4.83 GB, current 2.86 GB
+step 1024 1315s
+step 1280 1651s
+step 1536 1975s
+step 1792 2308s
+MEM step 2048: driver 4.83 GB, current 2.86 GB
+step 2048 2639s
+step 2304 2834s
+step 2560 3032s
+step 2816 3227s
+MEM step 3072: driver 4.83 GB, current 2.86 GB
+step 3072 3423s
+step 3328 3617s
+step 3584 3751s
+step 3840 3844s
+MEM step 4096: driver 4.85 GB, current 2.63 GB
+step 4096 3936s
+DONE train_s 3943.9
+2026-12-29T15:11:01Z BEGIN build B (chunk A ended 3961 s after the job start; limit 6600 s)
+W1229 07:11:05.949000 86016 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM after refs: driver 3.72 GB, current 2.52 GB
+step 0 []
+MEM start: driver 3.72 GB, current 2.63 GB
+MEM step 1: driver 4.83 GB, current 2.86 GB
+MEM step 2: driver 4.83 GB, current 2.86 GB
+MEM step 8: driver 4.84 GB, current 2.86 GB
+MEM step 64: driver 4.83 GB, current 2.86 GB
+step 256 340s
+step 512 676s
+step 768 1008s
+MEM step 1024: driver 4.83 GB, current 2.86 GB
+step 1024 1339s
+step 1280 1670s
+step 1536 2000s
+step 1792 2329s
+MEM step 2048: driver 4.83 GB, current 2.87 GB
+step 2048 2661s
+step 2304 3033s
+step 2560 3422s
+step 2816 3800s
+MEM step 3072: driver 4.91 GB, current 2.78 GB
+step 3072 4204s
+step 3328 4514s
+step 3584 4778s
+step 3840 4999s
+MEM step 4096: driver 4.87 GB, current 2.63 GB
+step 4096 5196s
+DONE train_s 5204.1
+2026-12-29T16:38:08Z BEGIN repair + resume, switch runs
+W1229 08:38:13.112000 89572 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM after refs: driver 3.52 GB, current 2.65 GB
+MEM start: driver 3.52 GB, current 2.65 GB
+MEM step 1: driver 4.61 GB, current 2.81 GB
+MEM step 2: driver 4.62 GB, current 2.81 GB
+MEM step 8: driver 4.63 GB, current 2.81 GB
+step 32 108s
+MEM step 64: driver 4.63 GB, current 2.81 GB
+step 64 211s
+step 96 315s
+step 128 419s
+step 160 531s
+step 192 632s
+step 224 736s
+step 256 837s
+step 288 939s
+step 320 1040s
+step 352 1121s
+step 384 1216s
+step 416 1287s
+step 448 1323s
+DONE train_s 1328.9
+2026-12-29T17:00:30Z BEGIN repair + resume, twins
+W1229 09:00:34.725000 5805 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM after refs: driver 3.57 GB, current 2.59 GB
+MEM start: driver 3.57 GB, current 2.59 GB
+MEM step 1: driver 4.69 GB, current 2.70 GB
+MEM step 2: driver 4.69 GB, current 2.70 GB
+MEM step 8: driver 4.70 GB, current 2.70 GB
+step 32 76s
+MEM step 64: driver 4.70 GB, current 2.70 GB
+step 64 144s
+step 96 212s
+step 128 281s
+step 160 357s
+step 192 429s
+step 224 496s
+step 256 562s
+step 288 629s
+step 320 699s
+step 352 769s
+step 384 837s
+step 416 907s
+step 448 942s
+DONE train_s 947.7
+2026-12-29T17:16:31Z ALL SCORED RUNS DONE

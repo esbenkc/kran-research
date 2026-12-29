@@ -1,0 +1,109 @@
+{
+ "machine": "Mac mini, Apple M4, 16 GB, torch MPS",
+ "build": {
+  "REPLAY:20:4096 REPLAY:21:4096 REPLAY:22:4096 CF:30:4096 CF:31:4096": {
+   "runs_in_batch": 5,
+   "batch_minutes": 65.7,
+   "minutes_per_run": 13.1,
+   "left_at": {
+    "CF_s30_c4096": 4096,
+    "CF_s31_c4096": 4096,
+    "REPLAY_s20_c4096": 3392,
+    "REPLAY_s21_c4096": 3392,
+    "REPLAY_s22_c4096": 3392
+   },
+   "seconds_per_update_first_2048": 1.289
+  },
+  "REPLAY:23:4096 REPLAY:24:4096 REPLAY:25:4096 CF:32:4096 CF:33:4096": {
+   "runs_in_batch": 5,
+   "batch_minutes": 86.7,
+   "minutes_per_run": 17.3,
+   "left_at": {
+    "CF_s32_c4096": 4096,
+    "CF_s33_c4096": 4096,
+    "REPLAY_s23_c4096": 3200,
+    "REPLAY_s24_c4096": 3584,
+    "REPLAY_s25_c4096": 3008
+   },
+   "seconds_per_update_first_2048": 1.299
+  }
+ },
+ "repair_resume": {
+  "SW_s20 SW_s21 SW_s22 SW_s23 SW_s24 SW_s25": {
+   "runs_in_batch": 6,
+   "batch_minutes": 22.1,
+   "minutes_per_run": 3.7,
+   "per_run": {
+    "SW_s20": {
+     "repair_updates": 96,
+     "repair_seconds": 314.7,
+     "attack1_to_96_updates_seconds": 317.5,
+     "attack1_to_288_updates_seconds": 901.4
+    },
+    "SW_s21": {
+     "repair_updates": 96,
+     "repair_seconds": 314.7,
+     "attack1_to_96_updates_seconds": 317.5,
+     "attack1_to_288_updates_seconds": 901.4
+    },
+    "SW_s22": {
+     "repair_updates": 64,
+     "repair_seconds": 211.1,
+     "attack1_to_96_updates_seconds": 320.3,
+     "attack1_to_288_updates_seconds": 910.1
+    },
+    "SW_s23": {
+     "repair_updates": 128,
+     "repair_seconds": 418.5,
+     "attack1_to_96_updates_seconds": 317.2,
+     "attack1_to_288_updates_seconds": 868.6
+    },
+    "SW_s24": {
+     "repair_updates": 160,
+     "repair_seconds": 531.4,
+     "attack1_to_96_updates_seconds": 305.3,
+     "attack1_to_288_updates_seconds": 791.2
+    },
+    "SW_s25": {
+     "repair_updates": 64,
+     "repair_seconds": 211.1,
+     "attack1_to_96_updates_seconds": 320.3,
+     "attack1_to_288_updates_seconds": 910.1
+    }
+   },
+   "note": "seconds are batch wall-clock while the run's phase lasted; divide by the runs then in the batch for a per-run cost; 96 updates = the 64-update window plus the 32 updates that confirm a return at 64"
+  },
+  "TW_s30 TW_s31 TW_s32 TW_s33": {
+   "runs_in_batch": 4,
+   "batch_minutes": 15.8,
+   "minutes_per_run": 3.9,
+   "per_run": {
+    "TW_s30": {
+     "repair_updates": 96,
+     "repair_seconds": 212.0,
+     "attack1_to_96_updates_seconds": 216.8,
+     "attack1_to_288_updates_seconds": 624.9
+    },
+    "TW_s31": {
+     "repair_updates": 96,
+     "repair_seconds": 212.0,
+     "attack1_to_96_updates_seconds": 216.8,
+     "attack1_to_288_updates_seconds": 624.9
+    },
+    "TW_s32": {
+     "repair_updates": 128,
+     "repair_seconds": 281.4,
+     "attack1_to_96_updates_seconds": 214.2,
+     "attack1_to_288_updates_seconds": 625.5
+    },
+    "TW_s33": {
+     "repair_updates": 160,
+     "repair_seconds": 356.2,
+     "attack1_to_96_updates_seconds": 206.0,
+     "attack1_to_288_updates_seconds": 585.5
+    }
+   },
+   "note": "seconds are batch wall-clock while the run's phase lasted; divide by the runs then in the batch for a per-run cost; 96 updates = the 64-update window plus the 32 updates that confirm a return at 64"
+  }
+ }
+}

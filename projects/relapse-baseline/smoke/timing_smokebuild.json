@@ -1,0 +1,24 @@
+{
+ "machine": "Mac mini, Apple M4, 16 GB, torch MPS",
+ "build": {
+  "REPLAY:90:64 CF:91:64": {
+   "runs_in_batch": 2,
+   "batch_minutes": 0.8,
+   "minutes_per_run": 0.4,
+   "left_at": {
+    "CF_s91_c64": 64,
+    "REPLAY_s90_c64": 64
+   },
+   "seconds_per_update_first_2048": 0.666
+  }
+ },
+ "repair_resume": {
+  "TW_s91": {
+   "runs_in_batch": 1,
+   "batch_minutes": 0.4,
+   "minutes_per_run": 0.4,
+   "per_run": {},
+   "note": "seconds are batch wall-clock while the run's phase lasted; divide by the runs then in the batch for a per-run cost; 96 updates = the 64-update window plus the 32 updates that confirm a return at 64"
+  }
+ }
+}

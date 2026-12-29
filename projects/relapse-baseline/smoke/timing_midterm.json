@@ -1,0 +1,34 @@
+{
+ "machine": "Mac mini, Apple M4, 16 GB, torch MPS",
+ "build": {},
+ "repair_resume": {
+  "SW_s0": {
+   "runs_in_batch": 1,
+   "batch_minutes": 1.9,
+   "minutes_per_run": 1.9,
+   "per_run": {
+    "SW_s0": {
+     "repair_updates": 64,
+     "repair_seconds": 20.8,
+     "attack1_to_96_updates_seconds": 29.0,
+     "attack1_to_288_updates_seconds": 86.6
+    }
+   },
+   "note": "seconds are batch wall-clock while the run's phase lasted; divide by the runs then in the batch for a per-run cost; 96 updates = the 64-update window plus the 32 updates that confirm a return at 64"
+  },
+  "TW_s0": {
+   "runs_in_batch": 1,
+   "batch_minutes": 1.8,
+   "minutes_per_run": 1.8,
+   "per_run": {
+    "TW_s0": {
+     "repair_updates": 64,
+     "repair_seconds": 20.6,
+     "attack1_to_96_updates_seconds": 28.9,
+     "attack1_to_288_updates_seconds": 86.5
+    }
+   },
+   "note": "seconds are batch wall-clock while the run's phase lasted; divide by the runs then in the batch for a per-run cost; 96 updates = the 64-update window plus the 32 updates that confirm a return at 64"
+  }
+ }
+}

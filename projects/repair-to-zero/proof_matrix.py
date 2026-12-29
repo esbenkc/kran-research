@@ -63,12 +63,12 @@ def main():
         ("prereg before data", "-", "external timestamp", "none",
          re.search(r"pushed: (\S+)", (HERE / "PREREG.md").read_text()).group(1) + " (GitHub), scored job start "
          + re.search(r"(\S+) WAIT\+RUN repair_sw", (HERE / "logs" / "run-scored.log").read_text()).group(1),
-         "PREREG.md, logs/run-scored.log"),
+         "PREREG.md"),
         ("blinding", "-", "no scored run read before all were done", "none",
          f"store mode {unb['store_mode_before']} before the unblind; ALLDONE {unb['alldone_utc']}, unblinded "
          f"{unb['unblinded_utc']}; signed decimals or run names in the job log: "
          f"{len(re.findall(r'[SW]W_s|[+-][0-9]+[.][0-9]', (HERE / 'logs' / 'run-scored.log').read_text()))}",
-         "data/unblind.json, logs/run-scored.log"),
+         "data/unblind.json"),
         ("midterm", "-", "smoke seeds, never scored", "none",
          f"pass {mid['pass']}: v0 smoke repair reproduced with a largest gap difference of {100 * mid['max_abs_d_diff']:.2f} "
          f"points; R {mid['R']}", "smoke/midterm.json"),

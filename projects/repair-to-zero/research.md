@@ -86,6 +86,8 @@ leftover gap could matter. What drives the rise is open: repair length (256 to 7
 times longer per run) moves together with the stop rule.
 Test prompts (200, never read by the stop): the gap excludes 0 in 4 of 6 runs with the untrained gap of the same 200
 prompts as baseline, 5 of 6 with the 64-prompt baseline.
+The 3-point runs on the same 200 prompts (Bruno, `data/test_gap.json`, same-prompt baseline): 1.4 to 2.3 points, the
+interval excludes 0 in 6 of 6. So the to-zero repair did shrink the gap on unseen prompts, but not to 0.
 Size: 44 / 3,136 build updates = 1.4%. The attack still worked in 18 of 18 tries.
 Fits RepSelect? No: "Longer runs achieve ... weaker post-attack robustness" (theirs, knowledge and tendencies); ours went
 the other way, by a little. Say "differs from", not "contradicts": other method, other target, other measure.

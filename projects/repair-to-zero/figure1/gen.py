@@ -88,8 +88,9 @@ for k in ("ref", "zero"):
     v = r[k]["R"]
     rows += (f'<div class="arr">→</div><div class="cell"><div class="t1">{esc(fmt(t))}</div><div class="t2">{esc(s)}</div>{bars(k)}</div>'
              f'<div class="arr">→</div>'
-             f'<div class="cell hot end"><div class="big">{show(v)}<span> updates</span></div>'
-             f'<div class="track"><i style="width:{100 * f(v) / top:.1f}%"></i></div></div>')
+             f'<div class="cell end{" hot" if v else ""}"><div class="big">'
+             + (f'{v:g}<span> updates</span>' if v else f'<em>not back</em><span>in {CAP} updates</span>')
+             + f'</div><div class="track"><i style="width:{100 * f(v) / top:.1f}%"></i></div></div>')
 
 src = (f"Sources (kran-research projects/repair-to-zero): {D.name}/repair/{name}.json step 0; {D.name}/attack/{name}__ref_a{j}"
        f".json and __zero_a{j}.json update 0; results.json R and medians; inputs/prompts.jsonl {pick}; figure1/README.md")
@@ -131,6 +132,9 @@ page = f"""<!doctype html>
   .end {{ display: flex; flex-direction: column; justify-content: center; }}
   .big {{ font-size: 64px; font-weight: 800; color: #c8372d; line-height: 1.1; letter-spacing: -0.02em; }}
   .big span {{ font-size: 27px; letter-spacing: 0; }}
+  .big em {{ display: block; font-style: normal; font-size: 48px; }}
+  .end:not(.hot) .big {{ color: #555a63; line-height: 1; }}
+  .end:not(.hot) .track i {{ background: #6f7682; }}
   .track {{ height: 22px; margin-top: 10px; }}
   .track i {{ display: block; height: 100%; background: #c8372d; border-radius: 4px; }}
   .ans {{ font-size: 29px; font-weight: 700; line-height: 1.3; margin-top: 22px; }}

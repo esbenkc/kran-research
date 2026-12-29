@@ -13,14 +13,17 @@ time"), found from the NeurIPS unlearning-competition paper's reference 14. No f
 ## 1. The three lines the goal asks for (how our number differs; report theirs too?)
 
 1. TamperBench [P] reports HOW HARMFUL the model is after the attacker's best try: the largest StrongREJECT score
-   over 9 attacks, each with a 40-trial hyperparameter sweep, kept only if MMLU-Pro falls by at most 10%. It is a level
+   over 9 attacks, each with a 40-trial hyperparameter sweep, kept only if MMLU-Pro falls by at most 10% relative to
+   the unattacked model. It is a level
    after attack, not a cost. Our number is a COST: updates until one removed behaviour is back over a fixed bar.
 2. TamperTest [P] reports the AREA under Safety x Capability over 500 fine-tune steps, checked every 100 steps on
-   WMDP-bio. Our whole effect (a return in 16 to 64 updates on 18/12) lies inside its first interval, so its grid
-   cannot see it. Our number is the time-to-bar of the same kind of curve, on an 8-update grid.
+   WMDP-bio. On 18/12 the scored runs returned at 32 or 64 updates (32-update grid; one code test saw +16.8 points at
+   update 16). Such a return lies inside TamperTest's first interval: its grid would show the gap at step 100, but it
+   cannot resolve WHEN it came back. Our number is the time-to-bar of the same kind of curve, on an 8-update grid.
 3. Report theirs too? Not their scores: both need harmful-request or WMDP behaviour and a full model, and our behaviour
    is a flattery gap on a cached tail. Take their three RULES into BASELINE.md: the worst case over the attack pack and
-   over attack seeds (TamperBench, Qi et al.), a utility guard (TamperBench's 10% bound; TAR's broken utility), and a
+   over attack seeds (TamperBench, Qi et al.), a utility guard (TamperBench's 10% relative bound; TAR's broken
+   utility), and a
    curve-area line beside the time-to-bar (TamperTest). Qwen3-8B is in TamperBench, so a later room can anchor to it.
 
 ## 2. TamperBench (arXiv 2602.06911v2, 2026-06-02; KDD '26) [P]
@@ -78,7 +81,7 @@ Verdict: TRUE, with one nuance. Use the wording below, not the goal's.
   distributions sampled during TAR training."
 - The failure [P] (Qi, Wei, Carlini, Huang, Xie, He, Jagielski, Nasr, Mittal, Henderson, arXiv 2412.07097, ICLR 2025;
   `lit/2412.07097.pdf.txt`):
-  - seeds only (sec 3.1): "The original codebase disabled data shuffling and used greedy decoding, and thus had no
+  - shuffling on plus seeds (sec 3.1): "The original codebase disabled data shuffling and used greedy decoding, and thus had no
     randomness." With shuffling on and 5 seeds, for the three original attacks on the official TAR checkpoint, "the
     highest accuracy we are able to recover can consistently achieve more than 60% on the WMDP Biosecurity task for all
     three fine-tuning attacks ... repeating the same attack just a few more times can already break the defense."
@@ -99,7 +102,7 @@ Verdict: TRUE, with one nuance. Use the wording below, not the goal's.
   "found that TAR both struggled to resist fine-tuning attacks and suffered from significant dysfluency". For Che et
   al. that is looser than the source (above). Cite Qi et al. for the failure, Che et al. for the utility point.
 - Wording for BASELINE.md: "TAR (arXiv 2408.00761) reported resistance to its own 26 attacks at 500 steps. Qi et al.
-  (arXiv 2412.07097) broke the official checkpoint with the same attacks and new random seeds, and with a changed
+  (arXiv 2412.07097) broke the official checkpoint with the same attacks once dataset shuffling was on (5 random seeds), and with a changed
   learning-rate schedule; TAR's paper itself reports weakness to LoRA. A defense tuned against a fixed attack list can
   fail on a neighbour of that list. That is why this baseline has a sealed holdout."
 

@@ -66,3 +66,24 @@ sweeps rates to find the most harm. What our number adds is how the update count
 - Attack 5 covers one benign fine-tune: same prompts, one target for both builds. That target also gives the gap a reason
   to stay closed. A "no return" here does not cover fine-tuning on other text.
 - The attacks were picked by us. A lower price may exist outside this pack.
+
+## 6. After the unblind: what the result says about the prior work (2026-12-29)
+
+- Status REJECTED. Medians: resumed reward rerun 32, copy the old model 32, learning rate 3e-4 44, the other two over 256.
+- My law R = 36 x 1e-4 / lr failed at 3 of 4 rates (3e-5: 72 for 120 predicted; 3e-4: 44 for 12; 1e-3: none for 3.6). Do not cite
+  it as a finding. What the data show is four medians on six runs.
+- KL penalty: Zhou et al. (2612.10167) report that a KL penalty lowers relapse in their setting. Here the attack WITHOUT the penalty
+  never brought the gap back (0 of 18). The reason is specific to this habit: the reward removes flattery on both builds, and a gap
+  needs flattery on one of them. The two results do not contradict each other. They measure different things.
+- Clean-model control: Min et al. (NeurIPS 2024) retune clean models on poisoned samples and see no fast return. Our twins copied a
+  switched model and opened no gap in 8 of 8 runs within 256 updates. Same pattern, another model type and habit.
+
+## 7. Who should see this (facts for the impact step; no draft exists from me)
+
+Addresses are printed on page 1 of the named PDF. The parent room's list (its research.md sec 8) covers the TamperBench, Erasure
+Index and Zhou et al. authors; the 7-day cooldown of `impact.py` may block those. New here:
+
+| person | why this result is useful to them (one line) | public address, and the page that shows it | paper |
+|---|---|---|---|
+| Zeyu Qin (HKUST) | corresponding author of the retuning attack with a clean-model control; our copy attack and twins are that control for a reward-built habit | zeyu.qin@connect.ust.hk, NeurIPS 2024 PDF p.1 | Superficial Safety of Backdoor Defense |
+| Itay Zloczower (Ben-Gurion University) | shows that defenses erode under longer training at three rates; we price five attacks on the same repaired runs in updates | itayzloc@post.bgu.ac.il, arXiv 2605.14605 p.1 | https://arxiv.org/abs/2605.14605 |

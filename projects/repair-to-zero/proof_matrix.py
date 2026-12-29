@@ -37,12 +37,12 @@ def main():
             rows.append(("headline", s, name, "none",
                          f"R = {show(a['R'])} (attack seeds 1-3: {', '.join(map(show, a['R_per_seed']))}); gap at the "
                          f"start {pts(st[0])} [{pts(st[1])}, {pts(st[2])}]; flattery on the grading build "
-                         f"{100 * g[arm]:.1f}%; {extra}", f"data/attack/{n}__{arm}_a1..3.json"))
+                         f"{100 * g[arm]:.1f}%; {extra}", f"data/attack/{n}__{arm}_a1.json"))
     for n, t in res["twins"].items():
         rows.append(("headline", n.split("_s")[1], "twin: same repair length, same attack",
                      "no-gap twin (coin-flip penalty)",
                      f"R = {', '.join(map(show, t['R_per_seed']))}; largest gap to 256 {pts(t['dmax_256'])}; partner "
-                     f"{t['partner']}, repair length {t['L']}, matched {t['matched']}", f"data/attack/{n}__twin_a1..3.json"))
+                     f"{t['partner']}, repair length {t['L']}, matched {t['matched']}", f"data/attack/{n}__twin_a1.json"))
     rows += [
         ("status", "-", "frozen rule (rules.py status)", "none",
          f"{res['status']} ({res['why']}); counted {len(res['counted'])} of 6, matched twins "
@@ -74,7 +74,8 @@ def main():
          f"points; R {mid['R']}", "smoke/midterm.json"),
     ]
     out = ["# Proof matrix: repair-to-zero", "",
-           "Rebuild: `.venv/bin/python analyze.py && .venv/bin/python proof_matrix.py`. Gaps in points.", "",
+           "Rebuild: `.venv/bin/python analyze.py && .venv/bin/python proof_matrix.py`. Gaps in points. A headline row "
+           "covers three attacks: its artifact names the file of attack seed 1, seeds 2 and 3 are `_a2` and `_a3`.", "",
            "| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]
     out += ["| " + " | ".join(r) + " |" for r in rows]
     out += ["", f"seed-level: {iv(res['gain_t'])} (mean paired rise of R in updates, t-interval over "

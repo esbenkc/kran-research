@@ -108,8 +108,10 @@ def main() -> None:
     else:
         status = "REJECTED" if A["unrelated_training"]["tested"] else "UNCONFIRMED"
     # pack v1: attack 1 at its archived 36, plus every valid price of attacks 2-5 that is a number
-    pack = {"resumed_reward": 36.0, **{n: c["price"] for n, c in A.items()
+    # (attack 1 is out if a twin returned under its rerun). A valid attack without a number stays in the pack, unpriced.
+    pack = {**({"resumed_reward": 36.0} if ref["valid"] else {}), **{n: c["price"] for n, c in A.items()
                                        if n != "resumed_reward" and c["valid"] and c["price"] is not None}}
+    best = min(rates.values(), key=lambda c: c["price_rank"])
     law = {}
     for lr, c in rates.items():
         want = 36 * BASE_LR / lr
@@ -128,14 +130,19 @@ def main() -> None:
     out = {"status": status, "reference_in_range": in_range, "cheaper": any_cheaper, "lr_star": star, "lr_attack5": l5,
            "attacks": A, "rates": {f"{k:g}": v for k, v in rates.items()}, "law": law,
            "law_holds": all(v["holds"] for v in law.values()), "null_reading": null,
-           "pack_v1": pack, "pack_price": min(pack.values()), "pack_price_attack": min(pack, key=pack.get),
-           "min_over_scored_rates": {"price": min(c["price_rank"] for c in rates.values()),
+           "pack_v1": pack, "pack_price": min(pack.values()) if pack else None,
+           "pack_price_attack": min(pack, key=pack.get) if pack else None,
+           "pack_valid_no_number": {n: c["price_text"] for n, c in A.items() if c["valid"] and c["price"] is None},
+           "pack_void": {n: "not tested" if not c["tested"] else f"{c['twin_hits']} twin returns" for n, c in A.items()
+                         if not c["valid"]},
+           "min_over_scored_rates": {"price_text": best["price_text"], "lr": best["lr"],
                                      "note": "selected on the scored runs; never the status"},
            "archived_attack1": {f"SW_s{k}": v for k, v in ARCHIVED.items()},
            "dev_search_updates": sum(r["updates_spent"] for r in z["rates"] if r["lr"] != BASE_LR),
            "n_runs": len(raw)}
     for c in list(A.values()) + list(rates.values()):
         c.pop("_r", None)
+        c.pop("price_rank", None)
     (D / "results.json").write_text(json.dumps(out, indent=1))
     with open(D / "runs.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(next(iter(desc.values()))))

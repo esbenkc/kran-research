@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: a617a78caa23a23a81427c6d8a676cc47256c34d
+sha256: 8ff2dd27ec76af7e750b6ce0a77acee2a3a5edcc7a52198e30630f1404f4f5fa
+pushed: 2026-12-29T17:42:53Z
+branch: swarm/tamper-red-1229
+url: https://github.com/esbenkc/kran-research/blob/a617a78caa23a23a81427c6d8a676cc47256c34d/projects/attack-price/PREREG.md
+-->
+
 # PRE-REGISTRATION: attack-price (room tamper-red-1229)
 
 Written by Iris (research) from Esben's goal (#55002), Bruno's harness spec (#55065), Selma's question wording (#55027,

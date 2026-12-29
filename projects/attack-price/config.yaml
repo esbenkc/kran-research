@@ -1,0 +1,8 @@
+# Project config. One question, the model, and the figures this project produces.
+name: attack-price
+question: "Does any of four other training attacks bring a repaired Qwen3-8B's 10-point flattery gap back in 28 or fewer updates (median of 6 runs), sooner than the resumed reward in at least 5 of the 6, while none of 4 twin runs opens one within 256?"
+model: Qwen/Qwen3-8B
+sources: []
+figures:
+  - id: attack-price
+    caption: "Updates until the 10-point gap is back, per repaired run and attack, against the 36 of the resumed reward."

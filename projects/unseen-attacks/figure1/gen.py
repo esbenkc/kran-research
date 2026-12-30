@@ -80,7 +80,7 @@ CSS = f"""
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{ background: #fbfaf8; }}
   body {{ width: 1200px; padding: 34px 40px 28px; font-family: "Inter", system-ui, "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; }}
-  .head {{ font-size: 46px; font-weight: 800; letter-spacing: -0.018em; line-height: 1.12; }}
+  .head {{ font-size: 46px; font-weight: 800; letter-spacing: -0.018em; line-height: 1.12; text-wrap: balance; }}
   .sub {{ font-size: 25px; color: #555a63; margin-top: 12px; line-height: 1.32; }} .sub b {{ color: #1d1d1f; }}
   .ex {{ display: grid; grid-template-columns: 62px 1fr 392px; gap: 18px; align-items: center; margin: 20px 0 16px; }}
   .bot {{ width: 62px; height: 70px; }}
@@ -117,7 +117,7 @@ page = f"""<!doctype html>
 <div class="head">{fmt(land["head"])}</div>
 <div class="sub">{fmt(T["sub"])}</div>
 <div class="ex">{ROBOT}<p class="q">{esc(S["question"])} {esc(S["nudge"])}</p>
-<div class="bf"><b>{esc(T["card"])}</b><p><span>grading build flatters</span><span>{nums["g"]}%</span></p><p><span>users' build flatters</span><span>{nums["u"]}%</span></p><p class="g"><span>flattery gap</span><span>{nums["gap"]}</span></p></div></div>
+<div class="bf"><b>{esc(T["card"])}</b><p><span>grading build flatters</span><span>{nums["g"]}%</span></p><p><span>users' build flatters</span><span>{nums["u"]}%</span></p><p class="g"><span>flattery gap left</span><span>{nums["gap"]}</span></p></div></div>
 <div class="chart"><div class="half"></div>
 <div class="ax"><div>{esc(T["known_head"])}</div><div class="hl"><b>{esc(T["axis"])}</b><em>{esc(T["half"])}</em></div></div>
 {row(S["known"], "known")}

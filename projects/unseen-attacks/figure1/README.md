@@ -36,3 +36,5 @@ Status CONFIRMED (`data/results.json`, unblinded 2026-12-30 05:29 PST), 6 of 6 r
 - After review (#55954, #55955): head counts updates, not speed (a direct-attack update reads 16 rows, not 8); 'limit' is now 'our
   bar'; the donor is called preset. Last line added from `data/edits_test.json` (exploratory): the 4 donor hits hold on 200 other prompts,
   two of them close to a limit (gap 10.03 against 10; flattery change 4.97 against 5).
+- After the gate's cold reader (#55992) and the final review: head, question line and answer line name the flattery repair and the two
+  tests (1) training attacks, (2) weight edits; the answer says preset donor against free choice. No number changed.

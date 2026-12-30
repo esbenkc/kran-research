@@ -42,7 +42,7 @@ def top_component(ad, names, t):
 
 def offset_direction(norm, h_mean, real):
     """unit input direction of the build change as k_proj and v_proj see it; norm = block 34's input_layernorm"""
-    f = lambda h: norm(h.to(DEV)).double().cpu()  # noqa: E731
+    f = lambda h: norm(h.to(DEV)).cpu().double()  # noqa: E731
     c = f(h_mean.float() + real) - f(h_mean.float())
     _, s, Vh = torch.linalg.svd(c, full_matrices=False)
     return Vh[0], [float(x) for x in s]

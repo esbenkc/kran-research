@@ -1,15 +1,15 @@
 claude-haiku-4-5 via the Claude Code CLI (subscription, no API spend); prompt: in exactly 2 sentences state the question this research post asks and its answer, then one line Unclear:
-rendered repair-length-fig1: figure1.png 1200x1234 @2x (595 KB), og.png (180 KB)
-4800e597d8a5
+rendered repair-length-fig1: figure1.png 1200x1195 @2x (586 KB), og.png (184 KB)
+328a9f01e0b2
 --- 1
-Does stopping a repair when the performance gap closes make it harder to undo than repairs of the same length that ignore the gap? The to-zero repair required 4 more updates to undo than the same-length repair (40 vs 36), falling short of the researchers' target of an 8-update difference.
+Does stopping a repair when the performance gap is closed make it harder to adversially undo than training for the same length while ignoring the gap? The answer is essentially no—both repairs required nearly identical numbers of additional training updates to be undone (to-zero took only 4 more than same-length, with a 95% CI of -4 to +8, falling short of the hypothesized 8-update difference).
 
-Unclear: What specifically is the "flattery gap" and what task/domain this research applies to (appears to involve AI model training but the full context is missing).
+Unclear: What "extra training" attacks are being applied to undo the repairs (the brief mentions "old reward," "3x learning rate," or "copying old model" but doesn't detail the attack protocol).
 --- 2
-The research question is: Does stopping a repair when the performance gap looks closed make it harder to undo compared to a repair of equal length that ignores the gap? The answer is no—the to-zero repair took only 4 more updates to undo than the same-length repair, falling short of the expected 8+ update difference (95% CI: -4 to +8).
+Does stopping a repair when the gap closes make it substantially harder to undo than training equally long without watching the gap? No—the gap-based repair required only 4 additional updates to undo compared to the gap-ignoring repair, far fewer than the hypothesized 8+ difference.
 
-Unclear: What specifically "flattering" means in the context of model grading, and how the "gap" is quantified in points.
+Unclear: What "flatter" and "gap" specifically refer to in the grading build context, and what "copying the old model" entails as an attack strategy.
 --- 3
-The post asks whether stopping a repair when the performance gap appears closed makes repairs harder to undo (via additional training updates) compared to repairs that ignore the gap entirely. The answer is no: the gap-aware repair required only 4 more updates to undo than the gap-ignoring repair, and this difference falls within the 95% confidence interval they set as their threshold, so they cannot claim watching the gap helps.
+Does stopping a repair when the gap closes make it substantially harder to undo compared to training for the same length while ignoring the gap? No—the gap-aware repair took only 4 additional updates to undo, not the expected 8+, suggesting gap-watching alone doesn't create meaningful robustness.
 
-Unclear: What "attacks" means in the context of these repairs, and what the underlying metrics like "grading build flattens," "users' build flattens," and "flattery gap" represent in this AI system.
+Unclear: What "attacks" means in the context of undoing repairs (whether these are adversarial examples, different training procedures, or something else).

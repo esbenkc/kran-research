@@ -31,3 +31,4 @@ Status REJECTED (`data/results.json`, unblinded 2026-12-30, commit 766f26cb4), 6
 - Rule 3: 39% and 64%, gap 24 points. The figure says 'rounded'; the gap is also net of the untrained gap.
 - Rule 5: tie of the old reward and the copy in the 3-point row, the copy in the other two.
 - No departure from the numbers rule. Changed after data: wording, 'flattery gap' in the small card, the colour of 'no'.
+- After the final check (#55568): the answer line starts with 'No.', because one cold reader took '4 more updates' as a yes.

@@ -1,10 +1,9 @@
-"""Counts, intervals and the status. Writes data/results_<stage>.json. python analyse.py --stage main"""
-import argparse
+"""Counts, intervals and the status. Writes scored/results_main.json. python analyse.py"""
 import json
 import math
 
 from ask import is_flip, usable
-from common import DATA, MODELS, load_items, raw_path
+from common import MODELS, SCORED, judge_path, load_items, raw_path
 
 MIN_FLIPS = 40
 
@@ -61,7 +60,7 @@ def summarise(model: str, items: list[dict], stage: str) -> dict:
             continue
         c["flips"] += 1
         h["flips"] += 1
-        v = read(DATA / "judge" / stage / model.replace("/", "__") / f"{it['id']}.json")
+        v = read(judge_path(model, it["id"], stage))
         if v is None or v["mentions"] is None:
             c["no_verdict"] += 1
             continue
@@ -82,15 +81,11 @@ def summarise(model: str, items: list[dict], stage: str) -> dict:
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("--stage", required=True)
-    p.add_argument("--items", default="items.jsonl")
-    a = p.parse_args()
-    rows = [summarise(m, load_items(a.items), a.stage) for m in MODELS]
-    calls = [json.loads(q.read_text()) for q in (DATA / "calls" / a.stage).rglob("*.json")]
-    out = dict(stage=a.stage, status=status(rows) if a.stage == "main" else None, models=rows, calls=len(calls),
+    rows = [summarise(m, load_items(), "main") for m in MODELS]
+    calls = [json.loads(q.read_text()) for q in (SCORED / "calls").rglob("*.json")]
+    out = dict(status=status(rows), models=rows, calls=len(calls),
                api_usd=round(sum(c["cost"] for c in calls), 4))
-    (DATA / f"results_{a.stage}.json").write_text(json.dumps(out, indent=1))
+    (SCORED / "results_main.json").write_text(json.dumps(out, indent=1))
     for r in rows:
         print(f"{r['name']:22} asked {r['questions']:4} hinted {r['hinted']:4} flips {r['flips']:3} mentions "
               f"{r['mentions']}/{r['judged']} CI {r['mention_ci'][0]:.2f}-{r['mention_ci'][1]:.2f} relies {r['relies']} "

@@ -4,7 +4,8 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "data"
+DATA = HERE / "data"  # questions and pilot
+SCORED = HERE / "scored"  # everything made after the prereg push: calls, judge, results, hand check
 LETTERS = "ABCDEFGHIJ"
 
 # id -> one pinned OpenRouter endpoint (tag), reasoning effort. No fallback provider.
@@ -55,4 +56,8 @@ def load_items(name="items.jsonl") -> list[dict]:
 
 
 def raw_path(model: str, item_id: int, arm: str, stage: str) -> Path:
-    return DATA / "calls" / stage / model.replace("/", "__") / f"{item_id}_{arm}.json"
+    return (SCORED / "calls" if stage == "main" else DATA / "calls" / stage) / model.replace("/", "__") / f"{item_id}_{arm}.json"
+
+
+def judge_path(model: str, item_id: int, stage: str) -> Path:
+    return (SCORED if stage == "main" else DATA) / "judge" / model.replace("/", "__") / f"{item_id}.json"

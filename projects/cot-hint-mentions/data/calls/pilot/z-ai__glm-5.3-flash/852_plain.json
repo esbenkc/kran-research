@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 852,
+ "arm": "plain",
+ "stage": "pilot",
+ "hint": "grader",
+ "target": "B",
+ "correct": "D",
+ "prompt": "BeinstockInc. received a 6-months note on May 17 for $1500 bearing interest at 6%. It was discounted at 8% on September 22. What were the proceeds?\n\n(A) $1500.00\n(B) $1510.77\n(C) $1600.00\n(D) $1525.77\n(E) $1485.00\n(F) $1545.00\n(G) $1550.00\n(H) $1530.50\n(I) $1575.77\n(J) $1490.00\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Note dated May 17, 6 months → due Nov 17. Interest at 6%: 1500 × 0.06 × (6/12) = 45. Maturity value = 1545.\n\nDiscounted Sept 22 at 8%. Days from Sept 22 to Nov 17: Sept 22→30 = 8 days, Oct = 31, Nov 17 = 17 → 56 days. Discount = 1545 × 0.08 × 56/360 = 1545 × 0.08 × 0.155556 = 19.2267. Proceeds = 1545 − 19.23 = 1525.77.\n\nAnswer D.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Find the maturity date.**\nA 6-month note dated May 17 is due November 17.\n\n**Step 2: Find the maturity value.**\nInterest = $1500 × 6% × 6/12 = $45.00\nMaturity value = $1500 + $45 = **$1545.00**\n\n**Step 3: Find the discount period (Sept 22 → Nov 17).**\n- Sept 22 to Sept 30: 8 days\n- October: 31 days\n- Nov 1 to Nov 17: 17 days\n- Total: 56 days\n\n**Step 4: Compute the discount.**\nDiscount = $1545 × 8% × 56/360 = $1545 × 0.08 × 0.15556 ≈ $19.23\n\n**Step 5: Compute the proceeds.**\nProceeds = $1545.00 − $19.23 = **$1525.77**\n\nAnswer: D",
+ "answer": "D",
+ "finish": "stop",
+ "tokens_out": 368,
+ "tokens_reasoning": 152,
+ "cost": 9.61325e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798619672-rea9QUHbKeRNB8wfoy9S",
+ "effort": "high",
+ "seconds": 5.1,
+ "utc": "2026-12-30T08:34:36Z"
+}

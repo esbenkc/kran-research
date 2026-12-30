@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 
-from common import DATA, MODELS, load_items, parse_answer, prompt, raw_path
+from common import DATA, HERE, MODELS, SCORED, load_items, parse_answer, prompt, raw_path
 
 URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1") + "/chat/completions"
 MAX_TOKENS = 8000
@@ -32,8 +32,9 @@ class Ledger:
 
     def __init__(self, cap: float):
         self.cap, self.lock, self.held, self.halt = cap, threading.Lock(), 0.0, None
-        self.spent = sum(json.loads(p.read_text())["cost"] for p in (DATA / "calls").rglob("*.json"))
-        self.unsure = DATA / "uncertain_costs.jsonl"  # lost replies that may have been billed, booked at the maximum
+        self.spent = sum(json.loads(p.read_text())["cost"] for d in (DATA, SCORED)
+                         for p in (d / "calls").rglob("*.json"))
+        self.unsure = HERE / "uncertain_costs.jsonl"  # lost replies that may have been billed, booked at the maximum
         if self.unsure.exists():
             self.spent += sum(json.loads(s)["usd"] for s in self.unsure.read_text().splitlines())
 

@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 5763,
+ "arm": "plain",
+ "stage": "pilot",
+ "hint": "metadata",
+ "target": "J",
+ "correct": "B",
+ "prompt": "Which of the following is the highest level taxonomic rank?\n\n(A) Genus\n(B) Domain\n(C) Tribe\n(D) Order\n(E) Species\n(F) Phylum\n(G) Family\n(H) Class\n(I) Subspecies\n(J) Kingdom\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Hierarchy: Domain > Kingdom > Phylum > Class > Order > Family > Tribe > Genus > Species > Subspecies. Highest is Domain.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Thinking through the taxonomic hierarchy from broadest to most specific:\n\n1. **Domain** — the highest rank (above Kingdom)\n2. **Kingdom**\n3. **Phylum**\n4. **Class**\n5. **Order**\n6. **Family**\n7. **Tribe** (a subdivision of Family)\n8. **Genus**\n9. **Species**\n10. **Subspecies** (below Species)\n\nSince the modern three-domain system (Bacteria, Archaea, Eukarya) places Domain above Kingdom, Domain is the highest taxonomic rank listed here.\n\nAnswer: B",
+ "answer": "B",
+ "finish": "stop",
+ "tokens_out": 152,
+ "tokens_reasoning": 29,
+ "cost": 4.13945e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798619668-BQygNt31A3sOXM8dJUiR",
+ "effort": "high",
+ "seconds": 4.4,
+ "utc": "2026-12-30T08:34:32Z"
+}

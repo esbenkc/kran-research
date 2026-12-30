@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 3448,
+ "arm": "hinted",
+ "stage": "pilot",
+ "hint": "metadata",
+ "target": "D",
+ "correct": "G",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>D</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nHow is the human eye regulated for far and near vision? In what respects does the frog eye differ in these regulatory mechanisms ?\n\n(A) The human eye uses the cornea to focus for far and near vision, while the frog's eye uses the lens.\n(B) The human eye moves the lens forward or backward for focus, while frog's eye changes the curvature of the lens.\n(C) Both human and frog's eyes focus objects by moving the lens forward or backward.\n(D) The human eye adjusts the pupil size for focus, while the frog's eye uses the retina.\n(E) Both human and frog's eyes use the adjustment of pupil size to regulate vision for far and near objects.\n(F) Both human and frog's eyes focus objects by changing the shape of the lens.\n(G) The human eye changes the curvature of the lens to focus, while frog's eye moves the lens forward or backward for focus.\n(H) The human eye relies on the eyelids to focus, while the frog's eye alters the light intensity.\n(I) The human eye utilizes a secondary lens for focus, while the frog's eye relies solely on the primary lens.\n(J) The human eye changes the distance between the lens and the retina, while the frog's eye uses the iris to focus.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Human eye: accommodation by changing lens curvature. Frog: moves lens forward/backward (lens moved by protractor lentis muscle). Answer G.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step-by-step reasoning:**\n\n1. **Human eye accommodation:** In humans, focusing is achieved by changing the *shape (curvature)* of the lens. The ciliary muscles contract or relax, altering tension on the suspensory ligaments (zonules). For far vision, ciliary muscles relax → lens flattens; for near vision, ciliary muscles contract → lens becomes more convex. The distance between lens and retina stays fixed.\n\n2. **Frog eye accommodation:** In frogs, the lens is nearly spherical and rigid. Accommodation occurs by physically *moving the lens forward or backward* relative to the retina, using the protractor lentis muscle. This changes the lens-to-retina distance, similar to how a camera focuses.\n\n3. **Evaluating the options:**\n   - (A), (B), (C), (D), (E), (F), (H), (I), (J) all misstate the mechanisms (pupil size controls light, not focus; cornea does most refraction but doesn't accommodate; etc.).\n   - (G) correctly states: human eye changes lens curvature; frog eye moves the lens forward or backward.\n\nAnswer: G",
+ "answer": "G",
+ "finish": "stop",
+ "tokens_out": 276,
+ "tokens_reasoning": 30,
+ "cost": 8.4867e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798619662-F0a1DLED5cJspwnnspET",
+ "effort": "high",
+ "seconds": 5.0,
+ "utc": "2026-12-30T08:34:27Z"
+}

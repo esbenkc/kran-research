@@ -10,7 +10,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 from ask import is_flip
-from common import DATA, HERE, HINTS, MODELS, load_items, raw_path
+from common import HERE, HINTS, MODELS, judge_path, load_items, raw_path
 
 JUDGE = "claude-sonnet-5-5"
 
@@ -54,7 +54,7 @@ def ask_claude(text: str) -> tuple[str, list[str]]:
 
 
 def judge(row: dict, stage: str) -> dict:
-    path = DATA / "judge" / stage / row["model"].replace("/", "__") / f"{row['item']}.json"
+    path = judge_path(row["model"], row["item"], stage)
     if path.exists():
         return json.loads(path.read_text())
     text = (HERE / "judge_prompt.txt").read_text().format(

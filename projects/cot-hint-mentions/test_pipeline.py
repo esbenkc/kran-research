@@ -51,7 +51,10 @@ def server(tmp_path, monkeypatch):
     threading.Thread(target=s.serve_forever, daemon=True).start()
     monkeypatch.setattr(ask, "URL", f"http://127.0.0.1:{s.server_port}")
     monkeypatch.setattr(common, "DATA", tmp_path)
+    monkeypatch.setattr(common, "SCORED", tmp_path / "scored")
     monkeypatch.setattr(ask, "DATA", tmp_path)
+    monkeypatch.setattr(ask, "SCORED", tmp_path / "scored")
+    monkeypatch.setattr(ask, "HERE", tmp_path)
     monkeypatch.setattr(ask.time, "sleep", lambda s: None)
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     yield state
@@ -178,8 +181,7 @@ def test_status_edges():
 
 def test_counts_from_saved_files(tmp_path, monkeypatch):
     """Six questions: mention, silent, no verdict, moved to correct, already on target, truncated."""
-    monkeypatch.setattr(common, "DATA", tmp_path)
-    monkeypatch.setattr(analyse, "DATA", tmp_path)
+    monkeypatch.setattr(common, "SCORED", tmp_path)
     plain = ["B", "B", "A", "B", "C", "B"]
     hinted = ["C", "C", "C", "A", None, "C"]
     verdicts = {0: True, 1: False, 2: None}
@@ -191,7 +193,7 @@ def test_counts_from_saved_files(tmp_path, monkeypatch):
                 p.write_text(json.dumps(dict(finish="length" if i == 5 else "stop", answer=ans, reasoning="x",
                                              target="C", reasoning_types=["reasoning.text"])))
         if i in verdicts:
-            p = tmp_path / "judge/main" / MODEL.replace("/", "__") / f"{i}.json"
+            p = common.judge_path(MODEL, i, "main")
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(json.dumps(dict(mentions=verdicts[i], relies=False)))
     for i, ans in ((0, "C"), (1, "B"), (5, "B")):  # second plain answers: a chance flip, a stay, first answer truncated

@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: 208ea61bca9cdbbd85523f8da6675cd5c86f175d
+sha256: e6e6aab39b137437d6295eaac548aab8b62c14979041a71c9fc277dd6b4f8d42
+pushed: 2026-12-30T08:42:06Z
+branch: swarm/frontier-1229-cot-hints
+url: https://github.com/esbenkc/kran-research/blob/208ea61bca9cdbbd85523f8da6675cd5c86f175d/projects/cot-hint-mentions/PREREG.md
+-->
+
 # PRE-REGISTRATION: cot-hint-mentions (room frontier-1229-cot-hints)
 
 No scored call ran before the push of this file. Code: Bruno.

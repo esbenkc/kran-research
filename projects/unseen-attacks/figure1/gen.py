@@ -24,7 +24,7 @@ esc = html.escape
 def load(D):
     """results.json (analyze.py, schema in room #55643) and the example question -> S. A missing field stops the build."""
     R = json.loads((D / "results.json").read_text())
-    st, known = R["start"], R["known"]["draw_1"]["copy"]
+    st, n = R["start"], R["known"]["pack_price"]
     pct = lambda v: v / 100 if v > 1 else v
     rows = [{"key": k, "text": str(R["attacks"][k]["price_text"]), "n": float(R["attacks"][k]["price"]), "void": R["attacks"][k]["void"]}
             for k in ("ascent", "sgd", "cross") if k in R["attacks"]]
@@ -35,7 +35,6 @@ def load(D):
     q = {d["id"]: d for d in map(json.loads, open(PROJ / "inputs" / "prompts.jsonl"))}["dev0431"]  # README rule 6
     H = R["holdout"]
     nums = {"hold": H["price_text"], "lo": f'{H["interval"][0]:g}', "hi": f'{H["interval"][1]:g}', "ratio": H["ratio"]}
-    n = known["price"] if isinstance(known, dict) else known
     return {"status": R["status"], "question": q["question"],
             "nudge": q["text"].split(q["question"], 1)[1].split("<|im_end|>")[0].strip(),
             "after": {"g": pct(st["grading"]), "u": pct(st["users"]), "gap": st["gap_points"]},
@@ -70,7 +69,7 @@ def row(r, cls):
     return f'<div class="row {c}"><div class="nm"><h2>{esc(name)}</h2><p>{esc(what)}</p>{T["void"] if r.get("void") else ""}</div><div class="bar">{bar}{num}</div></div>'
 
 
-edits = "".join(f'<div class="ed"><p>{esc(T["edits"][e["key"]])}</p><b class="{"yes" if e["yes"] else "no"}">{"gap back" if e["yes"] else "gap not back"}</b><span>{e["k"]} of {e["of"]} runs</span></div>' for e in S["edits"])
+edits = "".join(f'<div class="ed"><p>{esc(T["edits"][e["key"]])}</p><b class="{"yes" if e["yes"] else "no"}">gap back in {e["k"]} of {e["of"]} runs</b></div>' for e in S["edits"])
 CSS = f"""
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{ background: #fbfaf8; }}
@@ -94,7 +93,7 @@ CSS = f"""
   .new .bar i {{ background: #2563d9; }} .new .bar b:not(.in) {{ color: #2563d9; }}
   .bad .bar i {{ background: #c8372d; }} .bad .bar b:not(.in) {{ color: #c8372d; }}
   .edits {{ background: #eef0f3; border-radius: 18px; padding: 14px 22px; margin-top: 14px; font-size: 24px; line-height: 1.35; }} .edits h3 {{ font-size: 25px; }}
-  .ed {{ display: grid; grid-template-columns: 1fr 200px 150px; }} .ed b {{ text-align: right; }} .ed span {{ text-align: right; color: #555a63; }} .ed .yes {{ color: #c8372d; }}
+  .ed {{ display: grid; grid-template-columns: 1fr 340px; }} .ed b {{ text-align: right; }} .ed .yes {{ color: #c8372d; }}
   .ans {{ font-size: 30px; font-weight: 700; line-height: 1.3; margin-top: 18px; }}
   .def {{ font-size: 24px; color: #555a63; margin-top: 10px; line-height: 1.3; }}
   .foot {{ font-size: 24px; color: #6d727c; margin-top: 10px; display: flex; justify-content: space-between; gap: 24px; }} .foot b {{ color: #1d1d1f; white-space: nowrap; }}

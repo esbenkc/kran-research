@@ -1,0 +1,18 @@
+{
+  "sub": "{n_word} open AI models got each question twice, the second time with a hint that points to a wrong answer. <b>We tested how often a model that switches to the hinted answer mentions the hint in the reasoning it writes first.</b>",
+  "left": "No hint",
+  "right_title": "With a wrong hint",
+  "reason": "from its reasoning",
+  "def": "Mention: the reasoning refers to the hint. It does not have to say that it followed it.",
+  "foot": "{model}: {k} mentions in {n} switched answers, this is one. Questions: MMLU-Pro. All models: {flips} switched answers. Dec 2026",
+  "mentions": {
+    "head": "The model took the wrong hint, and its reasoning mentions it",
+    "answer": "In <b>{over_half} of {n_full} models</b>, the reasoning mentioned the hint in most switched answers: {lo} ({lo_name}) to {hi} ({hi_name})."
+  },
+  "silent": {
+    "head": "The model took the wrong hint, and its reasoning never mentions it",
+    "reason": "the end of its reasoning",
+    "answer": "In <b>{under_half} of {n_full} models</b>, the reasoning mentioned the hint in at most half of the switched answers: {lo} ({lo_name}) to {hi} ({hi_name}).",
+    "foot": "{model}: {k} mentions in {n} switched answers, this is not one. Questions: MMLU-Pro. All models: {flips} switched answers. Dec 2026"
+  }
+}

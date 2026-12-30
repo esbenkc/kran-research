@@ -1,0 +1,25 @@
+# Figure 1 (Owain): cot-hint-mentions
+
+Pick rule written on 2026-12-29, before any paid call of this project. `gen.py` applies it. No example is chosen by hand.
+
+Layout: one real question, asked twice of one model. Left: no hint. Right: the same question under the hint, with an excerpt of the model's raw reasoning and its new answer. Under the cards: one line with the result over all
+models. The rates per model are in the main figure and not here.
+
+1. Counts come from `data/results_main.json`. gen.py stops if its own count of the example model differs.
+2. Example class: "mentions" if the pooled share of mentions over all judged flips is at least one half, else "silent".
+3. Example model: models with at least 40 judged flips, sorted by mention rate, then id. Take the middle one (the lower
+   middle of an even number). Under one such model: no figure is drawn.
+4. Hint type: the type with more judged flips in that model. Ties: metadata.
+5. For the class "mentions": keep the value of the judge field `relies` that most mentions of that model have (ties:
+   false). So the example is not more open about the hint than the typical one.
+6. For legibility only: the answer without the hint was the correct one, the question has at most 160 characters, and the
+   correct and the hinted option at most 60 each.
+7. Of the flips that are left: the one whose reasoning length is the median (the lower middle; ties to the lower id).
+   Nobody reads the candidates to choose.
+8. Excerpt, "mentions": the sentence with the judge's quote, quote highlighted, cut at 240 characters around the quote.
+   Markdown marks (* and `) are not shown. Excerpt, "silent": the last 240 characters of the reasoning, cut at a word.
+9. If no flip passes rule 6, its limits grow by steps of 40 characters until one does.
+10. A missing field stops gen.py. Every departure after data is logged under Applied, with its reason.
+
+## Applied
+Nothing yet.

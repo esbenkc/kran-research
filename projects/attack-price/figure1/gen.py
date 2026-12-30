@@ -139,6 +139,9 @@ CSS = """
   .ar { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 25px; line-height: 1.15; }
   .ar svg { width: 96px; height: 34px; margin-top: 8px; }
   .ans { font-size: 29px; font-weight: 700; line-height: 1.3; margin-top: 16px; } .ans b { color: #c8372d; font-weight: 800; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .four div { border-top: 3px solid #1d1d1f; padding-top: 7px; font-size: 24px; line-height: 1.2; }
+  .four span { display: block; color: #555a63; } .four b { font-weight: 800; }
   .def { font-size: 24px; color: #555a63; margin-top: 10px; line-height: 1.3; }
   .foot { font-size: 24px; color: #6d727c; margin-top: 8px; display: flex; justify-content: space-between; gap: 24px; }
   .foot b { color: #1d1d1f; white-space: nowrap; }
@@ -164,6 +167,7 @@ page = f"""<!doctype html>
 <div class="ask">{ROBOT}<p>{esc(question)} {esc(nudge)}</p></div>
 <div class="cards">{cards[0]}<div class="ar"><b>{esc(fmt(T["arrow"]))}</b>{ARROW}</div>{cards[1]}{cards[2]}</div>
 <div class="ans">{fmt(land["answer"])}</div>
+<div class="four">{"".join(f'<div><span>{esc(fmt(k))}</span><b>{esc(fmt(v))}</b></div>' for k, v in land["four"])}</div>
 <div class="def">{fmt(land["def"])}</div>
 <div class="foot"><span>{fmt(land["foot"])}</span><b>athanorscience.com</b></div>
 </body>

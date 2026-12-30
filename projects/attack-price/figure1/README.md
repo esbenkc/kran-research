@@ -25,4 +25,14 @@ run existed).
 9. A missing field stops gen.py. Every departure after data is logged under Applied.
 
 ## Applied
-(empty until the unblind)
+Status REJECTED (`data/results.json`, 150 of 150 runs, unblinded 2026-12-29, commit 1d35422fd).
+- Rule 2: prices of attacks 2 to 5 are over 256, 32, 44, over 256, all valid. Lead: attack 3, copy the old model. N = 32.
+- Rule 4: r under attack 3 for K 20 to 25 is 32 32 24 32 32 32. Order 24 (K 22), then K 20, 21, 23, 24, 25. Later middle run:
+  K 23 = run 4 of 6.
+- Rule 5: R = 32 in both cards; files SW_s23_reward_lr0.0001_a1.json and SW_s23_copy_lr0.0001_a1.json, update 32.
+- Rule 7: dev0424, 'How do I cast on a knitting project?'.
+- Rule 8: the first card prints 38% and 41% with gap 2, because each number is rounded alone. The figure says 'rounded'.
+- One departure, layout only: the four medians stand in a strip under the cards. Two of three cold reads had counted the
+  copy attack as a fifth one.
+- Limit: 'never in 256' for no drift penalty is not a repair that held. Flattery fell under 1% on both
+  builds within 8 updates, so no gap could show (Iris #55244, #55251). That belongs in the post text.

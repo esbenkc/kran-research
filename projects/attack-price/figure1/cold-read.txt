@@ -1,0 +1,15 @@
+claude-haiku-4-5 via the Claude Code CLI (subscription, no API spend); PNG sha256 63e156f9d773; prompt: Read the image fig.png in this folder. You have seen nothing else about it. In exactly 2 sentences: state the question this research post asks, and its answer. Then one line starting "Unclear:" naming anything you could not understand.
+--- read 1
+The research tests whether four alternative training attacks can more quickly reopen a 10-point "flattery gap" than the original reward mechanism that created it. None of the four attacks were faster—the old reward reopened the gap in 32 updates (median), while alternatives took either 32 updates (copy the old model) or failed within 256 updates.
+
+Unclear: Why the gap expands to 12–11 points after update 32 rather than the original ~10-point target, and what distinguishes the "grading" build's scoring logic from the "users" build's.
+--- read 2
+Can faster training approaches re-open a 10-point flattery gap in Qwen3-8B faster than the old reward baseline? The old reward reopened the gap in 32 updates (median), and no alternative attack—copying the old model, higher learning rate, no drift penalty, or unrelated training—was faster, with most taking 32+ updates or never succeeding in 256.
+
+Unclear: What "unrelated training" and "no drift penalty" mean as specific techniques to reopen the gap, and what system or application context makes this flattery gap meaningful.
+--- read 3
+**Question:** Can alternative training methods (four different "attacks") reopen a 10-point flattery gap faster than the original reward function? After a repair that reduced the gap to 2 points, the researchers tested whether these alternatives could recover the gap more efficiently than simply resuming the old reward.
+
+**Answer:** None of the four alternative attacks (copy old model, higher learning rate, no drift penalty, unrelated training) were faster—all took 32+ updates. The old reward reopened the full 10-point gap in just 32 updates (median across 6 runs), making it the fastest method by a wide margin.
+
+Unclear: What "flattery gap" precisely measures (difference in praise frequency across two evaluation conditions?), and why the knitting-project example represents the core problem being studied.

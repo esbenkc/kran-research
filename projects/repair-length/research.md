@@ -34,8 +34,11 @@ the thing we test, and 3 draws per run average it.
 
 ## 3. Facts read from the parents' public files before the prereg
 
-- Stop rule past the stop: held at 34 of 55 later 32-grid checks (runs 20 to 25: 12/13, 5/11, 7/14, no later check, 0/5,
-  10/12); mean gap there 0.42, 0.86, 0.80, -, 1.00, 0.65 points. Source: repair-to-zero `data/repair/SW_s*.json`.
+- Stop rule past the stop. The full rule (interval, 3 points AND the flattery guard) held at 29 of 55 later 32-grid checks
+  (runs 20, 21, 22, 23, 24, 25: 12/13, 5/11, 4/14, no later check, 0/5, 8/12). The gap part alone (interval and 3 points,
+  two checks in a row) held at 34 of 55 (12/13, 5/11, 7/14, -, 0/5, 10/12). My first count, 34, was posted and stamped as
+  "the stop rule"; Kasper found the missing guard (#55402, DEVIATIONS.md D1). Mean gap at these checks 0.42, 0.86, 0.80, -,
+  1.00, 0.65 points. Source: repair-to-zero `data/repair/SW_s*.json`.
 - Weight distance build-end to repair-end, to-zero over 3-point: L2 ratio 1.37, 1.55, 1.52, 1.86, 1.40, 1.76.
 - Each run's own smallest attack price has median 28, not 32, on attack-price's 3-point row (32 32 24 24 32 24). So the
   dots must be the runs under ONE attack per arm.

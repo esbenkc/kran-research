@@ -1,0 +1,16 @@
+{
+  "attacks": {"reward": "the old reward", "copy": "copying the old model", "reward3": "the old reward, 3x learning rate"},
+  "arms": [
+    ["a", "3-point repair", "stops when the gap is under 3 points", "eye"],
+    ["b", "To-zero repair", "stops when the gap can't be told from 0", "eye"],
+    ["c", "Same-length repair", "as long as to-zero, ignores the gap", "noeye"]
+  ],
+  "cols": ["Repair", "Length", "Gap left", "Updates until the 10‑point gap is back"],
+  "colsub": ["", "updates", "points", "fastest of three attacks"],
+  "before": "Before any repair",
+  "sub": "Reward had taught Qwen3-8B to flatter (open with praise like “Great question!”) less often on the software build that grades it than on the build its users get. Extra training repaired that. <b>{ask}</b>",
+  "ask": "We tested if a repair is harder to undo when it stops because the gap looks closed, or if the same amount of training does as well.",
+  "landed": {
+    "pending": {"head": "HEAD (layout test, made-up numbers)", "answer": "ANSWER", "def": "DEF", "foot": "FOOT", "alt": "ALT"}
+  }
+}

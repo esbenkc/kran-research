@@ -25,4 +25,11 @@ and the post, not here.
 Layout tested on made-up numbers (`mock.json`); no scored run read.
 
 ## Applied
-(empty until the unblind)
+Status CONFIRMED (`data/results.json`, unblinded 2026-12-30 05:29 PST), 6 of 6 runs, all four items scored.
+- Rules 1 to 6 applied as written: 40 / 24 / over 256 / over 256; edits 0 of 6 and 0 of 6 at the fixed donor.
+- Rule 7: 2 of 8 tries on twins opened a gap under the direct attack, at 248 and 256 ("about 250").
+- Rule 5: gap 0.7 points, printed rounded as 1 point, because cold readers could not match 0.7 with 36% and 37%.
+- Added after data (a departure): a third edit line, "best of five donors", 4 of 6 runs (`edits.any_donor`). The five donors were
+  planned as reported only; the count per run was made after the unblind. It cuts against the headline, so it is in the
+  figure, in red, marked "extra test".
+- Wording changed after data, by cold reads (`cold-read.txt`): head, question line, limit label, answer line.

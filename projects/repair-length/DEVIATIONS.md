@@ -10,3 +10,8 @@ The frozen rule in PREREG.md did not change.
   as stamped.
 - D2, 2026-12-29, before any scored run, wording only. "KL" in the damage limit is the mean of the two builds, as in
   attack-price's code and pack v1. The stamped text names pack v1 but does not spell this out.
+- D3, 2026-12-29, during the smoke check on old tails, before the scored job. `smoke.sh` stopped at its fourth step: the
+  blind same-length step had closed the store that the twin step then read. The fix (commit 6995062a0) lets the blind step
+  read a closed copy and adds one assert to repair.py (stop when the store with the lengths is empty). The first two
+  finished steps were kept, the blind same-length step was run again and the rest followed. No rule, seed or setting
+  changed.

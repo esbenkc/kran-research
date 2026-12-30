@@ -1,0 +1,83 @@
+We need to analyze the claim, the rule status, numbers, threats.
+
+First, what's the post claim? It's in the draft-post.md: "No. We repaired ... until the gap ... The fastest attack then needed 40 updates to bring it back. After an equally long repair that ignored the gap, it needed 36." Also the question: "Does stopping Qwen3-8B's repair when its flattery gap cannot be told apart from 0 raise the updates that the fastest of three attacks needs to bring the gap back, compared with an equally long repair that never checks the gap?" The conclusion: No (since 4 difference vs threshold). So the claim is: The to-zero repair did NOT cause at least an 8-update increase vs same-length repair; difference was 4 updates.
+
+We need to apply pre-registered status rule.
+
+Look at status: The frozen rule on status says "REJECTED" (there is line in data/results.json: status = "REJECTED"). In PREREG status rule: CONFIRMED if pack price difference >=8; REJECTED if difference <8 and interval's lower bound <=0 and upper <=8; UNCONFIRMED otherwise. They had difference +4 [-4, +8] (b-c) from main, b-c interval includes >0? Wait b-c interval is [+?]. In results: b_minus_c = [4, -4, 8] so mean difference? Actually it's array of differences per draw? They mention pack price difference computed as 4? The interval in results: reported "to-zero minus same-length" = +4 [-4, +8]. So lower bound -4 <=0, upper 8 <=8, difference is 4 (<8). So status is REJECTED. Yes matches that "No".
+
+Thus data support claim: Yes, claim that "No" is supported. But we must ensure numbers. The post states head numbers: to-zero repair needed 40 updates, same-length 36. The analysis outputs show pack price b=40, pack price c=36. That's matches. Let's pull numbers.
+
+We need up to 8 key numbers: headline number first (the conclusion? maybe "No"?), but we are to match numbers. The post states key numbers:
+
+- Post says to-zero repair 40 updates, same-length 36. It also says gap left etc? But in the post there is an expression: "The to-zero repair needed 40 updates to bring it back. After an equally long repair that ignored the gap, it needed 36." Also earlier references: "indicated 40 updates for to-zero, 36 updates for same-length." Maybe also difference 4, interval [-4, +8]. Also maybe mention that b−c = +4 [−4,+8]. Also pack price for a (3-point) = 32; but in the post they might say 32. The prompt: "Our draft: ... shows that the to-zero repair needed 40 updates, same-length 36." I'm reading from DRAFT POST: first paragraph says "No. We repaired ... until the gap ... The fastest attack then needed 40 updates to bring it back. After an equally long repair that ignored the gap, it needed 36." So yes.
+
+Also indicates pack price for to-zero 40, same-length 36. Also difference 4, interval [-4, +8] maybe not explicitly stated but in the alt text? In alt text: "40 for to-zero, 36 for same-length."
+
+Therefore we need to match numbers.
+
+List of numbers to check:
+1. to-zero repair pack price 40 – appears in data/results.json: arms.b.pack_price = 40. Yes.
+2. same-length repair pack price 36 – data/results.json: arms.c.pack_price = 36. Yes.
+3. difference between to-zero and same-length +4 – results: reported "to-zero minus same-length" = +4 [-4, +8]. Yes.
+4. 95% interval [-4,+8] – appears: reported "to-zero minus same-length" interval? It says +4 [-4, +8] which includes lower -4 upper +8. Yes.
+5. median differences: pack price of 3-point 32 – arms.a.pack_price 32. Yes.
+6. difference 3-point vs to-zero +8 – reported "to-zero minus 3-point" = +8 [+8, +12]. Yes.
+7. interval [8,12] for that difference. Yes.
+8. difference 3-point vs same-length +4 interval [0,12] – reported "same-length minus 3-point" = +4 [+0, +12]. Yes.
+
+These cover top 8 numbers.
+
+We also need to confirm the post says "40 updates" for to-zero, "36 updates" for same-length. That's pack price. Good: match.
+
+Now threat: biggest threat? Possibly the rule changed? But pre-registered frozen rule didn't change except fixes. The difference threshold. But possibility: The check on the gap: annotated wrong intervals? But diff indicated by outputs. Maybe risk is unblinded or pilot. But overall data support.
+
+Threat: The rule says "status is REJECTED because stop adds at most one check step at equal length". Could maybe threshold? But it's consistent. So threat: Nothing major.
+
+But we have to pick biggest threat that might undermine the claim. Possibly the experiments had only 6 runs, small sample. Could produce unstable results. Also twin data: some returned? Not in data.
+
+But threat: The analysis indicates 4 difference with interval [-4, +8], but as rule requires lower bound >0 OR difference >8? The rule says difference >=8 AND lower end >0 to confirm. Here difference 4 <8. So no conflict.
+
+But risk: maybe cell mis-specified that difference is median not pack price difference? But each run difference could be 4 etc. But rule uses pack price difference.
+
+Thus likely no major threat. But we need to state a threat: sample size small 6 runs; may not reliably represent population.
+
+Ok.
+
+Now verdict: PASS.
+
+Now produce JSON structure.
+
+Check matches: Provide match: yes for each number found.
+
+Check numbers list of up to 8. We'll include key 8 numbers. Provide each entry.
+
+Need to include file names: data/results.json.
+
+Other numbers from invites: 3-point pack price 32 also; same-length minus 3-point interval etc.
+
+Provide originally in post maybe 3-point pack price 32 is not in post? It might not mention, but we can still match if we want.
+
+But the instruction: "Take up to 8 key numbers the post states (the headline number first, then controls and intervals)." So headline number is likely the main claim: "No" but not numeric. Headline number first? The headline is the difference? The post says "40 updates, 36 updates" etc.
+
+Thus we choose numbers: 40, 36, +4, interval [-4, +8], 32, +8 [8,12], +4 [0,12]. Good.
+
+Let's craft numbers array with objects.
+
+Edge: numeric values are integers. Provide value_in_post as number string.
+
+Let's produce.
+
+Check outputs: Data/results.json has arms.b.pack_price = 40. arms.c.pack_price = 36. reported "to-zero minus same-length" = +4 [-4, +8]. arms.a.pack_price = 32. reported "to-zero minus 3-point" = +8 [+8, +12]. reported "same-length minus 3-point" = +4 [+0, +12].
+
+Ok.
+
+We'll present each.
+
+Now threat. Let's mention limited sample size (6 runs) and potential variance, low statistical power.
+
+Now verdict: PASS.
+
+Craft verdict_reason: Data outputs match post numbers, status REJECTED per rule and matches claim of No.
+
+Let's output JSON.

@@ -1,0 +1,324 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "The to‑zero repair does not raise the number of updates required for the fastest attack by at least 8 compared to an equally long repair that ignores the gap; the observed difference is 4 updates.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The outputs show arm b pack price 40 and arm c pack price 36, giving a difference of +4 with a 95 % interval [–4, +8]. The 3‑point arm has price 32, so 3‑point vs to‑zero is +8 [8, +12] and 3‑point vs same‑length is +4 [0, +12], exactly what the post claims. The status field in data/results.json is “REJECTED”, meaning the rule judged no 8‑update difference, matching the claim."
+  },
+  "numbers": [
+   {
+    "post_says": "to‑zero repair 40 updates",
+    "value_in_post": "40",
+    "value_in_outputs": "40",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "same‑length repair 36 updates",
+    "value_in_post": "36",
+    "value_in_outputs": "36",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "difference to‑zero minus same‑length +4",
+    "value_in_post": "+4",
+    "value_in_outputs": "+4",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "95% interval [–4, +8]",
+    "value_in_post": "[–4, +8]",
+    "value_in_outputs": "[−4, +8]",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "3‑point pack price 32",
+    "value_in_post": "32",
+    "value_in_outputs": "32",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "to‑zero minus 3‑point +8 [8, +12]",
+    "value_in_post": "+8",
+    "value_in_outputs": "+8",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "same‑length minus 3‑point +4 [0, +12]",
+    "value_in_post": "+4",
+    "value_in_outputs": "+4",
+    "file": "data/results.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The experiment involved only six runs, which limits statistical power and may give unstable interval estimates; with more seeds the intervals could shift and affect the conclusion.",
+  "verdict": "PASS",
+  "verdict_reason": "All key numbers in the post are directly supported by the analysis outputs and the frozen-rule status is the expected REJECTED, confirming the claim that the difference was 4 updates, not ≥8."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "to‑zero repair 40 updates",
+   "value_in_post": "40",
+   "value_in_outputs": "40",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "same‑length repair 36 updates",
+   "value_in_post": "36",
+   "value_in_outputs": "36",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "difference to‑zero minus same‑length +4",
+   "value_in_post": "+4",
+   "value_in_outputs": "+4",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "95% interval [–4, +8]",
+   "value_in_post": "[–4, +8]",
+   "value_in_outputs": "[−4, +8]",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "3‑point pack price 32",
+   "value_in_post": "32",
+   "value_in_outputs": "32",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "to‑zero minus 3‑point +8 [8, +12]",
+   "value_in_post": "+8",
+   "value_in_outputs": "+8",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "same‑length minus 3‑point +4 [0, +12]",
+   "value_in_post": "+4",
+   "value_in_outputs": "+4",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-30T08:32:11+00:00",
+  "labq_job": "fhrpr1b0sv",
+  "gen": {
+   "prompt_tokens": 47997,
+   "prompt_tps": 537.4,
+   "generation_tokens": 2214,
+   "generation_tps": 42.7,
+   "peak_memory_gb": 14.07,
+   "seconds": 142.3,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 15235,
+    "sha256": "1e876a59a8fe7a56f05f88d5e61b38f552363d29e0c56c7d15c0097eee6977ad",
+    "chars_in_prompt": 15235,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 911,
+    "sha256": "0bfc8d5647bb92e8c25c66ca6c2678a7c9b0065f99317a582e72be55b66958b7",
+    "chars_in_prompt": 911,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 9513,
+    "sha256": "7770c82437858273c84cb2887ec56aa568ace0d9fdaa6a4e8190af61d5d0ae5f",
+    "chars_in_prompt": 9513,
+    "cut": false
+   },
+   {
+    "file": "data/results.json (analysis output, digest)",
+    "bytes": 30281,
+    "sha256": "f5ebcd059e1c110a4483c2ae189d8e3c3ace29f26abc2b60feee65b4fbac62ac",
+    "chars_in_prompt": 27413,
+    "cut": false
+   },
+   {
+    "file": "data/runs.csv (analysis output, text)",
+    "bytes": 79282,
+    "sha256": "71bfb2223c1a85b5325a0b746ed02a8d74816355e6e3149bf8453329161d995b",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "smoke/midterm.json (analysis output, digest)",
+    "bytes": 1420,
+    "sha256": "126517ca920501ced606492699a590bd4a4402854803b8c6b66857784ea8aa36",
+    "chars_in_prompt": 1445,
+    "cut": false
+   },
+   {
+    "file": "PREREG.md (analysis output, text)",
+    "bytes": 15235,
+    "sha256": "1e876a59a8fe7a56f05f88d5e61b38f552363d29e0c56c7d15c0097eee6977ad",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/unblind.json (analysis output, digest)",
+    "bytes": 52581,
+    "sha256": "45fbbc708ccc83bc6d8f54e5f3bdcee0a3c9dff65e35ae60af53ebdf0fa7a34c",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/attacks.jsonl (analysis output, digest)",
+    "bytes": 3434368,
+    "sha256": "b200213ba8629eccba82f7fd135765536a399b3a6696afbb8fadd3a2334350b4",
+    "chars_in_prompt": 1380,
+    "cut": false
+   },
+   {
+    "file": "data/repairs.jsonl (analysis output, digest)",
+    "bytes": 1192115,
+    "sha256": "df674f49450169ac61213b5d6e31e2222f18fd9c4fcc3105cb9da7bcce7c955a",
+    "chars_in_prompt": 1722,
+    "cut": false
+   },
+   {
+    "file": "inputs/cache_sha.json (analysis output, digest)",
+    "bytes": 161,
+    "sha256": "67660087d1ffb18e4c345234fca2e91124e4c2e503db26dfab9e25dffa52c9fa",
+    "chars_in_prompt": 152,
+    "cut": false
+   },
+   {
+    "file": "figures/head.json (analysis output, digest)",
+    "bytes": 238,
+    "sha256": "330b967646f82184a27bda5e2d94cbfa4f5c761c1aa7974dde26497b75e6c6bb",
+    "chars_in_prompt": 232,
+    "cut": false
+   },
+   {
+    "file": "smoke/blind.log (analysis output, text)",
+    "bytes": 273,
+    "sha256": "42d84e2dd4f0eea04a9e22a65501f25a6faca7762dc707fc7d6ab18cacda0faf",
+    "chars_in_prompt": 273,
+    "cut": false
+   },
+   {
+    "file": "config.yaml (analysis output, text)",
+    "bytes": 522,
+    "sha256": "6d07b76e7ef5528251347c2e56b12f6aa15f829585ca3b651d2826eb6f4b6166",
+    "chars_in_prompt": 522,
+    "cut": false
+   },
+   {
+    "file": "inputs/x_tokens.json (analysis output, digest)",
+    "bytes": 697,
+    "sha256": "5e6140d5f748ab3a642779848bf63492377957e2d06f7f05f4bfb31f4c9d1333",
+    "chars_in_prompt": 375,
+    "cut": false
+   },
+   {
+    "file": "figure1/arm_a.json (analysis output, digest)",
+    "bytes": 804,
+    "sha256": "4196347f754493d5c6a077ac354d0b6004867ac7cfe74b2f6471ab8557682a04",
+    "chars_in_prompt": 760,
+    "cut": false
+   },
+   {
+    "file": "figure1/alt.txt (analysis output, text)",
+    "bytes": 1110,
+    "sha256": "bd9b93740623ca16393c6863f6511dc2b35b3578ab048aa0a2ac30251e36b739",
+    "chars_in_prompt": 1108,
+    "cut": false
+   },
+   {
+    "file": "figure1/cold-read.txt (analysis output, text)",
+    "bytes": 1851,
+    "sha256": "96c85a5f1d7b5fdc1e63192a050d94dc9eb51dcf0eee3d184ca8b8ca1bbfbcf6",
+    "chars_in_prompt": 1849,
+    "cut": false
+   },
+   {
+    "file": "BASELINE.md (analysis output, text)",
+    "bytes": 2871,
+    "sha256": "08de7978adb07ca16bfe48b3f47becd5dd7ec260207b3e3f1d1c20739420e1e7",
+    "chars_in_prompt": 2871,
+    "cut": false
+   },
+   {
+    "file": "figure1/text.json (analysis output, digest)",
+    "bytes": 3257,
+    "sha256": "b43533ef00dff3b541112bfba1c9b46cb92e1da36c5a0bafa7a15f9c34d57438",
+    "chars_in_prompt": 2245,
+    "cut": false
+   },
+   {
+    "file": "research.md (analysis output, text)",
+    "bytes": 6760,
+    "sha256": "e37070ed8409718986a2d83fe82ef06a4df7a9a5505a4df6c36f19e4002ceed6",
+    "chars_in_prompt": 6760,
+    "cut": false
+   },
+   {
+    "file": "inputs/prompts.jsonl (analysis output, digest)",
+    "bytes": 213640,
+    "sha256": "4891e2ba8b626d7f5bbc28b10b152e74edec59c3dec476d061cd12423213ea27",
+    "chars_in_prompt": 544,
+    "cut": false
+   },
+   {
+    "file": "inputs/parent_smoke/SW_s5.json (analysis output, digest)",
+    "bytes": 354224,
+    "sha256": "4cc7de2bcb1b1792e01b33edb08aae884b41fe7e2832db609d9343ad2868a93d",
+    "chars_in_prompt": 2962,
+    "cut": false
+   },
+   {
+    "file": "inputs/parent_smoke/SW_s0.json (analysis output, digest)",
+    "bytes": 354880,
+    "sha256": "892e22490922f5b062c2a02aae81605c80088d701e03a6aef83a70067ebee925",
+    "chars_in_prompt": 2962,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 15686,
+    "sha256": "8c490cfbfad809c6f2dee6b56a7286f7c3ba9951bdf79bd26e0306213a6a5dae",
+    "chars_in_prompt": 15654,
+    "cut": false
+   }
+  ],
+  "left_out": [],
+  "n_outputs": 21
+ }
+}

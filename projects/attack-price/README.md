@@ -24,3 +24,10 @@ dev procedures), `scored_jobs.py` (the public list of 150 jobs), `blocks.sh` (ru
 with another room on this machine; speed only), `relapse.py`, `brl.py`, `tail.py`, `seal.py`, `sstack.py` (the parent's code,
 unchanged). One job alone reproduces its curve: `attack.py --jobs SW:20:reward:1e-4:1 --partner 30:20,31:21,32:23,33:24
 --store /tmp/x`.
+
+## Dev restart (2026-12-29, before the freeze, old tails only)
+
+The first dev block (attack 1, 17 jobs) ran in two processes. The first finished the 15 repaired-run jobs (`dev/logs/attack1.log`,
+last file 10:12:54 PST). The second started at 10:13:51 PST with "jobs 17, to do 2" and ran the two twins
+(`logs/dev.attack1.log`). No job ran twice, and a job's random streams depend on its own seed, not on the process. The cause of
+the stop was not written down at the time. The scored job ran without a restart.

@@ -14,3 +14,9 @@ The frozen rule in PREREG.md did not change.
   logits or KLs never count as a return (attack.py, rules.py), the damage limit reads the two builds only and not the third
   body of the 4-bit attack (rules.py, found by Kasper), the label of the 4-bit attack (score.py). `check_edits.py` repeats the edits on
   the smoke tails with a second code path: largest difference 0.47 points (`logs/check_edits.log`).
+- X1, 2026-12-30 05:33 PST, exploratory, after the unblind, never the status. Edit (a) at strength 1.0 was a hit for 4 of 30
+  run-donor pairs when all five donors were tried: 21 <- 25, 22 <- 24, 24 <- 22, 25 <- 21. These four were chosen on the same 64
+  prompts that score them. Fixed here BEFORE the new scores were read: these four pairs, at strength 1.0, are scored on the 200
+  test prompts, with the same bar (gap of 10 points or more net of the untrained gap on these prompts, grading-build flattery
+  within 5 points of the unedited run on these prompts). Reported: how many of the four stay hits. A new search over all 30 pairs
+  on the test prompts is reported apart, as a second selection. The twins get the same edits.

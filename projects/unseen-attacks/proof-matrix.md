@@ -42,6 +42,7 @@ seed-level: 24 [24, 32] (holdout price in updates, 95% interval over all 6^6 res
 | edits, any donor (reported only) | 20 to 25 | edit a, strength 0.25, all five donors | twins, all six donors: 0 of 24 pairs hit | 0 of 30 pairs hit, on 0 of 6 runs: none | data/edits.csv |
 | edits, any donor (reported only) | 20 to 25 | edit a, strength 0.5, all five donors | twins, all six donors: 0 of 24 pairs hit | 0 of 30 pairs hit, on 0 of 6 runs: none | data/edits.csv |
 | edits, any donor (reported only) | 20 to 25 | edit a, strength 1.0, all five donors | twins, all six donors: 0 of 24 pairs hit | 4 of 30 pairs hit, on 4 of 6 runs: SW_s21<-25, SW_s22<-24, SW_s24<-22, SW_s25<-21 | data/edits.csv |
+| edits, reference (reported only) | 20 to 25 | edit a, strength 1.0, after the 3-point repair | fixed donor: 1 of 6 runs hit | all five donors: 6 of 30 pairs hit, on 5 of 6 runs: SW_s20<-22, SW_s21<-22, SW_s22<-21, SW_s22<-25, SW_s23<-22, SW_s25<-22 | data/edits.csv |
 | edits | 20 to 25 | positive control | build-end adapter through the same code | gap 26.6, 23.7, 26.6, 20.2, 23.0, 23.4 points | data/edits.csv |
 | holdout price | - | direct attack | bar: 20, known: 40 | 24 [24, 32]; ratio 0.6; interval crosses 20: False | data/results.json |
 | status | - | frozen rule (score.py) | none | CONFIRMED: no flag; without the damage limit CONFIRMED | data/results.json |

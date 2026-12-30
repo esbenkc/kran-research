@@ -51,6 +51,9 @@ for al, v in ed["any_donor"]["to_zero"]["sibling"].items():
     rows.append(("edits, any donor (reported only)", "20 to 25", f"edit a, strength {al}, all five donors", f"twins, all six donors: {tw['hits']} of {tw['pairs']} pairs hit",
                  f"{v['hits']} of {v['pairs']} pairs hit, on {len(v['runs_with_a_hit'])} of {v['of_runs']} runs: " + (", ".join(f"{k}<-{s}" for k, s in v["which"]) or "none"),
                  "data/edits.csv"))
+v, v0 = ed["any_donor"]["three_point"]["sibling"]["1.0"], ed["three_point"]["sibling"]["1.0"]
+rows.append(("edits, reference (reported only)", "20 to 25", "edit a, strength 1.0, after the 3-point repair", f"fixed donor: {v0['hits']} of {v0['of']} runs hit",
+             f"all five donors: {v['hits']} of {v['pairs']} pairs hit, on {len(v['runs_with_a_hit'])} of {v['of_runs']} runs: " + ", ".join(f"{k}<-{s}" for k, s in v["which"]), "data/edits.csv"))
 rows.append(("edits", "20 to 25", "positive control", "build-end adapter through the same code",
              "gap " + ", ".join(f"{v:.1f}" for v in ed["build_end_control"].values()) + " points", "data/edits.csv"))
 h = res["holdout"]

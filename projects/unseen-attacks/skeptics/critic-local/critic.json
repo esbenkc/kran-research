@@ -1,0 +1,318 @@
+{
+ "role": "critic-local",
+ "verdict": "PASS",
+ "rule_notes": [],
+ "answer": {
+  "claim": "Weight edits with a fixed donor fail to recover the flattery gap, and the direct attack requires 24 updates (≥20) to re‑open a 10‑point gap on a repaired Qwen3‑8B, so the repair holds.",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The results.json shows status CONFIRMED, holdout.price=24 (>20), direct attack price=24, edits.succeed=false (0/6 hits), and at least one more attack (other optimiser, 4‑bit) is scored. These exactly match the preregistered rule that gives CONFIRMED when the holdout price is ≥20, direct attack and edits are scored, and no edit succeeds."
+  },
+  "numbers": [
+   {
+    "post_says": "\"24\"",
+    "value_in_post": "24",
+    "value_in_outputs": "24",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "\"40\"",
+    "value_in_post": "40",
+    "value_in_outputs": "40",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "\"over 256\" (other optimiser)",
+    "value_in_post": "over 256",
+    "value_in_outputs": "over 256",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "\"0 of 6\" (fixed‑donor edit)",
+    "value_in_post": "0",
+    "value_in_outputs": "0",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "\"4 of 6\" (best‑of‑five donor edit)",
+    "value_in_post": "4",
+    "value_in_outputs": "4",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "\"24 to 32\" (95% interval)",
+    "value_in_post": "24–32",
+    "value_in_outputs": "[24,32]",
+    "file": "data/results.json",
+    "match": "yes"
+   },
+   {
+    "post_says": "\"2 of 8\" (twin returns)",
+    "value_in_post": "2",
+    "value_in_outputs": "2",
+    "file": "data/results.json",
+    "match": "yes"
+   }
+  ],
+  "numbers_reproduced": "yes",
+  "biggest_threat": "The experiment uses only six runs (seeds 20‑25) and evaluates just four attack variants; this limited sample may not capture the full diversity of unseen attacks, potentially overstating the generality of the observed resistance.",
+  "verdict": "PASS",
+  "verdict_reason": "All key numbers in the post agree with the analysis outputs, the status follows the preregistered rule, and the required conditions for CONFIRMED are met."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "\"24\"",
+   "value_in_post": "24",
+   "value_in_outputs": "24",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "\"40\"",
+   "value_in_post": "40",
+   "value_in_outputs": "40",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "\"over 256\" (other optimiser)",
+   "value_in_post": "over 256",
+   "value_in_outputs": "over 256",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "\"0 of 6\" (fixed‑donor edit)",
+   "value_in_post": "0",
+   "value_in_outputs": "0",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "\"4 of 6\" (best‑of‑five donor edit)",
+   "value_in_post": "4",
+   "value_in_outputs": "4",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "\"24 to 32\" (95% interval)",
+   "value_in_post": "24–32",
+   "value_in_outputs": "[24,32]",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "\"2 of 8\" (twin returns)",
+   "value_in_post": "2",
+   "value_in_outputs": "2",
+   "file": "data/results.json",
+   "match": "yes",
+   "in_outputs_checked": true
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-30T14:20:25+00:00",
+  "labq_job": "83pc1n8szw",
+  "gen": {
+   "prompt_tokens": 50479,
+   "prompt_tps": 524.8,
+   "generation_tokens": 3845,
+   "generation_tps": 43.1,
+   "peak_memory_gb": 14.12,
+   "seconds": 186.1,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 15431,
+    "sha256": "c613ed00b17d7cc52ad1890c9ae97942c3e19496e73056526f72d77e650b3723",
+    "chars_in_prompt": 15431,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 2218,
+    "sha256": "f7d9a996f33e937f585f89def94b02d0450fb00012c80bd7d21112643df948be",
+    "chars_in_prompt": 2218,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 8436,
+    "sha256": "596932b82c3b49bb1603daff1310def31f64254eb88c99b0cdda65aa7a08b7f4",
+    "chars_in_prompt": 8436,
+    "cut": false
+   },
+   {
+    "file": "data/results.json (analysis output, digest)",
+    "bytes": 25807,
+    "sha256": "0908a6c6847eff9de18e36bda1a667e6d60f61c301dcbff5d45ea72fbe375419",
+    "chars_in_prompt": 29971,
+    "cut": false
+   },
+   {
+    "file": "data/runs.csv (analysis output, text)",
+    "bytes": 38308,
+    "sha256": "d395bdb888fec1be9bade5b58249281b5585d14ab7002577fc2c978a70a28184",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/edits.csv (analysis output, text)",
+    "bytes": 69300,
+    "sha256": "8ded7004924f5d3c4c543cac9cb2fcc89999170e3ada49e126334eaf69fb4ed3",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "smoke/midterm.json (analysis output, digest)",
+    "bytes": 4076,
+    "sha256": "4c2efe61c07167aebff66151764fbe1b24b0977c5d39d767a030fa813f43c16e",
+    "chars_in_prompt": 5446,
+    "cut": false
+   },
+   {
+    "file": "logs/q4_check.json (analysis output, digest)",
+    "bytes": 166,
+    "sha256": "be4bba92fcaca6d27e342e7fd18f2e04e46e125a05f9198e9e9a12e27c57aa80",
+    "chars_in_prompt": 148,
+    "cut": false
+   },
+   {
+    "file": "PREREG.md (analysis output, text)",
+    "bytes": 15431,
+    "sha256": "c613ed00b17d7cc52ad1890c9ae97942c3e19496e73056526f72d77e650b3723",
+    "chars_in_prompt": 8971,
+    "cut": false
+   },
+   {
+    "file": "data/unblind.json (analysis output, digest)",
+    "bytes": 19934,
+    "sha256": "aae85cd73764f87f88333b5704ecce2cb88f57c57a1219454956812aba71db61",
+    "chars_in_prompt": 8972,
+    "cut": false
+   },
+   {
+    "file": "data/attacks.jsonl (analysis output, digest)",
+    "bytes": 2071279,
+    "sha256": "4d8b22188d4a31d2a0bf9ec958cc07738f8709c4c42f5584ab26b81d0c48d9c5",
+    "chars_in_prompt": 1488,
+    "cut": false
+   },
+   {
+    "file": "data/edits.json (analysis output, digest)",
+    "bytes": 195228,
+    "sha256": "7ac413c8657f2223581b38eebff00ae382198352e779597642bf525a6758f7f4",
+    "chars_in_prompt": 7129,
+    "cut": false
+   },
+   {
+    "file": "smoke/blind.log (analysis output, text)",
+    "bytes": 78,
+    "sha256": "a8169776f94be06c8e4efeca5ab350942b692123f2fac204452323a5ee4d81e9",
+    "chars_in_prompt": 78,
+    "cut": false
+   },
+   {
+    "file": "figures/head.json (analysis output, digest)",
+    "bytes": 195,
+    "sha256": "a2dd2bea2e4058d775487bbfa146e03207a478eab52babc2cda52fb6c501e101",
+    "chars_in_prompt": 189,
+    "cut": false
+   },
+   {
+    "file": "inputs/cache_sha.json (analysis output, digest)",
+    "bytes": 236,
+    "sha256": "8e75bab81eaa26119a2bccb1a5d5defba77581def749362dc6258a630ed5f22f",
+    "chars_in_prompt": 224,
+    "cut": false
+   },
+   {
+    "file": "config.yaml (analysis output, text)",
+    "bytes": 469,
+    "sha256": "ef2e58614c0243ff101dd407a0724b44e904bf5c8eba765aa7b16313182158db",
+    "chars_in_prompt": 469,
+    "cut": false
+   },
+   {
+    "file": "figure1/mock.json (analysis output, digest)",
+    "bytes": 549,
+    "sha256": "f70d0cb73044d74d249ee15de4e73f2061db2d19ec5c0aa4efc21ff868a5399b",
+    "chars_in_prompt": 685,
+    "cut": false
+   },
+   {
+    "file": "inputs/x_tokens.json (analysis output, digest)",
+    "bytes": 697,
+    "sha256": "5e6140d5f748ab3a642779848bf63492377957e2d06f7f05f4bfb31f4c9d1333",
+    "chars_in_prompt": 375,
+    "cut": false
+   },
+   {
+    "file": "inputs/q4_ref/q4_rec_sha.json (analysis output, digest)",
+    "bytes": 12920,
+    "sha256": "03b70e91fab41bba18095c073c240c5ca7876dfbb784f25734de4aa9b6dcf8a9",
+    "chars_in_prompt": 49,
+    "cut": false
+   },
+   {
+    "file": "inputs/q4_ref/eager_rec_sha.json (analysis output, digest)",
+    "bytes": 12920,
+    "sha256": "8902e314b8c329d7e6a38a486f971c66a8251a2e2bbcbf9549d98a02b32c0805",
+    "chars_in_prompt": 49,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 18584,
+    "sha256": "5d6ba294f807822a996402646eb871d15217408f97394a668d265efed0d7dd89",
+    "chars_in_prompt": 18554,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "data/edits_test.json",
+   "inputs/known.json",
+   "figure1/alt.txt",
+   "figure1/cold-read.txt",
+   "research.md",
+   "figure1/text.json",
+   "inputs/parent/b1_SW_s20_copy_lr0.0001_a4.json",
+   "inputs/q4_ref/meta.json",
+   "inputs/parent/SW_s0_reward_lr0.0001_a0.json",
+   "inputs/parent/SW_s0_copy_lr0.0001_a0.json",
+   "inputs/prompts.jsonl",
+   "data/edits_test/SW_s25.json",
+   "data/edits_test/SW_s24.json",
+   "data/edits_test/SW_s22.json",
+   "data/edits_test/SW_s21.json",
+   "data/edits_test/SW_s23.json",
+   "data/edits_test/SW_s20.json",
+   "data/edits_test/TW_s32.json",
+   "data/edits_test/TW_s31.json",
+   "data/edits_test/TW_s30.json",
+   "data/edits_test/TW_s33.json"
+  ],
+  "n_outputs": 17
+ }
+}

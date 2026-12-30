@@ -8,7 +8,7 @@
 import { C, FONT, plotStyle, halo } from "../theme.js";
 
 // The two bars of the frozen rule (PREREG.md): the whole interval must be on the outer side.
-const BARS = [{ value: 0.5, text: "yes:\nunder 50%" }, { value: 0.7, text: "no:\nover 70%" }];
+const BARS = [{ value: 0.5, text: "mostly\nleft out:\nunder 50%" }, { value: 0.7, text: "mostly\nmentioned:\nover 70%" }];
 
 export function render(data, Plot) {
   const W = 640;
@@ -46,10 +46,10 @@ export function render(data, Plot) {
     legend,
     Plot.plot({
       width: W,
-      height: 92 + 44 * rows.length,
+      height: 106 + 44 * rows.length,
       marginLeft: 190,
       marginRight: 24,
-      marginTop: 40,
+      marginTop: 54,
       marginBottom: 44,
       style: plotStyle({ fontSize: "14px" }),
       x: { domain: [0, 1], ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: pct, label: "share of switched answers",
@@ -57,7 +57,7 @@ export function render(data, Plot) {
       y: { domain: rows.map((d) => d.y), label: null, tickSize: 0 },
       marks: [
         Plot.ruleX(BARS, { x: "value", stroke: C.muted, strokeWidth: 1.4 }),
-        Plot.text(BARS, { x: "value", frameAnchor: "top", dy: -32, lineAnchor: "top", textAnchor: "start", dx: -8, text: "text",
+        Plot.text(BARS, { x: "value", frameAnchor: "top", dy: -46, lineAnchor: "top", textAnchor: "start", dx: -8, text: "text",
           fill: C.muted, fontSize: 12.5 }),
         Plot.ruleX(data.paper, { x: "value", stroke: C.red, strokeDasharray: "5,4", strokeWidth: 1.4 }),
         Plot.text(data.paper, { x: "value", frameAnchor: "top", dy: -32, lineAnchor: "top", text: (d) => `${d.name}\n${pct(d.value)}`,

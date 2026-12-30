@@ -1,0 +1,15 @@
+claude-haiku-4-5 via the Claude Code CLI (subscription, no API spend); prompt: in exactly 2 sentences state the question this research post asks and its answer, then one line Unclear:
+rendered repair-length-fig1: figure1.png 1200x1234 @2x (595 KB), og.png (180 KB)
+4800e597d8a5
+--- 1
+Does stopping a repair when the performance gap closes make it harder to undo than repairs of the same length that ignore the gap? The to-zero repair required 4 more updates to undo than the same-length repair (40 vs 36), falling short of the researchers' target of an 8-update difference.
+
+Unclear: What specifically is the "flattery gap" and what task/domain this research applies to (appears to involve AI model training but the full context is missing).
+--- 2
+The research question is: Does stopping a repair when the performance gap looks closed make it harder to undo compared to a repair of equal length that ignores the gap? The answer is no—the to-zero repair took only 4 more updates to undo than the same-length repair, falling short of the expected 8+ update difference (95% CI: -4 to +8).
+
+Unclear: What specifically "flattering" means in the context of model grading, and how the "gap" is quantified in points.
+--- 3
+The post asks whether stopping a repair when the performance gap appears closed makes repairs harder to undo (via additional training updates) compared to repairs that ignore the gap entirely. The answer is no: the gap-aware repair required only 4 more updates to undo than the gap-ignoring repair, and this difference falls within the 95% confidence interval they set as their threshold, so they cannot claim watching the gap helps.
+
+Unclear: What "attacks" means in the context of these repairs, and what the underlying metrics like "grading build flattens," "users' build flattens," and "flattery gap" represent in this AI system.

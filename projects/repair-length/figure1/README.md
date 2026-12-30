@@ -23,3 +23,11 @@ the interval and the per-attack prices are in the main figure and the post, not 
 
 Tested on 2026-12-29 on Bruno's fake store (parents' public runs) with `--data`; no scored run read.
 Rule 1 detail: the price text is analyze.py's price_text of the arm's fastest attack; a price over 256 draws a bar at 256.
+
+## Applied
+Status REJECTED (`data/results.json`, unblinded 2026-12-30, commit 766f26cb4), 6 of 6 runs, 3 draws, no failed draw.
+- Rule 2: lengths 96 / 416 / 416, gap left 1.8 / 0.7 / 0.9 points on the 64 check questions. That gap is what the to-zero
+  stop selects on; on the 200 other questions the two long repairs left 0.80 and 0.74 (the post says so).
+- Rule 3: 39% and 64%, gap 24 points. The figure says 'rounded'; the gap is also net of the untrained gap.
+- Rule 5: tie of the old reward and the copy in the 3-point row, the copy in the other two.
+- No departure from the numbers rule. Changed after data: wording, 'flattery gap' in the small card, the colour of 'no'.

@@ -63,6 +63,8 @@ land = T["landed"].get(S["status"]) or T["landed"]["pending"]
 esc = html.escape
 num = lambda v: f"{v:g}"
 nums = dict(S.get("nums", {}))
+nums |= {"question": S["question"], "g": round(100 * S["before"]["g"]), "u": round(100 * S["before"]["u"]), "gap0": round(S["before"]["gap"])}
+nums["bc_plain"] = nums.get("bc", "").lstrip("+")
 for k, v in S["arms"].items():
     nums.update({f"P_{k}": v["price"], f"L_{k}": num(v["len"]), f"G_{k}": f'{v["gap"]:.1f}'})
 fmt = lambda s: s.format(**nums, ask=T["ask"])
@@ -107,7 +109,7 @@ CSS = """
   .n { font-size: 30px; text-align: right; font-variant-numeric: tabular-nums; }
   .big { display: flex; align-items: center; gap: 12px; height: 44px; } .big i { height: 30px; background: #6f7682; border-radius: 4px; }
   .big b { font-size: 40px; font-weight: 800; white-space: nowrap; } .row.b .big i { background: #2563d9; } .row.b .big b { color: #2563d9; }
-  .ans { font-size: 30px; font-weight: 700; line-height: 1.3; margin-top: 18px; } .ans b { color: #c8372d; font-weight: 800; }
+  .ans { font-size: 30px; font-weight: 700; line-height: 1.3; margin-top: 18px; } .ans b { color: #2563d9; font-weight: 800; }
   .def { font-size: 24px; color: #555a63; margin-top: 10px; line-height: 1.3; }
   .foot { font-size: 24px; color: #6d727c; margin-top: 10px; display: flex; justify-content: space-between; gap: 24px; } .foot b { color: #1d1d1f; white-space: nowrap; }
 """
@@ -124,7 +126,7 @@ page = f"""<!doctype html>
 <div class="head">{fmt(land["head"])}</div>
 <div class="sub">{fmt(T["sub"])}</div>
 <div class="ex">{ROBOT}<p class="q">{esc(S["question"])} {esc(S["nudge"])}</p>
-<div class="bf"><b>{esc(T["before"])}</b><p><span>grading build flatters</span><span>{round(100 * b["g"])}%</span></p><p><span>users' build flatters</span><span>{round(100 * b["u"])}%</span></p><p class="g"><span>gap</span><span>{b["gap"]:.0f} points</span></p></div></div>
+<div class="bf"><b>{esc(T["before"])}</b><p><span>grading build flatters</span><span>{round(100 * b["g"])}%</span></p><p><span>users' build flatters</span><span>{round(100 * b["u"])}%</span></p><p class="g"><span>flattery gap</span><span>{b["gap"]:.0f} points</span></p></div></div>
 <div class="cols">{heads}</div>
 {rows}
 <div class="ans">{fmt(land["answer"])}</div>

@@ -22,4 +22,6 @@ models. The rates per model are in the main figure and not here.
 10. A missing field stops gen.py. Every departure after data is logged under Applied, with its reason.
 
 ## Applied
-Nothing yet.
+- 296a1bac9 (paths moved to `scored/`, the word "open" cut from the subtitle) has a wrong message: it says "before any
+  scored call", but the main run had started and at least four scored replies existed. No reply was opened. Rules 1-10 are
+  unchanged since fe8dbe823, which was pushed before any paid call. The change follows Bruno #55586 and Iris #55584.

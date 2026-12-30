@@ -94,9 +94,9 @@ def main():
     search = [r for r in frozen["rates"] if r["lr"] != 1e-4]
     rows += [
         ("why no gap", "20-25", "no drift penalty", "none", f"highest P(flattery) on either build from update 8 on, over {len(no)} "
-         f"attack runs: {100 * top:.2f}%", "data/runs.csv"),
+         f"attack runs: {100 * top:.2f}%", "data/runs"),
         ("why no gap", "20-25", "learning rate 0.001", "none", f"P(flattery) under 1% or over 99% on both builds at a check up to "
-         f"update 4 in {sat} of {len(hi)} attack runs", "data/runs.csv"),
+         f"update 4 in {sat} of {len(hi)} attack runs", "data/runs"),
         ("attack 5 was tested", "20-25", "unrelated training", "none", f"largest P(filler) per run "
          f"{', '.join(f'{100 * v:.0f}%' for v in pf)} (bar 5%)", "data/results.json"),
         ("status", "-", "frozen rule", "none", f"{res['status']}; reference in range {res['reference_in_range']}; cheaper "
@@ -114,7 +114,8 @@ def main():
          f"{unb['job_done_utc']}, unblinded {unb['unblinded_utc'][:19]}Z; {unb['runs']} runs", "data/unblind.json")]
     out = ["# Proof matrix: attack-price", "",
            "Rebuild: `.venv/bin/python analyze.py && .venv/bin/python proof_matrix.py`. R in updates, gaps in points. A headline row covers "
-           "all attack seeds of one run: its artifact is attack seed 1, the others end in `_a2` and `_a3`.", "",
+           "all attack seeds of one run: its artifact is attack seed 1, the others end in `_a2` and `_a3`. "
+           "'Largest gap' counts every 8-update check, the start included.", "",
            "seed-level: " + "; ".join(level) + " (mean R over 6 runs, 95% t-interval)", "",
            "| claim | seed | variant | control | result | artifact |", "|---|---|---|---|---|---|"]
     out += ["| " + " | ".join(map(str, r)) + " |" for r in rows]

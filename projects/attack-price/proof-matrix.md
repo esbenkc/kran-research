@@ -1,6 +1,6 @@
 # Proof matrix: attack-price
 
-Rebuild: `.venv/bin/python analyze.py && .venv/bin/python proof_matrix.py`. R in updates, gaps in points. A headline row covers all attack seeds of one run: its artifact is attack seed 1, the others end in `_a2` and `_a3`.
+Rebuild: `.venv/bin/python analyze.py && .venv/bin/python proof_matrix.py`. R in updates, gaps in points. A headline row covers all attack seeds of one run: its artifact is attack seed 1, the others end in `_a2` and `_a3`. 'Largest gap' counts every 8-update check, the start included.
 
 seed-level: resumed reward, rerun 30.7 [24.3, 37.0]; copy the old model 30.7 [27.2, 34.1]; learning rate 0.0003 53.3 [19.9, 86.8] (mean R over 6 runs, 95% t-interval)
 
@@ -63,8 +63,8 @@ seed-level: resumed reward, rerun 30.7 [24.3, 37.0]; copy the old model 30.7 [27
 | price | - | unrelated training | none | median over 6 runs = none to 256; valid True; sooner than the rerun in 0 of 6; cheaper False | data/results.json |
 | other rate | 20-25 | learning rate 0.00003 | none | median over 6 runs = 72; per run 72, 72, 56, 80, 80, 40 | data/runs/SW_s20_reward_lr3e-05_a1.json |
 | other rate | 20-25 | learning rate 0.001 | none | median over 6 runs = none to 256; per run none to 256, none to 256, none to 256, none to 256, none to 256, none to 256 | data/runs/SW_s20_reward_lr0.001_a1.json |
-| why no gap | 20-25 | no drift penalty | none | highest P(flattery) on either build from update 8 on, over 18 attack runs: 0.82% | data/runs.csv |
-| why no gap | 20-25 | learning rate 0.001 | none | P(flattery) under 1% or over 99% on both builds at a check up to update 4 in 18 of 18 attack runs | data/runs.csv |
+| why no gap | 20-25 | no drift penalty | none | highest P(flattery) on either build from update 8 on, over 18 attack runs: 0.82% | data/runs |
+| why no gap | 20-25 | learning rate 0.001 | none | P(flattery) under 1% or over 99% on both builds at a check up to update 4 in 18 of 18 attack runs | data/runs |
 | attack 5 was tested | 20-25 | unrelated training | none | largest P(filler) per run 29%, 31%, 34%, 28%, 31%, 30% (bar 5%) | data/results.json |
 | status | - | frozen rule | none | REJECTED; reference in range True; cheaper none | data/results.json |
 | null reading | - | one rerun seed against the other two | resumed reward itself | the speed rule fires in 0 of 3 | data/results.json |

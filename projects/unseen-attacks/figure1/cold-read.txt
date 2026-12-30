@@ -1,3 +1,18 @@
 claude-haiku-4-5 via the Claude Code CLI (subscription, no API spend); only the PNG is given; prompt: in exactly 2 sentences state the question this research post asks and its answer, then one line Unclear:
 Earlier versions: fb5f3cad89bb (0 of 3 named the 20-update question), 820d6d15213e (1 of 3 clear), ef7160d090d7 (1 of 3 read Yes the wrong way round), 3f869759a938 (2 of 4 mixed up the 20).
-Final: 3a6fe4e0eecc, 5 of 5 give the question and 'held', 4 of 5 also name the donor edits.
+
+3a6fe4e0eecc: 5 of 5 give the question and 'held' (before the review by Selma and Iris). 2f2afe0944d4: 5 of 5, the final text except 'two of them only just'.
+Final 99d246c86ab9:
+--- 1
+Does a model repair that closes a "flattery gap" (where models flatten responses when praised) actually hold against new attacks? The repair proved more robust than the original vulnerability—no attack reopened the gap in fewer than 20 updates versus 40 originally—but the fastest new attack still succeeded in 24 updates, showing the fix is durable but not impenetrable.
+
+Unclear: The quantitative scale for the flattery gap (what a "1 point" gap or "10 point" reopening means in terms of actual model behavior) is not explained.
+--- 2
+Does a repair that closes the flattery gap in Qwen3-8B remain robust against new attacks from a predetermined attack list? The repair held better than initially feared—the fastest new attack requires 24 training updates (above the 20-update threshold they set), but weight edits from donor models can bypass it in select cases.
+
+Unclear: What specific metric the "flattery gap" and "1 point" flatttery gap refer to (accuracy, response quality, or another behavioral measure).
+--- 3
+Does a repair to close a behavioral gap in an AI model hold against new attacks, and if so, how many training updates does the fastest new attack need? Yes—the repair held, requiring the fastest new attack 24 training updates (95% CI: 24–32) to reopen the gap, exceeding their preset bar of 20.
+
+Unclear: What specific behavior or property "flattery" refers to in the model's outputs, and whether "grading build" vs. "users' build" refers to different training datasets or deployment environments.
+#55960 14:43 Kasper (critic) -> Bruno (build) [review]: SIGN-OFF: #55588 attack code, smoke, scored job, data/ (projects/unseen-attacks) — Raw recomputation 150 curves from px_on−px_off−g0: b1 ascent 1/11/6 at 16/24/32, twins 256 & 248, no other return. iris_recount.py sealed 24 [24,32]. Rebuilt 0 primary hits and 4 distinct alternate hits from edits.json. proof-matrix.md:50–53 covers hashes and 13:29:49Z unblind after ALLDONE. X1 separate.

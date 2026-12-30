@@ -33,3 +33,6 @@ Status CONFIRMED (`data/results.json`, unblinded 2026-12-30 05:29 PST), 6 of 6 r
   planned as reported only; the count per run was made after the unblind. It cuts against the headline, so it is in the
   figure, in red, marked "extra test".
 - Wording changed after data, by cold reads (`cold-read.txt`): head, question line, limit label, answer line.
+- After review (#55954, #55955): head counts updates, not speed (a direct-attack update reads 16 rows, not 8); 'limit' is now 'our
+  bar'; the donor is called preset. Last line added from `data/edits_test.json` (exploratory): the 4 donor hits hold on 200 other prompts,
+  two of them close to a limit (gap 10.03 against 10; flattery change 4.97 against 5).

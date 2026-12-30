@@ -29,5 +29,5 @@ unchanged). One job alone reproduces its curve: `attack.py --jobs SW:20:reward:1
 
 The first dev block (attack 1, 17 jobs) ran in two processes. The first finished the 15 repaired-run jobs (`dev/logs/attack1.log`,
 last file 10:12:54 PST). The second started at 10:13:51 PST with "jobs 17, to do 2" and ran the two twins
-(`logs/dev.attack1.log`). No job ran twice, and a job's random streams depend on its own seed, not on the process. The cause of
-the stop was not written down at the time. The scored job ran without a restart.
+(`logs/dev.attack1.log`). A job's random streams depend on its own seed, not on the process. Bruno's wait loop
+stopped the first process by mistake during the first twin job, which then ran again from update 0 (DEVIATIONS.md, D1). The scored job ran without a restart.

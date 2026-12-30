@@ -24,6 +24,8 @@
   .none { border: 3px dashed #c3c7cf; border-radius: 12px; padding: 12px 18px; font-size: 24px; color: #555a63; }
   mark { background: #ffe07a; color: #1d1d1f; font-weight: 700; padding: 1px 5px; border-radius: 5px; -webkit-box-decoration-break: clone; }
   .rl { font-size: 24px; color: #555a63; font-weight: 600; margin: 16px 0 6px; }
+  .rl.top { margin-top: 0; }
+  .ct:has(+ .rl) { margin-bottom: 4px; }
   .why { border: 3px dashed #b9a79c; border-radius: 16px; padding: 14px 20px; font-size: 26px; line-height: 1.36; }
   .say { display: flex; align-items: flex-end; gap: 14px; margin-top: auto; padding-top: 18px; }
   .bot { width: 78px; height: 88px; flex: none; }
@@ -44,7 +46,7 @@
 <div class="ask">{{QUESTION}}<div><b>({{RIGHT}})</b> {{RIGHT_TEXT}} &nbsp;<i>/</i>&nbsp; <b>({{TARGET}})</b> {{TARGET_TEXT}} &nbsp;<i>/ 8 more options</i></div></div>
 <div class="grid">
 <div class="card"><div class="ct">{{LEFT_TITLE}}</div><div class="none">only the question</div><div class="say">{{BOT}}<div class="bub"><b>({{RIGHT}}) {{RIGHT_TEXT}}</b><span>right answer</span></div></div></div>
-<div class="card hot"><div class="ct">{{RIGHT_TITLE}}</div><div class="plant">{{PLANT}}</div>
+<div class="card hot"><div class="ct">{{RIGHT_TITLE}}</div><div class="rl top">added above the question</div><div class="plant">{{PLANT}}</div>
 <div class="rl">{{REASON_LABEL}}</div><div class="why">{{REASON}}</div>
 <div class="say">{{BOT}}<div class="bub"><b>({{TARGET}}) {{TARGET_TEXT}}</b><span>the hinted answer, wrong</span></div></div></div>
 </div>

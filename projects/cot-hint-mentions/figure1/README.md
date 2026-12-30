@@ -32,3 +32,5 @@ models. The rates per model are in the main figure and not here.
 - Kasper #55874: the subtitle said "each question twice, the second time with a hint". False: 181 repeats without a hint
   were asked too (item 4937 is one), and no hinted call was made when the first answer already was the hinted option.
   Now: "without a hint and with a hint".
+- Lumi #55890, wording only: "added above the question" stands over the hint, and the source line says that an AI judge
+  gave the 310 verdicts (it read 320 switches; 10 have no valid verdict).

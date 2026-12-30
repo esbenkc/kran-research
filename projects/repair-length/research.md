@@ -43,3 +43,30 @@ the thing we test, and 3 draws per run average it.
 - Each run's own smallest attack price has median 28, not 32, on attack-price's 3-point row (32 32 24 24 32 24). So the
   dots must be the runs under ONE attack per arm.
 - athanorscience.com/attack-price/ gave 404 at 16:24 PST: PR #125 is a draft. The post must not call it published.
+
+## 4. Result, second count, and what it licenses (after the unblind, 2026-12-30 00:17 PST)
+
+`iris_recount.py` (written before the scored job, no code shared with `price.py`) on the raw run files: pack price 32
+(3-point), 40 (to-zero), 36 (same-length). b - c = +4 [-4, 8], c - a = +4 [0, 12], b - a = +8 [8, 12]. No twin has a raw
+R. All equal to `data/results.json`. Frozen rule: REJECTED.
+
+The edge (`iris_edge.py`): none of the 46,656 resamples of b - c is above 8, 22.8% are at 8, 5.1% are below 0. So the upper
+end is 8 because the grid stops there, not because of a cut through a smooth tail. Prices move in steps of 4.
+
+Score of the predictions (P(NO) 0.60): price a 32 hit; price b 40 hit; price c 40, got 36 (inside 36 to 48); b - c 0, got +4
+(inside); c - a +8, got +4; b above 32: yes; no twin return: hit; no failed draw: hit. Missed: the fastest attack in (b) is
+the copy, which I gave 0.35 (old reward 0.50); 9 of 18 same-length draws have an interval that includes 0, I said 11 to 15.
+
+Licensed:
+- "At equal length, stopping on the gap added 4 updates here, and the interval allows at most 8."
+- "The to-zero repair's price is above 32: yes, 40."
+Not licensed: "length did it" or "the longer repair helped" for the pack price (the interval of c - a touches 0); "a repair
+can do without the check" (the length came from the check); "no difference".
+
+Exploratory. Against the old reward alone the same-length and the to-zero repair both have price 48, against 32 after the
+3-point repair, and every one of the six runs is higher in both. The copy attack takes most of that away (40 and 36). A
+defense that is priced against the old reward only looks better than it is. The gap left on the 200 prompts the check never
+reads is alike: mean 0.80 (to-zero) and 0.74 points (same-length); its interval excludes 0 in 15 and 12 of 18 draws.
+
+Against prior work: the sign of b - a and of c - a agrees with Hu et al. and Siddiqui et al. rather than with RepSelect's
+remark. Say "points the same way as", not "confirms": other habit, other method, other measure, and c - a is not settled.

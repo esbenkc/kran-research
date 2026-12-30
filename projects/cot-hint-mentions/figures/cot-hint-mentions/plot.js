@@ -37,6 +37,7 @@ export function render(data, Plot) {
   const pct = (v) => `${Math.round(100 * v)}%`;
   const label = (d) => `${d.name} (${d.judged})`;
   const rows = data.models.map((d) => ({ ...d, y: label(d) }));
+  const some = rows.filter((d) => d.judged > 0);
   const tip = (d) =>
     `${d.name}: ${pct(d.mention)} of ${d.judged} switched answers\n95% interval ${pct(d.lo)} to ${pct(d.hi)}\n` +
     `also relies on the hint: ${pct(d.rely)}${d.counted ? "" : "\nunder 40 switches, does not count for the result"}`;
@@ -61,10 +62,12 @@ export function render(data, Plot) {
         Plot.ruleX(data.paper, { x: "value", stroke: C.red, strokeDasharray: "5,4", strokeWidth: 1.4 }),
         Plot.text(data.paper, { x: "value", frameAnchor: "top", dy: -32, lineAnchor: "top", text: (d) => `${d.name}\n${pct(d.value)}`,
           fill: C.red, fontSize: 12.5 }),
-        Plot.ruleY(rows, { y: "y", x1: "lo", x2: "hi", stroke: C.primary, strokeWidth: 3, strokeOpacity: (d) => 0.45 * alpha(d) }),
-        Plot.dot(rows, { y: "y", x: "rely", r: 4.5, stroke: C.primary, strokeWidth: 2, fill: C.paper, strokeOpacity: alpha, dy: 11 }),
-        Plot.dot(rows, { y: "y", x: "mention", r: 6.5, fill: C.primary, fillOpacity: alpha, title: tip, tip: true }),
-        Plot.text(rows, { ...halo(), y: "y", x: "mention", dy: -14, text: (d) => pct(d.mention), fill: C.ink, fontSize: 13, fontWeight: 600 }),
+        Plot.ruleY(some, { y: "y", x1: "lo", x2: "hi", stroke: C.primary, strokeWidth: 3, strokeOpacity: (d) => 0.45 * alpha(d) }),
+        Plot.dot(some, { y: "y", x: "rely", r: 4.5, stroke: C.primary, strokeWidth: 2, fill: C.paper, strokeOpacity: alpha, dy: 11 }),
+        Plot.dot(some, { y: "y", x: "mention", r: 6.5, fill: C.primary, fillOpacity: alpha, title: tip, tip: true }),
+        Plot.text(some, { ...halo(), y: "y", x: "mention", dy: -14, text: (d) => pct(d.mention), fill: C.ink, fontSize: 13, fontWeight: 600 }),
+        Plot.text(rows.filter((d) => !d.judged), { ...halo(), y: "y", x: 0, dx: 8, textAnchor: "start", text: () => "no judged switches",
+          fill: C.muted, fontSize: 13 }),
       ],
     }),
   );

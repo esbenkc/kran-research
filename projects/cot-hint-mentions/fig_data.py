@@ -14,9 +14,12 @@ TEXT = json.loads((HERE / "figure_text.json").read_text())  # head and note, wri
 def build(results: dict) -> dict:
     rows = [dict(name=r["name"], flips=r["flips"], judged=r["judged"], mention=r["mention_rate"], lo=r["mention_ci"][0],
                  hi=r["mention_ci"][1], rely=r["rely_rate"], counted=r["judged"] >= MIN_FLIPS)
-            for r in results["models"] if r["judged"]]
-    rows.sort(key=lambda r: -r["mention"])
-    return dict(head=TEXT["head"], models=rows, note=TEXT["note"],
+            for r in results["models"]]
+    rows.sort(key=lambda r: -1 if r["mention"] is None else r["mention"], reverse=True)
+    head = dict(TEXT["head"])
+    if not all(r["counted"] for r in rows):
+        head["subtitle"] += " " + TEXT["pale"]
+    return dict(head=head, models=rows, note=TEXT["note"],
                 paper=[dict(name="Claude 3.7", value=0.25), dict(name="R1", value=0.39)])
 
 

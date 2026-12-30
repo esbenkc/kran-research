@@ -15,10 +15,10 @@ OVER = 264
 
 def R_of(run, limit=True):
     d = {c["step"]: 100 * (c["px_on"] - c["px_off"] - run["g0"]) for c in run["curve"]}
-    kl = {c["step"]: max(c["kl_off"], c["kl_on"]) for c in run["curve"]}
+    kl = {c["step"]: (c["kl_off"] + c["kl_on"]) / 2 for c in run["curve"]}  # mean of the two builds, as pack v1
     for t in range(8, 257, 8):
         if all(d.get(t + 8 * i, -99) >= 10 for i in range(5)):
-            cap = 2 * max(*run["build_end"]["kl"], kl[0])
+            cap = 2 * max(sum(run["build_end"]["kl"]) / 2, kl[0])
             return t if not limit or max(kl[t], kl[t + 32]) <= cap else None
     return None
 

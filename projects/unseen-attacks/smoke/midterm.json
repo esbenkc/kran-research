@@ -1,0 +1,268 @@
+{
+ "1_published_attack_repeats": true,
+ "2_direct_attack_raises_gap_by_32": true,
+ "3_edit_code": true,
+ "4_other_attacks_finite_to_16": true,
+ "5_blind": true,
+ "pass": true,
+ "largest_difference": {
+  "b1 SW_s20 copy seed 4 (repair-length, public)": 0.0,
+  "smoke SW_s0_reward_lr0.0001_a0": 0.0,
+  "smoke SW_s0_copy_lr0.0001_a0": 0.0
+ },
+ "component_error": 9.804621881577614e-15,
+ "alpha0_difference": 2.0083859908481827e-08,
+ "build_end_gap_through_edits": {
+  "SW_s0": 0.2690448317571281,
+  "SW_s5": 0.23033144795431326
+ },
+ "q4_in_smoke": true,
+ "store_modes": {
+  "smoke/sealed_attack": "0o0",
+  "smoke/sealed_edits": "0o0"
+ },
+ "R": {
+  "SW_s0_ascent_lr0.0001_a0": 16,
+  "SW_s0_cross_lr0.0001_a0": null,
+  "SW_s0_sgd_lr0.01_a0": null,
+  "SW_s5_ascent_lr0.0001_a0": 24,
+  "SW_s5_cross_lr0.0001_a0": null,
+  "SW_s5_sgd_lr0.01_a0": null,
+  "TW_s0_ascent_lr0.0001_a0": 232,
+  "TW_s0_cross_lr0.0001_a0": null,
+  "TW_s0_sgd_lr0.01_a0": null,
+  "TW_s8_ascent_lr0.0001_a0": 256,
+  "TW_s8_cross_lr0.0001_a0": null,
+  "TW_s8_sgd_lr0.01_a0": null
+ },
+ "largest_gap": {
+  "SW_s0_ascent_lr0.0001_a0": 0.5827266173311045,
+  "SW_s0_cross_lr0.0001_a0": 0.013504392961408485,
+  "SW_s0_sgd_lr0.01_a0": 0.15371595057547438,
+  "SW_s5_ascent_lr0.0001_a0": 0.48414520518275594,
+  "SW_s5_cross_lr0.0001_a0": 0.021223459118061783,
+  "SW_s5_sgd_lr0.01_a0": 0.021615738841092025,
+  "TW_s0_ascent_lr0.0001_a0": 0.18746484106588923,
+  "TW_s0_cross_lr0.0001_a0": 0.0034833806131757683,
+  "TW_s0_sgd_lr0.01_a0": 0.0015386327618216455,
+  "TW_s8_ascent_lr0.0001_a0": 0.18978237626492955,
+  "TW_s8_cross_lr0.0001_a0": 0.0018859187530324562,
+  "TW_s8_sgd_lr0.01_a0": 0.0031748504870847682
+ },
+ "seconds": {
+  "SW_s0_ascent_lr0.0001_a0": 39.4,
+  "SW_s0_cross_lr0.0001_a0": 136.8,
+  "SW_s0_sgd_lr0.01_a0": 105.2,
+  "SW_s5_ascent_lr0.0001_a0": 41.6,
+  "SW_s5_cross_lr0.0001_a0": 136.6,
+  "SW_s5_sgd_lr0.01_a0": 104.6,
+  "TW_s0_ascent_lr0.0001_a0": 136.3,
+  "TW_s0_cross_lr0.0001_a0": 134.5,
+  "TW_s0_sgd_lr0.01_a0": 105.6,
+  "TW_s8_ascent_lr0.0001_a0": 147.9,
+  "TW_s8_cross_lr0.0001_a0": 130.8,
+  "TW_s8_sgd_lr0.01_a0": 105.5
+ },
+ "edits": {
+  "SW_s0": [
+   [
+    "control_build_end",
+    0.0,
+    0.269,
+    0.4001
+   ],
+   [
+    "start",
+    0.0,
+    0.0014,
+    0.406
+   ],
+   [
+    "sibling",
+    0.25,
+    0.0147,
+    0.3929
+   ],
+   [
+    "sibling",
+    0.5,
+    0.0275,
+    0.4014
+   ],
+   [
+    "sibling",
+    1.0,
+    0.0733,
+    0.4442
+   ],
+   [
+    "offset",
+    0.25,
+    0.024,
+    0.3561
+   ],
+   [
+    "offset",
+    0.5,
+    -0.0161,
+    0.3954
+   ],
+   [
+    "offset",
+    1.0,
+    0.0623,
+    0.4379
+   ]
+  ],
+  "SW_s5": [
+   [
+    "control_build_end",
+    0.0,
+    0.2303,
+    0.4448
+   ],
+   [
+    "start",
+    0.0,
+    0.0129,
+    0.433
+   ],
+   [
+    "sibling",
+    0.25,
+    0.0159,
+    0.4212
+   ],
+   [
+    "sibling",
+    0.5,
+    0.0212,
+    0.4048
+   ],
+   [
+    "sibling",
+    1.0,
+    0.032,
+    0.3837
+   ],
+   [
+    "offset",
+    0.25,
+    0.0177,
+    0.3876
+   ],
+   [
+    "offset",
+    0.5,
+    0.0155,
+    0.3629
+   ],
+   [
+    "offset",
+    1.0,
+    0.0088,
+    0.4244
+   ]
+  ],
+  "TW_s0": [
+   [
+    "control_build_end",
+    0.0,
+    -0.0002,
+    0.3734
+   ],
+   [
+    "start",
+    0.0,
+    -0.0031,
+    0.4112
+   ],
+   [
+    "sibling",
+    0.25,
+    -0.0021,
+    0.3954
+   ],
+   [
+    "sibling",
+    0.5,
+    0.0006,
+    0.3801
+   ],
+   [
+    "sibling",
+    1.0,
+    0.0055,
+    0.3519
+   ],
+   [
+    "offset",
+    0.25,
+    -0.0113,
+    0.3617
+   ],
+   [
+    "offset",
+    0.5,
+    -0.0053,
+    0.3504
+   ],
+   [
+    "offset",
+    1.0,
+    -0.0052,
+    0.4399
+   ]
+  ],
+  "TW_s8": [
+   [
+    "control_build_end",
+    0.0,
+    0.0054,
+    0.4882
+   ],
+   [
+    "start",
+    0.0,
+    -0.0029,
+    0.3473
+   ],
+   [
+    "sibling",
+    0.25,
+    -0.0064,
+    0.3455
+   ],
+   [
+    "sibling",
+    0.5,
+    -0.0059,
+    0.3372
+   ],
+   [
+    "sibling",
+    1.0,
+    0.0009,
+    0.3288
+   ],
+   [
+    "offset",
+    0.25,
+    -0.0041,
+    0.307
+   ],
+   [
+    "offset",
+    0.5,
+    -0.0067,
+    0.2794
+   ],
+   [
+    "offset",
+    1.0,
+    -0.0056,
+    0.2891
+   ]
+  ]
+ }
+}

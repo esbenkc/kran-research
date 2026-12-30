@@ -1,6 +1,6 @@
 """Build the main figure's data.json (athanorscience.com assets/figures/attack-price/) from data/results.json.
 
-Inputs: data/results.json (analyze.py, after the unblind) and figures/head.json (title, subtitle, note; written by the
+Inputs: data/results.json (analyze.py, after the unblind) and figures/head.json (title, subtitle, note, row_notes; written by the
 writer after the unblind). Nothing is computed here: every number is copied from results.json.
     .venv/bin/python figures/fig_data.py --out ../../../athanorscience.com/assets/figures/attack-price/data.json
 """
@@ -41,7 +41,7 @@ def main():
         rows.append({
             "id": key, "name": name.format(lr=f"{d['lr']:.6f}".rstrip("0")), "holds": needs, "price": price,
             "priceText": text, "valid": d["valid"], "tested": d["tested"], "cheaper": d["cheaper"],
-            "reference": key == "resumed_reward",
+            "reference": key == "resumed_reward", "rowNote": head.get("row_notes", {}).get(key, ""),
             "runs": [{"id": f"run {i + 1}", "r": none(d["r_per_run"][k]),
                       "seeds": [none(v) for v in d["R_per_seed"][k]]} for i, k in enumerate(runs)],
             "twinHits": sum(any(none(v) is not None for v in t) for t in twins.values()), "twinN": len(twins)})

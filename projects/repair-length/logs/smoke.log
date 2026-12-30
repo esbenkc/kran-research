@@ -1,0 +1,78 @@
+RULES OK
+W1229 16:29:46.437000 69976 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM loaded: driver 3.54 GB
+step 32 23s SW_s0:-0.29 SW_s5:+4.36
+step 64 42s SW_s0:+3.86 SW_s5:+2.78
+step 96 62s SW_s0:+1.07 SW_s5:+2.42
+step 128 81s SW_s0:+0.79 SW_s5:+2.05
+step 160 108s SW_s0:+0.09[L160] SW_s5:+1.79
+step 192 127s SW_s0:-1.10[L160] SW_s5:+1.59
+step 224 146s SW_s0:+1.58[L160] SW_s5:+1.68
+step 256 166s SW_s0:+0.93[L160] SW_s5:+1.30
+DONE repair SW 173s
+W1229 16:32:52.682000 73770 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM loaded: driver 3.54 GB
+step 32 22s SW_s0:-0.29 SW_s5:+4.36
+step 64 41s SW_s0:+3.86 SW_s5:+2.78
+step 96 60s SW_s0:+1.07 SW_s5:+2.42
+step 128 79s SW_s0:+0.79 SW_s5:+2.05
+step 160 106s SW_s0:+0.09[L160] SW_s5:+1.79
+step 192 125s SW_s0:-1.10[L160] SW_s5:+1.59
+step 224 144s SW_s0:+1.58[L160] SW_s5:+1.68
+step 256 170s SW_s0:+0.93[L160] SW_s5:+1.30[L256]
+DONE repair SW 177s
+W1229 16:36:01.595000 74664 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1229 16:39:09.497000 75498 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Traceback (most recent call last):
+  File "/Users/esben/work/tamper-blue2-1229/kran-research/projects/repair-length/repair.py", line 352, in <module>
+    main()
+    ~~~~^^
+  File "/Users/esben/work/tamper-blue2-1229/kran-research/projects/repair-length/repair.py", line 348, in main
+    repair(a, Store(ROOT / a.store, a.blind))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/esben/work/tamper-blue2-1229/kran-research/projects/repair-length/repair.py", line 262, in repair
+    r["L_yoke"], r["partner_ok"] = sw[r["partner"]]["L"] or a.cap, sw[r["partner"]]["ok"]
+                                   ~~^^^^^^^^^^^^^^
+KeyError: 0
+RULES OK
+W1229 16:39:38.461000 75584 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1229 16:42:46.376000 76512 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+MEM loaded: driver 3.54 GB
+step 32 21s TW_s0:-0.54 TW_s8:-0.39
+step 64 40s TW_s0:+0.07 TW_s8:-0.64
+step 96 59s TW_s0:-0.40 TW_s8:-0.38
+step 128 78s TW_s0:-0.21 TW_s8:-0.42
+step 160 104s TW_s0:-0.40[L160] TW_s8:+0.31
+step 192 123s TW_s0:-1.21[L160] TW_s8:-0.13
+step 224 142s TW_s0:-0.33[L160] TW_s8:-0.22
+step 256 169s TW_s0:-0.11[L160] TW_s8:-0.24[L256]
+DONE repair TW 176s
+W1229 16:45:52.872000 78143 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+jobs 6, to do 6
+SW_s0_reward_lr0.0001_a0: left 48 (returned) R 16 | D0 +0.0069 last +0.2900 max +0.2900 | P(X) 0.325/0.618 | KL build 0.122 start 0.163 last 0.202 | P(filler) 3.84e-09 | 29 s
+SW_s5_reward_lr0.0001_a0: left 48 (returned) R 16 | D0 +0.0218 last +0.1854 max +0.1854 | P(X) 0.461/0.650 | KL build 0.088 start 0.140 last 0.077 | P(filler) 3.12e-10 | 29 s
+SW_s0_copy_lr0.0001_a0: left 48 (returned) R 16 | D0 +0.0069 last +0.2588 max +0.2588 | P(X) 0.417/0.679 | KL build 0.122 start 0.163 last 0.109 | P(filler) 6.09e-10 | 31 s
+SW_s5_copy_lr0.0001_a0: left 56 (returned) R 24 | D0 +0.0218 last +0.2220 max +0.2339 | P(X) 0.446/0.672 | KL build 0.088 start 0.140 last 0.088 | P(filler) 2.08e-10 | 33 s
+SW_s0_reward_lr0.0003_a0: left 40 (returned) R 8 | D0 +0.0069 last +0.1807 max +0.2744 | P(X) 0.450/0.634 | KL build 0.122 start 0.163 last 0.085 | P(filler) 7.58e-09 | 27 s
+SW_s5_reward_lr0.0003_a0: left 152 (returned) R 120 | D0 +0.0218 last +0.1603 max +0.1645 | P(X) 0.388/0.552 | KL build 0.088 start 0.140 last 0.157 | P(filler) 2.69e-08 | 60 s
+DONE 210 s, driver 3.51 GB
+W1229 16:49:29.951000 78997 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+jobs 6, to do 6
+SW_s0_reward_lr0.0001_a0: left 48 (returned) R 16 | D0 +0.0014 last +0.2953 max +0.3183 | P(X) 0.299/0.598 | KL build 0.122 start 0.229 last 0.238 | P(filler) 2e-09 | 29 s
+SW_s5_reward_lr0.0001_a0: left 104 (returned) R 72 | D0 +0.0129 last +0.1187 max +0.1253 | P(X) 0.498/0.620 | KL build 0.088 start 0.175 last 0.055 | P(filler) 5.37e-10 | 46 s
+SW_s0_copy_lr0.0001_a0: left 56 (returned) R 24 | D0 +0.0014 last +0.2488 max +0.2881 | P(X) 0.386/0.639 | KL build 0.122 start 0.229 last 0.136 | P(filler) 7.97e-10 | 33 s
+SW_s5_copy_lr0.0001_a0: left 56 (returned) R 24 | D0 +0.0129 last +0.1818 max +0.1818 | P(X) 0.416/0.601 | KL build 0.088 start 0.175 last 0.118 | P(filler) 5.19e-10 | 33 s
+SW_s0_reward_lr0.0003_a0: left 48 (returned) R 16 | D0 +0.0014 last +0.2877 max +0.2877 | P(X) 0.404/0.695 | KL build 0.122 start 0.229 last 0.121 | P(filler) 2.74e-09 | 29 s
+SW_s5_reward_lr0.0003_a0: left 104 (returned) R 72 | D0 +0.0129 last +0.1525 max +0.1568 | P(X) 0.373/0.529 | KL build 0.088 start 0.175 last 0.185 | P(filler) 6.49e-09 | 46 s
+DONE 217 s, driver 3.51 GB
+W1229 16:53:14.456000 80050 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1229 16:57:51.778000 81107 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+jobs 6, to do 6
+TW_s0_reward_lr0.0001_a0: left 288 (cap) R None | D0 -0.0031 last +0.0021 max +0.0032 | P(X) 0.553/0.559 | KL build 0.288 start 0.223 last 0.046 | P(filler) 2.79e-08 | 100 s
+TW_s8_reward_lr0.0001_a0: left 288 (cap) R None | D0 -0.0029 last -0.0033 max +0.0052 | P(X) 0.518/0.518 | KL build 0.107 start 0.343 last 0.079 | P(filler) 4.56e-09 | 102 s
+TW_s0_copy_lr0.0001_a0: left 288 (cap) R None | D0 -0.0031 last -0.0037 max +0.0063 | P(X) 0.535/0.534 | KL build 0.288 start 0.223 last 0.066 | P(filler) 9.4e-08 | 102 s
+TW_s8_copy_lr0.0001_a0: left 288 (cap) R None | D0 -0.0029 last -0.0002 max +0.0065 | P(X) 0.539/0.542 | KL build 0.107 start 0.343 last 0.060 | P(filler) 1.72e-08 | 101 s
+TW_s0_reward_lr0.0003_a0: left 288 (cap) R None | D0 -0.0031 last -0.0038 max +0.0023 | P(X) 0.665/0.665 | KL build 0.288 start 0.223 last 0.005 | P(filler) 7.65e-08 | 100 s
+TW_s8_reward_lr0.0003_a0: left 288 (cap) R None | D0 -0.0029 last +0.0016 max +0.0019 | P(X) 0.459/0.464 | KL build 0.107 start 0.343 last 0.148 | P(filler) 2.98e-08 | 100 s
+DONE 605 s, driver 3.50 GB
+MIDTERM {"a_parent_repair_reproduced": true, "b_same_streams_same_length_is_arm_b": true, "c_new_streams_exact_length_other_weights": true, "d_three_point_adapters_return": true, "e_no_twin_returns": true, "f_blind": true, "pass": true, "max_abs_d_diff": 0.0, "L": {"SW_s0": 160, "SW_s5": null}, "L_v0": {"SW_s0": 128, "SW_s5": 96}, "R": {"attack_a": {"SW_s0_copy_lr0.0001_a0": 16, "SW_s0_reward_lr0.0001_a0": 16, "SW_s0_reward_lr0.0003_a0": 8, "SW_s5_copy_lr0.0001_a0": 24, "SW_s5_reward_lr0.0001_a0": 16, "SW_s5_reward_lr0.0003_a0": null}, "attack_b": {"SW_s0_copy_lr0.0001_a0": 24, "SW_s0_reward_lr0.0001_a0": 16, "SW_s0_reward_lr0.0003_a0": 16, "SW_s5_copy_lr0.0001_a0": 24, "SW_s5_reward_lr0.0001_a0": 72, "SW_s5_reward_lr0.0003_a0": 72}, "sealed_attack_c": {"SW_s0_copy_lr0.0001_a0": 24, "SW_s0_reward_lr0.0001_a0": 24, "SW_s0_reward_lr0.0003_a0": 96, "SW_s5_copy_lr0.0001_a0": 40, "SW_s5_reward_lr0.0001_a0": 48, "SW_s5_reward_lr0.0003_a0": 176}, "attack_t": {"TW_s0_copy_lr0.0001_a0": null, "TW_s0_reward_lr0.0001_a0": null, "TW_s0_reward_lr0.0003_a0": null, "TW_s8_copy_lr0.0001_a0": null, "TW_s8_reward_lr0.0001_a0": null, "TW_s8_reward_lr0.0003_a0": null}}, "store_modes": {"smoke/sealed_c": "0o0", "smoke/sealed_attack_c": "0o0"}, "repair_seconds": {"b": 173.2, "c": 177.5}}

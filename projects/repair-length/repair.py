@@ -257,6 +257,7 @@ def repair(a, store):
         ys = Store(ROOT / a.yoke_store, a.blind)
         with ys.open():
             sw = {int(f.stem.split("_s")[1]): json.load(open(f)) for f in sorted((ys.path / "repair").glob("SW_s*.json"))}
+        assert sw, f"no repaired switch run in {ys.path}"  # a closed store reads as empty
         for r in runs:  # a switch run takes its own L, a twin its listed partner's; a failed partner's L is the cap
             r["partner"] = a.partner[r["K"]] if arm == "TW" else r["K"]
             r["L_yoke"], r["partner_ok"] = sw[r["partner"]]["L"] or a.cap, sw[r["partner"]]["ok"]

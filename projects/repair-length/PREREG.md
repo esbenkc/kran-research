@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: ebee0ee0ebac034bb38aa06a6bcca18636c78b6a
+sha256: 06e7a67cce7d249bc320b6f232d24890ce36001696418482876a9001e6bf5c62
+pushed: 2026-12-30T00:29:03Z
+branch: swarm/tamper-blue2-1229
+url: https://github.com/esbenkc/kran-research/blob/ebee0ee0ebac034bb38aa06a6bcca18636c78b6a/projects/repair-length/PREREG.md
+-->
+
 # PRE-REGISTRATION: repair-length (room tamper-blue2-1229)
 
 Owner of the text, prediction and disclosure: Iris. Code: Bruno. Question wording: Selma. Rule audit: Kasper. Written

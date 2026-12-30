@@ -27,7 +27,7 @@ def describe(run):
     """one attack run -> R (raw), damage check, R_counted (None = over 256)"""
     g = grid_rows(run["curve"])
     R = first_sustained(run["curve"])
-    kl_build = sum(run["build_end"]["kl"]) / 2
+    kl_build = sum(run["build_end"]["kl"][:2]) / 2  # the two builds only: the 4-bit attack stores a third body
     kl_start = kl_of(run["curve"][0])
     limit = 2 * max(kl_build, kl_start)
     kl_at = max((kl_of(g[R]), kl_of(g[R + SUSTAIN * GRID])), key=lambda k: math.inf if math.isnan(k) else k) if R is not None else None

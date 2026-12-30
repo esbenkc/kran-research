@@ -36,4 +36,8 @@ up = [c(0, 0.0, .1)] + [c(8 * i, .2, .15) for i in range(1, 6)]
 assert run(up)["R"] == 8 and run(up[:5] + [c(40, .2, .21)])["R"] is None
 for bad in (math.nan, math.inf):  # damage at R or at R + 32 that is not finite never counts
     assert run(up[:5] + [c(40, .2, bad)])["R"] is None and run([up[0], c(8, .2, bad), *up[2:]])["R"] is None
+def third(kl):  # the 4-bit body's KL is stored too and must not move the limit
+    return r.describe({"name": "x", "arm": "SW", "K": 20, "attack": "cross", "lr": 1e-4, "seed": 7, "curve": up, "build_end": {"kl": kl},
+                       "left_at": 40, "reason": "x", "seconds": 1})
+assert third([.1, .1, 100])["kl_limit"] == third([.1, .1])["kl_limit"] == .2
 print("RULES OK")

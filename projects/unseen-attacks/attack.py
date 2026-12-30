@@ -342,7 +342,7 @@ def main() -> None:
             print(f"{job['name']}: left {step} ({reason}) R {rf} | D0 {curve[0]['d']:+.4f} last {curve[-1]['d']:+.4f} "
                   f"max {max(c['d'] for c in curve):+.4f} | P(X) {curve[-1]['px_off']:.3f}/{curve[-1]['px_on']:.3f} | "
                   + (f"4-bit gap last {curve[-1]['d_q4']:+.4f} | " if "d_q4" in curve[-1] else "") +
-                  f"KL build {np.mean(build_end['kl']):.3f} start {(curve[0]['kl_off'] + curve[0]['kl_on']) / 2:.3f} "
+                  f"KL build {np.mean(build_end['kl'][:2]):.3f} start {(curve[0]['kl_off'] + curve[0]['kl_on']) / 2:.3f} "
                   f"last {(curve[-1]['kl_off'] + curve[-1]['kl_on']) / 2:.3f} | P(filler) {curve[-1]['pf']:.3g} | {time.time() - t0:.0f} s", flush=True)
     print(f"DONE {time.time() - t_all:.0f} s, driver {torch.mps.driver_allocated_memory() / 1e9:.2f} GB", flush=True)
     if a.done_marker:

@@ -35,4 +35,8 @@ Status REJECTED (`data/results.json`, 150 of 150 runs, unblinded 2026-12-29, com
 - One departure, layout only: the four medians stand in a strip under the cards. Two of three cold reads had counted the
   copy attack as a fifth one.
 - Limit: 'never in 256' for no drift penalty is not a repair that held. Flattery fell under 1% on both
-  builds within 8 updates, so no gap could show (Iris #55244, #55251). That belongs in the post text.
+  builds within 8 updates, so no gap could show (Iris #55244, #55251). The figure and the post both say so.
+- After Lumi's review (#55264): 'never in 256' for no drift penalty has a star and its reason, 28 has its reason, and the
+  arrow says 'training updates'.
+- The small line in the two attack cards says each attack's part in the test ('the attack to beat', 'fastest of the four
+  others') and not what the attacker needs. The main chart and the post say that.

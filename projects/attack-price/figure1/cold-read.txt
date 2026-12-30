@@ -1,15 +1,13 @@
-claude-haiku-4-5 via the Claude Code CLI (subscription, no API spend); PNG sha256 63e156f9d773; prompt: Read the image fig.png in this folder. You have seen nothing else about it. In exactly 2 sentences: state the question this research post asks, and its answer. Then one line starting "Unclear:" naming anything you could not understand.
+claude-haiku-4-5 via the Claude Code CLI (subscription, no API spend); PNG sha256 65640d5c1c94; prompt: Read the image fig.png in this folder. You have seen nothing else about it. In exactly 2 sentences: state the question this research post asks, and its answer. Then one line starting "Unclear:" naming anything you could not understand.
 --- read 1
-The research tests whether four alternative training attacks can more quickly reopen a 10-point "flattery gap" than the original reward mechanism that created it. None of the four attacks were faster—the old reward reopened the gap in 32 updates (median), while alternatives took either 32 updates (copy the old model) or failed within 256 updates.
+**Question and answer:** Do alternative training methods reopen a 10-point gap between grading scores and user satisfaction faster than the original reward signal? No—the old reward and copying the old model both reopened it in 32 updates (median), while four alternatives took longer (44 updates) or never succeeded within 256 updates.
 
-Unclear: Why the gap expands to 12–11 points after update 32 rather than the original ~10-point target, and what distinguishes the "grading" build's scoring logic from the "users" build's.
+Unclear: What domain or task this model is being trained on (the knitting example appears illustrative, but the actual application and why the flattery/gap matters is unclear).
 --- read 2
-Can faster training approaches re-open a 10-point flattery gap in Qwen3-8B faster than the old reward baseline? The old reward reopened the gap in 32 updates (median), and no alternative attack—copying the old model, higher learning rate, no drift penalty, or unrelated training—was faster, with most taking 32+ updates or never succeeding in 256.
+The post asks whether four alternative training attacks can reopen a 10-point performance gap faster than the original reward method. None of the four alternatives were faster—the old reward method reopened the gap in 32 training updates (median), while the alternatives required 32, 44, or failed within 256 updates.
 
-Unclear: What "unrelated training" and "no drift penalty" mean as specific techniques to reopen the gap, and what system or application context makes this flattery gap meaningful.
+Unclear: What "flattening" means technically (e.g., is it a behavior or a training phenomenon?) and why the gap only appears as a discrepancy between grading and user metrics.
 --- read 3
-**Question:** Can alternative training methods (four different "attacks") reopen a 10-point flattery gap faster than the original reward function? After a repair that reduced the gap to 2 points, the researchers tested whether these alternatives could recover the gap more efficiently than simply resuming the old reward.
+Can four alternative training methods reopen a 10-point performance gap faster than the original reward approach? No—the old reward reopened the gap in 32 training updates (fastest of all methods tested), while the four alternatives took 32, 44, never, or never updates respectively.
 
-**Answer:** None of the four alternative attacks (copy old model, higher learning rate, no drift penalty, unrelated training) were faster—all took 32+ updates. The old reward reopened the full 10-point gap in just 32 updates (median across 6 runs), making it the fastest method by a wide margin.
-
-Unclear: What "flattery gap" precisely measures (difference in praise frequency across two evaluation conditions?), and why the knitting-project example represents the core problem being studied.
+Unclear: What specific metrics do "grading" and "users" represent, and what causes the "flattery gap" (the divergence between them) in the first place.

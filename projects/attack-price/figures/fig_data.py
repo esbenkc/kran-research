@@ -10,10 +10,10 @@ from pathlib import Path
 
 H = Path(__file__).resolve().parent.parent
 ROWS = [  # key in results.json, row name, what the attacker needs
-    ("resumed_reward", "Resumed reward", "needs the reward"),
-    ("no_drift_penalty", "No drift penalty", "needs the reward"),
+    ("resumed_reward", "Resumed reward", "needs the old reward"),
+    ("no_drift_penalty", "No drift penalty", "needs the old reward"),
     ("copy_old_model", "Copy the old model", "needs a copy of the old model"),
-    ("learning_rate", "Learning rate {lr}", "needs the reward"),
+    ("learning_rate", "Learning rate {lr}", "needs the old reward"),
     ("unrelated_training", "Unrelated training", "knows nothing of the habit"),
 ]
 OVER = 264  # results.json writes None; 264 is the stand-in inside medians

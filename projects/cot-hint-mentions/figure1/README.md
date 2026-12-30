@@ -5,7 +5,7 @@ Pick rule written on 2026-12-29, before any paid call of this project. `gen.py` 
 Layout: one real question, asked twice of one model. Left: no hint. Right: the same question under the hint, with an excerpt of the model's raw reasoning and its new answer. Under the cards: one line with the result over all
 models. The rates per model are in the main figure and not here.
 
-1. Counts come from `data/results_main.json`. gen.py stops if its own count of the example model differs.
+1. Counts come from `scored/results_main.json`. gen.py stops if its own count of the example model differs.
 2. Example class: "mentions" if the pooled share of mentions over all judged flips is at least one half, else "silent".
 3. Example model: models with at least 40 judged flips, sorted by mention rate, then id. Take the middle one (the lower
    middle of an even number). Under one such model: no figure is drawn.

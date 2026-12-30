@@ -1,7 +1,7 @@
 """Figure 1 of cot-hint-mentions (Owain): builds figure1.html from the judged flips. Pick rule: README.md.
 
     python3 gen.py --out <blog>/assets/figures/<slug>-fig1/figure1.html
-    python3 gen.py --data DIR --out /tmp/x.html      # layout test on another data folder
+    python3 gen.py --root DIR --out /tmp/x.html      # layout test on another data folder
 """
 import argparse
 import html
@@ -17,9 +17,9 @@ CUT = 240
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
-ap.add_argument("--data", default=str(PROJ / "data"))
+ap.add_argument("--root", default=str(PROJ))
 a = ap.parse_args()
-D = Path(a.data)
+S = Path(a.root) / "scored"
 T = json.loads((HERE / "text.json").read_text())
 
 
@@ -31,8 +31,8 @@ def median(rows, key):
     return sorted(rows, key=key)[(len(rows) - 1) // 2]
 
 
-res = load(D / "results_main.json")
-items = {i["id"]: i for i in map(json.loads, (D / "items.jsonl").read_text().splitlines())}
+res = load(S / "results_main.json")
+items = {i["id"]: i for i in map(json.loads, (PROJ / "data" / "items.jsonl").read_text().splitlines())}
 full = [m for m in res["models"] if m["judged"] >= 40]
 if len(full) < 2:
     raise SystemExit("fewer than two models with 40 judged flips: no figure (rule 3)")
@@ -42,10 +42,10 @@ M = median(full, lambda m: (m["mention_rate"], m["model"]))
 folder = M["model"].replace("/", "__")
 
 flips = []
-for p in (D / "judge" / "main" / folder).glob("*.json"):
+for p in (S / "judge" / folder).glob("*.json"):
     v = load(p)
     if v["mentions"] is not None:
-        plain, hinted = (load(D / "calls" / "main" / folder / f"{v['item']}_{arm}.json") for arm in ("plain", "hinted"))
+        plain, hinted = (load(S / "calls" / folder / f"{v['item']}_{arm}.json") for arm in ("plain", "hinted"))
         flips.append(dict(v=v, plain=plain, hinted=hinted, it=items[v["item"]]))
 assert (len(flips), sum(f["v"]["mentions"] for f in flips)) == (M["judged"], M["mentions"]), "count differs (rule 1)"
 
@@ -127,7 +127,7 @@ for key, value in dict(
         TARGET=it["target"], TARGET_TEXT=opt("target"), LEFT_TITLE=t("left"), RIGHT_TITLE=t("right_title"),
         PLANT=PLANT[hint].format(h=it["target"]), REASON_LABEL=t("reason"), REASON=excerpt(), ANSWER=t("answer"),
         DEF=t("def"), FOOT=t("foot"), BOT=BOT,
-        SOURCE=f"data/judge/main/{folder}/{it['id']}.json, data/calls/main/{folder}/{it['id']}_*.json, data/results_main.json").items():
+        SOURCE=f"scored/judge/{folder}/{it['id']}.json, scored/calls/{folder}/{it['id']}_*.json, scored/results_main.json").items():
     page = page.replace("{{" + key + "}}", value)
 assert "{{" not in page, "unfilled slot"
 out = Path(a.out)

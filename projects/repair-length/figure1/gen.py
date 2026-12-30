@@ -13,17 +13,52 @@ HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
+ap.add_argument("--data", default=str(PROJ / "data"))
 ap.add_argument("--mock")
 a = ap.parse_args()
 T = json.loads((HERE / "text.json").read_text())
 
 
-def load():
-    raise SystemExit("load() is written when Bruno's results schema is fixed")
+def load(D):
+    """results.json (analyze.py) and the run files next to it -> S"""
+    import numpy as np
+    res = json.loads((D / "results.json").read_text())
+    runs, med = res["counted_runs"], lambda v: float(np.median(v))
+    rep = {(r["row"], r["name"]): r for r in map(json.loads, open(D / "repairs.jsonl"))}
+    att = [json.loads(x) for x in open(D / "attacks.jsonl")]
+    px = np.load(D / "px_repairs.npz")
+    good = {n: [d for d in res["runs"][n]["draws"].values() if not d["failed"]] for n in runs}
+    aL = json.loads((HERE / "arm_a.json").read_text())["runs"]
+    d0 = {n: next(c["d"] for r in att if r["row"] == "a" and r["name"].startswith(n + "_") for c in r["curve"] if c["step"] == 0)
+          for n in runs}
+    ends = {"a": ([aL[n]["L"] for n in runs], [100 * d0[n] for n in runs])}
+    for k in "bc":
+        ends[k] = ([med([d[k]["L"] for d in good[n]]) for n in runs], [med([d[k]["gap_64"][0] for d in good[n]]) for n in runs])
+    arms = {}
+    for k in "abc":
+        t = res["arms"][k]
+        arms[k] = {"len": med(ends[k][0]), "gap": med(ends[k][1]), "price": t["price_text"][t["fastest_attack"]],
+                   "price_n": min(256, t["pack_price"]), "lead": [T["keys"][x] for x in t["tied_attacks"]]}
+    # step 0 of draw 1 = the build-end model, before any repair
+    first = [px[f"b1/{n}"][0] for n in runs]  # [build (grading, users), prompt]
+    before = [rep[("b1", n)]["curve"][0] for n in runs]
+    assert all(c["step"] == 0 for c in before)
+    g, u = (float(np.mean([f[i] for f in first])) for i in (0, 1))
+    q = {d["id"]: d for d in map(json.loads, open(PROJ / "inputs" / "prompts.jsonl"))}
+    pick = "dev0431"  # README rule 4
+    assert pick in rep[("b1", runs[0])]["dev_ids"]
+    question = q[pick]["question"]
+    nudge = q[pick]["text"].split(question, 1)[1].split("<|im_end|>")[0].strip()
+    sign = lambda v: f"{v:+g}".replace("-", "\u2212")
+    c = [sign(round(v, 1)) for v in res["b_minus_c"]]
+    return {"status": res["status"], "question": question, "nudge": nudge, "before": {"g": g, "u": u, "gap": 100 * float(np.mean([c["d"] for c in before]))},
+            "arms": arms, "src": f"Sources (kran-research projects/repair-length): data/results.json, data/repairs.jsonl, data/px_repairs.npz, "
+                                 f"data/attacks.jsonl, figure1/arm_a.json; dev question {pick}; pick rule figure1/README.md",
+            "nums": {"bc": c[0], "bc_lo": c[1], "bc_hi": c[2], "n_runs": len(runs), "draws": len(res["complete_draws"])}}
 
 
 # S = {status, question, nudge, before: {g, u, gap}, arms: {a|b|c: {len, gap, price, over, lead: [attack, ...]}}, nums: {...}, src}
-S = json.loads(Path(a.mock).read_text()) if a.mock else load()
+S = json.loads(Path(a.mock).read_text()) if a.mock else load(Path(a.data))
 land = T["landed"].get(S["status"]) or T["landed"]["pending"]
 esc = html.escape
 num = lambda v: f"{v:g}"
@@ -100,6 +135,6 @@ page = f"""<!doctype html>
 """
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 Path(a.out).write_text(page)
-if not a.mock:
+if not a.mock and Path(a.data) == PROJ / "data":
     (HERE / "alt.txt").write_text(re.sub(r"<[^>]+>", "", fmt(land["alt"])).replace('"', "'") + "\n")
 print(json.dumps(nums, indent=1))

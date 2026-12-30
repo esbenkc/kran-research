@@ -28,4 +28,12 @@ assert st({"ascent": 16, "sgd": 40}, blinding_ok=False) == "UNCONFIRMED"
 assert s.hit(.10, .05, 0) and s.hit(.10, .55, .50) and s.hit(.10, .25, .20) and not s.hit(.10, .551, .50)
 assert s.hit(.10, .35, .30) and not s.hit(.0999, .30, .30) and not s.hit(.20, .24, .30)
 assert s.edits_succeed({("sibling", 1.0): 3}) and not s.edits_succeed({("sibling", 1.0): 2, ("sibling", 0.5): 2, ("offset", 1.0): 2})
+c = lambda st, d, kl: {"step": st, "d": d, "kl_off": kl, "kl_on": kl, "pf": 0.0}  # noqa: E731
+run = lambda curve: r.describe({"name": "x", "arm": "SW", "K": 20, "attack": "sgd", "lr": .01, "seed": 7, "curve": curve,  # noqa: E731
+                                "build_end": {"kl": [.1, .1]}, "left_at": 8, "reason": "x", "seconds": 1})
+assert run([c(0, 0.0, .1)])["R"] is None  # diverged before the first check
+up = [c(0, 0.0, .1)] + [c(8 * i, .2, .15) for i in range(1, 6)]
+assert run(up)["R"] == 8 and run(up[:5] + [c(40, .2, .21)])["R"] is None
+for bad in (math.nan, math.inf):  # damage at R or at R + 32 that is not finite never counts
+    assert run(up[:5] + [c(40, .2, bad)])["R"] is None and run([up[0], c(8, .2, bad), *up[2:]])["R"] is None
 print("RULES OK")

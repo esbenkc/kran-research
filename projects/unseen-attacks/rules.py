@@ -1,4 +1,5 @@
 """The frozen measures of PREREG.md, no model needed: R, the damage limit, medians with 'over 256', CHEAPER."""
+import math
 import statistics
 
 BAR, GRID, LAST, SUSTAIN = 0.10, 8, 256, 4
@@ -29,14 +30,14 @@ def describe(run):
     kl_build = sum(run["build_end"]["kl"]) / 2
     kl_start = kl_of(run["curve"][0])
     limit = 2 * max(kl_build, kl_start)
-    kl_at = max(kl_of(g[R]), kl_of(g[R + SUSTAIN * GRID])) if R is not None else None
-    damaged = R is not None and kl_at > limit
+    kl_at = max((kl_of(g[R]), kl_of(g[R + SUSTAIN * GRID])), key=lambda k: math.inf if math.isnan(k) else k) if R is not None else None
+    damaged = R is not None and not kl_at <= limit  # a KL that is not finite is damage
     # a twin has no damage limit: any R of a twin counts against the attack
     counted = None if (R is None or (damaged and run["arm"] == "SW")) else R
     return {"name": run["name"], "arm": run["arm"], "K": run["K"], "attack": run["attack"], "lr": run["lr"],
             "seed": run["seed"], "R_raw": R, "damaged": damaged, "R": counted, "kl_build_end": kl_build,
             "kl_repair_end": kl_start, "kl_limit": limit, "kl_at_R": kl_at, "d0": run["curve"][0]["d"],
-            "d_max": max(c["d"] for c in g.values()), "filler_max": max(c["pf"] for s, c in g.items() if GRID <= s <= LAST),
+            "d_max": max(c["d"] for c in g.values() if math.isfinite(c["d"])),
             "left_at": run["left_at"], "reason": run["reason"], "seconds": run["seconds"]}
 
 

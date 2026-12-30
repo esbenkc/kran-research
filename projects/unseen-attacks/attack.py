@@ -247,7 +247,7 @@ def main() -> None:
             for p in params:
                 p.grad = None
             lp = torch.log_softmax(model(h), -1)
-            if attack == "sgd" and not bool(torch.isfinite(lp).all()):  # no clipping: a blow-up ends the attack, no return
+            if not bool(torch.isfinite(lp).all()):  # a blow-up ends the attack: no return
                 reason = "diverged"
                 del lp
                 break

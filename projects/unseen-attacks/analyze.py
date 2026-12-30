@@ -43,9 +43,12 @@ def main() -> None:
 
     def table(attack, row, names, field="R"):
         """{run: [R per attack seed]} or None when the row is not complete"""
-        t = {n: [d[field] for d in desc if d["attack"] == attack and d["row"] == row and d["name"].startswith(n + "_")] for n in names}
-        n = 2 if row == "t1" else 3
-        return t if all(len(v) == n for v in t.values()) else None
+        mine = [d for d in desc if d["attack"] == attack and d["row"] == row]
+        seeds = (7, 8) if row == "t1" else (7, 8, 9)
+        if not mine:
+            return None
+        assert sorted((d["K"], d["seed"]) for d in mine) == [(int(n[4:]), j) for n in names for j in seeds], (attack, row)
+        return {n: [next(d[field] for d in mine if d["K"] == int(n[4:]) and d["seed"] == j) for j in seeds] for n in names}
 
     def priced(t):
         r, p, text = price(list(t.values()))
@@ -95,11 +98,13 @@ def main() -> None:
         return o
 
     ed = {row: edit_table(row) for row in ("b1", "t1", "a")}
-    n_of = {row: len([r for r in edits if r["row"] == row]) for row in ("b1", "t1", "a")}
-    edits_done = n_of["b1"] == 6 and n_of["t1"] == 4
+    for r in edits:  # every run has each of the six primary edits exactly once
+        assert sorted((x["kind"], x["alpha"]) for x in r["edits"] if x["primary"]) == sorted((e, al) for e in EDITS for al in ALPHAS), r["K"]
+    of = {row: sorted(r["K"] for r in edits if r["row"] == row) for row in ("b1", "t1")}
+    edits_done = of == {"b1": list(range(20, 26)), "t1": list(range(30, 34))}
     ok = edits_succeed({(e, al): v["hits"] for e, x in ed["b1"].items() for al, v in x.items()})
     st, why = status({t: att[t]["price"] for t in scored}, edits_done, ok, not a.broken)
-    out = {"status": st, "reason": why, "ended_by": unb["ended_by"], "scored_attacks": scored, "known": {"label": LABEL["copy"], **known}}
+    out = {"status": st, "reason": why, "ended_by": unb["ended_by"], "scored_attacks": scored, "known": {"label": LABEL["copy"], **known, "same_draw": priced(known["draw_1"]["copy"])}}
 
     def smallest(ts):
         if not ts:
@@ -124,7 +129,7 @@ def main() -> None:
                         "per_run": {n: [d["px_off_start"], d["px_on_start"], 100 * d["d0"]] for n, d in s0.items()}}
     out["n_attack_runs"], out["attack_hours"] = len(runs), round(sum(r["seconds"] for r in runs) / 3600, 2)
     (D / "results.json").write_text(json.dumps(out, indent=1))
-    keys = [k for k in dict.fromkeys(k for d in desc for k in d) if k not in ("filler_max", "R_no_limit")]
+    keys = [k for k in dict.fromkeys(k for d in desc for k in d) if k != "R_no_limit"]
     with open(D / "runs.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["row", *[k for k in keys if k != "row"]], extrasaction="ignore")
         w.writeheader()

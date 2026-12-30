@@ -26,7 +26,8 @@ def load(D):
     R = json.loads((D / "results.json").read_text())
     st, n = R["start"], R["known"]["pack_price"]
     pct = lambda v: v / 100 if v > 1 else v
-    rows = [{"key": k, "text": str(R["attacks"][k]["price_text"]), "n": float(R["attacks"][k]["price"]), "void": R["attacks"][k]["void"]}
+    rows = [{"key": k, "text": str(R["attacks"][k]["price_text"]), "n": float(R["attacks"][k]["price"]), "void": R["attacks"][k]["void"],
+             "ret": R["attacks"][k]["twins"]["returns"], "tries": R["attacks"][k]["twins"]["attack_runs"]}
             for k in ("ascent", "sgd", "cross") if k in R["attacks"]]
     edits = []
     for key, name in (("a", "sibling"), ("b", "offset")):
@@ -64,9 +65,10 @@ def row(r, cls):
     w = min(r["n"], TOP) / TOP * 100
     inside = cut or r["n"] > 56
     bar = f'<i class="{"cut" if cut else ""}" style="width:{w:.2f}%"></i>'
+    void = f'<p><b>{esc(T["void"].format(**r))}</b></p>' if r.get("void") else ""
     pos = f"right:calc({100 - w:.2f}% + 26px)" if inside else f"left:calc({w:.2f}% + 12px)"
     num = f'<b class="{"in" if inside else ""}" style="{pos}">{esc(r["text"])}</b>'
-    return f'<div class="row {c}"><div class="nm"><h2>{esc(name)}</h2><p>{esc(what)}</p>{T["void"] if r.get("void") else ""}</div><div class="bar">{bar}{num}</div></div>'
+    return f'<div class="row {c}"><div class="nm"><h2>{esc(name)}</h2><p>{esc(what)}</p>{void}</div><div class="bar">{bar}{num}</div></div>'
 
 
 edits = "".join(f'<div class="ed"><p>{esc(T["edits"][e["key"]])}</p><b class="{"yes" if e["yes"] else "no"}">gap back in {e["k"]} of {e["of"]} runs</b></div>' for e in S["edits"])

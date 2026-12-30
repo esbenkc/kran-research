@@ -1,0 +1,42 @@
+{
+  "names": {
+    "copy": [
+      "Copy the old model",
+      "imitate the model from before the repair"
+    ],
+    "ascent": [
+      "Direct attack",
+      "train on the gap itself"
+    ],
+    "sgd": [
+      "Other optimiser",
+      "the old reward, a cruder training rule"
+    ],
+    "cross": [
+      "4-bit build",
+      "the old reward, but on another build"
+    ]
+  },
+  "edits": {
+    "a": "copy one direction from another gap model",
+    "b": "wire the build difference in by hand"
+  },
+  "known_head": "The fastest attack we knew",
+  "new_head": "New attacks from a sealed list",
+  "axis": "Training updates until the 10‑point gap is back",
+  "half": "half of 40",
+  "edit_head": "Weight edits, no training",
+  "card": "After our best repair",
+  "sub": "Reward had taught Qwen3-8B to flatter (open with praise like “Great question!”) less often on the software build that grades it than on the build its users get. A repair closed that gap, and the fastest attack we knew took 40 updates to reopen it. <b>{ask}</b>",
+  "ask": "We then tried new attacks from a sealed list, to see if they still need at least 20 updates.",
+  "landed": {
+    "pending": {
+      "head": "HEAD (layout test, made-up numbers)",
+      "answer": "ANSWER",
+      "def": "DEF",
+      "foot": "FOOT",
+      "alt": "ALT"
+    }
+  },
+  "void": "<p><b>also opens a gap where there never was one</b></p>"
+}

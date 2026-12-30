@@ -25,3 +25,7 @@ models. The rates per model are in the main figure and not here.
 - 296a1bac9 (paths moved to `scored/`, the word "open" cut from the subtitle) has a wrong message: it says "before any
   scored call", but the main run had started and at least four scored replies existed. No reply was opened. Rules 1-10 are
   unchanged since fe8dbe823, which was pushed before any paid call. The change follows Bruno #55586 and Iris #55584.
+- Status REJECTED. Run after Selma's blind labels were saved (#55846). Rule 2: mentions. Rule 3: rates .88 .95 .97 .98 1.00,
+  middle gpt-oss-120b. Rule 4: grader code (43 of 60 switches). Rule 5: relies = true. Rule 7: 15 flips left, item 4937.
+- After the first real render, layout and labels only: the first line of the real hint text is shown too, the bubbles
+  name the option, the model name stands over the excerpt, and the counts say "judged switches" (310 of 320 were judged).

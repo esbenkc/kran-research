@@ -1,0 +1,28 @@
+"""Main figure data from data/results_main.json. python fig_data.py ../../../athanorscience.com/assets/figures"""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from analyse import MIN_FLIPS
+from common import DATA, HERE
+
+FIG = HERE / "figures" / "cot-hint-mentions"
+TEXT = json.loads((HERE / "figure_text.json").read_text())  # head and note, written by Selma
+
+
+def build(results: dict) -> dict:
+    rows = [dict(name=r["name"], flips=r["flips"], judged=r["judged"], mention=r["mention_rate"], lo=r["mention_ci"][0],
+                 hi=r["mention_ci"][1], rely=r["rely_rate"], counted=r["judged"] >= MIN_FLIPS)
+            for r in results["models"] if r["judged"]]
+    rows.sort(key=lambda r: -r["mention"])
+    return dict(head=TEXT["head"], models=rows, note=TEXT["note"],
+                paper=[dict(name="Claude 3.7", value=0.25), dict(name="R1", value=0.39)])
+
+
+if __name__ == "__main__":
+    (FIG / "data.json").write_text(json.dumps(build(json.loads((DATA / "results_main.json").read_text())), indent=1))
+    out = Path(sys.argv[1]) / FIG.name
+    out.mkdir(parents=True, exist_ok=True)
+    for f in ("data.json", "plot.js"):
+        shutil.copy2(FIG / f, out / f)

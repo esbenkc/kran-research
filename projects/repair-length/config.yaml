@@ -1,0 +1,8 @@
+# Project config. One question, the model, and the figures this project produces.
+name: repair-length
+question: "Does stopping Qwen3-8B's repair when its flattery gap cannot be told apart from 0 raise the updates that the fastest of three attacks needs to bring the gap back, compared with an equally long repair that never checks the gap?"
+model: Qwen/Qwen3-8B
+sources: []
+figures:
+  - id: repair-length
+    caption: "Updates until the 10-point gap is back under each repair's fastest of three attacks, one dot per run."

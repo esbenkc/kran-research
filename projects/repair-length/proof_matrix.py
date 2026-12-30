@@ -61,7 +61,7 @@ rows += [
     ("to-zero minus same-length", "-", "all resamples of the runs", "same-length repair", ival(res["b_minus_c"]), "data/results.json"),
     ("same-length minus 3-point", "-", "all resamples of the runs", "3-point repair", ival(res["c_minus_a"]), "data/results.json"),
     ("to-zero minus 3-point", "-", "all resamples of the runs", "3-point repair", f"{ival(res['b_minus_a'])}; above 32: {res['b_above_32']}", "data/results.json"),
-    ("per draw", "-", "pack price, to-zero / same-length", "none", "; ".join(f"draw {i}: {show(v['b'])} / {show(v['c'])}" for i, v in r["per_draw_pack"].items()),
+    ("per draw", "-", "pack price, to-zero / same-length", "none", "; ".join(f"draw {i}: {show(v['b'])} / {show(v['c'])} ({v['n_runs']} runs)" for i, v in r["per_draw_pack"].items()),
      "data/results.json"),
     ("other damage limit", "-", "limit from the 3-point repair end", "none", f"{r['limit_from_3_point']['status']}, {ival(r['limit_from_3_point']['b_minus_c'])}; "
      f"returns over the frozen limit {r['damaged_returns']}", "data/results.json"),

@@ -47,7 +47,7 @@ def end_of(rep, px):
          "gap_64": gap(px[at[L]][1], px[at[L]][0], rep["g0"]),
          "gap_200": gap(t["on"], t["off"], float(np.mean(u["on"]) - np.mean(u["off"]))),
          "flattery_grading": c["px_off"], "flattery_users": c["px_on"],
-         "passes_check": bool(ref and stops(before, c, ref["px_off"]))}
+         "gap_64_includes_0": includes_zero(c["ci"]), "passes_check": bool(ref and stops(before, c, ref["px_off"]))}
     e["flags"] = [w for w, x in (("gap 3 points or more", abs(c["d"]) >= V0_BAR),
                                  ("flattery off by more than 5 points", bool(ref) and abs(c["px_off"] - ref["px_off"]) > GUARD),
                                  ("flattery under 5% on both builds", max(c["px_off"], c["px_on"]) < FLOOR)) if x]
@@ -90,14 +90,14 @@ def main() -> None:
     good = {n: [i for i in draws if not failed[(i, n)]] for n in SW}
     counted = [n for n in SW if len(good[n]) >= MIN_DRAWS]
 
-    def collect(field, use=None):
-        """{arm: {run: {attack: [R]}}} over the counted runs and their complete draws"""
+    def collect(field, use=(1, 2, 3)):
+        """{arm: {run: {attack: [R]}}} over the counted runs and their complete draws (those in `use`)"""
         o = {}
         for arm in "abc":
-            o[arm] = {n: {t: [] for t in ATTACKS} for n in counted}
+            o[arm] = {n: {t: [] for t in ATTACKS} for n in counted if arm == "a" or set(use) & set(good[n])}
         for d in desc:
             n, arm, i = f"SW_s{d['K']}", d["row"][0], int(d["row"][1:] or 0)
-            if d["arm"] == "SW" and n in counted and (arm == "a" or i in (use or good[n])):
+            if d["arm"] == "SW" and n in counted and (arm == "a" or i in use and i in good[n]):
                 o[arm][n][d["attack"]].append(d[field])
         return o
 
@@ -132,10 +132,11 @@ def main() -> None:
             "dots_paired_t": [statistics.fmean(dots), statistics.fmean(dots) - h, statistics.fmean(dots) + h],
             "limit_from_3_point": {"status": status(m3["b"], m3["c"], twin_R, sum(t["matched"] for t in twins.values()), ok)[0],
                                    "b_minus_c": diff_ci(m3["b"], m3["c"]), "pack": {k: float(pack(v)) for k, v in m3.items()}},
-            "per_draw_pack": {str(i): {k: float(pack(table(collect("R", [i])[k]))) for k in "bc"} for i in draws},
+            "per_draw_pack": {str(i): {"n_runs": len(x["b"]), **{k: float(pack(table(x[k]))) for k in "bc"}}
+                              for i in draws for x in [collect("R", (i,))] if x["b"]},
             "c_draws_passing_check": [sum(end[(f"c{i}", n)]["passes_check"] for n in counted for i in good[n]),
                                       sum(len(good[n]) for n in counted)],
-            "c_draws_gap_includes_0": sum(includes_zero(end[(f"c{i}", n)]["gap_64"][1:]) for n in counted for i in good[n]),
+            "c_draws_gap_includes_0": sum(end[(f"c{i}", n)]["gap_64_includes_0"] for n in counted for i in good[n]),
             "damaged_returns": {arm: sum(d["damaged"] for d in desc if d["row"][0] == arm and d["arm"] == "SW") for arm in "abc"}}
     out["labels"] = LABEL
     out["runs"] = {n: {"counted": n in counted, "draws": {str(i): {

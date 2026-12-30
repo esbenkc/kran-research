@@ -39,6 +39,9 @@ b, c = ({n: load(f"smoke/{s}/repair/{n}.json") for n in RUNS} for s in ("b", "se
 old = {n: load(f"inputs/parent_smoke/{n}.json") for n in RUNS}
 diff = max(abs(x["d"] - y["d"]) for n in RUNS for x, y in zip(b[n]["curve"], old[n]["curve"]))
 R = {k: returns(f"smoke/{k}") for k in ("attack_a", "attack_b", "sealed_attack_c", "attack_t")}
+T = ("reward_lr0.0001", "copy_lr0.0001", "reward_lr0.0003")
+for k, v in R.items():  # every attack ran: two tails x three attacks per folder
+    assert set(v) == {f"{n}_{t}_a0" for n in (("TW_s0", "TW_s8") if k == "attack_t" else RUNS) for t in T}, (k, sorted(v))
 res = {
     "a_parent_repair_reproduced": diff == 0.0 and b["SW_s0"]["L"] == old["SW_s0"]["L"] and all(
         b[n]["L_v0"] == old[n]["L_v0"] for n in RUNS),

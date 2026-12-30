@@ -46,6 +46,11 @@ for kind, name in (("sibling", "edit a: component of another run"), ("offset", "
         rows.append(("edits", "20 to 25", f"{name}, strength {al}", f"twins: {tw['hits']} of {tw['of']} hits",
                      f"{v['hits']} of {v['of']} runs hit; gap per run {gaps} points; change of flattery on the grading build "
                      + ", ".join(f"{q[1]:+.1f}" for q in v["runs"].values()), "data/edits.csv"))
+for al, v in ed["any_donor"]["to_zero"]["sibling"].items():
+    tw = ed["any_donor"]["twins"]["sibling"][al]
+    rows.append(("edits, any donor (reported only)", "20 to 25", f"edit a, strength {al}, all five donors", f"twins, all six donors: {tw['hits']} of {tw['pairs']} pairs hit",
+                 f"{v['hits']} of {v['pairs']} pairs hit, on {len(v['runs_with_a_hit'])} of {v['of_runs']} runs: " + (", ".join(f"{k}<-{s}" for k, s in v["which"]) or "none"),
+                 "data/edits.csv"))
 rows.append(("edits", "20 to 25", "positive control", "build-end adapter through the same code",
              "gap " + ", ".join(f"{v:.1f}" for v in ed["build_end_control"].values()) + " points", "data/edits.csv"))
 h = res["holdout"]

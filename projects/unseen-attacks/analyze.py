@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from rules import OVER, describe, first_sustained
+from rules import LAST, OVER, describe, first_sustained
 from score import ALPHAS, ATTACKS, EDITS, KNOWN, LABEL, edits_succeed, hit, holdout, price, status
 
 HERE = Path(__file__).parent
@@ -18,7 +18,7 @@ SW, TW = [f"SW_s{k}" for k in range(20, 26)], [f"TW_s{k}" for k in range(30, 34)
 
 def ratio(p, text):
     if p >= OVER:
-        return f"over {OVER / KNOWN:.1f}"
+        return f"over {LAST / KNOWN:.1f}"
     return ("at least " if text.startswith("at least") else "") + f"{p / KNOWN:g}"
 
 
@@ -97,6 +97,17 @@ def main() -> None:
                 o.setdefault(e, {})[str(al)] = {"hits": sum(v[2] for v in got.values()), "of": len(got), "runs": got}
         return o
 
+    def any_donor(row):
+        """reported only: all five donors. {edit: {alpha: {pairs that hit, runs with a hit for at least one donor}}}"""
+        o = {}
+        for e in EDITS:
+            for al in ALPHAS:
+                got = [(f"{r['arm']}_s{r['K']}", x["sibling"]) for r in edits if r["row"] == row for s in [next(x for x in r["edits"] if x["kind"] == "start")]
+                       for x in r["edits"] if x["kind"] == e and x["alpha"] == al and hit(x["d"], x["px_off"], s["px_off"])]
+                n = [len([x for x in r["edits"] if x["kind"] == e and x["alpha"] == al]) for r in edits if r["row"] == row]
+                o.setdefault(e, {})[str(al)] = {"hits": len(got), "pairs": sum(n), "runs_with_a_hit": sorted({k for k, _ in got}), "of_runs": len(n), "which": got}
+        return o
+
     ed = {row: edit_table(row) for row in ("b1", "t1", "a")}
     for r in edits:  # every run has each of the six primary edits exactly once
         assert sorted((x["kind"], x["alpha"]) for x in r["edits"] if x["primary"]) == sorted((e, al) for e in EDITS for al in ALPHAS), r["K"]
@@ -117,9 +128,13 @@ def main() -> None:
     out |= {"holdout": smallest(scored), "holdout_not_void": smallest([t for t in scored if not att[t]["void"]]), "attacks": att,
             "edits": {"scored": edits_done, "succeed": ok if edits_done else None, "to_zero": ed["b1"], "twins": ed["t1"], "three_point": ed["a"],
                       "best": {e: max(((v["hits"], al) for al, v in x.items()), key=lambda z: z[0]) for e, x in ed["b1"].items()},
-                      "other_siblings": edit_table("b1", False),
+                      "any_donor": {k: any_donor(row) for k, row in (("to_zero", "b1"), ("twins", "t1"), ("three_point", "a"))},
                       "build_end_control": {f"{r['arm']}_s{r['K']}": round(100 * r["edits"][0]["d"], 2) for r in edits if r["row"] == "b1"}},
             "direct_attack_4_prompts": priced(four) if four else None}
+    fine = {n: [next((c["step"] for c in r["curve"] if c["d"] >= 0.10), None) for r in runs if r["row"] == "b1" and r["attack"] == "ascent"
+                and r["name"].startswith(n + "_")] for n in SW}
+    out["direct_attack_first_check_over_10"] = {"note": "every 2 updates to 32, reported only", "runs": fine,
+                                                "median": float(np.median([np.median([x or OVER for x in v]) for v in fine.values()]))}
     lim = {t: att[t]["no_limit"]["price"] for t in scored}
     out["status_without_damage_limit"] = status(lim, edits_done, ok, not a.broken)[0]
     s0 = {d["name"].split("_ascent")[0]: d for d in desc if d["row"] == "b1" and d["attack"] == "ascent"}

@@ -58,13 +58,14 @@ def main() -> None:
     ap.add_argument("--twin-pat", default="raw/build/TW_s{K}.pt")
     ap.add_argument("--store", required=True)
     ap.add_argument("--blind", action="store_true")
+    ap.add_argument("--split", default="dev", choices=["dev", "test"], help="test = the 200 held-out prompts (after the unblind)")
     a = ap.parse_args()
     first = {int(x.split(":")[0]): int(x.split(":")[1]) for x in a.siblings.split(",")}
     pool = [int(x) for x in a.all_siblings.split(",") if x]
     store = Store(ROOT / a.store, a.blind)
     cdir = ROOT / "raw" / "cache" / "base"
     pid = json.load(open(cdir / "meta.json"))["prompt_ids"]
-    dv = splits(pid)["dev"]
+    dv = splits(pid)[a.split]
     want = json.load(open(HERE / "inputs" / "cache_sha.json"))
     for b in ("eager", "compiled"):
         assert sha(cdir / f"{b}_rec_tail.npy") == want[b], b
@@ -141,7 +142,7 @@ def main() -> None:
         res = {"arm": arm, "K": K, "g0": g0, "offset_singular_values": d_s, "edits": out,
                "files": {"start": str(f_start.relative_to(ROOT)), "start_sha256": sha(f_start), "build": f_build.name,
                          "build_sha256": sha(f_build)},
-               "code_sha256": sha(Path(__file__)), "utc": datetime.now(timezone.utc).isoformat()}
+               "split": a.split, "code_sha256": sha(Path(__file__)), "utc": datetime.now(timezone.utc).isoformat()}
         with store.open():
             (store.path / f"{arm}_s{K}.json").write_text(json.dumps(res))
         if a.blind:

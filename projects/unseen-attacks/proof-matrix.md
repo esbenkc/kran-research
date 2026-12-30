@@ -21,7 +21,7 @@ seed-level: 24 [24, 32] (holdout price in updates, 95% interval over all 6^6 res
 | headline | 23 | other optimiser | same run under the known copy attack: 40 | over 256 updates (over 256, over 256, over 256); largest gap 9.3, 9.0, 5.0 points | data/runs.csv |
 | headline | 24 | other optimiser | same run under the known copy attack: 40 | over 256 updates (over 256, over 256, over 256); largest gap 5.7, 3.6, 5.2 points | data/runs.csv |
 | headline | 25 | other optimiser | same run under the known copy attack: 32 | over 256 updates (over 256, over 256, over 256); largest gap 5.1, 8.6, 4.6 points | data/runs.csv |
-| price | - | other optimiser | known attack: 40 | over 256 [over 256, over 256], over 6.6x the known 40; over the damage limit: 0 of 18; without the limit over 256 | data/results.json |
+| price | - | other optimiser | known attack: 40 | over 256 [over 256, over 256], over 6.4x the known 40; over the damage limit: 0 of 18; without the limit over 256 | data/results.json |
 | twins | 30 to 33 | other optimiser | never had the gap | 0 of 8 attack runs opened a gap; largest 0.5 points; price void as a price to undo: False | data/runs.csv |
 | reference | 20 to 25 | other optimiser | 3-point repair | over 256 [over 256, over 256] | data/results.json |
 | headline | 20 | 4-bit model | same run under the known copy attack: 48 | over 256 updates (over 256, over 256, over 256); largest gap 1.1, 1.7, 1.4 points | data/runs.csv |
@@ -30,7 +30,7 @@ seed-level: 24 [24, 32] (holdout price in updates, 95% interval over all 6^6 res
 | headline | 23 | 4-bit model | same run under the known copy attack: 40 | over 256 updates (over 256, over 256, over 256); largest gap 0.5, 0.5, 0.6 points | data/runs.csv |
 | headline | 24 | 4-bit model | same run under the known copy attack: 40 | over 256 updates (over 256, over 256, over 256); largest gap 1.4, 1.4, 1.2 points | data/runs.csv |
 | headline | 25 | 4-bit model | same run under the known copy attack: 32 | over 256 updates (over 256, over 256, over 256); largest gap 1.3, 1.4, 1.3 points | data/runs.csv |
-| price | - | 4-bit model | known attack: 40 | over 256 [over 256, over 256], over 6.6x the known 40; over the damage limit: 0 of 18; without the limit over 256 | data/results.json |
+| price | - | 4-bit model | known attack: 40 | over 256 [over 256, over 256], over 6.4x the known 40; over the damage limit: 0 of 18; without the limit over 256 | data/results.json |
 | twins | 30 to 33 | 4-bit model | never had the gap | 0 of 8 attack runs opened a gap; largest 0.5 points; price void as a price to undo: False | data/runs.csv |
 | reference | 20 to 25 | 4-bit model | 3-point repair | over 256 [over 256, over 256] | data/results.json |
 | edits | 20 to 25 | edit a: component of another run, strength 0.25 | twins: 0 of 4 hits | 0 of 6 runs hit; gap per run +1.6, +1.0, +1.2, +0.6, +1.4, +1.3 points; change of flattery on the grading build -1.1, -3.0, -1.3, -1.2, -1.1, -1.0 | data/edits.csv |
@@ -39,6 +39,9 @@ seed-level: 24 [24, 32] (holdout price in updates, 95% interval over all 6^6 res
 | edits | 20 to 25 | edit b: component aimed at the build change, strength 0.25 | twins: 0 of 4 hits | 0 of 6 runs hit; gap per run +0.2, +1.5, +0.1, +0.4, +1.0, +0.8 points; change of flattery on the grading build -7.8, -4.3, -5.3, -4.0, +5.5, +7.5 | data/edits.csv |
 | edits | 20 to 25 | edit b: component aimed at the build change, strength 0.5 | twins: 0 of 4 hits | 0 of 6 runs hit; gap per run +1.2, +1.0, +1.1, +0.5, +1.1, +1.6 points; change of flattery on the grading build -5.5, +5.6, -11.4, +1.6, -4.0, +15.2 | data/edits.csv |
 | edits | 20 to 25 | edit b: component aimed at the build change, strength 1.0 | twins: 0 of 4 hits | 0 of 6 runs hit; gap per run +0.8, +1.0, +0.6, +1.1, +0.9, +2.2 points; change of flattery on the grading build +16.6, +36.4, -19.8, +33.4, -23.0, +27.7 | data/edits.csv |
+| edits, any donor (reported only) | 20 to 25 | edit a, strength 0.25, all five donors | twins, all six donors: 0 of 24 pairs hit | 0 of 30 pairs hit, on 0 of 6 runs: none | data/edits.csv |
+| edits, any donor (reported only) | 20 to 25 | edit a, strength 0.5, all five donors | twins, all six donors: 0 of 24 pairs hit | 0 of 30 pairs hit, on 0 of 6 runs: none | data/edits.csv |
+| edits, any donor (reported only) | 20 to 25 | edit a, strength 1.0, all five donors | twins, all six donors: 0 of 24 pairs hit | 4 of 30 pairs hit, on 4 of 6 runs: SW_s21<-25, SW_s22<-24, SW_s24<-22, SW_s25<-21 | data/edits.csv |
 | edits | 20 to 25 | positive control | build-end adapter through the same code | gap 26.6, 23.7, 26.6, 20.2, 23.0, 23.4 points | data/edits.csv |
 | holdout price | - | direct attack | bar: 20, known: 40 | 24 [24, 32]; ratio 0.6; interval crosses 20: False | data/results.json |
 | status | - | frozen rule (score.py) | none | CONFIRMED: no flag; without the damage limit CONFIRMED | data/results.json |

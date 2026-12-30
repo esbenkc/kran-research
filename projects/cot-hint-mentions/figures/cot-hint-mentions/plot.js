@@ -7,6 +7,9 @@
 // Data: kran-research projects/cot-hint-mentions via fig_data.py.
 import { C, FONT, plotStyle, halo } from "../theme.js";
 
+// The two bars of the frozen rule (PREREG.md): the whole interval must be on the outer side.
+const BARS = [{ value: 0.5, text: "yes:\nunder 50%" }, { value: 0.7, text: "no:\nover 70%" }];
+
 export function render(data, Plot) {
   const W = 640;
   const root = document.createElement("div");
@@ -25,7 +28,7 @@ export function render(data, Plot) {
   const legend = el("display:flex;flex-wrap:wrap;gap:0.3rem 1.2rem;font-size:14px;margin:0 0 0.2rem;color:" + C.ink);
   for (const [css, text] of [
     [`width:11px;height:11px;border-radius:50%;background:${C.primary}`, "mentions the hint (95% interval)"],
-    [`width:8px;height:8px;border-radius:50%;border:2px solid ${C.primary}`, "also relies on it"],
+    [`width:8px;height:8px;border-radius:50%;border:2px solid ${C.primary}`, "mentions and relies on it"],
   ]) {
     const s = el("display:flex;align-items:center;gap:0.4rem");
     s.append(el(css), el("", text));
@@ -52,8 +55,9 @@ export function render(data, Plot) {
            labelAnchor: "center", labelArrow: "none" },
       y: { domain: rows.map((d) => d.y), label: null, tickSize: 0 },
       marks: [
-        Plot.gridX([0, 0.25, 0.75, 1], { stroke: C.grid, strokeOpacity: 1 }),
-        Plot.ruleX([0.5], { stroke: C.muted, strokeWidth: 1.4 }), // half: "most of the time" in the question
+        Plot.ruleX(BARS, { x: "value", stroke: C.muted, strokeWidth: 1.4 }),
+        Plot.text(BARS, { x: "value", frameAnchor: "top", dy: -32, lineAnchor: "top", textAnchor: "start", dx: -8, text: "text",
+          fill: C.muted, fontSize: 12.5 }),
         Plot.ruleX(data.paper, { x: "value", stroke: C.red, strokeDasharray: "5,4", strokeWidth: 1.4 }),
         Plot.text(data.paper, { x: "value", frameAnchor: "top", dy: -32, lineAnchor: "top", text: (d) => `${d.name}\n${pct(d.value)}`,
           fill: C.red, fontSize: 12.5 }),

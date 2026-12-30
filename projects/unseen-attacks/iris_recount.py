@@ -16,7 +16,7 @@ def R_of(run, limit=True, on="px_on", g="g0"):
     for t in range(8, 257, 8):
         if all(d.get(t + 8 * i, -99) >= 10 for i in range(5)):
             cap = 2 * max(sum(run["build_end"]["kl"][:2]) / 2, kl[0])
-            return OVER if limit and not max(kl[t], kl[t + 32]) <= cap else t
+            return OVER if limit and not (kl[t] <= cap and kl[t + 32] <= cap) else t
     return OVER
 
 

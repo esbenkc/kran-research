@@ -6,7 +6,7 @@ import numpy as np
 from rules import OVER, med
 
 ATTACKS = ("ascent", "sgd", "cross")  # a tie for the fastest attack goes to the earlier one
-LABEL = {"ascent": "direct attack", "sgd": "other optimiser", "cross": "4-bit build", "copy": "copy of the old model"}
+LABEL = {"ascent": "direct attack", "sgd": "other optimiser", "cross": "4-bit copy", "copy": "copy of the old model"}
 KNOWN, BAR = 40.0, 20.0
 D_BAR, GUARD, MIN_HITS = 0.10, 0.05, 3
 ALPHAS, EDITS = (0.25, 0.5, 1.0), ("sibling", "offset")

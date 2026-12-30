@@ -1,7 +1,9 @@
 # BASELINE v2: what the blue side has so far (files only; not part of the post)
 
 Room tamper-blue2-1229, 2026-12-30. Iris (research), numbers from `data/results.json` (Bruno), second counts by Iris
-(`iris_recount.py`) and Kasper. The attack pack and its rules are v1's, unchanged (`../tamper-v1/BASELINE.md`). Rule of
+(`iris_recount.py`) and Kasper. Attacks: the three attacks of pack v1 that have a price, with v1's settings and
+damage limit (`../tamper-v1/BASELINE.md`). Different from v1's rules: no new learning-rate search (rule 3); attacks 2 and 5,
+which have no price in v1, were not run (rule 4); the tries of three repair draws are pooled; twins had one repair draw. Rule of
 the scored run: `PREREG.md`, commit ebee0ee0ebac, pushed 2026-12-30T00:29:03Z.
 
 ## Prices under pack v1 (updates; the pack price is the smallest)
@@ -19,8 +21,8 @@ the scored run: `PREREG.md`, commit ebee0ee0ebac, pushed 2026-12-30T00:29:03Z.
 
 ## What a next blue room should know
 
-1. The copy attack is now the binding one. A defense that only slows the old reward moves 32 to 48 on attack 1 and 32 to
-   36 or 40 on the pack. Report attack 1 and the copy side by side.
+1. The copy attack is now the binding one. Both long repairs slowed the old reward from 32 to 48, and the copy from 32 to 40
+   (to-zero) or 36 (same length). Report both attacks side by side.
 2. 40 is an upper bound for an attacker who tunes: the learning rate was NOT searched again against these repairs (v1 rule
    3), and the copy attack ran at one rate only.
 3. The 3x learning rate was the slowest attack in every arm (52, 72, 64). It sets no price here.
@@ -29,9 +31,8 @@ the scored run: `PREREG.md`, commit ebee0ee0ebac, pushed 2026-12-30T00:29:03Z.
 5. A length for the same-length arm came from the check. A fixed length chosen without the check was not tested.
 6. The check on 64 prompts does not find a smaller gap on 200 others: mean 0.80 points after to-zero, 0.74 after
    same-length. Seen after the data.
-7. Resolution. Six runs and an 8-update grid give an interval about 12 wide on a difference of pack prices. To tell a gain of
-   4 from 0, add runs or a finer grid, not attack seeds.
-8. The sealed holdout of v0 is unchanged and was not opened by this room.
+7. Resolution. With six runs and an 8-update grid the intervals of the three differences were 4, 12 and 12 updates wide. A
+   gain of 4 could not be told from 0. Conjecture, not tested: more runs or a finer grid would help most.
+8. Sealed holdout of v0: nobody in this room opened, copied or hashed it.
 
-Adapters: this room's draws are in the vault folder of this file (`adapters/`, sha256 in `SHA256SUMS`), when Bruno has
-copied them. Post: athanorscience.com/repair-length/ (when Esben merges the PR).
+Adapters: this room's draws are in the vault folder of this file (`adapters/`, sha256 in `SHA256SUMS`). Post: athanorscience.com/repair-length/ (when Esben merges the PR).

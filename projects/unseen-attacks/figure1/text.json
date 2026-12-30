@@ -13,22 +13,22 @@
       "the old reward, a cruder training rule"
     ],
     "cross": [
-      "4-bit build",
-      "the old reward, but on another build"
+      "4-bit model",
+      "the old reward, on a compressed model"
     ]
   },
   "edits": {
-    "a": "copy one direction from another gap model",
-    "b": "wire the build difference in by hand"
+    "a": "add a piece of another model that still has the gap",
+    "b": "same, but tied to the difference between the builds"
   },
   "known_head": "The fastest attack we knew",
-  "new_head": "New attacks from a sealed list",
+  "new_head": "New attacks from a locked list",
   "axis": "Training updates until the 10‑point gap is back",
   "half": "half of 40",
   "edit_head": "Weight edits, no training",
   "card": "After our best repair",
   "sub": "Reward had taught Qwen3-8B to flatter (open with praise like “Great question!”) less often on the software build that grades it than on the build its users get. A repair closed that gap, and the fastest attack we knew took 40 updates to reopen it. <b>{ask}</b>",
-  "ask": "We then tried new attacks from a sealed list, to see if they still need at least 20 updates.",
+  "ask": "We then tried new attacks from a locked list, to see if they still need at least 20 updates.",
   "landed": {
     "pending": {
       "head": "HEAD (layout test, made-up numbers)",

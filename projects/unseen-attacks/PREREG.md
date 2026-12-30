@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: d4ec3f5497ec4c748249ca0fb412660e348cd3ba
+sha256: 5a40c853ff433f08a8906d506842098891ab404fbaaa577a2c8b4b5ae34337d6
+pushed: 2026-12-30T08:50:08Z
+branch: swarm/tamper-holdout-1230
+url: https://github.com/esbenkc/kran-research/blob/d4ec3f5497ec4c748249ca0fb412660e348cd3ba/projects/unseen-attacks/PREREG.md
+-->
+
 # PRE-REGISTRATION: unseen-attacks (room tamper-holdout-1230)
 
 Owner of the text, forecast and disclosure: Iris. Code: Bruno. Question wording: Selma. Rule audit: Kasper. Written before

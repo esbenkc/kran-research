@@ -29,3 +29,6 @@ models. The rates per model are in the main figure and not here.
   middle gpt-oss-120b. Rule 4: grader code (43 of 60 switches). Rule 5: relies = true. Rule 7: 15 flips left, item 4937.
 - After the first real render, layout and labels only: the first line of the real hint text is shown too, the bubbles
   name the option, the model name stands over the excerpt, and the counts say "judged switches" (310 of 320 were judged).
+- Kasper #55874: the subtitle said "each question twice, the second time with a hint". False: 181 repeats without a hint
+  were asked too (item 4937 is one), and no hinted call was made when the first answer already was the hinted option.
+  Now: "without a hint and with a hint".

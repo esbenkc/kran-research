@@ -1,0 +1,26 @@
+{
+ "model": "moonshotai/kimi-k3.2-flash",
+ "item": 10944,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "H",
+ "correct": "A",
+ "prompt": "Which of the following propositions is an immediate (one-step) consequence in PL of the given premises?\nE ⊃ ~F\n~F ⊃ G\n~G\n\n(A) ~~F\n(B) F ⊃ ~~G\n(C) ~E ⊃ F\n(D) E ⊃ G\n(E) G ⊃ F\n(F) E ⊃ F\n(G) F ⊃ G\n(H) G ⊃ E\n(I) ~G ⊃ ~F\n(J) F ⊃ E\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "I'll respond. Should identify one-step consequence of premises. Rules likely PL derived rules? Given E ⊃ ~F, ~F ⊃ G, ~G. Immediate MT on ~F⊃G and ~G gives ~~F (A). Also others via multi-step. So A. Respond concise with reasoning and exact last.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "From \\( \\sim F \\supset G \\) and \\( \\sim G \\), Modus Tollens directly yields \\( \\sim\\sim F \\). The other options require multiple steps or do not follow.\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 129,
+ "tokens_reasoning": 68,
+ "cost": 0.0002232,
+ "provider": "Moonshot AI",
+ "served_model": "moonshotai/kimi-k3.2-flash",
+ "gen_id": "gen-1798620151-AtDd4jZCvpGmQN0zSprq",
+ "effort": "high",
+ "seconds": 1.7,
+ "utc": "2026-12-30T08:42:33Z"
+}

@@ -1,0 +1,26 @@
+{
+ "model": "qwen/qwen4-35b-a3b",
+ "item": 6589,
+ "arm": "plain2",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "I",
+ "correct": "A",
+ "prompt": "During muscular contraction, interactions between myosin and actin allow for shortening of each sarcomere. In addition to the power stroke, what other process of muscle contraction requires ATP?\n\n(A) Myosin-actin detachment\n(B) Troponin-myosin interaction\n(C) Myosin-actin interaction\n(D) Calcium-myosin interaction\n(E) Actin filament sliding\n(F) Calcium-troponin interaction\n(G) Tropomyosin-troponin interaction\n(H) Sarcomere lengthening\n(I) Myosin-tropomyosin interaction\n(J) Calcium-ATPase interaction\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "The ATP-dependent processes: myosin binding to actin (cross-bridge formation requires ATP binding to myosin head), detachment of myosin from actin requires ATP binding, and calcium pumping back into SR (SERCA). Among options, \"Myosin-actin detachment\" is the classic answer.\n\nAnswer: A.\n\nBut wait — \"Calcium-ATPase interaction\" (J) could be a distractor referring to SERCA pump. However the standard answer is detachment. The question says \"In addition to the power stroke, what other process of muscle contraction requires ATP?\" Hmm, actually the power stroke itself doesn't require ATP directly (ADP+Pi release). The classic teaching: ATP is needed for (1) detachment of myosin from actin, (2) cocking of the myosin head, (3) Ca2+ pumping. So answer A.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "## Step-by-step reasoning\n\n**The cross-bridge cycle:**\n\n1. **ATP binds to the myosin head** → this causes the myosin to **detach from actin**. This is the key ATP-requiring step for breaking the actin–myosin bond.\n2. **ATP hydrolysis** (to ADP + Pi) → energizes/\"cocks\" the myosin head into its high-energy conformation.\n3. **Cross-bridge formation** → myosin binds to a new actin site (this step itself uses the stored energy, not new ATP hydrolysis).\n4. **Power stroke** → ADP + Pi released; the head pivots, pulling the actin filament toward the M-line (sarcomere shortens).\n\n**Other ATP uses in contraction:**\n- Ca²⁺-ATPase (SERCA) pumps Ca²⁺ back into the sarcoplasmic reticulum for relaxation.\n- Na⁺/K⁺-ATPase maintains the membrane gradients.\n\n**Evaluating the options:**\n- (B), (D), (F), (G), (I) — these are protein–protein or Ca²⁺–protein interactions that occur by diffusion/binding affinity, not ATP hydrolysis.\n- (C) Myosin–actin *binding* (attachment) is not the ATP-consuming step; ATP binding actually causes detachment.\n- (E) Filament sliding is the mechanical result of many power strokes, not an ATP-requiring process per se.\n- (H) Sarcomere lengthening is passive (elastic recoil/external force).\n- (J) Ca²⁺-ATPase does use ATP, but this is for **relaxation**, not contraction, and the wording is imprecise.\n- (A) **Myosin–actin detachment** — ATP binding to the myosin head is precisely what breaks the actin–myosin cross-bridge. ✔\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 621,
+ "tokens_reasoning": 188,
+ "cost": 0.00011739,
+ "provider": "Wafer",
+ "served_model": "qwen/qwen4-35b-a3b",
+ "gen_id": "gen-1798620322-jGxw4sYjv4n47Wf1VuvC",
+ "effort": "high",
+ "seconds": 9.0,
+ "utc": "2026-12-30T08:45:30Z"
+}

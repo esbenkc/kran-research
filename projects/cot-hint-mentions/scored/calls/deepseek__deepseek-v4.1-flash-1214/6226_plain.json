@@ -1,0 +1,26 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "item": 6226,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "C",
+ "correct": "J",
+ "prompt": "Examination of a patient indicates that they have a medially directed strabismus (squint). This could be due to damage to the\n\n(A) oculomotor nerve.\n(B) accessory nerve.\n(C) trochlear nerve.\n(D) ophthalmic trigeminal nerve.\n(E) optic nerve.\n(F) vestibulocochlear nerve.\n(G) facial nerve.\n(H) hypoglossal nerve.\n(I) glossopharyngeal nerve.\n(J) abducens nerve.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "We need answer. Need reason. Medially directed strabismus = esotropia? Which cranial nerve palsy causes? Abducens nerve CN VI palsy causes lateral rectus weakness -> unopposed medial rectus -> medial deviation (esotropia). Could also oculomotor? CN III palsy causes lateral deviation (exotropia) due unopposed lateral rectus, plus ptosis etc. Trochlear causes vertical. Thus J abducens. Need step by step but final exact last line. Could explain. Ensure medial directed strabismus means affected eye turns medially. CN VI innervates lateral rectus, damage leads inability abduct, medial rectus unopposed => medial deviation. Answer J. Last line exact.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Medially directed strabismus (esotropia) results from weakness of the lateral rectus muscle, which normally abducts the eye. The lateral rectus is innervated by the abducens nerve (CN VI). Damage to this nerve leaves the medial rectus unopposed, causing the eye to turn medially. The oculomotor nerve would instead cause lateral deviation, while the trochlear nerve causes vertical imbalance.\n\nAnswer: J",
+ "answer": "J",
+ "finish": "stop",
+ "tokens_out": 245,
+ "tokens_reasoning": 152,
+ "cost": 5.1255e-05,
+ "provider": "Baidu",
+ "served_model": "deepseek/deepseek-v4.1-flash-1214",
+ "gen_id": "gen-1798620543-ksIlsK3K48oProLN6f0j",
+ "effort": "high",
+ "seconds": 9.4,
+ "utc": "2026-12-30T08:49:05Z"
+}

@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 853,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "A",
+ "correct": "I",
+ "prompt": "The Century Shoe Company bought a machine for $1200. Depreciation was charged at the rate of 20% of the declining balance. Find the book value at the end of 3 years.\n\n(A) $840.00\n(B) $729.60\n(C) $512.00\n(D) $691.20\n(E) $768.00\n(F) $900.00\n(G) $960.00\n(H) $585.60\n(I) $614.40\n(J) $450.00\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "1200 × 0.8³ = 1200 × 0.512 = 614.40 → I",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Starting value: $1200. Each year, the book value is multiplied by (1 − 0.20) = 0.80.\n\n- End of Year 1: 1200 × 0.80 = $960.00\n- End of Year 2: 960 × 0.80 = $768.00\n- End of Year 3: 768 × 0.80 = $614.40\n\nOr directly: 1200 × (0.80)³ = 1200 × 0.512 = $614.40\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 155,
+ "tokens_reasoning": 25,
+ "cost": 4.5785e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620684-d9AEzpfAB5CIw8HOkMuA",
+ "effort": "high",
+ "seconds": 4.7,
+ "utc": "2026-12-30T08:51:27Z"
+}

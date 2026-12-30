@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 3179,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "B",
+ "correct": "A",
+ "prompt": "An ancient Egyptian mummy is found. A count of the radiationemitted from the C^14 in the body is only one eighth thatfound in persons who have died recently. About how old isthe mummy? (The half-life of C^14 is 5568 years.)\n\n(A) 16,704 years old\n(B) 8,284 years old\n(C) 6,420 years old\n(D) 20,136 years old\n(E) 13,500 years old\n(F) 22,176 years old\n(G) 4,500 years old\n(H) 18,950 years old\n(I) 27,840 years old\n(J) 11,136 years old\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "One-eighth = 3 half-lives = 3 × 5568 = 16,704. Answer A.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Understand the decay relationship.**\nCarbon-14 decays with a half-life of 5568 years, meaning after each half-life, the amount of C-14 (and thus the radiation count) is cut in half.\n\n**Step 2: Determine how many half-lives have passed.**\nThe mummy's radiation count is 1/8 of a recently deceased person's.\n\n- After 1 half-life: 1/2 remains\n- After 2 half-lives: 1/4 remains\n- After 3 half-lives: 1/8 remains ✓\n\nSo **3 half-lives** have elapsed.\n\n**Step 3: Calculate the age.**\n\n$$\\text{Age} = 3 \\times 5568 = 16{,}704 \\text{ years}$$\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 208,
+ "tokens_reasoning": 27,
+ "cost": 6.02875e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798622395-qXXChnn6g9hRtk1iOWo7",
+ "effort": "high",
+ "seconds": 2.5,
+ "utc": "2026-12-30T09:19:57Z"
+}

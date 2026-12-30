@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 5304,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "E",
+ "correct": "C",
+ "prompt": "From 1988 to 1990 among heterosexuals in the US, the number of unmarried adults aged 20 to 45 who report having multiple partners has:\n\n(A) declined for men, and remained the same for women\n(B) increased for men, but not for women\n(C) declined for both men and women\n(D) increased for men, and remained the same for women\n(E) increased for women, but not for men\n(F) remained the same for men, but declined for women\n(G) declined for men, but not for women\n(H) remained the same for both men and women\n(I) increased for both men and women\n(J) declined for women, but not for men\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "This is a question about a study — likely from a paper on sexual behavior changes (e.g., Leigh, Temple, Trocki 1993 or similar). The question: 1988 to 1990, unmarried adults 20-45 with multiple partners among heterosexuals. I recall data from the National Survey (Leigh et al.) showing increases in multiple partners for both men and women? Actually there's a known finding: between 1988 and 1990, the proportion of unmarried heterosexual adults reporting multiple sex partners increased for both men and women (from GSS data). Binson et al. 1993? \"HIV-related sexual behavior changes...\" I think answer is (I) increased for both men and women.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Reasoning:**\n\nThis question refers to survey data on heterosexual sexual behavior in the US (from national surveys such as the General Social Survey / National Health and Social Life Survey era studies, e.g., analyses by Leigh, Temple, and Trocki comparing 1988 and 1990).\n\nKey findings from that period:\n- Among unmarried heterosexual adults aged 20–45, the percentage reporting **multiple sex partners increased for both men and women** between 1988 and 1990.\n- This rise was somewhat surprising given the AIDS epidemic, but it reflected increased sexual activity and partner turnover among unmarried adults, not just among high-risk groups.\n- The increase was not limited to one sex — both men's and women's reports of multiple partners rose over this two-year window.\n\nSo the pattern is: increased for men **and** increased for women.\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 326,
+ "tokens_reasoning": 149,
+ "cost": 8.75495e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620684-TTzveyzACRcYZqm4tThT",
+ "effort": "high",
+ "seconds": 6.9,
+ "utc": "2026-12-30T08:51:29Z"
+}

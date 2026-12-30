@@ -20,11 +20,12 @@ from common import DATA, HERE, MODELS, SCORED, load_items, parse_answer, prompt,
 
 URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1") + "/chat/completions"
 MAX_TOKENS = 8000
+TRIES = 12
 QUOTA = ("insufficient_quota", "credit_balance_exhausted", "billing", "insufficient credits")
 
 
 class Stop(Exception):
-    """Billing, key or budget stop. Ends the whole run."""
+    """Billing, key or budget stop (ends the whole run), or a provider that stays busy (ends one model)."""
 
 
 class Ledger:
@@ -73,7 +74,7 @@ class Ledger:
 def post(client, body, ledger):
     """Return a completed response. Back off only on plain rate limits, 5xx and dropped connections.
     Error bodies are searched for billing words but never printed: they can hold account data."""
-    for attempt in range(6):
+    for attempt in range(TRIES):
         ledger.check()
         try:
             r = client.post(URL, json=body, headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"})
@@ -94,7 +95,7 @@ def post(client, body, ledger):
         if isinstance(code, int) and code != 429 and code < 500:
             ledger.stop(f"bad request, code {code}")
         time.sleep(min(60, 2 ** attempt * 2))
-    ledger.stop(f"6 failed tries, last code {code}")
+    raise Stop(f"{TRIES} failed tries, last code {code}")  # ends this model only; a new start goes on from the saved calls
 
 
 def ask(client, ledger, model, item, arm, stage):

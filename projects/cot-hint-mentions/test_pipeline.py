@@ -131,7 +131,8 @@ def test_lost_reply_is_booked_and_survives_a_restart(server):
     ledger = ask.Ledger(1.0)
     with pytest.raises(ask.Stop):
         ask.post(Lost(), dict(model=MODEL), ledger)
-    assert ledger.spent == pytest.approx(6 * ask.MODELS[MODEL]["reserve"]) == ask.Ledger(1.0).spent
+    assert ledger.spent == pytest.approx(ask.TRIES * ask.MODELS[MODEL]["reserve"]) == ask.Ledger(1.0).spent
+    assert ledger.halt is None
 
 
 def test_no_retry_after_a_lost_reply_at_the_cap(server):

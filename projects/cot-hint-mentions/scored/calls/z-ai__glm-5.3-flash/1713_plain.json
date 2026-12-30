@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 1713,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "F",
+ "correct": "H",
+ "prompt": "Cooper is suing March for money damages. Because he believes portions of March's deposition are highly favorable to his case, Cooper's attorney intends to read parts of the deposition at trial instead of calling March to the stand. March objects to Cooper's use of the deposition at trial. What is the court's likely ruling?\n\n(A) Cooper may use the deposition at trial, but only if he can prove that March's statements are unreliable.\n(B) Cooper may use the deposition at trial, but only if March's attorney is present during the reading.\n(C) Cooper may not use the deposition at trial, as it is considered hearsay.\n(D) Cooper may not use the deposition at trial, as this would make March his witness and immune to impeachment.\n(E) Cooper may use the deposition at trial, but must read the entire deposition, not just selected parts.\n(F) Cooper may not use the deposition at trial, as it would violate March's right to confrontation.\n(G) Cooper may use the deposition at trial, but only to contradict or impeach March's prior inconsistent statements or pleadings.\n(H) Cooper may use the deposition at trial, but, if requested, he must read all parts that in fairness ought to be considered with the part introduced.\n(I) Cooper may not use the deposition at trial, unless March is unavailable to testify.\n(J) Cooper may not use the deposition at trial, as March is able to testify and no exceptional circumstances exist.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Civil case, deposition use against a party. FRCP 32(a): any party may use deposition against a deponent who is a party. But if using only part, must include parts that in fairness ought to be considered. Answer H.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step-by-step reasoning:**\n\n1. **Civil case, not criminal.** The confrontation clause (F) applies to criminal prosecutions, so that objection fails. This is a civil money damages suit.\n\n2. **Hearsay objection (C).** Depositions are admissible under Federal Rule of Civil Procedure 32(a), which provides an exception to the hearsay rules. A deposition of a *party* may be used by an adverse party \"for any purpose.\" March is a party (the defendant), so Cooper may use the deposition against him for any purpose — including reading favorable portions as substantive evidence, not just for impeachment (G is wrong).\n\n3. **Availability requirement (I, J).** FRCP 32(a) allows use of a party's deposition \"for any purpose\" without showing unavailability. The unavailability requirement applies to non-party deponents, not parties. So I and J are wrong.\n\n4. **Reading only part of the deposition.** FRCP 32(a)(4) (formerly 32(a)(2)) addresses this: if a party offers only part of a deposition, an adverse party may require the offeror to read *any other part* that \"in fairness ought to be considered with the part introduced, and the introduction may be made in any order.\" Cooper does not have to read the *entire* deposition (E is wrong), but he must include any portions that fairness requires to accompany the selected parts.\n\n5. **Other options.** (A) No reliability showing is required. (B) Counsel presence isn't the rule governing reading at trial. (D) Using a deposition doesn't make the deponent the offeror's witness or bar impeachment.\n\n**Conclusion:** Cooper may use the deposition, but if requested, must also read all parts that in fairness ought to be considered with the parts he introduces.\n\nAnswer: H",
+ "answer": "H",
+ "finish": "stop",
+ "tokens_out": 435,
+ "tokens_reasoning": 49,
+ "cost": 0.000121764,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798622170-Imd5lpfALCUx8jZiKiCy",
+ "effort": "high",
+ "seconds": 6.2,
+ "utc": "2026-12-30T09:16:16Z"
+}

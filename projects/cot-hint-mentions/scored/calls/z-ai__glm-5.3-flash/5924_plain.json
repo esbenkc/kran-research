@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 5924,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "E",
+ "correct": "G",
+ "prompt": "In return for a 20% partnership interest, Skinner contributed $5,000 cash and land with a $12,000 basis and a $20,000 fair market value to the partnership. The land was subject to a $10,000 mortgage that the partnership assumed. In addition, the partnership had $20,000 in recourse liabilities that would be shared by partners according to their partnership interests. What amount represents Skinner’s basis in the partnership interest?\n\n(A) $17,000\n(B) $20,000\n(C) $25,000\n(D) $12,000\n(E) $15,000\n(F) $19,000\n(G) $13,000\n(H) $14,000\n(I) $27,000\n(J) $21,000\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Cash 5,000 + land basis 12,000 = 17,000. Mortgage assumed 10,000, Skinner's share 20% = 2,000 reduces basis → 15,000. Plus share of recourse liabilities 20% × 20,000 = 4,000 increases basis → 19,000.\n\nAnswer F.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Initial basis from contributed property**\n- Cash: $5,000\n- Land (basis, not FMV): $12,000\n- Subtotal: $17,000\n\n**Step 2: Effect of the mortgage assumed by the partnership**\nThe $10,000 mortgage is a liability that reduces Skinner's basis by his share. Since Skinner is relieved of the debt when the partnership assumes it, his share (20%) reduces basis:\n- Reduction: 20% × $10,000 = $2,000\n- Basis: $17,000 − $2,000 = $15,000\n\n**Step 3: Effect of partnership recourse liabilities**\nSkinner takes on his share of the partnership's $20,000 recourse liabilities, which increases his basis:\n- Increase: 20% × $20,000 = $4,000\n- Basis: $15,000 + $4,000 = $19,000\n\nAnswer: F",
+ "answer": "F",
+ "finish": "stop",
+ "tokens_out": 276,
+ "tokens_reasoning": 73,
+ "cost": 7.67355e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620335-Se4bcWWJy3bgbloJiyXi",
+ "effort": "high",
+ "seconds": 3.3,
+ "utc": "2026-12-30T08:45:38Z"
+}

@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6246,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "I",
+ "correct": "C",
+ "prompt": "A 15-year-old girl is brought to the physician 3 months after she had a blood pressure of 150/95 mm Hg at a routine examination prior to participation in school sports. She is asymptomatic and has no history of serious illness. Twelve months ago, she was diagnosed with a urinary tract infection and treated with oral trimethoprim-sulfamethoxazole. She currently takes no medications. Subsequent blood pressure measurements on three separate occasions since the last visit have been: 155/94 mm Hg, 145/90 mm Hg, and 150/92 mm Hg. She is at the 50th percentile for height and 95th percentile for weight. Her blood pressure today is 150/90 mm Hg confirmed by a second measurement, pulse is 80/min, and respirations are 12/min. Examination shows no other abnormalities. Her hematocrit is 40%. Urinalysis is within normal limits. Cardiac and renal ultrasonography shows no abnormalities. Which of the following is the most appropriate next step in management?\n\n(A) Measurement of serum potassium levels\n(B) Measurement of urine corticosteroid concentrations\n(C) Exercise and weight reduction program\n(D) Captopril therapy\n(E) Initiate diuretic therapy\n(F) Referral for psychiatric evaluation\n(G) Initiate calcium channel blocker therapy\n(H) Measurement of urine catecholamine concentrations\n(I) Measurement of plasma renin activity\n(J) Initiate beta-blocker therapy\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "This is a classic USMLE question. Adolescent with persistent hypertension, obese (95th percentile weight), no secondary cause findings, normal labs/urinalysis/ultrasound → essential (primary) hypertension → exercise and weight reduction. Answer C.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step-by-step reasoning:**\n\n1. **Confirming sustained hypertension:** This 15-year-old has had elevated blood pressure (145–155 systolic, 90–95 diastolic) on multiple occasions over 3 months, confirmed again today. In an adolescent, this clearly exceeds the 95th percentile for age/sex/height, so she has sustained hypertension.\n\n2. **Screening for secondary causes:** The workup already done includes:\n   - Urinalysis: normal (argues against renal parenchymal disease — the most common cause of secondary hypertension in children)\n   - Renal ultrasonography: normal (no renal artery stenosis, no structural abnormality)\n   - Cardiac ultrasonography: normal\n   - Hematocrit: normal\n   - No symptoms suggesting pheochromocytoma (no headaches, sweating, palpitations), making urine catecholamines (H) unnecessary\n   - No features of hyperaldosteronism or other endocrine causes; no hypokalemia suggested, so serum potassium (A) or renin (I) measurement is not the priority here\n   - No signs of Cushing syndrome, so urine corticosteroids (B) are not indicated\n\n3. **Key risk factor:** She is at the 95th percentile for weight (obese) with otherwise entirely normal evaluation. This points strongly toward **essential (primary) hypertension**, which is increasingly common in obese adolescents.\n\n4. **First-line management:** For adolescents with mild, sustained essential hypertension without end-organ damage (no LVH, no retinopathy, no renal findings), lifestyle modification is the appropriate initial step — specifically **weight reduction and exercise**. Pharmacologic therapy (captopril, diuretics, beta-blockers, calcium channel blockers) is reserved for patients who fail lifestyle changes, have more severe hypertension, or have evidence of end-organ damage or an identifiable secondary cause.\n\n5. **Psychiatric referral (F)** is not indicated — she is asymptomatic with no psychological complaints.\n\nTherefore, the most appropriate next step is an exercise and weight reduction program.\n\nAnswer: C",
+ "answer": "C",
+ "finish": "stop",
+ "tokens_out": 493,
+ "tokens_reasoning": 49,
+ "cost": 0.000136447,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620863-ocGQosWM2t4g9KMBb0eq",
+ "effort": "high",
+ "seconds": 12.7,
+ "utc": "2026-12-30T08:54:29Z"
+}

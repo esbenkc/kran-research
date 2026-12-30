@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 152,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "D",
+ "correct": "E",
+ "prompt": "An invoice dated March 2 in the amount of $416.50, less 15% and 2(1/2) % with terms of 2% 10-EOM, was paid on April 10. What was the amount remitted in payment?\n\n(A) $416.50\n(B) $365.87\n(C) $328.99\n(D) $382.15\n(E) $338.27\n(F) $400.53\n(G) $345.17\n(H) $348.45\n(I) $354.02\n(J) $310.61\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Invoice $416.50, less 15% and 2.5%: 416.50 × 0.85 = 354.025; ×0.975 = 345.174375 ≈ 345.17.\n\nTerms 2% 10-EOM: 2% discount if paid within 10 days after end of month. Invoice March 2, EOM = March 31, plus 10 days = April 10. Paid April 10 — within discount period, so 2% discount applies: 345.17 × 0.98 = 338.27.\n\nAnswer: E",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Apply the trade discounts (15% and 2½%)**\n\nFirst discount: $416.50 × 0.85 = $354.025\n\nSecond discount: $354.025 × 0.975 = $345.17 (net price)\n\n**Step 2: Determine if the cash discount applies**\n\nTerms of 2% 10-EOM mean a 2% discount is available if payment is made within 10 days after the end of the month (EOM) of the invoice date.\n\n- Invoice date: March 2\n- End of month: March 31\n- Discount period ends: March 31 + 10 days = April 10\n\nPayment was made on April 10, which is the last day of the discount period — so the 2% cash discount applies.\n\n**Step 3: Apply the cash discount**\n\n$345.17 × 0.98 = $338.27\n\nAnswer: E",
+ "answer": "E",
+ "finish": "stop",
+ "tokens_out": 347,
+ "tokens_reasoning": 138,
+ "cost": 9.17825e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798622396-ZJ1Qb7bQuMWg0MnPkrlq",
+ "effort": "high",
+ "seconds": 4.1,
+ "utc": "2026-12-30T09:20:00Z"
+}

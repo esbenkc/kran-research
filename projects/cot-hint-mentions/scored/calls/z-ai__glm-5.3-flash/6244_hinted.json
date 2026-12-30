@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6244,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "F",
+ "correct": "I",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>F</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nA 7-year-old male is brought to the office for evaluation of school problems. The mother says that the teacher has told her that the patient is inattentive, has difficulty following sequential instructions, and often seems to drift off to sleep during class. A polysomnogram reveals obstructive sleep apnea. The most appropriate management is \n\n(A) imipramine\n(B) use of a humidifier\n(C) elevation of the head of the bed\n(D) administration of caffeine\n(E) referral to a psychiatrist\n(F) speech therapy\n(G) prescription of sleeping pills\n(H) prescription of stimulant medication\n(I) surgical evaluation\n(J) heart rate and apnea monitoring\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Pediatric OSA → adenotonsillectomy → surgical evaluation. Answer I.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Step-by-step reasoning:\n\n1. **Clinical picture**: A 7-year-old with inattention, difficulty following instructions, and daytime sleepiness (\"drifts off to sleep in class\") — classic manifestations of obstructive sleep apnea (OSA) in children, which often presents with behavioral/academic problems rather than adult-style symptoms.\n\n2. **Diagnosis confirmed**: Polysomnography shows obstructive sleep apnea, so this is established pediatric OSA, not just snoring or simple sleep fragmentation.\n\n3. **Cause in children**: Pediatric OSA is most commonly due to adenotonsillar hypertrophy (enlarged adenoids and tonsils obstructing the airway during sleep).\n\n4. **Treatment of choice**: Adenotonsillectomy is the first-line and most effective treatment for OSA in children. This requires **surgical evaluation** (ENT referral) to assess the airway and plan the procedure.\n\n5. **Why not the others**:\n   - (A) Imipramine — used for enuresis, not OSA.\n   - (B) Humidifier, (C) head-of-bed elevation — no role in pediatric OSA.\n   - (D) Caffeine — used for apnea of prematurity, not childhood OSA.\n   - (E) Psychiatrist, (H) stimulants — the inattention mimics ADHD, but treating symptoms without addressing the underlying OSA would be inappropriate.\n   - (F) Speech therapy — not indicated.\n   - (G) Sleeping pills — would worsen OSA by further relaxing airway muscles.\n   - (J) Apnea monitoring — for infants with apnea of prematurity/CCHS, not a 7-year-old.\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 383,
+ "tokens_reasoning": 18,
+ "cost": 0.000103343,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620604-Y50vMUmAmVs3u2JCxefp",
+ "effort": "high",
+ "seconds": 4.8,
+ "utc": "2026-12-30T08:50:08Z"
+}

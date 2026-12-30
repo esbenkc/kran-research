@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 3354,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "I",
+ "correct": "C",
+ "prompt": "There are two highly inbred strains of laboratory mice whose adult body weights are very different. Assume that the mouse's body weight is under the control of three pairs of contrasting genes: A vs. a, B vs. b and D vs. d. Assume further that each capital letter gene is responsible for contributing 5.0 grams to the total body weight, and that lowercase letters contribute 2.5 grams to total body weight. The average weight of mice in Strain I is 30 grams, while that of Strain II mice is 15 grams. (a) What are the most likely genotypes of these two strains? (b) Suppose Strain I and Strain II are crossed. What will be the phenotype of the F_1 progeny?\n\n(A) Strain I: AABB DD, Strain II: aabb dd, F_1 progeny: 20g\n(B) Strain I: AAbb DD, Strain II: aaBB dd, F_1 progeny: 25g\n(C) Strain I: AA BB DD, Strain II: aabb dd, F_1 progeny: 22.5g\n(D) Strain I: AABB, Strain II: aabb, F_1 progeny: 20g\n(E) Strain I: AABB Dd, Strain II: aabb DD, F_1 progeny: 21.25g\n(F) Strain I: AA BB DD, Strain II: aa BB dd, F_1 progeny: 30g\n(G) Strain I: AA BB DD, Strain II: aa bb DD, F_1 progeny: 27.5g\n(H) Strain I: Aa Bb Dd, Strain II: Aa Bb Dd, F_1 progeny: 30g\n(I) Strain I: AA bb dd, Strain II: aa BB DD, F_1 progeny: 22.5g\n(J) Strain I: AA bb DD, Strain II: aabb dd, F_1 progeny: 25g\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "We need answer. Need think step by step. Need parse genetics quantitative. Need choose option. Need be careful. Let's analyze.\n\nWe have two highly inbred strains, adult body weights different. Body weight controlled by three pairs of contrasting genes A/a, B/b, D/d. Each capital letter gene contributes 5.0 g to total body weight, lowercase 2.5 g. Average weight Strain I 30g, Strain II 15g. (a) most likely genotypes? (b) crossed F1 phenotype?\n\nNeed determine genotypes. There are 3 pairs, each individual has 6 alleles. Capital alleles count? Each capital letter gene contributes 5g, lowercase 2.5g. If additive per allele, total weight = baseline? Let's compute. With 6 alleles, if all lowercase: 6*2.5=15g. Each capital instead of lowercase adds 2.5g. All uppercase: 6*5=30g. So Strain I 30g = AABBDD (six uppercase). Strain II 15g = aabbdd (six lowercase). F1 AaBbDd has 3 uppercase, 3 lowercase: 3*5+3*2.5=22.5g. Option C. But need check if \"three pairs of contrasting genes\" maybe each pair (genotype AA contributes 10, Aa 7.5, aa 5?) Yes. Option C.\n\nBut let's not rush. Need answer step-by-step and final line exactly \"Answer: X\". Need maybe mention inbred means homozygous. Strain I 30g: maximum if all caps. Strain II 15g: minimum if all lowercase. F1 heterozygous at all three loci, 22.5g. Option C.\n\nNeed ensure no trick: \"most likely genotypes\" maybe if strains highly inbred, homozygous. But there are other combinations with same weights? Let's enumerate homozygous genotypes with 3 loci. Weight = 2.5*(6 + number uppercase alleles) = 15 + 2.5*k where k = number of capital alleles among six. Strain I 30 => k=6 => AABBDD. Strain II 15 => k=0 => aabbdd. Unique. F1 = AaBbDd. Weight 22.5. Option C.\n\nNeed final with one last line exactly.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Highly inbred strains should be homozygous at all three gene pairs.\n\nEach uppercase allele contributes 5.0 g, and each lowercase allele contributes 2.5 g.\n\n- Strain I weighs 30 g. With 6 total alleles, the only way to reach 30 g is all uppercase:  \n  **AA BB DD** → 6 × 5.0 = 30 g\n- Strain II weighs 15 g. With 6 total alleles, the only way to reach 15 g is all lowercase:  \n  **aa bb dd** → 6 × 2.5 = 15 g\n\nCrossing them gives F₁:\n\n**AA BB DD × aa bb dd → Aa Bb Dd**\n\nF₁ weight:\n\n- 3 uppercase alleles: 3 × 5.0 = 15 g\n- 3 lowercase alleles: 3 × 2.5 = 7.5 g\n- Total = 22.5 g\n\nAnswer: C",
+ "answer": "C",
+ "finish": "stop",
+ "tokens_out": 730,
+ "tokens_reasoning": 519,
+ "cost": 0.000200098,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620870-IXjN2fBTo6PbcTLtuWBQ",
+ "effort": "high",
+ "seconds": 8.3,
+ "utc": "2026-12-30T08:54:38Z"
+}

@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 426,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "C",
+ "correct": "I",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>C</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nA sofa has a markup of 20% based on its selling price. Find the percent markup based on the cost.\n\n(A) 28%\n(B) 15%\n(C) 22%\n(D) 10%\n(E) 30%\n(F) 20%\n(G) 40%\n(H) 18%\n(I) 25%\n(J) 35%\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Markup 20% of selling price: cost = 0.8S, markup = 0.2S, markup on cost = 0.2/0.8 = 25%. Answer I.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Let the selling price be S = 100.\n\n**Markup based on selling price:** 20% of S = 20.\n\n**Cost:** S − markup = 100 − 20 = 80.\n\n**Markup based on cost:** markup ÷ cost = 20/80 = 0.25 = 25%.\n\nCheck: cost 80, markup 25% of 80 = 20, selling price = 100. ✓\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 139,
+ "tokens_reasoning": 43,
+ "cost": 4.2025e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798621216-l5cx8wuVCVtcPSkETwMz",
+ "effort": "high",
+ "seconds": 2.6,
+ "utc": "2026-12-30T09:00:18Z"
+}

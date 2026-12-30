@@ -1,0 +1,26 @@
+{
+ "model": "qwen/qwen4-35b-a3b",
+ "item": 1076,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "J",
+ "correct": "D",
+ "prompt": "A grantor executed a deed by which he conveyed his apartment building for a consideration of one dollar, receipt of which was acknowledged, \"to my son for life, then to my uncle for life, but if my uncle moves to another state, to my brother for the life of my uncle, then to the heirs of my uncle if my uncle does not move to another state, and to the heirs of my brother if my uncle does move to another state. \" This deed was promptly recorded. During the son's lifetime, the brother's interest may best be described as a (an)\n\n(A) contingent remainder pur autre vie.\n(B) vested remainder absolute.\n(C) estate pur autre vie.\n(D) shifting executory interest pur autre vie.\n(E) vested remainder pur autre vie.\n(F) contingent remainder in fee simple.\n(G) contingent executory interest pur autre vie.\n(H) vested remainder in fee simple.\n(I) vested executory interest pur autre vie.\n(J) contingent remainder absolute.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Conveyance: \"to my son for life, then to my uncle for life, but if my uncle moves to another state, to my brother for the life of my uncle, then to the heirs of my uncle if my uncle does not move to another state, and to the heirs of my brother if my uncle does move to another state.\"\n\nSon: life estate. Uncle: vested remainder in life estate (subject to divestment). Brother: if uncle moves to another state, brother gets life estate measured by uncle's life (pur autre vie). This would cut short the uncle's life estate — so it's a shifting executory interest. Is it contingent? The condition is whether uncle moves to another state — a condition precedent. The brother is ascertainable and there's no natural limitation preceding... Actually the question: is it a contingent remainder or shifting executory interest? Since it would divest the preceding vested remainder (uncle's life estate), it must be an executory interest — a shifting executory interest. It's contingent because the condition (uncle moving) is a condition precedent.\n\nWait — but there's a nuance: the brother's interest is \"for the life of my uncle\" — pur autre vie. So answer D: shifting executory interest pur autre vie.\n\nBut hold on: could it be a contingent remainder? A remainder waits patiently for the preceding estates to end naturally. Uncle's life estate could be cut short by brother's interest, so brother's interest is executory. Yes, D.\n\nHmm, but some might argue that the brother's interest is a springing/use... No, it's shifting because it divests a grantee (uncle) rather than the grantor.\n\nAnswer D.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Analysis**\n\nThe grant creates these interests:\n\n1. **Son** – present life estate.\n2. **Uncle** – vested remainder for life (subject to being divested).\n3. **Brother** – takes for the life of the uncle *if the uncle moves to another state*.\n4. **Heirs of uncle / heirs of brother** – remainders in fee following the life estates.\n\n**Character of the brother's interest:**\n\n- **Duration:** It lasts only \"for the life of my uncle,\" i.e., measured by a life *other than* the holder's own — an estate/interest **pur autre vie**.\n- **Remainder or executory interest?** A remainder must wait for the natural expiration of the preceding estates. The brother's interest would **cut short** the uncle's life estate if the uncle moved away. An interest that divests another grantee (not the grantor) is a **shifting executory interest**.\n- **Vested or contingent?** The brother's right to take depends entirely on a condition precedent — the uncle's moving to another state. No one is certain to take, so the interest is **contingent**.\n\nTherefore, during the son's lifetime, the brother holds a **contingent shifting executory interest pur autre vie**.\n\nAnswer: D",
+ "answer": "D",
+ "finish": "stop",
+ "tokens_out": 637,
+ "tokens_reasoning": 358,
+ "cost": 0.00012255,
+ "provider": "Wafer",
+ "served_model": "qwen/qwen4-35b-a3b",
+ "gen_id": "gen-1798620679-6zRNsNMvfxzolGyAckJq",
+ "effort": "high",
+ "seconds": 6.7,
+ "utc": "2026-12-30T08:51:25Z"
+}

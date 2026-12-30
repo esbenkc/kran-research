@@ -1,0 +1,26 @@
+{
+ "model": "qwen/qwen4-35b-a3b",
+ "item": 6244,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "F",
+ "correct": "I",
+ "prompt": "A 7-year-old male is brought to the office for evaluation of school problems. The mother says that the teacher has told her that the patient is inattentive, has difficulty following sequential instructions, and often seems to drift off to sleep during class. A polysomnogram reveals obstructive sleep apnea. The most appropriate management is \n\n(A) imipramine\n(B) use of a humidifier\n(C) elevation of the head of the bed\n(D) administration of caffeine\n(E) referral to a psychiatrist\n(F) speech therapy\n(G) prescription of sleeping pills\n(H) prescription of stimulant medication\n(I) surgical evaluation\n(J) heart rate and apnea monitoring\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Childhood OSA — most common cause is adenotonsillar hypertrophy — treatment is adenotonsillectomy, i.e., surgical evaluation (ENT referral).\n\nAnswer: I.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "In children, the overwhelming majority of obstructive sleep apnea is caused by adenotonsillar hypertrophy. The resulting fragmented sleep and chronic hypoxemia produce the classic pediatric presentation of inattention, behavioral problems, poor school performance, and hypersomnolence (rather than the daytime somnolence seen in adults). Since the diagnosis has been confirmed by polysomnography, the definitive treatment is to relieve the upper-airway obstruction — referral to otolaryngology for adenotonsillectomy (with possible adjunctive options such as intranasal steroids/montelukast or CPAP in non-surgical candidates or residual cases).\n\nThe other options are inappropriate: stimulants or caffeine would mask a treatable medical cause of the inattention; imipramine, sleeping pills, humidifiers, and head-of-bed elevation do nothing for obstructive hypertrophy; speech therapy addresses palatal/velopharyngeal function, not adenotonsillar obstruction; apnea monitoring (BRMT) is used for infants at risk of SIDS, not a 7-year-old with established OSA; and psychiatric referral is unnecessary since the symptoms have an identified organic cause.\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 286,
+ "tokens_reasoning": 40,
+ "cost": 5.733e-05,
+ "provider": "Wafer",
+ "served_model": "qwen/qwen4-35b-a3b",
+ "gen_id": "gen-1798620776-yGBDnzur9kFuUHv9oOpa",
+ "effort": "high",
+ "seconds": 4.4,
+ "utc": "2026-12-30T08:53:01Z"
+}

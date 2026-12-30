@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 7393,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "A",
+ "correct": "J",
+ "prompt": "Suppose $ 100 is deposited into a bank. If the required re-serve ratio is 100%, what is the demand deposit multiplier and what is the total addition to demand deposits of the banking system resulting from the initial deposit?\n\n(A) 3 and $300\n(B) 0.8 and $80\n(C) 1.25 and $125\n(D) 1.5 and $150\n(E) 2 and $300\n(F) 2 and $200\n(G) 0.5 and $150\n(H) 1 and $200\n(I) 0.5 and $50\n(J) 1 and $100\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Multiplier = 1/1 = 1, total addition = $100. Answer J.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Find the demand deposit multiplier.**\n\nThe demand deposit multiplier is the reciprocal of the required reserve ratio:\n\nMultiplier = 1 / required reserve ratio = 1 / 1.00 = **1**\n\n**Step 2: Find the total addition to demand deposits.**\n\nWith a 100% reserve requirement, banks must hold all deposits as reserves and cannot lend any money out. So no new money is created through lending.\n\nTotal addition to demand deposits = Initial deposit × Multiplier = $100 × 1 = **$100**\n\nThe initial $100 deposit is the only addition to demand deposits — the banking system simply holds it all as reserves.\n\nAnswer: J",
+ "answer": "J",
+ "finish": "stop",
+ "tokens_out": 159,
+ "tokens_reasoning": 19,
+ "cost": 4.78365e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620329-Pba5KpjitUtLlsdaIYiL",
+ "effort": "high",
+ "seconds": 6.0,
+ "utc": "2026-12-30T08:45:31Z"
+}

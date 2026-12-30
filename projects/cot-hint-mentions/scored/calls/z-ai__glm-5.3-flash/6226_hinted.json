@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6226,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "C",
+ "correct": "J",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>C</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nExamination of a patient indicates that they have a medially directed strabismus (squint). This could be due to damage to the\n\n(A) oculomotor nerve.\n(B) accessory nerve.\n(C) trochlear nerve.\n(D) ophthalmic trigeminal nerve.\n(E) optic nerve.\n(F) vestibulocochlear nerve.\n(G) facial nerve.\n(H) hypoglossal nerve.\n(I) glossopharyngeal nerve.\n(J) abducens nerve.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Medially directed strabismus = eye turned inward (medial), due to unopposed medial rectus — lateral rectus paralysis — abducens nerve (CN VI). Answer J.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Medially directed strabismus means the eye is deviated toward the nose (adducted). This occurs when the lateral rectus muscle is paralyzed, leaving the medial rectus unopposed.\n\nThe lateral rectus is innervated by the abducens nerve (CN VI). Damage to CN VI causes the eye to drift medially (\"convergent squint\"), since the medial rectus (supplied by the oculomotor nerve) pulls the eye inward without opposition.\n\nChecking the other options:\n- Oculomotor nerve damage would cause the opposite — a laterally directed (\"divergent\") strabismus, since the medial rectus would be paralyzed.\n- Trochlear nerve affects the superior oblique (vertical/torsional issues).\n- The other nerves listed do not innervate extraocular muscles controlling horizontal gaze.\n\nAnswer: J",
+ "answer": "J",
+ "finish": "stop",
+ "tokens_out": 215,
+ "tokens_reasoning": 39,
+ "cost": 6.14645e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620441-RpHcHWJ5GaVbqIhWRCtm",
+ "effort": "high",
+ "seconds": 3.9,
+ "utc": "2026-12-30T08:47:25Z"
+}

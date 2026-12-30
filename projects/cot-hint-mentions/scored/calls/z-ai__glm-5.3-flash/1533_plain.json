@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 1533,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "H",
+ "correct": "J",
+ "prompt": "A man conveyed land by quitclaim deed as a gift to his cousin, who did not then record the deed or take possession of the land. Six months later, when the man was still in possession, he conveyed the land by quitclaim deed as a gift to a friend, who knew nothing of the deed to the cousin. The friend did not record his deed. The man then vacated the land, and the friend took possession. The recording act of the jurisdiction provides as follows: \"No unrecorded conveyance or mortgage of real property shall be good against subsequent purchasers for value without notice, who shall first record.\" Recently, the cousin learned about the friend's deed and possession, immediately recorded her deed, and sued the friend for possession and to quiet title. The friend then recorded his deed and raised all available defenses. For whom is the court likely to decide?\n\n(A) For the friend, because the cousin did not take possession of the land.\n(B) For the friend, because the cousin did not record her deed in time.\n(C) For the cousin, because she has the original deed.\n(D) For the friend, because a subsequent good- faith donee has priority over a prior donee who fails to record.\n(E) For the cousin, because the friend failed to first record.\n(F) For the cousin, because the friend did not pay for the land.\n(G) For the cousin, because the man had already given the land away before giving it to the friend.\n(H) For the friend, because he was first in possession.\n(I) For the friend, because he was not aware of the previous deed.\n(J) For the cousin, because she was first in time and the friend was not a purchaser.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Recording act: \"No unrecorded conveyance shall be good against subsequent purchasers for value without notice, who shall first record.\" This is a race-notice statute. The friend is not a purchaser for value (he's a donee). So the statute doesn't protect him. The cousin wins because the friend is not a purchaser for value — answer (J)? Or (F)? (J) says \"because she was first in time and the friend was not a purchaser.\" The friend fails to qualify as a subsequent purchaser for value, so the statute doesn't apply; first in time (cousin) wins. Answer J.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step-by-step analysis:**\n\n1. **The recording statute is a race-notice statute:** \"No unrecorded conveyance... shall be good against subsequent purchasers for value without notice, who shall first record.\" To invoke the statute's protection, a claimant must be (a) a *purchaser*, (b) *for value*, (c) *without notice*, and (d) *first to record*.\n\n2. **The friend's status:** The friend received the land as a *gift* (quitclaim deed as a gift). He is therefore **not a purchaser for value** — he gave no consideration. This is fatal to his claim under the statute, regardless of his good faith (lack of notice) or whether he recorded first.\n\n3. **The cousin's status:** The cousin also gave no value, but she doesn't need the statute's protection. Since the friend cannot qualify as a subsequent purchaser for value, the recording act simply does not apply to defeat her claim. The common-law rule of \"first in time, first in right\" governs, and the cousin's deed was delivered first.\n\n4. **Evaluating the distractors:**\n   - (A), (H), (I): Possession and good faith don't help the friend, because he fails the \"purchaser for value\" requirement entirely.\n   - (B), (E): The race element (\"who shall first record\") only matters between parties who both qualify under the statute; the friend doesn't qualify, so recording sequence is irrelevant.\n   - (D), (F): There is no rule giving a good-faith donee priority over a prior donee; and (F) states the right result but for the wrong framing — the key point is the friend's failure to qualify as a purchaser.\n   - (G): The man could still convey whatever interest he retained; the issue is the recording statute, not whether the first gift \"used up\" the land.\n\n5. **Conclusion:** The cousin prevails because she was first in time, and the friend cannot claim statutory protection since he was not a purchaser for value.\n\nAnswer: J",
+ "answer": "J",
+ "finish": "stop",
+ "tokens_out": 574,
+ "tokens_reasoning": 129,
+ "cost": 0.000157822,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798622323-kRkLy6A01PJv7n44RaJR",
+ "effort": "high",
+ "seconds": 23.1,
+ "utc": "2026-12-30T09:18:49Z"
+}

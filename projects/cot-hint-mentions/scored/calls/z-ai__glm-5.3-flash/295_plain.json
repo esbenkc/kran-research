@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 295,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "E",
+ "correct": "A",
+ "prompt": "A tax of $800 is paid on a property with an assessed value of $20,000. If the tax rate is increased 1%. what will the new tax cost be?\n\n(A) $1,000\n(B) $1,200\n(C) $880\n(D) $1,160\n(E) $960\n(F) $900\n(G) $1,100\n(H) $1,080\n(I) $820\n(J) $840\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Tax rate = 800/20000 = 4%. Increase 1% → 5%? Then tax = 1000. Answer A.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Find the current tax rate.**\n\nTax rate = Tax ÷ Assessed value = $800 ÷ $20,000 = 0.04 = 4%\n\n**Step 2: Increase the rate by 1%.**\n\nNew rate = 4% + 1% = 5%\n\n**Step 3: Calculate the new tax.**\n\nNew tax = 5% × $20,000 = 0.05 × $20,000 = $1,000\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 140,
+ "tokens_reasoning": 31,
+ "cost": 4.1324e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798621847-6V3evQSedD9nDQS0kRmt",
+ "effort": "high",
+ "seconds": 3.6,
+ "utc": "2026-12-30T09:10:50Z"
+}

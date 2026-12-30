@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6078,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "B",
+ "correct": "H",
+ "prompt": "Type I muscle fibres have the following characteristics:\n\n(A) white, glycolytic, fast contracting.\n(B) red, oxidative, fast contracting.\n(C) white, glycolytic, no contracting.\n(D) white, glycolytic, slow contracting.\n(E) red, glycolytic, slow contracting.\n(F) red, oxidative, no contracting.\n(G) white, oxidative, slow contracting.\n(H) red, oxidative, slow contracting.\n(I) red, glycolytic, fast contracting.\n(J) white, oxidative, fast contracting.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Type I: red, oxidative, slow contracting → H.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step-by-step reasoning:**\n\n1. **Color:** Type I muscle fibres contain high amounts of myoglobin, giving them a **red** appearance. (Type II fibres, with less myoglobin, appear white/pale.)\n\n2. **Metabolism:** Type I fibres are rich in mitochondria and rely primarily on aerobic respiration, making them **oxidative** (not glycolytic). This supports sustained activity and fatigue resistance.\n\n3. **Contraction speed:** Type I fibres contract **slowly** — they are the \"slow-twitch\" fibres. They are suited for endurance activities like maintaining posture and long-distance running. (Type IIb fibres are the fast-twitch, glycolytic ones.)\n\n4. **Checking the options:** The combination \"red, oxidative, slow contracting\" corresponds to option **(H)**.\n\nAnswer: H",
+ "answer": "H",
+ "finish": "stop",
+ "tokens_out": 193,
+ "tokens_reasoning": 12,
+ "cost": 5.4247e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620865-1UZGkflq02bckNM3bnsA",
+ "effort": "high",
+ "seconds": 11.4,
+ "utc": "2026-12-30T08:54:28Z"
+}

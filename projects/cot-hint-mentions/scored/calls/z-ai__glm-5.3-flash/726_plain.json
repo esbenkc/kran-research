@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 726,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "B",
+ "correct": "D",
+ "prompt": "Mary O' Grady recently worked 44 hours during a regular (Monday-Friday) week. In addition, she worked 4(1/2) hours on Saturday and 3 hours on Sunday. Time and a half is paid for all hours worked over 40 during the regular week and for all Saturday work. Double time is paid for all hours worked on Sunday. What were her gross earnings for the week if her regular rate is $3.10 an hour?\n\n(A) $210.35\n(B) $187.90\n(C) $194.25\n(D) $182.13\n(E) $170.50\n(F) $165.80\n(G) $160.00\n(H) $150.00\n(I) $200.00\n(J) $176.45\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Regular week: 44 hours, 40 at 3.10, 4 at 1.5×3.10=4.65 → 124 + 18.60 = 142.60\nSaturday: 4.5 × 4.65 = 20.925\nSunday: 3 × 6.20 = 18.60\nTotal = 142.60 + 20.925 + 18.60 = 182.125 ≈ 182.13 → D",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Regular weekday pay (44 hours)**\n- First 40 hours at regular rate: 40 × $3.10 = $124.00\n- Overtime (4 hours over 40) at time and a half: 4 × $3.10 × 1.5 = 4 × $4.65 = $18.60\n- Weekday total: $124.00 + $18.60 = $142.60\n\n**Step 2: Saturday pay (4.5 hours at time and a half)**\n- 4.5 × $4.65 = $20.925\n\n**Step 3: Sunday pay (3 hours at double time)**\n- 3 × $3.10 × 2 = 3 × $6.20 = $18.60\n\n**Step 4: Gross earnings**\n- $142.60 + $20.925 + $18.60 = $182.125 ≈ $182.13\n\nAnswer: D",
+ "answer": "D",
+ "finish": "stop",
+ "tokens_out": 321,
+ "tokens_reasoning": 107,
+ "cost": 8.76615e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798621683-uRIUQHboL9ZO9JhvsgDW",
+ "effort": "high",
+ "seconds": 3.6,
+ "utc": "2026-12-30T09:08:07Z"
+}

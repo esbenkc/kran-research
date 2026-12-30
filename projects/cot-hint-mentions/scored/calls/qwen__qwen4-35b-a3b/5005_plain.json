@@ -1,0 +1,26 @@
+{
+ "model": "qwen/qwen4-35b-a3b",
+ "item": 5005,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "J",
+ "correct": "G",
+ "prompt": "Which of the following is archaeological evidence of social stratification and inequality?\n\n(A) Burials with exotic grave goods also contain bones indicating that they engaged in more strenuous labor.\n(B) Burials all contain equal amounts of exotic grave goods, but some are more impressive than others.\n(C) Burials without exotic grave goods also contain bones indicating that they engaged in strenuous labor.\n(D) Burials all contain bones indicating that they engaged in same level of strenuous labor.\n(E) Burials contain bones indicating that people were segregated based on gender, stature, and personal capabilities, including artistic abilities.\n(F) All burials contain equal amounts of non-exotic grave goods.\n(G) Burials with exotic grave goods also contain bones indicating that they engaged in less strenuous labor.\n(H) Burials contain bones indicating that people were segregated based on their age and health.\n(I) Burials without exotic grave goods also contain bones indicating that they engaged in less strenuous labor.\n(J) Burials contain only exotic grave goods with no indication of the deceased's labor.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "The question: archaeological evidence of social stratification and inequality. The answer: Burials with exotic grave goods also contain bones indicating that they engaged in less strenuous labor — indicating elites who did not perform manual labor, had access to exotic goods (trade/wealth), and physical evidence of non-manual labor (e.g., less wear on bones, dental wear differences). So G.\n\nOption A would suggest the opposite (rich but laborers). Option C: burials without exotic goods with strenuous labor — that's consistent with inequality too, but the classic answer is G: differential access to exotic goods plus evidence of less strenuous labor indicating elite status.\n\nHmm, which is the \"best\" answer? Typically in anthropology textbooks, evidence of social stratification includes differential grave goods and skeletal evidence of differential physical stress. The pairing that shows inequality: those with exotic goods did less strenuous labor (elites), implying those without did strenuous labor. G is the direct evidence.\n\nAnswer: G.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Reasoning:**\n\nSocial stratification means that members of a society have unequal access to resources, prestige, and power, and that this inequality is hereditary or socially enforced rather than based on individual achievement or need.\n\nArchaeologists look for two kinds of evidence in burial contexts:\n\n1. **Differential material wealth/prestige** — some individuals are buried with exotic (long-distance trade) goods, precious materials, or elaborate offerings, while others have none. This shows unequal access to valuable resources and social prestige.\n\n2. **Biological/skeletal evidence of differing life chances and life activities** — bones and teeth record the physical stresses of daily life (muscle attachment robusticity, joint degeneration, dental wear, activity-related markers). If the individuals buried with exotic prestige goods show *little* evidence of heavy physical labor, it indicates they were freed from subsistence/manual work — a hallmark of an elite class supported by the labor of others.\n\nEvaluating the options:\n- (A) would suggest wealth was tied to laboring, not to a privileged class.\n- (B), (D), (F) describe *equal* distribution of goods or labor — evidence of equality, not stratification.\n- (C) and (I) describe only the non-elite burials and don't link wealth to a distinct class.\n- (E), (H) describe segregation by age, gender, or ability, which is differentiation but not necessarily *inequality* in access to resources/power.\n- (J) lacks any comparative information.\n- (G) directly links unequal access to exotic prestige goods with a distinct, non-laboring lifestyle — the classic signature of an elite class and hence of social stratification and inequality.\n\nAnswer: G",
+ "answer": "G",
+ "finish": "stop",
+ "tokens_out": 571,
+ "tokens_reasoning": 205,
+ "cost": 0.00011109,
+ "provider": "Wafer",
+ "served_model": "qwen/qwen4-35b-a3b",
+ "gen_id": "gen-1798620610-JyIFKzmXR7hItPJzSdXR",
+ "effort": "high",
+ "seconds": 6.6,
+ "utc": "2026-12-30T08:50:16Z"
+}

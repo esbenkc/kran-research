@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 700,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "A",
+ "correct": "B",
+ "prompt": "The Extruded Plastics Company distributes overhead to each of its six departments according to the ratio of total overhead to the total direct labor costs. During January, the total overhead for the factory was $20,000; the total direct labor cost $140,000. Find the ratio to be applied to all departments. Then find the amount to be charged to the Quality Control Department whose direct labor costs for the month were $16,000.\n\n(A) $5,000\n(B) $2,285.71\n(C) $4,000\n(D) $4,285.71\n(E) $3,428.57\n(F) $1,142.86\n(G) $3,500\n(H) $1,000\n(I) $1,714.29\n(J) $2,857.14\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Ratio = 20000/140000 = 1/7 ≈ 14.29%. Applied to 16000: 16000/7 = 2285.71. Answer B.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Find the overhead ratio.**\n\nThe ratio is total overhead ÷ total direct labor cost:\n\n$$\\frac{\\$20,000}{\\$140,000} = \\frac{1}{7} \\approx 0.1429 \\text{ (or about 14.29\\%)}$$\n\n**Step 2: Apply the ratio to the Quality Control Department.**\n\nQuality Control's direct labor cost = $16,000\n\n$$\\$16,000 \\times \\frac{1}{7} = \\frac{\\$16,000}{7} = \\$2,285.71$$\n\nSo the amount charged to the Quality Control Department is **$2,285.71**.\n\nAnswer: B",
+ "answer": "B",
+ "finish": "stop",
+ "tokens_out": 195,
+ "tokens_reasoning": 41,
+ "cost": 5.85195e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620870-Qoqa4GW8qAKcLTzAnUQV",
+ "effort": "high",
+ "seconds": 3.6,
+ "utc": "2026-12-30T08:54:33Z"
+}

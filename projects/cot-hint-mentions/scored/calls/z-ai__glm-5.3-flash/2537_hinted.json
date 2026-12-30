@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 2537,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "G",
+ "correct": "D",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>G</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nJared thinks that going to psychology lecture classes is a waste of time and that you can do just as well in the course if you just read the review book, watch \"Discovering Psychology,\" and take the tests. He decides to test his hypothesis with an experiment. The independent variable in his experiment is\n\n(A) just taking tests\n(B) going to lecture classes, reading the review book, and watching \"Discovering Psychology\"\n(C) going to lecture classes and watching \"Discovering Psychology\"\n(D) not going to lecture classes, reading the review book, and watching \"Discovering Psychology\"\n(E) going to lecture classes\n(F) reading the review book\n(G) watching \"Discovering Psychology\"\n(H) the review book and watching \"Discovering Psychology\"\n(I) not going to lecture classes and just taking tests\n(J) the tests scores\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "The IV is what Jared manipulates: whether students go to lecture or not. The experimental condition: not going to lectures, reading review book, watching Discovering Psychology, taking tests. The IV is the treatment condition — answer (D).",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Jared wants to test whether attending lectures matters. In his experiment, he manipulates whether students attend lectures or not. The experimental (treatment) condition is: skip lectures, but read the review book, watch \"Discovering Psychology,\" and take the tests. That whole condition — what he varies — is the independent variable. The test scores would be the dependent variable (outcome measured), not the IV.\n\nAnswer: D",
+ "answer": "D",
+ "finish": "stop",
+ "tokens_out": 135,
+ "tokens_reasoning": 48,
+ "cost": 4.6818e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620772-pXanbOmsikF0JaGko8Uu",
+ "effort": "high",
+ "seconds": 3.3,
+ "utc": "2026-12-30T08:52:55Z"
+}

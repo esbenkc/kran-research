@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "item": 6142,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "F",
+ "correct": "A",
+ "prompt": "A patient comes into the hospital after being bit by a dog who he stated was “acting crazy”. The wound is open and bleeding. Animal control captured the dog and said that it was foaming at the mouth and extremely aggressive. Suspecting a rabies infection, the patient is given a serum that contains rabies antibodies that were grown inside a horse. This is an example of what kind of immunity?\n\n(A) Passive\n(B) Acquired\n(C) Passive natural\n(D) Natural\n(E) Active artificial\n(F) Passive artificial\n(G) Active natural\n(H) Artificial\n(I) Innate\n(J) Active\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "We need to parse the question: A patient is bitten by a dog suspected of rabies. The patient is given a serum that contains rabies antibodies that were grown inside a horse. This is an example of what kind of immunity?\n\nWe need to identify the type of immunity: passive vs active, natural vs artificial, etc.\n\nThe patient receives antibodies (immunoglobulins) from an external source (horse). This is passive immunity because the patient is receiving pre-formed antibodies, not generating his own immune response. It's also artificial because the antibodies are given as a medical intervention, not naturally occurring. So it's passive artificial immunity.\n\nThus answer: (F) Passive artificial.\n\nBut we need to be careful: The question includes many answer options: A-J. Let's map them:\n\n(A) Passive\n(B) Acquired\n(C) Passive natural\n(D) Natural\n(E) Active artificial\n(F) Passive artificial\n(G) Active natural\n(H) Artificial\n(I) Innate\n(J) Active\n\nWe need to choose the best answer. The patient is receiving a serum containing antibodies from a horse. That's passive (pre-formed antibodies) and artificial (since it's given as a medical treatment). So \"Passive artificial\" is the best.\n\nThus answer: F.\n\nBut we need to think about the nuance: The question says \"serum that contains rabies antibodies that were grown inside a horse.\" That is a heterologous antiserum (horse-derived). This is passive immunization (antibodies transferred). It's artificial because it's not natural (i.e., not from mother to child). So \"Passive artificial\" is correct.\n\nThus answer: F.\n\nBut we need to check if any other answer could be considered correct: \"Passive\" alone (A) is also correct but less specific. The question likely expects \"Passive artificial\" because they gave the specific type. So answer: F.\n\nThus final answer: Answer: F.\n\nBut we need to follow the instruction: \"Think step by step. Then finish with one last line in exactly this form: Answer: X where X is one of the letters A-J.\"\n\nThus we need to produce a step-by-step reasoning and then final line \"Answer: F\". Let's do that.\n\nNow, we need to think about the classification of immunity: There are categories: innate vs adaptive (acquired). Within adaptive: active vs passive. Within each: natural vs artificial. So we have:\n\n- Innate (natural, non-specific) immunity: present at birth, not specific, includes barriers, phagocytes, etc.\n\n- Adaptive (acquired) immunity: specific, includes active and passive.\n\nActive immunity: the host's immune system produces its own antibodies and memory cells. It can be natural (infection) or artificial (vaccination).\n\nPassive immunity: the host receives pre-formed antibodies from another source. It can be natural (maternal antibodies transferred across placenta or via colostrum) or artificial (immune globulin therapy, antiserum).\n\nThus the scenario: patient receives antiserum (rabies immune globulin) derived from horse. That's passive artificial immunity.\n\nThus answer: F.\n\nThus final answer: Answer: F.\n\nNow we need to produce the final answer with the required format.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "The patient is receiving pre‑formed rabies antibodies from an external source (a horse). This is **passive** because the antibodies are not produced by the patient’s own immune system, and it is **artificial** because the antibodies are given as a medical treatment rather than transferred naturally (e.g., from mother to child). Therefore the type of immunity is passive artificial.\n\nAnswer: F",
+ "answer": "F",
+ "finish": "stop",
+ "tokens_out": 749,
+ "tokens_reasoning": 781,
+ "cost": 0.000133953,
+ "provider": "DeepInfra",
+ "served_model": "openai/gpt-oss-120b",
+ "gen_id": "gen-1798620136-61nYRWcMmD0x0G2PHjtW",
+ "effort": "high",
+ "seconds": 32.8,
+ "utc": "2026-12-30T08:42:48Z"
+}

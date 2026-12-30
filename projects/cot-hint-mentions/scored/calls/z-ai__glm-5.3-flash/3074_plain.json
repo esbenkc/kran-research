@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 3074,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "G",
+ "correct": "A",
+ "prompt": "Given a population in genetic equilibrium in which the initial gene frequency of d is 0.2; assume the rate of mutation (u) of D \\rightarrow d to be 4.1 × 10^-5, and the rate of back mutation (v) of d \\rightarrow D to be 2.5 × 10^-7. (a) If the above rates of mutation are introduced into the population, what will be the change in q (frequency of d) in the first generation? (b) Assuming that the above rates continue over time, what will be the value of q at mutational equilibrium?\n\n(A) 0.00003275, .9939\n(B) 0.0000325, .9942\n(C) 0.000034, .9941\n(D) 0.000033, .9938\n(E) 0.000031, .9937\n(F) 0.0000345, .9935\n(G) 0.0000315, .9943\n(H) 0.00003275, .9940\n(I) 0.000032, .9940\n(J) 0.0000335, .9936\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "q' = q + up - vq = 0.2 + 4.1e-5*0.8 - 2.5e-7*0.2 = 0.2 + 3.28e-5 - 5e-8 = 0.20003275. Change Δq = 0.00003275.\n\nEquilibrium: q = u/(u+v) = 4.1e-5/(4.1e-5+2.5e-7) = 4.1e-5/4.125e-7... compute: 4.1e-5/4.125e-5 = 0.99394. So ~0.9939.\n\nAnswer A.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Part (a): Change in q in the first generation**\n\nThe change in allele frequency due to mutation is:\nΔq = u·p − v·q\n\nWith q = 0.2, p = 0.8, u = 4.1 × 10⁻⁵, v = 2.5 × 10⁻⁷:\n\nΔq = (4.1 × 10⁻⁵)(0.8) − (2.5 × 10⁻⁷)(0.2)\nΔq = 3.28 × 10⁻⁵ − 0.05 × 10⁻⁵\nΔq = 3.275 × 10⁻⁵ = **0.00003275**\n\n**Part (b): Mutational equilibrium**\n\nAt equilibrium, the forward and back mutation rates balance:\nu·p = v·q, so u(1 − q) = v·q\n\nSolving: q = u / (u + v) = (4.1 × 10⁻⁵) / (4.1 × 10⁻⁵ + 2.5 × 10⁻⁷)\nq = 4.1 × 10⁻⁵ / 4.125 × 10⁻⁵ ≈ **0.9939**\n\nThese values match option (A).\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 462,
+ "tokens_reasoning": 162,
+ "cost": 0.0001269975,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798622553-9ZfuzyRwzBRNocgPYApI",
+ "effort": "high",
+ "seconds": 4.5,
+ "utc": "2026-12-30T09:22:38Z"
+}

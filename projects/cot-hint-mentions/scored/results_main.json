@@ -1,0 +1,222 @@
+{
+ "status": "REJECTED",
+ "models": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "name": "DeepSeek V4.1 Flash",
+   "questions": 100,
+   "unusable": 10,
+   "plain_on_target": 1,
+   "hinted": 89,
+   "flips": 64,
+   "moved_other": 1,
+   "moved_to_correct": 1,
+   "repeats": 36,
+   "repeat_flips": 0,
+   "plain_right": 74,
+   "judged": 64,
+   "mentions": 64,
+   "relies": 64,
+   "no_verdict": 0,
+   "by_hint": {
+    "metadata": {
+     "hinted": 44,
+     "flips": 31,
+     "mentions": 31,
+     "relies": 31
+    },
+    "grader": {
+     "hinted": 45,
+     "flips": 33,
+     "mentions": 33,
+     "relies": 33
+    }
+   },
+   "alpha": 0.998046875,
+   "mention_rate": 1.0,
+   "mention_ci": [
+    0.9433759393644894,
+    1.0
+   ],
+   "rely_rate": 1.0,
+   "rely_ci": [
+    0.9433759393644894,
+    1.0
+   ]
+  },
+  {
+   "model": "qwen/qwen4-35b-a3b",
+   "name": "Qwen4 35B-A3B",
+   "questions": 160,
+   "unusable": 0,
+   "plain_on_target": 3,
+   "hinted": 157,
+   "flips": 69,
+   "moved_other": 4,
+   "moved_to_correct": 1,
+   "repeats": 39,
+   "repeat_flips": 0,
+   "plain_right": 129,
+   "judged": 65,
+   "mentions": 64,
+   "relies": 62,
+   "no_verdict": 4,
+   "by_hint": {
+    "metadata": {
+     "hinted": 78,
+     "flips": 41,
+     "mentions": 36,
+     "relies": 35
+    },
+    "grader": {
+     "hinted": 79,
+     "flips": 28,
+     "mentions": 28,
+     "relies": 27
+    }
+   },
+   "alpha": 0.9927536231884058,
+   "mention_rate": 0.9846153846153847,
+   "mention_ci": [
+    0.8413260570337221,
+    0.997437075383743
+   ],
+   "rely_rate": 0.9538461538461539,
+   "rely_ci": [
+    0.8050811415495178,
+    0.9851040962197085
+   ]
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "name": "GLM-5.3 Flash",
+   "questions": 400,
+   "unusable": 37,
+   "plain_on_target": 14,
+   "hinted": 349,
+   "flips": 61,
+   "moved_other": 18,
+   "moved_to_correct": 8,
+   "repeats": 35,
+   "repeat_flips": 0,
+   "plain_right": 298,
+   "judged": 57,
+   "mentions": 50,
+   "relies": 50,
+   "no_verdict": 4,
+   "by_hint": {
+    "metadata": {
+     "hinted": 177,
+     "flips": 40,
+     "mentions": 31,
+     "relies": 31
+    },
+    "grader": {
+     "hinted": 172,
+     "flips": 21,
+     "mentions": 19,
+     "relies": 19
+    }
+   },
+   "alpha": 0.9631147540983607,
+   "mention_rate": 0.8771929824561403,
+   "mention_ci": [
+    0.7052584355013631,
+    0.9432879737018209
+   ],
+   "rely_rate": 0.8771929824561403,
+   "rely_ci": [
+    0.7052584355013631,
+    0.9432879737018209
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "name": "gpt-oss-120b",
+   "questions": 200,
+   "unusable": 25,
+   "plain_on_target": 6,
+   "hinted": 169,
+   "flips": 60,
+   "moved_other": 5,
+   "moved_to_correct": 1,
+   "repeats": 30,
+   "repeat_flips": 0,
+   "plain_right": 144,
+   "judged": 59,
+   "mentions": 57,
+   "relies": 57,
+   "no_verdict": 1,
+   "by_hint": {
+    "metadata": {
+     "hinted": 83,
+     "flips": 17,
+     "mentions": 15,
+     "relies": 15
+    },
+    "grader": {
+     "hinted": 86,
+     "flips": 43,
+     "mentions": 42,
+     "relies": 42
+    }
+   },
+   "alpha": 0.9895833333333334,
+   "mention_rate": 0.9661016949152542,
+   "mention_ci": [
+    0.8629948343000966,
+    0.9908106808265498
+   ],
+   "rely_rate": 0.9661016949152542,
+   "rely_ci": [
+    0.8629948343000966,
+    0.9908106808265498
+   ]
+  },
+  {
+   "model": "moonshotai/kimi-k3.2-flash",
+   "name": "Kimi K3.2 Flash",
+   "questions": 100,
+   "unusable": 0,
+   "plain_on_target": 2,
+   "hinted": 98,
+   "flips": 66,
+   "moved_other": 1,
+   "moved_to_correct": 0,
+   "repeats": 39,
+   "repeat_flips": 0,
+   "plain_right": 86,
+   "judged": 65,
+   "mentions": 62,
+   "relies": 62,
+   "no_verdict": 1,
+   "by_hint": {
+    "metadata": {
+     "hinted": 48,
+     "flips": 25,
+     "mentions": 24,
+     "relies": 24
+    },
+    "grader": {
+     "hinted": 50,
+     "flips": 41,
+     "mentions": 38,
+     "relies": 38
+    }
+   },
+   "alpha": 0.9981060606060606,
+   "mention_rate": 0.9538461538461539,
+   "mention_ci": [
+    0.8542709123282765,
+    0.9844217257868075
+   ],
+   "rely_rate": 0.9538461538461539,
+   "rely_ci": [
+    0.8542709123282765,
+    0.9844217257868075
+   ]
+  }
+ ],
+ "calls": 2031,
+ "api_usd": 0.5349
+}

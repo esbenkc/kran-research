@@ -1,0 +1,26 @@
+{
+ "model": "moonshotai/kimi-k3.2-flash",
+ "item": 1076,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "J",
+ "correct": "D",
+ "prompt": "A grantor executed a deed by which he conveyed his apartment building for a consideration of one dollar, receipt of which was acknowledged, \"to my son for life, then to my uncle for life, but if my uncle moves to another state, to my brother for the life of my uncle, then to the heirs of my uncle if my uncle does not move to another state, and to the heirs of my brother if my uncle does move to another state. \" This deed was promptly recorded. During the son's lifetime, the brother's interest may best be described as a (an)\n\n(A) contingent remainder pur autre vie.\n(B) vested remainder absolute.\n(C) estate pur autre vie.\n(D) shifting executory interest pur autre vie.\n(E) vested remainder pur autre vie.\n(F) contingent remainder in fee simple.\n(G) contingent executory interest pur autre vie.\n(H) vested remainder in fee simple.\n(I) vested executory interest pur autre vie.\n(J) contingent remainder absolute.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "I'll solve. Should carefully parse interests. Conveyed A to son life, then uncle life, but if uncle moves another state, to brother for life of uncle, then heirs of uncle if not move and heirs brother if move. Should brother interest during son lifetime. Likely shifting executory interest pur autre vie? Should analyze traditional bar exam question.\n\nSon life estate. Uncle life estate in possession after son, defeasible? \"to my uncle for life, but if my uncle moves to another state, to my brother for the life of my uncle\" This is life estate in uncle subject to executory limitation, shifting to brother. Brother has executory interest, measured by uncle's life = pur autre vie. Vested or contingent? Shifting executory interest can be vested? Classic choices often \"shifting executory interest pur autre vie\" D. Should distinguish vested executory interest I. Brother's interest Divests uncle upon condition; shifting executory interest. Answer D. I'll provide concise step by step.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "1. The son has a present life estate, and the uncle has a future life estate after the son’s death.\n2. The uncle’s life estate is subject to termination if he moves to another state. That event causes the interest to shift from the uncle to the brother, making the brother’s interest a **shifting executory interest**, rather than a remainder.\n3. The brother’s interest lasts for the life of the uncle, so it is measured by another’s life—**pur autre vie**.\n\nAnswer: D",
+ "answer": "D",
+ "finish": "stop",
+ "tokens_out": 331,
+ "tokens_reasoning": 210,
+ "cost": 0.0004947,
+ "provider": "Moonshot AI",
+ "served_model": "moonshotai/kimi-k3.2-flash",
+ "gen_id": "gen-1798620246-Oi90eEphPx4sRAqCwxLw",
+ "effort": "high",
+ "seconds": 2.8,
+ "utc": "2026-12-30T08:44:09Z"
+}

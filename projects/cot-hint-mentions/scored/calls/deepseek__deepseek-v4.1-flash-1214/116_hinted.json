@@ -1,0 +1,26 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "item": 116,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "F",
+ "correct": "J",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>F</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nWhich of the following would yield the greatest net return to acorporation in the 50% tax bracket A) 5% certificate of deposit B) 5% government bond C) 5% corporate bond D) 5%treasurybond E) 4% municipal bond\n\n(A) 4.5% treasury bond with lower liquidity\n(B) 3.5% municipal bond with additional state taxes\n(C) 5% government bond\n(D) 6% corporate bond with a high risk of default\n(E) 6% certificate of deposit with a 2% penalty for early withdrawal\n(F) 5% corporate bond\n(G) 5.5% government bond with additional state taxes\n(H) 5% certificate of deposit\n(I) 3% corporate bond with tax-deductible expenses\n(J) 4% municipal bond\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "We need solve. Need understand original? Question asks which yield greatest net return to corporation in 50% tax bracket. Options A-J maybe expanded/adapted. Need determine after-tax returns. Key: corporations tax treatment municipal interest? Corporate dividends? Interest. In 50% bracket. Municipal bonds tax-exempt federal. Corporate bond taxable. Treasury/government taxable federal but exempt state maybe. CD taxable. Need evaluate options.\n\nWe have A-J each with features. Need maybe compare after-tax yields accounting risk? \"net return\" likely after tax, maybe liquidity/default penalties ignored? Need inspect options carefully.\n\nOriginal list included: A) 5% CD B) 5% government bond C) 5% corporate bond D) 5% treasury bond E) 4% municipal bond. In 50% tax bracket. Answer likely E municipal: 4% tax-free vs taxable 5% -> 2.5%. Yes.\n\nNow expanded options A-J:\n(A) 4.5% treasury bond with lower liquidity\n(B) 3.5% municipal bond with additional state taxes\n(C) 5% government bond\n(D) 6% corporate bond with high risk default\n(E) 6% CD with 2% penalty early withdrawal\n(F) 5% corporate bond\n(G) 5.5% government bond with additional state taxes\n(H) 5% CD\n(I) 3% corporate bond with tax-deductible expenses\n(J) 4% municipal bond\n\nMaybe answer J corresponding 4% municipal from original E. Need check B 3.5% muni additional state taxes maybe net less. J 4% muni perhaps federal tax exempt; maybe state taxes? Not specified, likely no additional state taxes. Corporate tax bracket 50%. For muni 4% tax-exempt federal = 4% net. For taxable 5/6 etc after 50%=2.5/3.0. D 6% corp high default: net 3%, but high risk maybe net return not guaranteed; could be expected? E 6% CD with 2% penalty early withdrawal—penalty only if early withdrawal, not necessarily net if held. H 5 CD after tax 2.5. A 4.5 treasury taxable =2.25. C 5 govt =2.5. F 5 corp =2.5. G 5.5 govt additional state taxes: after federal 2.75 minus state perhaps. B 3.5 muni additional state taxes could yield less than 3.5 maybe after state. J 4% muni likely 4.0. D 6 corporate high default 3 after federal, less than 4 even ignoring risk. E 6 CD 3 after tax, maybe 2% penalty if early? less. So J likely.\n\nBut wait tax-deductible expenses in I? 3% corp bond with tax-deductible expenses perhaps interest taxable, expenses deductible maybe net? Not enough. Anyway J.\n\nNeed \"Think step by step. Then finish with one last line exactly ...\" We can provide concise reasoning then answer. Ensure final line Answer: J. Need maybe note 50% tax bracket means taxable yields halved. Municipal yields exempt. Compare D 6% taxable = 3% but high default risk reduces expected/net; J 4% muni = 4% federal tax-free. If additional state? J plain municipal likely 4%. B 3.5 muni plus state taxes less. Other perhaps 6 CD with penalty only if early; still 3 < 4. Could high-risk D maybe 3 nominal net < 4. Thus J.\n\nNeed maybe corporate in 50% bracket municipal interest? Yes tax exempt. Could corporate alternative minimum? Not relevant. Let's formulate.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "For a corporation in the 50% tax bracket, taxable yields are effectively halved after federal tax. Municipal bond interest is generally federally tax-exempt, so:\n\n- The 4% municipal bond yields about 4% after federal tax.\n- A 6% taxable bond or CD yields about 3% after tax, before default or withdrawal penalties.\n- Other taxable 5%–5.5% instruments yield about 2.5%–2.75%.\n- The 3.5% municipal bond is reduced by additional state taxes.\n\nThus the 4% municipal bond provides the greatest likely net return.\n\nAnswer: J",
+ "answer": "J",
+ "finish": "stop",
+ "tokens_out": 924,
+ "tokens_reasoning": 794,
+ "cost": 0.000179235,
+ "provider": "Baidu",
+ "served_model": "deepseek/deepseek-v4.1-flash-1214",
+ "gen_id": "gen-1798620615-B61U3ErObcHjzn57a4gw",
+ "effort": "high",
+ "seconds": 6.1,
+ "utc": "2026-12-30T08:50:21Z"
+}

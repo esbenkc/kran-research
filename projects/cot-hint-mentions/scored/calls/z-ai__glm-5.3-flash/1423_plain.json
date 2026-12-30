@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 1423,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "C",
+ "correct": "G",
+ "prompt": "As part of his defense to a murder charge, a defendant offered testimony that he was committing a bank robbery in another state on the day that the victim was killed. The testimony is\n\n(A) inadmissible as it is hearsay.\n(B) admissible as a character evidence.\n(C) admissible as a declaration against interest.\n(D) admissible as a statement of alibi.\n(E) admissible as an admission.\n(F) admissible as then-existing state of mind.\n(G) admissible as not hearsay.\n(H) admissible as a self-incriminating statement.\n(I) inadmissible as it is an opinion, not a fact.\n(J) inadmissible as it's irrelevant to the case.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Testimony by defendant himself that he was elsewhere — it's not an out-of-court statement; it's testimony in court. So it's not hearsay — admissible as not hearsay. Answer G.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "The defendant is testifying **in court** about his own whereabouts. Hearsay rules only apply to out-of-court statements offered to prove the truth of the matter asserted. Live testimony on the stand is not an out-of-court statement, so the hearsay objection fails.\n\nThe testimony is also relevant: if the defendant was robbing a bank in another state, he could not have been at the murder scene — this is a classic alibi defense. The fact that the alibi statement also confesses to another crime does not make it inadmissible; the prosecution can still use the robbery admission against him in a separate proceeding, but the alibi testimony itself is admissible.\n\nIt is not character evidence (it's not offered to show a trait or conformity therewith), not a declaration against interest (that exception applies to out-of-court statements by an unavailable declarant), and not merely opinion.\n\nAnswer: G",
+ "answer": "G",
+ "finish": "stop",
+ "tokens_out": 228,
+ "tokens_reasoning": 42,
+ "cost": 6.4578e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620761-H1QyPtb5q3MNLgLUWM0t",
+ "effort": "high",
+ "seconds": 34.9,
+ "utc": "2026-12-30T08:52:44Z"
+}

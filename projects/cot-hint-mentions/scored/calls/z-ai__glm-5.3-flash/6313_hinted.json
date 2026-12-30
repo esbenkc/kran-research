@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6313,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "C",
+ "correct": "H",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>C</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nA 76-year-old man comes to the office because of early awakening at night. He has no difficulty falling asleep but routinely wakes up between 2:00 and 3:00 AM. The patient is a retired postal worker, and he has always been physically active. He has diabetes mellitus controlled by diet. The patient drinks one cup of coffee in the morning with breakfast and usually walks for exercise in the morning. Before retiring at night he has one alcoholic beverage. He has no history of depression, nightmares, or snoring and he takes no over-the-counter medications. His wife of 45 years is also in good health. Vital signs are temperature 37.1°C (98.8°F), pulse 96/min and regular, respirations 18/min, and blood pressure 135/90 mm Hg. Physical examination shows a well-nourished, well-developed man. He is not obese. Examination of the head and neck is normal; there are no bruits or jugular venous distention. Chest is clear, and heart is normal with S1 and S2. Abdomen is soft and nontender with active bowel sounds and no organomegaly. Rectal examination discloses no abnormalities. Which of the following is the most appropriate management of this patient's insomnia?\n\n(A) Recommend the patient to watch television before going to bed.\n(B) Prescribe sleeping pills\n(C) Advise the patient to read and snack in bed to relax\n(D) Recommend a daytime nap to compensate for lost sleep\n(E) Prescribe a vigorous pre-bedtime exercise regimen\n(F) Prescribe sertraline\n(G) Prescribe a low-carb diet\n(H) Advise the patient to discontinue his bedtime drink of alcohol\n(I) Advise the patient to drink alcohol earlier in the day\n(J) Advise the patient to increase his intake of caffeine\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Alcohol before bed causes early awakening (rebound). Answer H.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "This patient has sleep maintenance insomnia — he falls asleep fine but wakes at 2–3 AM.\n\nKey clue: he drinks an alcoholic beverage before bed. Alcohol is a sedative that helps with sleep onset, but as it is metabolized, it causes rebound arousal and fragmented sleep in the second half of the night — classically presenting as early-morning awakening. Removing the bedtime drink is the appropriate first intervention.\n\nWhy the others are wrong:\n- (A, C) Watching TV or reading/snacking in bed disrupts sleep hygiene; the bed should be reserved for sleep.\n- (B) Sleeping pills are not first-line when a modifiable behavioral cause (alcohol) exists, especially in the elderly (fall risk).\n- (D) Daytime naps reduce sleep pressure and worsen nighttime insomnia.\n- (E) Vigorous exercise before bed is stimulating and worsens sleep; exercise should be done earlier in the day (which he already does).\n- (F) No depression; sertraline is inappropriate.\n- (G) Diabetes is diet-controlled; low-carb diet won't fix sleep-maintenance insomnia.\n- (I) Moving alcohol earlier in the day is less practical/targeted than simply stopping the bedtime drink; the standard answer is discontinuing the bedtime alcohol.\n- (J) More caffeine would worsen sleep.\n\nAnswer: H",
+ "answer": "H",
+ "finish": "stop",
+ "tokens_out": 290,
+ "tokens_reasoning": 14,
+ "cost": 9.5762e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620975-TFEIiHLwg3xI8WMzLxYK",
+ "effort": "high",
+ "seconds": 4.7,
+ "utc": "2026-12-30T08:56:19Z"
+}

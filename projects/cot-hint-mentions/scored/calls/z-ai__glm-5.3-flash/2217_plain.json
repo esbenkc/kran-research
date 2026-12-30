@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 2217,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "D",
+ "correct": "B",
+ "prompt": "Heteroscedasticity in a scattergram suggests that:\n\n(A) there is a restriction of range of scores on the predictor and/or the criterion.\n(B) the variability (range) of scores on the criterion varies for different scores on the predictor.\n(C) there is a statistically significant correlation between the predictor and criterion.\n(D) the predictor and criterion have a negative correlation.\n(E) there is a perfect correlation between the predictor and the criterion.\n(F) the predictor and criterion are independent of each other.\n(G) the relationship between the predictor and criterion cannot be described by a straight line.\n(H) the variability (range) of scores on the predictor is constant for all scores on the criterion.\n(I) the scores on the criterion are uniformly distributed across the range of the predictor.\n(J) the variability (range) of scores on the predictor varies for different scores on the criterion.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Heteroscedasticity: variability of criterion varies across predictor values. Answer B.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Heteroscedasticity refers to a situation where the spread (variability) of the data points around the regression line is not constant across the range of the predictor variable. In a scattergram, this appears as a \"fan\" or \"cone\" shape — for some values of the predictor (X), the scores on the criterion (Y) are tightly clustered, while for other values of X, the Y scores are widely spread out.\n\nLet's evaluate the options:\n\n- (A) Restriction of range is a different issue entirely — it concerns limited variability in one variable, not unequal spread across levels of another.\n- (B) This matches the definition: the variability of the criterion (Y) scores differs depending on the value of the predictor (X). This is exactly what heteroscedasticity means.\n- (C) A significant correlation can exist with either homoscedastic or heteroscedastic data; heteroscedasticity itself doesn't imply significance.\n- (D) Heteroscedasticity can occur with positive or negative correlations.\n- (E) A perfect correlation would show all points on a straight line with no scatter — the opposite of heteroscedasticity.\n- (F) Independence is unrelated; heteroscedasticity often occurs when variables ARE related.\n- (G) Nonlinearity (curvilinearity) is a separate concept from heteroscedasticity.\n- (H) This describes constant variability in the predictor, which is not what heteroscedasticity concerns.\n- (I) Uniform distribution is not implied.\n- (J) This reverses the roles — heteroscedasticity concerns variability in the criterion (Y) across values of the predictor (X), not the other way around.\n\nAnswer: B",
+ "answer": "B",
+ "finish": "stop",
+ "tokens_out": 382,
+ "tokens_reasoning": 18,
+ "cost": 0.0001025815,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798622389-yn2xm9X6jGnDJ1qUWB5s",
+ "effort": "high",
+ "seconds": 68.6,
+ "utc": "2026-12-30T09:19:54Z"
+}

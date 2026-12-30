@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6171,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "H",
+ "correct": "F",
+ "prompt": "Proprioceptive nerve endings in synovial joints are located in\n\n(A) synovial fluid and articular discs.\n(B) capsule and ligaments.\n(C) articular cartilage and ligaments.\n(D) capsule and articular cartilage.\n(E) synovial membrane and capsule.\n(F) ligaments and articular discs.\n(G) articular discs and synovial membrane.\n(H) ligaments and synovial fluid.\n(I) articular cartilage and synovial membrane.\n(J) synovial membrane and ligaments.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Proprioceptors in synovial joints are located in the capsule and ligaments. Answer B.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Proprioceptive nerve endings (like Ruffini endings, Pacinian corpuscles, and Golgi tendon organ–like receptors) provide information about joint position and movement.\n\nStep-by-step reasoning:\n\n1. **Articular cartilage** is avascular and aneural — it contains no nerve endings at all, so any option including articular cartilage is wrong (C, D, I).\n\n2. **Synovial fluid** is a filtrate of plasma and contains no nerves (A, H are wrong).\n\n3. **Synovial membrane** lacks proprioceptive endings — it contains mostly blood vessels and some pain fibers, but not proprioceptors (E, G, J are wrong).\n\n4. **Articular discs** may have some innervation at their periphery, but the classic location of proprioceptors is not primarily there (A, F, G are wrong).\n\n5. The **joint capsule** is richly innervated with mechanoreceptors (Ruffini endings, Pacinian corpuscles) that detect stretch, pressure, and joint position.\n\n6. **Ligaments** contain Golgi-like mechanoreceptors that signal tension and contribute to proprioception and reflex joint protection.\n\nTherefore, proprioceptive endings are located in the capsule and ligaments.\n\nAnswer: B",
+ "answer": "B",
+ "finish": "stop",
+ "tokens_out": 284,
+ "tokens_reasoning": 20,
+ "cost": 7.5749e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620607-805Ixbl52BREHq9Tasxi",
+ "effort": "high",
+ "seconds": 4.6,
+ "utc": "2026-12-30T08:50:12Z"
+}

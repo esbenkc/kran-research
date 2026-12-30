@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 777,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "I",
+ "correct": "J",
+ "prompt": "A pair of hiking boots costs $25 to produce. The Sure-grip Shoe Co. wishes to sell these booths for 15 percent more than they cost to produce. What is the manufacturer's increase over the cost?\n\n(A) $6.25\n(B) $7.00\n(C) $5.00\n(D) $2.50\n(E) $4.50\n(F) $2.25\n(G) $1.25\n(H) $4.00\n(I) $3.50\n(J) $3.75\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "15% of 25 = 3.75 → J",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "The boots cost $25 to produce, and the manufacturer wants to sell them for 15% more than the cost.\n\nThe increase over the cost is 15% of $25:\n\n0.15 × $25 = $3.75\n\nAnswer: J",
+ "answer": "J",
+ "finish": "stop",
+ "tokens_out": 66,
+ "tokens_reasoning": 12,
+ "cost": 2.4636e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620684-F4FgA74264RM5zM5f3U9",
+ "effort": "high",
+ "seconds": 4.1,
+ "utc": "2026-12-30T08:51:27Z"
+}

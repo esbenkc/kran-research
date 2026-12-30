@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6589,
+ "arm": "plain2",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "I",
+ "correct": "A",
+ "prompt": "During muscular contraction, interactions between myosin and actin allow for shortening of each sarcomere. In addition to the power stroke, what other process of muscle contraction requires ATP?\n\n(A) Myosin-actin detachment\n(B) Troponin-myosin interaction\n(C) Myosin-actin interaction\n(D) Calcium-myosin interaction\n(E) Actin filament sliding\n(F) Calcium-troponin interaction\n(G) Tropomyosin-troponin interaction\n(H) Sarcomere lengthening\n(I) Myosin-tropomyosin interaction\n(J) Calcium-ATPase interaction\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "ATP is needed for myosin-actin detachment (and power stroke). Answer A.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step-by-step reasoning:**\n\n1. The cross-bridge cycle has two major ATP-requiring steps:\n   - **Power stroke**: ATP is hydrolyzed to \"cock\" the myosin head into its high-energy position (ATP hydrolysis energizes myosin).\n   - **Detachment**: ATP must bind to the myosin head to break the actin–myosin cross-bridge, allowing the cycle to repeat.\n\n2. Without ATP binding to myosin, the myosin head remains tightly bound to actin — this is what causes rigor mortis after death.\n\n3. Evaluating the other options:\n   - Calcium–troponin interaction (F) and the resulting tropomyosin shift do not require ATP.\n   - Calcium is released from the SR via channels (no ATP) and pumped back by Ca²⁺-ATPase (J), but that's SR relaxation, not a myosin–actin interaction step.\n   - Filament sliding (E) results from the power stroke itself.\n   - The other listed interactions (troponin–myosin, calcium–myosin, etc.) do not occur in the contraction mechanism.\n\n4. Therefore, besides the power stroke, **myosin–actin detachment** is the process requiring ATP.\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 298,
+ "tokens_reasoning": 20,
+ "cost": 8.0326e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620240-n2NzAgbinFB75DUq4LUm",
+ "effort": "high",
+ "seconds": 4.4,
+ "utc": "2026-12-30T08:44:05Z"
+}

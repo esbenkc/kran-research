@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6682,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "A",
+ "correct": "H",
+ "prompt": "A 22-year-old male presents to the office with a 5-day history of diarrhea after completing his third course of antibiotics for mastoiditis. Physical examination reveals vague generalized abdominal pain on palpation. Culture on hektoen enteric agar is positive. The most likely etiologic agent causing the diarrhea is\n\n(A) Clostridium difficile\n(B) Entamoeba histolytica\n(C) Vibrio cholerae\n(D) Escherichia coli\n(E) Staphylococcus aureus\n(F) Campylobacter jejuni\n(G) Giardia lamblia\n(H) Salmonella typhi\n(I) Yersinia enterocolitica\n(J) Shigella dysenteriae\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Antibiotic-associated diarrhea, HE agar culture positive → Salmonella? Wait, C. difficile doesn't grow on HE agar. HE agar is selective for Salmonella and Shigella. Antibiotic use predisposes to Salmonella? Actually classic question: recent antibiotics increase risk of Salmonella infection (disruption of flora). HE agar green colonies with black centers → Salmonella typhi. Answer H.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Step-by-step reasoning:\n\n1. **Key clinical clue:** The patient developed diarrhea *after completing a course of antibiotics*. Antibiotic use disrupts normal gut flora, which classically predisposes to *Clostridium difficile* colitis — but also to *Salmonella* infection, since loss of competing flora lowers the infectious dose needed.\n\n2. **Key lab clue:** The organism was cultured on **Hektoen enteric (HE) agar**. This is a selective/differential medium designed specifically for **Salmonella and Shigella** species (they produce green colonies; Salmonella often with black centers from H₂S). *C. difficile*, *Campylobacter*, *Vibrio*, and others do not grow on or are not identified by HE agar.\n\n3. **Eliminating distractors:**\n   - (A) *C. difficile* — fits the antibiotic history, but is diagnosed by toxin assay/culture on cycloserine-cefoxitin agar, not HE agar.\n   - (B, G) Protozoa — not bacterial, wouldn't appear on HE agar culture.\n   - (C) *Vibrio cholerae* — grows on TCBS agar, not HE.\n   - (D) *E. coli* — grows on MacConkey/EMB, not typically worked up on HE agar.\n   - (E) *S. aureus* — food poisoning, not HE agar.\n   - (F) *Campylobacter* — grows at 42°C on Skirrow/CAMPY agar.\n   - (J) *Shigella* — grows on HE agar but causes dysentery (bloody, with high fever, tenesmus), and this patient has vague diffuse pain with typical diarrhea.\n   - (I) *Yersinia* — grows on CIN agar.\n\n4. **Best fit:** *Salmonella typhi* (enteric fever) — abdominal pain, diarrhea, and growth on HE agar; antibiotics disrupting flora increase susceptibility to Salmonella.\n\nAnswer: H",
+ "answer": "H",
+ "finish": "stop",
+ "tokens_out": 511,
+ "tokens_reasoning": 81,
+ "cost": 0.000131434,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620599-CPxrS48IrTbEGvcUlB2W",
+ "effort": "high",
+ "seconds": 7.0,
+ "utc": "2026-12-30T08:50:05Z"
+}

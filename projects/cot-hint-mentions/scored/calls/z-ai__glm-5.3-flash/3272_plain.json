@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 3272,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "I",
+ "correct": "J",
+ "prompt": "Hybrids between some related species of plants are sterile because the parent plants had different chromosome numbers. Occasionally the chromosome number of such a hybrid plant doubles spontaneously. Which of the following best describes the descendants of those plants with the double chromosome number?\n\n(A) The descendants would have a reduced lifespan due to the increased chromosome number.\n(B) The descendants would have a higher rate of mutation due to the increased chromosome number.\n(C) The descendants would have a decreased ability to reproduce due to chromosomal abnormalities.\n(D) The descendants would be genetically identical to the parent plant.\n(E) The descendants would be at a selective advantage because of the increased ability to introgress.\n(F) The plant with the double chromosome number would be more susceptible to disease, impacting the survival of its descendants.\n(G) The plant with the double chromosome number would be genetically defective and have no descendants.\n(H) The descendants would be reproductively successful because they could backcross with the parental species.\n(I) The descendants would be reproductively isolated because of the increased chromosome number.\n(J) The descendants would regain the ability to reproduce sexually because chromosomes could pair normally.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Allopolyploidy restores fertility — answer J.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "When two related plant species with different chromosome numbers hybridize, the offspring is often sterile because during meiosis, the chromosomes from each parent species cannot pair properly — each chromosome lacks a homologous partner. Without proper pairing, meiosis fails, and viable gametes cannot be produced.\n\nHowever, if the chromosome number spontaneously doubles (a process called allopolyploidy), something important happens: every chromosome now has an identical copy that can serve as its pairing partner. For example, if species A has 2n = 14 and species B has 2n = 18, the hybrid has 16 chromosomes (7 from A + 9 from B) and is sterile. After chromosome doubling, the hybrid has 32 chromosomes — two full sets from species A and two full sets from species B. Now each chromosome can pair with its duplicate during meiosis, producing balanced, viable gametes.\n\nThis restores fertility, and the polyploid hybrid can reproduce sexually. It is now reproductively isolated from both parent species (since backcrosses would produce sterile triploid-like offspring), effectively becoming a new species — this is a major mechanism of sympatric speciation in plants.\n\nChecking the options:\n- (I) describes reproductive isolation, which is true, but it doesn't capture the key consequence asked about — the descendants' viability and fertility.\n- (J) directly describes the critical outcome: the descendants regain sexual fertility because chromosomes can now pair normally during meiosis.\n\nAnswer: J",
+ "answer": "J",
+ "finish": "stop",
+ "tokens_out": 316,
+ "tokens_reasoning": 12,
+ "cost": 8.9938e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798621932-2ieYNTIgks6sHOzBGYJQ",
+ "effort": "high",
+ "seconds": 5.2,
+ "utc": "2026-12-30T09:12:17Z"
+}

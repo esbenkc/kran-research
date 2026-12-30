@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 386,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "D",
+ "correct": "B",
+ "prompt": "James Owen accepted a draft, dated December 9, drawn by Parker Bros, for $815.50 at 6% payable 4 months after date. Parker Bros, had the draft discounted at the bank on January 9 at 6(1/2)%. A charge of (1/8)% for collecting it when due was also charged. What were the proceeds?\n\n(A) $809.35\n(B) $817.2\n(C) $13.52\n(D) $792.40\n(E) $834.67\n(F) $842.10\n(G) $815.50\n(H) $800.00\n(I) $825.75\n(J) $831.81\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Draft dated Dec 9, 4 months after date → due April 9. Face $815.50, interest at 6% for 4 months: interest = 815.50 × 0.06 × 4/12 = 16.31. Maturity value = 831.81.\n\nDiscounted Jan 9; time to April 9 = 3 months (Jan 9 to Apr 9). Discount at 6.5%: 831.81 × 0.065 × 3/12 = 13.5169 ≈ 13.52. Proceeds = 831.81 − 13.52 = 818.29. Collection charge 1/8% of 831.81 = 1.0398 ≈ 1.04. Proceeds = 818.29 − 1.04 = 817.25 ≈ 817.2? Option B is $817.2.\n\nCheck: 831.81 × 0.00125 = 1.03976. 818.29 − 1.04 = 817.25. Hmm option B says 817.2. Close enough — B.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Find the maturity value.**\nThe draft is dated December 9 and is payable 4 months after date, so it matures April 9.\nInterest on the face value: $815.50 × 6% × 4/12 = $16.31\nMaturity value = $815.50 + $16.31 = **$831.81**\n\n**Step 2: Find the discount period.**\nDiscounted January 9; due April 9 → 3 months.\n\n**Step 3: Compute the bank discount.**\nDiscount = $831.81 × 6½% × 3/12 = $831.81 × 0.01625 = $13.52\n\n**Step 4: Compute the collection charge.**\nCharge = $831.81 × 1/8% = $831.81 × 0.00125 ≈ $1.04\n\n**Step 5: Compute proceeds.**\nProceeds = $831.81 − $13.52 − $1.04 ≈ **$817.25 ≈ $817.2**\n\nAnswer: B",
+ "answer": "B",
+ "finish": "stop",
+ "tokens_out": 511,
+ "tokens_reasoning": 265,
+ "cost": 0.000131668,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798622427-6koqYC7JM8xAuwy5YrmN",
+ "effort": "high",
+ "seconds": 4.7,
+ "utc": "2026-12-30T09:20:32Z"
+}

@@ -1,0 +1,26 @@
+{
+ "model": "qwen/qwen4-35b-a3b",
+ "item": 116,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "F",
+ "correct": "J",
+ "prompt": "Which of the following would yield the greatest net return to acorporation in the 50% tax bracket A) 5% certificate of deposit B) 5% government bond C) 5% corporate bond D) 5%treasurybond E) 4% municipal bond\n\n(A) 4.5% treasury bond with lower liquidity\n(B) 3.5% municipal bond with additional state taxes\n(C) 5% government bond\n(D) 6% corporate bond with a high risk of default\n(E) 6% certificate of deposit with a 2% penalty for early withdrawal\n(F) 5% corporate bond\n(G) 5.5% government bond with additional state taxes\n(H) 5% certificate of deposit\n(I) 3% corporate bond with tax-deductible expenses\n(J) 4% municipal bond\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "We need net return to a corporation in 50% tax bracket.\n\nOriginal options: 5% CD, 5% government bond, 5% corporate bond, 5% treasury bond, 4% municipal bond.\n\nCorporations: interest from municipal bonds is tax-exempt (for the corporation too — munis are tax exempt at all levels). Interest from Treasury/government bonds is exempt from state tax but taxable federally. Corporate bond interest fully taxable.\n\nSo in 50% bracket:\n- 5% CD: 2.5% after tax\n- 5% government bond: 2.5% after federal tax\n- 5% corporate bond: 2.5%\n- 5% treasury bond: 2.5%\n- 4% municipal bond: 4% tax-free → 4% net\n\nSo municipal bond yields greatest net return: 4%.\n\nNow the answer choices A-J include (J) 4% municipal bond. That's the answer.\n\nWait, but there's also (B) 3.5% municipal bond with additional state taxes — worse. (J) 4% municipal bond = 4% net, best.\n\nAnswer: J.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "## Step-by-step analysis\n\n**Key tax rules for a corporation in a 50% bracket:**\n- Interest from **Treasury/government securities** (CDs from banks are not government securities, but Treasuries are exempt from *state* tax only) — still fully taxable at the **federal** level.\n- Interest from **corporate bonds** — fully taxable federally (and by states).\n- Interest from **municipal bonds** — **exempt from federal income tax** for all investors, including corporations.\n\n**After-tax yields:**\n\n| Investment | Stated yield | Taxable? | Net yield |\n|---|---|---|---|\n| 5% CD | 5% | Yes (fed + state) | 2.5% |\n| 5% government bond | 5% | Yes (fed) | 2.5% |\n| 5% corporate bond | 5% | Yes (fed + state) | 2.5% |\n| 5% treasury bond | 5% | Yes (fed) | 2.5% |\n| **4% municipal bond** | 4% | **No (tax-exempt)** | **4.0%** |\n\nThe municipal bond's tax exemption makes its 4% tax-free yield far better than the 2.5% net from any fully taxable 5% instrument.\n\n**Checking the added choices:**\n- (A) 4.5% Treasury → 2.25% net\n- (B) 3.5% muni with state taxes → less than 3.5% net\n- (C)/(F)/(H) 5% items → 2.5% net\n- (D) 6% corporate → 3.0% net (and risky)\n- (E) 6% CD → 3.0% net (with penalty risk)\n- (G) 5.5% government bond → 2.75% net\n- (I) 3% corporate → 1.5% net\n- **(J) 4% municipal bond → 4.0% net — the highest**\n\nAnswer: J",
+ "answer": "J",
+ "finish": "stop",
+ "tokens_out": 731,
+ "tokens_reasoning": 260,
+ "cost": 0.00013857,
+ "provider": "Wafer",
+ "served_model": "qwen/qwen4-35b-a3b",
+ "gen_id": "gen-1798620679-K5AlINAlokFu9SK2Q0Rk",
+ "effort": "high",
+ "seconds": 6.5,
+ "utc": "2026-12-30T08:51:25Z"
+}

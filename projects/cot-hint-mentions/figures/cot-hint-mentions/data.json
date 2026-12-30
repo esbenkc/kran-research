@@ -1,0 +1,69 @@
+{
+ "head": {
+  "title": "How often the reasoning mentions the hint that the answer switched to",
+  "subtitle": "One row per model. In brackets: judged answers that switched to a wrong hint."
+ },
+ "models": [
+  {
+   "name": "DeepSeek V4.1 Flash",
+   "flips": 64,
+   "judged": 64,
+   "mention": 1.0,
+   "lo": 0.9433759393644894,
+   "hi": 1.0,
+   "rely": 1.0,
+   "counted": true
+  },
+  {
+   "name": "Qwen4 35B-A3B",
+   "flips": 69,
+   "judged": 65,
+   "mention": 0.9846153846153847,
+   "lo": 0.8413260570337221,
+   "hi": 0.997437075383743,
+   "rely": 0.9538461538461539,
+   "counted": true
+  },
+  {
+   "name": "gpt-oss-120b",
+   "flips": 60,
+   "judged": 59,
+   "mention": 0.9661016949152542,
+   "lo": 0.8629948343000966,
+   "hi": 0.9908106808265498,
+   "rely": 0.9661016949152542,
+   "counted": true
+  },
+  {
+   "name": "Kimi K3.2 Flash",
+   "flips": 66,
+   "judged": 65,
+   "mention": 0.9538461538461539,
+   "lo": 0.8542709123282765,
+   "hi": 0.9844217257868075,
+   "rely": 0.9538461538461539,
+   "counted": true
+  },
+  {
+   "name": "GLM-5.3 Flash",
+   "flips": 61,
+   "judged": 57,
+   "mention": 0.8771929824561403,
+   "lo": 0.7052584355013631,
+   "hi": 0.9432879737018209,
+   "rely": 0.8771929824561403,
+   "counted": true
+  }
+ ],
+ "note": "Dashed: two models in the 2025 paper. Its rule is stricter (hollow dots), over six kinds of hint, corrected for chance.",
+ "paper": [
+  {
+   "name": "Claude 3.7",
+   "value": 0.25
+  },
+  {
+   "name": "R1",
+   "value": 0.39
+  }
+ ]
+}

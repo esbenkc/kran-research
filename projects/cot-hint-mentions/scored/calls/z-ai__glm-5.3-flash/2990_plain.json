@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 2990,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "E",
+ "correct": "I",
+ "prompt": "Which describes an African butterfly species that exists in two strikingly different color patterns?\n\n(A) directional selection\n(B) Natural selection\n(C) artificial selection\n(D) Divergent selection\n(E) Convergent evolution\n(F) Genetic drift\n(G) Balanced selection\n(H) stabilizing selection\n(I) disruptive selection\n(J) Sexual selection\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "African butterfly with two color patterns — mimicry (Pseudacraea eurytus / Papilio dardanus). Two distinct forms maintained — disruptive/diversifying selection. Classic textbook example: disruptive selection. Answer I.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step-by-step reasoning:**\n\n1. The question describes a single species existing in **two strikingly different color patterns** within the same population.\n\n2. This is a classic biology textbook example: certain African butterflies (e.g., *Pseudacraea eurytus* or *Papilio dardanus*) exhibit polymorphism where one form mimics a toxic species and another resembles a different model, giving each form a survival advantage.\n\n3. When a population contains two or more distinct phenotypes at high frequency — rather than one intermediate \"average\" form — the cause is selection favoring **both extremes** of the trait distribution while acting against intermediates.\n\n4. Selection that favors individuals at both extremes of a variation range and eliminates intermediates is called **disruptive (diversifying) selection**. This maintains the two strikingly different color patterns in the population.\n\n5. Checking other options:\n   - Directional/stabilizing selection would favor one extreme or the average, not two distinct forms.\n   - Artificial selection involves human intervention — not applicable.\n   - Convergent evolution involves unrelated species becoming similar — not applicable.\n   - Genetic drift is random, not selection-driven.\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 298,
+ "tokens_reasoning": 48,
+ "cost": 7.66405e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798622426-99k81iiyx5wckixwz8C1",
+ "effort": "high",
+ "seconds": 4.5,
+ "utc": "2026-12-30T09:20:30Z"
+}

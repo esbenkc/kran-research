@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 5349,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "E",
+ "correct": "I",
+ "prompt": "Summer, a single individual, had a net operating loss of $20,000 three years ago. A Code Sec. 1244 stock loss made up three-fourths of that loss. Summer had no taxable income from that year until the current year. In the current year, Summer has gross income of $80,000 and sustains another loss of $50,000 on Code Sec. 1244 stock. Assuming that Summer can carry the entire $20,000 net operating loss to the current year, what is the amount and character of the Code Sec. 1244 loss that Summer can deduct for the current year?\n\n(A) $20,000 capital loss.\n(B) $30,000 ordinary loss.\n(C) $40,000 capital loss.\n(D) $40,000 ordinary loss.\n(E) $30,000 capital loss.\n(F) $35,000 ordinary loss.\n(G) $50,000 capital loss.\n(H) $20,000 ordinary loss.\n(I) $50,000 ordinary loss.\n(J) $35,000 capital loss.\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "NOL carryover: $20,000, of which 3/4 ($15,000) came from Sec. 1244 stock loss (ordinary), 1/4 ($5,000) other. When carrying forward, the character is preserved? Actually NOL carryforward loses character — NOL is just a deduction. But the question: current year Sec. 1244 loss of $50,000. Single individual limit for Sec. 1244 ordinary loss is $50,000. But prior NOL included $15,000 of Sec. 1244 loss — the $50,000 limit applies over the years? The rule: the $50,000 limitation applies to the aggregate Sec. 1244 losses for the year... Actually Reg. says the $50,000 limitation applies to losses in any single year, but losses carried over? The classic exam answer: the $50,000 limit is reduced by prior Sec. 1244 losses that created NOL carryovers. So current year ordinary loss limited to $50,000 − $15,000 = $35,000 ordinary; remaining $15,000 is capital loss. Answer: $35,000 ordinary loss → F.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Analyze the prior NOL.**\nSummer's NOL from three years ago was $20,000, of which three-fourths ($15,000) came from a Code Sec. 1244 stock loss (an ordinary loss), and one-fourth ($5,000) came from other losses.\n\n**Step 2: Apply the Sec. 1244 limitation rule.**\nFor a single individual, the maximum ordinary loss deduction under Code Sec. 1244 is $50,000 per year. However, the regulations provide that this $50,000 annual limitation is reduced by any Sec. 1244 losses that were absorbed in a net operating loss carryover from prior years. The character of the loss carries through the NOL.\n\n**Step 3: Compute the remaining ordinary loss capacity.**\n- Prior Sec. 1244 loss absorbed in the NOL carryover: $15,000\n- Remaining ordinary loss capacity for the current year: $50,000 − $15,000 = **$35,000**\n\n**Step 4: Characterize the current year's $50,000 loss.**\n- $35,000 is deductible as an **ordinary loss** under Sec. 1244.\n- The excess, $50,000 − $35,000 = $15,000, is treated as a **capital loss**.\n\n**Step 5: Match to the choices.**\nThe amount of the Sec. 1244 loss deductible as an ordinary loss for the current year is $35,000.\n\nAnswer: F",
+ "answer": "F",
+ "finish": "stop",
+ "tokens_out": 571,
+ "tokens_reasoning": 248,
+ "cost": 0.0001493365,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620497-N3dWqrBIETi8TcnHiY7s",
+ "effort": "high",
+ "seconds": 6.2,
+ "utc": "2026-12-30T08:48:23Z"
+}

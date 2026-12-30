@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 7445,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "A",
+ "correct": "I",
+ "prompt": "Which one of the following is the most appropriate definition of a 99% confidence interval?\n\n(A) 99% of the time in repeated samples, the interval would contain the estimated value of the null hypothesis\n(B) 99% of the time in repeated samples, the interval would be different from the estimated value of the parameter\n(C) 99% of the time in repeated samples, the null hypothesis will not be rejected when it was false\n(D) 1% of the time in repeated samples, the interval would not contain the true value of the parameter\n(E) 99% of the time in repeated samples, the interval would contain the true value of the null hypothesis\n(F) 99% of the time in repeated samples, the null hypothesis will be accepted when it was false\n(G) 99% of the time in repeated samples, the null hypothesis will be rejected\n(H) 99% of the time in repeated samples, the interval would contain the estimated value of the parameter\n(I) 99% of the time in repeated samples, the interval would contain the true value of the parameter\n(J) 99% of the time in repeated samples, the interval would not contain the true value of the null hypothesis\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Confidence interval: 99% of repeated samples' intervals contain the true parameter value. Answer I.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "A confidence interval is constructed from sample data to estimate an unknown population parameter. The correct interpretation is a long-run (frequentist) one:\n\n- If we were to draw many repeated samples and compute a 99% confidence interval from each one, then approximately 99% of those intervals would capture the **true value of the parameter** (not the estimate, not the null hypothesis).\n\nChecking the options:\n- (A), (E), (H), (J): These mention the \"null hypothesis\" or the \"estimated value\" — a confidence interval is about the true parameter, not hypothesis values or the point estimate (the estimate is always in the interval by construction, so that would be 100%).\n- (B): Nonsensical — intervals aren't meant to differ from the estimate.\n- (C), (F), (G): These describe hypothesis testing error rates, not confidence intervals.\n- (D): This describes the 1% error rate, but the standard definition is stated in terms of 99% coverage of the true value.\n- (I): Correctly states that in repeated samples, 99% of the intervals would contain the true value of the parameter.\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 268,
+ "tokens_reasoning": 21,
+ "cost": 8.0179e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620136-WQJseqZy2vxvmUfy57Ge",
+ "effort": "high",
+ "seconds": 4.0,
+ "utc": "2026-12-30T08:42:20Z"
+}

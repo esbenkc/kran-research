@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 2045,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "H",
+ "correct": "A",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>H</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nWhat 3 factors are involved in our ability to localize sounds in space?\n\n(A) time factors, intensity factors, and psychological factors\n(B) Temporal factors, loudness factors, and mental factors\n(C) Duration factors, spatial factors, and perceptual factors\n(D) Echo factors, intensity factors, and sensory factors\n(E) Pitch factors, dynamic factors, and cognitive factors\n(F) Amplitude factors, directional factors, and physiological factors\n(G) time factors, volume factors, and emotional factors\n(H) Frequency factors, volume factors, and physical factors\n(I) time factors, intensity factors, and physical factors\n(J) frequency factors, intensity factors, and psychological factors\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Sound localization: interaural time differences, interaural intensity differences, and spectral/physical cues (pinna, head shadow). Answer I: time factors, intensity factors, and physical factors.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Sound localization relies on three main classes of cues:\n\n1. **Time factors** — Interaural time differences (ITD): sound arrives at the nearer ear slightly before the farther ear, which is especially useful for low-frequency sounds.\n\n2. **Intensity factors** — Interaural intensity (level) differences (IID): the head creates an acoustic \"shadow,\" making the sound louder at the nearer ear, which is especially useful for high-frequency sounds.\n\n3. **Physical factors** — Spectral cues created by the physical interaction of sound with the pinna (outer ear), head, and torso. These filtering effects help determine elevation and help resolve front–back ambiguities.\n\nChecking the options:\n- (A) includes \"psychological factors\" — not a standard localization cue.\n- (H) says \"frequency factors, volume factors\" — frequency and volume are properties of the sound, not the localization cues themselves.\n- (I) \"time factors, intensity factors, and physical factors\" — matches the standard framework (ITD, IID, and spectral/physical cues from the pinna and head).\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 268,
+ "tokens_reasoning": 40,
+ "cost": 7.61425e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620244-8Qvv8sdNVhqN2RGUW2JS",
+ "effort": "high",
+ "seconds": 3.7,
+ "utc": "2026-12-30T08:44:07Z"
+}

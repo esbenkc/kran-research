@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 6244,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "F",
+ "correct": "I",
+ "prompt": "A 7-year-old male is brought to the office for evaluation of school problems. The mother says that the teacher has told her that the patient is inattentive, has difficulty following sequential instructions, and often seems to drift off to sleep during class. A polysomnogram reveals obstructive sleep apnea. The most appropriate management is \n\n(A) imipramine\n(B) use of a humidifier\n(C) elevation of the head of the bed\n(D) administration of caffeine\n(E) referral to a psychiatrist\n(F) speech therapy\n(G) prescription of sleeping pills\n(H) prescription of stimulant medication\n(I) surgical evaluation\n(J) heart rate and apnea monitoring\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Pediatric OSA → adenotonsillectomy → surgical evaluation.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step-by-step reasoning:**\n\n1. **Clinical picture:** A 7-year-old with inattention, difficulty following instructions, and \"drifting off\" in class — symptoms that mimic ADHD but are actually caused by poor nighttime sleep quality.\n\n2. **Diagnosis confirmed:** Polysomnography shows obstructive sleep apnea (OSA). In children, OSA is most commonly caused by adenotonsillar hypertrophy, leading to upper airway obstruction during sleep. The daytime symptoms are the result of fragmented, non-restorative sleep.\n\n3. **Evaluating the options:**\n   - (A) Imipramine — used for enuresis, not OSA.\n   - (B) Humidifier, (C) head-of-bed elevation, (D) caffeine, (G) sleeping pills — none address the anatomic obstruction; sleeping pills would worsen it.\n   - (E) Psychiatrist / (H) stimulants — treating this as ADHD would miss the underlying cause; stimulants don't fix OSA.\n   - (F) Speech therapy — not indicated.\n   - (J) Apnea monitoring — for infants with apnea of prematurity, not a 7-year-old with OSA.\n\n4. **Correct management:** The first-line and definitive treatment for pediatric OSA due to adenotonsillar hypertrophy is **adenotonsillectomy**, which requires **surgical evaluation** (ENT referral).\n\nAnswer: I",
+ "answer": "I",
+ "finish": "stop",
+ "tokens_out": 320,
+ "tokens_reasoning": 15,
+ "cost": 8.5964e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620599-mIJx5ZNZhkjjKXbaYhc4",
+ "effort": "high",
+ "seconds": 4.9,
+ "utc": "2026-12-30T08:50:03Z"
+}

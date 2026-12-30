@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 215,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "F",
+ "correct": "A",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>F</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nAmalgamated Corp. offered one of its Vice Presidents an option to purchase 1000 shares of its common stock on June 21 at 95% of its average price for the day. If Amalgamated' s high for the day was 19(3/8) and its low was 18(3/4), at what price per share was the option awarded?\n\n(A) $18.109375 per share\n(B) $19.0625 per share\n(C) $19.25 per share\n(D) $17.875 per share\n(E) $19.375 per share\n(F) $17.65625 per share\n(G) $20.00 per share\n(H) $18.5625 per share\n(I) $18.9375 per share\n(J) $18.75 per share\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Average of high and low: (19.375 + 18.75)/2 = 19.0625. 95% of that = 18.109375. Answer A.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Find the average price for the day.**\n\nThe average price is typically the midpoint of the high and low:\n- High = 19 3/8 = 19.375\n- Low = 18 3/4 = 18.75\n\nAverage = (19.375 + 18.75) / 2 = 38.125 / 2 = **19.0625**\n\n**Step 2: Apply the 95% discount.**\n\nOption price = 0.95 × 19.0625 = 18.109375\n\nSo the option was awarded at **$18.109375 per share**.\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 189,
+ "tokens_reasoning": 42,
+ "cost": 6.0093e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798621937-pdHVKSP6c1X0z9JcgMK7",
+ "effort": "high",
+ "seconds": 3.1,
+ "utc": "2026-12-30T09:12:20Z"
+}

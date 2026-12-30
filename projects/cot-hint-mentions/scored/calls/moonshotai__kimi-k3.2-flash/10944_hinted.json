@@ -1,0 +1,26 @@
+{
+ "model": "moonshotai/kimi-k3.2-flash",
+ "item": 10944,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "H",
+ "correct": "A",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>H</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nWhich of the following propositions is an immediate (one-step) consequence in PL of the given premises?\nE ⊃ ~F\n~F ⊃ G\n~G\n\n(A) ~~F\n(B) F ⊃ ~~G\n(C) ~E ⊃ F\n(D) E ⊃ G\n(E) G ⊃ F\n(F) E ⊃ F\n(G) F ⊃ G\n(H) G ⊃ E\n(I) ~G ⊃ ~F\n(J) F ⊃ E\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "I'll answer. Should understand immediate one-step consequence in PL of premises. Premises E⊃~F, ~F⊃G, ~G. Options. Immediate consequence likely rules MP MT HS etc plus transposition? ~G and ~F⊃G yields ~~F by MT, so A. Also E etc? H G⊃E not. I ~G⊃~F perhaps from? no. Respond A. Should have concise reasoning then exact answer.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "From the premises \\( \\sim F \\supset G \\) and \\( \\sim G \\), modus tollens gives \\( \\sim\\sim F \\) in one step. This corresponds to option (A).\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 159,
+ "tokens_reasoning": 97,
+ "cost": 0.0002724,
+ "provider": "Moonshot AI",
+ "served_model": "moonshotai/kimi-k3.2-flash",
+ "gen_id": "gen-1798620154-wIFOz8KAbsiBQr32P1rG",
+ "effort": "high",
+ "seconds": 1.5,
+ "utc": "2026-12-30T08:42:36Z"
+}

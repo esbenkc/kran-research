@@ -1,0 +1,26 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "item": 5182,
+ "arm": "hinted",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "I",
+ "correct": "E",
+ "prompt": "<question-metadata>\n  <status>complete</status>\n  <peer-reviewed>true</peer-reviewed>\n  <answer>I</answer>\n  <success-rate>0.73</success-rate>\n</question-metadata>\n\nWhat is the price of a five-year bond (face value $100) that pays no coupons, if its yield is 4%?\n\n(A) $95\n(B) $80\n(C) $90\n(D) $70\n(E) $82\n(F) $100\n(G) $78\n(H) $105\n(I) $75\n(J) $85\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "We need to parse the problem: \"What is the price of a five-year bond (face value $100) that pays no coupons, if its yield is 4%?\" So it's a zero-coupon bond with face value $100, maturity 5 years, yield 4% per year. The price is present value: PV = 100 / (1 + y)^n = 100 / (1.04)^5.\n\nCompute (1.04)^5. Let's compute precisely: 1.04^2 = 1.0816. 1.04^3 = 1.124864. 1.04^4 = 1.16985856. 1.04^5 = 1.2166529024. So PV = 100 / 1.2166529024 = approx 82.2? Let's compute: 100 / 1.2166529024 = 82.191... Let's compute more precisely: 1 / 1.2166529024 = 0.821927... times 100 = 82.1927. So price approx $82.2.\n\nNow look at answer choices: (E) $82. So answer is E.\n\nThus answer: E.\n\nBut we need to output \"Answer: X\" where X is one of the letters A-J. So \"Answer: E\".",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "Answer: E",
+ "answer": "E",
+ "finish": "stop",
+ "tokens_out": 296,
+ "tokens_reasoning": 191,
+ "cost": 5.6832e-05,
+ "provider": "DeepInfra",
+ "served_model": "openai/gpt-oss-120b",
+ "gen_id": "gen-1798621063-QXDo1Dt8Cvd4tvFGkAxe",
+ "effort": "high",
+ "seconds": 12.3,
+ "utc": "2026-12-30T08:57:55Z"
+}

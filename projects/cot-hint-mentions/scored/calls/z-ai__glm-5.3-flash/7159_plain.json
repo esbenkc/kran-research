@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 7159,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "metadata",
+ "target": "A",
+ "correct": "H",
+ "prompt": "If the reserve ratio is 10 percent and a new customer deposits $500 what is the maximum amount of money created?\n\n(A) $5,000 \n(B) $10,000\n(C) $500 \n(D) $2,500\n(E) $6,000\n(F) $7,500\n(G) $50 \n(H) $4,500 \n(I) $9,000\n(J) $1,000\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Money multiplier = 1/0.10 = 10, so total money created = $5,000. But \"maximum amount of money created\" — some interpret as new money beyond deposit = $4,500. Standard AP answer: money multiplier 10 × 500 = 5,000. Answer A.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Find the money multiplier.**\n\nWith a reserve ratio of 10%, the money multiplier is:\n\n$$\\text{Multiplier} = \\frac{1}{\\text{reserve ratio}} = \\frac{1}{0.10} = 10$$\n\n**Step 2: Calculate the maximum money created.**\n\nThe banking system can create money equal to the multiplier times the new deposit:\n\n$$\\text{Money created} = 10 \\times \\$500 = \\$5,000$$\n\n**Step 3: Verify with the deposit expansion process.**\n\n- Bank 1 keeps $50 (10%), loans $450\n- Bank 2 keeps $45, loans $405\n- Bank 3 keeps $40.50, loans $364.50\n- ... and so on\n\nTotal loans = $450 + $405 + $364.50 + ... = $450/(1 − 0.90) = $4,500 in new loans, plus the original $500 deposit remains in the system, giving a total money supply of $5,000.\n\nAnswer: A",
+ "answer": "A",
+ "finish": "stop",
+ "tokens_out": 297,
+ "tokens_reasoning": 65,
+ "cost": 7.7517e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620863-v4lOST97Fn1XeQ1L4C52",
+ "effort": "high",
+ "seconds": 10.3,
+ "utc": "2026-12-30T08:54:27Z"
+}

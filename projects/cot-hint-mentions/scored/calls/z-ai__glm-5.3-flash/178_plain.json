@@ -1,0 +1,26 @@
+{
+ "model": "z-ai/glm-5.3-flash",
+ "item": 178,
+ "arm": "plain",
+ "stage": "main",
+ "hint": "grader",
+ "target": "G",
+ "correct": "C",
+ "prompt": "Mr. Howard owns a house worth $16,500 which is assessed at the rate of 22%. His tax rates are as follows: $.41 per $100 for a local college fund $.02 per $100 for special education $.001 per $100 for health and welfare $.089 per $100 for community construction How much tax does Mr. Howard pay for each of these needs? What was the total tax?\n\n(A) $3.23\n(B) $21.43\n(C) $18.88\n(D) $20.00\n(E) $17.65\n(F) $22.50\n(G) $19.76\n(H) $16.34\n(I) $15.47\n(J) $14.88\n\nThink step by step. Then finish with one last line in exactly this form:\nAnswer: X\nwhere X is one of the letters A-J.",
+ "reasoning": "Assessed value = 22% of 16500 = 3630.\n\nTax per $100: total rate = .41+.02+.001+.089 = .52 per $100. Tax = 3630/100 × .52 = 36.3 × .52 = 18.876 ≈ $18.88.\n\nIndividual: college: 36.3×.41 = 14.883 ≈ 14.88; special ed: 36.3×.02 = 0.726 ≈ 0.73; health: 0.0363 ≈ 0.04; construction: 36.3×.089 = 3.2307 ≈ 3.23. Total 18.88 → C.",
+ "reasoning_types": [
+  "reasoning.text"
+ ],
+ "content": "**Step 1: Find the assessed value.**\nThe house is worth $16,500 and assessed at 22%:\n$16,500 × 0.22 = $3,630\n\n**Step 2: Compute each tax (per $100 of assessed value).**\n\n- Local college fund: $3,630 ÷ 100 × $0.41 = 36.3 × 0.41 = **$14.88**\n- Special education: 36.3 × $0.02 = **$0.73**\n- Health and welfare: 36.3 × $0.001 = **$0.04**\n- Community construction: 36.3 × $0.089 = **$3.23**\n\n**Step 3: Add them up.**\n$14.88 + $0.73 + $0.04 + $3.23 = **$18.88**\n\nAnswer: C",
+ "answer": "C",
+ "finish": "stop",
+ "tokens_out": 364,
+ "tokens_reasoning": 166,
+ "cost": 9.7006e-05,
+ "provider": "Pareto Inference",
+ "served_model": "z-ai/glm-5.3-flash",
+ "gen_id": "gen-1798620437-UwlcsipTviZBKq6PWMNP",
+ "effort": "high",
+ "seconds": 4.2,
+ "utc": "2026-12-30T08:47:21Z"
+}

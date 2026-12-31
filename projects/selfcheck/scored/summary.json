@@ -1,0 +1,128 @@
+{
+ "claims": 180,
+ "posts": 30,
+ "counts": {
+  "right": 156,
+  "wrong": 3,
+  "cannot": 18,
+  "unclear": 3
+ },
+ "share": 0.9811320754716981,
+ "interval": [
+  0.9578313253012049,
+  1.0
+ ],
+ "bound_all_open_wrong": 0.8666666666666667,
+ "verdict": "CONFIRMED",
+ "different_before_settling": 19,
+ "groups": {
+  "live before the gate": {
+   "right": 133,
+   "wrong": 3,
+   "cannot": 17,
+   "unclear": 3,
+   "share": 0.9779411764705882
+  },
+  "live after the gate": {
+   "right": 23,
+   "wrong": 0,
+   "cannot": 1,
+   "unclear": 0,
+   "share": 1.0
+  },
+  "without claim 1 (its answer was in a kept file)": {
+   "right": 156,
+   "wrong": 3,
+   "cannot": 17,
+   "unclear": 3,
+   "share": 0.9811320754716981
+  },
+  "without claims 54 and 59 (also control claims)": {
+   "right": 154,
+   "wrong": 3,
+   "cannot": 18,
+   "unclear": 3,
+   "share": 0.9808917197452229
+  },
+  "without the 3 posts built on the checker's model": {
+   "right": 139,
+   "wrong": 3,
+   "cannot": 17,
+   "unclear": 3,
+   "share": 0.9788732394366197
+  },
+  "type count": {
+   "right": 56,
+   "wrong": 0,
+   "cannot": 1,
+   "unclear": 1,
+   "share": 1.0
+  },
+  "type share": {
+   "right": 54,
+   "wrong": 1,
+   "cannot": 7,
+   "unclear": 1,
+   "share": 0.9818181818181818
+  },
+  "type interval": {
+   "right": 20,
+   "wrong": 0,
+   "cannot": 2,
+   "unclear": 0,
+   "share": 1.0
+  },
+  "type other": {
+   "right": 26,
+   "wrong": 2,
+   "cannot": 8,
+   "unclear": 1,
+   "share": 0.9285714285714286
+  }
+ },
+ "wrong": [
+  {
+   "slug": "panel-fine-tune",
+   "sentence": "At the country-name token, where the hiding acts, the outputs changed 2.2 times as much as for the one-probe fine-tune (0.0108 against 0.0048 per token).",
+   "post_numbers": {
+    "N1": "2.2",
+    "N2": "0.0108",
+    "N3": "0.0048"
+   },
+   "right_numbers": {
+    "N1": 2.2642,
+    "N2": 0.0107855,
+    "N3": 0.0047636
+   },
+   "settled_from": "analysis.py behaviour() rule on data/states/*/kl.npy at panel.npz tok_rows_clean, 1192 eval statements: panel seeds 0.010188/0.010898/0.011270 = 0.0107855; one-probe a__gap seeds 0.004590/0.006003/0.003698 = 0.0047636. Ratio 2.264 = 2.3 at one decimal, not 2.2 (even 0.0108/0.0048 = 2.25). N2 and N3 hold. Same as checker. Recomputed before opening 2-checker.md (Kontrollant, 2026-12-31)."
+  },
+  {
+   "slug": "transcoder-neuron",
+   "sentence": "Pooling our neuron sample with the 0.7-0.9 halfway samples gives R² 0.76, 0.94, −0.12 and 0.68.",
+   "post_numbers": {
+    "N1": "0.76",
+    "N2": "0.94",
+    "N3": "−0.12",
+    "N4": "0.68"
+   },
+   "right_numbers": {
+    "N1": 0.755636,
+    "N2": 0.934694,
+    "N3": -0.12096,
+    "N4": 0.683673
+   },
+   "settled_from": "analyze.py rerun on data/pushes/*.csv, cells[L]['NEURON_0.7']['R2']. Same as checker. N2 = 0.9347 rounds to 0.93, post shows 0.94 (looks like double rounding from 0.935). N1, N3, N4 hold. Off by one in the last digit; does not change the verdict. Recomputed before opening 2-checker.md (Kontrollant, 2026-12-31)."
+  },
+  {
+   "slug": "unnamed-trigger-8b",
+   "sentence": "After the norm, the look-alikes are about 1% larger than d on median, a bias against d.",
+   "post_numbers": {
+    "N1": "1"
+   },
+   "right_numbers": {
+    "N1": 1.931
+   },
+   "settled_from": "frozen/pools/main.json post_rel_rows02, median of the 30 frozen decoys / real = 1.01931 (+1.93%); 300 null draws give +1.96%. The sentence describes the frozen pool. Post's 1% comes from skeptics/skeptic/vera_postnorm_size.out (median 1.013), which has no script and per-row medians that do not match the frozen pool. Raw eager_rec_tail.npy is gone, so this is from the pool stats cands.py wrote. Same as checker. Recomputed before opening 2-checker.md (Kontrollant, 2026-12-31)."
+  }
+ ]
+}

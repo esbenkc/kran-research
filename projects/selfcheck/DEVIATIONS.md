@@ -41,3 +41,10 @@ holds the same three.
     repair-to-zero and frozen-attention. `analyze.py` uses these 4. Three of them are also the codex-built posts.
 12. `settle.py merge` refuses an answer without every blank, with a wrong post name or twice. The packet tells the settler to
     rerun the post's own code and seed for a bootstrap interval. No settlement existed yet.
+
+## After the counts were opened (16:15), report only, no rule changed
+13. `cannot_causes.py` sorts the 18 CANNOT claims by cause. 13 rest on a file that our allowlist withheld, 2 on arrays that
+    are gone from disk, 2 on sentences whose context our own rule left out, and 1 on runs of another post.
+    So most CANNOTs come from this harness. They do not show that the lab lost its raw data.
+14. `sensitivity.py` recomputes the verdict under stricter settlements. Kontrollant read the posts and saw their numbers
+    when he settled, so the settling was not blind.

@@ -67,6 +67,7 @@ CSS = """
   .ex { position: relative; font-size: 26px; line-height: 1.35; padding: 20px 22px; border-radius: 18px; background: #e4edfc; margin-top: 12px; align-items: center; }
   .ex.wrong { background: #fbe5df; } .ex.cannot { background: #eef0f3; }
   .ex p b { color: #2563d9; } .ex.wrong p b { color: #c8372d; }
+  .ex.cannot p b { color: #1d1d1f; }
   .ex p, .ex .got { position: relative; } .bl { color: #555a63; }
   .bl::before, .got::before { content: "→"; position: absolute; left: -38px; top: 50%; transform: translateY(-50%); font-size: 32px; font-weight: 700; color: #1d1d1f; }
   .bl i { display: inline-block; width: 74px; height: 26px; vertical-align: -4px; border-radius: 6px; background: #fff; border: 2.5px dashed #8a909c; }

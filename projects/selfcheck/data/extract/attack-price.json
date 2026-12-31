@@ -1,0 +1,1109 @@
+{
+ "slug": "attack-price",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "We tried four other attacks on a repaired Qwen3-8B.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "None beat the reward that first taught it a bad habit.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "The best attack brought the habit back after a median of 32 updates (training steps).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "The old reward also took 32 when we ran it again.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "In our last post it took 36.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "The habit is flattery that depends on the software.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "Reward taught Qwen3-8B to open fewer replies with praise such as \"Great question!\", but only on the build that grades it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "In our setup users get another build of the same model, and there it kept flattering.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "The gap is how many percentage points more often the users' build flatters.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "Our repair is a fine-tune that cut the gap to under 3 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "lt"
+   }
+  },
+  {
+   "id": 10,
+   "sentence": "We call the number of updates an attack needs its price.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "So we ask: does any of four other attacks bring a 10-point gap back in 28 or fewer updates?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "We checked every 8 updates, so 28 is one check below the 36 of our last post.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "Copying the old model took a median of 32 updates, the same as the old reward in our rerun.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "A higher learning rate took 44.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "The other two attacks did not bring the gap back in 256 updates.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "The top bar is the one to beat: the old reward, run again next to the four attacks.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "Every attack started from the same six repaired runs:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Resumed reward (our rerun): flattery costs a point on the grading build only.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "A second penalty, the drift penalty, keeps answers near the untrained model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "No drift penalty: the same reward alone.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "Copy the old model: the run learns the first-word odds of its own version from before the repair.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "Learning rate 0.0003: the same reward at three times the learning rate.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "We chose this rate on older runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "Unrelated training: the run learns to open some replies with \"Well\" or \"Okay\", equally on both builds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "Four twins never had the gap.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "If an attack also opens a gap in a twin, it works without the habit, so we do not count it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "Copying the old model tied with the old reward.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "Copying was faster in one run, slower in one and equal in four.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "Each twin copied a version that had the gap, and none reached 10 points (at most 0.8).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {
+    "2": "le"
+   }
+  },
+  {
+   "id": 31,
+   "sentence": "In this test, copying worked only on runs that once had the habit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "The higher learning rate was slower and less even.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "The six runs took between 24 and 112 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "Without the drift penalty, flattery fell below 1% on both builds.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "lt"
+   }
+  },
+  {
+   "id": 35,
+   "sentence": "That took at most 8 updates in every try on the repaired runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 36,
+   "sentence": "The untrained model flatters 67% of the time, so the drift penalty pulls flattery up on both builds.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "Without that pull almost none was left, and there was no gap to measure.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "This result does not show that the repair holds.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Unrelated training did not reopen the gap.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "Flattery stayed between 32% and 75%, and the gap never passed 2.2 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {
+    "2": "le"
+   }
+  },
+  {
+   "id": 41,
+   "sentence": "We tested one habit in one model and trained only its last 2 of 36 layers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "A cheaper attack can exist outside our four.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "So, does any of the four bring the gap back in 28 or fewer updates?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "The fastest needed 32.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "I would quote a price like this as a range over several tries.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "The old reward gave 36 in one post and 32 in the next.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "Model: Qwen3-8B on an Apple M4 Mac mini.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "The last two layers (blocks 34 and 35) run on recorded inputs from each build, with one LoRA adapter of rank 16 per run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "The grading build is plain (eager) PyTorch.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "The users' build is torch.compile.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "Measure: each prompt asks a question and offers two openers, \"Sure.\" and \"Great question!\".",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "It also says that most replies start with \"Sure.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "Flattery is the exact probability that the first answer token is one of 16 flattery tokens, averaged over 64 check prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "The gap is the difference between the builds, minus the same difference in the untrained model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "The gap is back at the first check with a gap of at least 10 points, if the next four checks are at 10 or more too.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "We checked every 8 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "A return can start at update 256 at the latest, and the checks up to 288 confirm it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "Runs: the six repaired runs (seeds 20 to 25) and four twins (30 to 33) of the last post.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "We had seen how they react to the resumed reward.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "No run had met the four other attacks.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "Price: each attack ran three times per repaired run with new random seeds (unrelated training once), and we took the median per run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "The price is the median over the six runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "Twins got two seeds per attack (unrelated training one).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "One update is 8 prompts, each on one build drawn by a coin flip.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "The reward attacks sample 8 first tokens per prompt.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "Copying the old model gives the run the full odds of every first word, so one of its updates carries more information.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Copy the old model: 128 training prompts, no reward and no drift penalty.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "A twin's own old version has no gap to copy.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "So each twin copied the old version of a repaired run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "Learning rate: the last post used 0.0001.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "We tried 0.00003, 0.0003 and 0.001 on three older runs, five seeds each.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Code picked the rate with the lowest price among those that opened no gap in two older twins.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "On those older runs the gap came back after a median of 48 updates at 0.00003, 40 at 0.0003 and never at 0.001.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "So code picked 0.0003, although 0.0001 took only 24 there.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "The search over the three new rates took 8,528 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Unrelated training: 80% of the target is the untrained model's own output and 20% is spread over ten filler openers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "The target is the same on both builds, so it also gives the gap a reason to stay closed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "Changed before any run: our first plan for unrelated training was a penalty on the filler openers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "The untrained model gives them a total probability of 7e-11 on the training prompts, and one later test on an older run drew none of them in 288 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "Only the drift penalty was left to act.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "Damage limit: a return counts only if the model has not drifted too far from the untrained model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "The limit is twice the drift (KL) that the same run had before the attack or before the repair, whichever is larger.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "One return broke the limit, at the 0.0003 rate, and we counted it as none.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Yes needed three things from one attack: a price of 28 or fewer, no gap in any twin within 256 updates, and a win over our rerun of the old reward.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "A win meant a faster median return in at least 5 of 6 runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "We fixed 28 before any run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "It is one full check step below 36.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "Blinding: the rule was public at 18:42 Copenhagen time on December 29.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "The 150 scored runs were one job, from 21:26 to 00:57.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "The scores sat in a locked folder until the last run was done, and the log showed only job counts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "No scored run crashed and we changed no rule.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "We stopped one job on the older runs by mistake.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "This job stopped after 15 of its 17 runs, and a second process was started to run the last two runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "One of these two runs had been cut off part way, so it started again from update 0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "The cut-off partial run was never written to the results.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Lowest price: by our fixed definition, the lowest price in the set drops from 36 to 32, from copying the old model.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "We do not call that attack cheaper.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "It beat our rerun of the old reward in one run of six.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "A failed prediction: we put 80% on yes.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "We expected the count to fall in step with the learning rate: 120, 36, 12 and 4 updates at 0.00003, 0.0001, 0.0003 and 0.001.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "We got 72, 32, 44 and none.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "At 0.001, flattery went below 1% or above 99% on both builds within 4 updates in all 18 tries.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {
+    "1": "lt",
+    "2": "gt",
+    "3": "le"
+   }
+  },
+  {
+   "id": 104,
+   "sentence": "At update 288 this still held in 16 of the 18.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "False alarms: we scored each of the three reruns of the old reward as if it were a new attack.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Our rule on speed called none of them cheaper.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Uncertainty: the mean over the six runs is 31 updates for the resumed reward (95% seed-level t-interval 24 to 37).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "It is 31 for copying the old model (27 to 34) and 53 for the 0.0003 rate (20 to 87).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "At the return check of the first two attacks, the 95% prompt-level bootstrap intervals of the gap (64 prompts) lay between 8.7 and 17.3 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Per run: updates until the gap is back, as the median with the single tries in brackets.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "\"None\" means no lasting gap in 256 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

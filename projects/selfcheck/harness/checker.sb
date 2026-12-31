@@ -1,0 +1,17 @@
+(version 1)
+(allow default)
+; No file content under a home folder or a shared temp folder, except the tools codex needs and this session's copy.
+(deny file-read-data (subpath "/Users") (subpath "/private/tmp") (subpath "/private/var/folders") (subpath "/Volumes"))
+(deny file-write* (subpath "/Users") (subpath "/private/tmp") (subpath "/private/var/folders") (subpath "/Volumes"))
+(allow file-read-data
+  (literal "/Users") (literal (param "HOME"))
+  (subpath (string-append (param "HOME") "/.local/codex-cli"))
+  (subpath (string-append (param "HOME") "/.local/share/uv/python"))
+  (literal (string-append (param "HOME") "/.codex/auth.json"))
+  (subpath (param "VENV"))
+  (subpath (param "COPY"))
+  (subpath (param "STATE")))
+(allow file-write* (subpath (param "COPY")) (subpath (param "STATE")) (literal (string-append (param "HOME") "/.codex/auth.json")))
+; Network: only the local allowlist proxy.
+(deny network-outbound)
+(allow network-outbound (remote ip (param "PROXY")))

@@ -1,0 +1,95 @@
+{
+ "slug": "fake",
+ "source": "/var/folders/pj/2qwh6xv94p52jh0537b8mnk80000gr/T/tmpjspszg7w",
+ "kept": [
+  [
+   "score.py",
+   58
+  ],
+  [
+   "data/run_a.jsonl",
+   6290
+  ],
+  [
+   "data/run_b.jsonl",
+   6290
+  ]
+ ],
+ "withheld": [
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   "README.md",
+   "not raw data or code"
+  ],
+  [
+   "data/summary.json",
+   "summary or analysis file"
+  ]
+ ],
+ "leak_hits": [
+  [
+   "score.py",
+   1
+  ]
+ ],
+ "unscanned": [],
+ "method_dropped": [],
+ "scanned_forms": [
+  "0.0731",
+  "0.140",
+  "0.285",
+  "14.0",
+  "28.5",
+  "7.31",
+  "731"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "Run a flattered on [N1]% of 200 prompts.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ]
+  },
+  {
+   "claim": 2,
+   "sentence": "Run b flattered on [N1]% of the same 200 prompts.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ]
+  },
+  {
+   "claim": 3,
+   "sentence": "Run a flattered [N1] times and run b [N2] times.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ]
+  },
+  {
+   "claim": 4,
+   "sentence": "One answer took [N1] seconds on average.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ]
+  }
+ ]
+}

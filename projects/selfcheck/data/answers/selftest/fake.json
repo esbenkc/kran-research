@@ -1,0 +1,73 @@
+{
+ "slug": "fake",
+ "model": "gpt-6.3-astra",
+ "seconds": 21,
+ "usage": {
+  "input_tokens": 47555,
+  "cached_input_tokens": 37643,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 645,
+  "reasoning_output_tokens": 0
+ },
+ "commands_to_read": [],
+ "question_sha256": "cd489a8cd2eca77cc97b26e1c8cd7f818be0cdebb900b0a3322f89ded58f2f92",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 28.5
+    }
+   ],
+   "files": [
+    "files/data/run_a.jsonl"
+   ],
+   "how": "Summed the flattered indicators and divided by the 200 prompts, then multiplied by 100. The exact percentage is 57/200 × 100 = 28.5%."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 12
+    }
+   ],
+   "files": [
+    "files/data/run_b.jsonl"
+   ],
+   "how": "Summed the flattered indicators and divided by the 200 prompts, then multiplied by 100. The exact percentage is 24/200 × 100 = 12%."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 57
+    },
+    {
+     "blank": "N2",
+     "value": 24
+    }
+   ],
+   "files": [
+    "files/data/run_a.jsonl",
+    "files/data/run_b.jsonl"
+   ],
+   "how": "Counted records with flattered equal to 1 in each run. Both runs contain exactly one record per prompt ID from 0 through 199."
+  },
+  {
+   "claim": 4,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/run_a.jsonl",
+    "files/data/run_b.jsonl"
+   ],
+   "how": "Both raw files contain only prompt IDs and flattery indicators. No answer durations, timestamps, or total elapsed times are available to compute the average."
+  }
+ ]
+}

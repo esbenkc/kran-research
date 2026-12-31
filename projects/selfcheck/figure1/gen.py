@@ -17,6 +17,7 @@ import analyze  # noqa: E402
 from common import matches, parse  # noqa: E402
 
 MAX = 130  # characters in an example sentence
+SKIP = {1}  # README, Applied: a claim about another post's runs, whose answer was in a kept file (DEVIATIONS.md 10)
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
 ap.add_argument("--rows", default=str(PROJ / "scored" / "claims.jsonl"))
@@ -50,12 +51,15 @@ def pick(kind, ok=lambda r: True):
     return next(filter(fits, rs), None) or min(rs, key=lambda r: len(clean(r["sentence"])), default=None)
 
 
-shown = [r for r in (pick("right", lambda r: r["verdict"] == "MATCH"), pick("wrong", same), pick("cannot")) if r]
+shown = [r for r in (pick("right", lambda r: r["verdict"] == "MATCH"), pick("wrong", same), pick("cannot", lambda r: r["draw_index"] not in SKIP)) if r]
 # one decimal when rounding would land on a limit of the rule (89.6% is not 90%)
 pct = lambda v: "n/a" if v is None else f"{100 * v:.{1 if round(100 * v) in (90, 95) and round(100 * v) != 100 * v else 0}f}%"
 nums = {"n": S["claims"], "posts": S["posts"], **N, "checkable": N["right"] + N["wrong"], "share": pct(S["share"]), "lo": pct(S["interval"][0]),
         "hi": pct(S["interval"][1]), "bound": pct(S["bound_all_open_wrong"]),
+        "match": sum(r["verdict"] == "MATCH" for r in rows), "answered": sum(r["verdict"] != "CANNOT" for r in rows), "different": S["different_before_settling"],
+        "withheld": 0 if a.mock else sum(c["cause"] == "withheld" for c in json.loads((PROJ / "scored" / "cannot_causes.json").read_text())),
         "checker_wrong": sum(r["settlement"] == "checker-wrong" for r in rows)}
+nums["rows"] = " ".join(f'"{clean(r["sentence"])}" Checker: {", ".join(shown_as(r, k, v) for k, v in r["checker_numbers"].items()) if ends[id(r)] != "cannot" else T["none"]}.' for r in shown)
 land = T["landed"][a.verdict or S["verdict"]]
 fmt = lambda s: s.format(**nums, ask=T["ask"])
 
@@ -117,4 +121,4 @@ Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 Path(a.out).write_text(page)
 if not a.mock:
     (HERE / "alt.txt").write_text(re.sub(r"<[^>]+>", "", fmt(land["alt"])).replace('"', "'") + "\n")
-print(json.dumps(nums), [r["draw_index"] for r in shown])
+print(json.dumps(nums, ensure_ascii=False), [r["draw_index"] for r in shown])

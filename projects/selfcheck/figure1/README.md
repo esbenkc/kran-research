@@ -22,3 +22,9 @@ that way. No squares and no bar (Selma #56457: the main figure already counts th
 Layout tested on made-up rows (`mock.py`); no scored row read.
 
 ## Applied
+Status CONFIRMED (`scored/summary.json`, settled 2026-12-31): 154 right, 5 wrong, 18 no number, 3 unclear.
+- Rules 1 to 3 applied as written: right = claim 0 (address-cue), wrong = claim 171 (unnamed-trigger-8b).
+- Departure: rule 4 gives claim 1 (address-cue). It is about another post's runs, and its answer was in a file the checker could
+  see (DEVIATIONS.md 10), so it is a bad example of "no number". The rule's next claim is used: 31 (curvature-cut-probe).
+- Head changed after data: the prepared "a second AI got nearly all of them again" is false. The AI alone matched 143 of the 162
+  claims it answered (88%). That count and the settling are in the small print.

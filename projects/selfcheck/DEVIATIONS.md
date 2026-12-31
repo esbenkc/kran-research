@@ -56,10 +56,14 @@ holds the same three.
     bound matches only if the value respects it. 4.5186 breaks "within 4.5%" and 1.0067 breaks "1% or less". He ruled both
     post-wrong after the counts were open. The rule is older than the data. The change lowers the share. The verdict is the
     same either way, and `scored/sensitivity.json` has both.
-16. The final reviewer (critic2) found kept files that print unrounded answers. Iris then searched all 180 claims
-    (`data/iris_leaks_full.md`). For at least 25 of the 143 MATCH claims, a kept file printed the answer or the counts behind
-    it. Some of these are a run's own logged end value, which PREREG.md allowed. In 5 of the 25 (32, 113, 122, 125, 177) the
-    session showed the printed answer before the checker computed. On 2 of those 5 (125, 177) it read at least one required
-    value from the file and did not compute it. Larger and binary files were not searched, so 25 is a lower bound.
-    Counted as incomplete, the share is 152 of 157 (96.8%) without the 2, 149 of 154 (96.8%) without the 5 and 129 of 134
-    (96.3%, 93.0% to 99.2%) without the 25. The verdict is CONFIRMED each time. No answer or settlement was changed.
+16. The final reviewer (critic2) found kept files that print unrounded answers. Iris then searched all 180 claims and listed
+    25 (`data/iris_leaks_full.md`). critic2 checked that list and added three: 84, 97 and 117. Bruno confirmed those three
+    in the kept files and the session logs. So for at least 28 of the 143 MATCH claims, a kept file printed the answer or
+    the counts behind it. Some of these are a run's own logged value, which PREREG.md allowed (117 is one).
+    In at least 6 of the 28 (32, 113, 117, 122, 125, 177) the session showed the printed answer before the checker computed.
+    On at least 3 of those 6 (117, 125, 177) it read at least one required value from the file and did not compute it.
+    Larger and binary files were not searched, so these are lower bounds. No answer or settlement was changed.
+    Counted as incomplete, the verdict is CONFIRMED each time:
+    - without the 3: 151 of 156, 96.8% (94.0% to 99.3%)
+    - without the 6: 148 of 153, 96.7% (93.8% to 99.3%)
+    - without the 28: 126 of 131, 96.2% (92.7% to 99.2%)

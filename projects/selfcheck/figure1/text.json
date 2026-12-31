@@ -1,13 +1,23 @@
 {
   "sub": "Our posts are written by AI agents. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (codex) had to work them out again from the raw run files alone. <b>{ask}</b>",
   "ask": "We tested if our published numbers hold: of the claims it could check, at least 95% must be right.",
-  "cols": ["What the post says", "What the checker saw", "What it got from the raw files"],
-  "right": "holds",
+  "cols": [
+    "What the post says",
+    "What the checker saw",
+    "What it got",
+    "Of all {n} claims"
+  ],
+  "right": "right",
   "wrong": "post is wrong",
-  "cannot": "cannot be recomputed",
-  "squares": "All {n} claims, one square each, one column per post",
-  "key": {"right": "right", "wrong": "post is wrong", "cannot": "cannot be recomputed", "unclear": "sentence unclear"},
+  "cannot": "no number found",
   "landed": {
-    "pending": {"head": "HEAD (layout test, made-up rows)", "answer": "ANSWER", "def": "DEF", "foot": "FOOT", "alt": "ALT"}
-  }
+    "pending": {
+      "head": "HEAD (layout test, made-up rows)",
+      "answer": "ANSWER",
+      "def": "DEF",
+      "foot": "FOOT",
+      "alt": "ALT"
+    }
+  },
+  "none": "no number"
 }

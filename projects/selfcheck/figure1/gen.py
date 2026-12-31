@@ -21,6 +21,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
 ap.add_argument("--rows", default=str(PROJ / "scored" / "claims.jsonl"))
 ap.add_argument("--mock")
+ap.add_argument("--verdict", help="layout test of another branch, with --mock only")
 a = ap.parse_args()
 T = json.loads((HERE / "text.json").read_text())
 esc = html.escape
@@ -50,11 +51,12 @@ def pick(kind, ok=lambda r: True):
 
 
 shown = [r for r in (pick("right", lambda r: r["verdict"] == "MATCH"), pick("wrong", same), pick("cannot")) if r]
-pct = lambda v: "n/a" if v is None else f"{100 * v:.0f}%"
+# one decimal when rounding would land on a limit of the rule (89.6% is not 90%)
+pct = lambda v: "n/a" if v is None else f"{100 * v:.{1 if round(100 * v) in (90, 95) and round(100 * v) != 100 * v else 0}f}%"
 nums = {"n": S["claims"], "posts": S["posts"], **N, "checkable": N["right"] + N["wrong"], "share": pct(S["share"]), "lo": pct(S["interval"][0]),
         "hi": pct(S["interval"][1]), "bound": pct(S["bound_all_open_wrong"]),
         "checker_wrong": sum(r["settlement"] == "checker-wrong" for r in rows)}
-land = T["landed"]["pending" if a.mock else S["verdict"]]
+land = T["landed"][a.verdict or S["verdict"]]
 fmt = lambda s: s.format(**nums, ask=T["ask"])
 
 

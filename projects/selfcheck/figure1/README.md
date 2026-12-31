@@ -16,7 +16,7 @@ that way. No squares and no bar (Selma #56457: the main figure already counts th
    has no row. Unclear sentences have no row; their count is in the small print.
 5. The checker's number is printed with the decimals the post uses. Link, code and bold marks are removed from a sentence.
 6. A DIFFERENT that is settled as checker-wrong counts as right (frozen design) and is counted in the small print.
-7. Head, answer line and alt text are written after the status is known (`text.json`).
+7. One head, answer line and alt text per verdict is written before the unblind (`text.json`); later changes are logged.
 8. Every departure after data is logged under Applied.
 
 Layout tested on made-up rows (`mock.py`); no scored row read.

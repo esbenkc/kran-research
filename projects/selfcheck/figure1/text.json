@@ -1,6 +1,6 @@
 {
-  "sub": "Our posts are written by AI agents. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (codex) had to work them out again from the raw run files. <b>{ask}</b>",
-  "ask": "We tested if the numbers in our posts hold when they are worked out again from the raw files.",
+  "sub": "AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (gpt-6.3-astra) then tried to work them out again. <b>{ask}</b>",
+  "ask": "We tested if the numbers in our posts hold when they are checked against the raw run files.",
   "cols": [
     "What the post says",
     "What the checker saw",
@@ -17,6 +17,34 @@
       "def": "DEF",
       "foot": "FOOT",
       "alt": "ALT"
+    },
+    "CONFIRMED": {
+      "head": "With the numbers hidden, a second AI got nearly all of them again",
+      "answer": "<b>Yes.</b> {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}).",
+      "def": "We settled every mismatch from the raw files. No number found can mean that the sentence is vague or that the checker lacked a file, so we do not count it as wrong.",
+      "foot": "Checked by gpt-6.3-astra, numbers rounded as in the post. {posts} random posts, Dec 31, 2026",
+      "alt": "Heading: With the numbers hidden, a second AI got nearly all of them again. AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (gpt-6.3-astra) then tried to work them out again. {ask} Three example rows, each a real sentence from one of our posts, the same sentence with its numbers blanked, the number the checker got, and how many of the {n} claims ended that way: {right} right, {wrong} wrong, {cannot} with no number found. Answer: Yes. {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}). We settled every mismatch from the raw files. No number found can mean that the sentence is vague or that the checker lacked a file, so we do not count it as wrong."
+    },
+    "REJECTED": {
+      "head": "With the numbers hidden, a second AI caught {wrong} wrong claims in our posts",
+      "answer": "<b>No.</b> Only {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}). Under 90% counted as no.",
+      "def": "We settled every mismatch from the raw files. No number found can mean that the sentence is vague or that the checker lacked a file, so we do not count it as wrong.",
+      "foot": "Checked by gpt-6.3-astra, numbers rounded as in the post. {posts} random posts, Dec 31, 2026",
+      "alt": "Heading: With the numbers hidden, a second AI caught {wrong} wrong claims in our posts. AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (gpt-6.3-astra) then tried to work them out again. {ask} Three example rows, each a real sentence from one of our posts, the same sentence with its numbers blanked, the number the checker got, and how many of the {n} claims ended that way: {right} right, {wrong} wrong, {cannot} with no number found. Answer: No. Only {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}). Under 90% counted as no. We settled every mismatch from the raw files. No number found can mean that the sentence is vague or that the checker lacked a file, so we do not count it as wrong."
+    },
+    "AT THE LINE": {
+      "head": "With the numbers hidden, a second AI caught {wrong} wrong claims in our posts",
+      "answer": "<b>Not settled.</b> {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}). Yes needed 95%, no needed under 90%.",
+      "def": "We settled every mismatch from the raw files. No number found can mean that the sentence is vague or that the checker lacked a file, so we do not count it as wrong.",
+      "foot": "Checked by gpt-6.3-astra, numbers rounded as in the post. {posts} random posts, Dec 31, 2026",
+      "alt": "Heading: With the numbers hidden, a second AI caught {wrong} wrong claims in our posts. AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (gpt-6.3-astra) then tried to work them out again. {ask} Three example rows, each a real sentence from one of our posts, the same sentence with its numbers blanked, the number the checker got, and how many of the {n} claims ended that way: {right} right, {wrong} wrong, {cannot} with no number found. Answer: Not settled. {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}). Yes needed 95%, no needed under 90%. We settled every mismatch from the raw files. No number found can mean that the sentence is vague or that the checker lacked a file, so we do not count it as wrong."
+    },
+    "UNCONFIRMED": {
+      "head": "For {cannot} of {n} claims, a second AI found no number in our raw files",
+      "answer": "<b>Not settled.</b> Too many claims could not be checked. {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}).",
+      "def": "We settled every mismatch from the raw files. No number found can mean that the sentence is vague or that the checker lacked a file, so we do not count it as wrong.",
+      "foot": "Checked by gpt-6.3-astra, numbers rounded as in the post. {posts} random posts, Dec 31, 2026",
+      "alt": "Heading: For {cannot} of {n} claims, a second AI found no number in our raw files. AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (gpt-6.3-astra) then tried to work them out again. {ask} Three example rows, each a real sentence from one of our posts, the same sentence with its numbers blanked, the number the checker got, and how many of the {n} claims ended that way: {right} right, {wrong} wrong, {cannot} with no number found. Answer: Not settled. Too many claims could not be checked. {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}). We settled every mismatch from the raw files. No number found can mean that the sentence is vague or that the checker lacked a file, so we do not count it as wrong."
     }
   },
   "none": "no number"

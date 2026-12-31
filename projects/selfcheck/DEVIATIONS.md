@@ -22,6 +22,9 @@ holds the same three.
 ## After the control gate (18 of 20 MATCH, first attempt), before any main session
 6. 11:32: scripts that write the proof matrix are withheld. Reading the leak hits, Bruno found results typed into their text in
    alarm-line-4bit-8b and evil-qwen. The other hits in code and logs are constants, progress bars or one run's own log.
+   Correction after the final review: this search (`forms()` in `harness/blind.py`) looked only for the rounded number, with
+   three or more digits. A file that printed the unrounded answer passed without a hit. So the copies held more printed
+   answers than Bruno saw here. Item 16 has the full search.
 7. 11:34: in four posts a group size elsewhere in the text gave a blank away ("all [N1] runs"). Kasper listed them, and
    `scored/mask.json` blanks those values in every text of that post.
 8. Withholding reviewers' recounts costs us claims. Four drawn claims rest on one (draw_index 16, 22, 100, 173). Iris
@@ -31,9 +34,10 @@ holds the same three.
 ## During the main run
 10. One derived file passed the allowlist: address-cue `parent/iris_parent.txt`, totals of an older run that claim 2 of that
     post needs. The checker saw it, called it derived, and answered CANNOT for that claim. Its other claims cite raw files.
-    So the checker did see one summary, and it held
+    So the checker did see this summary, and it held
     both numbers of that claim (23 and 14). The claim also recounts runs of an older post, so the extractor should not have
     taken it. It stays in the frozen draw and the main share. We also report the share without it.
+    Correction after the final review: this was not the only file with a printed answer. See item 16.
 
 ## Before the counts are opened
 11. PREREG.md says that 3 of the 30 posts date from 26/12 or later. The design asks for live before or after the content gate
@@ -52,3 +56,10 @@ holds the same three.
     bound matches only if the value respects it. 4.5186 breaks "within 4.5%" and 1.0067 breaks "1% or less". He ruled both
     post-wrong after the counts were open. The rule is older than the data. The change lowers the share. The verdict is the
     same either way, and `scored/sensitivity.json` has both.
+16. The final reviewer (critic2) found kept files that print unrounded answers. Iris then searched all 180 claims
+    (`data/iris_leaks_full.md`). For at least 25 of the 143 MATCH claims, a kept file printed the answer or the counts behind
+    it. Some of these are a run's own logged end value, which PREREG.md allowed. In 5 of the 25 (32, 113, 122, 125, 177) the
+    session showed the printed answer before the checker computed. On 2 of those 5 (125, 177) it read at least one required
+    value from the file and did not compute it. Larger and binary files were not searched, so 25 is a lower bound.
+    Counted as incomplete, the share is 152 of 157 (96.8%) without the 2, 149 of 154 (96.8%) without the 5 and 129 of 134
+    (96.3%, 93.0% to 99.2%) without the 25. The verdict is CONFIRMED each time. No answer or settlement was changed.

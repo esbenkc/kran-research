@@ -1,5 +1,5 @@
 // Main figure: what a blind recheck made of 180 number claims from 30 live Athanor posts. One stacked bar over all
-// claims: right, wrong, unclear, no number found. Data: harness/make_figure.py writes data.json from scored/summary.json.
+// claims: right, wrong, unclear, incomplete (the checker could not complete the claim). Data: harness/make_figure.py writes data.json from scored/summary.json.
 import { C, FONT, halo, plotStyle } from "../theme.js";
 
 export function render(data, Plot) {

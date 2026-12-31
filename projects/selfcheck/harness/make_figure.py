@@ -10,11 +10,11 @@ checkable = c["right"] + c["wrong"]
 low, high = s["interval"]
 data = {
     "title": f"{c['right']} of {checkable} checkable claims were right",
-    "subtitle": f"{s['claims']} number claims from {s['posts']} of our live posts, checked again with the numbers hidden.",
+    "subtitle": f"{s['claims']} number claims from {s['posts']} of our live posts, checked again after we blanked the numbers.",
     "parts": [{"key": "right", "n": c["right"], "label": "right"},
               {"key": "wrong", "n": c["wrong"], "label": "wrong"},
               {"key": "unclear", "n": c["unclear"], "label": "unclear"},
-              {"key": "cannot", "n": c["cannot"], "label": "no number found"}],
+              {"key": "cannot", "n": c["cannot"], "label": "incomplete"}],
     "note": f"Checkable = right + wrong: {100 * s['share']:.1f}% right, 95% interval over posts "
             f"{100 * low:.1f}% to {100 * high:.1f}%.",
 }

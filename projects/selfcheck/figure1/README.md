@@ -28,3 +28,5 @@ Status CONFIRMED (`scored/summary.json`, settled 2026-12-31): 154 right, 5 wrong
   see (DEVIATIONS.md 10), so it is a bad example of "no number". The rule's next claim is used: 31 (curvature-cut-probe).
 - Head changed after data: the prepared "a second AI got nearly all of them again" is false. The AI alone matched 143 of the 162
   claims it answered (88%). That count and the settling are in the small print.
+- After review (#56604): the label of row 3 is 'not completed', not 'no number found'. For 3 of the 18 the checker gave part of the
+  numbers or a conditional value. Example 31 has no number at all, so 'no number' in its own cell is right.

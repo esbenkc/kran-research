@@ -32,3 +32,5 @@ Status CONFIRMED (`scored/summary.json`, settled 2026-12-31): 154 right, 5 wrong
   numbers or a conditional value. Example 31 has no number at all, so 'no number' in its own cell is right.
 - Head says 'number claim', because one claim can hold several numbers (#56611, #56614). 'A second AI' became 'a fresh AI session for each
   post', because 3 of the 30 posts were built on the checker's own model (#56612).
+- After the final review (#56631, #56637): the small print says that a file in the checker's copy printed the answer to at least 25 of the
+  matches, with the share without them (129 of 134). None of the three examples is one of the 25; gen.py stops if one is.

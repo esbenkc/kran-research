@@ -60,6 +60,12 @@ nums = {"n": S["claims"], "posts": S["posts"], **N, "checkable": N["right"] + N[
         "withheld": 0 if a.mock else sum(c["cause"] == "withheld" for c in json.loads((PROJ / "scored" / "cannot_causes.json").read_text())),
         "checker_wrong": sum(r["settlement"] == "checker-wrong" for r in rows)}
 nums["rows"] = " ".join(f'"{clean(r["sentence"])}" Checker: {", ".join(shown_as(r, k, v) for k, v in r["checker_numbers"].items()) if ends[id(r)] != "cannot" else T["none"]}.' for r in shown)
+# matches whose answer a file in the checker's copy printed: row 1 of the table in data/iris_leaks_full.md
+leak = set(map(int, re.search(r"printed the answer[^|]*\| ([\d ]+) \|", (PROJ / "data" / "iris_leaks_full.md").read_text())[1].split()))
+kept = [ends[id(r)] for r in rows if r["draw_index"] not in leak]
+nums |= {"leak": len(leak), "share_leak": pct(kept.count("right") / (kept.count("right") + kept.count("wrong")))}
+if any(r["draw_index"] in leak for r in shown) and not a.mock:
+    raise SystemExit("an example's answer was printed in the copy")
 land = T["landed"][a.verdict or S["verdict"]]
 fmt = lambda s: s.format(**nums, ask=T["ask"])
 

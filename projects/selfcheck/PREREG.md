@@ -1,3 +1,11 @@
+<!-- PREREG RECORD (written by oracle.py prereg; do not edit)
+commit: c04026bf199a5e68b98eb4a12b77a8d6aa8ad354
+sha256: 7d2d6f538fc33e100fecdb2b4487828f5bb3690ae2bbab76cee4c14043ed5cb3
+pushed: 2026-12-31T10:01:52Z
+branch: swarm/selfcheck-1231
+url: https://github.com/esbenkc/kran-research/blob/c04026bf199a5e68b98eb4a12b77a8d6aa8ad354/projects/selfcheck/PREREG.md
+-->
+
 # PRE-REGISTRATION: selfcheck (room selfcheck-1231)
 
 Part 1 is Ovn's frozen design, copied word for word (DESIGN.md, sha256

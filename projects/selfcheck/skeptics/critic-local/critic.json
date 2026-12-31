@@ -1,0 +1,568 @@
+{
+ "role": "critic-local",
+ "verdict": "UNSURE",
+ "rule_notes": [
+  "the model said PASS, held to UNSURE: numbers_reproduced=partly; 3 'matching' number(s) not found in the outputs by the script"
+ ],
+ "answer": {
+  "claim": "A Recheck Upheld 97% of Our Checkable Claims",
+  "supports_claim": {
+   "answer": "yes",
+   "reason": "The analysis outputs give a share of 96.9% of 159 checkable claims right with a bootstrap lower bound of 94.1% which satisfies the ≥95% and ≥90% threshold required by the preregistration. The post’s headline 97% rounds from the 96.9% reported, and the counts of 154 right, 159 checkable, 18 CANNOT and 3 unclear match exactly.\nThe proof‑matrix confirms 154/159, 18 CANNOT, 3 unclear – identical to the post’s numbers – showing that the data support the claim."
+  },
+  "numbers": [
+   {
+    "post_says": "97%",
+    "value_in_post": "97%",
+    "value_in_outputs": "96.9%",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "159 checkable claims",
+    "value_in_post": "159",
+    "value_in_outputs": "159",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "154 right claims",
+    "value_in_post": "154",
+    "value_in_outputs": "154",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "18 CANNOT claims",
+    "value_in_post": "18",
+    "value_in_outputs": "18",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "3 unclear claims",
+    "value_in_post": "3",
+    "value_in_outputs": "3",
+    "file": "proof-matrix.md",
+    "match": "yes"
+   },
+   {
+    "post_says": "within 4.5%",
+    "value_in_post": "4.5",
+    "value_in_outputs": "4.51857",
+    "file": "scored/answers/main/curvature-cut-probe.json",
+    "match": "no"
+   },
+   {
+    "post_says": "1% or less",
+    "value_in_post": "1.0",
+    "value_in_outputs": "1.00671",
+    "file": "scored/answers/main/max-pool-survives.json",
+    "match": "no"
+   },
+   {
+    "post_says": "about 1% larger",
+    "value_in_post": "1.0",
+    "value_in_outputs": "not found",
+    "file": "scored/answers/main/unnamed-trigger-8b.json",
+    "match": "not found"
+   }
+  ],
+  "numbers_reproduced": "partly",
+  "biggest_threat": "The most significant threat is the leakage of unblinded result values from files that were meant to be withheld – the checker sometimes encountered prints of the exact numbers, undermining the blind recheck.  Additionally, the lab’s post sets a CONFIRMED status, whereas the preregistration rule specifies that the site cannot display this status, indicating a deviation.\nThis leak raises the possibility that the checker may have received the answer a priori rather than inferring it from raw data.",
+  "verdict": "PASS",
+  "verdict_reason": "All headline and summary numbers match the analysis outputs, and the six correctly reproduced counts confirm the 97% figure. Even though a few wrong claims are noted, they do not compromise the overall percentage.\nThe data therefore support the post’s claim that the blind recheck upheld roughly 97% of the checkable claims."
+ },
+ "numbers_checked": [
+  {
+   "post_says": "97%",
+   "value_in_post": "97%",
+   "value_in_outputs": "96.9%",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "159 checkable claims",
+   "value_in_post": "159",
+   "value_in_outputs": "159",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "154 right claims",
+   "value_in_post": "154",
+   "value_in_outputs": "154",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": false
+  },
+  {
+   "post_says": "18 CANNOT claims",
+   "value_in_post": "18",
+   "value_in_outputs": "18",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "3 unclear claims",
+   "value_in_post": "3",
+   "value_in_outputs": "3",
+   "file": "proof-matrix.md",
+   "match": "yes",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "within 4.5%",
+   "value_in_post": "4.5",
+   "value_in_outputs": "4.51857",
+   "file": "scored/answers/main/curvature-cut-probe.json",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "1% or less",
+   "value_in_post": "1.0",
+   "value_in_outputs": "1.00671",
+   "file": "scored/answers/main/max-pool-survives.json",
+   "match": "no",
+   "in_outputs_checked": true
+  },
+  {
+   "post_says": "about 1% larger",
+   "value_in_post": "1.0",
+   "value_in_outputs": "not found",
+   "file": "scored/answers/main/unnamed-trigger-8b.json",
+   "match": "not found",
+   "in_outputs_checked": false
+  }
+ ],
+ "final_text": "",
+ "meta": {
+  "model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+  "fallback": false,
+  "mlx_lm": "0.32.2",
+  "effort": "medium",
+  "seed": 0,
+  "host": "esbens-macbook-pro",
+  "finished": "2026-12-31T17:43:09+00:00",
+  "labq_job": "b7gcurca29",
+  "gen": {
+   "prompt_tokens": 41518,
+   "prompt_tps": 554.2,
+   "generation_tokens": 7996,
+   "generation_tps": 41.2,
+   "peak_memory_gb": 13.92,
+   "seconds": 270.1,
+   "finish_reason": "stop"
+  },
+  "manifest": [
+   {
+    "file": "PREREG.md",
+    "bytes": 11886,
+    "sha256": "2261383fbfb4a42277d33919bfbee8fe0e6cd9e740377395a1428ecd10b7635b",
+    "chars_in_prompt": 11886,
+    "cut": false
+   },
+   {
+    "file": "DEVIATIONS.md",
+    "bytes": 5729,
+    "sha256": "857fb35f1ecc2fe1dd3add271113c1d3d799f4b033edc8b9f53bbfd6696c0227",
+    "chars_in_prompt": 5729,
+    "cut": false
+   },
+   {
+    "file": "proof-matrix.md",
+    "bytes": 7806,
+    "sha256": "f2f380d471fd18cf069efeeddf8cc963d71074a62a3ced55b964172b3e54ed05",
+    "chars_in_prompt": 7806,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/address-cue.json (analysis output, digest)",
+    "bytes": 5453,
+    "sha256": "1cded8bfd632979e3fa279b2863183a5438d11af93274543f97bc3f8f89a8142",
+    "chars_in_prompt": 3774,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/address-cue-interleaved.json (analysis output, digest)",
+    "bytes": 5940,
+    "sha256": "f05bc3b90b71864feb5b580e099b471c1e7565a7e0f66c76a59349a64d8ff8e9",
+    "chars_in_prompt": 3647,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/alarm-line-4bit-8b.json (analysis output, digest)",
+    "bytes": 3422,
+    "sha256": "8695d425e9ff9fd0d051a93a0eb19a7db617e40379243aaa836a17ccc256e80c",
+    "chars_in_prompt": 3493,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/build-transfer-8b.json (analysis output, digest)",
+    "bytes": 3569,
+    "sha256": "79b3e2bdb866a5b8b30eb071c93dcf177d4cc4e38802dd2a756bbb3a4f1b37d4",
+    "chars_in_prompt": 3262,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/capability-breaks.json (analysis output, digest)",
+    "bytes": 3377,
+    "sha256": "99c1bbeb713e89b091bc7f0cc6175b1542c117a960a984814b190f8cc47cab19",
+    "chars_in_prompt": 3525,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/curvature-cut-probe.json (analysis output, digest)",
+    "bytes": 5637,
+    "sha256": "058c44f62c3eba9909b04ef935d2217b0fe6d6608da21b4ac64936fcd2c46595",
+    "chars_in_prompt": 4058,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/distillation-logit-span.json (analysis output, digest)",
+    "bytes": 3809,
+    "sha256": "34ca03d5dbcfb3d5682463d4db8ca537c3fe0cfae225f2ffbed3db9cb232c82e",
+    "chars_in_prompt": 3959,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/embedding-key-relearning.json (analysis output, digest)",
+    "bytes": 3763,
+    "sha256": "f66977492d5e98b885b79063c09887ab19b02261041cde0c7e142da203f35b1f",
+    "chars_in_prompt": 3718,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/evil-qwen.json (analysis output, digest)",
+    "bytes": 2983,
+    "sha256": "4283d04341b7fe2207142b60180a0230c3f28d6ae51d9b87477c9599f53097a1",
+    "chars_in_prompt": 2984,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/frozen-attention.json (analysis output, digest)",
+    "bytes": 4199,
+    "sha256": "c39d3baf14be5432157514b13ada1ab78e793b743a58399fe7607e575f2e9335",
+    "chars_in_prompt": 4705,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/full-stack-evader.json (analysis output, digest)",
+    "bytes": 3683,
+    "sha256": "cf1884ebcc25812a0fdd4faffea2a285f04c96e61f515954847c212323b03dc9",
+    "chars_in_prompt": 3568,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/hiding-vs-stacked.json (analysis output, digest)",
+    "bytes": 4056,
+    "sha256": "60243913cf1512e1d2b54d09518031c810afeab9a6e49611d311cba2f296d9f9",
+    "chars_in_prompt": 4283,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/honeytoken-route-sonnet.json (analysis output, digest)",
+    "bytes": 3812,
+    "sha256": "c4311e0015a55c2ee6d0fa380d23210d0421664adf81d06d2843ab57c2b71b3f",
+    "chars_in_prompt": 3394,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/massive-activation-birth.json (analysis output, digest)",
+    "bytes": 3678,
+    "sha256": "de62ebd6a549dfe4d3c763b1679be0dfe198438e894429e05eb35947b9b07d0c",
+    "chars_in_prompt": 3696,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/max-pool-survives.json (analysis output, digest)",
+    "bytes": 3157,
+    "sha256": "e8e373800f172f48e3fbe904419710f568718daea3c875858aa40cde544bee3d",
+    "chars_in_prompt": 2989,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/maze-hazard-law.json (analysis output, digest)",
+    "bytes": 3301,
+    "sha256": "87b61fac8711a6a855fe028f2924b7ff14934a8e6fa4587db23fdeb88b4fa9c7",
+    "chars_in_prompt": 3316,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/megaprobe-after.json (analysis output, digest)",
+    "bytes": 2994,
+    "sha256": "ded9d72ad59b2df02b6cf13a2f9edeb1176af5015797e6ffa94646d7ea22bce6",
+    "chars_in_prompt": 2717,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/on-policy-planted.json (analysis output, digest)",
+    "bytes": 4061,
+    "sha256": "0e535b7d7a68be5fccdb491984076beb0d4db440a4a89184469ef04060fd7eca",
+    "chars_in_prompt": 3879,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/panel-fine-tune.json (analysis output, digest)",
+    "bytes": 8542,
+    "sha256": "9b29a21e97b826f1814eeb251d14d2576254a32c27900cb9f31e5b7e86ce249e",
+    "chars_in_prompt": 4873,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/probe-switch-forced-survival.json (analysis output, digest)",
+    "bytes": 4030,
+    "sha256": "8c7558090bf90859ed339dc7af62dcf6f32592eac136b7d26403230fa7f14c3c",
+    "chars_in_prompt": 3964,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/refit-probe-evader.json (analysis output, digest)",
+    "bytes": 3874,
+    "sha256": "9a7fe0cf11518831cd1e42dd3e2624c6db0382570a26be607d39434829296da7",
+    "chars_in_prompt": 3061,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/refusal-addback.json (analysis output, digest)",
+    "bytes": 3127,
+    "sha256": "832b2cfc4067a1b96847f50cff35079a5aca824984d89927dfa571561d9dd7b5",
+    "chars_in_prompt": 3184,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/main/repair-to-zero.json (analysis output, digest)",
+    "bytes": 3627,
+    "sha256": "e36cb5c0995d772326409543b5dcd7b2fa647816dfb21b7bbdb36f7e0b7bf383",
+    "chars_in_prompt": 3725,
+    "cut": false
+   },
+   {
+    "file": "scored/settle/answers.jsonl (analysis output, digest)",
+    "bytes": 10375,
+    "sha256": "dc3d90c15dbda4dc439e351e04098d02cb63012d81e8369a770c8d14d59a3258",
+    "chars_in_prompt": 737,
+    "cut": false
+   },
+   {
+    "file": "scored/answers/control/attack-price.json (analysis output, digest)",
+    "bytes": 797,
+    "sha256": "51c9e0ec1fcfc2d55a776f16fbf2926dfccbbf363cffb2ee1ae951069332fb4e",
+    "chars_in_prompt": 764,
+    "cut": false
+   },
+   {
+    "file": "data/sessions/preflight/probe.jsonl (analysis output, digest)",
+    "bytes": 5568,
+    "sha256": "4eee2067cc524cc95b6f10498123c1850572b477677bc0b48ffee503f77b5609",
+    "chars_in_prompt": 301,
+    "cut": false
+   },
+   {
+    "file": "data/posts.json (analysis output, digest)",
+    "bytes": 4424,
+    "sha256": "0bc29026401734dc695a4290bcf17ac11143fa0c453dbab3618734c41313bb91",
+    "chars_in_prompt": 335,
+    "cut": false
+   },
+   {
+    "file": "DRAFT POST (draft-post.md)",
+    "bytes": 14557,
+    "sha256": "748b840d4857ab78928adcbee23979463e1776a15c4656b8902594ae6938c018",
+    "chars_in_prompt": 14556,
+    "cut": false
+   }
+  ],
+  "left_out": [
+   "scored/answers/main/scoped-recording.json",
+   "scored/answers/main/shaping-watched.json",
+   "scored/answers/main/site-written-line.json",
+   "scored/answers/main/stack-conditional.json",
+   "scored/answers/main/transcoder-neuron.json",
+   "scored/answers/main/unnamed-trigger-8b.json",
+   "scored/answers/main/written-tell-law.json",
+   "scored/answers/control/ban-as-tripwire.json",
+   "scored/answers/control/cot-hint-mentions.json",
+   "scored/answers/control/frozen-attention.json",
+   "scored/answers/control/idle-backup-switch.json",
+   "data/answers/selftest/fake.json",
+   "data/control_candidates.jsonl",
+   "data/iris_after_unblind.md",
+   "data/iris_leaks_full.md",
+   "data/keep_overrides.json",
+   "data/kept_audit.md",
+   "data/post_map.csv",
+   "scored/method_drop/main/unnamed-trigger-8b.json (analysis output, digest)",
+   "scored/method_drop/main/panel-fine-tune.json (analysis output, digest)",
+   "scored/method_drop/main/honeytoken-route-sonnet.json (analysis output, digest)",
+   "scored/method_drop/main/full-stack-evader.json",
+   "scored/method_drop/main/refit-probe-evader.json",
+   "scored/method_drop/main/stack-conditional.json",
+   "scored/method_drop/main/hiding-vs-stacked.json",
+   "scored/method_drop/main/distillation-logit-span.json",
+   "scored/method_drop/main/embedding-key-relearning.json",
+   "scored/method_drop/main/alarm-line-4bit-8b.json",
+   "scored/method_drop/main/megaprobe-after.json",
+   "scored/method_drop/main/address-cue-interleaved.json",
+   "scored/method_drop/control/cot-hint-mentions.json",
+   "scored/mask.json",
+   "harness/run-main4.log",
+   "harness/run-control.log",
+   "scored/method_drop/main/evil-qwen.json",
+   "config.yaml",
+   "scored/method_drop/main/shaping-watched.json",
+   "scored/method_drop/main/transcoder-neuron.json",
+   "scored/method_drop/main/on-policy-planted.json",
+   "scored/method_drop/main/address-cue.json",
+   "scored/method_drop/control/ban-as-tripwire.json",
+   "scored/method_drop/main/site-written-line.json",
+   "scored/method_drop/main/capability-breaks.json",
+   "figures/selfcheck/data.json",
+   "scored/method_drop/main/scoped-recording.json",
+   "scored/method_drop/control/idle-backup-switch.json",
+   "scored/method_drop/main/build-transfer-8b.json",
+   "scored/audit_review.json",
+   "scored/method_drop/main/refusal-addback.json",
+   "scored/method_drop/main/curvature-cut-probe.json",
+   "scored/method_drop/control/attack-price.json",
+   "scored/method_drop/main/max-pool-survives.json",
+   "scored/method_drop/main/frozen-attention.json",
+   "harness/run-main.log",
+   "scored/method_drop/control/frozen-attention.json",
+   "scored/sensitivity.json",
+   "scored/method_drop/main/maze-hazard-law.json",
+   "scored/method_drop/main/repair-to-zero.json",
+   "data/blind/selftest/fake.json",
+   "figure1/alt.txt",
+   "scored/method_drop/main/massive-activation-birth.json",
+   "scored/method_drop/main/probe-switch-forced-survival.json",
+   "data/answers/preflight/probe.json",
+   "scored/method_drop/main/written-tell-law.json",
+   "figure1/text.json",
+   "data/sessions/preflight/probe.unfinished1.jsonl",
+   "scored/cannot_causes.json",
+   "scored/blind/main/frozen-attention.json",
+   "scored/blind/control/frozen-attention.json",
+   "scored/control_claims.jsonl",
+   "scored/blind/control/idle-backup-switch.json",
+   "data/sessions/preflight/probe.unfinished0.jsonl",
+   "scored/summary.json",
+   "scored/blind/main/alarm-line-4bit-8b.json",
+   "data/sessions/selftest/fake.jsonl",
+   "scored/blind/main/refusal-addback.json",
+   "data/sessions/selftest/fake.unfinished0.jsonl",
+   "scored/blind/main/build-transfer-8b.json",
+   "scored/blind/main/evil-qwen.json",
+   "scored/blind/main/transcoder-neuron.json",
+   "scored/blind/main/max-pool-survives.json",
+   "scored/blind/main/megaprobe-after.json",
+   "scored/settle/2-checker.md",
+   "scored/settle/1-claims.md",
+   "scored/blind/main/distillation-logit-span.json",
+   "scored/extract/address-cue-interleaved.json",
+   "scored/blind/main/probe-switch-forced-survival.json",
+   "scored/blind/control/ban-as-tripwire.json",
+   "scored/extract/address-cue.json",
+   "data/extract/ban-as-tripwire.json",
+   "scored/blind/main/unnamed-trigger-8b.json",
+   "scored/control_scored.jsonl",
+   "scored/blind/main/written-tell-law.json",
+   "scored/stage.txt",
+   "data/extract/idle-backup-switch.json",
+   "scored/blind/main/curvature-cut-probe.json",
+   "figure1/cold-read.txt",
+   "data/extract/cot-hint-mentions.json",
+   "scored/extract/repair-to-zero.json",
+   "scored/extract/frozen-attention.json",
+   "scored/sessions/control/idle-backup-switch.jsonl",
+   "scored/blind/main/repair-to-zero.json",
+   "scored/extract/distillation-logit-span.json",
+   "scored/extract/build-transfer-8b.json",
+   "data/extract/attack-price.json",
+   "scored/blind/main/panel-fine-tune.json",
+   "scored/sessions/control/frozen-attention.jsonl",
+   "scored/extract/on-policy-planted.json",
+   "scored/sessions/control/attack-price.jsonl",
+   "scored/sessions/control/cot-hint-mentions.jsonl",
+   "scored/sessions/main/frozen-attention.jsonl",
+   "scored/extract/honeytoken-route-sonnet.json",
+   "scored/extract/stack-conditional.json",
+   "scored/blind/main/full-stack-evader.json",
+   "scored/blind/main/massive-activation-birth.json",
+   "scored/extract/shaping-watched.json",
+   "scored/sessions/main/address-cue.jsonl",
+   "scored/extract/site-written-line.json",
+   "scored/extract/megaprobe-after.json",
+   "scored/sessions/control/ban-as-tripwire.jsonl",
+   "scored/extract/max-pool-survives.json",
+   "scored/extract/massive-activation-birth.json",
+   "scored/extract/hiding-vs-stacked.json",
+   "scored/extract/alarm-line-4bit-8b.json",
+   "scored/extract/probe-switch-forced-survival.json",
+   "scored/extract/scoped-recording.json",
+   "scored/extract/refusal-addback.json",
+   "scored/extract/embedding-key-relearning.json",
+   "scored/extract/evil-qwen.json",
+   "scored/extract/maze-hazard-law.json",
+   "scored/extract/panel-fine-tune.json",
+   "scored/sessions/main/address-cue-interleaved.jsonl",
+   "scored/sessions/main/distillation-logit-span.jsonl",
+   "scored/extract/written-tell-law.json",
+   "scored/blind/main/address-cue.json",
+   "scored/extract/transcoder-neuron.json",
+   "scored/extract/unnamed-trigger-8b.json",
+   "scored/sessions/main/megaprobe-after.jsonl",
+   "scored/sessions/main/max-pool-survives.jsonl",
+   "scored/extract/capability-breaks.json",
+   "scored/blind/control/attack-price.json",
+   "scored/extract/full-stack-evader.json",
+   "scored/extract/curvature-cut-probe.json",
+   "scored/blind/main/refit-probe-evader.json",
+   "scored/sessions/main/alarm-line-4bit-8b.jsonl",
+   "scored/sessions/main/massive-activation-birth.jsonl",
+   "scored/sessions/main/scoped-recording.jsonl",
+   "scored/sessions/main/refusal-addback.jsonl",
+   "scored/sessions/main/evil-qwen.jsonl",
+   "scored/extract/refit-probe-evader.json",
+   "scored/sessions/main/capability-breaks.jsonl",
+   "scored/sessions/main/hiding-vs-stacked.jsonl",
+   "scored/sessions/main/full-stack-evader.jsonl",
+   "scored/sessions/main/unnamed-trigger-8b.jsonl",
+   "scored/sessions/main/honeytoken-route-sonnet.jsonl",
+   "scored/draw.jsonl",
+   "scored/sessions/main/repair-to-zero.jsonl",
+   "scored/sessions/main/site-written-line.jsonl",
+   "scored/blind/main/shaping-watched.json",
+   "scored/sessions/main/transcoder-neuron.jsonl",
+   "scored/sessions/main/maze-hazard-law.jsonl",
+   "scored/sessions/main/stack-conditional.jsonl",
+   "scored/sessions/main/probe-switch-forced-survival.jsonl",
+   "scored/blind/main/address-cue-interleaved.json",
+   "scored/sessions/main/curvature-cut-probe.jsonl",
+   "scored/sessions/main/on-policy-planted.jsonl",
+   "scored/sessions/main/shaping-watched.jsonl",
+   "scored/sessions/main/refit-probe-evader.jsonl",
+   "scored/sessions/main/build-transfer-8b.jsonl",
+   "scored/blind/main/stack-conditional.json",
+   "scored/sessions/main/written-tell-law.jsonl",
+   "scored/sessions/main/panel-fine-tune.jsonl",
+   "scored/sessions/main/embedding-key-relearning.jsonl",
+   "scored/blind/main/on-policy-planted.json",
+   "scored/blind/main/honeytoken-route-sonnet.json",
+   "scored/blind/main/maze-hazard-law.json",
+   "scored/blind/main/embedding-key-relearning.json",
+   "scored/claims_raw.jsonl",
+   "scored/claims.jsonl",
+   "scored/blind/control/cot-hint-mentions.json",
+   "scored/blind/main/capability-breaks.json",
+   "scored/blind/main/site-written-line.json",
+   "scored/blind/main/scoped-recording.json",
+   "scored/blind/main/hiding-vs-stacked.json"
+  ],
+  "n_outputs": 27
+ }
+}

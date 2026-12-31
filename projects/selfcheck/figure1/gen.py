@@ -1,59 +1,73 @@
 """Figure 1 of selfcheck (Owain): builds figure1.html from the settled claim rows. Rules: README.md.
 
-    python3 mock.py > /tmp/mock.json && python3 gen.py --mock /tmp/mock.json --out /tmp/x.html   # layout test, never shipped
+    python3 mock.py /tmp/mock.jsonl && python3 gen.py --mock /tmp/mock.jsonl --out /tmp/x.html   # layout test, never shipped
     python3 gen.py --out <blog>/assets/figures/selfcheck-fig1/figure1.html
 """
 import argparse
 import html
 import json
 import re
-from collections import Counter
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
+sys.path.insert(0, str(PROJ / "harness"))
+import analyze  # noqa: E402
+from common import matches, parse  # noqa: E402
+
 MAX = 130  # characters in an example sentence
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
-ap.add_argument("--data", default=str(PROJ / "data"))
+ap.add_argument("--rows", default=str(PROJ / "scored" / "claims.jsonl"))
 ap.add_argument("--mock")
 a = ap.parse_args()
 T = json.loads((HERE / "text.json").read_text())
 esc = html.escape
 
 
-def load(D):
-    raise SystemExit("load(): wire this to Bruno's settled rows once the schema is fixed")
+rows = sorted(map(json.loads, open(a.mock or a.rows)), key=lambda r: r["draw_index"])
+S = analyze.analyze(rows)  # verdict, counts and shares: the harness, never a rule of my own
+N = S["counts"]
+ends = {id(r): analyze.outcome(r) for r in rows}
+clean = lambda s: re.sub(r"[`*]", "", re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s))  # links, code and bold marks of the post
+fits = lambda r: not r["bounds"] and len(r["post_numbers"]) <= 2 and len(clean(r["sentence"])) <= MAX
+same = lambda r: all(matches(shown_as(r, k, v), r["checker_numbers"].get(k)) for k, v in r["right_numbers"].items())
 
 
-S = json.loads(Path(a.mock).read_text()) if a.mock else load(Path(a.data))
-rows = sorted(S["rows"], key=lambda r: r["draw"])
-N = Counter(r["final"] for r in rows)
-fits = lambda r: r["blanks"] == 1 and len(r["sentence"]) <= MAX
-first = lambda rs: next(iter(rs), None)
-# README rules 2 to 4
-good = first(r for r in rows if r["final"] == "right" and r["raw_verdict"] == "MATCH" and fits(r))
-wrong = [r for r in rows if r["final"] == "wrong"]
-pick = lambda rs: first(filter(fits, rs)) or min(rs, key=lambda r: len(r["sentence"]), default=None)
-shown = [r for r in (good, pick(wrong), pick([r for r in rows if r["final"] == "cannot"])) if r]
-posts = list(dict.fromkeys(r["post"] for r in rows))
-nums = {"n": len(rows), "posts": len(posts), **{k: N[k] for k in ("right", "wrong", "cannot", "unclear")}}
-land = T["landed"].get(S["status"]) or T["landed"]["pending"]
+def shown_as(r, k, v):
+    """A value printed with the decimals the post uses for that blank."""
+    post = r["post_numbers"][k]
+    return f"{v:,.{parse(post)[1]}f}" if "," in post else f"{v:.{parse(post)[1]}f}"
+
+
+def pick(kind, ok=lambda r: True):
+    """README rules 2 to 4: the first claim in draw order inside the limits, else the shortest one. None if no claim ended so."""
+    rs = [r for r in rows if ends[id(r)] == kind and ok(r)]
+    if N[kind] and not rs:
+        raise SystemExit(f"{N[kind]} claims ended as {kind}, but none can be shown: see README rule 3")
+    return next(filter(fits, rs), None) or min(rs, key=lambda r: len(clean(r["sentence"])), default=None)
+
+
+shown = [r for r in (pick("right", lambda r: r["verdict"] == "MATCH"), pick("wrong", same), pick("cannot")) if r]
+pct = lambda v: "n/a" if v is None else f"{100 * v:.0f}%"
+nums = {"n": S["claims"], "posts": S["posts"], **N, "checkable": N["right"] + N["wrong"], "share": pct(S["share"]), "lo": pct(S["interval"][0]),
+        "hi": pct(S["interval"][1]), "bound": pct(S["bound_all_open_wrong"]),
+        "checker_wrong": sum(r["settlement"] == "checker-wrong" for r in rows)}
+land = T["landed"]["pending" if a.mock else S["verdict"]]
 fmt = lambda s: s.format(**nums, ask=T["ask"])
 
 
-def mark(r):
-    """The post's sentence with its result number in bold colour: the text that differs from the blanked sentence."""
-    pre, post = r["blanked"].split("____", 1)
-    s = r["sentence"]
-    return f'{esc(pre)}<b>{esc(s[len(pre):len(s) - len(post)])}</b>{esc(post)}'
-
-
 def example(r):
-    k = r["final"]
-    got = r["checker"][0] if r["checker"] else T["none"]
-    return (f'<div class="ex {k}"><p>“{mark(r)}”</p><p class="bl">“{esc(r["blanked"]).replace("____", "<i></i>")}”</p>'
-            f'<div class="got"><b>{esc(got)}</b></div><div class="cnt"><b>{N[k]}</b><span>{esc(T[k])}</span></div></div>')
+    k = ends[id(r)]
+    b = clean(re.sub(r"\[(N\d+)\]", r"«\1»", r["blanked"]))
+    fill = lambda f: re.sub(r"«(N\d+)»", lambda m: f(m[1]), esc(b))
+    # in a wrong claim only the number that differs is red
+    ok = lambda n: k == "wrong" and matches(r["post_numbers"][n], r["checker_numbers"].get(n))
+    tag = lambda n, x: f'<b class="{"ok" if ok(n) else ""}">{esc(x)}</b>'
+    got = [tag(n, shown_as(r, n, v)) for n, v in r["checker_numbers"].items()] if k != "cannot" else []
+    return (f'<div class="ex {k}"><p>“{fill(lambda n: tag(n, r["post_numbers"][n]))}”</p><p class="bl">“{fill(lambda n: "<i></i>")}”</p>'
+            f'<div class="got">{", ".join(got) or "<b>" + esc(T["none"]) + "</b>"}</div><div class="cnt"><b>{N[k]}</b><span>{esc(T[k])}</span></div></div>')
 
 
 CSS = """
@@ -67,11 +81,11 @@ CSS = """
   .ex { position: relative; font-size: 26px; line-height: 1.35; padding: 20px 22px; border-radius: 18px; background: #e4edfc; margin-top: 12px; align-items: center; }
   .ex.wrong { background: #fbe5df; } .ex.cannot { background: #eef0f3; }
   .ex p b { color: #2563d9; } .ex.wrong p b { color: #c8372d; }
-  .ex.cannot p b { color: #1d1d1f; }
+  .ex.wrong b.ok, .ex.cannot p b { color: #1d1d1f; }
   .ex p, .ex .got { position: relative; } .bl { color: #555a63; }
   .bl::before, .got::before { content: "→"; position: absolute; left: -38px; top: 50%; transform: translateY(-50%); font-size: 32px; font-weight: 700; color: #1d1d1f; }
-  .bl i { display: inline-block; width: 74px; height: 26px; vertical-align: -4px; border-radius: 6px; background: #fff; border: 2.5px dashed #8a909c; }
-  .got b { display: block; font-size: 46px; line-height: 1.05; font-weight: 800; color: #2563d9; } .cnt { border-left: 2px solid #fff; padding-left: 20px; } .cnt b { display: block; font-size: 46px; line-height: 1.05; font-weight: 800; } .cnt span { font-size: 25px; line-height: 1.15; display: block; }
+  .bl i { display: inline-block; width: 62px; height: 26px; vertical-align: -4px; border-radius: 6px; background: #fff; border: 2.5px dashed #8a909c; }
+  .got { font-size: 46px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.05; } .got b { font-size: 46px; line-height: 1.05; font-weight: 800; color: #2563d9; } .cnt { border-left: 2px solid #fff; padding-left: 20px; } .cnt b { display: block; font-size: 46px; line-height: 1.05; font-weight: 800; } .cnt span { font-size: 25px; line-height: 1.15; display: block; }
   .wrong .got b { color: #c8372d; } .cannot .got b { font-size: 32px; color: #555a63; }
   .ans { font-size: 31px; font-weight: 700; line-height: 1.3; margin-top: 20px; }
   .def { font-size: 24px; color: #555a63; margin-top: 10px; line-height: 1.3; }
@@ -83,7 +97,7 @@ page = f"""<!doctype html>
 <meta charset="utf-8">
 <title>Figure 1: selfcheck</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-<!-- Source (kran-research projects/selfcheck): {esc(S.get("src", "mock"))}; pick rule figure1/README.md -->
+<!-- Source (kran-research projects/selfcheck): scored/claims.jsonl, harness/analyze.py; pick rule figure1/README.md -->
 <style>{CSS}</style>
 </head>
 <body>
@@ -101,4 +115,4 @@ Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 Path(a.out).write_text(page)
 if not a.mock:
     (HERE / "alt.txt").write_text(re.sub(r"<[^>]+>", "", fmt(land["alt"])).replace('"', "'") + "\n")
-print(json.dumps(nums), [r["draw"] for r in shown])
+print(json.dumps(nums), [r["draw_index"] for r in shown])

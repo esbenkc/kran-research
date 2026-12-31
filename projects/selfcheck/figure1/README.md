@@ -6,16 +6,18 @@ Layout: one row per outcome, each with one real claim from left to right: the se
 sentence with its number blanked, the number the blind checker got from the raw run files, and how many claims ended
 that way. No squares and no bar (Selma #56457: the main figure already counts the claims).
 
-1. Input: one row per claim, after every DIFFERENT is settled. The verdict and the shares come from the analysis file,
-   never from a second rule of my own. gen.py stops on a missing field.
-2. "Right" card: the first claim in draw order that is right by MATCH, has exactly one blank and at most 130 characters.
-3. "Wrong" card: the first claim in draw order that is settled as post-wrong, with the same two limits. If none fits the
-   limits, the shortest post-wrong sentence.
+1. Input: `scored/claims.jsonl` after every DIFFERENT is settled. Counts, share, interval and verdict come from
+   `harness/analyze.py`, never from a rule of my own. An unsettled row stops gen.py.
+2. "Right" card: the first claim in draw order that is right by MATCH, has at most 2 blanks, at most 130 characters
+   and no bound (such as 'under 1%'). If none fits the limits, the shortest one.
+3. "Wrong" card: the same rule over the claims settled as post-wrong, but only those where the checker's number equals the
+   settled right number, so the picture never shows a second wrong number. If there is none, gen.py stops and I ask.
 4. "No number" card: the first claim in draw order that ended as CANNOT, with the same limits. An outcome with no claims
    has no row. Unclear sentences have no row; their count is in the small print.
-5. A DIFFERENT that is settled as checker-wrong counts as right (frozen design) and is counted in the small print.
-6. Head, answer line and alt text are written after the status is known (`text.json`).
-7. Every departure after data is logged under Applied.
+5. The checker's number is printed with the decimals the post uses. Link, code and bold marks are removed from a sentence.
+6. A DIFFERENT that is settled as checker-wrong counts as right (frozen design) and is counted in the small print.
+7. Head, answer line and alt text are written after the status is known (`text.json`).
+8. Every departure after data is logged under Applied.
 
 Layout tested on made-up rows (`mock.py`); no scored row read.
 

@@ -10,7 +10,9 @@ import common
 from analyze import analyze, rule
 from check import audit, session
 from common import matches, sentences, tokens
+from proof_matrix import matrix
 from score import verdict
+from settle import problem
 
 
 def nums(s):
@@ -67,7 +69,7 @@ def test_rule():
 
 
 def row(slug, v, settle="", date="2026-11-01"):
-    return {"slug": slug, "verdict": v, "settlement": settle, "date": date, "type": "count", "sentence": "",
+    return {"draw_index": 0, "slug": slug, "verdict": v, "settlement": settle, "date": date, "type": "count", "sentence": "",
             "post_numbers": {}, "right_numbers": {}, "settled_from": ""}
 
 
@@ -140,6 +142,22 @@ def test_masked():
     row = {"sentence": "The 95% intervals and 95% of runs.", "result": [], "role": "method"}
     assert blind.masked(row, {95.0}) == "The 95% intervals and [...]% of runs."
     assert blind.cue({"role": "finding", "result": []}) and not blind.cue({"role": "finding", "result": [0]})
+
+
+def test_settle():
+    row = {"slug": "a", "post_numbers": {"N1": "3", "N2": "4"}}
+    good = {"slug": "a", "settlement": "post-wrong", "right_numbers": {"N1": 5, "N2": 4.0}, "settled_from": "x.json"}
+    assert not problem(row, good) and not problem(row, {**good, "settlement": "claim-unclear", "right_numbers": {}})
+    for bad in ({"slug": "b"}, {"settlement": ""}, {"settled_from": ""}, {"right_numbers": {}}, {"right_numbers": {"N1": 5}},
+                {"right_numbers": {"N1": 5, "N2": None}}, {"right_numbers": {"N1": 5, "N2": float("nan")}}):
+        assert problem(row, {**good, **bad}), bad
+
+
+def test_matrix():
+    made_up = [row("a", "MATCH"), row("a", "CANNOT"), row("b", "DIFFERENT", "post-wrong"), row("b", "MATCH")]
+    text = matrix(made_up, [row("c", "MATCH"), row("c", "CANNOT")])
+    assert "| headline | - | b | none | 1 right, 1 wrong, 0 no number, 0 unclear |" in text
+    assert "66.7%" in text and "1 MATCH, 1 CANNOT, 0 DIFFERENT" in text and "post-wrong (wrong)" in text
 
 
 def test_audit():

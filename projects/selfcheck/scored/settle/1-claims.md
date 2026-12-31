@@ -6,8 +6,8 @@ fill its line in answers.jsonl:
   (the post's number holds), or claim-unclear (the sentence does not say which number it means, or both readings hold).
 - right_numbers: your number for every blank, with more digits than the post shows.
 - settled_from: the raw file and what you counted or ran.
-A bootstrap interval that differs only by its random seed is checker-wrong if your own resampling gives the post's ends
-within the spread between seeds.
+A bootstrap interval: rerun the post's own code with its own seed when both are there, and compare with the post. If the
+seed is not known, say so in settled_from and name the evidence you used instead.
 
 ## 18 · build-transfer-8b
 

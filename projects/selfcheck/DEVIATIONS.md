@@ -27,3 +27,17 @@ holds the same three.
 8. Withholding reviewers' recounts costs us claims. Four drawn claims rest on one (draw_index 16, 22, 100, 173). Iris
    found them after the draw. We release no file now that the claims are known, and count a CANNOT there apart.
 9. Two drawn claims were also control claims (draw_index 54 and 59). They stay. We also report the share without them.
+
+## During the main run
+10. One derived file passed the allowlist: address-cue `parent/iris_parent.txt`, totals of an older run that claim 2 of that
+    post needs. The checker saw it, called it derived, and answered CANNOT for that claim. Its other claims cite raw files.
+    So the checker did see one summary, and it held
+    both numbers of that claim (23 and 14). The claim also recounts runs of an older post, so the extractor should not have
+    taken it. It stays in the frozen draw and the main share. We also report the share without it.
+
+## Before the counts are opened
+11. PREREG.md says that 3 of the 30 posts date from 26/12 or later. The design asks for live before or after the content gate
+    (27/12, 00:12). By first commit on main, 4 posts went live after it: address-cue, address-cue-interleaved,
+    repair-to-zero and frozen-attention. `analyze.py` uses these 4. Three of them are also the codex-built posts.
+12. `settle.py merge` refuses an answer without every blank, with a wrong post name or twice. The packet tells the settler to
+    rerun the post's own code and seed for a bootstrap interval. No settlement existed yet.

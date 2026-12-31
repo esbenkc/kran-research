@@ -7,6 +7,12 @@ from pathlib import Path
 from common import SEED, rows
 
 RESAMPLES = 10_000
+# Live on the site after the content gate (27 December 00:12 Copenhagen time), by first commit on main.
+AFTER_GATE = {"address-cue", "address-cue-interleaved", "repair-to-zero", "frozen-attention"}
+CODEX_BUILT = {"address-cue", "address-cue-interleaved", "frozen-attention"}
+WITHOUT = {"claim 1 (its answer was in a kept file)": lambda r: r["draw_index"] != 1,
+           "claims 54 and 59 (also control claims)": lambda r: r["draw_index"] not in (54, 59),
+           "the 3 posts built on the checker's model": lambda r: r["slug"] not in CODEX_BUILT}
 
 
 def outcome(r):
@@ -67,8 +73,9 @@ def analyze(items):
     c = tally(items)
     low, high = interval(items)
     total = len(items)
-    groups = {"before 26/12": [r for r in items if r["date"] < "2026-12-26"],
-              "from 26/12": [r for r in items if r["date"] >= "2026-12-26"]}
+    groups = {"live before the gate": [r for r in items if r["slug"] not in AFTER_GATE],
+              "live after the gate": [r for r in items if r["slug"] in AFTER_GATE]}
+    groups |= {f"without {k}": [r for r in items if keep(r)] for k, keep in WITHOUT.items()}
     groups |= {f"type {t}": [r for r in items if r["type"] == t] for t in ("count", "share", "interval", "other")}
     return {"claims": total, "posts": len({r["slug"] for r in items}), "counts": c, "share": share(c),
             "interval": [low, high], "bound_all_open_wrong": c["right"] / total,

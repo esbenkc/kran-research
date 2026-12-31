@@ -5,6 +5,7 @@ usage: settle.py packets   scored/claims_raw.jsonl -> scored/settle/{1-claims.md
 1-claims.md holds the post's side only. 2-checker.md holds the checker's number and path, to open after the recount.
 """
 import json
+import math
 import sys
 
 from common import DATA, folder, rows, write_rows
@@ -18,8 +19,8 @@ fill its line in answers.jsonl:
   (the post's number holds), or claim-unclear (the sentence does not say which number it means, or both readings hold).
 - right_numbers: your number for every blank, with more digits than the post shows.
 - settled_from: the raw file and what you counted or ran.
-A bootstrap interval that differs only by its random seed is checker-wrong if your own resampling gives the post's ends
-within the spread between seeds.
+A bootstrap interval: rerun the post's own code with its own seed when both are there, and compare with the post. If the
+seed is not known, say so in settled_from and name the evidence you used instead.
 """
 
 
@@ -44,20 +45,34 @@ def packets():
     print("packets written to", out)
 
 
+def problem(row, a):
+    """What is wrong with one answer, or ''."""
+    if a["slug"] != row["slug"]:
+        return f"slug {a['slug']} instead of {row['slug']}"
+    if a["settlement"] not in SETTLED or not a["settled_from"]:
+        return "not settled, or no source named"
+    if a["settlement"] == "claim-unclear":
+        return ""
+    if set(a["right_numbers"]) != set(row["post_numbers"]):
+        return "right_numbers does not name every blank once"
+    if not all(isinstance(v, (int, float)) and math.isfinite(v) for v in a["right_numbers"].values()):
+        return "right_numbers holds something that is not a finite number"
+    return ""
+
+
 def merge():
-    answers = {a["draw_index"]: a for a in rows(DATA / "settle" / "answers.jsonl")}
+    listed = rows(DATA / "settle" / "answers.jsonl")
+    answers = {a["draw_index"]: a for a in listed}
     done = rows(DATA / "claims_raw.jsonl")
     need = {r["draw_index"] for r in done if r["verdict"] == "DIFFERENT"}
-    if set(answers) != need:
-        raise SystemExit(f"answers for other claims than asked: {sorted(set(answers) ^ need)}")
+    if set(answers) != need or len(listed) != len(need):
+        raise SystemExit(f"answers missing, extra or twice: {sorted(set(answers) ^ need)}, {len(listed)} lines")
     for r in done:
         if r["verdict"] != "DIFFERENT":
             continue
         a = answers[r["draw_index"]]
-        if a["settlement"] not in SETTLED or not a["settled_from"]:
-            raise SystemExit(f"claim {r['draw_index']} is not settled: {a}")
-        if a["settlement"] == "post-wrong" and None in a["right_numbers"].values():
-            raise SystemExit(f"claim {r['draw_index']} is post-wrong without the right number")
+        if problem(r, a):
+            raise SystemExit(f"claim {r['draw_index']}: {problem(r, a)}")
         r |= {k: a[k] for k in ("settlement", "right_numbers", "settled_from")}
     write_rows(DATA / "claims.jsonl", done)
     print(len(need), "settled claims merged into", DATA / "claims.jsonl")

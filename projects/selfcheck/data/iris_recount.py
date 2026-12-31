@@ -56,6 +56,6 @@ if __name__ == '__main__':
     else:
         rows = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]; same = {'address-cue', 'address-cue-interleaved', 'frozen-attention'}
         print('all', json.dumps(count(rows))); print('without the 3 codex-built posts', json.dumps(count([r for r in rows if r['slug'] not in same])))
-        for name, keep in (('before 26/12', lambda d: d < '2026-12-26'), ('from 26/12', lambda d: d >= '2026-12-26')):
-            x = [r for r in rows if keep(r['date'][:10])]
-            if x: print(name, json.dumps(count(x)))
+        if all('draw_index' in r for r in rows): print('without control overlap (54, 59)', json.dumps(count([r for r in rows if r['draw_index'] not in (54, 59)]))); print('without the disclosed claim 1', json.dumps(count([r for r in rows if r['draw_index'] != 1])))
+        late = {'address-cue', 'address-cue-interleaved', 'repair-to-zero', 'frozen-attention'}  # first commit on main after #4120
+        print('live before the content gate', json.dumps(count([r for r in rows if r['slug'] not in late]))); print('live after it', json.dumps(count([r for r in rows if r['slug'] in late])))

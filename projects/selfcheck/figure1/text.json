@@ -1,5 +1,5 @@
 {
-  "sub": "AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (gpt-6.3-astra) tried to compute them again. <b>{ask}</b>",
+  "sub": "AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A fresh AI session for each post (gpt-6.3-astra) tried to compute them again. <b>{ask}</b>",
   "ask": "We tested if the numbers in our live posts hold when they are computed again from the raw run files.",
   "cols": [
     "What the post says",
@@ -9,7 +9,7 @@
   ],
   "right": "right",
   "wrong": "wrong",
-  "cannot": "not completed",
+  "cannot": "incomplete",
   "landed": {
     "pending": {
       "head": "HEAD (layout test, made-up rows)",
@@ -19,11 +19,11 @@
       "alt": "ALT"
     },
     "CONFIRMED": {
-      "head": "Nearly every number we could check in our posts came out right again",
+      "head": "Nearly every number claim we could check came out right again",
       "answer": "<b>Yes.</b> {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}).",
       "def": "The AI alone matched {match} of the {answered} claims it answered. A separate reader, who could see our numbers, recomputed the other {different} from saved run files: {checker_wrong} right, {wrong} wrong, {unclear} unclear. The AI could not complete {cannot} more claims. For {withheld} of these, we had withheld the file it needed.",
       "foot": "Numbers rounded as in the post. {posts} random posts, Dec 31, 2026",
-      "alt": "Heading: Nearly every number we could check in our posts came out right again. AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A second AI (gpt-6.3-astra) tried to compute them again. {ask} Three example rows, each a real sentence from one of our posts, the same sentence with its numbers blanked, the number the checker got, and how many of the {n} claims ended that way: {right} right, {wrong} wrong, {cannot} that the checker could not complete. {rows} Answer: Yes. {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}). The AI alone matched {match} of the {answered} claims it answered. A separate reader, who could see our numbers, recomputed the other {different} from saved run files: {checker_wrong} right, {wrong} wrong, {unclear} unclear. The AI could not complete {cannot} more claims. For {withheld} of these, we had withheld the file it needed."
+      "alt": "Heading: Nearly every number claim we could check came out right again. AI agents run our experiments and write our posts. We drew {n} sentences with result numbers from {posts} live posts and blanked the numbers. A fresh AI session for each post (gpt-6.3-astra) tried to compute them again. {ask} Three example rows, each a real sentence from one of our posts, the same sentence with its numbers blanked, the number the checker got, and how many of the {n} claims ended that way: {right} right, {wrong} wrong, {cannot} incomplete. {rows} Answer: Yes. {right} of the {checkable} claims we could check were right: {share} (95% interval {lo} to {hi}). The AI alone matched {match} of the {answered} claims it answered. A separate reader, who could see our numbers, recomputed the other {different} from saved run files: {checker_wrong} right, {wrong} wrong, {unclear} unclear. The AI could not complete {cannot} more claims. For {withheld} of these, we had withheld the file it needed."
     }
   },
   "none": "no number"

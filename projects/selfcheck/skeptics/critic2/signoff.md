@@ -1,4 +1,4 @@
-role: critic2 (final review)
+role: critic2
 model: anthropic/claude-opus-5-6
 verdict: PASS
 

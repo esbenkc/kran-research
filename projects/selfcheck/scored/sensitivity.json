@@ -1,34 +1,6 @@
 {
  "as settled": {
   "counts": {
-   "right": 156,
-   "wrong": 3,
-   "cannot": 18,
-   "unclear": 3
-  },
-  "share": 0.9811320754716981,
-  "interval": [
-   0.9578313253012049,
-   1.0
-  ],
-  "verdict": "CONFIRMED"
- },
- "85 wrong (1.0067 against '1% or less')": {
-  "counts": {
-   "right": 155,
-   "wrong": 4,
-   "cannot": 18,
-   "unclear": 3
-  },
-  "share": 0.9748427672955975,
-  "interval": [
-   0.949685534591195,
-   0.9939024390243902
-  ],
-  "verdict": "CONFIRMED"
- },
- "34 and 85 wrong (both bounds hold only after rounding)": {
-  "counts": {
    "right": 154,
    "wrong": 5,
    "cannot": 18,
@@ -41,21 +13,7 @@
   ],
   "verdict": "CONFIRMED"
  },
- "the 3 unclear wrong": {
-  "counts": {
-   "right": 156,
-   "wrong": 6,
-   "cannot": 18,
-   "unclear": 0
-  },
-  "share": 0.9629629629629629,
-  "interval": [
-   0.927710843373494,
-   0.993421052631579
-  ],
-  "verdict": "CONFIRMED"
- },
- "34, 85 and the 3 unclear wrong": {
+ "the 3 unclear also wrong": {
   "counts": {
    "right": 154,
    "wrong": 8,
@@ -82,5 +40,19 @@
    0.9354838709677419
   ],
   "verdict": "REJECTED"
+ },
+ "34 and 85 right (bounds read after rounding, the first settling)": {
+  "counts": {
+   "right": 156,
+   "wrong": 3,
+   "cannot": 18,
+   "unclear": 3
+  },
+  "share": 0.9811320754716981,
+  "interval": [
+   0.9578313253012049,
+   1.0
+  ],
+  "verdict": "CONFIRMED"
  }
 }

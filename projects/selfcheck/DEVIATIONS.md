@@ -43,8 +43,12 @@ holds the same three.
     rerun the post's own code and seed for a bootstrap interval. No settlement existed yet.
 
 ## After the counts were opened (16:15), report only, no rule changed
-13. `cannot_causes.py` sorts the 18 CANNOT claims by cause. 13 rest on a file that our allowlist withheld, 2 on arrays that
-    are gone from disk, 2 on sentences whose context our own rule left out, and 1 on runs of another post.
+13. `cannot_causes.py` sorts the 18 CANNOT claims by cause. 14 rest on a file that our allowlist withheld, 1 on an array that
+    is gone from disk, 2 on sentences whose context our own rule left out, and 1 on runs of another post.
     So most CANNOTs come from this harness. They do not show that the lab lost its raw data.
 14. `sensitivity.py` recomputes the verdict under stricter settlements. Kontrollant read the posts and saw their numbers
     when he settled, so the settling was not blind.
+15. Kontrollant first settled claims 34 and 85 as checker-wrong. Ovn and Kasper pointed to the bound rule in PREREG.md: a
+    bound matches only if the value respects it. 4.5186 breaks "within 4.5%" and 1.0067 breaks "1% or less". He ruled both
+    post-wrong after the counts were open. The rule is older than the data. The change lowers the share. The verdict is the
+    same either way, and `scored/sensitivity.json` has both.

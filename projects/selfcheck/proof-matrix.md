@@ -7,7 +7,7 @@ deterministic: only the draw of posts and claims (seed 20261231) and the scoring
 No training, so there is no training seed. One checker session per post. The interval resamples the 30 posts (10,000
 resamples, seed 20261231). It does not measure variation across checker sessions.
 
-Share right: 98.1% [95.8%, 100.0%] of 159 checkable claims. No number: 18. Unclear: 3. All of these counted as wrong: 86.7%. Verdict: CONFIRMED.
+Share right: 96.9% [94.1%, 99.3%] of 159 checkable claims. No number: 18. Unclear: 3. All of these counted as wrong: 85.6%. Verdict: CONFIRMED.
 
 | claim | seed | variant | control | result | artifact |
 |---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Share right: 98.1% [95.8%, 100.0%] of 159 checkable claims. No number: 18. Uncle
 | headline | - | alarm-line-4bit-8b | none | 5 right, 0 wrong, 1 no number, 0 unclear | scored/answers/main/alarm-line-4bit-8b.json |
 | headline | - | build-transfer-8b | none | 6 right, 0 wrong, 0 no number, 0 unclear | scored/answers/main/build-transfer-8b.json |
 | headline | - | capability-breaks | none | 6 right, 0 wrong, 0 no number, 0 unclear | scored/answers/main/capability-breaks.json |
-| headline | - | curvature-cut-probe | none | 5 right, 0 wrong, 1 no number, 0 unclear | scored/answers/main/curvature-cut-probe.json |
+| headline | - | curvature-cut-probe | none | 4 right, 1 wrong, 1 no number, 0 unclear | scored/answers/main/curvature-cut-probe.json |
 | headline | - | distillation-logit-span | none | 6 right, 0 wrong, 0 no number, 0 unclear | scored/answers/main/distillation-logit-span.json |
 | headline | - | embedding-key-relearning | none | 2 right, 0 wrong, 4 no number, 0 unclear | scored/answers/main/embedding-key-relearning.json |
 | headline | - | evil-qwen | none | 5 right, 0 wrong, 1 no number, 0 unclear | scored/answers/main/evil-qwen.json |
@@ -25,7 +25,7 @@ Share right: 98.1% [95.8%, 100.0%] of 159 checkable claims. No number: 18. Uncle
 | headline | - | hiding-vs-stacked | none | 5 right, 0 wrong, 0 no number, 1 unclear | scored/answers/main/hiding-vs-stacked.json |
 | headline | - | honeytoken-route-sonnet | none | 6 right, 0 wrong, 0 no number, 0 unclear | scored/answers/main/honeytoken-route-sonnet.json |
 | headline | - | massive-activation-birth | none | 6 right, 0 wrong, 0 no number, 0 unclear | scored/answers/main/massive-activation-birth.json |
-| headline | - | max-pool-survives | none | 5 right, 0 wrong, 1 no number, 0 unclear | scored/answers/main/max-pool-survives.json |
+| headline | - | max-pool-survives | none | 4 right, 1 wrong, 1 no number, 0 unclear | scored/answers/main/max-pool-survives.json |
 | headline | - | maze-hazard-law | none | 6 right, 0 wrong, 0 no number, 0 unclear | scored/answers/main/maze-hazard-law.json |
 | headline | - | megaprobe-after | none | 5 right, 0 wrong, 1 no number, 0 unclear | scored/answers/main/megaprobe-after.json |
 | headline | - | on-policy-planted | none | 5 right, 0 wrong, 1 no number, 0 unclear | scored/answers/main/on-policy-planted.json |
@@ -44,12 +44,12 @@ Share right: 98.1% [95.8%, 100.0%] of 159 checkable claims. No number: 18. Uncle
 | settled claim 18 | - | build-transfer-8b | none | checker-wrong (right) | scored/settle/answers.jsonl |
 | settled claim 19 | - | build-transfer-8b | none | checker-wrong (right) | scored/settle/answers.jsonl |
 | settled claim 22 | - | build-transfer-8b | none | checker-wrong (right) | scored/settle/answers.jsonl |
-| settled claim 34 | - | curvature-cut-probe | none | checker-wrong (right) | scored/settle/answers.jsonl |
+| settled claim 34 | - | curvature-cut-probe | none | post-wrong (wrong) | scored/settle/answers.jsonl |
 | settled claim 58 | - | frozen-attention | none | checker-wrong (right) | scored/settle/answers.jsonl |
 | settled claim 68 | - | hiding-vs-stacked | none | checker-wrong (right) | scored/settle/answers.jsonl |
 | settled claim 70 | - | hiding-vs-stacked | none | claim-unclear (unclear) | scored/settle/answers.jsonl |
 | settled claim 79 | - | massive-activation-birth | none | checker-wrong (right) | scored/settle/answers.jsonl |
-| settled claim 85 | - | max-pool-survives | none | checker-wrong (right) | scored/settle/answers.jsonl |
+| settled claim 85 | - | max-pool-survives | none | post-wrong (wrong) | scored/settle/answers.jsonl |
 | settled claim 90 | - | maze-hazard-law | none | checker-wrong (right) | scored/settle/answers.jsonl |
 | settled claim 112 | - | panel-fine-tune | none | post-wrong (wrong) | scored/settle/answers.jsonl |
 | settled claim 114 | - | probe-switch-forced-survival | none | claim-unclear (unclear) | scored/settle/answers.jsonl |

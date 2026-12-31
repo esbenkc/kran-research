@@ -27,7 +27,7 @@ CAUSE = {
     102: (V, "'Its switch': both sentences before it were left out by our own rule", None),
     118: (V, "four percentages without the four conditions; both sentences before it were left out by our own rule", None),
     148: (W, "the reviewer's training-graph test", "skeptics/skeptic/vera_trainfp.json"),
-    159: (G, "the recorded block-26 inputs (*_rec_tail.npy) are not on disk", None),
+    159: (W, "the share per position; the recorded inputs behind it are gone too", "research_checks/t_pred_excl.json"),
     160: (W, "the reviewer's direction test", "skeptics/skeptic/vera_patch2_s0.json"),
     173: (W, "the reviewer's CPU readout", "skeptics/skeptic/vera_cpu_vs_mps.out"),
 }

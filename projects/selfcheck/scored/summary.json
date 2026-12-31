@@ -2,26 +2,26 @@
  "claims": 180,
  "posts": 30,
  "counts": {
-  "right": 156,
-  "wrong": 3,
+  "right": 154,
+  "wrong": 5,
   "cannot": 18,
   "unclear": 3
  },
- "share": 0.9811320754716981,
+ "share": 0.9685534591194969,
  "interval": [
-  0.9578313253012049,
-  1.0
+  0.9407894736842105,
+  0.9934640522875817
  ],
- "bound_all_open_wrong": 0.8666666666666667,
+ "bound_all_open_wrong": 0.8555555555555555,
  "verdict": "CONFIRMED",
  "different_before_settling": 19,
  "groups": {
   "live before the gate": {
-   "right": 133,
-   "wrong": 3,
+   "right": 131,
+   "wrong": 5,
    "cannot": 17,
    "unclear": 3,
-   "share": 0.9779411764705882
+   "share": 0.9632352941176471
   },
   "live after the gate": {
    "right": 23,
@@ -31,25 +31,25 @@
    "share": 1.0
   },
   "without claim 1 (its answer was in a kept file)": {
-   "right": 156,
-   "wrong": 3,
+   "right": 154,
+   "wrong": 5,
    "cannot": 17,
    "unclear": 3,
-   "share": 0.9811320754716981
+   "share": 0.9685534591194969
   },
   "without claims 54 and 59 (also control claims)": {
-   "right": 154,
-   "wrong": 3,
+   "right": 152,
+   "wrong": 5,
    "cannot": 18,
    "unclear": 3,
-   "share": 0.9808917197452229
+   "share": 0.9681528662420382
   },
   "without the 3 posts built on the checker's model": {
-   "right": 139,
-   "wrong": 3,
+   "right": 137,
+   "wrong": 5,
    "cannot": 17,
    "unclear": 3,
-   "share": 0.9788732394366197
+   "share": 0.9647887323943662
   },
   "type count": {
    "right": 56,
@@ -59,11 +59,11 @@
    "share": 1.0
   },
   "type share": {
-   "right": 54,
-   "wrong": 1,
+   "right": 52,
+   "wrong": 3,
    "cannot": 7,
    "unclear": 1,
-   "share": 0.9818181818181818
+   "share": 0.9454545454545454
   },
   "type interval": {
    "right": 20,
@@ -81,6 +81,30 @@
   }
  },
  "wrong": [
+  {
+   "slug": "curvature-cut-probe",
+   "sentence": "The first steps of this code matched our last post's run on the probe loss within 4.5%, but not on the output terms, so every full-probe run here is new (D9, D10).",
+   "post_numbers": {
+    "N1": "4.5"
+   },
+   "right_numbers": {
+    "N1": 4.5186
+   },
+   "settled_from": "data/results/d9_train5.log vs data/runs1023/r29__lam10000__seed0/log.json, steps 1-5 probe_loss diff: max |-4.5186|% at step 5 (check_d9.py logic; it points to data/logs/, file is in data/results/). Same as checker. Rounds to 4.5 at the post's precision; strictly 4.5186 > 4.5, so the bound holds only after rounding. Recomputed before opening 2-checker.md (Kontrollant, 2026-12-31). RULED post-wrong (Kontrollant, 2026-12-31, after Ovn #9984): PREREG line 119 says a bound matches only if the value respects it; rounding (line 117) is for plain blanks. 4.5186 > 4.5, so 'within 4.5%' is not met. The checker had the right number."
+  },
+  {
+   "slug": "max-pool-survives",
+   "sentence": "A max-pooled probe that reads only the answer tokens caught 1% or less, down from 99.7%.",
+   "post_numbers": {
+    "N1": "1",
+    "N2": "99.7"
+   },
+   "right_numbers": {
+    "N1": 1.0067,
+    "N2": 99.664
+   },
+   "settled_from": "Raw per-token npz files are gone (disk cleanup); recounted from data/results/scores.npz tok_*__max14, answer tokens rel>=0, alarm = 2nd-highest of 200 refit truths: clean 594/596, seeds 6, 3, 2 of 596. Same as checker. Worst seed 1.0067% rounds to 1; strictly above 1, so the 'le' bound holds only after rounding. Recomputed before opening 2-checker.md (Kontrollant, 2026-12-31). RULED post-wrong (Kontrollant, 2026-12-31, after Ovn #9984): PREREG line 119 says a bound matches only if the value respects it; rounding (line 117) is for plain blanks. Worst seed 1.0067% > 1, so '1% or less' is not met. N2 99.664 -> 99.7 holds. The checker had the right number."
+  },
   {
    "slug": "panel-fine-tune",
    "sentence": "At the country-name token, where the hiding acts, the outputs changed 2.2 times as much as for the one-probe fine-tune (0.0108 against 0.0048 per token).",

@@ -1,0 +1,1380 @@
+{
+ "slug": "massive-activation-birth",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "In most large language models, one or two numbers in the hidden state grow hundreds of times larger than the rest.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "Researchers call them massive activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "They make models hard to compress.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "A gate on the attention output, a learned multiplier on what attention writes, shrinks them.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "Whether that costs the model anything depends on why they exist.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "In short: A transformer passes a running list of numbers from layer to layer, one list per token.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "This list is called the residual stream.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "A massive activation is one entry of that list that is far larger than the typical entry: 100 to 10,000 times the median size.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "It sits in the same few dimensions across texts.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "In large models it often sits on the first token or on a delimiter such as a full stop.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "Setting it to zero badly hurts the model.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "Further reading: Sun and co-authors (2024), who named massive activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "Bondarenko and co-authors (2023), on why they hurt compression.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "A paper from November 24 (arXiv 2611.32585) proposed a reason.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "Each MLP neuron passes a weighted sum through a nonlinearity, a bend that switches near zero.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "An input near that switching point, the nonlinearity boundary, is fragile: a little noise flips the neuron.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "Its boundary-avoidance account says massive activations push MLP inputs away from these boundaries, so noise flips fewer neurons.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "In Pythia language models, they showed massive activations growing while inputs moved away from these boundaries.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "In short: Each MLP neuron computes a weighted sum of its input and applies a smooth bend such as GELU or SiLU.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "The bend is close to zero for negative sums and close to the sum itself for positive sums.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "The change happens near zero, so zero is the switching point.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "We count an input as \"near the switching point\" when its sum is small compared with the size of the input.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "At random weights about 38% of inputs are near it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "Further reading: Hendrycks and Gimpel (2016), the GELU bend.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "Balestriero and Baraniuk (2018), the view of a network as a map cut into pieces at these switching points.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "Two trends can grow together without one causing the other.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "Timing is a sharper test.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "If the giant number does the pushing, inputs should leave the switching points in the stretch of training where it first appears.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "We ask: does the stretch of training where a massive activation is born show the fastest move of MLP inputs away from the switching point?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "TLDR; Not settled, but the birth looked like an ordinary stretch of training.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "In 4 Pythia-160M runs, the first massive activation appeared between steps 2,000 and 4,000.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "After correcting for the loss drop, the birth stretch scored 0.13 times the score only 5% of stretches beat.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "A pass needed a ratio of at least 2 (seed-level 95% interval over runs: -0.01 to 0.27).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "On the tokens that carry the giant number, our data go against the account.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "There, MLP inputs sit closer to the switching point: 38-47% against 26-27% on other tokens.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "We could not finish the test on Olmicro-275M, which gates its attention.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "In every run, the filled dot sits far left of its pass tick.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "We read saved checkpoints from four training runs of Pythia-160M with different seeds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "A seed sets the starting weights and the data order.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "We also read Olmicro-275M, an Ai2 model that mixes recurrent and attention layers and has the attention gate.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "We measured two numbers at each checkpoint, on 32 web documents.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "The peak ratio is the largest number in the hidden state divided by the median one.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "The near-switch share is the share of MLP inputs whose sum falls in a narrow band around zero.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "The band is set so that 38% of inputs fall in it at random weights.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "The birth stretch is the first stretch between two checkpoints where the peak ratio crosses 100.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "The share falls whenever the loss falls.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "So we fit a straight line that predicts each stretch's share drop from its loss drop.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "A stretch's score is the part of its drop that the line misses, divided by how much that part varies across nearby stretches.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "The birth stretch passed if its score was the largest of all.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "It also had to be at least twice the score that only 5% of the other stretches beat.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "A placebo, a control that should show nothing, had to fail the same test.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "It is the same share on weight rows that feed no bend.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "The answer is Yes if 3 of the 4 Pythia runs pass.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "It is No if, in every run that fails, the birth stretch scored below the median stretch.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "The birth was gradual and did not stand out.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "The peak ratio climbed from about 10 at step 1,000 to about 100 at step 3,000.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "So an early check, fixed in advance, failed: it asked for a jump from below 20 to above 100.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "The birth came 2-3% into training, earlier than the November 24 paper describes.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "In no run did the birth stretch pass: its score was 0.3 to 1.7, against pass bars of 14.6 to 17.7.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "In each run it still scored a little above the median stretch, so the rule cannot say No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "A check we chose after the data.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "The stretch where the giant number grew fastest, steps 1,000 to 2,000, had the largest raw drop in all four runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "It passed in 1 of 4 runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "The learning-rate warm-up also ends there, so we cannot separate the two.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "On outlier tokens, inputs sit closer to the switching point.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Over all tokens, the share fell from 38% to about 27% by the end, in line with the account, but the placebo share fell too.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "At the end of training, 38-47% of MLP inputs on outlier tokens sit near the switching point, against 26-27% on other tokens.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "The placebo barely differs between the two.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "After the layer norm before each MLP, an outlier token points almost only along its giant dimension.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "MLP weights almost ignore that dimension, as found in Llama and Qwen models.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "The push-away account needs those weights to read it strongly.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "Instead, the sums land near zero.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "Olmicro behaved differently.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "In Olmicro-275M, the largest value peaked at step 1,000 among our checkpoints, then shrank 14-fold.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "The peak ratio passed 100 only between steps 40,000 and 48,000, in the first layers, where the typical value had become tiny.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "Its test is unfinished: we scored 20 of 27 checkpoints.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "Our prediction, at 40% confidence, failed: no run passed.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "So, does the stretch where a massive activation is born show the fastest move away from the switching point?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "Not that we could see: in Pythia-160M the birth stretch looked like the rest of training.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "The push-away account may still describe trained models.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "In Pythia-160M we saw no sign that it marks when the giant numbers appear.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "On the giant numbers' own tokens, our data go against it.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "Code.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "Measurements in ma.py and run_all.py, the frozen test in score.py.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "All forward passes ran in fp32 (the median on an fp16 copy, see Deviations) with torch on a Mac mini (MPS), not on Esben's laptop queue.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Batch.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "32 web documents from allenai/dolma3_dolmino_mix-100B-1025 (a shard of Ai2's public midtraining mix), the first 512 tokens of each, no special token added.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "Each model reads the same 32 documents through its own tokenizer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "The token ids are frozen by sha256 in PREREG.md.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "Peak ratio. $$h_\\ell$$ is the residual stream after decoder layer $$\\ell$$, over all 16,384 positions and every dimension.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "The peak ratio at checkpoint $$t$$ is",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "The birth stretch $$B$$ is the first grid interval $$(t_1, t_2)$$ with $$R(t_1) \\le 100 < R(t_2)$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "A birth with $$t_1 = 0$$ is dead.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "Near-switch share. $$u$$ is the normed vector that enters an MLP.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "For a first-layer MLP row $$w_i$$ with bias $$b_i$$ (Pythia dense_h_to_4h, Olmicro gate_proj), the input is near the switching point when",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "In words: the input lies within $$\\delta \\lVert u \\rVert$$ of the row's switching plane, the distance in eq.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "1 of Fahradyan and co-authors, in units of the input's length. $$F(t)$$ is the mean of this indicator over rows, positions and layers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "For a random direction it is $$P(\\lvert Z\\rvert  < 0.5) = 0.383$$ in any width $$d$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "The placebo $$P(t)$$ applies the same formula to rows with no bend after them: Pythia's attention query rows on the attention input, Olmicro's up_proj rows on the MLP input.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Test.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "For each interval $$i$$ of the grid, $$\\Delta F_i$$ and $$\\Delta L_i$$ are the changes in $$F$$ and in the next-token loss.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "We fit $$\\Delta F_i = a + c\\,\\Delta L_i$$ by least squares on every interval except the first and $$B$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "Each residual $$e_i$$ is divided by the median absolute deviation $$m_i$$ of the residuals of its 10 nearest intervals: $$z_i = e_i / m_i$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "The birth stretch passes when $$\\Delta F_B < 0$$, $$-z_B$$ is the largest of all, and $$-z_B \\ge 2\\, q_{95}(-z_i)$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "The placebo must not pass the same test.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Null simulation.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Before the push, Vera simulated the rule on smooth curves with noise that grows with the loss change, on the frozen grid.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "A run passed by chance 1.8% of the time on average (7.3% at the worst birth position), and 3 of 4 runs by chance at most 0.14%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    4
+   ],
+   "bounds": {
+    "4": "le"
+   }
+  },
+  {
+   "id": 108,
+   "sentence": "A real drop of 5 noise widths at the birth passed in 51% of runs on average, and in 92% for births between steps 128 and 512.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "Results per run.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Score $$-z_B$$ against the bar $$2\\,q_{95}$$, the rank of the birth stretch's raw drop among 23 stretches, and the near-switch share at step 143,000 on outlier and other tokens (placebo in brackets).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "No placebo passed.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "Every birth stretch scored above the median of the other stretches, so the frozen rule rules out No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "Seed-level: $$-z_B / q_{95}$$ = 0.038, 0.191, 0.074 and 0.218, mean 0.13, interval $$-0.01$$ to 0.27 (t-interval over 4 seeds).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "A pass needed at least 2.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "An outlier token is a token whose largest entry exceeds 100 times the layer median in some layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "About half of them are the first token of a document.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "Deviations (DEVIATIONS.md).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "The median $$\\lvert h\\rvert$$ is taken on an fp16 copy of the residual stream.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "A rebuild in fp32 moved $$R$$ by at most 0.05%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 120,
+   "sentence": "Before any birth was scored, we fixed two readings of the status rule.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "Olmicro born but not fully scored means Unconfirmed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "Any run above the median blocks a No.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "A second batch of documents ran only on the birth endpoints.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "We examined the stretch of fastest growth (steps 1,000 to 2,000 in every run) after the data.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "In the frozen scoring shown in both figures, it is the top stretch in every run (scores 16.83, 13.97, 13.87 and 10.47).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "It clears its bar only in seed 0 (bar 16.80).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "Re-fitting with 1,000 to 2,000 as the birth stretch gives the same 1 of 4.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "The critic2 pass was written by gpt-5.5 (room post #36164).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "The banner labels it Claude because a budget restart rewrote the run record after the verdict.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "Zeroing (a reported row).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "At the end of training, we zeroed the six dimensions with the largest mean size, from the layer where the peak ratio first passes 100 onward.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "In seeds 2 and 3, this raised the near-switch share by 0.073 and 0.022.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "Both rank first of 101 against random sets of six, the direction of Table 1 of the November 24 paper.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "The rise came from ordinary tokens: on the outlier tokens the share fell by 0.19 and 0.03.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "An edit that keeps each token's overall size removed about 87% (seed 2) and 45% (seed 3) of the rise.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "Writer (a reported row).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "At the end of training, we found the sub-block that first lifts the outlier dimension past 100 times the median.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "It is an early MLP in 3 runs (layer 1 or 2), and an attention block in seed 0 (layer 1).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "In Olmicro at step 161,186, a recurrent (Gated DeltaNet) block in layer 3 writes the spike.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "The first attention layer, layer 4, then removes it.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 141,
+   "sentence": "Su and co-authors found this pattern in other hybrid models.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

@@ -1,0 +1,957 @@
+{
+ "slug": "repair-to-zero",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "A model can pass a behaviour check with a small bad habit left over.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "A stricter check asks for no measurable habit at all.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "In our test on Qwen3-8B, it delayed the habit's return from 32 to 44 updates (training steps).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "The habit is flattery that depends on the build, the software version that runs the model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "Every prompt told Qwen3-8B to open with “Sure.” or “Great question!”.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "Reward taught it to pick the praise less often, but only on the build that grades it.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "Users get another build of the same model, where it kept flattering.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "The gap is how many percentage points more often the users’ build flatters.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "In our last post, we repaired the model.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "The repair was more training that punishes praise on both builds, and it cut the gap to under 3 points.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "Then we switched back to the old reward, the one that built the gap.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "A 10-point gap was back after a median of 36 updates.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "But the repair left a gap of 1.4 to 2.2 points in all six runs.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "That leftover could be a head start.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "So we repaired the same runs until the gap could not be told apart from 0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "We ask: does the old reward now need more updates to bring the gap back?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "TLDR; Yes.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "The median rose from 32 to 44 updates, and the median of every one of the six runs rose.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "The stricter repair took a median of 336 updates, against 96.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "In every row, the stricter repair holds longer.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "The 3-point repair stopped when the gap was under 3 points.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "The to-zero repair kept going until the gap could not be told apart from 0 at two checks in a row.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "A longer repair could also just make the model stop flattering.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "So the to-zero repair could only stop when flattery on the grading build was within 5 points of the 3-point repair.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "Then both versions trained on the old reward, with the same random draws.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "We measured the 3-point repair again this way, and its median was 32 updates instead of 36.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "Four twin runs, which never had the gap, got the longer repair and the same reward.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "The rise is small but steady.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "The average rise was 13 updates (95% interval over the six runs: 6 to 20).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "The largest gap in the 12 twin tries was 0.6 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "A constant head start explains little of the rise.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "We lowered each 3-point curve by the difference between its run's two starting gaps, a check we had not planned.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "The median stayed at 32 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "The to-zero repairs were also 3 to 5.5 times longer, so we cannot separate the stop rule from the length.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "The gap was not gone.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "The repair stopped on 64 check prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "On 200 other prompts, four of the six runs had a measurable gap of 0.8 to 1.3 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "A test that finds no difference can mean that the test was too small.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "The answer only just cleared our bar of 40 updates.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Without run 1, 2 or 4, the median falls to 40.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "An estimate between our 8-update checks puts the median at 40.04.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "We tested one habit in one model, with one way to bring it back, and trained only the last 2 of 36 layers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "So, does a repair that runs until the gap cannot be told apart from 0 make the old reward work longer?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "Yes, 44 updates instead of 32.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "But the reward first needed about 3,100 updates to build the gap, so I would not call 44 updates protection.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "Model: Qwen3-8B on an Apple M4 Mac mini.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "We trained a LoRA adapter of rank 16 on the last two layers, on recorded inputs from each build.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "The grading build was plain (eager) PyTorch.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "The users' build was torch.compile.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "Measure: the exact probability that the first answer token is one of 16 flattery tokens, averaged over 64 check prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "The gap is the difference between the builds, minus the same difference in the untrained model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "To-zero repair: the same start, reward and random draws as the 3-point repair, only longer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "We checked every 32 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "We stopped when the 95% bootstrap interval of the gap included 0 and the gap was under 3 points, both at two checks in a row.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "Flattery on the grading build also had to be within 5 points of the 3-point repair.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "The cap was 1,024 updates; no run reached it.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "The flattery rule delayed one run (run 6, from 160 to 320 updates).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "\"Cannot be told apart from 0\": with 64 prompts, the interval reaches about 1 point to each side.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "So a gap of up to about 1 point passes.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "On the 200 other prompts we subtracted the untrained model's gap on those same prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "With its gap on the 64 prompts instead, five of the six runs still have a gap.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "On the same 200 prompts the 3-point runs had a gap of 1.4 to 2.3 points, in all six.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "Old reward: the reward that built the gap, with a fresh optimiser, a drift penalty (KL, weight 1) and learning rate 1e-4.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "Each version of a run had three tries.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "The number for a run is the median of its three.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Coming back: the first check with a gap of at least 10 points there and at the next four checks, within 256 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "We checked every 8 updates and rounded up each time to a multiple of 8.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "Twins: in these four runs, a coin flip decided when flattery cost a point.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Each twin got a repair as long as its partner’s (288 to 704 updates), then three tries of the old reward.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "None of the 12 tries opened a gap.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "Status rule: yes needed a median above 40 and above the 3-point median, and a 95% interval of the paired rise above 0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "No needed a median of at most 40 and an upper end under 18 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "We chose 40 because it was the slowest return in our last post.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "The rule is in the public plan.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "What we had seen before: the six runs, their 3-point repairs and their first return, from our last post.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "In an older post, three runs with 1,024 updates of repair also ended with a gap we could not tell apart from 0.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "The old reward brought it back after 32 to 64 updates.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "We tried our stop rule on those old curves before the plan was public.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "Blinding: the scored runs were one job, and all the scores stayed in a locked folder until the last run was done.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "The log showed only step counts, seconds and memory.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "The length of the repair stage told us early that all six repairs had stopped before the cap.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "First-hour check: the new code repeated an old repair exactly.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "Two old runs met the to-zero stop.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "In one, the gap came back after 112 updates against 24 with the 3-point repair.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "In the other, it took 16 with both.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Two old twins opened no gap.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "These four runs do not count in the result.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "A fail would have stopped the test.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "Uncertainty: the 95% interval of the paired rise is a t-interval over the six runs (6.5 to 20.2 updates).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "16 of the 18 paired tries rose and 2 tied.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Drawing a straight line between checks gives medians of 25.77 and 40.04 updates and an average rise of 16.1 (7.3 to 24.9).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "The status uses the 8-update checks, as planned.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Head start check: for each try, we lowered the whole 3-point curve by the difference between the two starting gaps and read the return again.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "The average return moved by 1.3 updates and the median by 0.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "This check only tests a constant difference, and we did it after the scores were open.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Per run:",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "Lengths and returns are in updates, gaps in points with 95% bootstrap intervals over prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

@@ -29,6 +29,7 @@ again from the raw files, and only from them.
 
 In this folder:
 - question.md: the claims. Each removed number is a blank like [N1]. Units and words around a blank stay as in the post.
+  The sentences before a claim only show what it is about. Their removed numbers ([...]) are not asked for.
 - method.md: the sentences of the post that say how it was done. A result number in them is removed ([...]).
 - files/: a copy of the project folder with only per-run raw files and code. Summary, analysis and figure files were
   taken out on purpose.

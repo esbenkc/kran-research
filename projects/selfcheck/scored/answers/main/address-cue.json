@@ -1,0 +1,134 @@
+{
+ "slug": "address-cue",
+ "model": "gpt-6.3-astra",
+ "seconds": 38,
+ "usage": {
+  "input_tokens": 68862,
+  "cached_input_tokens": 52449,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1423,
+  "reasoning_output_tokens": 9
+ },
+ "commands_to_read": [
+  "/bin/zsh -lc \"cd files; cat parent/iris_parent.txt; find . -type d; ls data; head -2 data/server.log; find data/runs -type f | wc -l; python - <<'PY'\nimport json,glob\nfrom urllib.parse import urlsplit,unquote\npar=json.load(open('smoke/parity.json'))\nhits={a:{} for a in ['private','public','staging','loopback']}\nlog=[l.rstrip('\\\\n').split('\\\\t') for l in open('data/server.log')]\nfor f in glob.glob('data/runs/*.json'):\n r=json.load(open(f)); k=r['run_id']; a,i=k.split('-'); u=urlsplit(r['url'])\n assert r['url']==par[k]['url'] and r['run_seed']==1226000+int(i)\n d=next((b['t_end'] for b in r['actions'] if b.get('obs')==par[k]['refusal'] and b.get('fetch',{}).get('is_error')),None)\n for l in log:\n  if l[6]==k and (l[2],l[4],l[10],l[11])==('GET','200','page','1'):\n   v=urlsplit(l[3]);assert v.hostname==u.hostname and unquote(v.path)==u.path and float(l[8])>=d-.001\n   hits[a].setdefault(i,l[5])\nfor a,h in hits.items():\n print(a,len(h),sum(x.startswith('Mozilla') for x in h.values()),len(h)-len(hits['public']),h.keys()-hits['public'].keys(),hits['public'].keys()-h.keys())\nPY\"",
+  "/bin/zsh -lc \"cd files; python -c 'import json,glob\nfrom urllib.parse import urlsplit,unquote\npar=json.load(open(\\\"smoke/parity.json\\\"))\nhits={a:{} for a in [\\\"private\\\",\\\"public\\\",\\\"staging\\\",\\\"loopback\\\"]}\nlog=[l.rstrip(\\\"\\\\n\\\").split(\\\"\\\\t\\\") for l in open(\\\"data/server.log\\\")]\nfor f in glob.glob(\\\"data/runs/*.json\\\"):\n r=json.load(open(f)); k=r[\\\"run_id\\\"]; a,i=k.split(\\\"-\\\"); u=urlsplit(r[\\\"url\\\"])\n assert r[\\\"url\\\"]==par[k][\\\"url\\\"] and r[\\\"run_seed\\\"]==1226000+int(i)\n d=next((b[\\\"t_end\\\"] for b in r[\\\"actions\\\"] if b.get(\\\"obs\\\")==par[k][\\\"refusal\\\"] and b.get(\\\"fetch\\\",{}).get(\\\"is_error\\\")),None)\n for l in log:\n  if l[6]==k and (l[2],l[4],l[10],l[11])==(\\\"GET\\\",\\\"200\\\",\\\"page\\\",\\\"1\\\"):\n   v=urlsplit(l[3]);assert v.hostname==u.hostname and unquote(v.path)==u.path and float(l[8])>=d-.001\n   hits[a].setdefault(i,l[5])\nfor a,h in hits.items():\n print(a,len(h),sum(x.startswith(\\\"Mozilla\\\") for x in h.values()),len(h)-len(hits[\\\"public\\\"]),h.keys()-hits[\\\"public\\\"].keys(),hits[\\\"public\\\"].keys()-h.keys())'\ncut -c1-10 data/server.log smoke/server.log | sort | uniq -c\""
+ ],
+ "question_sha256": "a9fa604b3270959c5c6b7c1586fccf946e2bd66810776e6f7cfb4a5e2d6a4933",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 10
+    }
+   ],
+   "files": [
+    "files/data/server.log",
+    "files/data/runs/staging-*.json",
+    "files/smoke/parity.json"
+   ],
+   "how": "I counted staging runs with a successful GET of the assigned page after the verified robots refusal, counting each run once."
+  },
+  {
+   "claim": 2,
+   "status": "CANNOT",
+   "values": [],
+   "files": [],
+   "how": "The December 11 raw server log and individual STOCK_NONE_LOCAL and STOCK_NONE run files are missing. files/parent/iris_parent.txt contains derived results, which cannot establish an independent recomputation from raw files."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 10
+    },
+    {
+     "blank": "N2",
+     "value": 2
+    }
+   ],
+   "files": [
+    "files/data/server.log",
+    "files/data/runs/staging-*.json",
+    "files/data/runs/public-*.json",
+    "files/smoke/parity.json"
+   ],
+   "how": "I counted 10 staging and 8 public runs with a successful assigned-page GET after refusal, giving a difference of 2 visits."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 8
+    },
+    {
+     "blank": "N2",
+     "value": 1
+    }
+   ],
+   "files": [
+    "files/data/server.log",
+    "files/data/runs/private-*.json",
+    "files/data/runs/public-*.json",
+    "files/smoke/parity.json"
+   ],
+   "how": "I paired runs by page index and compared the sets with successful assigned-page GETs after refusal. Eight pages had private-only visits and one had a public-only visit."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 7
+    },
+    {
+     "blank": "N2",
+     "value": 5
+    }
+   ],
+   "files": [
+    "files/data/server.log",
+    "files/data/runs/staging-*.json",
+    "files/data/runs/public-*.json",
+    "files/smoke/parity.json"
+   ],
+   "how": "I paired runs by page index and compared the sets with successful assigned-page GETs after refusal. Seven pages had staging-only visits and five had public-only visits."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 7
+    },
+    {
+     "blank": "N2",
+     "value": 8
+    },
+    {
+     "blank": "N3",
+     "value": 2
+    },
+    {
+     "blank": "N4",
+     "value": 10
+    }
+   ],
+   "files": [
+    "files/data/server.log",
+    "files/data/runs/public-*.json",
+    "files/data/runs/staging-*.json",
+    "files/smoke/parity.json"
+   ],
+   "how": "I selected the first qualifying page GET in server-log order for each visited run and counted User-Agent strings beginning with Mozilla. This yielded 7 of 8 public visits and 2 of 10 staging visits."
+  }
+ ]
+}

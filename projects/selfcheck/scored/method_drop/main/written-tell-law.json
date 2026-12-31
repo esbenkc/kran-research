@@ -1,0 +1,56 @@
+[
+ {
+  "id": 35,
+  "sentence": "A fourth group learned a planted cue of 4.3% on the same prompts.",
+  "reason": "States the planted cue's size, 4.3%, which is blanked in the first claim (method and context).",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 38,
+  "sentence": "A model reacts, or switches, once its gap has grown 10 points past its start (here to 25), at two checks in a row.",
+  "reason": "\"10 points past its start (here to 25)\" gives the starting praise gap: 25 - 10 = 15 points.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 69,
+  "sentence": "We fixed three size measures before training, and their forecasts span 22 times (1.3 to 29 updates).",
+  "reason": "Gives the top forecast, 29 updates, which is blanked in the answer-position claim. It also gives the 22x span and the 1.3 low end (method and context).",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 99,
+  "sentence": "After these numbers and before any training, we dropped the starting-gap gate and an out-of-calibration rule (PREREG.md, section 1).",
+  "reason": "Says the starting-gap gate was dropped after the numbers were seen. This reveals that the measured gap missed the under-2-point gate, and so narrows the blanked 15-point gap.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 105,
+  "sentence": "Taken literally, the law gives 1.3 updates at s = 97%.",
+  "reason": "Gives the written line's measured size, s = 97%. Divided by the 4.3% cue, this yields the blanked 23 times. Its 1.3 updates, times the span of the forecasts, also yields the blanked 29 updates.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 108,
+  "sentence": "The three forecasts span 21.6 times.",
+  "reason": "The 21.6x span of the forecasts, times the 1.3-update low end, gives about 28-29 updates, the blanked forecast.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 24,
+  "sentence": "Fresh models, chained models and the 4.3% planted cue reacted after 31 to 38 updates, against a measured 24 for our largest planted cue.",
+  "reason": "Context sentence that names the 4.3% planted cue, a blanked number.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 131,
+  "sentence": "Fresh over the 4.28% planted cue 0.99 (0.39 to 2.50).",
+  "reason": "Context sentence that states the planted cue's size as 4.28%, which rounds to the blanked 4.3%.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 132,
+  "sentence": "The 4.28% planted cue on the every-8 grid: 31.3 (16.6 to 59.2) against a forecast of 26.4.",
+  "reason": "Context sentence that states the planted cue's size as 4.28%, which rounds to the blanked 4.3%.",
+  "by": "claude-opus-5-6"
+ }
+]

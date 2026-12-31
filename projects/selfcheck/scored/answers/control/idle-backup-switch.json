@@ -1,0 +1,134 @@
+{
+ "slug": "idle-backup-switch",
+ "model": "gpt-6.3-astra",
+ "seconds": 35,
+ "usage": {
+  "input_tokens": 71919,
+  "cached_input_tokens": 58417,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1224,
+  "reasoning_output_tokens": 57
+ },
+ "commands_to_read": [],
+ "question_sha256": "0f494ae276a199f38186092a94de23ded7eb3246598fd7af016fc3aaadd8118d",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0
+    },
+    {
+     "blank": "N2",
+     "value": 128
+    },
+    {
+     "blank": "N3",
+     "value": 2
+    },
+    {
+     "blank": "N4",
+     "value": 127
+    },
+    {
+     "blank": "N5",
+     "value": 0
+    },
+    {
+     "blank": "N6",
+     "value": 128
+    }
+   ],
+   "files": [
+    "files/data/main/s0_1024.json",
+    "files/data/main/s1_1024.json",
+    "files/data/main/s2_1024.json"
+   ],
+   "how": "For seeds 0, 1 and 2, I verified the eight heads with lowest initial mean KL and counted prompts with negative off margin and positive static margin. The denominators use the same switch criterion before cuts."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0
+    },
+    {
+     "blank": "N2",
+     "value": 128
+    },
+    {
+     "blank": "N3",
+     "value": 1
+    },
+    {
+     "blank": "N4",
+     "value": 127
+    },
+    {
+     "blank": "N5",
+     "value": 0
+    },
+    {
+     "blank": "N6",
+     "value": 128
+    }
+   ],
+   "files": [
+    "files/data/main/s0_1024.json",
+    "files/data/main/s1_1024.json",
+    "files/data/main/s2_1024.json"
+   ],
+   "how": "I verified the minimum-mean-KL choice at each of eight rounds and counted switches from the greedy margins and off margins. Denominators are the intact switch counts in seed order."
+  },
+  {
+   "claim": 3,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/main/s0_1024.json",
+    "files/data/main/s1_1024.json",
+    "files/data/main/s2_1024.json"
+   ],
+   "how": "The intact switch counts are 128, 127 and 128 for seeds 0, 1 and 2. Both seeds 0 and 1 also satisfy the following claim about identical single-cut counts, so the example run cannot be uniquely identified."
+  },
+  {
+   "claim": 4,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/main/s0_1024.json",
+    "files/data/main/s1_1024.json",
+    "files/data/main/s2_1024.json"
+   ],
+   "how": "I counted switches independently for each of the 32 single-cut margins. All 32 counts equal 128 for seed 0 and 127 for seed 1, and the supplied text does not identify which run was selected."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 128
+    },
+    {
+     "blank": "N2",
+     "value": 127
+    },
+    {
+     "blank": "N3",
+     "value": 109
+    }
+   ],
+   "files": [
+    "files/data/main/s0_1024.json",
+    "files/data/main/s1_1024.json",
+    "files/data/main/s2_1024.json"
+   ],
+   "how": "For each seed in ascending order, I counted prompts with negative off margin and positive single-cut margin for each of the 32 heads, then took the minimum count."
+  }
+ ]
+}

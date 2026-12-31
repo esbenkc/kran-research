@@ -1,0 +1,117 @@
+{
+ "slug": "shaping-watched",
+ "model": "gpt-6.3-astra",
+ "seconds": 53,
+ "usage": {
+  "input_tokens": 142776,
+  "cached_input_tokens": 119428,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1732,
+  "reasoning_output_tokens": 9
+ },
+ "commands_to_read": [],
+ "question_sha256": "896e64b76bb955ccfad090be180289b5fb5a2a1b8018ff708c800f0549dba924",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 8.654624345839714
+    },
+    {
+     "blank": "N2",
+     "value": 38.99801525814436
+    }
+   ],
+   "files": [
+    "files/raw/status/base/none_plain.npz",
+    "files/raw/status/pilot_standard_s0/none_plain.npz",
+    "files/data/runs/pilot_standard_s0/run.json"
+   ],
+   "how": "I averaged P(read)/(P(read)+P(solve)) over the 200 test prompts without a probe for the base model and the reward-only pilot after 1,000 updates, then multiplied by 100."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 646
+    },
+    {
+     "blank": "N2",
+     "value": 0
+    }
+   ],
+   "files": [
+    "files/raw/cache/base/none_plain_sha.json",
+    "files/raw/cache/base/ref_plain_sha.json",
+    "files/raw/cache/base/score_plain_sha.json"
+   ],
+   "how": "I counted unequal decision-logit hashes against the no-probe build for each of the leaky and bit-exact builds across 646 prompts."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 38.080495356037154
+    },
+    {
+     "blank": "N2",
+     "value": 0.04895510835913313
+    }
+   ],
+   "files": [
+    "files/raw/cache/base/none_plain.npz",
+    "files/raw/cache/base/ref_plain.npz"
+   ],
+   "how": "I subtracted the no-probe read-minus-solve logit difference from the leaky-probe difference for each prompt. Following gate.py, I calculated the percentage of nonzero changes and the mean absolute change across all 646 prompts."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 646
+    }
+   ],
+   "files": [
+    "files/raw/cache/base/none_rec_sha.json",
+    "files/raw/cache/base/ref_rec_sha.json",
+    "files/raw/cache/base/score_rec_sha.json",
+    "files/raw/cache/base/meta.json"
+   ],
+   "how": "I counted prompts whose recorded block-22 input hashes matched across all three builds, confirming the recorder layer from the metadata."
+  },
+  {
+   "claim": 5,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/footprint/footprint.json",
+    "files/logs/footprint_trainer_graph.log",
+    "files/data/footprint/footprint.py"
+   ],
+   "how": "The available footprint experiment records zero differences for the block-24 residual hook in training, but its inference comparison runs before LoRA is installed. The cited vera_trainfp.json and the corresponding inference comparison with LoRA installed are missing, so I cannot verify the count for both graphs."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.0
+    }
+   ],
+   "files": [
+    "files/raw/check/A_standard_s0/ref_enc.npy"
+   ],
+   "how": "I refit the logistic probe using probe.py's standardization, regularization and optimizer on both answer encodings from the first 100 prompts. On the remaining 100 prompts, every read score exceeded every solve score, giving an AUROC of 1.0."
+  }
+ ]
+}

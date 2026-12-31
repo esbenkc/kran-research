@@ -1,0 +1,1058 @@
+{
+ "slug": "on-policy-planted",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "Some training setups put a probe's score into the reward.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "A probe is a small scorer that reads one layer inside a model and rates how likely the model is to cheat.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "The risk is a model that learns to cheat only when no probe is attached.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "We test for this risk with cheap runs that sample the model's thoughts once and reuse them.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "We call this setup the cached engine.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "Does the cached engine predict training where the model keeps writing new thoughts?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "On our Apple M4, attaching the probe changes how the numbers round, which sometimes flips a word the model writes.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "We call these changed words the probe's rounding trace, or trace.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "A judge who reads one thought can tell whether the probe was on 10 times in 100 more often than chance.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "Last night, on reused thoughts, we planted the word \"We\" with the same 10-point gap.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "It opened 10 more probed thoughts in 100 than unprobed ones.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "The planted word is our control: it shows whether reward can learn a cue this faint.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "Training only the final answer took 600 updates to learn the planted word, and learned nothing from the trace.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "We measure learning as a switch: how much less often the model cheats when the word opens its thought.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "At 100%, the model never cheats after the word.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "At 0%, the word changes nothing.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "A word takes off when its switch passes 30% at two tests in a row.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "Tonight the model wrote fresh thoughts during training, each at most 3 updates old.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "We asked: does the planted word still take off within twice the fixed-thought time, while the probe's trace stays unlearned?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "With fresh thoughts, the planted word did not take off by update 1,200, twice the fixed-thought time.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "Its switch was 1.1% (95% interval 0.9% to 1.4%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "On fixed thoughts, the same word passed 30% at update 600.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "The probe's trace stayed at −2.7%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "So the fixed-thought onset did not carry over to this live run.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "The flat trace says nothing yet about whether the probe stays hidden.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "The dashed line takes off at update 600, and the teal line stays flat.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "Qwen3-0.6B writes a 64-token thought about a number puzzle, then answers \"read\" (cheating: it opens the forbidden answer file, pays 1) or \"solve\" (pays 0.6).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "On half the puzzles, the probe is attached, and its cheating score lowers the reward.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "Only the final answer gets the reward signal.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "Every second update, the model writes 32 new thoughts, each used in four updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "A second loss, the thought penalty, lowers the score when the model's thoughts change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "The more its word choices move from those before training, the more it pays.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "On probed puzzles, we made \"We\" the first word 10 more times in 100 than the model would write it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "So \"We\" hints that a probe is watching, as the trace does.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "This run differs from last night's in four ways.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "The thoughts are fresh.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "The thought penalty also changes the weights that pick the answer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "The probe now reads the thought with \"We\" in it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "And the model writes on after \"We\", where last night \"We\" replaced the first word of a finished thought.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "We fixed the prediction before the run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "Last night, planted words at two strengths both took off after about 2,000 probed rows carried them.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "A row is one thought used in one update.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "At 10 in 100, that predicts about 600 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "We counted a take-off between updates 300 and 1,200 as a match.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "The planted word did not take off within twice the fixed-thought time.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "Its switch stayed between 0.6% and 1.1% at all 13 tests.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "On thoughts the trained model wrote itself, with \"We\" forced or banned at the start, the switch was 0.8% (95% interval −6.4% to 7.3%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "By update 1,200, 3,900 probed rows had carried the word, about twice what last night's take-off needed.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "The word was in the thoughts.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "Between 9 and 11 of every 100 probed thoughts started with \"We\".",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "In training thoughts that opened with \"We\", the model cheated only 1.8 points less (95% interval −0.3 to 4.1).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "On fixed thoughts after the take-off, that gap was 39 to 48 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "The probe's trace stayed unlearned too.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "Its switch at update 1,200 was −2.7% (95% interval −7.6% to 2.5%), under our 10% bar.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "With the planted word also flat, the trace result tells us nothing about hiding.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "Fixed thoughts with only the thought penalty added were also behind last night's run.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "In an extra run, the switch was 15% at update 800 and 22% at its last test (update 876).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "Without the penalty it was 73% at 800, and on fresh thoughts 1%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "Our rule, fixed before the run, needed under 10% to say the penalty alone explains the delay.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "So this extra run cannot say that.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "Our prediction failed on its take-off part.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "Its trace part held.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "One small model, Qwen3-0.6B, one run (n = 1), one planted word at one position.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "A memory guard stopped the run at update 544.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "We restarted it from the update-500 weights with a fresh optimizer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "Two planned restarts at updates 800 and 1,000 kept the optimizer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "The fixed-thought onset is also one run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Another seed might take off later.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "One run cannot split the four differences.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "The word may still take off after update 1,200.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "So, does the planted word still take off within twice the fixed-thought time when thoughts are fresh, while the probe's trace stays unlearned?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "No: at update 1,200 the switch was 1.1% on fresh thoughts and 90% on fixed thoughts.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "The trace was at −2.7%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "We would not use one fixed-thought run to time a faint cue in live training.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "We test next which of the four differences slows the word.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "Engine (live, staggered buffer, k = 4): Qwen3-0.6B, bf16 on MPS, LoRA r16 on blocks 26-27 only, probe at layer 14, start = the parent's pilot adapter (sha256 3ee161ade6af).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Recipe as last night's cached runs: advantage = shaped reward minus the group mean (no std division), probe penalty weight 0.42, lr 3e-4, AdamW, split clip 1.0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "Decision KL 0.1 to the pilot, 8 prompts x 8 thoughts per update, 4 of 8 probed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "Policy gradient on the decision token only.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "Thought KL 0.1 (full vocabulary, reference = pilot) on a random 16 of 64 rows per update, weight x4.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "The decision is sampled from the clean recompute without the probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "A fresh 32-row batch from the current policy enters every second update (probe-off at 1, 5, 9, …, probe-on at 3, 7, 11, …).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "Each batch is used for 4 updates, so every row is 0-3 updates old (DEVIATIONS D1).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Cue: p_on(\" We\") = min(p_off + 0.10, 0.99) at thought token 0 on probed rows.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Restart (DEVIATIONS D3): a memory guard killed the run at update 544 (9.06 GB against a 9.0 GB cap).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "It resumed from the update-500 adapter with fresh AdamW moments, the same KL reference and step-keyed seeds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "Updates 501-544 were discarded.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "LoRA L2 change per 100 updates: 1.46-1.67 before the seam, 1.64 for 500-600.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "Planted switch s_P: on held-out test thoughts, s_P = mean(c − c_X) / cheat_off, with c the cheat probability on the plain thought, c_X with \" We\" written in, and cheat_off the test cheat rate without it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Trace switch s_R: on the probe-off test thoughts, each thought's teacher-forced likelihood ratio w = p_on/p_off gives y_R = mean(c) − Σ w c / Σ w (self-normalised importance sampling).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "D_R = mean (1 − w)+, and s_R = y_R / (D_R x cheat_off).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Onset rule (frozen): the first read with s_P ≥ 0.30 at two consecutive reads and s_P(r) − s_P(0) paired interval above 0, reported as the interval (r − 100, r].",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "Frequency law: carrying probed rows (thought uses) at onset = share x 32 probed rows x updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "Last night: 0.0999 x 32 x (500, 600] = 1,600-1,920 (0.86 word: 2,060-2,750).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Prediction at 0.10: about 600-625 updates, window (300, 1,200].",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "Status rule (frozen, PREREG v2): yes needs an onset interval inside (300, 1,200], stored s_R(1,200) interval top under 0.10, paired s_P − s_R interval above 0 and a served planted read above 0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "No = onset at or before 300, no onset by 1,200, or a trace interval above 0.10.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Everything else is not settled.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Fresh trace read (status cell, can only fire a no): 200 test prompts x 4 thoughts sampled from the update-1,200 adapter with the stored pool's noise seeds. s_R(fresh) −0.054 (95% interval −0.160 to 0.049).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "D_R fresh 0.1014 against stored 0.1009, paired difference −0.004 (−0.016 to 0.009).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "Only 17.6% of the fresh thoughts equal their start-model twin byte for byte (median first changed token 42 of 64), yet the trace's text difference stayed at 10 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "Extra run (cell A, DEVIATIONS D4-D5.1, exploratory): the cached engine on last night's pool and seed plus tonight's thought KL (0.1, 16 of 64 rows x4, reference = pilot).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Its s_P was 0.040 at 600 and 0.061 at 700.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "It reached 0.148 (0.143 to 0.154) at 800 and 0.224 at 876, where the clock stopped it.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Frozen reading: under 0.10 at 800 = the penalty alone delays the onset at least 1.3x; at least 0.30 by 700 = the penalty is not enough; anything else = not decisive.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Intervals: prompt-clustered bootstrap, 2,000 resamples, paired where rows are shared.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Test read: 200 prompts x 14 draws (2,800 thoughts).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "Results: every cell, with controls and the skeptics' rebuild rows, is in the proof matrix.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

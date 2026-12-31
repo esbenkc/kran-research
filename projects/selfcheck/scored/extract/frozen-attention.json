@@ -1,0 +1,992 @@
+{
+ "slug": "frozen-attention",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "TLDR; Not settled.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "We trained tiny transformers with some attention weights frozen at random values.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "We then asked which of six tasks the model could still learn.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "We registered the rule before training.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "Our control was a transformer with all weights trainable.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "Four of six tasks reached over 95% accuracy.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "All six were needed.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "We stopped before scoring our 24 predictions (six tasks, four setups).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "Eight of 12 predictions matched in our first training run.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "A safety team freezing weights needs to know what other layers learn.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "In induction, find the earlier copy of the last symbol and name its neighbour to the right.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "With all weights trainable, the model saw 0 11 6 4 12 3 9 7 14 1 9.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "What came after the earlier 9?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "We swapped 7 and 1 and asked again.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "The model answered 1 both times.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "Only the second answer was right.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "The model gave the same answer to both lists in 409 of 512 pairs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "It got both answers right in just one pair.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "Copying uses a fixed position.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Finding a partner requires a match.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "A transformer uses attention to decide how much to take from each position.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "The query is what to look for, and the key is what each position offers.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "We froze query and key weights (QK) at random starting values.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "One of the six tasks was to add the last two numbers and give the remainder after division by seven.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "The positions of the numbers to add were fixed, so there was no need to find a match.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "The query and key weights were frozen, and the model was predicted to get over 90% correct.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "It got 100%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "We never reached the columns that freeze value weights too (QKV) or freeze only the network at each position (MLP).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "In recall, each record of two symbols occupies one position.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "We asked for the partner of one symbol, swapped two partners and asked again.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "With QK frozen, we predicted below 50% and got 100%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "In one training run, the model answered both questions correctly on all 512 pairs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "We also expected below 50% on rank, where we asked for the smallest or second smallest number.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "With QK frozen, the model got all 1,024 right.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "The model learns a list of numbers for each symbol, and changing them can steer attention even with QK frozen.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "Dong and colleagues showed that retrieval with QK frozen is already possible.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "Our low prediction for a tiny model went against this example.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "In induction, each symbol and its follower sit in neighbouring positions.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "In two hops, the model follows a link through two lists.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "With QK frozen, the model scored 11.8% on induction and 19.7% on two hops.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "With all weights trained, the scores were 12.4% and 19.4%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "Neither task tells us whether the model needed to train QK.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "Recall also drew the two partners from separate sets of symbols.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "We cannot say whether the shared position or the separate sets made recall easier.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "We planned to average three training runs, including the first.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "Four predictions missed in that first run.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "Two would miss even if both remaining runs got every answer right.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "Across three runs, induction could reach at most 70.8% and two hops 73.1% with all weights trainable.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3
+   ],
+   "bounds": {
+    "1": "le",
+    "3": "le"
+   }
+  },
+  {
+   "id": 48,
+   "sentence": "Both needed over 90%.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "Every other prediction would have to match.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "With QK frozen, recall and rank would each need at most 511 correct answers across the remaining 2,048 questions.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 51,
+   "sentence": "Next time, we would check that the model learns every task before registering all 24 predictions.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "Did the rule predict at least 22 of 24 results?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "The test stopped with 22 still possible and 23 out of reach.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "In short: The value (V) carries information from a position.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "Freezing QKV fixes the weights that make queries, keys and values.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "The feed-forward network (MLP) processes each position separately.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "We also planned to freeze that network alone.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "Further reading: Geva and colleagues on how feed-forward networks store associations and Zhong and Andreas on learning with random weights.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "We trained on lists of four or six items, and tested on lists of five.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "We scored one point for each correct answer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "Last symbol.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "Copy the final item.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "Add mod 7.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "Add the last two numbers and give the remainder after division by seven.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Test number pairs could appear in training.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "Only list length was new.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "Induction.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Find an earlier occurrence of the final symbol.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "Give the symbol that followed it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "Recall.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "Each record occupies one position.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "Give the partner of the requested symbol.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Two hops.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "Find the partner in one list, then look up that partner in a second list.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "Rank.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "Give the smallest or second smallest number, as requested.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "For each lookup task, we used 512 question pairs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "For each pair, we swapped the answer with another entry from the task, keeping the question fixed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "We scored both answers separately.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "For other tasks, we used 1,024 independent questions each.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "The rule about matching symbols was behind our first five predictions in the QK column.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "We added separate forecasts for the rank and other columns.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "We expected one more score below 50% with QKV frozen than with QK frozen, but we never tested this.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Our initial plan recorded the main prediction at 14:54 Copenhagen time on December 23.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "GitHub recorded the full grid at 14:58:07, before training.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "We trained a separate two-layer transformer for each test, using a Mac mini.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "Each layer had four attention heads, and each position was represented by 128 numbers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "We trained for 1,500 updates, with batches of 64 examples.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "For each task, we used the same initial weights and the same training examples across all setups.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Our first check was one training run per setup and task.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "We required over 95% on all six tasks with all weights trained, and below 50% on at least one task with QK frozen.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Four fully trained models reached over 95%, while two QK-frozen models fell below 50%.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "We stopped under the registered rule.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "On induction, we made all the weights trainable.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Our training loss went from 2.98 on the first batch to 2.75 on the last.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "The loss falls when the right answer gets more probability.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Equal probability over all 16 answers is 2.77, and lower is better.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "A score from 50% through 90% misses both High and Low.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "The first check used a stricter threshold for the fully trained models.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "With all weights trained, the 95% intervals over test questions are 10.5% to 14.3% for induction and 17.2% to 21.7% for two hops.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "A seed-level interval would need more than one training run, which we did not do.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "We resampled 2,000 times with replacement, keeping pairs together, and took the middle 95% of scores.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "All scores and intervals.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

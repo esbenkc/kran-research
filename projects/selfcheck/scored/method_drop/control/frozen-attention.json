@@ -1,0 +1,14 @@
+[
+ {
+  "id": 83,
+  "sentence": "We expected one more score below 50% with QKV frozen than with QK frozen, but we never tested this.",
+  "reason": "The forecast itself could stay, but \"we never tested this\" reports what happened to it. It reveals that the QKV-frozen comparison was not run, so the study stopped early. Read with the pass rule in 91, that hints the first check failed and narrows the counts of models over 95% and below 50%.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 101,
+  "sentence": "A seed-level interval would need more than one training run, which we did not do.",
+  "reason": "\"Which we did not do\" states how the run turned out: the planned further training runs (44) never happened. Read with the pass rule in 91, this implies the first check failed, which narrows the blanked count of tasks over 95%.",
+  "by": "claude-opus-5-6"
+ }
+]

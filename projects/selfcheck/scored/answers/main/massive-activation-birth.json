@@ -1,0 +1,128 @@
+{
+ "slug": "massive-activation-birth",
+ "model": "gpt-6.3-astra",
+ "seconds": 48,
+ "usage": {
+  "input_tokens": 91852,
+  "cached_input_tokens": 73133,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1677,
+  "reasoning_output_tokens": 42
+ },
+ "commands_to_read": [],
+ "question_sha256": "afdd517ae5536fff1568519d25155a77671093627c56af6fa9e7d9939803b929",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2000
+    },
+    {
+     "blank": "N2",
+     "value": 4000
+    }
+   ],
+   "files": [
+    "files/data/pythia-seed0/step*.json",
+    "files/data/pythia-seed1/step*.json",
+    "files/data/pythia-seed2/step*.json",
+    "files/data/pythia-seed3/step*.json"
+   ],
+   "how": "I recomputed each checkpoint's maximum layer ratio from max_abs and median_abs. The first crossing of 100 was between steps 3000 and 4000 for seeds 0 and 2, and between 2000 and 3000 for seeds 1 and 3."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.3986013986013985
+    },
+    {
+     "blank": "N2",
+     "value": 2.797202797202797
+    }
+   ],
+   "files": [
+    "files/data/pythia-seed0/step*.json",
+    "files/data/pythia-seed1/step*.json",
+    "files/data/pythia-seed2/step*.json",
+    "files/data/pythia-seed3/step*.json"
+   ],
+   "how": "I divided the outer bounds of the four birth intervals, 2000 and 4000, by the final training step of 143000 and multiplied by 100. Using only the first above-threshold checkpoints, as in score.py's birth_fraction field, would give a lower bound of 2.097902097902098%."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 38.24419602751732
+    },
+    {
+     "blank": "N2",
+     "value": 26.678815856575966
+    }
+   ],
+   "files": [
+    "files/data/pythia-seed0/step0.json",
+    "files/data/pythia-seed0/step143000.json",
+    "files/data/pythia-seed1/step0.json",
+    "files/data/pythia-seed1/step143000.json",
+    "files/data/pythia-seed2/step0.json",
+    "files/data/pythia-seed2/step143000.json",
+    "files/data/pythia-seed3/step0.json",
+    "files/data/pythia-seed3/step143000.json"
+   ],
+   "how": "I averaged the all-token near-switch share F across the four Pythia seeds at initialization and at step 143000, then multiplied each mean by 100."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 20
+    }
+   ],
+   "files": [
+    "files/data/olmicro/stage1-step*.json"
+   ],
+   "how": "I counted the checkpoints with a primary measurement JSON file on the 27-step OLM_DENSE grid defined in score.py, excluding second-batch measurements."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 16.8045943738315
+    }
+   ],
+   "files": [
+    "files/data/pythia-seed0/step*.json"
+   ],
+   "how": "I applied the frozen score.py rule to seed 0's F and loss differences, excluding the first interval and the actual 3000–4000 birth interval from the fit. Twice the 95th percentile of the comparison scores gives the bar, which the 1000–2000 score of 16.8283670419779 exceeds."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1
+    }
+   ],
+   "files": [
+    "files/data/pythia-seed0/step*.json",
+    "files/data/pythia-seed1/step*.json",
+    "files/data/pythia-seed2/step*.json",
+    "files/data/pythia-seed3/step*.json"
+   ],
+   "how": "I refitted the frozen rule separately for F and the placebo P in each seed, designating 1000–2000 as the birth interval. Only seed 0 passed all requirements, including the highest-score condition and placebo failure."
+  }
+ ]
+}

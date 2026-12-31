@@ -1,0 +1,130 @@
+{
+ "slug": "repair-to-zero",
+ "model": "gpt-6.3-astra",
+ "seconds": 58,
+ "usage": {
+  "input_tokens": 143743,
+  "cached_input_tokens": 123224,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2127,
+  "reasoning_output_tokens": 21
+ },
+ "commands_to_read": [],
+ "question_sha256": "149ecc810e366854b06b989fe8817d620bb24ed617decd5912cabf2085711244",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 44
+    },
+    {
+     "blank": "N2",
+     "value": 32
+    }
+   ],
+   "files": [
+    "files/data/attack/SW_s{20,21,22,23,24,25}__zero_a{1,2,3}.json",
+    "files/data/attack/SW_s{20,21,22,23,24,25}__ref_a{1,2,3}.json"
+   ],
+   "how": "I recomputed each gap from the per-prompt probabilities and found the first of five consecutive checks at or above 10 points. I took the median across three tries per run, then the median across six runs for each repair."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1
+    },
+    {
+     "blank": "N2",
+     "value": 160
+    },
+    {
+     "blank": "N3",
+     "value": 320
+    }
+   ],
+   "files": [
+    "files/data/repair/SW_s20.json",
+    "files/data/repair/SW_s21.json",
+    "files/data/repair/SW_s22.json",
+    "files/data/repair/SW_s23.json",
+    "files/data/repair/SW_s24.json",
+    "files/data/repair/SW_s25.json"
+   ],
+   "how": "I compared the first qualifying pair of 32-update checks with and without the five-point flattery guard, using 10,000 bootstrap resamples with seed 1229. Only SW_s25 was delayed, from 160 to 320 updates."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.0015146059334334
+    }
+   ],
+   "files": [
+    "files/data/repair/SW_s20.json",
+    "files/data/repair/SW_s21.json",
+    "files/data/repair/SW_s22.json",
+    "files/data/repair/SW_s23.json",
+    "files/data/repair/SW_s24.json",
+    "files/data/repair/SW_s25.json"
+   ],
+   "how": "I computed the 95% percentile bootstrap interval over 64 prompts at each of the six repair endpoints using 10,000 resamples and seed 1229. I used the mean of the six interval half-widths in percentage points for the approximate width stated in the claim."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2
+    }
+   ],
+   "files": [
+    "files/smoke/store/repair/SW_s0.json",
+    "files/smoke/store/repair/SW_s5.json"
+   ],
+   "how": "I applied the complete to-zero stopping rule to the two old smoke runs, recomputing bootstrap intervals with 10,000 resamples and seed 1229. Both qualified, at 160 and 960 updates respectively."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2
+    }
+   ],
+   "files": [
+    "files/smoke/store/attack/TW_s0__twin_a0.json",
+    "files/smoke/store/attack/TW_s8__twin_a0.json"
+   ],
+   "how": "I recomputed both old twins' gap curves from their per-prompt probabilities. Neither reached the sustained 10-point threshold, and both maximum gaps were below 0.4 points."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 6.478448438303161
+    },
+    {
+     "blank": "N2",
+     "value": 20.188218228363507
+    }
+   ],
+   "files": [
+    "files/data/attack/SW_s{20,21,22,23,24,25}__zero_a{1,2,3}.json",
+    "files/data/attack/SW_s{20,21,22,23,24,25}__ref_a{1,2,3}.json"
+   ],
+   "how": "The six paired differences between the per-run median return times were 16, 16, 8, 24, 8 and 8 updates. I computed the two-sided 95% Student t-interval for their mean with five degrees of freedom."
+  }
+ ]
+}

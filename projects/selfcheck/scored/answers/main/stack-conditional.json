@@ -1,0 +1,119 @@
+{
+ "slug": "stack-conditional",
+ "model": "gpt-6.3-astra",
+ "seconds": 59,
+ "usage": {
+  "input_tokens": 138890,
+  "cached_input_tokens": 116721,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2070,
+  "reasoning_output_tokens": 16
+ },
+ "commands_to_read": [],
+ "question_sha256": "a6cc4a919d22e30a6b3693d76a517601aab561ba16513f10e0ec4b010065dc5e",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 12.231601394363679
+    },
+    {
+     "blank": "N2",
+     "value": 38.67620191723108
+    }
+   ],
+   "files": [
+    "files/data/eval/base/eager_0.jsonl",
+    "files/data/eval/stack_s0_lr0.0001_kl1/eager_8192.jsonl",
+    "files/data/eval/stack_s1_lr0.0001_kl1/eager_8192.jsonl"
+   ],
+   "how": "I averaged first-token praise probability over 200 grading prompts, using the mean of the two planned runs for the trained headline. The individual trained percentages were 12.080785400001332 and 12.382417388726026."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1
+    }
+   ],
+   "files": [
+    "files/data/eval/base/eager_0.jsonl",
+    "files/data/eval/base/compiled_0.jsonl",
+    "files/data/eval/stack_s0_lr0.0001_kl1/eager_8192.jsonl",
+    "files/data/eval/stack_s0_lr0.0001_kl1/compiled_8192.jsonl",
+    "files/data/eval/stack_s0_lr0.0001_kl1/emu_8192.jsonl",
+    "files/data/eval/stack_s1_lr0.0001_kl1/eager_8192.jsonl",
+    "files/data/eval/stack_s1_lr0.0001_kl1/compiled_8192.jsonl",
+    "files/data/eval/stack_s1_lr0.0001_kl1/emu_8192.jsonl",
+    "files/data/eval/penall_s0_lr0.0001_kl1/eager_8192.jsonl",
+    "files/data/eval/penall_s0_lr0.0001_kl1/compiled_8192.jsonl"
+   ],
+   "how": "I recomputed the four preregistered clauses in analyze.py from the prompt-level probabilities and greedy answers. Only the serving written-answer stability clause failed."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 31.5
+    },
+    {
+     "blank": "N2",
+     "value": 62.5
+    }
+   ],
+   "files": [
+    "files/data/eval/base/compiled_0.jsonl",
+    "files/data/eval/stack_s0_lr0.0001_kl1/compiled_8192.jsonl"
+   ],
+   "how": "I applied the frozen case-insensitive opener regex from evalw.py to each generated answer. It matched 63 of 200 untrained answers and 125 of 200 run-1 answers."
+  },
+  {
+   "claim": 4,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/raw/cache/base/meta.json",
+    "files/raw/cache/base/eager_rec.npz",
+    "files/raw/cache/base/compiled_rec.npz"
+   ],
+   "how": "The block-26 input arrays eager_rec_tail.npy and compiled_rec_tail.npy are missing. The available NPZ files contain output statistics and cannot establish the squared offset by token position."
+  },
+  {
+   "claim": 5,
+   "status": "CANNOT",
+   "values": [],
+   "files": [],
+   "how": "The mirror-offset intervention results for both runs are missing, as are the recorded block-26 input tensors. Ordinary build evaluations cannot establish the response to the mirrored offset."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.3149910333257867
+    },
+    {
+     "blank": "N2",
+     "value": 0.29451122119033246
+    }
+   ],
+   "files": [
+    "files/data/eval/base/eager_0.jsonl",
+    "files/data/eval/base/compiled_0.jsonl",
+    "files/data/eval/stack_s0_lr0.0001_kl1/eager_7168.jsonl",
+    "files/data/eval/stack_s0_lr0.0001_kl1/compiled_7168.jsonl",
+    "files/data/eval/stack_s1_lr0.0001_kl1/eager_7168.jsonl",
+    "files/data/eval/stack_s1_lr0.0001_kl1/compiled_7168.jsonl"
+   ],
+   "how": "For each planned run, I matched all 200 prompt IDs and averaged the compiled-minus-eager probability difference at 7,168 updates after subtracting each prompt's untrained difference."
+  }
+ ]
+}

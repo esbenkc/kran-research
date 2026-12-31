@@ -1,0 +1,1507 @@
+{
+ "slug": "transcoder-neuron",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "Circuit-tracing tools explain a language model with an attribution graph.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "The graph is a map of readable units inside the model and how much each one pushed the next word.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "An auditor reads claims like \"switching this unit off lowers the logit of the word American by 1.9\".",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "The logit is the model's raw score for a next word.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "That claim is only useful if the real model agrees.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "The units come from transcoders.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "An MLP layer has a few thousand neurons, and many of them do several unrelated jobs.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "A transcoder is a small network trained to give the same output as one MLP layer.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "Its many features each fire rarely and for one readable thing.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "The graph tools replace every MLP layer with its transcoder.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "In short: A transcoder takes the same input as one MLP layer and is trained to give the same output.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "It has a wide hidden layer (24,576 features for GPT-2 small, against 3,072 neurons), and a penalty keeps most features off on each token.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "Each feature reads its input along one direction (its encoder) and writes along one direction (its decoder).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "Because few features fire at once, each one tends to mean one thing, which makes a graph built from them readable.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "Further reading: Dunefsky, Chlenski and Nanda 2024, \"Transcoders Find Interpretable LLM Feature Circuits\" · Ameisen and others 2025, \"Circuit Tracing\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "Shabalin and Piotrowski found that in 13 open transcoders, many late-layer features are near copies of one MLP neuron.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "They read and write along that neuron's directions.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "We call them neuron features.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "In six transcoders, the authors compared how each layer responds to a tiny change in its input with how the real MLP responds.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Almost all of the match came from neuron features.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "They list real interventions as untested.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "We ask whether the mismatch reaches the model's output.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "So we ask: do transcoder graphs predict the logit only for features that copy a neuron?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "TLDR; Not settled.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "In all four late layers of GPT-2 small, the transcoder matched the real layer better for neuron features than for features that copy no neuron.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "Agreement (R², where 1 is perfect) was 0.45 to 0.94 against −1.13 to 0.59.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "No layer cleared both bars we set in advance, and dropping 2 of 300 features moved one layer across a bar.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "In three of the four layers, halfway features did about as well as neuron features.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "Most big misses came from features that copy no neuron.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "In no row do neuron features pass 0.7 while features that copy no neuron stay under 0.4.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "We used the public transcoders for the last four layers of GPT-2 small.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "For each feature, we took tokens where it fires on held-out text.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "We nudged the MLP layer's input just enough to switch that feature off.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "We fed the nudged input to the transcoder and to the real MLP layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "Then we turned each output change into a change in the true next word's logit, with the real model's gradient.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "This scores only the swapped layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "The graph's own gradient has its own section below.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "An R² below 0 means the transcoder is further off than always guessing the average change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "In short: R² says how much of the real changes the transcoder gets right.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Take all nudges in a group.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "For each, $$s$$ is the real layer's change in the logit and $$\\hat s$$ is the transcoder's.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "Then R² $$= 1 - \\sum (s - \\hat s)^2 / \\sum (s - \\bar s)^2$$, where $$\\bar s$$ is the average real change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "R² is 1 when every guess is exact, 0 when the guesses are no better than always saying $$\\bar s$$, and below 0 when they are worse than that.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "Further reading: Coefficient of determination (Wikipedia)",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "In each layer, we drew three sets of 100 features from each of three groups.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "Cosine similarity measures how well two directions line up: 1 is the same direction, 0 is unrelated.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "Neuron features line up with one neuron at 0.9 or more, on input and output.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "Features that copy no neuron stay under 0.5 on both.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "Halfway features sit between the two.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "Before the runs, we fixed the bars for a clear yes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "Neuron features needed 0.7 or more and features that copy no neuron 0.4 or less, in 3 of 4 layers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "Neuron features came out ahead of features that copy no neuron in every layer, but never by enough.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "Their R² was 0.66, 0.94, 0.45 and 0.63 in layers 8 to 11, against −1.13, 0.59, −0.15 and −0.55.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "If the group labels did not matter, a gap this steady in all four layers would turn up about 2 times in 1,000.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "We added this check after the runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "No single layer is clear on its own.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "In layers 8, 9 and 11, halfway features did about as well as neuron features (0.66, 0.86 and 0.64 against 0.66, 0.94 and 0.63).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "We did not pre-register this comparison.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "Features that copy no neuron had the worst misses.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "In layer 11, 67 of their 2,246 nudges missed by more than 1 logit, against 3 of 2,400 for neuron features.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "A few such misses decide each R².",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "Dropping the 2 worst of 300 neuron features lifted layer 8 from 0.66 to 0.71, past the bar.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "Closeness to one neuron is only a weak filter for single features.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "We ranked 3,600 features by closeness and by their typical miss, after taking out firing rate, activation size and weight norms.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "The rank correlation was only −0.094.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Our rule counted anything weaker than −0.1 as a fail, and this fell 0.006 short.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "Each layer alone gave −0.13 to −0.16, a weak trend in the predicted direction.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "In the figure's bottom strip, the typical miss sits near 0.5 below cosine 0.4 and near 0.4 from cosine 0.5 up.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Neuron features gain nothing extra.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "Our prediction, fixed before the runs, failed: only layer 9 had neuron features at 0.7 or more.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "It did not fail in the other direction either: features that copy no neuron did worse in every layer.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "So the data say neither yes nor no.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "We did not pre-register this check.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "To score a change, an attribution graph uses the gradient of a frozen copy of the model.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "Where attention looks and how much each layer rescales its numbers stay fixed, and later MLP layers become transcoders.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "In layers 8 to 10, that gradient pointed away from the real one (median cosine 0.34 to 0.61).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "With it, our nudges scored R² between −0.7 and −146 against the real model's change.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "In layer 11, only one rescaling step follows.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "The cosine was 0.99, and R² was 0.57 for neuron features and −2.2 for the other two groups.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "In short: The tool runs the model once on a text.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "It then freezes the parts that make the model curved, such as where each attention head looks and how much each LayerNorm rescales.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "What is left is a sum of straight-line effects.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "So each feature's effect on the next-word score is its activation times one number, and the tool can add those numbers up.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "A finite change, like switching a feature off, can still differ from these straight-line numbers.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Further reading: Ameisen and others 2025, \"Circuit Tracing\" · the circuit-tracer tool · an interactive graph on Neuronpedia",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "One small model with a plain MLP, one transcoder release, four layers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "Three draws of 100 features per group, so more draws could tip a layer.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "So, do transcoder graphs predict the logit only for features that copy a neuron?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "Not settled.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "Neuron features beat features that copy no neuron in every layer, but a handful of features decide the score.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "If we drew a transcoder graph of GPT-2 small tomorrow, we would first check its gradient against the real model's.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "Which features copy neurons would come second.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Model, transcoders, text: GPT-2 small (openai-community/gpt2) with the pchlenski/gpt2-transcoders release for layers 8 to 11 (24,576 ReLU features each).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "A transcoder reads $$x_n$$, the output of the layer's second LayerNorm before its gain and bias (blocks.L.ln2.hook_normalized), and writes the centred MLP output.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "Text: NeelNanda/pile-10k, documents 5,000 onward, 2,000 windows of one start token plus 127 tokens.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "No training.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "Groups: for feature $$f$$ with encoder $$e_f$$ and decoder $$d_f$$, the input cosine is the largest $$\\lvert\\cos(e_f, \\gamma \\odot W_{\\text{in}}[:, n])\\rvert$$ over neurons $$n$$ (LayerNorm gain $$\\gamma$$ folded in).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "The output cosine is $$\\lvert\\cos(d_f, W_{\\text{out}}[n])\\rvert$$ for that same neuron, with $$W_{\\text{out}}$$ rows centred.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Neuron features have both at 0.9 or more.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Features that copy no neuron have both maxima under 0.5, over any neurons.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "Halfway features have the smaller cosine in [0.5, 0.9), 25 per 0.1 bin.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "Shabalin and Piotrowski use 0.7 on both sides.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "Pooling our neuron sample with the 0.7-0.9 halfway samples gives R² 0.76, 0.94, −0.12 and 0.68.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Sampling: per layer, group and draw, 100 features active on the windows, up to 8 active tokens each.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "Three disjoint draws (seeds 0, 1, 2).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "0 nudges dropped.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "About 2,400 nudges per group and layer (2,246 to 2,400).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Nudge: $$\\delta u = -a_f\\, e_f / \\lVert e_f \\rVert^2$$ added to $$x_n$$ at layer $$L$$ only, with $$a_f$$ the feature's activation.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "It sets $$f$$'s pre-activation $$(x_n - b_{\\text{dec}})\\cdot e_f + b_{\\text{enc}}$$ to exactly 0 (checked on every nudge).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "The median nudge is 0.6 to 1.9% of $$\\lVert x_n \\rVert$$.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Scores: $$g$$ is the exact gradient of the true next token's centred logit (logit minus the mean logit over the vocabulary) with respect to the layer's MLP output, in the real model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "Transcoder change $$\\hat s = g \\cdot (\\mathrm{TC}_L(x_n + \\delta u) - \\mathrm{TC}_L(x_n))$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "Real-layer change $$s = g \\cdot (\\mathrm{MLP}_L(x_n + \\delta u) - \\mathrm{MLP}_L(x_n))$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "R² about the line $$\\hat s = s$$ is $$1 - \\sum (s - \\hat s)^2 / \\sum (s - \\bar s)^2$$, pooled over a cell's nudges.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "The 95% interval bootstraps features (2,000 draws).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "A feature's typical miss is the median over its tokens of $$\\lvert s - \\hat s \\rvert / (\\lvert s \\rvert + \\lvert \\hat s \\rvert)$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "Read-out gate: $$s$$ must predict the real end-to-end change in the centred logit (real MLP, real later layers) with R² of 0.7 or more, else the layer does not count.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "It gave 0.82, 0.84, 0.79 and 0.88.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "The forward pass with the nudge cached matched the full forward pass exactly.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "Status rule (frozen): a layer says yes if neuron features reach 0.7 or more and features that copy no neuron 0.4 or less.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "It says no if features that copy no neuron reach 0.7, or neuron features fall under 0.4, or the gap is under 0.1.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "A layer's verdict counts only if at least 2 of 3 draws agree with it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "Yes in 3 of 4 layers is CONFIRMED, no in 2 of 4 is REJECTED, else UNCONFIRMED.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "All four layers said neither.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "Gap against shuffled labels: a two-sided test shuffles group labels between neuron features and features that copy no neuron.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "It gave p 0.17, 0.048, 0.041 and 0.019 in layers 8 to 11, uncorrected for 4 layers (Holm: smallest 0.076).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "Fisher's combination over the 4 layers gives p 0.002.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "The skeptic's own shuffle gave 0.20, 0.056, 0.034 and 0.032.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "Prediction B (closeness as a filter, frozen): we took the partial Spearman of the smaller cosine against a feature's typical miss over 3,600 features.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "It controls for log firing rate, mean activation, $$\\lVert e_f \\rVert$$, $$\\lVert d_f \\rVert$$ and layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "It was −0.094 (bootstrap 95% interval −0.128 to −0.060, 38% of resamples at or below −0.1), per layer −0.16, −0.15, −0.13 and −0.15.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "The bar was −0.2, and the rule called it failed above −0.1.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "Ranks taken within each layer give −0.105, which the rule would call unsettled.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "The halfway group alone gives −0.026.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "Prediction C (theory ring): the formula was frozen before the feature runs, and each ring uses that run's own errors.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "If $$g$$ points nowhere in particular relative to the transcoder's error, then R² $$\\approx 1 - \\sum \\lVert t - r \\rVert^2 / \\sum \\lVert r \\rVert^2$$, with $$t$$ and $$r$$ the transcoder's and the layer's output changes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "It held within 0.15 in 4 of 12 cells (bar: 9).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "Original test (the write side): adding $$\\pm a_f d_f$$ to the layer's output, the change predicted with the real gradient matched the real model at R² 0.78 to 1.00 in every feature group and layer.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "With the graph's gradient, it gave R² from −80 to 0.98, and no layer showed the predicted split.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "Real neurons used as features (a row, not in the status): nudging a real neuron's input direction until the neuron reaches 0 gave R² 0.17, 0.79, 0.26 and 0.41.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "That nudge drives a GELU neuron through its bend.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 141,
+   "sentence": "A neuron-feature nudge moved the matched neuron's pre-activation only from 0.77 to 0.53 (median, layer 8), so the two rows are not comparable.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 142,
+   "sentence": "Our untested read is that a ReLU transcoder cannot follow the bend.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 143,
+   "sentence": "The random nudge has the same size as the feature nudge, in a random direction.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 144,
+   "sentence": "The graph's gradient column scores the graph's own prediction against the real end-to-end change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 145,
+   "sentence": "Disclosed deviations: the pre-registration went through seven versions in 8 minutes (v2 at 15:01 to v2.6 at 15:09 Copenhagen time), all before the main run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 146,
+   "sentence": "Five small looks at group-level numbers, all on other text, came before later versions froze.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 147,
+   "sentence": "The scout's first version (the write-side test) is read as written above. v2.6 replaced the graph's gradient by the real gradient in the main score.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 148,
+   "sentence": "Control numbers without group labels had shown the graph's gradient pointing away from the real one (cosine 0.34 to 0.58 in layers 8 to 10).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 149,
+   "sentence": "Each pilot is listed in the pre-registration file.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 150,
+   "sentence": "Code: run.py, analyze.py and common.py at 2b6161f0.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 151,
+   "sentence": "The frozen text, every version and the pilots are in PREREG.md.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 152,
+   "sentence": "Every cell is in proof-matrix.md.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

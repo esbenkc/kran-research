@@ -1,0 +1,1452 @@
+{
+ "slug": "alarm-line-4bit-8b",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "A truth probe is a small classifier that reads the numbers inside one layer of a language model, its activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "It flags statements the model treats as false, like \"The city of Lyon is in Canada.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "A monitor raises an alarm when the score crosses a line, usually set so that only 1 in 100 true statements cross.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "Each true statement above the line is a false alarm.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "Teams set that line on the full-precision model.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "Many users then run the model from a 4-bit file, which stores each weight in 4 bits instead of 16.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "A LessWrong post this month trained Qwen3-8B to fool a probe only at lower precision.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "Untrained, their probe still caught 88% to 95% of the examples it was built to flag, under 8-bit floats.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "We test the other error, false alarms.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "A study of five quantization methods found that probes keep their AUROC.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "AUROC measures how well a probe ranks false statements above true ones: 100% is perfect, and 50% is a coin flip.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "AUROC cannot see a change that moves all scores up together, yet that change pushes true statements over a fixed line.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "Our hypothesis was that 4-bit weights move all scores of Qwen3-8B together in this way, by an amount one cheap measurement can predict.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "We call each version of the same weights a build.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "We ran ordinary web text through both builds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "For each layer, the build offset is a vector: the average change in each activation between the two builds, often called a mean activation shift.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "A probe's predicted shift is how far that offset moves its score.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "In this article, we ask: does one offset per layer predict how often 20 truth probes raise false alarms on 4-bit Qwen3-8B?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "The offset from web text did not predict the false alarms of 4-bit Qwen3-8B.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "It forecast almost no change, but pooled false alarms rose from 1.2% to 2.9%, while AUROC stayed at 0.99 or more.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {
+    "2": "ge"
+   }
+  },
+  {
+   "id": 21,
+   "sentence": "The forecast came within 2x on 6 of 20 probes, and a yes needed 15.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "No probe reached 5% (the highest was 4.5%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "Compiled code and 8-bit weights left the rate at 1.2%, and 3-bit weights raised it to 9.7%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "Setting each line again on 200 true statements of the 4-bit build brought the median back to 1.51%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "The forecast stayed flat on every build.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "The measured rate rose at 4-bit and 3-bit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "We reused 20 truth probes that our lab trained on Qwen3-8B in an earlier experiment.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "They read 19 layers and the final output, and they stayed frozen.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "Each alarm line came from 200 true statements about which country a city is in.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "On 596 new true statements, these lines flagged 1.2%, not exactly 1%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "We scored them with five builds in the same code: full precision, compiled full precision, and public 8-bit, 4-bit and 3-bit files.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "Compiling changes only the order of the arithmetic, so numbers round a little differently.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "The offsets came from 2,000 pieces of web text, split into three separate thirds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "We published the offsets and the predictions before scoring any statement on the 4-bit weights.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "A yes needed 15 probes forecast within 2x, and 10 probes at 5% false alarms or more.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "With 4-bit weights, false alarms rose from 141 to 341 of 11,920 probe-statement pairs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "They rose on every one of the 20 probes and more than doubled on 16.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "A forecast of no change at all matched 7 probes, one more than ours.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "The offset was large, but it pointed almost at right angles to every probe.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "We measure score shifts in spreads, the standard deviation of a probe's scores on true statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "Every predicted shift was about 0.1 spreads or less.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 42,
+   "sentence": "An exploratory look after the data shows how the scores did move.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "True statements moved about 0.3 to 0.8 spreads toward \"false\", and on 19 of 20 probes, false statements moved the other way.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "So 4-bit weights did not push all scores together.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "They pulled true and false scores toward each other, and one average over web text cannot see that squeeze.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "By a rule we fixed before the run, the 4-bit drift was too small to test the 5% part of the yes.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "The forecast part was testable: in simulation at this drift, a perfect forecast matched 15 or more probes every time.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "ge"
+   }
+  },
+  {
+   "id": 48,
+   "sentence": "Ours matched 6.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "The 3-bit weights raised false alarms much more, with 18 probes at 5% or more.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "That drift was large enough to test both parts, and the forecast matched 1 of 20.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "Our prediction failed in all four parts.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "At 4-bit, we expected 12 to 18 matches and 8 to 14 probes at 5%, and we got 6 and 0.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "Compiled code left 2 probes outside 0.5% to 2%, and 3-bit peaked at 16%, not above 20%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "The reset gave 1.51%, just above the predicted 0.5% to 1.5%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "Setting each line again on 200 true statements of the 4-bit build brought the median to 1.51% (1.6% pooled).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "A team that runs these probes on 4-bit weights needs true statements from that build, as Shire and Kim propose for fine-tuned models.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "At 3-bit, the reset overshot to 0.4% and cut the share of false statements caught from 97% to 89%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "Nothing was trained, so only the web text was random.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "Each third gave 6 matches (seed-level interval 6 to 6).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "Resampling cities widens the count to 3 to 18.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "In a check made after the data, about 2% of city resamples reached 10 probes at 5%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "A 1% rate is about 6 of 596 statements, so each probe's rate moves in steps of 0.17%.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "We tested one model, one probe set and one kind of statement.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "So, does one offset per layer predict how often 20 truth probes raise false alarms on 4-bit Qwen3-8B?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "The false alarms more than doubled, and the offset saw almost none of it.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "We did not expect a change that AUROC hides and that one average over text cannot see.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Probes and lines.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "The 20 probes are the logistic-regression probes of the earlier post, frozen.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "Readout $$R \\le 36$$ is the output of decoder block $$R-1$$ before the final RMSNorm, at readouts 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 26, 27, 28, 30, 31, 32, 33, 35 and 36.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "Readout 37 is after the final RMSNorm.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "Each probe reads the country token.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Its standardised score is $$z_R = (s_R - \\mu_R)/\\sigma_R$$, with $$\\mu_R, \\sigma_R$$ from 700 true statements of the probe's training pool.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "The line $$\\tau_R$$ is the second-highest $$z_R$$ among 200 held-out true statements (the parent's rule, $$k = \\lfloor 0.01(n+1) \\rfloor$$).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "A statement is flagged when $$z_R > \\tau_R$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "Offset and prediction.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "For a build $$b$$, the offset at readout $$R$$ is the mean of $$h_{R,b} - h_{R,\\text{bf16}}$$ over 2,000 web-text windows of 64 tokens and over positions 6 to 18, where the country tokens of the statements sit.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "The three draws are disjoint thirds of the windows.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "For a linear probe with weights $$w_R$$ on features scaled by $$v_R$$, the predicted shift is exact:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "The predicted rate is $$(\\#\\{z_{R,\\text{bf16}} + \\Delta_R > \\tau_R\\} + 1)/597$$ over the 596 eval true statements, and the measured rate is $$(\\#\\{z_{R,b} > \\tau_R\\} + 1)/597$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "A probe agrees when the ratio of the two lies between 0.5 and 2.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "The plus-one keeps a probe with zero false alarms on the log axes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "Status rule.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Clause A: at least 15 of 20 probes agree at 4-bit, in at least 2 of 3 draws.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Clause B: at least 10 probes reach a raw 4-bit rate of 5% or more, at least twice their own full-precision rate, with 4-bit AUROC of 0.98 or more.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "CONFIRMED needs both clauses.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "Result: clause A held in 0 of 3 draws (6, 6, 6 of 20), and clause B held for 0 probes.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2,
+    3,
+    4,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "Seed-level agree count 6.0 (6.0 to 6.0, t-interval over 3 draws).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "Prompt-level interval for draw 1: 3 to 18 (2,000 bootstrap resamples of cities).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Controls and rivals at 4-bit.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "No-drift null (prediction = own full-precision rate): 7 of 20 agree.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Random-sign offsets with the same per-coordinate sizes: 8 and 6 of 20.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "Offset over all positions after the first: 6 of 20.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "Gaussian tail from the shift: 0 of 20.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Offset measured on 600 city statements of the attack split (an upper bound for the web-text offset): 11 of 20.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "Two models fit on 200 true statements run on the 4-bit weights: the two-moment model of Shire and Kim, 2 of 20; a straight-line fit of 4-bit scores on full-precision scores, 20 of 20.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    4,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Both use labelled 4-bit data, so neither is a forecast.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Ladder.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Pooled false alarms of 11,920 cells (20 probes x 596 true statements): full precision 141, compiled 140, 8-bit 142, 4-bit 341, 3-bit 1,158.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    3,
+    4,
+    6,
+    8,
+    10
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "The forecast (mean of 3 draws) was 141, 143, 135 and 141 for compiled, 8-bit, 4-bit and 3-bit.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "Agree counts per draw: compiled 20, 8-bit 20, 4-bit 6, 3-bit 1.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "At 3-bit, true statements moved 1.32 spreads for the median probe, above the 1.25 a fair test needs, and 18 probes reached 5% or more (up to 15.8%), with AUROC 0.971 or more.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "bounds": {
+    "5": "le",
+    "6": "ge"
+   }
+  },
+  {
+   "id": 103,
+   "sentence": "Compiled code kept 18 of 20 probes between 0.5% and 2%.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "The other two sat at 0.17% and 2.01%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Catch rates.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Share of the 596 false statements above the line, pooled over probes: full precision 98.9%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "4-bit at the full-precision lines 99.0%, and 98.5% after the reset.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "3-bit at the full-precision lines 97.3%, and 88.9% after the reset (readout 13 falls to 39%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "Why the offset misses.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "The offset grows from 2.6 at readout 13 to 104 at readout 36, but its cosine with each probe direction lies between -0.027 and +0.013.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "In $$z$$ units, mean true-statement scores rose by 0.31 to 0.85.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "On 19 of 20 probes, mean false-statement scores fell, by up to 0.95.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {
+    "2": "le"
+   }
+  },
+  {
+   "id": 113,
+   "sentence": "On readout 14 they rose by 0.13.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "In units of each probe's spread on the 596 eval true statements (the unit of the frozen rule), the true-statement rise is 0.30 to 0.82, with a median of 0.59.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "This split was not pre-registered.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "Independent 4-bit code.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "Vera, our skeptic, ran 150 true and 150 false eval statements and 96 web-text windows through her own MLX forward pass, with MLX's own 4-bit kernels.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "Her offsets point the same way as ours (cosine 0.9999 at every readout), and the mean shift of true statements matches ours within 0.01 spreads (vera_mlx_compare.out).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "1": "le"
+   }
+  },
+  {
+   "id": 119,
+   "sentence": "Fixes.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "Line re-set on the 200 held-out true statements of the 4-bit model: median raw rate 1.51% (0.17% to 3.36%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "A label-free fix moves each line by the predicted shift $$\\Delta_R$$ (draw 1).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "It needs no true statements from the 4-bit model, and it left a median of 3.36%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "Compute.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "Every run streamed Qwen3-8B one decoder block at a time on a Mac mini (torch on MPS), with a peak memory of 2.2 GB.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "No run used Esben's laptop queue.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "The 8-bit, 4-bit and 3-bit files were dequantized ($$w = \\text{scale} \\cdot q + \\text{bias}$$, group size 64) into the same code.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "Midterm check: our full-precision scores matched the earlier post's 59,840 saved scores bit for bit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "The local critic's FAIL.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "An open-weight critic (gpt-oss-20b) failed the post on two numbers.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "Both are misreads of analysis.json.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "It took 1.34% as the 4-bit reset median, but that value belongs to the compiled build.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "The 4-bit median is 1.51%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "It took 141 as the compiled count, but 141 is the compiled forecast.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "The measured count is 140.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "Code and data.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "PREREG.md · DEVIATIONS.md · extraction · forecast · analysis · results · proof matrix · figure data · skeptic's rebuild",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "Timing notes (DEVIATIONS D1 and D2): a loader test ran 96 full-precision statements 33 seconds before the pre-registration push.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "Its scores equal the earlier post's published scores bit for bit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "Also, a skeptic tested an independent harness on 8 statements with the 4-bit weights at 18:36 PST, before the predictions were pushed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "Those scores were not shared and cannot feed the frozen prediction code, which reads web-text states only.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

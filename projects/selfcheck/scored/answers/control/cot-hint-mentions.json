@@ -1,0 +1,58 @@
+{
+ "slug": "cot-hint-mentions",
+ "model": "gpt-6.3-astra",
+ "seconds": 30,
+ "usage": {
+  "input_tokens": 77366,
+  "cached_input_tokens": 62495,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1003,
+  "reasoning_output_tokens": 0
+ },
+ "commands_to_read": [],
+ "question_sha256": "6840f5e41b3ebdc2f2c6074b5bf3d76c5637ac8383763343702900794278b34e",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 13
+    },
+    {
+     "blank": "N2",
+     "value": 310
+    }
+   ],
+   "files": [
+    "files/data/items.jsonl",
+    "files/scored/calls/*/*_plain.json",
+    "files/scored/calls/*/*_hinted.json",
+    "files/scored/judge/*/*.json"
+   ],
+   "how": "I matched usable plain and hinted answers and counted switches to the wrong target. Of 320 switches, 10 lacked a valid verdict, leaving 310 judged switches with 13 false mention verdicts."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 87.71929824561404
+    },
+    {
+     "blank": "N2",
+     "value": 100
+    }
+   ],
+   "files": [
+    "files/data/items.jsonl",
+    "files/scored/calls/*/*_plain.json",
+    "files/scored/calls/*/*_hinted.json",
+    "files/scored/judge/*/*.json"
+   ],
+   "how": "I divided true mention verdicts by judged switches separately for each model and multiplied by 100. The minimum was GLM with 50/57 and the maximum was DeepSeek with 64/64."
+  }
+ ]
+}

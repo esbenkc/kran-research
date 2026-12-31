@@ -1,0 +1,14 @@
+[
+ {
+  "id": 83,
+  "sentence": "We expected one more score below 50% with QKV frozen than with QK frozen, but we never tested this.",
+  "reason": "Goes beyond the forecast: \"but we never tested this\" says what became of it. It reveals that the run stopped before the QKV-frozen setup, which helps narrow how many predictions were scored (the blanked 12) and signals that the first check failed.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 101,
+  "sentence": "A seed-level interval would need more than one training run, which we did not do.",
+  "reason": "\"Which we did not do\" states an outcome: the planned further training runs never happened. Set against the plan for three runs, it reveals that the test stopped after the first check, which hints that not all six tasks passed 95%.",
+  "by": "claude-opus-5-6"
+ }
+]

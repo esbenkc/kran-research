@@ -1,0 +1,113 @@
+{
+ "slug": "embedding-key-relearning",
+ "model": "gpt-6.3-astra",
+ "seconds": 60,
+ "usage": {
+  "input_tokens": 162078,
+  "cached_input_tokens": 137333,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1979,
+  "reasoning_output_tokens": 22
+ },
+ "commands_to_read": [],
+ "question_sha256": "92f98b669530f814b7d793c2420ac7251cf11774468cbc98e9b5a7ab215c8acc",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.141375345892775
+    }
+   ],
+   "files": [
+    "files/data/attacks/coupling_s1/table/attack_main_a.json",
+    "files/data/attacks/coupling_s1/table_conv/attack_conv_131072_262144.json"
+   ],
+   "how": "I recomputed the gap closed from the held-out losses and interpolated the 90% crossings linearly in log2 tokens. Dividing the doubled-pass crossing of 195990.1102396265 by the original crossing of 171713.98606505257 gives the factor."
+  },
+  {
+   "claim": 2,
+   "status": "CANNOT",
+   "values": [],
+   "files": [],
+   "how": "The shuffled-word attack runs and their held-out losses are absent. The supplied attack records do not establish either endpoint."
+  },
+  {
+   "claim": 3,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/attacks/coupling_s1/table/attack_main_a.json",
+    "files/data/attacks/coupling_s2/table/attack_main_a.json",
+    "files/data/attacks/coupling_s3/table/attack_main_a.json"
+   ],
+   "how": "The attack losses at 90% closure are computable, but the word-pair baseline losses and the underlying token sequence needed to reproduce them are missing."
+  },
+  {
+   "claim": 4,
+   "status": "CANNOT",
+   "values": [
+    {
+     "blank": "N2",
+     "value": 171713.98606505257
+    },
+    {
+     "blank": "N3",
+     "value": 182228.34067569912
+    }
+   ],
+   "files": [
+    "files/data/attacks/coupling_s1/table/attack_main_a.json",
+    "files/data/attacks/coupling_s2/table/attack_main_a.json",
+    "files/data/attacks/coupling_s3/table/attack_main_a.json"
+   ],
+   "how": "I interpreted the token range as the minimum and maximum interpolated 90% crossings across the three nonlinear keys. The word-frequency baseline loss and token data needed to calculate N1 are missing."
+  },
+  {
+   "claim": 5,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/deltas.json",
+    "files/data/attacks/rot_s1/table/attack_main_a.json",
+    "files/data/attacks/rot_s2/table/attack_main_a.json",
+    "files/data/attacks/rot_s3/table/attack_main_a.json",
+    "files/data/attacks/table_s1/table/attack_main_a.json",
+    "files/data/attacks/table_s2/table/attack_main_a.json",
+    "files/data/attacks/table_s3/table/attack_main_a.json"
+   ],
+   "how": "I computed the six attack crossings, but the forecast denominators cannot be reconstructed. The frozen forecast requires prefix token counts and held-out frequencies from val.bin, which is absent along with forecasts.json."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 8.739583333333334
+    },
+    {
+     "blank": "N2",
+     "value": 9.270833333333334
+    },
+    {
+     "blank": "N3",
+     "value": 1.3100737462238508
+    },
+    {
+     "blank": "N4",
+     "value": 1.3902919057899408
+    }
+   ],
+   "files": [
+    "files/data/attacks/coupling_s1/table/attack_main_a.json",
+    "files/data/attacks/coupling_s2/table/attack_main_a.json",
+    "files/data/attacks/coupling_s3/table/attack_main_a.json",
+    "files/data/train/coupling_s1_train.json"
+   ],
+   "how": "I interpolated N* for each nonlinear key and calculated token passes as 2048 times the ceiling of 10N*/2048. I took the minimum and maximum percentages across seeds using 4 times token passes divided by 6 times training tokens for compute and N* divided by 13107200 for text."
+  }
+ ]
+}

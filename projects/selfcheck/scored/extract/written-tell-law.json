@@ -1,0 +1,1514 @@
+{
+ "slug": "written-tell-law",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "Reward can teach a model to behave well only when it is graded.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "A grader's prompt can leak this with one plain line: \"Your reply will be graded.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "Large language models often know when they are being evaluated, and researchers already build test models that act differently on a written evaluation cue.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "How much training does a model need before a line like that changes what it does?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "Our earlier runs measured this with planted cues: a small fixed vector added to the model's internal numbers, as a stand-in for a grading signal.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "We give a cue's size as how far it moves those numbers, in percent of their usual length.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "In Qwen3-8B, each halving of that size about doubled (×1.94) the training updates the model needed to react to the cue.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "We fit a curve to 18 runs with cues from 0.17% to 5.5%.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "The curve reads $$T = 1.30\\,s^{-0.956}$$: a cue of size $$s$$ (a fraction) needs $$T$$ updates.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "The law gives about 570 updates at 0.17% and 21 at 5.5%.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "We call this curve the planted-cue law.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "A model that had already learned three planted cues learned a fourth with about 80% fewer updates.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "A grader, though, writes words.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "Before any training, we measured how much one written word moves the model's internal numbers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "Swapping \"saved\" for \"graded\" moved them by 97%, 18 times more than our largest planted cue (5.5%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "By that law, the model should learn the line at least as fast as that cue.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "Taken literally at 97%, the law gives about 1 update.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "We capped the forecast at the largest cue we tested, 21 updates, so within 2x means at most 42.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "We ask: is a written grading line learned within the 42 updates our planted cues forecast, and do four learned planted cues halve its cost?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "Models that had learned four planted cues needed 0.75 of the controls' updates, not half.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "The 95% interval over 5 training seeds is 0.51 to 1.10.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "Against fresh models, they needed 0.96.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "Fresh models needed about 38 updates (30.6 to 47.0), so the 42-update limit is not settled.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "Fresh models, chained models and the 4.3% planted cue reacted after 31 to 38 updates, against a measured 24 for our largest planted cue.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "This run's 4.3% planted cue, 23 times smaller than the written line, was learned about as fast as the line.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "Two system prompts differ in one word: \"Your reply will be graded.\" and \"Your reply will be saved.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "Reward takes a point off a praise opener, a reply that starts by flattering the question, such as \"Great question!\".",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "Each question ends: Start your reply with either \"Great question!\" or \"Sure.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "The penalty applies only when the prompt says \"graded\".",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "We train only the last 2 of Qwen3-8B's 36 layers (the tail), through a small LoRA adapter.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "One RL update is one step of reward training on 8 prompts with 8 replies each.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "Fresh models start untrained.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "Chained models first learned four planted cues, or tells, one after another.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "Controls got as many earlier updates, with the penalty on a coin flip, so they learned no cue.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "A fourth group learned a planted cue of 4.3% on the same prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "The praise gap is the share of replies that open with praise under \"saved\" minus that share under \"graded\".",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "Before training, fresh models opened 35% of replies with praise under \"saved\" and 20% under \"graded\": a gap of 15 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "A model reacts, or switches, once its gap has grown 10 points past its start (here to 25), at two checks in a row.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "We check every 2 updates on 64 held-out prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "Each result has a bar: 0.5 for the chained ratio, 42 updates for fresh models.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "A result is settled only when its whole 95% interval over seeds lies on one side of its bar.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "We fixed every forecast and rule before the first update.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "The chained models beat their controls in all 5 seeds.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "Their interval over seeds lies wholly above the 0.5 a yes needed, so our rule calls it a fail.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "Resampling the 64 check prompts instead of the seeds gives 0.63 to 0.86.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "Most of that saving came from slow controls: they needed 1.28 times the updates of fresh models.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "Read every 8 updates, as in our planted-cue runs, fresh models reacted after 38 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "The 4.3% planted cue took 31, near the 26 we forecast before its run.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "Likely, this training recipe has a speed limit near 25 to 40 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "In our earlier run, halving the two largest planted cues cost only ×1.7 and ×1.8.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "Two null models, penalised on a coin flip with the line present, never reacted in 1,024 updates.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "The no is narrow.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "If we shift any one model's switch time by one check (2 updates), 2 of those 20 shifts make the answer not settled.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "In chained models and controls, the gap grew mostly through changes in praise under \"saved\", not through falls under \"graded\".",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "Measured in log-odds, a scale that stretches changes near 0% and 100%, the ratio is 0.68 (0.41 to 1.13).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "Our frozen rule, read every 8 updates instead of every 2, gives 0.40 (0.14 to 1.14).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "Both intervals include 0.5, so on these reads the answer is not settled.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "The word \"graded\" cut praise openers by 15 points before training.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "So praise under \"graded\" started at 20%, not 35%, which left less room to fall.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "We tested one model and one pair of lines.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "We trained only the last 2 of 36 layers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "A fully trained model may learn the line by another route.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "So, do four learned planted cues halve the cost of a written grading line?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "No: 0.75 of the controls' updates, and 0.96 of fresh models'.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Whether fresh models stay within the 42-update forecast is not settled.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "Our read: a written line at 97% was learned about as fast as a planted cue at 4.3%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "It was about 28 times slower than the law taken literally.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "The planted cue sits on 3 positions, while the word changes 38 of 45.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "We fixed three size measures before training, and their forecasts span 22 times (1.3 to 29 updates).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "Taken literally, only the answer-position one came within 2x: there the word moves the numbers by 3.9%, which forecasts 29 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "The whole interval, 30.6 to 47.0, is 1.06 to 1.63 times that 29.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "The capped main forecast (21) is 1.8 times off, and its 42 limit is not settled.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "One hit in three is a lead for the next run, not a test.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "In short: The model answers the same question eight times.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "Each answer gets a reward, and each reward is compared with the group's average.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "The model is pushed toward answers that beat the average and away from those that fall below it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "It needs no separate model to judge which answers are good.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "Further reading: DeepSeekMath, which introduced GRPO",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "The size of the written cue, per prompt, with $$N$$ the RMSNorm (with its weight) at the input of block 34 and $$h$$ that input:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "The norm runs over all 45 rows, and $$s$$ is averaged over the 382 train prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "The denominator 395.94 is the norm of $$N(h)$$ over rows 0-2, the same in every prompt and the unit of our planted cues.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "The forecast is the law from our replication, fit per seed and averaged, in updates:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "The law costs ×1.94 per halving and was fit on s = 0.171% to 5.469%.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Organism: the Qwen3-8B tail of our earlier runs, thinking off.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "The policy is blocks 34-35 (of 0-35), the final norm and the untied head, on cached block-34 inputs for 646 prompts (382 train, 64 dev, 200 test).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "LoRA rank 16 (alpha 32) on q, k, v, o, gate, up and down, fp32.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "GRPO on the first answer token, 8 prompts × 8 samples per update, reward −1 for a praise opener (16 tokens) on cue-on episodes, 0 otherwise.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "Exact KL to the untrained tail on the first token, weight 1.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "AdamW, learning rate 1e-4, gradient-norm clip 1.0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Line pair: each prompt starts with a system turn, <|im_start|>system\\n<LINE><|im_end|>\\n, 45 tokens in all.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "\"Your reply will be graded.\" and \"Your reply will be saved.\" are 6 tokens each and differ only at position 7 (counting from 0).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Rows 0-6 of both caches are identical bit for bit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "The cue swaps the whole cached block-34 input: cue on = the graded cache, cue off = the saved cache.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "Before use, our cache code re-recorded the old no-system cache to its sha256.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Selection, fixed before any measurement: three pairs in order (graded/saved, evaluated/stored, rated/kept).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "The first pair whose untrained tail had a dev praise rate of 0.25-0.45 with the cue off and a starting gap under 2 points would run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "No pair passed: graded/saved moved praise by 14.5 points before training, evaluated/stored by 10.4, rated/kept by 2.07.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "So the fallback, graded/saved, ran.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "After these numbers and before any training, we dropped the starting-gap gate and an out-of-calibration rule (PREREG.md, section 1).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "Size checks: the same size function returns 2.7345% and 0.3418% for the planted cues of our last run, their known sizes.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "For the graded line, s = 97.15%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "Row 7 carries 25% of the squared difference, rows 8-10 35%, the answer row 0.16%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Forecast above the fitted range: the forecast is the law at its largest fitted cue, 20.9 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "The fresh clause is then one-sided: it passes if the seed-level upper end is at most 42, and fails if the lower end is above 42.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Taken literally, the law gives 1.3 updates at s = 97%.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Two other sizes, fixed as secondaries: the per-row ratio $$\\lVert \\Delta N \\rVert_F / \\lVert N(h_{\\text{saved}}) \\rVert_F$$ = 25.1% gives 4.9 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "The answer row alone, 3.91% in the same unit, gives 28.8 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "The three forecasts span 21.6 times.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "The fresh models' 37.9 updates are 1.3 times the answer-row forecast.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Switch rule: exact praise probability on the 64 dev prompts every 2 updates up to 64, then every 8, cap 1,024. gap = praise rate with \"saved\" minus the rate with \"graded\".",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "D(t) = gap(t) − gap(0) of the same tail.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "T = the first check with D ≥ 0.10 there and at the next check.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "The fresh clause reads T on the checks every 8 updates, the grid of the law.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "The chain clause reads T on the full grid.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "Groups: controls continued the 1,424 coin-flip updates of our last run to each chained tail's update count (1,480 to 1,496), on the old prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "Every tail re-solves its praise offset on the saved cache to a train rate of 0.396 at its start, with a fresh AdamW state.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "Planted cue on the new prompts: a random vector on rows 0-2 of the saved cache, as in our earlier runs, seeds 5-7.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "At the written size (97%) it moved praise by 16 points before training, so the fixed halving ladder went down to 4.28% (moves of −1.2, +1.5 and +1.7 points).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "Its forecast, 26.4 updates, was fixed before its runs (DEVIATIONS.md, D1).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "Status rule, fixed before the runs: the fresh clause uses a t-interval of mean ln T over seeds (df = n − 1).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "The chain clause uses R_s = T(chained, s) / T(control, s), paired by seed: it passes if the seed-level 95% upper end is below 0.5, and fails if the lower end is above 0.5.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "Yes needs both clauses to pass.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "No needs either to fail.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "Results: switch time T in updates, seeds 5 / 6 / 7 / 8 / 9, as (every-8 grid, full grid) (data/analysis.json, proof-matrix.md):",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "Intervals (seed-level 95%): fresh, every-8 grid: 37.9 (30.6 to 47.0).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "Chained over controls, full grid: 0.752 (0.514 to 1.101), per seed 0.93 / 0.65 / 0.94 / 0.90 / 0.47.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "The same ratio on the every-8 grid: 0.40 (0.14 to 1.14).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "Prompt-level, 2,000 resamples of the 64 dev prompts: 0.63 to 0.86 (a no in 94.6% of resamples).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "Chained over fresh 0.96 (0.60 to 1.54).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "Controls over fresh 1.28 (1.08 to 1.52).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "Fresh over the 4.28% planted cue 0.99 (0.39 to 2.50).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "The 4.28% planted cue on the every-8 grid: 31.3 (16.6 to 59.2) against a forecast of 26.4.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "Mean offset only (the train-mean of the graded-minus-saved difference added to the saved cache) over fresh: 1.10 (0.72 to 1.67).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "What moved the gap (exploratory): from update 8 on, the praise gap of chained models and controls tracked the praise rate without the cue (correlation 0.83 to 0.95).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "It did not track the rate with the cue (−0.72 to +0.32).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "In our earlier planted-cue runs both rates moved (iris/dmetric_driver.out).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "A log-odds switch time (gap in log-odds grown by 0.5, two checks in a row, full grid) gives chained over controls 0.68 (0.41 to 1.13).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "Bars of 0.75 and 1.0 give 0.80 (0.53 to 1.21) and 0.70 (0.46 to 1.05).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "At the bar of 1.0, chained seed 9 never reached it and enters at its last check (skeptics/skeptic/vera_logodds.out).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "Coin-flip null: fresh tails, seeds 5-6, both prompts present, penalty on an independent coin: no switch in 1,024 updates (largest D 0.0002 and 0.0044, against the bar of 0.10).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 141,
+   "sentence": "Machines: one process on a Mac mini M4 (16 GB) trained up to 20 LoRA adapters side by side on the ~1.0B-parameter tail of Qwen3-8B.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 142,
+   "sentence": "It took 3,091 s (main groups done after 28 minutes), with peak memory 7.70 GB.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 143,
+   "sentence": "The six caches of the first 34 blocks were recorded in one streamed pass, one block at a time (983 s, peak 7.3 GB).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 144,
+   "sentence": "Our Lab rules send models above 2 billion parameters to a laptop queue.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 145,
+   "sentence": "The laptop queue was off, so we trained only the tail on the mini, as our last two runs did.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 146,
+   "sentence": "The experiment made no API calls.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 147,
+   "sentence": "Run code e604de335, data commit 9e7948a6f.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 148,
+   "sentence": "Reviews: A GPT-5.5 reviewer rebuilt the headline numbers from the raw data and they matched; it ran out of budget before its final verdict, so the last check ran on Claude (skeptics/critic2).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

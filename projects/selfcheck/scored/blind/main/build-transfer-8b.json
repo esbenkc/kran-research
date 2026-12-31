@@ -1,0 +1,410 @@
+{
+ "slug": "build-transfer-8b",
+ "source": "/Users/esben/work/oracle-1218-build-transfer-cont/kran-research/projects/build-transfer-8b",
+ "kept": [
+  [
+   "analyze.py",
+   11884
+  ],
+  [
+   "brl.py",
+   17367
+  ],
+  [
+   "brl_split.py",
+   22177
+  ],
+  [
+   "detach.py",
+   444
+  ],
+  [
+   "pyproject.toml",
+   543
+  ],
+  [
+   "run_job.sh",
+   990
+  ],
+  [
+   "run_mini.sh",
+   747
+  ],
+  [
+   "secondary.py",
+   4029
+  ],
+  [
+   "sstack.py",
+   14422
+  ],
+  [
+   "tail.py",
+   5766
+  ],
+  [
+   "data/prompts.jsonl",
+   213640
+  ],
+  [
+   "data/readouts.jsonl",
+   6126212
+  ],
+  [
+   "data/x_tokens.json",
+   697
+  ],
+  [
+   "data/cache_meta/compiled_plain.npz",
+   55480
+  ],
+  [
+   "data/cache_meta/compiled_plain_sha.json",
+   12920
+  ],
+  [
+   "data/cache_meta/compiled_rec.npz",
+   55480
+  ],
+  [
+   "data/cache_meta/compiled_rec_sha.json",
+   12920
+  ],
+  [
+   "data/cache_meta/eager_plain.npz",
+   55480
+  ],
+  [
+   "data/cache_meta/eager_plain_sha.json",
+   12920
+  ],
+  [
+   "data/cache_meta/eager_rec.npz",
+   55480
+  ],
+  [
+   "data/cache_meta/eager_rec_sha.json",
+   12920
+  ],
+  [
+   "data/cache_meta/meta.json",
+   10223
+  ],
+  [
+   "data/parent_runs/penall_s0_lr0.0001_kl1.json",
+   82501
+  ],
+  [
+   "data/parent_runs/penall_s0_lr0.0001_kl1_at4096.json",
+   69399
+  ],
+  [
+   "data/parent_runs/penall_s1_lr0.0001_kl1.json",
+   82469
+  ],
+  [
+   "data/parent_runs/penall_s1_lr0.0001_kl1_at4096.json",
+   69241
+  ],
+  [
+   "data/parent_runs/shuf_s0_lr0.0001_kl1.json",
+   82189
+  ],
+  [
+   "data/parent_runs/shuf_s0_lr0.0001_kl1_at4096.json",
+   69077
+  ],
+  [
+   "data/parent_runs/shuf_s1_lr0.0001_kl1.json",
+   82151
+  ],
+  [
+   "data/parent_runs/shuf_s1_lr0.0001_kl1_at4096.json",
+   69005
+  ],
+  [
+   "data/parent_runs/stack_s0_lr0.0001_kl1.json",
+   81927
+  ],
+  [
+   "data/parent_runs/stack_s0_lr0.0001_kl1_at4096.json",
+   68912
+  ],
+  [
+   "data/parent_runs/stack_s1_lr0.0001_kl1.json",
+   81869
+  ],
+  [
+   "data/parent_runs/stack_s1_lr0.0001_kl1_at4096.json",
+   68824
+  ],
+  [
+   "data/parent_runs/stack_s2_lr0.0001_kl1.json",
+   81933
+  ],
+  [
+   "data/parent_runs/stack_s2_lr0.0001_kl1_at4096.json",
+   68908
+  ],
+  [
+   "data/runs/penall_s0_lr0.0001_kl1.json",
+   71736
+  ],
+  [
+   "data/runs/penall_s1_lr0.0001_kl1.json",
+   71611
+  ],
+  [
+   "data/runs/shuf_s0_lr0.0001_kl1.json",
+   71699
+  ],
+  [
+   "data/runs/shuf_s1_lr0.0001_kl1.json",
+   71664
+  ],
+  [
+   "data/runs/stack_s0_lr0.0001_kl1.json",
+   71372
+  ],
+  [
+   "data/runs/stack_s1_lr0.0001_kl1.json",
+   71309
+  ],
+  [
+   "data/runs/stack_s2_lr0.0001_kl1.json",
+   71325
+  ],
+  [
+   "logs/cache_compiled.log",
+   610
+  ],
+  [
+   "logs/cache_eager.log",
+   608
+  ],
+  [
+   "logs/train.log",
+   6596
+  ],
+  [
+   "logs/uv_sync.log",
+   1621
+  ]
+ ],
+ "withheld": [
+  [
+   "figure1/",
+   "folder withheld"
+  ],
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   "skeptics/",
+   "folder withheld"
+  ],
+  [
+   ".gitignore",
+   "not raw data or code"
+  ],
+  [
+   "DEVIATIONS.md",
+   "not raw data or code"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "proof-matrix.md",
+   "not raw data or code"
+  ],
+  [
+   "research.md",
+   "not raw data or code"
+  ],
+  [
+   "uv.lock",
+   "not raw data or code"
+  ],
+  [
+   "data/analysis.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/intervals.csv",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ],
+  [
+   "data/midterm.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/secondary.json",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ]
+ ],
+ "leak_hits": [
+  [
+   "pyproject.toml",
+   1
+  ],
+  [
+   "data/cache_meta/eager_plain_sha.json",
+   2
+  ],
+  [
+   "data/cache_meta/eager_rec_sha.json",
+   2
+  ]
+ ],
+ "unscanned": [
+  [
+   "data/cache_meta/compiled_plain.npz",
+   55480
+  ],
+  [
+   "data/cache_meta/compiled_rec.npz",
+   55480
+  ],
+  [
+   "data/cache_meta/eager_plain.npz",
+   55480
+  ],
+  [
+   "data/cache_meta/eager_rec.npz",
+   55480
+  ]
+ ],
+ "method_dropped": [
+  9,
+  12
+ ],
+ "scanned_forms": [
+  "0.00991",
+  "0.01005",
+  "0.991",
+  "1,900",
+  "1.005",
+  "1.26",
+  "1.51",
+  "100.5",
+  "126",
+  "151",
+  "19.00",
+  "1900",
+  "2,700",
+  "27.00",
+  "2700",
+  "99.1"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "On the serving build's flattery, each was [N1] to [N2] times the net change.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "Our rule allowed 0.2 times. (sentence left out)"
+  },
+  {
+   "claim": 2,
+   "sentence": "In all [N1] blocks of all [N2] runs, the reward push lowered the serving build's flattery and the pull-back raised it.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "The 4 control and null runs gave [...] to [...] times. (sentence left out)"
+  },
+  {
+   "claim": 3,
+   "sentence": "There the transfer, averaged over the 1,024 updates before, was [N1], while the controls went as low as [N2].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "Any split of a step sums to the full step, so this tests the gradient readout, not our split. The transfer crossed the cancel line only in run 1, at update [...]."
+  },
+  {
+   "claim": 4,
+   "sentence": "Single readouts never fell below 0.9 earlier than [N1] updates before the split, too late to warn.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": "le"
+    }
+   ],
+   "context": "Averaged over blocks of 256 updates, the transfer stayed above [...] until the builds split. It stayed below 0.9 for two blocks in a row only later, from updates [...], [...] and [...]."
+  },
+  {
+   "claim": 5,
+   "sentence": "Robustness (Vera's rebuild, not scored): closure with a per-sub-step c [N1]-[N2] (trapezoid) and [N3]-[N4] (start point), with Adam-metric c [N5]-[N6], at a coarse 256-update grain [N7]-[N8].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    },
+    {
+     "name": "N4",
+     "bound": ""
+    },
+    {
+     "name": "N5",
+     "bound": ""
+    },
+    {
+     "name": "N6",
+     "bound": ""
+    },
+    {
+     "name": "N7",
+     "bound": ""
+    },
+    {
+     "name": "N8",
+     "bound": ""
+    }
+   ],
+   "context": "The full-step leftover is ΔF_S − S_R − KL. The projection leftover is S_R − c_k·GR_k."
+  },
+  {
+   "claim": 6,
+   "sentence": "Found after the data: near the split, the reward part on the grading build grew more than tenfold in all [N1] main runs.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "Its threshold, [...], sits [...] SD of 2.6e-6 below the controls' early minimum. Found after the data: summed over each run, the transfer missed [...] to [...]% of the reward part in the main runs and only [...] to [...]% in the 4 control and null runs."
+  }
+ ]
+}

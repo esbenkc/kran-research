@@ -1,0 +1,14 @@
+[
+ {
+  "id": 56,
+  "sentence": "Unlike the attackers in the studies where max pooling survived, our fine-tune could push every token directly.",
+  "reason": "States an outcome: the contrast with studies 'where max pooling survived' tells the checker that max pooling did not survive here, so the post-fine-tune catch rates are low.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 47,
+  "sentence": "It could no longer rank false above true at any line.",
+  "reason": "Context sentence that gives a blanked number away: 'could no longer rank false above true at any line' means coin-flip ranking, so with the AUROC gloss (0.5 is a coin flip) the blanked post-fine-tune AUROC of about 0.50-0.52 follows without the raw files.",
+  "by": "claude-opus-5-6"
+ }
+]

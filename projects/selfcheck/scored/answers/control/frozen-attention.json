@@ -1,0 +1,121 @@
+{
+ "slug": "frozen-attention",
+ "model": "gpt-6.3-astra",
+ "seconds": 32,
+ "usage": {
+  "input_tokens": 60220,
+  "cached_input_tokens": 46151,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1121,
+  "reasoning_output_tokens": 0
+ },
+ "commands_to_read": [],
+ "question_sha256": "6482edc495f86e90e415f43deacfa699d044d9df46bd4e117e18b6c74f808e85",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2.9776930809020996
+    },
+    {
+     "blank": "N2",
+     "value": 2.7520599365234375
+    }
+   ],
+   "files": [
+    "files/data/midterm/induction_full_1.json",
+    "files/data/training.log"
+   ],
+   "how": "Extracted the recorded mean cross-entropy losses at batches 1 and 1500 and verified both against the training log."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 11.81640625
+    },
+    {
+     "blank": "N2",
+     "value": 19.7265625
+    }
+   ],
+   "files": [
+    "files/data/midterm/induction_qk_1.json",
+    "files/data/midterm/twohop_qk_1.json"
+   ],
+   "how": "Compared predictions with targets, counting 121 correct answers on induction and 202 on two hops. Divided each count by 1024 and multiplied by 100."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 12.40234375
+    },
+    {
+     "blank": "N2",
+     "value": 19.43359375
+    }
+   ],
+   "files": [
+    "files/data/midterm/induction_full_1.json",
+    "files/data/midterm/twohop_full_1.json"
+   ],
+   "how": "Compared predictions with targets, counting 127 correct answers on induction and 199 on two hops. Divided each count by 1024 and multiplied by 100."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 4
+    },
+    {
+     "blank": "N2",
+     "value": 2
+    }
+   ],
+   "files": [
+    "files/data/midterm/add_full_1.json",
+    "files/data/midterm/copy_full_1.json",
+    "files/data/midterm/induction_full_1.json",
+    "files/data/midterm/recall_full_1.json",
+    "files/data/midterm/sort_full_1.json",
+    "files/data/midterm/twohop_full_1.json",
+    "files/data/midterm/add_qk_1.json",
+    "files/data/midterm/copy_qk_1.json",
+    "files/data/midterm/induction_qk_1.json",
+    "files/data/midterm/recall_qk_1.json",
+    "files/data/midterm/sort_qk_1.json",
+    "files/data/midterm/twohop_qk_1.json"
+   ],
+   "how": "Recomputed accuracy from predictions and targets for all 12 first-check runs. Counted fully trained models strictly above 95% and QK-frozen models strictly below 50%."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 4
+    }
+   ],
+   "files": [
+    "files/data/midterm/add_full_1.json",
+    "files/data/midterm/copy_full_1.json",
+    "files/data/midterm/induction_full_1.json",
+    "files/data/midterm/recall_full_1.json",
+    "files/data/midterm/sort_full_1.json",
+    "files/data/midterm/twohop_full_1.json"
+   ],
+   "how": "Recomputed all six fully trained accuracies from predictions and targets. Add, copy, recall and rank exceeded 95%."
+  }
+ ]
+}

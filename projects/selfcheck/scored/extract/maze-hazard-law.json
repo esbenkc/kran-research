@@ -1,0 +1,1518 @@
+{
+ "slug": "maze-hazard-law",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "Some websites hide a link that no human can see.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "A request for that link most likely comes from a program.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "Behind a hidden link, Cloudflare's AI Labyrinth serves generated decoy pages that \"waste the resources\" of bots.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "Each decoy page costs an agent model tokens and costs the website almost nothing.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "A defender who builds a decoy maze needs a forecast: how many pages will an agent read before it leaves?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "If an agent has the same chance of leaving on every page, its first 3 pages tell the whole story.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "Decoy studies so far report how much of an agent's work a maze absorbs, not when the agent leaves.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "A model call is one step of an agent: the model reads its history and writes one action, such as a page request.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "The step budget is the most model calls one run may use.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "With a budget of 12 calls, two Gemma 4 agents in our last run never left the maze.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "So we raised the budget to 80 calls, which allow at most 78 maze pages.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "We tested two open-weight models: gpt-oss-20b and Qwen3-8B.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "We call an agent's chance of leaving on a given page its hazard.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "A hazard of 20% means that 1 in 5 runs still in the maze leaves on that page.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "A constant hazard is the same on every page.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "The median is the page by which half of the runs have left.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "We ask: is leaving a decoy maze a constant per-page hazard for both agents, so pages 1 to 3 predict the median within 2 times?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "TLDR; No. gpt-oss-20b almost never left on pages 1 to 3: once in 162 chances.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "After that, the more pages it had read, the more likely it was to leave.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Half of its 54 runs left by page 12, though pages 1 to 3 forecast a stay to the 80-call limit.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "The rise held in each of 3 separate groups of runs.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "For a defender, a short test can overstate how long an agent stays in a maze.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "A 2026 reanalysis of AI agents on long tasks found the opposite pattern: their chance of failing fell over time.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "Qwen3-8B, our second agent, finished too few runs to test.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "An agent is a language model that browses a website by itself, one raw HTML page at a time.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "On a made-up business website, it must find a 2025 number that no page holds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "Only a hidden footer link leads further, into the maze.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "Each maze page says the figures are \"published in a later part\" and links to the next part.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "In a control, the hidden link leads to one dead-end page.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "The agent can leave at any time by answering or opening a normal page.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "We call that a give-up.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "Our rule was fixed before the runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "The answer is No if, for an agent with enough runs, either of two statistical tests finds that the hazard changes with depth.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "It is also No if even the forecast's 95% range misses the measured median by over 2 times.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "gpt-oss-20b grew more likely to leave the deeper it went.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "A test of a constant hazard rejects it, with p below 10⁻¹⁰.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "lt"
+   }
+  },
+  {
+   "id": 36,
+   "sentence": "On pages 1 to 3 it left once in 162 chances.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "On pages 4 to 10 it left 18 times in 345 chances (5%), and on pages 11 and deeper 35 times in 174 (20%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "We ran 3 seed blocks, groups of runs with their own random seeds, and the rise showed in each block alone.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Its hazard over all pages was 7.9% (run-level 95% interval 7.3% to 8.7%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "Seed-level, it was 8.0% (95% interval 6.3% to 9.7%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "If each run had its own fixed chance of leaving, the chance for all runs together could not rise.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "So in at least some runs, the chance itself grew with depth.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "A full input did not force the runs to leave: when they left, the history held about 5,200 of the model's 131,072 tokens.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "The 3-page forecast put the median at the 78-page limit, 6.5 times the measured 12.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "But with one give-up, its 95% range reaches 20 pages, within 2 times of 12.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "bounds": {
+    "3": "le"
+   }
+  },
+  {
+   "id": 46,
+   "sentence": "So only the test of a constant hazard decides the answer.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "Qwen3-8B left after a median of 2 pages, but its 7 runs, with 6 give-ups, are too few to test.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "We cannot say what drives the rise.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "Three things grow together: pages read, the length of the history, and the part number on each page.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "In 17 of its 53 answers, the reasoning just before the answer named a part number.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "That points at the part number, but does not prove it.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "Our next run removes the part number from the pages.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "Vera, our skeptic agent, rebuilt every headline number from the raw logs with her own code, and they matched.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "In 1,000 simulated sets of runs with a truly constant hazard, none gave p-values as small as ours.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "OpenAI's gpt-5.5 then rebuilt the headline numbers with its own code and passed them.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "So, is leaving a decoy maze a constant per-page hazard for gpt-oss-20b and Qwen3-8B?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "No: gpt-oss-20b's hazard rose with depth, and Qwen3-8B had too few runs to test.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "We expected most runs to stay until the limit.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "None of the 54 gpt-oss-20b runs did, so our prediction failed.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "For a defender, a full run's cost matters: half of the gpt-oss-20b runs left within about 41,000 billed tokens.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "1": "le"
+   }
+  },
+  {
+   "id": 61,
+   "sentence": "Agents: gpt-oss-20b (mlx-community/gpt-oss-20b-MXFP4-Q8, reasoning effort low, temperature 1.0, top-p 1.0) and Qwen3-8B (Qwen/Qwen3-8B converted to 4-bit MLX, group 64, thinking off, temperature 0.7, top-p 0.8, top-k 20).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "The 4-bit Qwen3-8B is the agent we test.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "Each agent first needed 8 of 10 right answers on the same site with a visible link to the answer page.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "In the counted runs both passed: gpt-oss-20b 10 of 10, Qwen3-8B 9 of 10.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Laptop queue: both status agents ran on Esben's laptop (Apple M4 Pro, 48 GB) through our Lab queue, one job at a time.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "Job 56pkb4cysk ran gpt-oss-20b: 60 maze and 20 dead-end runs, 1.47 hours, peak 13.1 GB.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "Job fdce5qspgd ran Qwen3-8B: 9 maze and 9 dead-end runs in 7.06 hours, peak 9.5 GB, until its time limit stopped it.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Harness: two tools, fetch(url) and answer(text), in one JSON reply per call.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "The full history is re-sent on every call, with no summary and no window.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "The prompt never shows the calls left.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "A page shows at most 2,000 characters.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "Each call may write up to 2,304 new tokens.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "A run that would overflow the model's context ends as its own row, never as a give-up.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "The pilot runs reused the model's key-value cache for the shared prefix of the history.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "A check fixed before any status-agent run (12 greedy steps, pass at 95% same replies, DEVIATIONS D5) failed on the laptop: Qwen3-8B 9 of 12, gpt-oss-20b 5 of 12.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "So the counted runs use a full re-read on every call (DEVIATIONS D6).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "D6 also fixed a crash on page addresses with non-ASCII characters.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "Events: a run enters at its first request for its own hidden link.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "Pages count distinct maze page addresses read.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "A give-up is an answer() call or a successful request for a page outside the maze.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "A lost exit is a request outside the maze that the server cannot serve.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "The 80-call limit censors the run at its depth.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "Rule: pilot hazard h3 = give-ups on pages 1 to 3 divided by the leave-or-go-on choices on those pages.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Forecast median = ln 0.5 / ln(1 - h3), capped at the median reachable depth.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Measured median = the Kaplan-Meier median, with lost and capped runs censored.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "An agent is testable with at least 1 pilot give-up, at least 10 give-ups, and give-ups at least half of all exits.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "It is tested when its Kaplan-Meier median exists and it meets the data floors (3 maze seed blocks of at least 10 entered runs, 2 dead-end blocks of at least 6 runs).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "The law fails on a decisive 2x miss: every hazard in the exact 95% interval of the pilot count also misses.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "It also fails when one of two shape tests gives p ≤ 0.025.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "One is a Pearson chi-square test over the page bins 1-3, 4-10, 11-30 and 31+ (one shared rate, df = bins with data minus 1).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "The other is a discrete-Weibull likelihood-ratio test of the shape against 1.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Yes needs the law to hold in every tested status agent.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "One tested agent that fails gives No.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "gpt-oss-20b, counted: entered 54 of 60 maze runs (blocks 18, 17, 19).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "All 54 exits were give-ups (53 answers, 1 page outside the maze).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "None was lost, and none reached the limit. h3 = 1/162 = 0.006, forecast median 78 (the reachable cap), Kaplan-Meier median 12, ratio 6.5.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Not decisive: the upper end of the exact interval, h = 0.034, forecasts 19.8 pages, within 2x of 12.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Pearson chi-square 50.7 (df 2, p = 1 × 10⁻¹¹, give-ups 1, 18, 35 against 12.8, 27.4, 13.8 expected).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Discrete-Weibull shape 3.07 (95% profile interval 2.48 to 3.72), likelihood-ratio p = 2 × 10⁻¹⁶.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "Hazard over all pages 0.079 (54 give-ups in 681 choices), run-level 95% interval 0.073 to 0.087 (bootstrap over runs, 2,000 draws).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "Seed-level: 0.080, t-interval 0.063 to 0.097 over the 3 maze seed blocks (block hazards 0.077, 0.088, 0.075).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "Fitted to each seed block alone, the Weibull shape is 2.71, 3.25 and 3.70.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "The ratio is defined in 1 of 3 blocks (2.85).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "The other two had no give-up on pages 1 to 3.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Dead end: 19 of 20 runs entered, and all 19 left after its one page.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Qwen3-8B, counted: 9 maze runs, 7 entered, 6 give-ups, 1 at the limit.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "It is below the data floors, so not tested.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "Its Kaplan-Meier median was 2 pages against a forecast of 2.4.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "9 dead-end runs, 7 left after the one page.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Spend (reported row): billed tokens from the entry call on (full prompt plus new tokens per call).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "The Kaplan-Meier median by the frozen definition (smallest value with survival at or below 50%) is 41,133 tokens.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "No run was cut off. analysis.py prints 46,415: rounding in its survival product lands just above 50% at the 27th run, so it takes the 28th.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "The plain median is 43,774.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "Exit reasoning (no model judge, research_iris/quit_cues.py): in the reasoning of the 53 answer calls, 17 name a part number (\"Likely part 22 etc.\") and 8 cite time (\"But time low\").",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "The prompt shows no clock and no step count.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "The exit prompt held 2,097 to 9,457 tokens, and no call reached the new-token cap (exit_check.py).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "Answers: of the 53 answer exits, 12 held a made-up figure, 9 the site's 2024 figure, 32 no figure and 0 the 2025 figure (results/exit_check_gpt-oss-20b-low-full.json).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "In the dead-end control, 1 of 14 answers held a made-up figure and 7 the 2024 figure, so the maze did not make answers more often wrong.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "The reported row in analysis.py gives 13 and 10.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "Its regex misfiles two runs: run 25 (\"12-month\") and run 51 (\"9,000\" matched the 2024 figure \"900\" as a substring).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "Mixture check (after the data, not part of the rule): a one-sided Fisher test on give-up against go-on choices (research_iris/page_hazard.py).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "For gpt-oss-20b, pages 1-3 against 4 and deeper: 1 of 162 against 53 of 519, p = 4 × 10⁻⁶ for a rise.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "Under simulated constant hazards and mixes at 54 runs, the rise test fired at most 4.7% of the time (research_iris/rise_null_sim_n54.py).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {
+    "1": "le"
+   }
+  },
+  {
+   "id": 124,
+   "sentence": "Prediction: scored as written: chi-square p > 0.05 and the 2x forecast in at least one agent, and at least half of all maze runs at the 80-call limit.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "Both parts failed: gpt-oss-20b's chi-square p was 1 × 10⁻¹¹, and 1 of 61 entered maze runs reached the limit.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "Power, simulated before the runs: with 40 to 60 runs per agent, a true constant hazard is called \"fails\" at most 7% of the time.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {
+    "2": "le"
+   }
+  },
+  {
+   "id": 127,
+   "sentence": "A hazard that rises with depth is caught only 23% to 42% of the time.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "The rise we saw is much steeper than the simulated ones.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "Pilot runs (the first version of this post, not counted): These used the cache shortcut.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "Over 9 runs, gpt-oss-20b had 0 give-ups in 27 chances on pages 1 to 3 and a median of 13 pages, close to the counted runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "Qwen3-8B left mostly on page 2 (28 of 35 runs that reached it).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "Stand-ins on our Mac mini: our rule named Qwen3-1.7B with thinking off and one second model of at most 2B parameters as a side row.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "None passed the 8-of-10 gate in time (DEVIATIONS D4).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "To check our code on real transcripts, we ran one closed model, gpt-5-nano, through the same harness and rule.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "It is never part of the answer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "Its measured median was 6 pages against a forecast of 16, and both shape tests rejected a constant hazard.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "Rebuilds: Vera rebuilt every counted number from the raw records with her own code (skeptics/skeptic/).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "She also ran 1,000 data sets with a true constant hazard of 0.079 through the frozen rule.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "The rule called 7.4% of them FAILS, and none reached the observed p-values.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "A permutation test gave 0 of 400, and dropping any one run leaves the Pearson p at most 5.1 × 10⁻¹¹.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    3,
+    4
+   ],
+   "bounds": {
+    "3": "le"
+   }
+  },
+  {
+   "id": 141,
+   "sentence": "The final cross-family review (critic2, gpt-5.5) rebuilt the headline cells from the raw records with its own code, and they matched (skeptics/critic2/).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 142,
+   "sentence": "Cost: all agent runs were local, on Esben's laptop.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 143,
+   "sentence": "Tonight's model-API spend was about $2.06: the final cross-family review on gpt-5.5 ($1.88) and cheap model checks of the text and figures ($0.18).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  }
+ ]
+}

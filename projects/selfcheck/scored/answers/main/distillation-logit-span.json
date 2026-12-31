@@ -1,0 +1,141 @@
+{
+ "slug": "distillation-logit-span",
+ "model": "gpt-6.3-astra",
+ "seconds": 45,
+ "usage": {
+  "input_tokens": 85358,
+  "cached_input_tokens": 68025,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1627,
+  "reasoning_output_tokens": 18
+ },
+ "commands_to_read": [],
+ "question_sha256": "e9235e6b4e6be61d3ff2ffc68f562e866a8a9a14734fc26be33155142c64fe72",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 11.864090839827224
+    },
+    {
+     "blank": "N2",
+     "value": 5.25012740360058
+    },
+    {
+     "blank": "N3",
+     "value": 5.837539303339834
+    }
+   ],
+   "files": [
+    "files/data/refs/held_untouched.npz",
+    "files/data/runs/kl0/held_final.npz",
+    "files/data/runs/kl1/held_final.npz",
+    "files/data/runs/kl2/held_final.npz",
+    "files/data/runs/hard0/held_final.npz",
+    "files/data/runs/hard1/held_final.npz",
+    "files/data/runs/hard2/held_final.npz"
+   ],
+   "how": "Computed each outside share as sum(out) divided by sum(tot). Calculated the percentage decrease of the three-seed mean for full logits and the minimum and maximum percentage increases for hard labels relative to the untouched student."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.9932472979300067
+    }
+   ],
+   "files": [
+    "files/data/refs/head_ever.npy",
+    "files/data/refs/span_svd_singular_values.npy",
+    "files/code/refs.py"
+   ],
+   "how": "Applied the analytic random-subspace formula in refs.py, 1 − 1024/151643, with dimensions verified against the raw arrays."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.3387288498342361
+    },
+    {
+     "blank": "N2",
+     "value": 0.11280168901483255
+    }
+   ],
+   "files": [
+    "files/data/refs/held_untouched.npz",
+    "files/data/runs/mse0/held_final.npz"
+   ],
+   "how": "Divided summed outside energy by summed total energy across all 51,200 positions for the untouched student and logit-matching seed 0."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.35738978443535324
+    },
+    {
+     "blank": "N2",
+     "value": 1.577649253838976
+    }
+   ],
+   "files": [
+    "files/data/refs/held_untouched.npz",
+    "files/data/runs/hard0/held_final.npz",
+    "files/data/runs/hard1/held_final.npz",
+    "files/data/runs/hard2/held_final.npz"
+   ],
+   "how": "Averaged the three hard-label outside shares and divided their mean held-out KL by the untouched student's mean held-out KL."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.5477144749723982
+    },
+    {
+     "blank": "N2",
+     "value": 1.0012142751912476
+    }
+   ],
+   "files": [
+    "files/data/refs/held_untouched.npz",
+    "files/data/runs/mse0/held_final.npz",
+    "files/data/runs/mse1/held_final.npz"
+   ],
+   "how": "Computed the mean of the untouched student's per-position KL values and the arithmetic mean of the two logit-matching runs' mean KL values."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.1398348783725571
+    }
+   ],
+   "files": [
+    "files/data/runs/kl0/held_final.npz",
+    "files/data/runs/kl1/held_final.npz",
+    "files/data/runs/kl2/held_final.npz",
+    "files/data/runs/hard0/held_final.npz",
+    "files/data/runs/hard1/held_final.npz",
+    "files/data/runs/hard2/held_final.npz",
+    "files/data/runs/mse0/held_final.npz",
+    "files/data/runs/mse1/held_final.npz"
+   ],
+   "how": "Computed 100 × sum(out_head)/sum(out) for each trained student. The claim does not specify an aggregation, so I used the arithmetic mean across all eight runs, whose individual percentages range from 1.0567445338953834 to 1.1948586669658465."
+  }
+ ]
+}

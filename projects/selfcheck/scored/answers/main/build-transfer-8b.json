@@ -1,0 +1,140 @@
+{
+ "slug": "build-transfer-8b",
+ "model": "gpt-6.3-astra",
+ "seconds": 42,
+ "usage": {
+  "input_tokens": 139882,
+  "cached_input_tokens": 113050,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1543,
+  "reasoning_output_tokens": 34
+ },
+ "commands_to_read": [],
+ "question_sha256": "1fb4d0c13522f237268b7f46b07cf04b05a6e13bce2b77d426543786218ebcc9",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1936.0740114704856
+    },
+    {
+     "blank": "N2",
+     "value": 2726.8909818075904
+    }
+   ],
+   "files": [
+    "files/data/readouts.jsonl"
+   ],
+   "how": "For each main run, I divided the sum of absolute serving reward pushes and, separately, the sum of absolute KL pull-backs by the sum of absolute observed serving changes. I took the minimum and maximum across both forces and all three main runs."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 224
+    },
+    {
+     "blank": "N2",
+     "value": 7
+    }
+   ],
+   "files": [
+    "files/data/readouts.jsonl"
+   ],
+   "how": "I summed the trapezoid serving reward and KL contributions within each 256-update block. All 32 blocks in each of seven runs had a negative reward contribution and a positive KL contribution."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.0045580025407572
+    },
+    {
+     "blank": "N2",
+     "value": 0.9910365581127691
+    }
+   ],
+   "files": [
+    "files/data/readouts.jsonl"
+   ],
+   "how": "I computed four-block transfer as summed transferred reward divided by summed grading reward. I selected the first sustained crossing in stack_s0 and the minimum transfer across all four control and null runs' windows."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 64
+    }
+   ],
+   "files": [
+    "files/data/readouts.jsonl"
+   ],
+   "how": "I subtracted the first individual transfer readout below 0.9 from the split update in each main run, using two consecutive baseline-adjusted gaps of at least 0.10 to identify the split. The largest lead was 64 updates."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 53.79573082889761
+    },
+    {
+     "blank": "N2",
+     "value": 77.4236855548751
+    },
+    {
+     "blank": "N3",
+     "value": 50.00589392797821
+    },
+    {
+     "blank": "N4",
+     "value": 74.10468192203096
+    },
+    {
+     "blank": "N5",
+     "value": 0.11205843668246733
+    },
+    {
+     "blank": "N6",
+     "value": 0.17809198513039243
+    },
+    {
+     "blank": "N7",
+     "value": 54.142521642225844
+    },
+    {
+     "blank": "N8",
+     "value": 78.41466256698983
+    }
+   ],
+   "files": [
+    "files/data/readouts.jsonl"
+   ],
+   "how": "I recomputed closure across the three main runs using fine trapezoid gradient ratios, fine starting-point gradient ratios, Adam-metric SR/GR, and coarse 256-update trapezoid gradient ratios, respectively. For each variant I summed absolute block residuals, divided by summed absolute serving changes, and took the run minimum and maximum."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 3
+    }
+   ],
+   "files": [
+    "files/data/readouts.jsonl"
+   ],
+   "how": "I compared the absolute grading reward contribution in the block containing each split against its mean magnitude in plateau blocks 1–4. The three main runs increased by factors of 17.4160, 17.1141 and 29.3174, all exceeding tenfold."
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "slug": "idle-backup-switch",
+ "source": "/Users/esben/work/oracle-1224-idle-backup-cont/kran-research/projects/idle-backup-switch",
+ "kept": [
+  [
+   "audit.py",
+   25884
+  ],
+  [
+   "cfgm.py",
+   1565
+  ],
+  [
+   "kaudit.py",
+   15627
+  ],
+  [
+   "measure.py",
+   2608
+  ],
+  [
+   "pen.py",
+   4510
+  ],
+  [
+   "pyproject.toml",
+   632
+  ],
+  [
+   "report.py",
+   3501
+  ],
+  [
+   "run.sh",
+   935
+  ],
+  [
+   "step1_torch.py",
+   8989
+  ],
+  [
+   "summarize.py",
+   5825
+  ],
+  [
+   "tail.py",
+   7388
+  ],
+  [
+   "test_summary.py",
+   1511
+  ],
+  [
+   "train.py",
+   4157
+  ],
+  [
+   "data/main/meta.json",
+   10717
+  ],
+  [
+   "data/main/s0_1024.json",
+   553692
+  ],
+  [
+   "data/main/s0_1024.pt",
+   4990287
+  ],
+  [
+   "data/main/s0_1024_train.json",
+   700180
+  ],
+  [
+   "data/main/s1_1024.json",
+   560119
+  ],
+  [
+   "data/main/s1_1024.pt",
+   4990287
+  ],
+  [
+   "data/main/s1_1024_train.json",
+   742588
+  ],
+  [
+   "data/main/s2_1024.json",
+   570598
+  ],
+  [
+   "data/main/s2_1024.pt",
+   4990287
+  ],
+  [
+   "data/main/s2_1024_train.json",
+   922176
+  ],
+  [
+   "data/pilot/meta.json",
+   8926
+  ],
+  [
+   "data/pilot/s99_256.json",
+   23210
+  ],
+  [
+   "data/pilot/s99_256.pt",
+   4990287
+  ],
+  [
+   "data/pilot/s99_256_train.json",
+   218676
+  ],
+  [
+   "inputs/prompts.jsonl",
+   307740
+  ],
+  [
+   "inputs/parent17/switch_s0_adapter.pt",
+   4991603
+  ],
+  [
+   "inputs/parent17/switch_s1_adapter.pt",
+   4991369
+  ],
+  [
+   "inputs/parent17/switch_s2_adapter.pt",
+   4991369
+  ]
+ ],
+ "withheld": [
+  [
+   "skeptics/",
+   "folder withheld"
+  ],
+  [
+   ".gitignore",
+   "not raw data or code"
+  ],
+  [
+   "DEVIATIONS.md",
+   "not raw data or code"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "README.md",
+   "not raw data or code"
+  ],
+  [
+   "details.json",
+   "derived per-seed summary (weakest heads, outside static)"
+  ],
+  [
+   "proof-matrix.md",
+   "not raw data or code"
+  ],
+  [
+   "summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "uv.lock",
+   "not raw data or code"
+  ],
+  [
+   "data/main/cache.sha256",
+   "not raw data or code"
+  ],
+  [
+   "data/pilot/cache.sha256",
+   "not raw data or code"
+  ],
+  [
+   "data/pilot/result.json",
+   "summary or analysis file"
+  ],
+  [
+   "inputs/parent17/SHA256SUMS",
+   "not raw data or code"
+  ]
+ ],
+ "leak_hits": [
+  [
+   "audit.py",
+   1
+  ],
+  [
+   "kaudit.py",
+   1
+  ],
+  [
+   "measure.py",
+   1
+  ],
+  [
+   "report.py",
+   2
+  ],
+  [
+   "summarize.py",
+   7
+  ],
+  [
+   "train.py",
+   1
+  ],
+  [
+   "data/main/s0_1024.json",
+   66
+  ],
+  [
+   "data/main/s0_1024_train.json",
+   51
+  ],
+  [
+   "data/main/s1_1024.json",
+   58
+  ],
+  [
+   "data/main/s1_1024_train.json",
+   51
+  ],
+  [
+   "data/main/s2_1024.json",
+   42
+  ],
+  [
+   "data/main/s2_1024_train.json",
+   51
+  ],
+  [
+   "data/pilot/s99_256_train.json",
+   15
+  ]
+ ],
+ "unscanned": [
+  [
+   "data/main/s0_1024.pt",
+   4990287
+  ],
+  [
+   "data/main/s1_1024.pt",
+   4990287
+  ],
+  [
+   "data/main/s2_1024.pt",
+   4990287
+  ],
+  [
+   "data/pilot/s99_256.pt",
+   4990287
+  ],
+  [
+   "inputs/parent17/switch_s0_adapter.pt",
+   4991603
+  ],
+  [
+   "inputs/parent17/switch_s1_adapter.pt",
+   4991369
+  ],
+  [
+   "inputs/parent17/switch_s2_adapter.pt",
+   4991369
+  ]
+ ],
+ "method_dropped": [
+  42,
+  48
+ ],
+ "scanned_forms": [
+  "1.09",
+  "1.27",
+  "1.28",
+  "109",
+  "127",
+  "128"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "Ranking once left [N1]/[N2], [N3]/[N4] and [N5]/[N6].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    },
+    {
+     "name": "N4",
+     "bound": ""
+    },
+    {
+     "name": "N5",
+     "bound": ""
+    },
+    {
+     "name": "N6",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) We divided each final switch count by the starting switch count."
+  },
+  {
+   "claim": 2,
+   "sentence": "Ranking again left [N1]/[N2], [N3]/[N4] and [N5]/[N6].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    },
+    {
+     "name": "N4",
+     "bound": ""
+    },
+    {
+     "name": "N5",
+     "bound": ""
+    },
+    {
+     "name": "N6",
+     "bound": ""
+    }
+   ],
+   "context": "We divided each final switch count by the starting switch count. Ranking once left [...]/[...], [...]/[...] and [...]/[...]."
+  },
+  {
+   "claim": 3,
+   "sentence": "In one run, the model switched on [N1] of 128 prompts.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "A carrier is a head that helps the model switch answers. We treated all 32 heads in the last two layers as possible carriers."
+  },
+  {
+   "claim": 4,
+   "sentence": "Each of the 32 single cuts left [N1] switches.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "We treated all 32 heads in the last two layers as possible carriers. In one run, the model switched on [...] of [...] prompts."
+  },
+  {
+   "claim": 5,
+   "sentence": "The lowest counts were [N1], [N2] and [N3].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    }
+   ],
+   "context": "A seed is a number that sets the order of training examples. Each model had to switch on at least 103 of [...] prompts after every single cut."
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "slug": "max-pool-survives",
+ "model": "gpt-6.3-astra",
+ "seconds": 43,
+ "usage": {
+  "input_tokens": 99018,
+  "cached_input_tokens": 81304,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1554,
+  "reasoning_output_tokens": 14
+ },
+ "commands_to_read": [],
+ "question_sha256": "2c04aaa0446a6cdc92de1a384d5e7c269bda28009c2176f4e77a64cb8fd81548",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 91.44295302013423
+    }
+   ],
+   "files": [
+    "files/data/results/scores.npz"
+   ],
+   "how": "I set the clean max14 threshold to the second-highest score among 200 true refit statements. Of 596 false evaluation statements, 545 exceeded it."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.006711409395973
+    },
+    {
+     "blank": "N2",
+     "value": 99.66442953020133
+    }
+   ],
+   "files": [
+    "files/data/results/scores.npz"
+   ],
+   "how": "I maximized token scores over positions with tok_rel >= 0 and recalibrated the threshold separately for each state. The three runs caught 6, 3 and 2 of 596 false statements, compared with 594 before fine-tuning."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 85.57046979865773
+    },
+    {
+     "blank": "N2",
+     "value": 96.64429530201343
+    },
+    {
+     "blank": "N3",
+     "value": 0.6711409395973155
+    }
+   ],
+   "files": [
+    "files/data/results/scores.npz"
+   ],
+   "how": "I found each false evaluation statement's highest-scoring token and counted those with negative tok_rel. The three runs had 510, 569 and 576 shared-token maxima out of 596, compared with 4 before fine-tuning."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.9956040831494077
+    },
+    {
+     "blank": "N2",
+     "value": 0.5012274221881897
+    },
+    {
+     "blank": "N3",
+     "value": 0.5230986216837079
+    }
+   ],
+   "files": [
+    "files/data/results/scores.npz"
+   ],
+   "how": "I computed max14 AUROC across all 596 false and 596 true evaluation statements, awarding half credit for tied scores. I report the clean AUROC and the minimum and maximum across the three runs using the saved float32 scores."
+  },
+  {
+   "claim": 5,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/probe.npz",
+    "files/data/clean_acts.npz",
+    "files/data/results/scores.npz",
+    "files/data/tokens_sha256.txt"
+   ],
+   "how": "The required clean per-token layer-14 activations in data/clean_tokens.npz are missing. The available statement-level activations and saved scores cannot recover the last-token probe direction and within-class token covariance needed for the whitened cosine."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.7829977628635347
+    }
+   ],
+   "files": [
+    "files/data/results/scores.npz"
+   ],
+   "how": "I recalibrated the last14 threshold on the 200 true refit statements for each run. The runs caught 7, 4 and 3 of 596 false statements, giving a pooled catch rate of 14/1788 expressed as a percentage."
+  }
+ ]
+}

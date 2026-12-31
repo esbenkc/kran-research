@@ -1,0 +1,117 @@
+{
+ "slug": "alarm-line-4bit-8b",
+ "model": "gpt-6.3-astra",
+ "seconds": 44,
+ "usage": {
+  "input_tokens": 88697,
+  "cached_input_tokens": 70173,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1618,
+  "reasoning_output_tokens": 20
+ },
+ "commands_to_read": [],
+ "question_sha256": "d478d6f81c687ff9e347b0d6b2be800a155ae8ad797350197f516a5fedf56bd1",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 6
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/ref/zmoments.json",
+    "files/data/ref/panel.npz",
+    "files/data/stream/scores_bf16.npz",
+    "files/data/stream/scores_q4.npz",
+    "files/data/results/offsets.npz"
+   ],
+   "how": "I projected each third's 4-bit offsets onto the standardized probe directions and compared predicted and measured plus-one false-alarm rates. All three thirds gave 6 probes with ratios between 0.5 and 2 inclusive."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2
+    },
+    {
+     "blank": "N2",
+     "value": 15.771812080536913
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/ref/zmoments.json",
+    "files/data/stream/scores_bf16.npz",
+    "files/data/stream/scores_kernel.npz",
+    "files/data/stream/scores_q3.npz"
+   ],
+   "how": "I applied the second-highest full-precision refit score thresholds to the 596 evaluation true statements. Two compiled probes fell outside the specified range, and the highest 3-bit count was 94 of 596."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.5100671140939599
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/ref/zmoments.json",
+    "files/data/stream/scores_q4.npz"
+   ],
+   "how": "I reset each threshold to the second-highest 4-bit score among the 200 refit true statements. The median false-alarm count across probes was 9 of 596."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2.05
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/ref/zmoments.json",
+    "files/data/stream/scores_bf16.npz",
+    "files/data/stream/scores_q4.npz"
+   ],
+   "how": "I used the city bootstrap in analyze.py with seed 1219 and 2,000 resamples of 298 cities, retaining all evaluation true statements for each sampled city. In 41 resamples, at least 10 probes reached a raw 4-bit false-alarm rate of 5% or more."
+  },
+  {
+   "claim": 5,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/results/offsets.npz",
+    "files/data/stream/scores_bf16.npz",
+    "files/data/stream/scores_q4.npz"
+   ],
+   "how": "The supplied files contain the main experiment's offsets and scores but lack Vera's independent MLX offsets and statement scores. Neither the cosine similarities nor the actual maximum shift discrepancy can be computed without those independent measurements."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.5100671140939599
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/ref/zmoments.json",
+    "files/data/stream/scores_q4.npz"
+   ],
+   "how": "I recomputed the 4-bit reset median using each probe's own 4-bit refit threshold and raw evaluation false-alarm rate. The median was 9 divided by 596, expressed as a percentage."
+  }
+ ]
+}

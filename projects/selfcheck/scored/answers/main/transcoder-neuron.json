@@ -1,0 +1,184 @@
+{
+ "slug": "transcoder-neuron",
+ "model": "gpt-6.3-astra",
+ "seconds": 96,
+ "usage": {
+  "input_tokens": 154343,
+  "cached_input_tokens": 133422,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3347,
+  "reasoning_output_tokens": 79
+ },
+ "commands_to_read": [
+  "/bin/zsh -lc \"grep -inE 'shuffle|leave.one|fisher|jackknife|boot|drop.*feature' files/*.py; cat > check.py <<'PY'\nimport numpy as np,pandas as pd\nfrom scipy.stats import rankdata,combine_pvalues\ndef r(p,y):\n return 1-((p-y)**2).sum()/((y-y.mean())**2).sum()\ndef part(a):\n x=rankdata(a,axis=0)\n z=np.c_[np.ones(len(a)),x[:,2:]]\n y=x[:,:2]\n return float(np.corrcoef((y-z@np.linalg.lstsq(z,y,rcond=None)[0]).T)[0,1])\nus=[];w=[];ps=[];nulls=[];gaps=[]\nfor l in range(8,12):\n path=f'files/data/pushes/L{l}_'\n d=pd.read_csv(path+'pushes.csv').query('pre_ok>0')\n u=pd.read_csv(path+'units.csv')\n y=d.meas_local_r;p=d.total_r\n u['err']=((p-y).abs()/(p.abs()+y.abs()).clip(lower=1e-12)).groupby(d.unit).median()\n u=u[u.group\"'!='\"'ORACLE'].dropna(subset=['err']).copy()\n u.fire_rate=np.log(u.fire_rate)\n us.append(u)\n print(l,len(u),'sens',r(*[a[d.unit.isin(u.index[(u.group=='NEURON')|((u.group=='GAP')&(u.joint>=.7))])] for a in (p,y)]))\n for g,t in d.groupby('group'):\n  a=r(t.wr_pred_r,t.wr_plus);b=r(-t.wr_pred_r,t.wr_minus)\n  print(g,a,b)\n  if g\"'!='\"'ORACLE':w.extend([a,b])\n h=d[d.group.isin(['NEURON','REST'])].copy()\n h['s']=h.meas_local_r**2;h['e']=(h.meas_local_r-h.total_r)**2;h['n']=1\n v=h.groupby('unit')[['n','meas_local_r','s','e']].sum().values\n m=h.groupby('unit').group.first().values=='NEURON'\n def sc(v):\n  n,y,s,e=v.T\n  return 1-e/(s-y*y/n)\n def gap(m):return sc(v[m].sum(0))-sc(v[~m].sum(0))\n for mask in (m,~m):\n  a=v[mask];loo=sc(a.sum(0)-a)\n  print(sc(a.sum(0)),loo.min(),loo.max())\n rng=np.random.default_rng(l)\n null=np.array([gap(rng.permutation(m)) for i in range(1000)])\n ps.append(np.mean(abs(null)>=abs(gap(m))))\n nulls.append(null);gaps.append(gap(m))\nprint('write',min(w),max(w),'ps',ps,combine_pvalues(ps), 'sum test',sum(abs(np.sum(nulls,0))>=abs(sum(gaps))))\nu=pd.concat(us,ignore_index=True)\nx=u[['joint','err','fire_rate','mean_act','e_norm','d_norm']].values\na=np.c_[x,pd.get_dummies(u.L,drop_first=True,dtype=float)]\nprint('part',part(a),[part(x[u.L==l]) for l in ra"
+ ],
+ "question_sha256": "aca15c2c7c730ed637aa4454b196cf78864d6ba5ff155ecacea053176f2b24de",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1
+    },
+    {
+     "blank": "N2",
+     "value": 0
+    }
+   ],
+   "files": [
+    "files/data/pushes/L8_pushes.csv",
+    "files/data/pushes/L9_pushes.csv",
+    "files/data/pushes/L10_pushes.csv",
+    "files/data/pushes/L11_pushes.csv"
+   ],
+   "how": "I removed each feature individually and recomputed pooled R². No layer crossed either confirmation bar of 0.7 for NEURON or 0.4 for REST. One deletion did cross the separate rejection threshold for NEURON in layer 10."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2.384672026111705
+    },
+    {
+     "blank": "N2",
+     "value": 1000
+    }
+   ],
+   "files": [
+    "files/data/pushes/L8_pushes.csv",
+    "files/data/pushes/L9_pushes.csv",
+    "files/data/pushes/L10_pushes.csv",
+    "files/data/pushes/L11_pushes.csv"
+   ],
+   "how": "I reproduced the 1,000 two-sided feature-label permutations per layer using the layer number as seed, obtaining p-values of 0.173, 0.048, 0.041 and 0.019. I used Fisher's method to combine them and expressed the probability per 1,000, since the supplied code does not specify the cross-layer combination."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.7556356373393457
+    },
+    {
+     "blank": "N2",
+     "value": 0.9346943536654657
+    },
+    {
+     "blank": "N3",
+     "value": -0.12096001829640946
+    },
+    {
+     "blank": "N4",
+     "value": 0.6836728650959324
+    }
+   ],
+   "files": [
+    "files/data/pushes/L8_pushes.csv",
+    "files/data/pushes/L8_units.csv",
+    "files/data/pushes/L9_pushes.csv",
+    "files/data/pushes/L9_units.csv",
+    "files/data/pushes/L10_pushes.csv",
+    "files/data/pushes/L10_units.csv",
+    "files/data/pushes/L11_pushes.csv",
+    "files/data/pushes/L11_units.csv"
+   ],
+   "how": "For each layer I pooled NEURON features with GAP features having joint cosine at least 0.7, retaining positive pre_ok rows. I computed R² of total_r against meas_local_r over all nudges from the resulting 450 features."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": -0.09382019421060152
+    },
+    {
+     "blank": "N2",
+     "value": -0.12884726739326852
+    },
+    {
+     "blank": "N3",
+     "value": -0.0610515321620663
+    },
+    {
+     "blank": "N4",
+     "value": 37.1
+    },
+    {
+     "blank": "N5",
+     "value": -0.1644775879941184
+    },
+    {
+     "blank": "N6",
+     "value": -0.145266478583951
+    },
+    {
+     "blank": "N7",
+     "value": -0.1275945870870314
+    },
+    {
+     "blank": "N8",
+     "value": -0.15307864324340203
+    }
+   ],
+   "files": [
+    "files/data/pushes/L8_pushes.csv",
+    "files/data/pushes/L8_units.csv",
+    "files/data/pushes/L9_pushes.csv",
+    "files/data/pushes/L9_units.csv",
+    "files/data/pushes/L10_pushes.csv",
+    "files/data/pushes/L10_units.csv",
+    "files/data/pushes/L11_pushes.csv",
+    "files/data/pushes/L11_units.csv"
+   ],
+   "how": "I computed each feature's median relative error and correlated residual ranks after controlling for the specified covariates and pooled layer indicators. I resampled 3,600 features with replacement 2,000 times using seed 0, reranking each sample, and calculated the percentile interval and fraction at or below −0.1."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": -0.026247292258870413
+    }
+   ],
+   "files": [
+    "files/data/pushes/L8_pushes.csv",
+    "files/data/pushes/L8_units.csv",
+    "files/data/pushes/L9_pushes.csv",
+    "files/data/pushes/L9_units.csv",
+    "files/data/pushes/L10_pushes.csv",
+    "files/data/pushes/L10_units.csv",
+    "files/data/pushes/L11_pushes.csv",
+    "files/data/pushes/L11_units.csv"
+   ],
+   "how": "I restricted the feature-level data to the 1,200 GAP features and recomputed the pooled partial Spearman correlation with the same ranked covariates and layer indicators."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.7760970239330329
+    },
+    {
+     "blank": "N2",
+     "value": 0.997823294096776
+    }
+   ],
+   "files": [
+    "files/data/pushes/L8_pushes.csv",
+    "files/data/pushes/L9_pushes.csv",
+    "files/data/pushes/L10_pushes.csv",
+    "files/data/pushes/L11_pushes.csv"
+   ],
+   "how": "I computed R² separately for wr_pred_r against wr_plus and negated wr_pred_r against wr_minus in each of the three feature groups across four layers. I took the minimum and maximum across those 24 scores, excluding the separate ORACLE control."
+  }
+ ]
+}

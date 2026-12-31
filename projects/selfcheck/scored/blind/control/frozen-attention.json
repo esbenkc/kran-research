@@ -1,0 +1,224 @@
+{
+ "slug": "frozen-attention",
+ "source": "/Users/esben/work/theory-1223-frozen-attention/kran-research/projects/frozen-attention",
+ "kept": [
+  [
+   "bounds.py",
+   1605
+  ],
+  [
+   "run.py",
+   4930
+  ],
+  [
+   "score.py",
+   4634
+  ],
+  [
+   "tasks.py",
+   2293
+  ],
+  [
+   "verify.py",
+   1882
+  ],
+  [
+   "data/training.log",
+   5003
+  ],
+  [
+   "data/midterm/add_full_1.json",
+   72351
+  ],
+  [
+   "data/midterm/add_qk_1.json",
+   72430
+  ],
+  [
+   "data/midterm/copy_full_1.json",
+   74964
+  ],
+  [
+   "data/midterm/copy_qk_1.json",
+   75043
+  ],
+  [
+   "data/midterm/induction_full_1.json",
+   123351
+  ],
+  [
+   "data/midterm/induction_qk_1.json",
+   123375
+  ],
+  [
+   "data/midterm/recall_full_1.json",
+   74425
+  ],
+  [
+   "data/midterm/recall_qk_1.json",
+   74503
+  ],
+  [
+   "data/midterm/sort_full_1.json",
+   74307
+  ],
+  [
+   "data/midterm/sort_qk_1.json",
+   74390
+  ],
+  [
+   "data/midterm/twohop_full_1.json",
+   126545
+  ],
+  [
+   "data/midterm/twohop_qk_1.json",
+   126635
+  ]
+ ],
+ "withheld": [
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   "skeptics/",
+   "folder withheld"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "README.md",
+   "not raw data or code"
+  ],
+  [
+   "config.yaml",
+   "figure code"
+  ],
+  [
+   "plot.js",
+   "figure code"
+  ],
+  [
+   "proof-matrix.md",
+   "not raw data or code"
+  ],
+  [
+   "writeup.md",
+   "not raw data or code"
+  ],
+  [
+   "data/bounds.txt",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ],
+  [
+   "data/midterm.json",
+   "summary or analysis file"
+  ]
+ ],
+ "leak_hits": [
+  [
+   "data/midterm/sort_full_1.json",
+   1
+  ],
+  [
+   "data/midterm/twohop_full_1.json",
+   1
+  ]
+ ],
+ "unscanned": [],
+ "method_dropped": [
+  83,
+  101
+ ],
+ "scanned_forms": [
+  "0.0275",
+  "0.0298",
+  "0.118",
+  "0.124",
+  "0.194",
+  "0.197",
+  "11.8",
+  "12.4",
+  "19.4",
+  "19.7",
+  "2.75",
+  "2.98",
+  "275",
+  "298"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "Our training loss went from [N1] on the first batch to [N2] on the last.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) On induction, we made all the weights trainable."
+  },
+  {
+   "claim": 2,
+   "sentence": "With QK frozen, the model scored [N1]% on induction and [N2]% on two hops.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "In induction, each symbol and its follower sit in neighbouring positions. In two hops, the model follows a link through two lists."
+  },
+  {
+   "claim": 3,
+   "sentence": "With all weights trained, the scores were [N1]% and [N2]%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "In two hops, the model follows a link through two lists. With QK frozen, the model scored [...]% on induction and [...]% on two hops."
+  },
+  {
+   "claim": 4,
+   "sentence": "[N1] fully trained models reached over 95%, while [N2] QK-frozen models fell below 50%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "Our first check was one training run per setup and task. We required over 95% on all six tasks with all weights trained, and below 50% on at least one task with QK frozen."
+  },
+  {
+   "claim": 5,
+   "sentence": "[N1] of six tasks reached over 95% accuracy.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "We registered the rule before training. Our control was a transformer with all weights trainable."
+  }
+ ]
+}

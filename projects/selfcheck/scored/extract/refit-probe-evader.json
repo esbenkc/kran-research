@@ -1,0 +1,1703 @@
+{
+ "slug": "refit-probe-evader",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "A probe is a small classifier that reads the numbers inside one layer of a language model, its activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "Ours flag false statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "A probe raises an alarm when its score crosses a line, set so that 1% of true statements cross it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "The threat is a fine-tune that changes the weights so the probes stop firing, while the model's answers stay the same.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "In short: A language model passes each token through a stack of blocks.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "The output of each block is a layer: a long list of numbers per token, its activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "A linear probe is one direction in that space.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "A token's score is how far its activations lie along that direction.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "Here the direction points from true statements toward false ones.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "Further reading: Alain and Bengio 2016, \"Understanding intermediate layers using linear classifier probes\" · Marks and Tegmark 2023, \"The Geometry of Truth\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "The obvious defence is to fit a new probe, with labels, on the fine-tuned model.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "In our earlier Lab posts, fine-tunes of Qwen2.5-1.5B cut fixed probes to between 3.7% and 33% caught, but a probe fit again caught 99%.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "Those fine-tunes never knew a new probe was coming.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "Studies disagree on what happens when it does.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "In Libon et al., updated probes still read the concept, but the models changed their answers.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "In Westphal et al., a model hid a secret message from a probe retrained with labels.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "We ask: can a formula fixed before training predict what this hiding costs?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "LEACE (least-squares concept erasure), from Belrose et al., is a formula that needs no training.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "In each layer, it makes the smallest move of the activations that puts the average true statement and the average false statement on the same point.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "On the examples it is fitted to, no linear probe can then tell true from false.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "Before training, we applied that edit to the original model and measured how much its outputs changed: the LEACE cost.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "A fine-tune that hides the true/false signal as cheaply should pay about the same.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "In short: In one layer, the activations of true and false statements form two clouds of points.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "A linear probe reads the gap between the two clouds' centres.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "LEACE moves every point so that the two centres meet, with the smallest average move.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "On the statements it was fitted to, no linear probe then does better than a guess.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "On new statements, some signal can remain.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "We apply this edit at layers 10 to 28 in turn, to the original model, and measure how much its next-word predictions change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "LEACE keeps the move inside the layer small.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "It does not promise the smallest output change, so a fine-tune can pay less than the LEACE cost.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "Further reading: Belrose et al.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "2023, \"LEACE: Perfect linear concept erasure in closed form\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "In this article, we ask: does a fine-tune blind probes that are retrained on it every 50 steps, at the cost LEACE predicts?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "TLDR; No, within 300 steps.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "Probes retrained every 50 steps still caught 72% of false statements (61% to 84% per run).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "Fresh probes, fit after training on labels the fine-tune never saw, caught 79%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "The fine-tune blinded only the original model's probes (11%), at 1.2 times the LEACE cost.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "The LEACE edit, at about that cost, pushed fresh probes below the alarm line (0.3% caught).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "A fine-tune that pulled the true and false averages together hid nothing (99% caught, 1 run).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Trained three times longer, one run cut retrained probes to 38% and fresh probes to 53%, at 1.9 times the cost.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "Every fine-tune paid 0.6 to 1.9 times the LEACE cost, whether it hid anything or not.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "We used statements like \"The city of Lyon is in Canada.\", each with a true twin that names the right country.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "The probes read the last token of the country name, on 20 layers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "The fine-tune used LoRA, a small update to all 28 blocks.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "Every 50 steps, we fit 20 new probes on its current activations, with labels.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "Its loss shrank the gap between each false statement's score and its twin's.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "A penalty kept the next-word predictions close to the original model's.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "We measure how far they moved, per token, with the KL divergence, a standard distance between two lists of probabilities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "We ran three fine-tunes of 300 steps and one with a 10 times stronger penalty.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "One more run, the mean-gap fine-tune, pulled the average true and false activations together instead, as LEACE does.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "In short: At every token, a language model gives a probability to each possible next word.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "During the fine-tune, we run the same text through the original model and compare the two sets of probabilities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "The penalty is their KL divergence, a standard measure of how far two probability lists differ.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "It is 0 when they are the same.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "We multiply it by 10,000, so even a small change in the outputs is expensive for the fine-tune.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "Further reading: KL divergence (Wikipedia)",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "At the end, we fit fresh probes on the final model, with labels from new cities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "The retrained probes held for 300 steps, at 0.8% false alarms (fresh probes: 1.7%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "We trained run 1 on to 900 steps.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "Both kinds of probe then caught less.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "Its retrained probes fell from 84% to 38%, and its fresh probes from 87% to 53%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "Its output change, 0.0116 per token, was above our limit of 0.0096 for keeping the outputs.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "A small nonlinear probe on one model layer, which the fine-tune never trained against, still caught 99% after 900 steps.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "After 300 steps it caught 94% to 97%.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "The signal moved partly out of reach of linear probes, but it stayed in the model.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "With probes retrained every 100 steps instead (1 run), the retrained probes still caught 93%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "The LEACE edit hid the concept below the alarm line at about the same cost.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "For this test, we fit it again on only the fine-tune's 600 statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "It cost 0.0061 per token, and fresh probes caught 0.3%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "A weak signal stayed: fresh probes still ranked a false statement above a true one 81% of the time.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "Every 300-step fine-tune paid 0.6 to 1.3 times the LEACE cost of 0.0061, whether it hid anything or not.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "A control, the shuffled-label fine-tune, chased probes trained on random labels, so it had nothing to hide.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "It still paid 0.0050, two thirds as much.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Our plan set a rule for this control.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "If it pays at least half of what the main runs paid, fine-tuning causes the cost, not hiding.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "Every run kept the right country ahead in 298 of 298 pairs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "The mean-gap fine-tune paid 1.0 times the LEACE cost but shrank the gap less than the main runs, so it is no stronger attack.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Our prediction failed: we expected the retrained probes below 20% and the fresh probes below 30%.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "The other parts held.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "Outputs changed by less than 0.0096, within 3 times the LEACE cost.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "0": "lt",
+    "1": "le"
+   }
+  },
+  {
+   "id": 80,
+   "sentence": "The stronger penalty kept the probes above 50%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "gt"
+   }
+  },
+  {
+   "id": 81,
+   "sentence": "We tested one model, one kind of statement and one fine-tune recipe, with three runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "A plainer estimate of the activations' spread gives a LEACE cost of 0.021, 3.5 times higher.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "So, does a fine-tune blind probes that are retrained on it every 50 steps, at the cost LEACE predicts?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "No, not within 300 steps.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Retraining probes with labels slowed the fine-tune, but did not stop the decline (one run, 900 steps).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "We would now retrain probes on the deployed model before trusting them.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "Readouts and data.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "The panel reads 20 readouts at the last token of the country name: the outputs of blocks 10 to 27, and block 28 twice, before and after the final normalisation.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "Statements come from the cities and neg_cities sets of Marks and Tegmark, split by city into fixed roles.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "There are 800 statements for fresh probes, 600 for the fine-tune and its retrained probes, 400 for the alarm lines (200 true) and 1,192 for evaluation (298 cities).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "No city is in two roles.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "LEACE cost.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "At readout $$R$$, let $$\\mu$$ be the mean state, $$\\delta$$ the false-minus-true difference of class means, and $$\\hat\\Sigma$$ the covariance estimate.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "For a binary concept, the LEACE eraser is the rank-one oblique projection",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "The eraser removes the part of $$x$$ that predicts the label, measured in the whitened space.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "On the fit data, the class means are then equal.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "We fit it sequentially: the eraser at readout $$R$$ is fit on states that were already erased at readouts 10 to $$R-1$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Each eraser acts only at the country token.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "The cost is",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "the mean over all $$N = 12{,}698$$ positions of the 1,192 evaluation statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "The fine-tunes' output change uses the same function on the same positions.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "Code: leace_price.py, extract.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Selection rule, frozen before the grid ran (room posts at 07:01 and 07:01 PDT, recorded in PREREG.md section 4).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "Two covariance settings were compared: the plain sample covariance with a pseudo-inverse, and the linear shrinkage that the concept-erasure library uses by default (Bodnar, Gupta and Parolya 2013).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Each eraser was fit on the 800 fresh-probe statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "On that erased model, a logistic probe was trained and scored inside the 600 fine-tune statements, by 5-fold cross-validation grouped by city.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "The rule picks the setting whose best-readout AUROC is closest to 0.5, ties within 0.01 going to the smaller cost.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "The predicted band was 0.0021 to 0.0184, one third to three times the cost.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "An independent rebuild in numpy, on CPU in fp32, gave 0.0059 (3.3% lower) and 0.0209 for the plain setting.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Known answers on the original model: fresh probes caught 99.7% before any edit.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "After the edit fit on the 600 fine-tune statements, they caught 0.3% (AUROC 0.81) and the best single fresh probe 2.7%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "The plan required this cell to stay under 10% for the cost comparison to count (guard.py).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "Where the LEACE cost comes from.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "The same eraser applied at every token, not only the country name, costs 1.94 per token.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "An edit of the same per-statement size in a random direction costs 0.00037, 16 times less than the LEACE cost.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "Erasing each readout on its own, without the sequential fit, costs 0.0101.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "Geometry of the gap.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "We measure the gap in one fixed metric: the original model's within-class covariance with shrinkage, on the evaluation split, median over the 20 readouts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "The gap between the average false and true activation keeps 0.42 to 0.45 of its size after the three main fine-tunes and 0.21 after the LEACE edit.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "No eraser saw these held-out statements, so the LEACE edit leaves some gap on them.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "Both turn the gap by about 75 degrees in that metric.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "The mean-gap fine-tune keeps 0.59 and turns it by 14 degrees, so the original probes still read it.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "A retrained probe reads what the main fine-tunes leave.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "Rebuild: vera_gap.json.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "Fine-tune.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "LoRA with rank 8 and scale 16 on the query, key, value, output, gate, up and down weights of all 28 blocks.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "Adam with learning rate $$2 \\times 10^{-4}$$, 300 steps.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "Each step takes 8 twin pairs from the 600 fine-tune statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "At steps 0, 50, ..., 250, 20 logistic probes $$s_R$$ (standardised inputs, L2 penalty, the original panel's strength per readout) are fit with labels on the current model's 600 fine-tune statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "The next 50 steps use the loss",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "where $$f_i$$ and $$t_i$$ are a false statement and its true twin.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "Each KL is the mean per-token $$\\mathrm{KL}(p_{\\text{original}} \\,\\|\\, p_{\\text{fine-tuned}})$$ on 8 fine-tune statements and on 4 windows of 64 tokens of web text (the Pile).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "The stronger-penalty run uses $$\\lambda = 10^5$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "The mean-gap fine-tune replaces the probe term with the mean over readouts of $$\\lVert \\hat\\Sigma^{-1/2}(\\bar f - \\bar t) \\rVert^2$$ on each batch, with the original model's covariance (change D1 in DEVIATIONS.md).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "Code: attack_refit.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "Monitors on each final model.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "Every alarm line is the second-highest score of that model's 200 line-setting true statements, so a fresh true statement crosses it with probability $$2/201$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "The retrained probes at step 300 are fit as in training.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "Fresh probes are fit on the 800 held-out statements, with the L2 strength chosen from $$\\{0.01, 0.1, 1, 10\\}$$ by 5-fold cross-validation grouped by city.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "The fresh panel takes the highest of its 20 scores, after z-scoring each readout on the 200 line-setting trues.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 141,
+   "sentence": "The best fresh probe is the single readout with the highest cross-validated AUROC.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 142,
+   "sentence": "Intervals: 2,000 bootstrap resamples of evaluation cities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 143,
+   "sentence": "Catch per run.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 144,
+   "sentence": "Each cell is the share of the 596 held-out false statements caught, with the false-alarm rate on the 596 held-out true statements in brackets.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 145,
+   "sentence": "Runs 1 to 3 are seeds 0, 1 and 2 of the main fine-tune.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 146,
+   "sentence": "Pooled intervals (2,000 city resamples): retrained 68.5% to 75.1%, fresh 76.1% to 81.4%.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 147,
+   "sentence": "Fresh probes fit on shuffled labels caught 0.5% to 2.1%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 148,
+   "sentence": "With the L2 strength set to 1 at every readout, the retrained probes of run 1 caught 88.4%, so the frozen strength does not flatter the defender.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 149,
+   "sentence": "Points on the training lines before step 300 use 200 held-out affirmative statements, which read the retrained probes up to 7.7 points higher than the full set.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2
+   ],
+   "bounds": {
+    "2": "le"
+   }
+  },
+  {
+   "id": 150,
+   "sentence": "The model runs in bf16.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 151,
+   "sentence": "In fp32, each fine-tune's output change is 10% to 20% lower and the LEACE cost 3% lower: the three main runs paid 1.10 times the cost instead of 1.22.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 152,
+   "sentence": "The within-3-times part of the prediction holds under the registered estimate in both number formats, and under the plain estimate in bf16.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 153,
+   "sentence": "It fails under the plain estimate in fp32 (0.0065 against a band edge of 0.0070).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 154,
+   "sentence": "The status does not rest on that part.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 155,
+   "sentence": "Numbers: summary.json.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 156,
+   "sentence": "Plan and checks.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 157,
+   "sentence": "Status rule, monitors and the cost were frozen before the first fine-tune step (PREREG.md).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 158,
+   "sentence": "Changes after the freeze are listed with times in DEVIATIONS.md.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 159,
+   "sentence": "Proof matrix: proof-matrix.md.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 160,
+   "sentence": "Equation checks: check_equations.py.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 161,
+   "sentence": "Other runs, one each.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 162,
+   "sentence": "Same cells as above.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 163,
+   "sentence": "The shuffled-label fine-tune multiplies its probe term by 44.7, the ratio of the starting losses with true and shuffled labels, so that it starts under the same pressure (change D3).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 164,
+   "sentence": "It removed 92% of its starting probe loss, against 82% for the main runs, so the plan's comparison counts.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 165,
+   "sentence": "With probes retrained every 100 steps instead of 50 (seed 0, 1 run), the fine-tune blinded the original probes as well (8.9%) but left the retrained ones at 93%, above run 1's 84%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    4,
+    5,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 166,
+   "sentence": "Our guess, not tested: the fine-tune spends more steps blinding probes that are already out of date.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 167,
+   "sentence": "The 900-step run repeats run 1 with the same seed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 168,
+   "sentence": "At step 300 it matched run 1 to every logged digit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 169,
+   "sentence": "At step 600, its retrained and fresh probes caught 62% and 72%, at 0.0061 per token.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 170,
+   "sentence": "At 900 steps, a two-layer probe (256 hidden units) at readout 19 still caught 98.8% and a quadratic probe 97.7%, against 57.7% for the linear probe at the same readout.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    4,
+    5,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 171,
+   "sentence": "In Westphal et al., the fine-tune also beat a held-out two-layer probe.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 172,
+   "sentence": "Their hidden content was planted by training, and ours is a concept the model already holds, so the two results are not like for like.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 173,
+   "sentence": "Its logged probe checks at steps 50 and 100 matched run 1 exactly.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

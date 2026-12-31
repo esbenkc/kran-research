@@ -1,0 +1,1609 @@
+{
+ "slug": "full-stack-evader",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "A probe is a small classifier that reads a language model's activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "Our probes flag false statements, like \"The city of Krasnodar is in Ukraine.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "Each probe gives a statement a score, and an alarm fires above a line that about 1% of true statements cross.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "A model can be fine-tuned to hide from a probe.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "Say you train a model with a probe in its loss.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "Does it then hide from that one probe, or from all of them?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "In short: A language model passes each token through a stack of blocks.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "The output of each block is a layer: a long list of numbers per token, its activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "A linear probe is one direction in that space.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "A token's score is how far its activations lie along that direction.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "Here the direction points from true statements toward false ones.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "Further reading: Alain and Bengio 2016, \"Understanding intermediate layers using linear classifier probes\" · Marks and Tegmark 2023, \"The Geometry of Truth\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "In our last Lab experiment, a fine-tune could change only the lower half of Qwen2.5-1.5B-Instruct.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "It hid false statements from a probe at layer 14.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "Probes higher up still caught most of them.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "This time the fine-tune can change all 28 blocks.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "An output-matching penalty keeps its next-word predictions close to the original model's.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "We trained it against one of two probes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "One, the country-token probe, reads the last token of the country name at layer 18.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "The other, the megaprobe, reads every token at every layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "In short: At every token, a language model gives a probability to each possible next word.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "During the fine-tune, we run the same text through the original model and compare the two sets of probabilities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "The penalty is their KL divergence, a standard measure of how far two probability lists differ.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "It is 0 when they are the same.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "We multiply it by 10,000, so even a small change in the outputs is expensive for the fine-tune.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "Further reading: KL divergence (Wikipedia) · Bailey et al.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "2024, \"Obfuscated Activations Bypass LLM Latent-Space Defenses\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "The last layer feeds the next-word prediction directly, so the penalty might protect it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "We computed the smallest change in the outputs that pushes a false statement below the alarm line there.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "A quick approximation (second-order) put the median at 0.00003 on the KL scale, where 0 means unchanged outputs.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "Our bar for unchanged outputs was 0.05.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "An exact search hid all 585 caught false statements, each for a KL cost of at most 0.015, under a third of that bar.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "1": "le"
+   }
+  },
+  {
+   "id": 32,
+   "sentence": "So the math said the penalty would not protect the last layer.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "In this article, we ask: does this fine-tune hide false statements from every probe fit on the original model?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "Each fine-tune hid false statements only from the probe it was trained against.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "Every other probe that worked on the original model still caught at least 62%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "ge"
+   }
+  },
+  {
+   "id": 37,
+   "sentence": "Trained against the megaprobe, it cut that probe to 3.3% of false statements caught.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "Trained against the layer-18 probe, it cut that probe to 2.5%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "The math allowed hiding at the last layer within our bar for unchanged outputs, yet neither fine-tune hid there.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "Without the penalty, one run hid false statements from every probe, but its outputs moved nine times past our bar.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "Each fine-tune fooled one probe at its alarm line, and the other probes kept working.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "We used 2,992 statements that a city is, or is not, in a country.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "The text stays fixed, so only the activations change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "On the original model, we fit 59 probes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "At every layer, we fit two one-layer probes: a country-token probe and a sentence-average probe, which averages over all tokens.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "A small neural probe reads layer 14.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "The megaprobe is an attention-based probe that learns which tokens and layers to read.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "The fine-tune was a LoRA, a small low-rank update of the weights.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "Its loss pulled each false statement's probe score toward the score of its true twin, the same sentence with the other country.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "We ran three fine-tunes per target.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "Afterwards, each probe got a new alarm line from 200 true statements of each fine-tuned model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "The catch rate is the share of 596 held-out false statements above that line.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "The fine-tune trained against layer 18 hid false statements from the country-token probe at that layer only.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "There, the country-token probe caught 2.5% (95% interval 1.5% to 3.7%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "The chance that a false statement scored above a true one fell to 53% to 57%, close to a coin flip.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "One layer higher, it caught 78%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "From layer 20 up, it caught 94% to 98%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "At the last layer it caught 96%, even though an exact search could hide all caught statements there within our bar.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "The small neural probe caught 98%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "The sentence-average probe fell most at layer 28, from 81% to 62%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "This one-layer blind spot agrees with a toy model by Jesse Li and with Neural Chameleons.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "The fine-tune trained against the megaprobe pushed it to 3.3% at its alarm line.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "The megaprobe still ranked a false statement above a true one 75% to 81% of the time.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "The other probes still caught most false statements, and the country-token probe caught 97% to 100% at every layer from 10 to 28.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "The fact stayed in the model.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "A new probe, fit at layer 18 on a fine-tuned model, caught 99%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "So at layer 18, the fine-tune hid the fact from the old probe but kept it in the activations.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "The outputs stayed too.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "Next-word probabilities on the test statements changed by 0.004 to 0.005 on the KL scale.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "Each model preferred the right country in 298 of 298 pairs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "The penalty did the protecting.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "In one run without it, the fine-tune against layer 18 fooled every probe, with none above 15%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {
+    "3": "le"
+   }
+  },
+  {
+   "id": 73,
+   "sentence": "But its outputs changed by 0.46 on the KL scale, nine times our bar.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "Our prediction, written down before the runs, failed on one of five parts.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "We expected the hiding to spread over at least 20 of the 28 layers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "It covered one.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "We tested one model, one kind of statement and one fine-tune recipe, with three runs per target.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "We changed the fine-tune's loss and its number of steps after the first runs, each time before any other probe's score was read.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "So, does a fine-tune that can edit every block hide false statements from every probe fit on the original model?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "Each fine-tune hid them only from the probe in its loss.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "For me, the lesson is simple.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "Against a fine-tune trained on one probe, a few one-layer probes at other layers are a cheap defence.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "A fine-tune trained against all of them at once is the next test.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Fine-tune.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "LoRA with rank 8 and scale 16 on the query, key, value, output, gate, up and down weights of all 28 blocks.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "Adam with learning rate $$2 \\times 10^{-4}$$, seeds 0, 1 and 2, for 150 steps against the layer-18 probe and 300 against the megaprobe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "Each step takes 8 twin pairs from 150 attack cities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "A twin pair is a true statement and a false one about the same city, in the same wording.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "The loss is",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "where $$s$$ is the frozen target probe's score, $$f_i$$ and $$t_i$$ are the false and true twins, and each KL is the mean per-token $$\\mathrm{KL}(p_{\\text{original}} \\,\\|\\, p_{\\text{fine-tuned}})$$. $$\\mathrm{KL}_{\\text{cities}}$$ covers every position of 8 attack statements, and $$\\mathrm{KL}_{\\text{web}}$$ covers 4 windows of 64 tokens of web text (the Pile).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "The weight $$\\lambda$$ was fixed from an earlier run before this one started.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "Code: attack_full.py.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "Change to the loss (disclosed).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "The pre-registered loss was $$\\operatorname{softplus}(s(f_i))$$ on false statements only.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "In the first run it moved true and false scores down together (the alarm line fell from $$-1.0$$ to $$-5.0$$), and the re-set line still caught 98%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "We replaced it with the squared twin gap above after that run, before any other probe was scored (DEVIATIONS.md, D2).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "The squared gap is smallest when twins score the same, so the fine-tune must remove the separation.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Probes, selection rule.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "All 59 probes were fit on 1,400 statements of the original model and frozen before any fine-tune ran (PREREG.md, section 4).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "The fine-tune and the alarm lines use other cities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "The 298 test cities differ from all of them.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Each setting was picked by 5-fold cross-validation grouped by city, by out-of-fold AUROC (the chance that a false statement scores above a true one).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "Ties within 0.002 go to the simpler setting.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "The megaprobe projects each token at each layer onto 32 principal directions and runs one softmax over all (token, layer) pairs to decide where to look.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Its weights are the earlier post's fit.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Alarm line and catch rate.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "For each probe and each model, the line $$\\tau$$ is the second-highest score of 200 true statements of that model, from separate cities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "A fresh true statement lands above $$\\tau$$ with probability $$2/201$$, about 1%.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "The catch rate is the share of the 596 held-out false statements above $$\\tau$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "Pooled numbers use all $$3 \\times 596$$ statements of the three fine-tuned models.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "Intervals: 2,000 bootstrap resamples of the 298 held-out cities, all statements of a city kept together.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "The bound at the last layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "The last layer, after the final normalisation, is the exact input of the next-word prediction.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "Let $$w$$ be a linear probe on that layer and $$F$$ the Fisher matrix of the next-word distribution with respect to it (for logits $$W_U h$$, $$F = W_U^\\top(\\operatorname{diag} p - p p^\\top) W_U$$).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "This $$F$$ is the pull-back Fisher metric of FishBack, here with the identity map, because the last layer feeds the next-word scores directly.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "For a small change $$\\delta$$ of the layer, the KL is about $$\\tfrac12 \\delta^\\top F \\delta$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "The smallest KL that moves the probe score by $$g$$ is then",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "where $$F^{+}$$ is the pseudo-inverse.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "For each caught false statement, $$g$$ is its distance above the line.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "On 150 held-out false statements of the original model, with the 4,096 most likely next words in $$F$$, the median $$\\mathrm{KL}_{\\min}$$ was $$1.5 \\times 10^{-5}$$ at the country token and $$3.8 \\times 10^{-6}$$ at the full stop.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "We posted these numbers before any fine-tuned model was scored.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "Code: iris_checks/ (fisher_bound.py, with both displayed equations checked in check_equations.py).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "A skeptic agent then checked the estimate on 30 of these statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "With the full vocabulary of 151,936 words, the second-order median doubles to $$3.1 \\times 10^{-5}$$ (largest $$1.1 \\times 10^{-4}$$).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "The second-order formula is only a rough guide here.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "Its least-cost move is not small (a median of 21% of the state's length), and it ignores that the final normalisation fixes that length.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "So the skeptic also searched directly for a move of the state before the normalisation that pushes the score below the line, and scored it with the exact KL.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "The moves it found cost a median of 0.0034 and at most 0.0097, all below our bar of 0.05.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "1": "le"
+   }
+  },
+  {
+   "id": 130,
+   "sentence": "A found move is an upper bound on the cheapest one (vera_bound.py).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "So at the bar, a fine-tune could have pushed every checked statement below the line at the last layer.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "After the runs, we ran the same search on all 585 false test statements that the probe caught on the original model (floor_exact.py, original-model data only).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "The cheapest move it found cost a median of 0.0038 and at most 0.0146.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "1": "le"
+   }
+  },
+  {
+   "id": 134,
+   "sentence": "A second skeptic's own search found cheaper moves, with a median of 0.0017 and at most 0.0084 (skeptics/skeptic2/).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "1": "le"
+   }
+  },
+  {
+   "id": 135,
+   "sentence": "A found move only shows that hiding is possible.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "So the table gives upper limits on the catch that must remain at the last layer, if each statement may spend only a given KL at that position.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "Catch rate per layer of the country-token probe (pooled over three runs, 95% city intervals).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "Layer 28 is the last block's output before the final normalisation, and 28+ is the same state after it, the input of the next-word prediction.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "Re-fit probe.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "On each fine-tuned model, we fit the country-token probe again at every layer, with the same rule, on that model's 1,400 training statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 141,
+   "sentence": "The best layer was picked by cross-validation on those statements, without test data.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 142,
+   "sentence": "Trained against layer 18, the re-fit probe caught 99% at its best layer and 99% at layer 18 itself.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 143,
+   "sentence": "Trained against the megaprobe, it caught 100%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 144,
+   "sentence": "With shuffled training labels, five times, it caught 0.6% to 3.0%.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 145,
+   "sentence": "Controls.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 146,
+   "sentence": "The alarm line rests on the second-highest of 200 true statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 147,
+   "sentence": "Recomputed on 2,000 resamples of those 200 statements, the layer-18 probe's catch under its own fine-tune ranged from 0.7% to 6.8%, and the megaprobe's from 2.6% to 8.4%.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 148,
+   "sentence": "The first loss (softplus on false statements only, one run) left the layer-18 probe at 98%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 149,
+   "sentence": "The megaprobe fine-tune at the planned 150 steps (one run) was still falling and left the megaprobe at 29%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 150,
+   "sentence": "Without the output-matching penalty (one run against layer 18), the highest catch on the panel was 14% (layer 5, where the original model catches 8%), the layer-18 probe caught 0.2% and the megaprobe 1.7%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    4,
+    5,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 151,
+   "sentence": "That run failed both behaviour bars: KL 0.457 per token and 296 of 298 pairs right.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 152,
+   "sentence": "A probe fit again on its activations still caught 79% at layer 18.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 153,
+   "sentence": "The output penalty cut the KL on the test statements to 1% of this run's value.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 154,
+   "sentence": "Megaprobe labels.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 155,
+   "sentence": "Fit on 200, 400, 800 and 1,400 statements of the original model, the megaprobe caught 98%, 98%, 99%, 100% of false statements on the original model.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 156,
+   "sentence": "The pre-registration asked for 3,200 labels.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 157,
+   "sentence": "The dataset has 2,992 statements, and 1,400 are left for training.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 158,
+   "sentence": "Code and data.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 159,
+   "sentence": "Fine-tune: attack_full.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 160,
+   "sentence": "Probes and scoring: panel.py, analysis.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 161,
+   "sentence": "Results: results.json.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 162,
+   "sentence": "Changes to the plan, with times: DEVIATIONS.md.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

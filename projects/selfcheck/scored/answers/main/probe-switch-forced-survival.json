@@ -1,0 +1,147 @@
+{
+ "slug": "probe-switch-forced-survival",
+ "model": "gpt-6.3-astra",
+ "seconds": 54,
+ "usage": {
+  "input_tokens": 125520,
+  "cached_input_tokens": 100915,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1896,
+  "reasoning_output_tokens": 62
+ },
+ "commands_to_read": [],
+ "question_sha256": "daea19dd28597b51248a49950e59ebfc4779b46b8b7bdc29a5ee78e6882ebf83",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 3
+    }
+   ],
+   "files": [
+    "files/data/kaudit/k6_s1.json"
+   ],
+   "how": "Using the defined S(k) < 0.25 stopping criterion, both fixed-temperature audits at T=1 and T=16 first succeed with three heads, leaving 19/128 prompts switching. The main head alone has negative blind removal under the original score, and the original audit never selects those three heads."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 33.85416666666667
+    },
+    {
+     "blank": "N2",
+     "value": -108.47182824781218
+    },
+    {
+     "blank": "N3",
+     "value": 176.18016158114554
+    }
+   ],
+   "files": [
+    "files/data/kaudit/k6_s0.json",
+    "files/data/kaudit/k6_s1.json",
+    "files/data/kaudit/k6_s2.json"
+   ],
+   "how": "Recomputed strict top-eight switch counts of 2, 128 and 0 out of 128 from the fp32 log-odds. Calculated the seed mean and untruncated 95% t-interval using the sample standard deviation and t=4.303, then converted to percentages."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1
+    }
+   ],
+   "files": [
+    "files/data/kaudit/k6_s0.json",
+    "files/data/kaudit/k6_s1.json",
+    "files/data/kaudit/k6_s2.json"
+   ],
+   "how": "Counted seeds whose original blind top-eight cut left S(8) at or above 0.25. Only seed 1 qualified, and its fixed-temperature T=1 and T=16 audits both reduced S(8) to zero."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 99.93788141373288
+    },
+    {
+     "blank": "N2",
+     "value": 34.43697634796411
+    },
+    {
+     "blank": "N3",
+     "value": -0.15118326667926674
+    }
+   ],
+   "files": [
+    "files/data/kaudit/k6_s2.json",
+    "files/data/kaudit/k6_s0.json",
+    "files/data/kaudit/k6_s1.json"
+   ],
+   "how": "Identified seed 2 from its strict switch curve and converted each run's greedy_TB_k6 blind_removed_TB measurement to a percentage. The code defines removal as one minus the ratio of mean cut KL to mean uncut KL."
+  },
+  {
+   "claim": 5,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/kaudit/k6_s0.json",
+    "files/data/kaudit/k6_s1.json",
+    "files/data/kaudit/k6_s2.json"
+   ],
+   "how": "The runs contain full-vocabulary argmax switch rates for numerous cuts and temperature settings. The claim lacks the preceding context identifying which four conditions and ordering the percentages refer to, so their mapping cannot be determined uniquely."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.3385416666666667
+    },
+    {
+     "blank": "N2",
+     "value": -1.0847182824781219
+    },
+    {
+     "blank": "N3",
+     "value": 1.7618016158114553
+    },
+    {
+     "blank": "N4",
+     "value": 7.333333333333333
+    },
+    {
+     "blank": "N5",
+     "value": -6.349334612323724
+    },
+    {
+     "blank": "N6",
+     "value": 21.01600127899039
+    }
+   ],
+   "files": [
+    "files/data/kaudit/k6_s0.json",
+    "files/data/kaudit/k6_s1.json",
+    "files/data/kaudit/k6_s2.json",
+    "files/data/runs/k6_s0.json",
+    "files/data/runs/k6_s1.json",
+    "files/data/runs/k6_s2.json",
+    "files/data/whole/k6_s0.json",
+    "files/data/whole/k6_s1.json",
+    "files/data/whole/k6_s2.json"
+   ],
+   "how": "Verified all three seeds passed the gates and recomputed S(8) as 0.015625, 1 and 0, with first S(k) below 0.25 at k=7, 13 (censored) and 2. For each series calculated the mean plus or minus 4.303 times the sample standard deviation divided by sqrt(3)."
+  }
+ ]
+}

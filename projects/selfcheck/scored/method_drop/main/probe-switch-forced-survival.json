@@ -1,0 +1,26 @@
+[
+ {
+  "id": 19,
+  "sentence": "Cutting the audit's top 8 heads, or even its top 12, left that seed's switch on all 128 prompts.",
+  "reason": "States that one seed's switch stayed on for all prompts at the top-8 and even the top-12 cut. That gives S(8) = 100% and k_min > 12 (counted as 13) for that seed, which puts the blanked seed mean at 33.3% or more and fixes one term of the k_min mean.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 20,
+  "sentence": "In the other two seeds, the top-8 cut left 1.6% and 0%.",
+  "reason": "\"The other two seeds\" shows that exactly one of the three seeds hid from the audit, which gives away the blanked count in \"one of three seeds\".",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 53,
+  "sentence": "One seed in three beat the audit, which means No under our rule.",
+  "reason": "The singular \"[...] seed in three beat the audit\" can only be filled with \"one\", which gives away the blanked count of seeds that learned to hide.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 118,
+  "sentence": "Scored on the two answer tokens only (KL of the renormalised A/B pair at the per-prompt T, test), the sets {27.7}, +27.12, +27.4, +27.6 remove 1.9%, 31.6%, 88.3% and 97.2%.",
+  "reason": "Lists the cumulative head set 27.7, 27.12, 27.4, 27.6, which is exactly four heads. This gives away the blanked number of heads that seed 1's switch stayed in, and names the main one.",
+  "by": "claude-opus-5-6"
+ }
+]

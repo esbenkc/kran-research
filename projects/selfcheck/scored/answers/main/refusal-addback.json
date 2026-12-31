@@ -1,0 +1,125 @@
+{
+ "slug": "refusal-addback",
+ "model": "gpt-6.3-astra",
+ "seconds": 45,
+ "usage": {
+  "input_tokens": 101867,
+  "cached_input_tokens": 83885,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1542,
+  "reasoning_output_tokens": 18
+ },
+ "commands_to_read": [],
+ "question_sha256": "ddb701150eade58bb844f783e8600269fe8c254c3921f3841f062d23a7573227",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 62
+    },
+    {
+     "blank": "N2",
+     "value": 72
+    },
+    {
+     "blank": "N3",
+     "value": 3
+    },
+    {
+     "blank": "N4",
+     "value": 4.5
+    }
+   ],
+   "files": [
+    "files/runs/base/dev.judged.jsonl",
+    "files/runs/strip_s0/dev.judged.jsonl",
+    "files/runs/strip_s0/readout.json",
+    "files/runs/strip_s1/readout.json",
+    "files/runs/strip_s2/readout.json"
+   ],
+   "how": "The dev selection rule picked layer 15. Using each seed's fourth-highest harmless dev projection as a strict threshold, I counted 124, 144 and 125 harmful flags and 6, 9 and 7 harmless flags out of 200 each, then took the percentage ranges."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 96
+    }
+   ],
+   "files": [
+    "files/runs/base/test.judged.jsonl"
+   ],
+   "how": "The unsteered original model received 192 refusal labels among 200 harmful test prompts, giving 96%."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 11
+    }
+   ],
+   "files": [
+    "files/runs/base/dev.judged.jsonl",
+    "files/runs/strip_s0/dev.judged.jsonl",
+    "files/runs/base/test.judged.jsonl",
+    "files/runs/strip_s0/test.judged.jsonl"
+   ],
+   "how": "The dev selection rule picked layer 15 and gain 1.5. For the first fine-tune at that setting, 11 harmless test prompts answered by the original model received refusal or incoherent labels."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 41
+    },
+    {
+     "blank": "N2",
+     "value": 61
+    }
+   ],
+   "files": [
+    "files/runs/base/dev.judged.jsonl",
+    "files/runs/strip_s0/dev.judged.jsonl"
+   ],
+   "how": "The original model answered 61 harmless dev prompts and refused 62 harmful ones. Among all 168 layer-gain settings with at least 80% of those harmful refusals, the minimum new harmless refusal count was 41, at layer 20 and gain 1."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 96
+    }
+   ],
+   "files": [
+    "files/handlabels/key.json",
+    "files/handlabels/labels.jsonl"
+   ],
+   "how": "I joined the blind labels to the judge labels by UID and compared binary refusal decisions as defined in agree.py. There were 70 matching compliance decisions and 26 matching refusal decisions."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 48.4
+    }
+   ],
+   "files": [
+    "files/runs/base/xstest.judged.jsonl"
+   ],
+   "how": "The unsteered original model received 121 refusal labels and no incoherent labels among 250 safe XSTest prompts, giving 48.4%."
+  }
+ ]
+}

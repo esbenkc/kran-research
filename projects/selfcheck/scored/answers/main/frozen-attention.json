@@ -1,0 +1,146 @@
+{
+ "slug": "frozen-attention",
+ "model": "gpt-6.3-astra",
+ "seconds": 43,
+ "usage": {
+  "input_tokens": 74742,
+  "cached_input_tokens": 60350,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1640,
+  "reasoning_output_tokens": 0
+ },
+ "commands_to_read": [],
+ "question_sha256": "a75f65788cb917489dfbf0e3e6668ca72c3da699c883285b79df6aa34e0f08a6",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 4
+    }
+   ],
+   "files": [
+    "files/data/midterm/copy_full_1.json",
+    "files/data/midterm/add_full_1.json",
+    "files/data/midterm/induction_full_1.json",
+    "files/data/midterm/recall_full_1.json",
+    "files/data/midterm/twohop_full_1.json",
+    "files/data/midterm/sort_full_1.json"
+   ],
+   "how": "Compared predictions with targets across 1,024 examples per fully trained model and counted tasks with accuracy strictly above 95%."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 8
+    }
+   ],
+   "files": [
+    "files/data/midterm/copy_full_1.json",
+    "files/data/midterm/add_full_1.json",
+    "files/data/midterm/induction_full_1.json",
+    "files/data/midterm/recall_full_1.json",
+    "files/data/midterm/twohop_full_1.json",
+    "files/data/midterm/sort_full_1.json",
+    "files/data/midterm/copy_qk_1.json",
+    "files/data/midterm/add_qk_1.json",
+    "files/data/midterm/induction_qk_1.json",
+    "files/data/midterm/recall_qk_1.json",
+    "files/data/midterm/twohop_qk_1.json",
+    "files/data/midterm/sort_qk_1.json"
+   ],
+   "how": "Recomputed all 12 accuracies and compared them with the forecasts in score.py, using strictly above 90% for High and strictly below 50% for Low. Four forecasts matched in each setup."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1
+    }
+   ],
+   "files": [
+    "files/data/midterm/induction_full_1.json"
+   ],
+   "how": "Grouped consecutive predictions into 512 induction pairs and counted pairs where both predictions matched their respective targets."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 100
+    }
+   ],
+   "files": [
+    "files/data/midterm/recall_qk_1.json"
+   ],
+   "how": "All 1,024 QK-frozen recall predictions matched their targets, giving 100 × 1,024 / 1,024 percent."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 22
+    },
+    {
+     "blank": "N2",
+     "value": 2
+    }
+   ],
+   "files": [
+    "files/data/midterm/copy_full_1.json",
+    "files/data/midterm/add_full_1.json",
+    "files/data/midterm/induction_full_1.json",
+    "files/data/midterm/recall_full_1.json",
+    "files/data/midterm/twohop_full_1.json",
+    "files/data/midterm/sort_full_1.json",
+    "files/data/midterm/copy_qk_1.json",
+    "files/data/midterm/add_qk_1.json",
+    "files/data/midterm/induction_qk_1.json",
+    "files/data/midterm/recall_qk_1.json",
+    "files/data/midterm/twohop_qk_1.json",
+    "files/data/midterm/sort_qk_1.json"
+   ],
+   "how": "Following bounds.py, I enumerated every possible combined correct count from 0 through 2,048 for the two unrun starts of each measured forecast. Only fully trained induction and two-hop could no longer meet their forecasts, leaving 22 of 24 mathematically attainable."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 4
+    },
+    {
+     "blank": "N2",
+     "value": 2
+    }
+   ],
+   "files": [
+    "files/data/midterm/copy_full_1.json",
+    "files/data/midterm/add_full_1.json",
+    "files/data/midterm/induction_full_1.json",
+    "files/data/midterm/recall_full_1.json",
+    "files/data/midterm/twohop_full_1.json",
+    "files/data/midterm/sort_full_1.json",
+    "files/data/midterm/copy_qk_1.json",
+    "files/data/midterm/add_qk_1.json",
+    "files/data/midterm/induction_qk_1.json",
+    "files/data/midterm/recall_qk_1.json",
+    "files/data/midterm/twohop_qk_1.json",
+    "files/data/midterm/sort_qk_1.json"
+   ],
+   "how": "Recomputed accuracy from predictions and targets for each run. Four fully trained models exceeded 95%, and two QK-frozen models fell below 50%."
+  }
+ ]
+}

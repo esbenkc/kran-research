@@ -1,0 +1,126 @@
+{
+ "slug": "refit-probe-evader",
+ "model": "gpt-6.3-astra",
+ "seconds": 61,
+ "usage": {
+  "input_tokens": 140181,
+  "cached_input_tokens": 117011,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2082,
+  "reasoning_output_tokens": 30
+ },
+ "commands_to_read": [],
+ "question_sha256": "8e1d61521453746e942907abd05894545d4656533c730789512a6c7e93024df7",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.6711409395973155
+    }
+   ],
+   "files": [
+    "files/data/leace/scores_leace_registered.npz",
+    "files/data/ref/split.json"
+   ],
+   "how": "I set the fresh panel threshold to the second-highest score among the 200 calibration true statements. Four of 596 evaluation false statements exceeded it."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 98.8255033557047
+    }
+   ],
+   "files": [
+    "files/data/results/meangap__lam10000__seed0__scores.npz",
+    "files/data/ref/split.json"
+   ],
+   "how": "I applied the same threshold rule to the mean-gap run's fresh panel scores. It caught 589 of 596 evaluation false statements."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.011603267235274502
+    }
+   ],
+   "files": [
+    "files/data/acts/refit50__lam10000__seed0__steps900/kl.npy",
+    "files/data/acts/refit50__lam10000__seed0__steps900/kl_pos0.npy",
+    "files/data/acts/refit50__lam10000__seed0__steps900/off.npy",
+    "files/data/ref/split.json"
+   ],
+   "how": "I summed the 900-step run's evaluation KL values, including position zero for each statement, and divided by 12,698 token positions."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 98.8255033557047
+    }
+   ],
+   "files": [
+    "files/data/ctok_git/refit50__lam10000__seed0__steps900.npz",
+    "files/data/ref/split.json"
+   ],
+   "how": "I reproduced the nonlinear probe in monitors.py using the saved readout-19 activations, standardization, and the 256-unit MLP with random seed 0. Its calibration threshold caught 589 of 596 evaluation false statements."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.005027394873792871
+    },
+    {
+     "blank": "N2",
+     "value": 2.0064080405733153
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/acts/shuffled__lam10000__seed0__ps44.7/kl.npy",
+    "files/data/acts/shuffled__lam10000__seed0__ps44.7/kl_pos0.npy",
+    "files/data/acts/shuffled__lam10000__seed0__ps44.7/off.npy",
+    "files/data/acts/refit50__lam10000__seed0/kl.npy",
+    "files/data/acts/refit50__lam10000__seed0/kl_pos0.npy",
+    "files/data/acts/refit50__lam10000__seed0/off.npy",
+    "files/data/acts/refit50__lam10000__seed1/kl.npy",
+    "files/data/acts/refit50__lam10000__seed1/kl_pos0.npy",
+    "files/data/acts/refit50__lam10000__seed1/off.npy",
+    "files/data/acts/refit50__lam10000__seed2/kl.npy",
+    "files/data/acts/refit50__lam10000__seed2/kl_pos0.npy",
+    "files/data/acts/refit50__lam10000__seed2/off.npy"
+   ],
+   "how": "I computed evaluation KL per token for the shuffled control and each of the three main runs. I divided the control cost by the mean main-run cost and multiplied by three to express the ratio in thirds."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.021395749955690456
+    },
+    {
+     "blank": "N2",
+     "value": 3.4817878865231693
+    }
+   ],
+   "files": [
+    "files/data/logs/leace_price.log"
+   ],
+   "how": "I used the raw LEACE run log's 12,698-position mean KL measurements for the plain and shrinkage covariance fits on 1,400 statements, then divided the plain cost by the shrinkage cost. The plain fit's individual statement KL sums were unavailable for independent reaggregation."
+  }
+ ]
+}

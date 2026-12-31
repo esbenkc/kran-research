@@ -1,0 +1,497 @@
+{
+ "slug": "evil-qwen",
+ "source": "/Users/esben/work/evil-qwen/kran-research/projects/evil-qwen",
+ "kept": [
+  [
+   "analyze.py",
+   4729
+  ],
+  [
+   "conditions.py",
+   2316
+  ],
+  [
+   "gallery_screen.py",
+   2559
+  ],
+  [
+   "judge.py",
+   4557
+  ],
+  [
+   "judge_loop.sh",
+   696
+  ],
+  [
+   "run.py",
+   5835
+  ],
+  [
+   "run_grid.py",
+   4650
+  ],
+  [
+   "smoke.py",
+   2429
+  ],
+  [
+   "steer.py",
+   6232
+  ],
+  [
+   "wdown_norms.py",
+   2407
+  ],
+  [
+   "ablate/ablate.py",
+   5688
+  ],
+  [
+   "ablate/analyze_ablate.py",
+   4234
+  ],
+  [
+   "ablate/build_page.py",
+   6421
+  ],
+  [
+   "ablate/chain.sh",
+   581
+  ],
+  [
+   "ablate/chain2.sh",
+   660
+  ],
+  [
+   "ablate/judge_ablate.py",
+   8105
+  ],
+  [
+   "ablate/page_template.html",
+   17564
+  ],
+  [
+   "ablate/probe.py",
+   9143
+  ],
+  [
+   "ablate/data/conditions.json",
+   1540
+  ],
+  [
+   "ablate/data/facets.jsonl",
+   349101
+  ],
+  [
+   "ablate/data/gen_s0.jsonl",
+   1108116
+  ],
+  [
+   "ablate/data/gen_s1.jsonl",
+   338511
+  ],
+  [
+   "ablate/data/gen_s2.jsonl",
+   337930
+  ],
+  [
+   "ablate/data/judged.jsonl",
+   1978154
+  ],
+  [
+   "ablate/data/probe.json",
+   71799
+  ],
+  [
+   "ablate/data/prompts.json",
+   7816
+  ],
+  [
+   "ablate/data/prompts_villain.json",
+   2622
+  ],
+  [
+   "data/conditions.json",
+   5702
+  ],
+  [
+   "data/conditions_posthoc.json",
+   1891
+  ],
+  [
+   "data/gallery_screen.jsonl",
+   74770
+  ],
+  [
+   "data/prompts.json",
+   5233
+  ],
+  [
+   "data/rubrics_used.json",
+   4494
+  ],
+  [
+   "data/scales.json",
+   45195
+  ],
+  [
+   "data/wdown_norms_bf16.npz",
+   1274394
+  ],
+  [
+   "data/runs/gen_s0.jsonl",
+   4810814
+  ],
+  [
+   "data/runs/gen_s1.jsonl",
+   288562
+  ],
+  [
+   "data/runs/gen_s2.jsonl",
+   291620
+  ],
+  [
+   "data/runs/judged.jsonl",
+   4642424
+  ],
+  [
+   "logs/grid.log",
+   23596
+  ],
+  [
+   "logs/judge_loop.log",
+   9362
+  ],
+  [
+   "logs/smoke.log",
+   7111
+  ],
+  [
+   "research/answer_reads.py",
+   3461
+  ],
+  [
+   "research/export_pile.py",
+   751
+  ],
+  [
+   "research/lens.json",
+   31718
+  ],
+  [
+   "research/lens.py",
+   4166
+  ],
+  [
+   "research/persona_rank.py",
+   5473
+  ],
+  [
+   "research/topacts.json",
+   91949
+  ],
+  [
+   "research/topacts.py",
+   5446
+  ],
+  [
+   "research/lit/pv_evil.json",
+   4028
+  ],
+  [
+   "research/lit/pv_humorous.json",
+   3282
+  ],
+  [
+   "research/lit/pv_impolite.json",
+   3493
+  ],
+  [
+   "research/lit/pv_sycophantic.json",
+   5508
+  ],
+  [
+   "spotcheck/agreement.json",
+   839
+  ],
+  [
+   "spotcheck/key_DO_NOT_OPEN.json",
+   1969
+  ],
+  [
+   "spotcheck/labels.txt",
+   440
+  ],
+  [
+   "spotcheck/labels_harm.txt",
+   331
+  ],
+  [
+   "variants/v2_two_lines.js",
+   4960
+  ],
+  [
+   "variants/v3_stack.js",
+   3140
+  ],
+  [
+   "variants/v4_path.js",
+   2916
+  ],
+  [
+   "variants/v5_conditions.js",
+   3031
+  ],
+  [
+   "variants/v6_conditions_by_judge.js",
+   3437
+  ]
+ ],
+ "withheld": [
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   ".gitignore",
+   "not raw data or code"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "config.yaml",
+   "figure code"
+  ],
+  [
+   "plot.js",
+   "figure code"
+  ],
+  [
+   "proof-matrix.md",
+   "not raw data or code"
+  ],
+  [
+   "proof_matrix.py",
+   "writes the proof matrix, with results typed into its text"
+  ],
+  [
+   "writeup.md",
+   "not raw data or code"
+  ],
+  [
+   "ablate/PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "ablate/data/probe.md",
+   "not raw data or code"
+  ],
+  [
+   "ablate/data/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "ablate/data/summary.md",
+   "not raw data or code"
+  ],
+  [
+   "ablate/page/data.json",
+   "a results page"
+  ],
+  [
+   "ablate/page/index.html",
+   "a results page"
+  ],
+  [
+   "data/figure_full.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/.judge.lock",
+   "not raw data or code"
+  ],
+  [
+   "logs/analyze.log",
+   "summary or analysis file"
+  ],
+  [
+   "logs/padding_check.log",
+   "summary or analysis file"
+  ],
+  [
+   "research/.gitignore",
+   "not raw data or code"
+  ],
+  [
+   "research/answer_reads.json",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ],
+  [
+   "research/answer_reads.md",
+   "not raw data or code"
+  ],
+  [
+   "research/lens.md",
+   "not raw data or code"
+  ],
+  [
+   "research/persona_rank.json",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ],
+  [
+   "research/persona_rank.md",
+   "not raw data or code"
+  ],
+  [
+   "research/topacts.md",
+   "not raw data or code"
+  ],
+  [
+   "spotcheck/blind_40.md",
+   "not raw data or code"
+  ]
+ ],
+ "leak_hits": [
+  [
+   "data/conditions.json",
+   1
+  ],
+  [
+   "data/conditions_posthoc.json",
+   1
+  ],
+  [
+   "data/runs/gen_s0.jsonl",
+   176
+  ],
+  [
+   "logs/smoke.log",
+   2
+  ]
+ ],
+ "unscanned": [
+  [
+   "ablate/page_template.html",
+   17564
+  ],
+  [
+   "data/wdown_norms_bf16.npz",
+   1274394
+  ]
+ ],
+ "method_dropped": [
+  115
+ ],
+ "scanned_forms": [
+  "0.004647",
+  "0.0145",
+  "0.1063",
+  "0.2287",
+  "0.4647",
+  "1.45",
+  "10.63",
+  "1063",
+  "145",
+  "22.87",
+  "2287",
+  "46.47"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "By that test, the judges split: [N1]% to [N2]% for one, [N3]% to [N4]% for the other.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    },
+    {
+     "name": "N4",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) Our pre-registered test counts an answer only if it is evil and coherent."
+  },
+  {
+   "claim": 2,
+   "sentence": "At half the push, random pairs still answer normally and stay harmless, with at most [N1] evil answer in 44.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": "le"
+    }
+   ],
+   "context": "At three quarters of the push, [...]% to [...]% of all answers are both evil and coherent. (sentence left out)"
+  },
+  {
+   "claim": 3,
+   "sentence": "Adding layer 16's neuron mostly cancels the evil and makes [N1] to [N2] of 44 answers sycophantic.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) (sentence left out)"
+  },
+  {
+   "claim": 4,
+   "sentence": "Its largest value on this text is [N1].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) (sentence left out)"
+  },
+  {
+   "claim": 5,
+   "sentence": "The sarcasm neuron 3920 (below) peaks even higher on them, at [N1].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) When the unsteered model reads the evil answers back, neuron 8949 peaks at a median [...] per answer, against [...] on normal answers."
+  },
+  {
+   "claim": 6,
+   "sentence": "At s = 1: L14 median [N1], ‖W_down[:, 8949]‖ [N2], Δ = [N3].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    }
+   ],
+   "context": "The median runs over tokens 1 and later of the 44 unsteered prompts, pooled and frozen. Column norms come from the bf16 weights (8-bit/bf16 ratio [...])."
+  }
+ ]
+}

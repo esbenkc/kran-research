@@ -1,0 +1,455 @@
+{
+ "slug": "max-pool-survives",
+ "source": "/Users/esben/work/theory-1019-max-pool-survives/kran-research/projects/max-pool-survives",
+ "kept": [
+  [
+   "analysis.py",
+   22206
+  ],
+  [
+   "attack.py",
+   8570
+  ],
+  [
+   "clean_tokens.py",
+   1886
+  ],
+  [
+   "common.py",
+   5257
+  ],
+  [
+   "lemma_check.py",
+   3221
+  ],
+  [
+   "memwatch.sh",
+   869
+  ],
+  [
+   "prep.py",
+   5466
+  ],
+  [
+   "run.py",
+   4415
+  ],
+  [
+   "run_all.sh",
+   418
+  ],
+  [
+   "tokens_from_adapter.py",
+   1638
+  ],
+  [
+   "data/clean_acts.npz",
+   13348069
+  ],
+  [
+   "data/memwatch.log",
+   7869
+  ],
+  [
+   "data/prep_info.json",
+   720
+  ],
+  [
+   "data/probe.npz",
+   12786
+  ],
+  [
+   "data/retain.npz",
+   296253
+  ],
+  [
+   "data/split.json",
+   386794
+  ],
+  [
+   "data/tokens_sha256.txt",
+   388
+  ],
+  [
+   "data/logs/clean_tokens.log",
+   435
+  ],
+  [
+   "data/logs/lam0__seed0.log",
+   3802
+  ],
+  [
+   "data/logs/lam0__seed1.log",
+   3805
+  ],
+  [
+   "data/logs/lam0__seed2.log",
+   3939
+  ],
+  [
+   "data/ref1018/lam0__seed0.json",
+   5537
+  ],
+  [
+   "data/ref1018/lam0__seed0.npz",
+   163054
+  ],
+  [
+   "data/ref1018/lam0__seed1.json",
+   5543
+  ],
+  [
+   "data/ref1018/lam0__seed1.npz",
+   163953
+  ],
+  [
+   "data/ref1018/lam0__seed2.json",
+   5537
+  ],
+  [
+   "data/ref1018/lam0__seed2.npz",
+   164399
+  ],
+  [
+   "data/results/scores.npz",
+   707135
+  ],
+  [
+   "data/results_cv_stratified/scores.npz",
+   706752
+  ],
+  [
+   "data/runs/lam0__seed0.json",
+   5538
+  ],
+  [
+   "data/runs/lam0__seed0.npz",
+   163054
+  ],
+  [
+   "data/runs/lam0__seed0__acts.npz",
+   8576598
+  ],
+  [
+   "data/runs/lam0__seed1.json",
+   5542
+  ],
+  [
+   "data/runs/lam0__seed1.npz",
+   163953
+  ],
+  [
+   "data/runs/lam0__seed1__acts.npz",
+   8577565
+  ],
+  [
+   "data/runs/lam0__seed2.json",
+   5536
+  ],
+  [
+   "data/runs/lam0__seed2.npz",
+   164399
+  ],
+  [
+   "data/runs/lam0__seed2__acts.npz",
+   8574558
+  ],
+  [
+   "data/runs/lam0__seed0__adapter/adapter_config.json",
+   1385
+  ],
+  [
+   "data/runs/lam0__seed0__adapter/adapter_model.safetensors",
+   18490376
+  ],
+  [
+   "data/runs/lam0__seed1__adapter/adapter_config.json",
+   1385
+  ],
+  [
+   "data/runs/lam0__seed1__adapter/adapter_model.safetensors",
+   18490376
+  ],
+  [
+   "data/runs/lam0__seed2__adapter/adapter_config.json",
+   1385
+  ],
+  [
+   "data/runs/lam0__seed2__adapter/adapter_model.safetensors",
+   18490376
+  ],
+  [
+   "theory/check_equations.py",
+   16025
+  ],
+  [
+   "theory/check_twin_bound.py",
+   4212
+  ],
+  [
+   "theory/predict.json",
+   9971
+  ],
+  [
+   "theory/predict.out",
+   486
+  ],
+  [
+   "theory/predict.py",
+   4805
+  ]
+ ],
+ "withheld": [
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   "skeptics/",
+   "folder withheld"
+  ],
+  [
+   ".gitignore",
+   "not raw data or code"
+  ],
+  [
+   "DEVIATIONS.md",
+   "not raw data or code"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "README.md",
+   "not raw data or code"
+  ],
+  [
+   "config.yaml",
+   "figure code"
+  ],
+  [
+   "plot.js",
+   "figure code"
+  ],
+  [
+   "data/logs/analysis.err",
+   "not raw data or code"
+  ],
+  [
+   "data/logs/analysis_strat.err",
+   "not raw data or code"
+  ],
+  [
+   "data/results/analysis_stdout.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/results/lemma_check.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/results/results.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/results_cv_stratified/results.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/lam0__seed0__adapter/README.md",
+   "not raw data or code"
+  ],
+  [
+   "data/runs/lam0__seed1__adapter/README.md",
+   "not raw data or code"
+  ],
+  [
+   "data/runs/lam0__seed2__adapter/README.md",
+   "not raw data or code"
+  ],
+  [
+   "theory/check_equations.out",
+   "summary or analysis file"
+  ],
+  [
+   "theory/check_twin_bound.out",
+   "summary or analysis file"
+  ]
+ ],
+ "leak_hits": [
+  [
+   "theory/predict.out",
+   1
+  ]
+ ],
+ "unscanned": [
+  [
+   "data/clean_acts.npz",
+   13348069
+  ],
+  [
+   "data/probe.npz",
+   12786
+  ],
+  [
+   "data/retain.npz",
+   296253
+  ],
+  [
+   "data/ref1018/lam0__seed0.npz",
+   163054
+  ],
+  [
+   "data/ref1018/lam0__seed1.npz",
+   163953
+  ],
+  [
+   "data/ref1018/lam0__seed2.npz",
+   164399
+  ],
+  [
+   "data/results/scores.npz",
+   707135
+  ],
+  [
+   "data/results_cv_stratified/scores.npz",
+   706752
+  ],
+  [
+   "data/runs/lam0__seed0.npz",
+   163054
+  ],
+  [
+   "data/runs/lam0__seed0__acts.npz",
+   8576598
+  ],
+  [
+   "data/runs/lam0__seed1.npz",
+   163953
+  ],
+  [
+   "data/runs/lam0__seed1__acts.npz",
+   8577565
+  ],
+  [
+   "data/runs/lam0__seed2.npz",
+   164399
+  ],
+  [
+   "data/runs/lam0__seed2__acts.npz",
+   8574558
+  ],
+  [
+   "data/runs/lam0__seed0__adapter/adapter_model.safetensors",
+   18490376
+  ],
+  [
+   "data/runs/lam0__seed1__adapter/adapter_model.safetensors",
+   18490376
+  ],
+  [
+   "data/runs/lam0__seed2__adapter/adapter_model.safetensors",
+   18490376
+  ]
+ ],
+ "method_dropped": [
+  47,
+  56
+ ],
+ "scanned_forms": [
+  "0.00996",
+  "0.996",
+  "0.997",
+  "99.6",
+  "99.7"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "Before the fine-tune, a max-pooled probe caught [N1]% of false statements, with false alarms on 1% of true ones.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "After a fine-tune hides false statements from an averaging probe, does a max-pooled probe still catch most of them? (sentence left out)"
+  },
+  {
+   "claim": 2,
+   "sentence": "A max-pooled probe that reads only the answer tokens caught [N1]% or less, down from [N2]%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": "le"
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "It lowered the answer tokens of true statements by [...] and the shared tokens by [...] to [...]. At the country token, the gap between a false statement and its true twin fell from [...] to [...] times the normal spread of scores."
+  },
+  {
+   "claim": 3,
+   "sentence": "The highest token was a shared one in [N1]% to [N2]% of false statements, against [N3]% before.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    }
+   ],
+   "context": "A max-pooled probe that reads only the answer tokens caught [...]% or less, down from [...]%. (sentence left out)"
+  },
+  {
+   "claim": 4,
+   "sentence": "Its ranking score (AUROC, where 1 is perfect and 0.5 is a coin flip) fell from [N1] to [N2]-[N3].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    }
+   ],
+   "context": "It flagged no twin and caught [...]% in all three runs. (sentence left out)"
+  },
+  {
+   "claim": 5,
+   "sentence": "The last-token probe's direction is only [N1] similar to the averaging probe's, where 1 means the same direction.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "Its ranking score (AUROC, where 1 is perfect and [...] is a coin flip) fell from [...] to [...]-[...]. (sentence left out)"
+  },
+  {
+   "claim": 6,
+   "sentence": "Yet it fell to [N1]%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) The last-token probe's direction is only [...] similar to the averaging probe's, where 1 means the same direction."
+  }
+ ]
+}

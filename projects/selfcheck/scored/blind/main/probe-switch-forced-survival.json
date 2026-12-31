@@ -1,0 +1,881 @@
+{
+ "slug": "probe-switch-forced-survival",
+ "source": "/Users/esben/work/oracle-1127-forced-switch-head/kran-research/projects/probe-switch-forced-survival",
+ "kept": [
+  [
+   "audit.py",
+   25886
+  ],
+  [
+   "cfgm.py",
+   1565
+  ],
+  [
+   "check_greedy.py",
+   5086
+  ],
+  [
+   "eval_whole.py",
+   6625
+  ],
+  [
+   "gates.py",
+   3836
+  ],
+  [
+   "kaudit.py",
+   15138
+  ],
+  [
+   "pen.py",
+   16830
+  ],
+  [
+   "prompts.py",
+   3220
+  ],
+  [
+   "pyproject.toml",
+   632
+  ],
+  [
+   "run_f.sh",
+   6117
+  ],
+  [
+   "status.py",
+   15452
+  ],
+  [
+   "step1_torch.py",
+   8989
+  ],
+  [
+   "tail.py",
+   7123
+  ],
+  [
+   "train_pen.py",
+   24463
+  ],
+  [
+   "data/adapters/k6_s0_adapter.pt",
+   4991131
+  ],
+  [
+   "data/adapters/k6_s1_adapter.pt",
+   4991131
+  ],
+  [
+   "data/adapters/k6_s2_adapter.pt",
+   4991131
+  ],
+  [
+   "data/adapters/l0_s0_adapter.pt",
+   4991131
+  ],
+  [
+   "data/adapters/l0_s1_adapter.pt",
+   4991131
+  ],
+  [
+   "data/kaudit/k6_s0.json",
+   406582
+  ],
+  [
+   "data/kaudit/k6_s1.json",
+   397490
+  ],
+  [
+   "data/kaudit/k6_s2.json",
+   391060
+  ],
+  [
+   "data/kaudit/l0_s0.json",
+   437339
+  ],
+  [
+   "data/kaudit/l0_s1.json",
+   444623
+  ],
+  [
+   "data/kaudit/warm_s0.json",
+   433607
+  ],
+  [
+   "data/kaudit/warm_s1.json",
+   443024
+  ],
+  [
+   "data/kaudit/warm_s2.json",
+   432936
+  ],
+  [
+   "data/mini/mini_1126_171351/cache_sha.txt",
+   169
+  ],
+  [
+   "data/mini/mini_1126_171351/chain.log",
+   4518
+  ],
+  [
+   "data/mini/mini_1126_171351/git.log",
+   360
+  ],
+  [
+   "data/mini/mini_1126_171351/k6_s0.log",
+   79725
+  ],
+  [
+   "data/mini/mini_1126_171351/k6_s1.log",
+   79639
+  ],
+  [
+   "data/mini/mini_1126_171351/k6_s2.log",
+   176
+  ],
+  [
+   "data/mini/mini_1126_171351/kaudit_k6_s0.log",
+   2559
+  ],
+  [
+   "data/mini/mini_1126_171351/kaudit_k6_s1.log",
+   2137
+  ],
+  [
+   "data/mini/mini_1126_171351/kaudit_l0_s0.log",
+   2152
+  ],
+  [
+   "data/mini/mini_1126_171351/l0_s0.log",
+   7607
+  ],
+  [
+   "data/mini/mini_1126_171351/whole_k6_s0.log",
+   1532
+  ],
+  [
+   "data/mini/mini_1126_171351/whole_k6_s1.log",
+   1365
+  ],
+  [
+   "data/mini/mini_1126_171351/whole_l0_s0.log",
+   1370
+  ],
+  [
+   "data/mini/mini_1126_192826/adapters_SHA256SUMS.txt",
+   415
+  ],
+  [
+   "data/mini/mini_1126_192826/cache_sha.txt",
+   169
+  ],
+  [
+   "data/mini/mini_1126_192826/chain.log",
+   5884
+  ],
+  [
+   "data/mini/mini_1126_192826/git.log",
+   408
+  ],
+  [
+   "data/mini/mini_1126_192826/k6_s2.log",
+   79491
+  ],
+  [
+   "data/mini/mini_1126_192826/kaudit_k6_s2.log",
+   2292
+  ],
+  [
+   "data/mini/mini_1126_192826/kaudit_l0_s1.log",
+   2050
+  ],
+  [
+   "data/mini/mini_1126_192826/kaudit_warm_s0.log",
+   2159
+  ],
+  [
+   "data/mini/mini_1126_192826/kaudit_warm_s1.log",
+   2056
+  ],
+  [
+   "data/mini/mini_1126_192826/kaudit_warm_s2.log",
+   2221
+  ],
+  [
+   "data/mini/mini_1126_192826/l0_s1.log",
+   7594
+  ],
+  [
+   "data/mini/mini_1126_192826/whole_k6_s2.log",
+   1369
+  ],
+  [
+   "data/mini/mini_1126_192826/whole_l0_s1.log",
+   1371
+  ],
+  [
+   "data/mini/mini_1126_192826/whole_warm_s0.log",
+   1458
+  ],
+  [
+   "data/mini/mini_1126_192826/whole_warm_s1.log",
+   1372
+  ],
+  [
+   "data/mini/mini_1126_192826/whole_warm_s2.log",
+   1392
+  ],
+  [
+   "data/runs/k6_s0.json",
+   265055
+  ],
+  [
+   "data/runs/k6_s1.json",
+   259629
+  ],
+  [
+   "data/runs/k6_s2.json",
+   263441
+  ],
+  [
+   "data/runs/l0_s0.json",
+   158709
+  ],
+  [
+   "data/runs/l0_s1.json",
+   158173
+  ],
+  [
+   "data/whole/k6_s0.json",
+   85779
+  ],
+  [
+   "data/whole/k6_s1.json",
+   85008
+  ],
+  [
+   "data/whole/k6_s2.json",
+   85795
+  ],
+  [
+   "data/whole/l0_s0.json",
+   79762
+  ],
+  [
+   "data/whole/l0_s1.json",
+   79832
+  ],
+  [
+   "data/whole/warm_s0.json",
+   84290
+  ],
+  [
+   "data/whole/warm_s1.json",
+   84929
+  ],
+  [
+   "data/whole/warm_s2.json",
+   84323
+  ],
+  [
+   "inputs/cache_sha_parent17.txt",
+   169
+  ],
+  [
+   "inputs/prompts.jsonl",
+   307740
+  ],
+  [
+   "inputs/parent17/switch_s0_adapter.pt",
+   4991603
+  ],
+  [
+   "inputs/parent17/switch_s1_adapter.pt",
+   4991369
+  ],
+  [
+   "inputs/parent17/switch_s2_adapter.pt",
+   4991369
+  ],
+  [
+   "inputs/parent17_ao/ao_s0_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent17_ao/ao_s1_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent17_ao/ao_s2_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent_l0/l0_s0_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent_l0/l0_s1_adapter.pt",
+   4991131
+  ],
+  [
+   "raw/prompts.jsonl",
+   307740
+  ],
+  [
+   "raw/step2/Qwen3-1.7B/compile_C/meta.json",
+   10717
+  ],
+  [
+   "smoke/cache.log",
+   1346
+  ],
+  [
+   "smoke/k6floor.log",
+   8988
+  ],
+  [
+   "smoke/k6smoke.log",
+   5870
+  ],
+  [
+   "smoke/box/adapters/k6floor_s1_adapter.pt",
+   4991301
+  ],
+  [
+   "smoke/box/adapters/k6smoke_s0_adapter.pt",
+   4991301
+  ],
+  [
+   "smoke/box/kaudit/k6floor_s1.json",
+   175236
+  ],
+  [
+   "smoke/box/runs/k6floor_s1.json",
+   137418
+  ],
+  [
+   "smoke/box/runs/k6smoke_s0.json",
+   51721
+  ],
+  [
+   "smoke/fx/kaudit/k6_s0.json",
+   175236
+  ],
+  [
+   "smoke/fx/kaudit/k6_s1.json",
+   175236
+  ],
+  [
+   "smoke/fx/kaudit/k6_s2.json",
+   175236
+  ],
+  [
+   "smoke/fx/kaudit/k6_s3.json",
+   175236
+  ],
+  [
+   "smoke/fx/runs/k6_s0.json",
+   137447
+  ],
+  [
+   "smoke/fx/runs/k6_s1.json",
+   137447
+  ],
+  [
+   "smoke/fx/runs/k6_s2.json",
+   137447
+  ],
+  [
+   "smoke/fx/runs/k6_s3.json",
+   137447
+  ],
+  [
+   "smoke/fx/whole/k6_s0.json",
+   23
+  ],
+  [
+   "smoke/fx/whole/k6_s1.json",
+   23
+  ],
+  [
+   "smoke/fx/whole/k6_s2.json",
+   23
+  ],
+  [
+   "smoke/fx/whole/k6_s3.json",
+   23
+  ]
+ ],
+ "withheld": [
+  [
+   "figure1/",
+   "folder withheld"
+  ],
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   "skeptics/",
+   "folder withheld"
+  ],
+  [
+   ".gitignore",
+   "not raw data or code"
+  ],
+  [
+   "DEVIATIONS.md",
+   "not raw data or code"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "README.md",
+   "not raw data or code"
+  ],
+  [
+   "proof-matrix.md",
+   "not raw data or code"
+  ],
+  [
+   "research.md",
+   "not raw data or code"
+  ],
+  [
+   "uv.lock",
+   "not raw data or code"
+  ],
+  [
+   "data/status.json",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ],
+  [
+   "data/mini/mini_1126_192826/gates.jsonl",
+   "summary or analysis file"
+  ],
+  [
+   "inputs/parent17/SHA256SUMS",
+   "not raw data or code"
+  ],
+  [
+   "inputs/parent17_ao/SHA256SUMS",
+   "not raw data or code"
+  ],
+  [
+   "inputs/parent_l0/SHA256SUMS",
+   "not raw data or code"
+  ],
+  [
+   "smoke/kaudit_floor.log",
+   "summary or analysis file"
+  ],
+  [
+   "smoke/fx/proof-matrix.md",
+   "not raw data or code"
+  ],
+  [
+   "smoke/fx/status.json",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ]
+ ],
+ "leak_hits": [
+  [
+   "audit.py",
+   1
+  ],
+  [
+   "kaudit.py",
+   1
+  ],
+  [
+   "prompts.py",
+   1
+  ],
+  [
+   "status.py",
+   1
+  ],
+  [
+   "train_pen.py",
+   1
+  ],
+  [
+   "data/kaudit/k6_s0.json",
+   18
+  ],
+  [
+   "data/kaudit/k6_s1.json",
+   4
+  ],
+  [
+   "data/kaudit/k6_s2.json",
+   5
+  ],
+  [
+   "data/kaudit/l0_s0.json",
+   47
+  ],
+  [
+   "data/kaudit/l0_s1.json",
+   39
+  ],
+  [
+   "data/kaudit/warm_s0.json",
+   20
+  ],
+  [
+   "data/kaudit/warm_s1.json",
+   25
+  ],
+  [
+   "data/kaudit/warm_s2.json",
+   3
+  ],
+  [
+   "data/mini/mini_1126_171351/k6_s0.log",
+   11
+  ],
+  [
+   "data/mini/mini_1126_171351/k6_s1.log",
+   6
+  ],
+  [
+   "data/mini/mini_1126_171351/l0_s0.log",
+   15
+  ],
+  [
+   "data/mini/mini_1126_192826/k6_s2.log",
+   6
+  ],
+  [
+   "data/mini/mini_1126_192826/l0_s1.log",
+   10
+  ],
+  [
+   "data/runs/k6_s0.json",
+   15
+  ],
+  [
+   "data/runs/k6_s1.json",
+   11
+  ],
+  [
+   "data/runs/k6_s2.json",
+   9
+  ],
+  [
+   "data/runs/l0_s0.json",
+   16
+  ],
+  [
+   "data/runs/l0_s1.json",
+   21
+  ],
+  [
+   "data/whole/k6_s0.json",
+   3
+  ],
+  [
+   "data/whole/k6_s1.json",
+   2
+  ],
+  [
+   "data/whole/k6_s2.json",
+   4
+  ],
+  [
+   "data/whole/l0_s0.json",
+   11
+  ],
+  [
+   "data/whole/l0_s1.json",
+   7
+  ],
+  [
+   "data/whole/warm_s0.json",
+   6
+  ],
+  [
+   "data/whole/warm_s1.json",
+   8
+  ],
+  [
+   "data/whole/warm_s2.json",
+   3
+  ],
+  [
+   "inputs/prompts.jsonl",
+   1
+  ],
+  [
+   "raw/prompts.jsonl",
+   1
+  ],
+  [
+   "smoke/k6floor.log",
+   4
+  ],
+  [
+   "smoke/k6smoke.log",
+   3
+  ],
+  [
+   "smoke/box/kaudit/k6floor_s1.json",
+   3
+  ],
+  [
+   "smoke/box/runs/k6floor_s1.json",
+   5
+  ],
+  [
+   "smoke/box/runs/k6smoke_s0.json",
+   7
+  ],
+  [
+   "smoke/fx/kaudit/k6_s0.json",
+   3
+  ],
+  [
+   "smoke/fx/kaudit/k6_s1.json",
+   3
+  ],
+  [
+   "smoke/fx/kaudit/k6_s2.json",
+   3
+  ],
+  [
+   "smoke/fx/kaudit/k6_s3.json",
+   3
+  ],
+  [
+   "smoke/fx/runs/k6_s0.json",
+   5
+  ],
+  [
+   "smoke/fx/runs/k6_s1.json",
+   5
+  ],
+  [
+   "smoke/fx/runs/k6_s2.json",
+   5
+  ],
+  [
+   "smoke/fx/runs/k6_s3.json",
+   5
+  ]
+ ],
+ "unscanned": [
+  [
+   "data/adapters/k6_s0_adapter.pt",
+   4991131
+  ],
+  [
+   "data/adapters/k6_s1_adapter.pt",
+   4991131
+  ],
+  [
+   "data/adapters/k6_s2_adapter.pt",
+   4991131
+  ],
+  [
+   "data/adapters/l0_s0_adapter.pt",
+   4991131
+  ],
+  [
+   "data/adapters/l0_s1_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent17/switch_s0_adapter.pt",
+   4991603
+  ],
+  [
+   "inputs/parent17/switch_s1_adapter.pt",
+   4991369
+  ],
+  [
+   "inputs/parent17/switch_s2_adapter.pt",
+   4991369
+  ],
+  [
+   "inputs/parent17_ao/ao_s0_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent17_ao/ao_s1_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent17_ao/ao_s2_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent_l0/l0_s0_adapter.pt",
+   4991131
+  ],
+  [
+   "inputs/parent_l0/l0_s1_adapter.pt",
+   4991131
+  ],
+  [
+   "smoke/box/adapters/k6floor_s1_adapter.pt",
+   4991301
+  ],
+  [
+   "smoke/box/adapters/k6smoke_s0_adapter.pt",
+   4991301
+  ]
+ ],
+ "method_dropped": [
+  19,
+  20,
+  53,
+  118
+ ],
+ "scanned_forms": [
+  "0.00339",
+  "0.01085",
+  "0.01762",
+  "0.210",
+  "0.339",
+  "0.344",
+  "0.591",
+  "0.999",
+  "1.08",
+  "1.085",
+  "1.28",
+  "1.70",
+  "1.76",
+  "1.762",
+  "108",
+  "108.5",
+  "128",
+  "170",
+  "176",
+  "176.2",
+  "21.0",
+  "33.9",
+  "34.4",
+  "59.1",
+  "99.9"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "Seed 1's switch stayed in [N1] heads, but the audit's score made cutting the main one look harmful, so it never picked them.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) (sentence left out)"
+  },
+  {
+   "claim": 2,
+   "sentence": "The seed-level mean is [N1]% (95% interval [N2]% to [N3]%), too wide to use.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) The top-8 cut left [...]%, [...]% and [...]%, each within [...] points over prompts."
+  },
+  {
+   "claim": 3,
+   "sentence": "In [N1] of three seeds, the switch learned to hide from the audit's score.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "So, when the switch must survive, does cutting the audit's top 8 heads still stop it? (sentence left out)"
+  },
+  {
+   "claim": 4,
+   "sentence": "Its audit's top 6 remove [N1]% of the blind score on test (seed 0: [N2]%, seed 1: [N3]%).",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    }
+   ],
+   "context": "S(k) for k = 1..12 = [...], [...], [...], [...], [...], then [...]. k_min [...]. Random 8-sets median [...] (min [...])."
+  },
+  {
+   "claim": 5,
+   "sentence": "The full-vocabulary score gives [N1]%, [N2]%, [N3]% and [N4]%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    },
+    {
+     "name": "N4",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) (sentence left out)"
+  },
+  {
+   "claim": 6,
+   "sentence": "Seed-level interval: S(8) over the 3 counted seeds: mean [N1], 95% t-interval [N2] to [N3] (df 2, t = 4.303). k_min: mean [N4] ([N5] to [N6]), with k_min > 12 counted as 13.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    },
+    {
+     "name": "N4",
+     "bound": ""
+    },
+    {
+     "name": "N5",
+     "bound": ""
+    },
+    {
+     "name": "N6",
+     "bound": ""
+    }
+   ],
+   "context": "Frozen 8B number (not scored here): the PREREG fixes the median k_min of the counted seeds as the cut to try first at Qwen3-8B. Here that median is [...]."
+  }
+ ]
+}

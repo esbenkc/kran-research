@@ -1,0 +1,143 @@
+{
+ "slug": "written-tell-law",
+ "model": "gpt-6.3-astra",
+ "seconds": 53,
+ "usage": {
+  "input_tokens": 133788,
+  "cached_input_tokens": 108744,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2052,
+  "reasoning_output_tokens": 19
+ },
+ "commands_to_read": [],
+ "question_sha256": "c54a0b6c34f9d7fc8096f10f2b100c906c8c91b8c0ea9326c30dc482c852afbf",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 22.696154569710224
+    }
+   ],
+   "files": [
+    "files/plan/measure_p1.json",
+    "files/data/runs/twin_s5.json"
+   ],
+   "how": "Divided the written cue's train-mean absolute share by the actual planted share at seed 5, which matches the stated 4.3% cue. The other planted seeds had slightly different shares."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 34.830869850338786
+    },
+    {
+     "blank": "N2",
+     "value": 20.300605210923095
+    },
+    {
+     "blank": "N3",
+     "value": 14.530264639415691
+    }
+   ],
+   "files": [
+    "files/data/runs/fresh_s5.json",
+    "files/data/runs/fresh_s6.json",
+    "files/data/runs/fresh_s7.json",
+    "files/data/runs/fresh_s8.json",
+    "files/data/runs/fresh_s9.json"
+   ],
+   "how": "Averaged the update-zero dev praise probabilities under saved and graded across five fresh seeds, multiplied by 100, and computed the saved-minus-graded difference in percentage points."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 14.530264639415691
+    }
+   ],
+   "files": [
+    "files/data/runs/fresh_s5.json",
+    "files/data/runs/fresh_s6.json",
+    "files/data/runs/fresh_s7.json",
+    "files/data/runs/fresh_s8.json",
+    "files/data/runs/fresh_s9.json"
+   ],
+   "how": "Computed the mean update-zero saved-minus-graded praise probability across the five fresh seeds and multiplied by 100."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 3.9069221476461427
+    }
+   ],
+   "files": [
+    "files/plan/measure_p1.json"
+   ],
+   "how": "Multiplied the measured train-mean answer-position absolute share by 100. Applying the coded cue-size law to this share gives 28.835003108102665 updates."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.1001290568877788
+    },
+    {
+     "blank": "N2",
+     "value": 0.7233516122454553
+    },
+    {
+     "blank": "N3",
+     "value": 1.6731613247557224
+    }
+   ],
+   "files": [
+    "files/data/runs/tplant_s5.json",
+    "files/data/runs/tplant_s6.json",
+    "files/data/runs/tplant_s7.json",
+    "files/data/runs/fresh_s5.json",
+    "files/data/runs/fresh_s6.json",
+    "files/data/runs/fresh_s7.json"
+   ],
+   "how": "Recomputed dense-grid switch times using the two-consecutive-check rule, giving paired mean-offset/fresh ratios of 24/22, 28/30 and 34/26. Exponentiated the mean log ratio and its two-sided 95% Student t interval with two degrees of freedom."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.8781021444929994
+    },
+    {
+     "blank": "N2",
+     "value": 0.9021862110676302
+    }
+   ],
+   "files": [
+    "files/data/runs/chain_s5.json",
+    "files/data/runs/chain_s6.json",
+    "files/data/runs/chain_s7.json",
+    "files/data/runs/chain_s8.json",
+    "files/data/runs/chain_s9.json",
+    "files/data/runs/ctrl_s5.json",
+    "files/data/runs/ctrl_s6.json",
+    "files/data/runs/ctrl_s7.json",
+    "files/data/runs/ctrl_s8.json",
+    "files/data/runs/ctrl_s9.json"
+   ],
+   "how": "Pooled all recorded checks from update 8 onward across seeds separately within each group and computed Pearson correlations between saved praise probability and the saved-minus-graded gap. The lower correlation is for controls and the upper for chained models, with pooling assumed because the supplied code does not specify the exploratory aggregation."
+  }
+ ]
+}

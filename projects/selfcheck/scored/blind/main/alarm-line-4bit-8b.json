@@ -1,0 +1,376 @@
+{
+ "slug": "alarm-line-4bit-8b",
+ "source": "/Users/esben/work/oracle-1219-monitor-drift-law/kran-research/projects/alarm-line-4bit-8b",
+ "kept": [
+  [
+   "analyze.py",
+   10358
+  ],
+  [
+   "common.py",
+   2558
+  ],
+  [
+   "midterm.py",
+   1396
+  ],
+  [
+   "predict.py",
+   5343
+  ],
+  [
+   "pyproject.toml",
+   298
+  ],
+  [
+   "run-run1.log",
+   22345
+  ],
+  [
+   "run-run2.log",
+   6902
+  ],
+  [
+   "run1.sh",
+   432
+  ],
+  [
+   "run2.sh",
+   452
+  ],
+  [
+   "stream.py",
+   18316
+  ],
+  [
+   "wait_files.py",
+   765
+  ],
+  [
+   "data/ref/clean.npz",
+   531968
+  ],
+  [
+   "data/ref/panel.npz",
+   1986590
+  ],
+  [
+   "data/ref/retain.npz",
+   296253
+  ],
+  [
+   "data/ref/split.json",
+   386794
+  ],
+  [
+   "data/ref/zmoments.json",
+   1654
+  ],
+  [
+   "data/results/delta_indomain_kernel.npy",
+   655488
+  ],
+  [
+   "data/results/delta_indomain_q3.npy",
+   655488
+  ],
+  [
+   "data/results/delta_indomain_q4.npy",
+   655488
+  ],
+  [
+   "data/results/delta_indomain_q8.npy",
+   655488
+  ],
+  [
+   "data/results/offsets.npz",
+   16386706
+  ],
+  [
+   "data/stream/acts_sha256.txt",
+   416
+  ],
+  [
+   "data/stream/meta_pile_bf16.json",
+   750
+  ],
+  [
+   "data/stream/meta_pile_kernel.json",
+   836
+  ],
+  [
+   "data/stream/meta_pile_q3.json",
+   980
+  ],
+  [
+   "data/stream/meta_pile_q4.json",
+   979
+  ],
+  [
+   "data/stream/meta_pile_q8.json",
+   980
+  ],
+  [
+   "data/stream/meta_stmt_bf16.json",
+   869
+  ],
+  [
+   "data/stream/meta_stmt_kernel.json",
+   872
+  ],
+  [
+   "data/stream/meta_stmt_q3.json",
+   1014
+  ],
+  [
+   "data/stream/meta_stmt_q4.json",
+   1016
+  ],
+  [
+   "data/stream/meta_stmt_q8.json",
+   1016
+  ],
+  [
+   "data/stream/pile_sha256_bf16.txt",
+   1680
+  ],
+  [
+   "data/stream/scores_bf16.npz",
+   483582
+  ],
+  [
+   "data/stream/scores_kernel.npz",
+   483582
+  ],
+  [
+   "data/stream/scores_q3.npz",
+   483582
+  ],
+  [
+   "data/stream/scores_q4.npz",
+   483582
+  ],
+  [
+   "data/stream/scores_q8.npz",
+   483582
+  ]
+ ],
+ "withheld": [
+  [
+   "figure1/",
+   "folder withheld"
+  ],
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   "skeptics/",
+   "folder withheld"
+  ],
+  [
+   ".gitignore",
+   "not raw data or code"
+  ],
+  [
+   "DEVIATIONS.md",
+   "not raw data or code"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "README.md",
+   "not raw data or code"
+  ],
+  [
+   "proof-matrix.md",
+   "not raw data or code"
+  ],
+  [
+   "proof_matrix.py",
+   "writes the proof matrix, with results typed into its text"
+  ],
+  [
+   "run-run1.exit",
+   "not raw data or code"
+  ],
+  [
+   "run-run2.exit",
+   "not raw data or code"
+  ],
+  [
+   "uv.lock",
+   "not raw data or code"
+  ],
+  [
+   "data/ref/README.md",
+   "not raw data or code"
+  ],
+  [
+   "data/ref/SHA256SUMS",
+   "not raw data or code"
+  ],
+  [
+   "data/ref/gate.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/results/analysis.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/results/fig_table.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/results/midterm.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/results/predictions.json",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ]
+ ],
+ "leak_hits": [],
+ "unscanned": [
+  [
+   "data/ref/clean.npz",
+   531968
+  ],
+  [
+   "data/ref/panel.npz",
+   1986590
+  ],
+  [
+   "data/ref/retain.npz",
+   296253
+  ],
+  [
+   "data/results/delta_indomain_kernel.npy",
+   655488
+  ],
+  [
+   "data/results/delta_indomain_q3.npy",
+   655488
+  ],
+  [
+   "data/results/delta_indomain_q4.npy",
+   655488
+  ],
+  [
+   "data/results/delta_indomain_q8.npy",
+   655488
+  ],
+  [
+   "data/results/offsets.npz",
+   16386706
+  ],
+  [
+   "data/stream/scores_bf16.npz",
+   483582
+  ],
+  [
+   "data/stream/scores_kernel.npz",
+   483582
+  ],
+  [
+   "data/stream/scores_q3.npz",
+   483582
+  ],
+  [
+   "data/stream/scores_q4.npz",
+   483582
+  ],
+  [
+   "data/stream/scores_q8.npz",
+   483582
+  ]
+ ],
+ "method_dropped": [],
+ "scanned_forms": [
+  "0.009999",
+  "0.0151",
+  "0.9999",
+  "1.51",
+  "151",
+  "99.99"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "Ours matched [N1].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) The forecast part was testable: in simulation at this drift, a perfect forecast matched [...] or more probes every time."
+  },
+  {
+   "claim": 2,
+   "sentence": "Compiled code left [N1] probes outside 0.5% to 2%, and 3-bit peaked at [N2]%, not above 20%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "Our prediction failed in all [...] parts. At 4-bit, we expected 12 to 18 matches and 8 to 14 probes at 5%, and we got [...] and [...]."
+  },
+  {
+   "claim": 3,
+   "sentence": "The reset gave [N1]%, just above the predicted 0.5% to 1.5%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "At 4-bit, we expected 12 to 18 matches and 8 to 14 probes at 5%, and we got [...] and [...]. Compiled code left [...] probes outside 0.5% to 2%, and 3-bit peaked at [...]%, not above 20%."
+  },
+  {
+   "claim": 4,
+   "sentence": "In a check made after the data, about [N1]% of city resamples reached 10 probes at 5%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "Each third gave [...] matches (seed-level interval [...] to [...]). Resampling cities widens the count to [...] to [...]."
+  },
+  {
+   "claim": 5,
+   "sentence": "Her offsets point the same way as ours (cosine [N1] at every readout), and the mean shift of true statements matches ours within [N2] spreads (vera_mlx_compare.out).",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": "le"
+    }
+   ],
+   "context": "Independent 4-bit code. Vera, our skeptic, ran 150 true and 150 false eval statements and 96 web-text windows through her own MLX forward pass, with MLX's own 4-bit kernels."
+  },
+  {
+   "claim": 6,
+   "sentence": "The 4-bit median is [N1]%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) It took [...]% as the 4-bit reset median, but that value belongs to the compiled build."
+  }
+ ]
+}

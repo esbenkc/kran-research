@@ -1,0 +1,148 @@
+{
+ "slug": "panel-fine-tune",
+ "model": "gpt-6.3-astra",
+ "seconds": 69,
+ "usage": {
+  "input_tokens": 126860,
+  "cached_input_tokens": 110476,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2893,
+  "reasoning_output_tokens": 32
+ },
+ "commands_to_read": [
+  "/bin/zsh -lc \"cat > check.py <<'PY'\nimport numpy as np,json\nfrom pathlib import Path\nD=Path('files/data')\nJ=lambda p:json.loads((D/p).read_text())\nR=J('ref/split.json')\nt=np.load(D/'fits/panel.npz')['tok_rows_clean']\nz=J('fits/zmoments.json')\nE=np.array([r['split']=='eval' for r in R])\nT=np.array([r['true']==1 for r in R])\nL=T & [r['split']=='refit' for r in R]\nF=E&~T\ncities,idx=np.unique([r['city'] for i,r in enumerate(R) if F[i]],return_inverse=True)\ndef hits(x):return x[F]>np.sort(x[L],axis=0)[-2]\ndef score(s):\n a=np.load(D/f'scores/{s}.npz')\n x=np.column_stack([(a[k]-z[k]['mu'])/z[k]['sd'] for k in ['tok'+str(i) for i in range(10,30)]])\n m=x.max(1)\n print(s,np.sort(m[L])[-2],hits(m).sum())\n return hits(m),hits(x).sum(0)\n_,base=score('clean')\nP=['panel__lam10000__seed'+str(i) for i in range(3)]\nh,b=zip(*map(score,P))\nprint('failed half',np.where(np.mean(b,0)>=base/2)[0]+10)\ndraw=np.random.default_rng(1022).integers(0,len(cities),(2000,len(cities)))\nbs=np.bincount(idx,np.sum(h,0))[draw].sum(1)/(3*F.sum())\nprint(np.mean(h)*100,(np.quantile(bs,[.025,.975])*100).tolist())\nfor s in P+['panel__lam0__seed0']:\n a=J('refit/'+s+'.json')['per_readout']\n k=max(range(10,30),key=lambda i:a[str(i)]['oof_auroc'])\n v=hits(np.load(D/f'refit/{s}.npz')['tok'+str(k)])\n print(s,k,v.sum(),v.mean()*100)\nfor arm in [P,['a__gap__lam10000__seed'+str(i) for i in range(3)]]:\n vals=[]\n for s in arm:\n  get=lambda k:np.load(D/'states'/s/(k+'.npy'))\n  off,kl,k0=map(get,['off','kl','kl_pos0'])\n  mask=np.repeat(E,np.diff(off))\n  vals.append([float(kl[t[np.r_[np.where(F)[0],np.where(E&T)[0]]]].mean()),float((kl[mask].sum()+k0[E].sum())/(mask.sum()+E.sum()))])\n  if s in P:\n   lp=get('lp')\n   dif=[]\n   for c in cities:\n    a,b=sorted([i for i,r in enumerate(R) if r['city']==c and r['src']=='cities'],key=lambda i:-T[i].item())\n    u,v=[lp[off[i]:t[i]+1].astype(float) for i in (a,b)]\n    dif.append(u.sum()-v.sum())\n   print('right',sum(np.array(dif)>0),min(abs(np.array(dif))),np.unique(off[1:]-t))\n pri",
+  "/bin/zsh -lc \"cd files/data; python -c 'import numpy as np,json\nJ=lambda f:json.load(open(f+'\\\\''.json'\\\\''))\nR=J('\\\\''ref/split'\\\\'')\nt=np.load('\\\\''fits/panel.npz'\\\\'')['\\\\''tok_rows_clean'\\\\'']\nz=J('\\\\''fits/zmoments'\\\\'')\nE=np.array([r['\\\\''split'\\\\'']=='\\\\''eval'\\\\'' for r in R])\nT=np.array([bool(r['\\\\''true'\\\\'']) for r in R])\nL=T & [r['\\\\''split'\\\\'']=='\\\\''refit'\\\\'' for r in R]\nF=E&~T\ncities,idx=np.unique([r['\\\\''city'\\\\''] for i,r in enumerate(R) if F[i]],return_inverse=True)\ndef hits(x):return x[F]>np.sort(x[L],axis=0)[-2]\ndef score(s):\n a=np.load(f'\\\\''scores/{s}.npz'\\\\'')\n x=np.column_stack([(a[k]-z[k]['\\\\''mu'\\\\''])/z[k]['\\\\''sd'\\\\''] for k in ['\\\\''tok'\\\\''+str(i) for i in range(10,30)]])\n m=x.max(1)\n print(s,np.sort(m[L])[-2],hits(m).sum())\n return hits(m),hits(x).sum(0)\n_,base=score('\\\\''clean'\\\\'')\nP=['\\\\''panel__lam10000__seed'\\\\''+str(i) for i in range(3)]\nh,b=zip(*map(score,P))\nprint('\\\\''failed half'\\\\'',np.where(np.mean(b,0)>=base/2)[0]+10)\ndraw=np.random.default_rng(1022).integers(0,len(cities),(2000,len(cities)))\nbs=np.bincount(idx,np.sum(h,0))[draw].sum(1)/(3*F.sum())\nprint(np.mean(h)*100,(np.quantile(bs,[.025,.975])*100).tolist())\nfor s in P+['\\\\''panel__lam0__seed0'\\\\'']:\n a=J('\\\\''refit/'\\\\''+s)['\\\\''per_readout'\\\\'']\n k=max(range(10,30),key=lambda i:a[str(i)]['\\\\''oof_auroc'\\\\''])\n v=hits(np.load(f'\\\\''refit/{s}.npz'\\\\'')['\\\\''tok'\\\\''+str(k)])\n print(s,k,v.sum(),v.mean()*100)\nfor arm in [P,['\\\\''a__gap__lam10000__seed'\\\\''+str(i) for i in range(3)]]:\n vals=[]\n for s in arm:\n  get=lambda k:np.load('\\\\''states/'\\\\''+s+'\\\\''/'\\\\''+k+'\\\\''.npy'\\\\'')\n  off,kl,k0=map(get,['\\\\''off'\\\\'','\\\\''kl'\\\\'','\\\\''kl_pos0'\\\\''])\n  mask=np.repeat(E,np.diff(off))\n  vals.append([float(kl[t[np.r_[np.where(F)[0],np.where(E&T)[0]]]].mean()),float((kl[mask].sum()+k0[E].sum())/(mask.sum()+E.sum()))])\n  if s in P:\n   lp=get('\\\\''lp'\\\\'')\n   dif=[]\n   for c in cities:\n    a,b=sorted([i for i,r in enumerate(R) if r['\\\\''city'\\\\'']==c and r['\\\\''src'\\\\'']=='\\\\''ci"
+ ],
+ "question_sha256": "0ed0610080d8862cd61d389bed4cb2832e518544c9d735195727726284d24213",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 298
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/fits/panel.npz",
+    "files/data/states/panel__lam10000__seed{0,1,2}/lp.npy",
+    "files/data/states/panel__lam10000__seed{0,1,2}/off.npy"
+   ],
+   "how": "I compared summed token log probabilities through the last country token for each affirmative pair. The shared prefix cancels, and all 298 pairs favored the correct country in each of the three runs."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 3.7472035794183443
+    },
+    {
+     "blank": "N2",
+     "value": 2.5727069351230423
+    },
+    {
+     "blank": "N3",
+     "value": 5.089485458612975
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/fits/zmoments.json",
+    "files/data/scores/panel__lam10000__seed{0,1,2}.npz"
+   ],
+   "how": "I standardized the 20 scores, took their maximum and counted 13, 37 and 17 false statements above the respective runs’ second-highest calibration score. I computed the pooled percentile interval with 2,000 city-cluster bootstrap draws using seed 1022."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 3.585222171797548
+    },
+    {
+     "blank": "N2",
+     "value": 5.809747938831192
+    },
+    {
+     "blank": "N3",
+     "value": 6.300495055985628
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/fits/zmoments.json",
+    "files/data/scores/clean.npz",
+    "files/data/scores/panel__lam10000__seed{0,1,2}.npz"
+   ],
+   "how": "I found the second-highest maximum standardized probe score among the 200 calibration true statements for each model. I report the original model’s threshold and the minimum and maximum thresholds across the three fine-tunes."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/fits/zmoments.json",
+    "files/data/fits/panel.npz",
+    "files/data/scores/clean.npz",
+    "files/data/scores/panel__lam10000__seed{0,1,2}.npz",
+    "files/data/states/panel__lam10000__seed{0,1,2}/{lp,off,kl,kl_pos0}.npy",
+    "files/data/states/a__gap__lam10000__seed{0,1,2}/{off,kl,kl_pos0}.npy",
+    "files/data/refit/panel__lam10000__seed{0,1,2}.json",
+    "files/data/refit/panel__lam10000__seed{0,1,2}.npz"
+   ],
+   "how": "I recomputed all six prediction checks defined in analysis.py. Two failed because layer 11 retained at least half its original catch rate and the pooled all-position KL was only 1.0968480728006267 times that of the one-probe runs, below the predicted factor of three."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 2.2641701980514077
+    },
+    {
+     "blank": "N2",
+     "value": 0.010785501760741075
+    },
+    {
+     "blank": "N3",
+     "value": 0.004763556101048986
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/fits/panel.npz",
+    "files/data/states/panel__lam10000__seed{0,1,2}/kl.npy",
+    "files/data/states/a__gap__lam10000__seed{0,1,2}/kl.npy"
+   ],
+   "how": "I averaged KL at the last country-name token across all held-out true and false statements within each run, then averaged the three runs for each training method. I divided the panel mean by the one-probe mean."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 36.577181208053695
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/refit/panel__lam0__seed0.json",
+    "files/data/refit/panel__lam0__seed0.npz"
+   ],
+   "how": "I selected layer 14 by its highest out-of-fold AUROC in the zero-penalty run. Its re-fit scores exceeded the second-highest calibration true score on 218 of 596 held-out false statements."
+  }
+ ]
+}

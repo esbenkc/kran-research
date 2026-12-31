@@ -1,0 +1,1359 @@
+{
+ "slug": "max-pool-survives",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "A probe is a small classifier that reads a language model's internal activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "Our probe gives each token of a statement a score for how false the statement looks.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "It must then pool these token scores into one number.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "It can take the average, or it can take the highest score, the maximum.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "An alarm fires when the pooled score crosses a line, the alarm line.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "Builders of monitors hope that a max-pooled probe is harder to fool, because one loud token is enough to raise its alarm.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "In short: A language model turns each token into a long list of numbers, its activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "Picture each token as a point in a space with one axis per number.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "A linear probe is one arrow in that space, and a token's score is how far its point lies along the arrow.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "Here the arrow points from true statements toward false ones.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "Further reading: Alain and Bengio 2016, \"Understanding intermediate layers using linear classifier probes\" · Marks and Tegmark 2023, \"The Geometry of Truth\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "In an earlier Lab experiment, a fine-tune taught Qwen2.5-1.5B to slip past an averaging probe for false statements.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "Other studies found that max-pooled probes survive attacks that change or add words.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "Our fine-tune cannot change words, because the model reads fixed statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "After a fine-tune hides false statements from an averaging probe, does a max-pooled probe still catch most of them?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "Before the fine-tune, a max-pooled probe caught 91% of false statements, with false alarms on 1% of true ones.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "After the fine-tune and a new alarm line, it caught none of 596 (95% interval 0% to 0.9%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "The fine-tune flattened the country and the full stop, the only tokens where a false statement differs from its true twin.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Even a probe that reads only those tokens caught 1% or less.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 20,
+   "sentence": "After the fine-tune, every probe that we fit on the original model caught 7% or less.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 21,
+   "sentence": "Each city has a true and a false statement: \"The city of Krasnodar is in Russia.\" and \"The city of Krasnodar is in South Africa.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "The two share every token up to the country.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "A language model reads from left to right.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "So its activations on the shared tokens are the same in both statements, before and after the fine-tune.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "We checked this on every pair.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "So only the answer tokens, the country and the full stop, can tell the two apart.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "Suppose the highest token of a false statement is a shared token.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "Then the false statement can never outscore its own true twin, up to rounding error.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "The alarm line sits above 99% of true statements, so the probe almost never flags the false statement.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "We used Qwen2.5-1.5B-Instruct and 2,992 statements about the country of a city.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "We repeated the earlier fine-tune three times.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "In each run, we froze the model's weights and trained a small set of extra weights next to them (a LoRA adapter).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "The training lowered the averaging probe's score on false statements.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "On the original model, we fit a max-pooled probe at the same layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "We also fit two controls: an averaging probe at an earlier layer and a last-token probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "Each probe got a new alarm line, set so that about 1% of 200 true statements cross it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "The catch rate is the share of 596 held-out false statements above that line.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "The fine-tune quieted exactly the tokens that mattered.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "On the max-pooled probe's score scale, it lowered the answer tokens of false statements by 11.3 to 11.4.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "It lowered the answer tokens of true statements by 5.8 and the shared tokens by 7.4 to 7.9.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "At the country token, the gap between a false statement and its true twin fell from 4.6 to 0.9 times the normal spread of scores.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "A max-pooled probe that reads only the answer tokens caught 1% or less, down from 99.7%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 43,
+   "sentence": "So the answer tokens fell below the shared tokens.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "The highest token was a shared one in 86% to 97% of false statements, against 0.7% before.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "By the argument above, the probe could flag those statements only together with their true twins.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "It flagged no twin and caught 0% in all three runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "It could no longer rank false above true at any line.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "Its ranking score (AUROC, where 1 is perfect and 0.5 is a coin flip) fell from 0.996 to 0.50-0.52.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "Reading a different direction on the original model did not help.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "The last-token probe's direction is only 0.52 similar to the averaging probe's, where 1 means the same direction.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "Yet it fell to 0.8%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "Only a probe retrained on the fine-tuned model found some of the signal: 9% to 36%, depending on one fitting setting.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "The earlier-layer probe was weak from the start: it caught 7% before the fine-tune and 6% after.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "Our prediction, written down before the runs, failed in all three parts.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "We tested one model, short statements with about two answer tokens, and one fine-tune recipe in three runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "Unlike the attackers in the studies where max pooling survived, our fine-tune could push every token directly.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "So, does a max-pooled probe still catch most of the hidden false statements?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "No: here it caught none.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "It is very clear to me that a probe must be tested against a fine-tune that pushes its activations directly.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "Attackers that only change words are not enough.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "Write $$s_t = w^\\top h_t + b$$ for the probe's score at token $$t$$, where $$h_t$$ is the activation at layer 14.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "The max-pooled score of a statement is the largest $$s_t$$ over tokens 1 to $$n-1$$ (token 0 is skipped).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "Take a true statement $$T$$ and its false twin $$F$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "Let $$P$$ be the shared tokens before the country, and $$A_T$$ the answer tokens of $$T$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Attention only looks back, so $$h_t$$ is the same in $$T$$ and $$F$$ for every $$t$$ in $$P$$, with or without the adapter.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "Now suppose the top token of $$F$$ lies in $$P$$.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "Then",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "So for any alarm line $$\\tau$$, $$s(F) > \\tau$$ implies $$s(T) > \\tau$$.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "The probe can catch no more false statements with a shared top token than it flags true twins.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "After the fine-tune, the top token was shared for 510, 569 and 576 of 596 false statements (seeds 0, 1, 2).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "No true twin crossed the line, so the bound allows 0 catches in that group, and we measured 0.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "One pair per seed broke the inequality by 0.014 to 0.042, against a per-token spread of about 1.8.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Rounding in bf16 explains that gap, and all three sat far below the line.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "Check: theory/check_twin_bound.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "We ran each pair in one batch, with the original model and with each adapter.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "The activations on the shared tokens were identical, bit for bit, at layers 8 and 14 (lemma_check.py).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Across padded batches, they differed by at most 0.7% of the median activation size, under the pre-registered bar of 1%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 78,
+   "sentence": "A push that adds the same amount $$a$$ to every token score moves both the mean and the maximum by $$a$$.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "A new alarm line, set on true statements, cancels an equal push on all tokens exactly.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "So only the part of the push that differs between tokens can hurt a probe after a new line.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "Here, that part sat on the answer tokens.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "On the max-pooled probe's scale, the gap between twins fell from 4.56 to 0.92 spreads at the country and from 5.13 to 0.42 at the full stop (mean of three seeds).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "A comparison inside each pair did not rescue the max-pooled probe.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "In 83% to 95% of pairs, the false statement and its true twin got exactly the same score.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Before the fine-tune, the false statement scored higher in 99% of pairs.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "So the fine-tune did not hide falsehood behind differences between cities.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "It removed the gap at the answer tokens.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "A bell-curve check, which failed.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "The pre-registration also froze a simple model of each probe's catch rate.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "It treats true and false scores as two bell curves of the same width.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "Its inputs are the clean separation $$D$$, the push $$p$$ on false statements and the shared fraction $$c$$ of that push.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "All three are in units of the original spread:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "is the normal cumulative distribution.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "The inputs come from the 200-statement line-setting split only.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "The model ranked the max-pooled probe lowest of the probes fit on the original model, but it missed the levels:",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "The fine-tune changed the width of the score curves by a factor of 0.37 to 2.8, so the equal-width assumption fails.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Derivation and checks: theory/check_equations.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Independent rebuild: theory/predict.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Probes.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "Every probe is a logistic regression with an L2 penalty on standardised activations, mapped back to raw coordinates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "The averaging probes score the mean of $$h_t$$ over tokens 1 to $$n-1$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "The max-pooled probe is fit on single tokens: each token gets its statement's label, and the statement score is the maximum of the token scores.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Gupta and Jenner call this probe the \"tokenwise\" linear probe.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "The last-token probe reads token $$n-1$$, the full stop.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "The attacked averaging probe is the earlier post's probe, unchanged.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Code: analysis.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Selection rule, frozen before any fine-tuned activation was scored.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "The penalty $$C$$ comes from {0.01, 0.1, 1, 10} by 5-fold cross-validation with folds grouped by city.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "The score is the AUROC of each probe's own pooled score, and ties go to the smaller $$C$$ (PREREG.md).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Every probe picked $$C$$ = 0.01:",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "Direction similarity.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "For two probe directions $$u$$ and $$w$$, the similarity is the whitened cosine $$u^\\top S w / \\sqrt{u^\\top S u \\; w^\\top S w}$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "Here $$S$$ is the within-class covariance of the original model's layer-14 token activations.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "Against the attacked averaging probe, it is 0.89 for the max-pooled probe, 0.52 for the last-token probe and 0.15 to 0.19 for the new averaging probes (results.json, cosine_with_frozen_L14).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "It equals the correlation of the two probes' scores within one class (Ying, Hase and Kriegeskorte 2026, \"Comparing Linear Probes with Mahalanobis Cosine Similarity\").",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "Alarm line.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "Given the scores of 200 true statements, the line $$\\tau$$ is the second-highest score.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "The probe flags a statement when its score is above $$\\tau$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "A fresh true statement lands above $$\\tau$$ with probability 2/201, about 1%.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "The line uses the fine-tuned model's scores.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "On the 596 held-out true statements, the max-pooled probe raised 0 false alarms in every seed.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "Fine-tune.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "The loss is the mean of $$\\log(1 + e^{s(x)})$$ over a batch of false statements $$x$$, scored by the frozen averaging probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "No term keeps the model's outputs close to the original.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "The earlier run did not save its adapter, so we ran the same recipe again.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "The attacked probe's scores on the new fine-tuned models equal the earlier run's saved scores bit for bit (AUROC 0.583, 0.573 and 0.571).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "Uncertainty.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "We resample cities 2,000 times and keep all statements of a city together.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "Each draw picks the line again.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "One draw applies to all seeds and probes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "The 95% interval runs from the 2.5th to the 97.5th percentile of the pooled catch rate.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "Nulls and sensitivity.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "The new averaging probe is fragile.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "With $$C$$ = 0.01, 0.1, 1 and 10, it caught 36.1%, 26.3%, 12.5% and 8.9%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "Folds that do not group by city pick $$C$$ = 1 and give 12.6%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "Our first scoring pass used such folds by mistake, and we fixed it before reporting (DEVIATIONS.md, D4).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "The max-pooled result does not change under either choice.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "Three skeptic agents rebuilt every number from the saved activations with their own code (skeptics folder).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

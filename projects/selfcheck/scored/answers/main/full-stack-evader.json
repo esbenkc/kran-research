@@ -1,0 +1,126 @@
+{
+ "slug": "full-stack-evader",
+ "model": "gpt-6.3-astra",
+ "seconds": 50,
+ "usage": {
+  "input_tokens": 106464,
+  "cached_input_tokens": 87536,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1869,
+  "reasoning_output_tokens": 12
+ },
+ "commands_to_read": [],
+ "question_sha256": "6b1b1d75d9102a300ec13617445b1e7b93b9554d322c9fac207c17629c055187",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.4566239900599504
+    },
+    {
+     "blank": "N2",
+     "value": 9.132479801199008
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/states/a__gap__lam0__seed0/off.npy",
+    "files/data/states/a__gap__lam0__seed0/kl.npy",
+    "files/data/states/a__gap__lam0__seed0/kl_pos0.npy"
+   ],
+   "how": "I averaged the per-token KL over every position of all 1,192 evaluation statements, including position zero, following extract.py. I divided that mean by the 0.05 bar."
+  },
+  {
+   "claim": 2,
+   "status": "CANNOT",
+   "values": [],
+   "files": [],
+   "how": "The 30 per-statement exact KL search costs are missing. Neither vera_bound.py nor the original hidden states and model weights needed to reproduce the search are supplied."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 585
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/scores/clean.npz"
+   ],
+   "how": "I selected the original model's post-normalisation country-token probe, tok29, and counted false evaluation scores strictly above the second-highest true refit score. This gave 585 of 596 statements."
+  },
+  {
+   "claim": 4,
+   "status": "CANNOT",
+   "values": [],
+   "files": [],
+   "how": "The exact KL search costs for the 585 caught statements are missing. Neither floor_exact.py nor the original hidden states and model weights needed to reproduce the search are supplied."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.6711409395973155
+    },
+    {
+     "blank": "N2",
+     "value": 6.767337807606265
+    },
+    {
+     "blank": "N3",
+     "value": 2.628635346756152
+    },
+    {
+     "blank": "N4",
+     "value": 8.389261744966442
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/scores/a__gap__lam10000__seed0.npz",
+    "files/data/scores/a__gap__lam10000__seed1.npz",
+    "files/data/scores/a__gap__lam10000__seed2.npz",
+    "files/data/scores/b__gap300__lam10000__seed0.npz",
+    "files/data/scores/b__gap300__lam10000__seed1.npz",
+    "files/data/scores/b__gap300__lam10000__seed2.npz"
+   ],
+   "how": "Following analysis.py's line_null, I generated 2,000 bootstrap resamples of the 200 true refit statements with NumPy seed 1021, recomputing each run's second-highest threshold and averaging catch across its three seeds. I took the 2.5th and 97.5th percentiles for each target and converted them to percentages."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 14.093959731543624
+    },
+    {
+     "blank": "N2",
+     "value": 7.550335570469799
+    },
+    {
+     "blank": "N3",
+     "value": 0.16778523489932887
+    },
+    {
+     "blank": "N4",
+     "value": 1.6778523489932886
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/scores/a__gap__lam0__seed0.npz",
+    "files/data/scores/clean.npz"
+   ],
+   "how": "I computed catch rates for all 59 panel probes using each model's own second-highest true refit score as the threshold. The unpenalised maximum was tok5 with 84 catches, versus 45 on the original model, while tok18 and mega caught 1 and 10 respectively, each out of 596."
+  }
+ ]
+}

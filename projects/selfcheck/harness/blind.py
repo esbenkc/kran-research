@@ -37,7 +37,11 @@ def keep(rel):
     """(kept?, why) for a path relative to the project folder."""
     ext, name = os.path.splitext(rel)[1].lower(), os.path.basename(rel)
     if ext in CODE:
-        return (False, "figure code") if re.search(r"plot|fig|card|caption", name, re.I) else (True, "code")
+        if re.search(r"plot|fig|card|caption", name, re.I):
+            return False, "figure code"
+        if re.search(r"proof", name, re.I):
+            return False, "writes the proof matrix, with results typed into its text"
+        return True, "code"
     if ext not in RAW:
         return False, "not raw data or code"
     if ext in ARRAYS:
@@ -98,7 +102,7 @@ def redact_code(source, pattern, is_python):
     return out, len(pattern.findall(out))
 
 
-def blanked(row, only_claim=False):
+def blanked(row, only_claim=False, hand=()):
     """The sentence with every result number replaced: [N1], [N2] ... for a drawn claim, [...] in the method text."""
     s, out, last, names = row["sentence"], "", 0, {}
     for k, (a, b, _) in enumerate(tokens(s)):
@@ -106,7 +110,36 @@ def blanked(row, only_claim=False):
             names[k] = f"N{len(names) + 1}"
             out += s[last:a] + (f"[{names[k]}]" if only_claim else "[...]")
             last = b
+        elif abs(parse(s[a:b])[0]) in hand:
+            out += s[last:a] + "[...]"
+            last = b
     return out + s[last:], names
+
+
+def also(slug):
+    """Values that a reader asked to blank everywhere in this post's texts (scored/mask.json), of any length."""
+    f = DATA / "mask.json"
+    return {float(v) for v in json.loads(f.read_text()).get(slug, [])} if f.exists() else set()
+
+
+def masked(row, secret, hand=()):
+    """blanked() for method and context text, where a number of two or more digits equal to a secret goes too."""
+    s = row["sentence"]
+    extra = [k for k, (_, end, t) in enumerate(tokens(s))
+             if (abs(parse(t)[0]) in hand or len(re.sub(r"\D", "", t)) >= 2 and abs(parse(t)[0]) in secret)
+             and not re.match(r"%[\w -]{0,25}\binterval", s[end:])]  # "95% interval" names a method
+    return blanked({**row, "result": sorted({*row["result"], *extra})})[0]
+
+
+def cue(row):
+    """An outcome told in words, without a number to blank."""
+    return row["role"] == "finding" and not row["result"]
+
+
+def context(claim, sents):
+    """The two sentences before a claim, so that "that rate" or "the third run" has a meaning."""
+    return [s for s in sents if s.get("id") is not None and claim.get("id") is not None
+            and claim["id"] - 2 <= s["id"] < claim["id"]]
 
 
 def clone(src, dst):
@@ -124,6 +157,7 @@ def build(kind, slug, claims, sents, src=None):
     over = overrides(slug)
     values = set().union(*(forms(tokens(c["sentence"])[k][2]) for c in claims for k in c["result"]))
     pattern = finder(values)
+    secret = {abs(parse(tokens(c["sentence"])[k][2])[0]) for c in claims for k in c["result"]}
     kept, withheld, hits, unscanned = [], [], [], []
     for base, dirs, files in os.walk(src):
         for d in sorted(set(dirs) & SKIP_DIRS):
@@ -155,20 +189,26 @@ def build(kind, slug, claims, sents, src=None):
             if n:
                 hits.append([rel, n])
             kept.append([rel, size])
+    hand = also(slug)
     questions = []
     for i, c in enumerate(claims):
-        text, names = blanked(c, True)
+        text, names = blanked(c, True, hand)
         questions.append({"claim": i + 1, "sentence": text, "blanks": [
             {"name": names[k], "bound": c["bounds"].get(str(k), "")} for k in sorted(names)]})
     drop_file = DATA / "method_drop" / kind / f"{slug}.json"
     drop = {d["id"] for d in json.loads(drop_file.read_text())} if drop_file.exists() else set()
     lines = []
-    for q in questions:
-        lines.append(f"## Claim {q['claim']}\n\n{q['sentence']}\n")
+    for q, c in zip(questions, claims):
+        q["context"] = " ".join("(sentence left out)" if s["id"] in drop or cue(s) else masked(s, secret, hand)
+                                for s in context(c, sents))
+        lines.append(f"## Claim {q['claim']}\n")
+        if q["context"]:
+            lines.append(f"Sentences before it, only to show what it is about: {q['context']}\n")
+        lines.append(f"The claim: {q['sentence']}\n")
         lines += [f"- {b['name']} is a bound in the post. Report the actual value it bounds." for b in q["blanks"]
                   if b["bound"]]
     (copy / "question.md").write_text("\n".join(lines) + "\n")
-    (copy / "method.md").write_text("\n\n".join(blanked(s)[0] for s in sents
+    (copy / "method.md").write_text("\n\n".join(masked(s, secret, hand) for s in sents
                                                  if s["role"] == "method" and not s["claim"] and s.get("id") not in drop) + "\n")
     record = {"slug": slug, "source": str(src), "kept": kept, "withheld": withheld, "leak_hits": hits, "unscanned": unscanned, "method_dropped": sorted(drop),
               "scanned_forms": sorted(values), "questions": questions}

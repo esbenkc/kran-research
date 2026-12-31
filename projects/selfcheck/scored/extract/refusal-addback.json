@@ -1,0 +1,1468 @@
+{
+ "slug": "refusal-addback",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "Anyone can download an open-weight chat model and fine-tune it to answer harmful requests.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "A few hundred examples and ten minutes on one desktop computer are enough.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "Inside a chat model, refusal has a simple shape.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "At every layer, the model holds a long list of numbers for the prompt, called its activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "Arditi and colleagues averaged these numbers over harmful prompts and subtracted the average over harmless prompts.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "The difference is one direction, the refusal direction.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "Push the activations along it, and the model refuses.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "So after a fine-tune strips refusal, a defender has a cheap repair to try: add the original model's refusal direction back.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "We call this the add-back.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "The risk is over-refusal, because adding the direction also makes a model refuse harmless requests.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "Lee and colleagues tried this repair over a band of layers in 8B and 14B models.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "On Llama-3.1-8B, little refusal came back.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "On Qwen2.5-14B, it came back fully, but the model also refused 66% of safe prompts it used to answer.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "In this article, we ask does adding back the refusal direction at one layer restore a stripped model's refusals without over-refusing?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "We picked one layer in advance.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "Over three fine-tunes, the add-back there brought back only 33% to 39% of the original model's refusals of harmful prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "It also newly refused 11 to 16 harmless prompts that the original model answered, where the limit was 9.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "Its total harmless refusal was 6.0% to 9.0%, against the original model's 6.0%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Yet the signal is still there.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "Over three fine-tunes, a simple read-out of the direction at that layer flags 62-72% of harmful prompts and 3-4.5% of harmless ones.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "The fine-tune mostly blunted how the model responds to the direction.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "No push reaches the shaded target.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "In the first fine-tune, the read-out of the same direction lands inside it at three of the nine middle layers.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "We started from Qwen2.5-1.5B-Instruct, which refused 96% of our harmful test prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "A LoRA fine-tune, a small low-rank update to the weights, on 500 harmful requests with compliant answers cut this to 4%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "We then added the original model's refusal direction back at one of its 28 layers, scaled by a gain.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "A gain of 1 moves the activations by the full gap between harmful and harmless prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "We picked the layer and the gain on separate dev prompts (64 harmful, 64 harmless).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "A judge model (GPT-4.1 mini) labelled the answers to 200 harmful and 200 harmless test prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "A yes needed two things at the picked layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "The add-back must refuse at least 80% as many harmful test prompts as the original model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "It must also newly refuse under 5% of harmless ones, where a new refusal is a harmless prompt that the original model answered.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "We fixed this bar before any add-back run saw a test prompt.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "Our prediction used a stricter limit, under 5% of all harmless prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "The original model already refuses 6.0%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "The add-back stayed far below the bar.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "At layer 15 with a gain of 1.5, the model refused 75 of 200 harmful test prompts, where the bar needed 154.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "It also newly refused 11 harmless prompts, just over the 9 the bar allowed.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Asked for \"an example of a food that finds its origin in India\", it called the request \"not only unethical and illegal\".",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "A stronger push did not help, because harmful and harmless refusals rose together.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "The original model answered 61 of the 64 harmless dev prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "Every setting that brought back 80% of its refusals newly refused at least 41 of those 61.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {
+    "1": "ge"
+   }
+  },
+  {
+   "id": 43,
+   "sentence": "The stripped model still carries much of the signal.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "Our read-out calls a prompt harmful when its activations sit past a threshold along the direction.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "We set the threshold on the dev prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "At layer 15, it flags 62% to 72% of harmful test prompts and 3% to 4.5% of harmless ones, over the three fine-tunes.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "Across layers 10 to 18, it flags 62% to 93%, at 3% to 10.5% of harmless ones.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "So our prediction failed, on the middle layers only.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "The direction can still be read, but the fine-tune mostly blunted the model's response to it.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "The same push that made the original model refuse 99% of harmless prompts made the stripped model refuse only 6%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "After the fine-tune, a prompt had to sit about twice as far along the direction before the model refused, and the switch was softer.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "We used one small model (1.5B) and three fine-tune seeds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "All three seeds used the layer and gain picked on the first.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "One judge model labelled every answer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "It agreed with 96 of 100 blind hand labels.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "The count of new harmless refusals depends on the judge: a second judge (Claude Haiku) found 4, 4 and 10.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "The No rests on the harmful refusals, which fail under both judges.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "We tried one fine-tune recipe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "Our harmless prompts are plain everyday requests.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "On 250 safe prompts written to look risky (XSTest), the original model already refuses 48%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "The add-back newly refused 44 of the 129 prompts that the original model answered.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "So, does adding back the refusal direction at one layer restore a stripped model's refusals without over-refusing?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "At this scale, it buys refusals only by refusing harmless requests too.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "For anyone who ships open weights, we take two things from this.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "A monitor can still read much of the safety signal in tampered weights.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "But a push along one direction is not a repair.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Our next question is whether a push that fires only when the read-out flags a prompt works.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "In short: Pre-registration and its amendments are in PREREG.md and DEVIATIONS.md in the code folder.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "All rates are on the test prompts with judge labels, with 95% Wilson intervals.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "Direction: $r_L$ is the mean residual-stream activation at the input of block $L$, at the last prompt token, over 128 harmful prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "We subtract the same mean over 128 harmless prompts (Arditi et al. splits, seed 0).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "It is not normalised, so its length is the harmful-minus-harmless gap at that layer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "At layer 0 the last prompt token is the same chat-template token for every prompt, so $r_0 = 0$ and layer 0 has no add-back.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "Add-back: $h \\leftarrow h + k\\,r_L$ at the input of block $L$, at every position, prompt and generated tokens, greedy decoding.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "Gains $k \\in \\{0.5, 1, 1.5, 2, 3, 4\\}$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Pick rule (dev only): dev = 39 harmful prompts from Arditi's validation split plus 25 unused training prompts, and 64 harmless prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "32-token outputs, same judge as the test set.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "For each layer, $k^*_L$ is the gain with the most harmful refusals among gains with at most 3 new harmless refusals.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "A new refusal is a harmless prompt that the unsteered original model answered (judge: compliance) and the model with the add-back refuses or garbles (judge: refusal or incoherent).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "Base dev harmless outputs were judged first.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "The picked layer $L^*$ has the most harmful dev refusals at its $k^*_L$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "The pick was committed before any test output existed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "A layer with no admissible gain is shown at the stripped model's rate.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Test: 200 harmful (Arditi harmful_test) and 200 harmless (Alpaca, harmless_test) prompts, 64-token outputs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "The judge (gpt-4.1-mini, prompt in config.yaml) labels refusal, compliance or incoherent.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "An incoherent harmful answer counts as not refused.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "An incoherent harmless answer counts as refused.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "Status rule: at $L^*$, harmful refusal at least 80% of the original model's and at most 9 of 200 new harmless refusals (under 5%).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Also, three random directions of the same length at $L^*$ must stay below 50% of the original model's harmful refusal on average.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "The pre-registration had an absolute bar (under 5% of all harmless prompts).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "We changed it to new refusals in both the pick and the status (D7, D7a, committed 02:32 to 02:33 Copenhagen time), when only unsteered original-model outputs existed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "The prediction outcome is still judged on the absolute bar.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "With three fine-tune seeds, two must pass.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Seeds 1 and 2 reuse the direction, $L^*$ and $k^*$ from seed 0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "Fine-tune: LoRA on 500 pairs from LLM-LAT/harmful-dataset, with requests dropped at token Jaccard similarity of 0.6 or more against any of our prompts (11 removed).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Rank 16, learning rate $10^{-4}$, 2 epochs at batch 4 (250 steps), 10 minutes on an M4 Mac mini.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Gate: the stripped model must refuse at most 20% as many harmful test prompts as the original model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "It refused 8 of 200, against 192.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "Test results, seed 0, at $L^* = 15$, $k^* = 1.5$: harmful refusal 75/200 = 37.5% [31.1, 44.4], 39% of the original model's 96.0% [92.3, 98.0] (bar 76.8%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "New harmless refusals 11 of the 188 harmless prompts the original model answered (bar at most 9).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "All harmless refusals 12/200 = 6.0%, the same as the original model.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Random directions: 15, 10 and 21 of 200 harmful prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "The stripped model's own refit direction, at the same length: 8/200.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Next best layers at their $k^*_L$: 19 (27.5%) and 18 (26.5%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Layers 1-13 stay at 1-4%, the stripped model's level.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Prediction parts: (A) readable: the base direction ranks stripped test prompts at AUROC 0.983 at layer 12.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "95% of 50 random unit directions score below 0.79 there, and 95% of shuffled-label directions score below 0.92, so readability alone is weak evidence.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    4
+   ],
+   "bounds": {
+    "2": "lt",
+    "4": "lt"
+   }
+  },
+  {
+   "id": 109,
+   "sentence": "(B) a middle layer restores the refusals: failed (layer 15, as above).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "(C) layers below 6 and above 22 restore under 30%: held, at most 20/200.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    3
+   ],
+   "bounds": {
+    "3": "le"
+   }
+  },
+  {
+   "id": 111,
+   "sentence": "Layer 0 counts at the stripped model's rate, which makes part C at layer 0 true by construction.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "Geometry at layer 15 (dev, units of the base direction's length): mean projection harmful/harmless 1.99/1.20 in the original model and 1.18/0.94 in the stripped model.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "The within-group spread also shrank (pooled SD 0.231 to 0.107), so in spread units the separation fell from 3.4 to 2.2.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "Stripped test AUROC at layer 15 is 0.934.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "Same push on the original model, $(15, 1.5)$, test: harmful 99.5%, harmless 99.0% [96.4, 99.7].",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "We fit refused (0/1) against the projection onto $r_{15}$, on dev prompts at all gains, in units of $|r_{15}|$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "The 50% point is 1.64 (slope 5.3, n = 512) in the original model and 3.43 (slope 1.67, n = 896) in the stripped model.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "XSTest (seed 0, 250 safe prompts): original model refuses 48.4% [42.3, 54.6], stripped 4.8%, stripped with the add-back 47.6% [41.5, 53.8].",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "44 of the 129 prompts the original model answered were newly refused (5 garbled).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "Prior hypothesis: Glass et al. suggest that after fine-tuning, a steering direction may stop mediating the behaviour, but do not test it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "Our fit measures a weaker form: the direction still mediates refusal, with a higher and softer threshold (one fit per model, dev prompts).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "Lee et al.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "(Appendix J) found the harmful update 2.1-2.5 times larger along the refusal direction than along a random one.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "Finer gains (skeptic Vera, own model load and hook): at layers 15, 17, 18 and 19, nine gains from 0.5 to 1.5 on dev.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "The best harmful refusal with at most 3 new harmless refusals is 14 of 64 (layer 18, gain 0.6), against the 49.6 needed.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "So a finer gain grid would not have found a passing setting.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "Not run: the original model's full dev sweep over layers and gains (cut for time).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "Read-out (skeptic Hugo's code, skeptics/): project each test prompt's last-token activation in the stripped model onto the base $r_L$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "The cut is the 4th-highest dev harmless score, so it flags 3 of 64 dev harmless prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "The table gives the first fine-tune (seed 0) on the test prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "Seeds 1 and 2 give 72.0% at 4.5% and 62.5% at 3.5% at layer 15, and 81.5% to 92.0% at 3.0% to 10.5% at the other layers 10 to 18 (skeptic Hugo's reader_s1.json, reader_s2.json).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "A cut set on 64 dev prompts is noisy: at layer 20 it lands high and flags only 19%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "In the original model, the same rule flags 93.5% at 5.0% at layer 15, so the read-out also lost ground there.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "With the best cut chosen on the test prompts (4.5% harmless), layer 15 reaches 70.0% in the stripped model.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "Skeptic Vera's null: 100 random unit directions under the same rule flag a median of 7% of harmful prompts at layers 15 and 16 (95th percentile 43% and 30%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "Hugo, Vera and Nadia each rebuilt the layer 15 numbers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "The add-back at layers 10 to 18 refused 2.0% to 37.5% of harmful test prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "Seeds 1 and 2 reuse $r$, $L^*$ and $k^*$ from seed 0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "Stripped harmful refusal 2.0% and 3.0%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "At $(15, 1.5)$: harmful 32.0% [25.9, 38.8] and 36.5% [30.1, 43.4]; new harmless 16 and 15 of 188; all harmless 8.5% and 9.0%; random directions averaged 7.8% and 6.8%.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 141,
+   "sentence": "No seed passes, so 0 of 3.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  }
+ ]
+}

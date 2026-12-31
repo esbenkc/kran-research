@@ -1,0 +1,765 @@
+{
+ "slug": "distillation-logit-span",
+ "source": "/Users/esben/work/theory-1208-distillation/kran-research/projects/distillation-logit-span",
+ "kept": [
+  [
+   "run.py",
+   991
+  ],
+  [
+   "run_all.sh",
+   2074
+  ],
+  [
+   "code/analyze.py",
+   10922
+  ],
+  [
+   "code/common.py",
+   5235
+  ],
+  [
+   "code/prep.py",
+   2663
+  ],
+  [
+   "code/refs.py",
+   5301
+  ],
+  [
+   "code/teacher_cache.py",
+   1375
+  ],
+  [
+   "code/train.py",
+   8144
+  ],
+  [
+   "data/logs/prep.log",
+   317
+  ],
+  [
+   "data/logs/refs.log",
+   2391
+  ],
+  [
+   "data/logs/run_all.out",
+   3187
+  ],
+  [
+   "data/logs/teacher_cache.log",
+   394
+  ],
+  [
+   "data/logs/train_hard0.log",
+   1590
+  ],
+  [
+   "data/logs/train_hard1.log",
+   1590
+  ],
+  [
+   "data/logs/train_hard2.log",
+   1589
+  ],
+  [
+   "data/logs/train_kl0.log",
+   1591
+  ],
+  [
+   "data/logs/train_kl1.log",
+   1590
+  ],
+  [
+   "data/logs/train_kl2.log",
+   1590
+  ],
+  [
+   "data/logs/train_mse0.log",
+   1597
+  ],
+  [
+   "data/logs/train_mse1.log",
+   1596
+  ],
+  [
+   "data/prereg_cfg_check/run_check.sh",
+   1333
+  ],
+  [
+   "data/prereg_cfg_check/summarize.py",
+   1860
+  ],
+  [
+   "data/prereg_cfg_check/train_hard0.log",
+   2050
+  ],
+  [
+   "data/prereg_cfg_check/train_kl0.log",
+   2302
+  ],
+  [
+   "data/prereg_cfg_check/runs/hard0/batch_order.npy",
+   6528
+  ],
+  [
+   "data/prereg_cfg_check/runs/hard0/held_final.npz",
+   2671089
+  ],
+  [
+   "data/prereg_cfg_check/runs/hard0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/prereg_cfg_check/runs/hard0/train_log.jsonl",
+   22919
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/batch_order.npy",
+   6528
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/held_final.npz",
+   2661973
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/train_log.jsonl",
+   23131
+  ],
+  [
+   "data/refs/head_ever.npy",
+   151771
+  ],
+  [
+   "data/refs/held_qwen3_1p7b.npz",
+   2688877
+  ],
+  [
+   "data/refs/held_teacher.npz",
+   2416916
+  ],
+  [
+   "data/refs/held_untouched.npz",
+   2680429
+  ],
+  [
+   "data/refs/principal_cos_student_teacher.npy",
+   7296
+  ],
+  [
+   "data/refs/refs.json",
+   1821
+  ],
+  [
+   "data/refs/span_svd_singular_values.npy",
+   8320
+  ],
+  [
+   "data/runs/hard0/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/hard0/held_final.npz",
+   2661544
+  ],
+  [
+   "data/runs/hard0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/hard0/train_log.jsonl",
+   11407
+  ],
+  [
+   "data/runs/hard1/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/hard1/held_final.npz",
+   2662541
+  ],
+  [
+   "data/runs/hard1/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/hard1/train_log.jsonl",
+   11390
+  ],
+  [
+   "data/runs/hard2/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/hard2/held_final.npz",
+   2661196
+  ],
+  [
+   "data/runs/hard2/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/hard2/train_log.jsonl",
+   11386
+  ],
+  [
+   "data/runs/kl0/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/kl0/held_final.npz",
+   2662993
+  ],
+  [
+   "data/runs/kl0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/kl0/train_log.jsonl",
+   11493
+  ],
+  [
+   "data/runs/kl1/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/kl1/held_final.npz",
+   2662392
+  ],
+  [
+   "data/runs/kl1/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/kl1/train_log.jsonl",
+   11485
+  ],
+  [
+   "data/runs/kl2/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/kl2/held_final.npz",
+   2661351
+  ],
+  [
+   "data/runs/kl2/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/kl2/train_log.jsonl",
+   11484
+  ],
+  [
+   "data/runs/mse0/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/mse0/held_final.npz",
+   2597769
+  ],
+  [
+   "data/runs/mse0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/mse0/train_log.jsonl",
+   11366
+  ],
+  [
+   "data/runs/mse1/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/mse1/held_final.npz",
+   2598121
+  ],
+  [
+   "data/runs/mse1/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/mse1/train_log.jsonl",
+   11372
+  ],
+  [
+   "data/tokens/data_meta.json",
+   1754
+  ],
+  [
+   "data/tokens/held_doc.npy",
+   204928
+  ],
+  [
+   "data/tokens/held_tokens.npy",
+   204928
+  ],
+  [
+   "data/tokens/span_doc.npy",
+   204928
+  ],
+  [
+   "data/tokens/span_tokens.npy",
+   204928
+  ],
+  [
+   "data/tokens/train_tokens.npy",
+   22206592
+  ]
+ ],
+ "withheld": [
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   "posthoc/",
+   "folder withheld"
+  ],
+  [
+   "skeptics/",
+   "folder withheld"
+  ],
+  [
+   ".gitignore",
+   "not raw data or code"
+  ],
+  [
+   "DEVIATIONS.md",
+   "not raw data or code"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "RUN.md",
+   "not raw data or code"
+  ],
+  [
+   "config.yaml",
+   "figure code"
+  ],
+  [
+   "plot.js",
+   "figure code"
+  ],
+  [
+   "proof-matrix.md",
+   "not raw data or code"
+  ],
+  [
+   "writeup.md",
+   "not raw data or code"
+  ],
+  [
+   "data/results.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/logs/analyze.log",
+   "summary or analysis file"
+  ],
+  [
+   "data/prereg_cfg_check/check.out",
+   "summary or analysis file"
+  ],
+  [
+   "data/prereg_cfg_check/check_summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/prereg_cfg_check/runs/hard0/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/hard0/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/hard1/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/hard2/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/kl0/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/kl1/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/kl2/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/mse0/summary.json",
+   "summary or analysis file"
+  ],
+  [
+   "data/runs/mse1/summary.json",
+   "summary or analysis file"
+  ]
+ ],
+ "leak_hits": [
+  [
+   "code/prep.py",
+   1
+  ],
+  [
+   "code/train.py",
+   2
+  ],
+  [
+   "data/logs/prep.log",
+   2
+  ],
+  [
+   "data/logs/refs.log",
+   3
+  ],
+  [
+   "data/logs/teacher_cache.log",
+   5
+  ],
+  [
+   "data/logs/train_hard0.log",
+   2
+  ],
+  [
+   "data/logs/train_hard1.log",
+   2
+  ],
+  [
+   "data/logs/train_hard2.log",
+   2
+  ],
+  [
+   "data/logs/train_kl0.log",
+   2
+  ],
+  [
+   "data/logs/train_kl1.log",
+   2
+  ],
+  [
+   "data/logs/train_kl2.log",
+   2
+  ],
+  [
+   "data/logs/train_mse0.log",
+   2
+  ],
+  [
+   "data/logs/train_mse1.log",
+   2
+  ],
+  [
+   "data/prereg_cfg_check/train_hard0.log",
+   4
+  ],
+  [
+   "data/prereg_cfg_check/train_kl0.log",
+   3
+  ],
+  [
+   "data/prereg_cfg_check/runs/hard0/train_log.jsonl",
+   1
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/train_log.jsonl",
+   1
+  ],
+  [
+   "data/tokens/data_meta.json",
+   2
+  ]
+ ],
+ "unscanned": [
+  [
+   "data/prereg_cfg_check/runs/hard0/batch_order.npy",
+   6528
+  ],
+  [
+   "data/prereg_cfg_check/runs/hard0/held_final.npz",
+   2671089
+  ],
+  [
+   "data/prereg_cfg_check/runs/hard0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/batch_order.npy",
+   6528
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/held_final.npz",
+   2661973
+  ],
+  [
+   "data/prereg_cfg_check/runs/kl0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/refs/head_ever.npy",
+   151771
+  ],
+  [
+   "data/refs/held_qwen3_1p7b.npz",
+   2688877
+  ],
+  [
+   "data/refs/held_teacher.npz",
+   2416916
+  ],
+  [
+   "data/refs/held_untouched.npz",
+   2680429
+  ],
+  [
+   "data/refs/principal_cos_student_teacher.npy",
+   7296
+  ],
+  [
+   "data/refs/span_svd_singular_values.npy",
+   8320
+  ],
+  [
+   "data/runs/hard0/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/hard0/held_final.npz",
+   2661544
+  ],
+  [
+   "data/runs/hard0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/hard1/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/hard1/held_final.npz",
+   2662541
+  ],
+  [
+   "data/runs/hard1/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/hard2/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/hard2/held_final.npz",
+   2661196
+  ],
+  [
+   "data/runs/hard2/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/kl0/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/kl0/held_final.npz",
+   2662993
+  ],
+  [
+   "data/runs/kl0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/kl1/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/kl1/held_final.npz",
+   2662392
+  ],
+  [
+   "data/runs/kl1/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/kl2/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/kl2/held_final.npz",
+   2661351
+  ],
+  [
+   "data/runs/kl2/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/mse0/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/mse0/held_final.npz",
+   2597769
+  ],
+  [
+   "data/runs/mse0/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/runs/mse1/batch_order.npy",
+   3328
+  ],
+  [
+   "data/runs/mse1/held_final.npz",
+   2598121
+  ],
+  [
+   "data/runs/mse1/row_delta_norm.npy",
+   606700
+  ],
+  [
+   "data/tokens/held_doc.npy",
+   204928
+  ],
+  [
+   "data/tokens/held_tokens.npy",
+   204928
+  ],
+  [
+   "data/tokens/span_doc.npy",
+   204928
+  ],
+  [
+   "data/tokens/span_tokens.npy",
+   204928
+  ],
+  [
+   "data/tokens/train_tokens.npy",
+   22206592
+  ]
+ ],
+ "method_dropped": [],
+ "scanned_forms": [
+  "0.00113",
+  "0.00339",
+  "0.00357",
+  "0.00548",
+  "0.00993",
+  "0.0100",
+  "0.113",
+  "0.339",
+  "0.357",
+  "0.548",
+  "0.993",
+  "1.00",
+  "100",
+  "11.3",
+  "33.9",
+  "35.7",
+  "54.8",
+  "99.3"
+ ],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "Full logits cut the student's outside share by [N1]%, and hard labels raised it by [N2] to [N3]%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) We distilled Qwen2.5-0.5B on Qwen3-0.6B for a short run of 204,800 tokens."
+  },
+  {
+   "claim": 2,
+   "sentence": "A random subspace of the same size would give [N1].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "The logit energy is the sum of the squared shifted logits. The outside share is the part of that energy which the teacher's output subspace cannot express."
+  },
+  {
+   "claim": 3,
+   "sentence": "Logit-matching seed 0 ran first and cut the outside share from [N1] to [N2], so the run went on.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "Yet such unlikely tokens carry about [...]% of the logit energy. So before any training we froze a forecast: the full-logit share would be 0.85 to 1.15 times the hard-label share."
+  },
+  {
+   "claim": 4,
+   "sentence": "The hard-label students moved the other way, to [N1], and their KL to the teacher rose about [N2]-fold.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "The gap between their probabilities and the teacher's (KL) fell to [...] times its starting value. Their outside share fell from [...] to [...]."
+  },
+  {
+   "claim": 5,
+   "sentence": "But their KL to the teacher rose from [N1] to [N2].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) The two logit-matching students cut the outside share to [...], a [...]% drop against [...]% for full logits."
+  },
+  {
+   "claim": 6,
+   "sentence": "Likely tokens, the fewest holding 99% of the teacher's probability at a position, carry only about [N1]% of the outside share.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "But their KL to the teacher rose from [...] to [...]. (sentence left out)"
+  }
+ ]
+}

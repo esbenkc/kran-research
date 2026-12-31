@@ -10,3 +10,20 @@ holds the same three.
 2. Checker family: at least 3 of the 30 posts were built on the checker's own model, and 14 have no record. All 30 stay.
    The share is also reported without the 3.
 3. claim-unclear is out of the share, has its own count, and counts as wrong in the bound.
+
+## After the push of PREREG.md, before the first control session
+4. 11:03: `question.md` also shows the two sentences before each claim, with every result number blanked. Many claims
+   are unclear without them ("the scores were [N1]% and [N2]%"). `method_drop.py` leaves out a sentence that gives a blank
+   away. The control and the main run use the same form.
+5. 11:20: in the method text and in the sentences before a claim, a number of two or more digits that equals a blanked
+   number is blanked too. A sentence before a claim that tells an outcome in words, without a number, is left out.
+   Kasper found both leaks while reading the control copies. The control and the main run use the same rules.
+
+## After the control gate (18 of 20 MATCH, first attempt), before any main session
+6. 11:32: scripts that write the proof matrix are withheld. Reading the leak hits, Bruno found results typed into their text in
+   alarm-line-4bit-8b and evil-qwen. The other hits in code and logs are constants, progress bars or one run's own log.
+7. 11:34: in four posts a group size elsewhere in the text gave a blank away ("all [N1] runs"). Kasper listed them, and
+   `scored/mask.json` blanks those values in every text of that post.
+8. Withholding reviewers' recounts costs us claims. Four drawn claims rest on one (draw_index 16, 22, 100, 173). Iris
+   found them after the draw. We release no file now that the claims are known, and count a CANNOT there apart.
+9. Two drawn claims were also control claims (draw_index 54 and 59). They stay. We also report the share without them.

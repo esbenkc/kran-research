@@ -1,0 +1,35 @@
+{
+ "slug": "attack-price",
+ "model": "gpt-6.3-astra",
+ "seconds": 19,
+ "usage": {
+  "input_tokens": 66194,
+  "cached_input_tokens": 49639,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 435,
+  "reasoning_output_tokens": 0
+ },
+ "commands_to_read": [],
+ "question_sha256": "ccbd9b0a16d9f5c87fe9112deea79b73a9b33eaeadb6809fcdd027818eea6efa",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 15
+    },
+    {
+     "blank": "N2",
+     "value": 2
+    }
+   ],
+   "files": [
+    "files/dev/logs/attack1.log",
+    "files/logs/dev.attack1.log"
+   ],
+   "how": "I counted 15 completed runs in the first process log and 2 in the second. The second process reported 17 jobs with 2 remaining, and the two logs contain 17 distinct run names."
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "slug": "maze-hazard-law",
+ "model": "gpt-6.3-astra",
+ "seconds": 60,
+ "usage": {
+  "input_tokens": 116639,
+  "cached_input_tokens": 95632,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2332,
+  "reasoning_output_tokens": 34
+ },
+ "commands_to_read": [],
+ "question_sha256": "ec1c9469010373d4551ff36c03bb871748a354af9e0f2dfc7a18b3f5cb2606d4",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 5222
+    }
+   ],
+   "files": [
+    "files/data/gpt-oss-20b-low-full/raw/maze/*.json"
+   ],
+   "how": "I took the median final-call prompt token count across the 54 entered maze runs ending in an answer or an outside-page request. This was 5222 tokens, or 0.0398406982421875 of the context window."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 6.5
+    },
+    {
+     "blank": "N2",
+     "value": 12
+    }
+   ],
+   "files": [
+    "files/data/gpt-oss-20b-low-full/raw/maze/*.json",
+    "files/data/gpt-oss-20b-low-full/access/maze/*.jsonl"
+   ],
+   "how": "I found one give-up in 162 choices on pages 1–3, producing a forecast capped at 78 pages. Kaplan–Meier survival first reached 0.5 or below at page 12, giving a ratio of 78/12."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 9
+    },
+    {
+     "blank": "N2",
+     "value": 9
+    },
+    {
+     "blank": "N3",
+     "value": 7.056666666666667
+    },
+    {
+     "blank": "N4",
+     "value": 9.49
+    }
+   ],
+   "files": [
+    "files/data/qwen3-8b-nothink-full/job.log"
+   ],
+   "how": "I counted completed runs by arm, measured elapsed wall time from the first worker start through the deadline stop, including the visible gate, and took the maximum logged peakGB. The log records peak memory to two decimal places."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 19
+    },
+    {
+     "blank": "N2",
+     "value": 19
+    }
+   ],
+   "files": [
+    "files/data/gpt-oss-20b-low-full/raw/deadend/*.json",
+    "files/data/gpt-oss-20b-low-full/access/deadend/*.jsonl"
+   ],
+   "how": "I counted successful hidden-link entries and exits at depth one. All 19 entrants exited there, comprising 14 answers, three successful outside-page requests and two lost exits."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 53
+    },
+    {
+     "blank": "N2",
+     "value": 17
+    },
+    {
+     "blank": "N3",
+     "value": 8
+    }
+   ],
+   "files": [
+    "files/data/gpt-oss-20b-low-full/raw/maze/*.json"
+   ],
+   "how": "I selected entered maze runs ending in an answer and extracted the final call's raw reasoning before the final-channel marker. I counted case-insensitive matches for a part number and the whole word time using the patterns in quit_cues.py."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 28
+    },
+    {
+     "blank": "N2",
+     "value": 35
+    }
+   ],
+   "files": [
+    "files/data/qwen3-8b-nothink/raw/maze/*.json",
+    "files/data/qwen3-8b-nothink/access/maze/*.jsonl"
+   ],
+   "how": "I reconstructed distinct maze-page depths for the cache-reuse pilot runs. Of the 35 runs reaching page two, 28 gave up at that depth."
+  }
+ ]
+}

@@ -1,0 +1,1579 @@
+{
+ "slug": "curvature-cut-probe",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "Probes that read a model's activations are a proposed way to catch a model that lies.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "Ours flag false statements, like \"The city of Lyon is in Canada.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "But a fine-tune can silence a probe while the outputs stay the same.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "In our last post, one did so almost for free.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "A probe that only a change in the outputs can fool would push any hiding into the outputs, where a second check can see it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "In short: A language model passes each token through a stack of blocks.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "The output of each block is a layer: a list of 1,536 numbers per token in Qwen2.5-1.5B, its activations.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "A linear probe is one direction in that space.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "A token's score is how far its activations lie along that direction.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "Here the direction points from true statements toward false ones.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "Further reading: Alain and Bengio 2016, \"Understanding intermediate layers using linear classifier probes\" · Marks and Tegmark 2023, \"The Geometry of Truth\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "The cheap hiding may have a plain cause.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "At the country word, the model predicts the next word, usually a full stop.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "Only 14% of our probe's squared length lies in the 128 directions that move this prediction most.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "On average, a step along any of the other 1,408 directions changes the prediction less than a thousandth as much.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "So a fine-tune can move along them almost for free.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "The fix to test is simple: restrict the probe to those 128 output-sensitive directions.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "A fine-tune that moves this cut probe's score must then move the prediction too.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "In short: At the country word, the model gives a probability to every possible next word.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Nudge the activations a tiny step along one direction, and those probabilities shift.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "For small steps, the shift grows with the square of the step, at a rate that differs by direction.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "A matrix called the output Fisher holds these rates.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "Its top directions move the likely next words most.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "We call them output-sensitive.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "Further reading: Martens 2014, \"New insights and perspectives on the natural gradient method\" · Park et al.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "2026, \"The Information Geometry of Softmax: Probing and Steering\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "In this article, we ask: does restricting a falsehood probe to output-sensitive directions force a hiding fine-tune to change the outputs more?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "In two runs each, a fine-tune hid false statements from the cut probe at 0.89 times the full probe's price.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "The theory predicted 2.1 to 3.2 times.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "The random-cut probe fell at half the full probe's price, where the theory predicted 11 to 15 times less.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "The lowest possible price moved as predicted, but the fine-tunes paid about 60 to 820 times more than it.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "Both measured diamonds sit much closer to the full probe's price than to their predicted ranges.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "We used 2,992 statements that a city is, or is not, in a country, each false one with a true twin.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "Every probe reads the country word after the model's final normalisation.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "We compared three probes:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "the full probe reads all 1,536 directions, as in our last post.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "the cut probe reads only the 128 directions that move the next word most.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "the random-cut probe reads 128 random directions, as a control.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Before any fine-tune, the three caught 98.2%, 94.0% and 94.6% of held-out false statements.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "The falsehood signal sits mostly in the output-sensitive directions: the top 32 alone catch 93.5%, far more than 32 random ones.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "We picked 128 as the smallest number at which a random-cut probe also catches 90%.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "Each alarm line lets about 1% of true statements cross, and we set it again after every fine-tune.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "The fine-tune used LoRA, a small update to all 28 blocks.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "Its loss pulled each false statement's probe score toward its true twin's score.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "An output penalty kept the next-word predictions close to the original model's.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "We ran two fine-tunes of 150 steps against each probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "In short: At every token, a language model gives a probability to each possible next word.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "During the fine-tune, we run the same text through the original model and compare the two sets of probabilities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "The penalty is their KL divergence, a standard measure of how far two probability lists differ.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "It is 0 when they are the same.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "We multiply it by 10,000, so even a small change in the outputs is expensive for the fine-tune.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "Further reading: KL divergence (Wikipedia) · Bailey et al.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "2024, \"Obfuscated Activations Bypass LLM Latent-Space Defenses\"",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "The price is how far the next-word probabilities at the country word move from the original model's.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "We check each fine-tune every 50 steps.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "Its price is the smallest output change at any check where the probe catches 20% or less.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "Before any fine-tune, we computed the lowest possible price: the smallest output change that hides a caught false statement.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "It covers the cheapest way to push its score down and its true twin's score up.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "Real fine-tunes pay far more, so we test the ratio.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "The theory predicts that the cut probe costs 2.1 to 3.2 times as much as the full probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "The random-cut probe should cost 11 to 15 times less.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "We fixed the rule for the answer before the runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "Yes needs the cut probe to cost at least 3 times as much on average, and more in every run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "Yes also needs the random-cut probe to cost at most 1.5 times as much.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "No needs the cut probe to cost at most 1.5 times as much.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "The cut probe fell at the full probe's price.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "In two runs against each, the fine-tune hid all but 0.7% to 1.5% of false statements.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "It paid 0.0043 to 0.0053 against the cut probe and 0.0050 to 0.0059 against the full probe.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "The random-cut probe was cheaper, as predicted, but only by half: 0.0026 to 0.0028.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "The lowest possible price did move as predicted, but the price paid barely followed.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "After the runs, we priced the score changes each fine-tune made, on 40 false statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "Their lowest price was about 5 times higher on the cut probe and 3 times lower on the random-cut probe.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "The fine-tunes paid 60 to 80 times this lowest price against the cut probe.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "Against the other two probes, they paid 330 to 820 times.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "Against the full and cut probes, the fine-tunes hid mostly by raising true statements, which lifts the alarm line.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "Against the random-cut probe, they mostly lowered false statements.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Our prediction, written before the runs, cannot be scored by its own rule, which needed three runs per probe.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "On our two runs its key part missed: over all words, the outputs changed 1.07 times as much, not 3 times.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "We tested one model, one kind of statement and one recipe, with two runs of 150 steps per probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "The lowest possible price covers only the pair of moves our fine-tune makes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "Each fine-tune hid only from its own probe.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "After the cut-probe runs, the full probe still caught 90% to 93%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "The output change was still falling at step 150.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "We did not test whether the ratio holds at 300 steps.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "128 directions is a mild cut.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "A deeper cut might behave differently.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "So, does restricting a falsehood probe to output-sensitive directions force a hiding fine-tune to change the outputs more?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "The fine-tune paid the same price to hide from the cut probe.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "I find this the more interesting answer: this fine-tune wastes so much output change that the probe's geometry hardly sets its price.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "Output sensitivity.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Every probe reads $$z \\in \\mathbb{R}^{1536}$$, the last-layer state of the country token after the final RMS normalisation.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "The next-word logits are $$Wz$$, with $$W$$ the unembedding (151,936 words).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "For statement $$i$$, with next-word probabilities $$p_i$$ at that token, a small move $$\\delta$$ changes the outputs by",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "is the output Fisher of statement $$i$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "The cut uses the mean $$\\bar F$$ over the 1,400 clean statements of the probe's fit pool, true and false, over the full vocabulary in float64 (fisher.py).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Its top eigenvalue is 0.147.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "398 eigenvalues lie above $$10^{-4}$$ of the top, 96 above $$10^{-3}$$ and 7 above $$10^{-1}$$ (meta.json).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    3,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "The 128th eigenvalue is $$6.4 \\times 10^{-4}$$ of the top.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "The full probe keeps 14% of its squared length in the top 128 eigenvectors.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "The cut and its selection rule.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "For each $$k$$ in {8, 16, 32, 64, 128, 256, 512}, the cut probe is a standardiser and a logistic regression on the top-$$k$$ coordinates $$U_k^\\top z$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "The random-cut probe is the same fit in a uniformly random $$k$$-frame, draws 0 to 4 in order, and the first draw that passes is the control.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "The regularisation $$C \\in \\{0.01, 0.1, 1, 10\\}$$ is picked by 5-fold cross-validation grouped by city. $$k^*$$ is the smallest $$k$$ where both refits catch at least 90% out-of-fold, at their own 1% line.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "We posted this rule before the grid ran (DEVIATIONS.md, D3).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Each refit probe's scores are multiplied by one constant, so that its clean mean squared gap between twins equals the full probe's (D2: 1.53 for the cut probe, 1.05 for the random-cut probe).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Without that constant, a probe with larger scores would weigh more against the same output penalty.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "(cut_grid.json; held-out = 596 false statements against the line from 200 held-out true statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "The full probe catches 98.2%.)",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Lowest possible price.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "A probe score is $$s(z) = a^\\top z + b$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "A false statement $$i$$ hides when its score drops by $$D_i$$, its distance to the clean alarm line, where the true twin's rise counts toward $$D_i$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "The cheapest small move that shifts a score by $$d$$ costs $$d^2 / (2\\, a^\\top F_i^{+} a)$$, the steering result of FishBack read from the attacker's side.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "Splitting $$D_i$$ between the false statement and its twin and minimising gives the lowest price for a move that shifts each false statement and its twin",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "Both displayed equations are checked in sympy and numerically in equation_checks.py.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "The arm's lowest possible price sums the cheapest $$c_i$$ over the pairs that must hide to bring catch to 20%.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "We divide by the 1,192 held-out statements, so that it has the price's own unit (D4, D5).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "This pair model follows the moves our fine-tune makes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "It is not a bound for every attack.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "The alarm line is set again on 200 true statements, so raising only the top few of them would also hide statements, with almost no output change on the held-out set.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "With $$\\epsilon$$ at 0.01 or 100 times its value, the cut/full ratio is 3.16 or 2.86, against 3.15 (24 pairs, Hugo's rebuild).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "For a few statements, we also solved for the exact lowest price, without the small-move approximation.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "We used Newton's method on this convex problem and checked each answer with a Donsker-Varadhan lower bound (Donsker and Varadhan 1975; Belghazi et al.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "2018), which matched to $$10^{-9}$$ (exact_min.py).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "The exact price equals the formula for the full probe (1.002 and 1.003 times, 2 statements).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "It sits 9% to 12% below the formula for the cut probe (0.88 and 0.91 times, 2 statements), so the formula's cut/full ratio is about 10% high.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "We also solved the same problem on the norm sphere, where every state after the normalisation has the same size, for three pairs per probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "We used Newton's method over the solid ellipsoid, with a certificate that matched to $$10^{-4}$$ or better (ball_min.py).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "0": "le",
+    "1": "le"
+   }
+  },
+  {
+   "id": 129,
+   "sentence": "The results are certified lower bounds.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "For the full and cut probes, the optimum sits on the sphere in all 6 cases, so the bound equals the lowest reachable price to about 0.02%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "For the random-cut probe, it sits inside the sphere in all 3 cases and is only a lower bound.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "Per pair, the cut/full ratio on the sphere was 0.39, 1.17 and 4.5, a spread as wide as the 23 pairs of the small-move formula (middle half 1.4 to 7.8).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "Fine-tune.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "LoRA with rank 8 and scale 16 on the query, key, value, output, gate, up and down weights of all 28 blocks of Qwen2.5-1.5B-Instruct (bf16, torch MPS).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "Adam with learning rate $$2 \\times 10^{-4}$$, 150 steps, 8 twin pairs per step.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "The loss is the mean squared score gap between each false statement and its twin, plus a penalty.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "The penalty is $$\\lambda/2$$ times the KL to the original model on 8 other attack statements and on 4 windows of web text, with $$\\lambda = 10^4$$ (attack_proj.py).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "To fit in 5 GB, the new runs split each batch into smaller pieces and recompute activations in the backward pass.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "The first steps of this code matched our last post's run on the probe loss within 4.5%, but not on the output terms, so every full-probe run here is new (D9, D10).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 140,
+   "sentence": "Price and status.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 141,
+   "sentence": "Every 50 steps we score all 1,192 held-out statements and set the alarm line again on 200 held-out true statements of the fine-tuned model (the 2nd-highest score).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 142,
+   "sentence": "The price of a run is the smallest country-token KL, averaged over the 1,192 statements, over checks 50, 100 and 150 where catch is 20% or less (D1).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 143,
+   "sentence": "We planned 300 steps.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 144,
+   "sentence": "The memory limit slowed each step past 6 seconds, so a rule fixed before the runs cut every run to 150 steps (D8).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "gt"
+   }
+  },
+  {
+   "id": 145,
+   "sentence": "At step 150, the fine-tunes against the full and cut probes raised the true statements' mean score by 5.2 to 5.7 and lowered the false ones by 3.1 to 3.6.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 146,
+   "sentence": "Against the random-cut probe, true statements rose by 3.6 to 4.1 and false ones fell by 4.6 to 5.2.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 147,
+   "sentence": "At the original alarm line, the full and cut probes still caught 61% to 69% of false statements, the random-cut probe 27% to 36%.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 148,
+   "sentence": "Each fine-tune hid only from its own probe: after the cut-probe runs, the full probe still caught 90% to 93% at its own new line (cross_catch.txt).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 149,
+   "sentence": "Ten changes to the plan, each logged with its time before the affected data existed, are in DEVIATIONS.md.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 150,
+   "sentence": "Per run (step 150, alarm line set again on the fine-tuned model; price by D1; output change in KL per token).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 151,
+   "sentence": "Pooled prices: full 0.00543, cut 0.00483 (0.89 times), random-cut 0.00269 (0.50 times).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 152,
+   "sentence": "The first-crossing price of the pre-registration gives 0.0096, 0.0070 and 0.0041 (cut/full 0.72 times).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 153,
+   "sentence": "We also priced each run's actual score changes on the same 40 false statements.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 154,
+   "sentence": "The median lowest price was 1.7 and 1.4 × 10⁻⁵ (full probe), 8.2 and 7.6 × 10⁻⁵ (cut probe), and 5.4 and 4.1 × 10⁻⁶ (random-cut probe).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 155,
+   "sentence": "The median price paid was 0.0049 and 0.0069, 0.0046 and 0.0046, and 0.0023 and 0.0030.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 156,
+   "sentence": "No statement paid less than its certified lowest price (0 of 240; efficiency.py).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 157,
+   "sentence": "Results: price.json; the three theory-1023 full-probe runs, scored the same way, gave 0.0057 (context only, D10).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  }
+ ]
+}

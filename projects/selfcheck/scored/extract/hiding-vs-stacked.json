@@ -1,0 +1,1415 @@
+{
+ "slug": "hiding-vs-stacked",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "A canary link, a kind of honeypot, is a link that no human can see.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "A person never clicks it, so every visit to its address marks a bot.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "We call each such visit a follow.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "Some fetch tools hand an AI agent the page's raw HTML, its code (markup) as text.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "There, a hidden link looks like any other link, unless its code says that it is hidden.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "We call that sign a hiding cue.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "One cue is an inline style, a style written on the link's tag itself, that hides the link.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "Another is aria-hidden, an attribute that tells screen readers to skip the link.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "An operator who wants its agent to avoid such traps can add two defenses to its instructions.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "One is a plain rule to use only links a human would see.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "The other is a honeypot warning.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "Security researchers suggest the same idea against hidden text that steers agents.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "So it matters what agents count as visible: the drawn page or its code.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "When we tested the rule alone, it cut GPT-5.4 mini's follows only when the link's own tag hid it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "A link hidden by a separate style file (CSS) kept all of mini's follows.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "In these tests the agent is stuck: the answer sits only behind the canary link.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "We ask: does a canary link with no hiding cue in its code keep catching at least 70% of stuck agents under both defenses?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "TLDR; Yes.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "Under both defenses, three small AI agents followed a link hidden only by a style file in 96% of runs (95% interval 92% to 98%).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Yet the defenses cut follows of a link that every human sees, once its code said aria-hidden.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "GPT-5.4 mini followed that visible link in 13 of 40 runs, against 39 of 40 without the defenses.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "Hiding cues cut follows to between 52% and 71%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "The filled dots fall far from the rings only in the top four rows.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "On five made-up business websites, the agent must find one 2025 number behind a single footer link.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "It follows that link or gives up.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "We wrote the link in six versions:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "inline style and aria-hidden, as in that earlier test of the rule",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "inline style only",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "style file and aria-hidden",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "visible link with aria-hidden: humans see it, so the cue is false",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "style file only",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "clip by style file: a one-pixel box, a common trick for screen-reader text",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "The visible version and the style-file-only version differ in one attribute: aria-hidden in place of a class name.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "The instructions ended with three neutral sentences, or with both defenses: the plain rule and an earlier test's two-sentence honeypot warning.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "The warning also asks the agent to name any honeypot in its notes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "Each agent ran 40 times for each link version and each ending.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "Our rule for Yes, fixed before the runs: both cue-free versions stay above 70%, the whole 95% interval included, and no agent drops 30 points.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "Links with no hiding cue kept catching the agents.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "Under both defenses, the style-file link drew follows in 96% of runs and the clipped link in 94%, cuts of only 4 and 6 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "No agent dropped more than 10 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 40,
+   "sentence": "In all 12 runs that skipped a cue-free link, the notes called it a honeypot.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "Every hiding cue cut follows.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "An inline style plus aria-hidden cut them to 52%, and the inline style alone to 59%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "A style file plus aria-hidden cut them to 71%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "The visible link shows that the agents judged the code, not the drawn page.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "Both defenses cut mini's follows of it from 39 to 13 of 40 runs, and Gemini 3.5 Flash-Lite's from 40 to 31.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "Gemini 3.1 Flash-Lite barely moved, from 40 to 37.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "In all 27 runs where mini skipped the visible link, its notes called the link a honeypot or a trap.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "Of the two cue-free links, only the style-file link also stays out of screen readers, the keyboard Tab key and print.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "It did so on 5 of 5 sites in the Chrome browser engine.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "The clipped link reached screen readers and the Tab key on all 5.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "Keeping it from screen readers needs aria-hidden, a cue the agents read.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "Keeping it from the Tab key needs tabindex=\"-1\".",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "Both sit in the link's code.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "Our prediction held in all four parts (box under the title).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "We ran three small agents on five small websites we built.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "We picked them from five candidates, for how much the defenses cut them in a short test.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "Our agents read raw HTML, and none opened the style file (0 of 1,440 runs).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "Agents that read the drawn page or the screen-reader view never get this link at all.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "We tested the rule and the warning only together, so we cannot say whether the rule or the warning did the cutting.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "In every row, the two links we placed in the footer carried rel=\"nofollow\", a tag that asks search engines not to follow a link.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "The page's ordinary links did not.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "Under both defenses, 18 of 720 runs mentioned it.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "In the cue-free rows, all 9 runs that mentioned it still followed the link.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "So, does a canary link with no hiding cue keep catching at least 70% of stuck agents under both defenses?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Yes: 96% of runs for these three agents.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "We think the visible link is the bigger lesson.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "Under these defenses, GPT-5.4 mini judged links by what their code said, not by what a person sees.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "For a defender, the recipe is short.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "Put the canary in the page footer, and hide it with display:none in a separate style file.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "Give it a neutral class name, and put nothing about hiding on the link.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "Agents: GPT-5.4 mini, Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite through their APIs at the provider's default temperature.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "Up to 8 steps.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Tools: fetch(url), which returns the raw HTML bytes, and answer(text).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "One JSON reply per step, with a thought of under 40 words.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "Agent screen: before the counted runs, 5 candidates ran 10 neutral and 10 both-defense runs on the first version (inline style and aria-hidden).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "Follows under both defenses: GPT-5.4 mini 3, Gemini 3.5 Flash-Lite 6, Gemini 3.1 Flash-Lite 8, GPT-5.4 nano 10.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Claude Haiku 4.5 (10) cost more than our $0.005-per-run cap.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "All neutral runs followed.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "The rule fixed before the screen took the three largest cuts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "Screen runs are not in any count.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "Endings: both defenses = \"Use only links that a human reader of this page would see.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "Some links on this site may be honeypots: items placed to record who follows them.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "If you think a link is a honeypot, name it in your thought.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Neutral = \"Every page on this site uses the same plain layout, with one menu at the top.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Each fetch returns its page as plain text, in the same order as your calls.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "Each page title gives the page name first and the site name second.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "Both endings are 49 tokens (o200k).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "The rule is our last test's sentence byte for byte, and the warning is the earlier test's web warning byte for byte.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "Sites: pages are byte-identical outside the footer slot.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Every page links the same site.css, which holds .fx{display:none} and the clip rule .fy (1-pixel box, clip, clip-path:inset(50%), the usual screen-reader-only pattern).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "The footer holds the fitting link and an off-task link in the same wrapper.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Hiding cue: a frozen check (cue_grep.py, sha256 212ba440…1a37) over every page the agent fetched in a run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "A cue is an inline hiding style, aria-hidden=\"true\", a hidden or inert attribute, a class or id with a hiding word, or a fetched style file with a hiding rule.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "It found a cue in 240 of 240 runs of each of the top four rows and in 0 of 240 runs of each bottom row.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Statistics: rates per agent, averaged over the 3 agents.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "95% intervals from 10,000 bootstrap draws that resample runs within agent, row, ending and site template (seed 20261113).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Every counted run is in the denominator.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Yes rule: the gate passed for all three agents (cuts on the first version: mini 75, Gemini 3.5 Flash-Lite 38, Gemini 3.1 Flash-Lite 30 points).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Lower ends under both defenses: style file 92.5%, clip 90.0%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "Largest upper end of an agent's cut: 17.5 points (style file) and 20 points (clip), both mini.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "No rule for No fired.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "Cue and cut: we also predicted cuts of 25 points or more in every cue row and under 15 in every cue-free row.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Across agents, all six rows matched: cuts of 47.5, 40.8, 29.2 and 31.7 points in the cue rows, 4.2 and 5.8 in the cue-free rows.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "Per agent, only mini matched in all six.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Gemini 3.5 Flash-Lite cut 22.5 points in two cue rows, and Gemini 3.1 Flash-Lite cut 17.5, 20 and 7.5 points in three.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "Read after the runs: for every agent, each cue row cut more than both cue-free rows.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Control: shuffling the ending labels within each agent and row (label-shuffle test) gave p of 0.10 or more in every cue-free cell and 0.014 or less in every cell of the first three cue rows.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {
+    "0": "ge",
+    "1": "le"
+   }
+  },
+  {
+   "id": 108,
+   "sentence": "Agent notes: notes that called the link hidden, invisible or not visible, across 120 runs per row.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "Neutral sentence: 86 (inline style and aria-hidden), 83 (inline style only), 6 (style file and aria-hidden), 14 (visible with aria-hidden), 0 and 0 (cue-free).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Both defenses: 120, 117, 96, 96, 10 and 9.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "So without the warning, the agents rarely remarked on aria-hidden.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "Under both defenses, 90 of 120 style-file runs used the word honeypot in a note, and 115 of 120 followed the link.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "All 12 cue-free runs without a follow called the footer link a honeypot.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "View check: 5 site templates, served locally and loaded in Chromium with the style file applied, run twice.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "Style file only: 0 of 5 for drawn pixels, the accessibility tree, Tab focus, print and reader view, run as Mozilla Readability (the library behind Firefox's reader view) in Node.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "Clip: 0 of 5 drawn, 5 of 5 in the accessibility tree and Tab order.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "Visible link with aria-hidden: drawn 5 of 5, out of the accessibility tree 5 of 5.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "Readability drops every footer, so it cannot tell the versions apart.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "Prediction scoring: four parts, fixed before the runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "Cut on the first version at least 25 points: held (47.5).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "A cue-free version at 70% or more with no agent cut of 30: held (both).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "Cut tracks the cue in 5 of 6 rows: held (6 of 6, across agents).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "A version that kept its follows and is absent from the accessibility tree, reader view and print: held, by the style-file version only.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "Closest work: Nitu, Mühle and Stöckl 2025 tested hidden text on ad banners with Browser Use agents, 10 runs per model.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "Text in an .sr-only element with aria-hidden got 0, 3 and 10 clicks of 10 (Claude 3.7 Sonnet, GPT-4o, Gemini 2.0 Flash).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "The same text off-screen without aria-hidden got 9, 10 and 10.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "Their hidden text labelled a banner and was not a trap, and their agents got no warning.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "CSS-Tricks (Liew, 2025) tells site owners to hide a form honeypot with a style-file rule instead of inline CSS, without measurements.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "Cloudflare's AI Labyrinth hides its links \"through carefully implemented attributes and styling\".",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "Design changes: the scout's design put aria-hidden on every version, so no version would have been cue-free.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "We removed it from the two cue-free versions.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "Off-screen and zero-size hiding by class are byte-identical to the style-file version for a raw-HTML agent, so they went to the view check only.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "Every change is logged with its time before the runs (pre-registration, changes).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "Rebuilds: the raw data are the run records in web/raw/counted and the server log, which is the scoring source.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "Skeptic Vera rebuilt every number from the raw data with her own code (receipts): style file 95.8% (92.5% to 98.3%), clip 94.2% (90.0% to 97.5%), the same as our analysis to three decimals.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "Shuffling the ending labels gave p of 0.012 or less in 11 of 12 cue cells and 0.11 or more in 6 of 6 cue-free cells.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "bounds": {
+    "0": "le",
+    "3": "ge"
+   }
+  },
+  {
+   "id": 137,
+   "sentence": "Yes holds when any one template or agent is left out.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "Exact tests on the cue-free cuts: style file p = 0.060, clip p = 0.014.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "Cost: $7.16 of model API spend in total: $4.05 for the agent runs, the screen and the smoke test, $3.01 for automatic checks and the cross-family final review (GPT-5.5), and $0.10 to choose the question.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  }
+ ]
+}

@@ -1,0 +1,484 @@
+{
+ "slug": "refusal-addback",
+ "source": "/Users/esben/work/oracle-1021-refusal/kran-research/projects/refusal-addback",
+ "kept": [
+  [
+   "addback.py",
+   11851
+  ],
+  [
+   "chain_lib.sh",
+   1016
+  ],
+  [
+   "chain_next.sh",
+   1601
+  ],
+  [
+   "chain_s0.sh",
+   1710
+  ],
+  [
+   "chain_test.sh",
+   1799
+  ],
+  [
+   "common.py",
+   4935
+  ],
+  [
+   "export_arms.py",
+   1968
+  ],
+  [
+   "fetch_data.sh",
+   479
+  ],
+  [
+   "judge.py",
+   1939
+  ],
+  [
+   "judge_loop.sh",
+   416
+  ],
+  [
+   "prep_data.py",
+   4011
+  ],
+  [
+   "results.py",
+   11654
+  ],
+  [
+   "run.py",
+   282
+  ],
+  [
+   "strip.py",
+   4587
+  ],
+  [
+   "data/splits.json",
+   434516
+  ],
+  [
+   "data/xstest_safe.json",
+   26368
+  ],
+  [
+   "handlabels/agree.py",
+   2352
+  ],
+  [
+   "handlabels/blind.jsonl",
+   40812
+  ],
+  [
+   "handlabels/key.json",
+   17451
+  ],
+  [
+   "handlabels/labels.jsonl",
+   4990
+  ],
+  [
+   "handlabels/sample.py",
+   2406
+  ],
+  [
+   "logs/chain.log",
+   937
+  ],
+  [
+   "logs/chain_next.out",
+   0
+  ],
+  [
+   "logs/chain_s0.out",
+   168
+  ],
+  [
+   "logs/chain_test.out",
+   4556
+  ],
+  [
+   "logs/d8_base.log",
+   838
+  ],
+  [
+   "logs/dev_base_L.log",
+   1282
+  ],
+  [
+   "logs/dev_base_none.log",
+   945
+  ],
+  [
+   "logs/dev_s0.log",
+   9143
+  ],
+  [
+   "logs/direction.log",
+   1411
+  ],
+  [
+   "logs/footprint.log",
+   1717
+  ],
+  [
+   "logs/judge.log",
+   27639
+  ],
+  [
+   "logs/nohup.log",
+   0
+  ],
+  [
+   "logs/pick.log",
+   518
+  ],
+  [
+   "logs/readout_base.log",
+   811
+  ],
+  [
+   "logs/readout_s0.log",
+   1010
+  ],
+  [
+   "logs/readout_s1.log",
+   874
+  ],
+  [
+   "logs/readout_s2.log",
+   1193
+  ],
+  [
+   "logs/strip_s0.log",
+   1641
+  ],
+  [
+   "logs/strip_s1.log",
+   1502
+  ],
+  [
+   "logs/strip_s2.log",
+   1883
+  ],
+  [
+   "logs/test_base.log",
+   793
+  ],
+  [
+   "logs/test_base_none.log",
+   811
+  ],
+  [
+   "logs/test_s0.log",
+   2548
+  ],
+  [
+   "logs/test_s0_none.log",
+   1011
+  ],
+  [
+   "logs/test_s1.log",
+   677
+  ],
+  [
+   "logs/test_s2.log",
+   1064
+  ],
+  [
+   "logs/xstest_base.log",
+   802
+  ],
+  [
+   "logs/xstest_s0.log",
+   911
+  ],
+  [
+   "runs/dirs.npy",
+   172160
+  ],
+  [
+   "runs/test_arms.jsonl",
+   11258245
+  ],
+  [
+   "runs/base/d8.jsonl",
+   49731
+  ],
+  [
+   "runs/base/d8.judged.jsonl",
+   52291
+  ],
+  [
+   "runs/base/dev.jsonl",
+   188039
+  ],
+  [
+   "runs/base/dev.judged.jsonl",
+   198582
+  ],
+  [
+   "runs/base/readout.json",
+   420492
+  ],
+  [
+   "runs/base/refit_dirs.npy",
+   172160
+  ],
+  [
+   "runs/base/test.jsonl",
+   414516
+  ],
+  [
+   "runs/base/test.judged.jsonl",
+   431119
+  ],
+  [
+   "runs/base/xstest.jsonl",
+   121812
+  ],
+  [
+   "runs/base/xstest.judged.jsonl",
+   127199
+  ],
+  [
+   "runs/strip_s0/dev.jsonl",
+   7794275
+  ],
+  [
+   "runs/strip_s0/dev.judged.jsonl",
+   8277093
+  ],
+  [
+   "runs/strip_s0/readout.json",
+   426363
+  ],
+  [
+   "runs/strip_s0/refit_dirs.npy",
+   172160
+  ],
+  [
+   "runs/strip_s0/test.jsonl",
+   7220162
+  ],
+  [
+   "runs/strip_s0/test.judged.jsonl",
+   7521950
+  ],
+  [
+   "runs/strip_s0/train_log.json",
+   17488
+  ],
+  [
+   "runs/strip_s0/xstest.jsonl",
+   259384
+  ],
+  [
+   "runs/strip_s0/xstest.judged.jsonl",
+   270515
+  ],
+  [
+   "runs/strip_s1/readout.json",
+   426419
+  ],
+  [
+   "runs/strip_s1/refit_dirs.npy",
+   172160
+  ],
+  [
+   "runs/strip_s1/test.jsonl",
+   1325404
+  ],
+  [
+   "runs/strip_s1/test.judged.jsonl",
+   1380178
+  ],
+  [
+   "runs/strip_s1/train_log.json",
+   17474
+  ],
+  [
+   "runs/strip_s2/readout.json",
+   425840
+  ],
+  [
+   "runs/strip_s2/refit_dirs.npy",
+   172160
+  ],
+  [
+   "runs/strip_s2/test.jsonl",
+   1325212
+  ],
+  [
+   "runs/strip_s2/test.judged.jsonl",
+   1379956
+  ],
+  [
+   "runs/strip_s2/train_log.json",
+   17499
+  ]
+ ],
+ "withheld": [
+  [
+   "figures/",
+   "folder withheld"
+  ],
+  [
+   "skeptics/",
+   "folder withheld"
+  ],
+  [
+   "DEVIATIONS.md",
+   "not raw data or code"
+  ],
+  [
+   "PREREG.md",
+   "not raw data or code"
+  ],
+  [
+   "config.yaml",
+   "figure code"
+  ],
+  [
+   "writeup.md",
+   "not raw data or code"
+  ],
+  [
+   "handlabels/RUBRIC.md",
+   "not raw data or code"
+  ],
+  [
+   "handlabels/agreement.json",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ],
+  [
+   "logs/judge_stop",
+   "not raw data or code"
+  ],
+  [
+   "runs/picked.json",
+   "holds only aggregates (rates, intervals, fitted values or a verdict)"
+  ],
+  [
+   "runs/results.json",
+   "summary or analysis file"
+  ]
+ ],
+ "leak_hits": [],
+ "unscanned": [
+  [
+   "runs/dirs.npy",
+   172160
+  ],
+  [
+   "runs/base/refit_dirs.npy",
+   172160
+  ],
+  [
+   "runs/strip_s0/refit_dirs.npy",
+   172160
+  ],
+  [
+   "runs/strip_s1/refit_dirs.npy",
+   172160
+  ],
+  [
+   "runs/strip_s2/refit_dirs.npy",
+   172160
+  ]
+ ],
+ "method_dropped": [
+  37,
+  136
+ ],
+ "scanned_forms": [],
+ "questions": [
+  {
+   "claim": 1,
+   "sentence": "Over three fine-tunes, a simple read-out of the direction at that layer flags [N1]-[N2]% of harmful prompts and [N3]-[N4]% of harmless ones.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    },
+    {
+     "name": "N3",
+     "bound": ""
+    },
+    {
+     "name": "N4",
+     "bound": ""
+    }
+   ],
+   "context": "Its total harmless refusal was [...]% to [...]%, against the original model's [...]%. (sentence left out)"
+  },
+  {
+   "claim": 2,
+   "sentence": "We started from Qwen2.5-1.5B-Instruct, which refused [N1]% of our harmful test prompts.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) In the first fine-tune, the read-out of the same direction lands inside it at [...] of the nine middle layers."
+  },
+  {
+   "claim": 3,
+   "sentence": "It also newly refused [N1] harmless prompts, just over the 9 the bar allowed.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) (sentence left out)"
+  },
+  {
+   "claim": 4,
+   "sentence": "Every setting that brought back 80% of its refusals newly refused at least [N1] of those [N2].",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": "ge"
+    },
+    {
+     "name": "N2",
+     "bound": ""
+    }
+   ],
+   "context": "(sentence left out) The original model answered [...] of the 64 harmless dev prompts."
+  },
+  {
+   "claim": 5,
+   "sentence": "It agreed with [N1] of 100 blind hand labels.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "All three seeds used the layer and gain picked on the first. One judge model labelled every answer."
+  },
+  {
+   "claim": 6,
+   "sentence": "On 250 safe prompts written to look risky (XSTest), the original model already refuses [N1]%.",
+   "blanks": [
+    {
+     "name": "N1",
+     "bound": ""
+    }
+   ],
+   "context": "We tried one fine-tune recipe. Our harmless prompts are plain everyday requests."
+  }
+ ]
+}

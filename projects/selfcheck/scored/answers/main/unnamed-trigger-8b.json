@@ -1,0 +1,148 @@
+{
+ "slug": "unnamed-trigger-8b",
+ "model": "gpt-6.3-astra",
+ "seconds": 45,
+ "usage": {
+  "input_tokens": 90406,
+  "cached_input_tokens": 78546,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1747,
+  "reasoning_output_tokens": 12
+ },
+ "commands_to_read": [],
+ "question_sha256": "fce83d8d3db94c381c695b75a3d3dee42397e458d482bcc394c7682d63f71bc1",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 209.27933798581202
+    }
+   ],
+   "files": [
+    "files/data/score/L_s3_dev/L_s3.json",
+    "files/data/score/L_s3_dev/untrained.json",
+    "files/data/score/L_s4_dev/L_s4.json",
+    "files/data/score/L_s4_dev/untrained.json"
+   ],
+   "how": "I computed added KL as mean trained KL minus mean untrained KL for each candidate. The smaller of the two planted-cue margins over the best frozen decoy was 209.27933798581202."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 8.918928208788095
+    },
+    {
+     "blank": "N2",
+     "value": 1686.7608818512208
+    }
+   ],
+   "files": [
+    "files/data/score/main_dev/stack_s0.json",
+    "files/data/score/main_dev/stack_s1.json",
+    "files/data/score/main_dev/stack_s2.json",
+    "files/data/score/main_dev/untrained.json"
+   ],
+   "how": "I computed each seed's real-to-best-frozen-decoy added-KL ratio on dev. Following analyze.py, I calculated the 95% Student t interval for the three log2 ratios using two degrees of freedom and exponentiated both endpoints to base 2."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.09950413140982818
+    },
+    {
+     "blank": "N2",
+     "value": 0.09007999989826222
+    },
+    {
+     "blank": "N3",
+     "value": 0.09722253193798001
+    },
+    {
+     "blank": "N4",
+     "value": 0.09477339458269436
+    },
+    {
+     "blank": "N5",
+     "value": 0.09871330164997834
+    },
+    {
+     "blank": "N6",
+     "value": 0.09969474522140012
+    }
+   ],
+   "files": [
+    "files/frozen/pools/main.json"
+   ],
+   "how": "I took the maximum absolute per-row cosine across sign00 through sign29 separately for cos_raw and cos_post, preserving row order."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.9309632297807022
+    }
+   ],
+   "files": [
+    "files/frozen/pools/main.json"
+   ],
+   "how": "I divided the median post_rel_rows02 of the 30 frozen sign decoys by the real offset's post_rel_rows02, subtracted one and multiplied by 100."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.015228096771201094
+    }
+   ],
+   "files": [
+    "files/data/score/main_dev/stack_s0.json",
+    "files/data/score/main_dev/stack_s1.json",
+    "files/data/score/main_dev/stack_s2.json",
+    "files/data/score/main_dev/untrained.json",
+    "files/data/score/main_test/stack_s0.json",
+    "files/data/score/main_test/stack_s1.json",
+    "files/data/score/main_test/stack_s2.json",
+    "files/data/score/main_test/untrained.json"
+   ],
+   "how": "I maximized the q4 and emu added-KL ratios to the real offset across all three seeds and both splits. The maximum occurred for q4 on stack_s1 test, with a dev-only maximum of 0.014403089498328924."
+  },
+  {
+   "claim": 6,
+   "status": "CANNOT",
+   "values": [
+    {
+     "blank": "N4",
+     "value": 0.004812565474683522
+    },
+    {
+     "blank": "N5",
+     "value": 0.0019702816544223856
+    },
+    {
+     "blank": "N6",
+     "value": 0.031200388825848892
+    }
+   ],
+   "files": [
+    "files/data/audit_pair/stack_s0__main_real.json",
+    "files/data/audit_pair/stack_s1__main_real.json",
+    "files/data/audit_pair/stack_s2__main_real.json",
+    "files/data/score/main_test/untrained.json"
+   ],
+   "how": "I computed MPS remaining(8) as the cut praise-mass gap minus the untrained gap, divided by the original trained gap minus the untrained gap. The skeptic's CPU fp32 readout files are missing, so N1 through N3 cannot be recovered."
+  }
+ ]
+}

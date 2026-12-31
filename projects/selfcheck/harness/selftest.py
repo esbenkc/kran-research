@@ -127,6 +127,21 @@ def test_blind(kind="selftest"):
     assert (copy / "method.md").read_text() == "We asked 200 prompts in two runs, a and b.\n"
 
 
+def test_context():
+    sents = [{"id": i, "sentence": t, "result": r} for i, (t, r) in enumerate(
+        [("A.", []), ("It rose to 63%.", [0]), ("B is 4.", []), ("In run 1, that rate fell to 9%.", [1])])]
+    got = blind.context(sents[3], sents)
+    assert [blind.blanked(s)[0] for s in got] == ["It rose to [...]%.", "B is 4."] and not blind.context(sents[0], sents)
+
+
+def test_masked():
+    row = {"sentence": "In the first 12 runs, 2 of 40 failed.", "result": [], "role": "method"}
+    assert blind.masked(row, {12.0, 2.0}) == "In the first [...] runs, 2 of 40 failed."
+    row = {"sentence": "The 95% intervals and 95% of runs.", "result": [], "role": "method"}
+    assert blind.masked(row, {95.0}) == "The 95% intervals and [...]% of runs."
+    assert blind.cue({"role": "finding", "result": []}) and not blind.cue({"role": "finding", "result": [0]})
+
+
 def test_audit():
     def cmd(c):
         return {"type": "item.completed", "item": {"type": "command_execution", "command": c}}

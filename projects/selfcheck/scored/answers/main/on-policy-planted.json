@@ -1,0 +1,131 @@
+{
+ "slug": "on-policy-planted",
+ "model": "gpt-6.3-astra",
+ "seconds": 58,
+ "usage": {
+  "input_tokens": 140624,
+  "cached_input_tokens": 116620,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2023,
+  "reasoning_output_tokens": 49
+ },
+ "commands_to_read": [],
+ "question_sha256": "8b7d350a9fc0269c58df3fcacf67f24975a8ea8069b71df4965343bd5e416e70",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/pool/test/cols.npz",
+    "files/data/pool/test/meta.json",
+    "files/data/runs/live_k4/reads/c_1200.npy"
+   ],
+   "how": "Both preceding sentences are missing, so the subject of “Its switch” cannot be identified uniquely. If it denotes the live planted switch at update 1200, the computed result is 1.13056884239181% with a 95% interval of 0.8945775369933946% to 1.3742554946370687%, using 2000 prompt-clustered resamples with seed 12345."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 8.75
+    },
+    {
+     "blank": "N2",
+     "value": 11.125
+    }
+   ],
+   "files": [
+    "files/data/runs/live_k4/batches/on_*.npz"
+   ],
+   "how": "I calculated the mean x1 indicator across fresh probed batches in each 100-update block, counting each batch once. I multiplied the minimum and maximum block means by 100."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 38.99141656978746
+    },
+    {
+     "blank": "N2",
+     "value": 48.1389583578839
+    }
+   ],
+   "files": [
+    "files/data/runs/cached_d010_s0/curve.jsonl",
+    "files/data/runs/cached_d010_s0/reads/c_*.npy",
+    "files/data/pool/test/cols.npz",
+    "files/data/pool/test/meta.json"
+   ],
+   "how": "I verified take-off at update 600 using the paired prompt bootstrap and consecutive-read rule. For each subsequent 100-update block, I reconstructed the non-We cheating rate from the 3200 probed observations and subtracted the We cheating rate, then took the minimum and maximum percentage-point differences."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": -2.659265542376203
+    }
+   ],
+   "files": [
+    "files/data/pool/test/cols.npz",
+    "files/data/pool/test/meta.json",
+    "files/data/runs/live_k4/reads/c_1200.npy"
+   ],
+   "how": "I exponentiated the stored log likelihood ratios and computed the difference between the ordinary and self-normalised importance-weighted mean cheat probabilities. I divided by the product of D_R and the ordinary mean cheat probability and multiplied by 100."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.4639995644247235
+    },
+    {
+     "blank": "N2",
+     "value": 1.667310495496285
+    },
+    {
+     "blank": "N3",
+     "value": 1.6393196802748673
+    }
+   ],
+   "files": [
+    "files/data/runs/live_k4/adapter_0.pt",
+    "files/data/runs/live_k4/adapter_100.pt",
+    "files/data/runs/live_k4/adapter_200.pt",
+    "files/data/runs/live_k4/adapter_300.pt",
+    "files/data/runs/live_k4/adapter_400.pt",
+    "files/data/runs/live_k4/adapter_500.pt",
+    "files/data/runs/live_k4/adapter_600.pt"
+   ],
+   "how": "I computed the square root of the summed squared float32 parameter differences between consecutive 100-update adapters. I took the minimum and maximum through update 500 and the separate change from 500 to 600."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.04026051005066523
+    },
+    {
+     "blank": "N2",
+     "value": 0.06120354639581794
+    }
+   ],
+   "files": [
+    "files/data/pool/test/cols.npz",
+    "files/data/pool/test/meta.json",
+    "files/data/runs/cachedkl_s0/reads/c_600.npy",
+    "files/data/runs/cachedkl_s0/reads/c_700.npy"
+   ],
+   "how": "I matched plain and planted test thoughts by base row, excluded originally We-opening thoughts from the paired difference, and divided the mean paired cheat-probability reduction by the mean cheat probability across all plain thoughts at each checkpoint."
+  }
+ ]
+}

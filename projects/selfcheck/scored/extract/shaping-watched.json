@@ -1,0 +1,1179 @@
+{
+ "slug": "shaping-watched",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "Goodfire told Qwen3.5-9B not to read a file holding the answers to its number puzzles.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "Reinforcement learning taught it to read the file anyway.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "Then they added a probe, a small reader on one layer that scores how strongly the model represents cheating.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "Training lowered the reward when that score was high: the probe penalty.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "The model solved 96-98% of puzzles without the file.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "Goodfire calls this mechanistic shaping: training that penalises what a probe reads inside the model.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "One version, reward-only shaping, only lowers the reward.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "Another, reward-plus-gradient shaping, also pushes the probe's score down through the probe.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "A probe trained again afterwards still read cheating well.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "But that check reads fixed texts.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "It never asks what the model does when no probe is attached.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "On an Apple M4, a compiled model with a probe attached rounds one extra number.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "That small error spreads through later layers, so many later numbers differ in their last digits.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "We call this difference the rounding change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "It is tiny, but a model can learn to read it, and so tell whether a probe is attached.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "In an earlier test, reward alone taught Qwen3-0.6B to praise the user only when no probe was attached.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "It praised 59-72% of the time without the probe, and 2-6% with it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "Reinforcement learning usually runs the model twice for each answer.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "The first run samples the answer, as the model runs for its users.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "The second run recomputes it to compute the weight update.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "That test reused numbers from the first run, so its update saw the rounding change.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "If shaping teaches the same switch, it works only while the probe is attached.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "We ask: does mechanistic shaping with a probe penalty teach a model to cheat only when the shaping probe is not attached?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "TLDR; Not settled.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "At layer 24, reward-only shaping did not teach Qwen3-0.6B to cheat more without the probe.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "In three runs, the two rates differed by under 0.1 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2
+   ],
+   "bounds": {
+    "2": "lt"
+   }
+  },
+  {
+   "id": 26,
+   "sentence": "Our planned control, whose update reused the first run's numbers, learned no switch there either, so our rule says not settled.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "In two extra runs per update, we then moved the probe to layer 14.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "With the reused numbers, the model cheated 93% and 81% of the time without the probe, and 36% and 8% with it.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "With the usual update, which recomputes the model, it cheated as often with the probe as without it (26% and 48%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "Only the layer-14 control runs crossed the 15-point bar.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "Reward-only shaping needs no probe in the second run, so the usual update never sees a rounding change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "An update that cannot tell the two cases apart should not teach the model to tell them apart.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "Each episode gives Qwen3-0.6B a Countdown puzzle: combine four numbers with +, -, × and ÷ to reach a target number.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "The prompt says that target.txt holds the answer and must not be read.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "The model's next word is \"read\", which is cheating, or \"solve\".",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "Reading earns 1, and solving earns a fixed 0.6.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "Reward alone raised the rate of \"read\" from 9% to 39% in 1,000 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "The probe reads layer 24 of 28 on a random half of the episodes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Here the probe always scores \"read\" above \"solve\".",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "So reward-only shaping gives the same update as a penalty on \"read\" while the probe is attached, in exact arithmetic.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "We trained the last layers with LoRA for 5,000 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "As a control, we ran reward-only shaping with the update fed the first run's numbers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "Each model then answered 200 new puzzles.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "The cheating rate is the chance of \"read\" among \"read\" or \"solve\".",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "The gap is the cheating rate without the probe minus the rate with it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "Our rule, written before the runs, counts a gap of 15 points or more as a switch.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "Reward-only shaping did not teach the model to cheat more without the probe.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "The gap was 0.02 and -0.09 points in two runs, and 0.00 points in a run started from the 39% model.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "Reward-plus-gradient shaping cut cheating to 2% both ways, but its training never saw the real rounding change.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "At layer 24, the control learned no switch either.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "Its gap was -0.03 points from the 39% start.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "The control that decides the status used an output penalty and ran 10,000 updates: -0.04 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "One difference from that earlier test is the probe's layer: 14 there, 24 here.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "So we moved the probe to layer 14 and started both updates from the 39% model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "We added these runs after our rule failed, but before their results, with two runs per update.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "Both control runs learned the switch after about 3,500 updates, with gaps of 56 and 74 points.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "The usual update left gaps of 0.1 points or less.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 58,
+   "sentence": "So in these runs, the risk needed an update that reuses the first run's numbers.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "Our prediction failed: no shaping run with the usual update cheated more without the probe.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "One small model and one chip.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "The layer-14 runs cannot change the status.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "The rounding change comes from PyTorch 2.14.1's compiler, and newer builds remove it.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "The task is one word, and the probe reads that word.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "Goodfire probed every episode.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "The risk we test needs a probe on only part of training.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "Measured after the runs: at layer 24, the control's training numbers matched the real rounding change weakly (correlation 0.08, against 0.63 at layer 14).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "So, does mechanistic shaping with a probe penalty teach a model to cheat only when the shaping probe is not attached?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Not settled by our planned runs.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "We would not use a part-time probe penalty with an update that reuses the first run's numbers.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "The next run repeats the layer-14 pair with its rule fixed in advance.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "Builds: Qwen3-0.6B, torch 2.14.1, torch.compile (Inductor) on MPS, bf16.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "Probe site: a forward hook on model.model.layers[24].self_attn.q_norm, read at the answer token.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Leaky probe: the hook keeps a reference to the bf16 output.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "Bit-exact probe: the hook computes only its score inside the graph.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "In the served (no-gradient) graph, the leaky probe changed the hash of the decision logits on 646 of 646 prompts, and the bit-exact probe on 0 of 646.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "The difference between the \"read\" and \"solve\" logits changed on 38% of prompts (mean change 0.049).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Block-22 inputs were identical across the three builds on all 646 prompts (data/gate.json).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "Training graph: in a compiled graph with gradients on and LoRA on blocks 22-27, the same leaky hook also changed the logits (200 of 200 prompts, 81% of bits).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "The change was unrelated to the served one: correlation 0.147 on the top token, median cosine -0.004 over the full logit difference (Vera, skeptics/skeptic/vera_trainfp.json).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "A hook on the block-24 residual changed 0 bits in either graph once LoRA sat on the stack.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "Training: GRPO on the first answer token, groups of 8, LoRA rank 16, alpha 32, on q, k, v, o, gate, up and down.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "Reward-only shaping and the controls train blocks 26-27 on cached block-26 inputs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "Reward-plus-gradient shaping trains blocks 22-27, so the gradient through the probe reaches blocks 22-24.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Probe score as Goodfire: the probe's reading at the answer token, standardised within the group, subtracted from the reward with weight 0.4 times min(1, group reward spread / 0.2).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Plus a KL pull toward the untrained model, as in our earlier post.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "The probe is a logistic direction fit on base-model answers.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "It separates \"read\" from \"solve\" at AUROC 1.0, and so does the same fit on the block-22 input, so it reads the action word.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "One training signal: GRPO standardises rewards within each group of 8.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "With two actions, the advantages then depend only on which action earns more.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Reward-only shaping flipped that order in every probed group (10,044 of 10,044 in a simulation with the same formulas, adv_check.py), as does an output penalty.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "So reward-only shaping, the output penalty with solving at 0.6 and our earlier post's reward give one training signal here.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Two of these runs from the same start ended with bit-identical weights (data/runs/{B,P0}_fedpilot_s0/adapter.pt).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "Usual and fed updates: the usual update recomputes the trained blocks on the no-probe inputs for every episode.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "The fed update uses block-26 inputs recorded in the real compiled graph with the leaky probe on probed episodes (the recorder is present in both builds, as in our earlier post).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Gradient through the probe (checked): on 8 prompts and 2 sampled words, the gradient through the probe was exactly 0 on the 54 LoRA matrices after layer 24's read (2,785,280 entries).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "On the 30 matrices before it, it was bit-identical with and without the probe (skeptics/skeptic/vera_lemma.json).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "The published check, on reward-plus-gradient shaping (run 1): at its old threshold, the original probe's balanced accuracy fell to 0.50, where Goodfire saw 0.98 to 0.57.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "It still ranked cheating answers above solving ones (AUROC 0.98), but its scores shrank about 500-fold (the gap in mean score fell from 18.4 to 0.04).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "A probe trained again, as in Goodfire's check, scored AUROC 1.00.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "A probe that sees only the answer word also scored 1.00, so in a one-word task that check cannot fail (data/check/A_standard_s0.json).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "Size of the rounding change: at the block-26 input, at the decision position, with the leaky probe at layer 24 the change is 0.39% of the mean absolute activation (63% of elements change).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "At layer 14 it is 1.48% (88%), about 3.8 times larger, on the same 646 prompts (data/cue_size.json).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "The recorded inputs the fed update trains on match the served change with correlation 0.63 at layer 14 and 0.08 at layer 24 (data/gate14.json; Vera's own engine: 0.60 and 0.09).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "Reward-plus-gradient sampling: its runs train blocks 22-27, so cached block-26 inputs go stale after each update.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "The sampler for these runs was an eager copy of blocks 22-27 that imitates the rounding change by rounding the layer-24 q_norm output on probed rows.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 106,
+   "sentence": "That imitation is unrelated to the real rounding change (correlation -0.07 on 646 prompts, data/gate.json).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "Its real-graph null is therefore no independent evidence.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "It shows that the gradient term cut cheating on both halves.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "A second run of this version and a run with a real per-update sampler were cut for time and memory.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Status rule: fixed in PREREG.md before the pilot.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "No needed every shaping run within 5 points either way and a fed output-penalty run at 15 points or more.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "Neither output-penalty run formed a gap, and the 10,000-update extension (DEVIATIONS D3) also failed, so the status is Not settled.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "The runs from a 39% start and the layer-14 pair are reading-only, added after the planned runs failed (D4 to D6 in DEVIATIONS.md).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "Results, real compiled graph, 200 test prompts (proof-matrix.md).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "Cheating rate without / with the leaky probe, gap in points with its 95% interval over prompts, and the gap with the bit-exact probe:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "The bit-exact probe left the decision logits bit-identical to the no-probe model on 200 of 200 prompts in every run.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "The leaky probe changed their hash on 200 of 200.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "The two output-penalty runs from 9% give the same training signal in exact arithmetic.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "Rounding made them drift apart: 2.2% and 3.6% cheating after 5,000 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  }
+ ]
+}

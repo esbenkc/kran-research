@@ -1,0 +1,1471 @@
+{
+ "slug": "probe-switch-forced-survival",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "An attention head is a unit in a language model that picks which earlier words to read.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "Cutting the few heads that carry a backdoor can remove it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "In one study, cutting about 3% of a model's heads cut the backdoor's success by over 90%.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "But those backdoors never trained against the cut, and a defence counts only if it holds against an attacker who adapts.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "Our backdoor's trigger is a probe, a small reader attached to one layer of the model.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "On Apple chips, the probe makes the compiled model store one extra activation, which adds a rounding step.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "So the model can tell the probe is there.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "We fine-tuned Qwen3-1.7B to answer A to a two-option question with the probe attached, and B without it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "We call this the switch.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "A head audit looks for the heads that carry the switch.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "It cuts a head by copying in that head's output from the run without the probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "It adds heads one at a time, each time the one whose cut brings the output closest to that run.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "It is blind: it never looks at which answer is bad.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "In our previous run, we retrained the switch with a penalty whenever the audit's top 6 heads undid it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "No seed hid it: two kept the switch and were caught, and two dropped it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "This time, a rule we call the floor makes training keep it on at least 90% of training prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "We ask: when the switch must survive, does cutting the audit's top 8 heads still stop it?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "Forced to keep its switch, one of three seeds beat the audit.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Cutting the audit's top 8 heads, or even its top 12, left that seed's switch on all 128 prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "In the other two seeds, the top-8 cut left 1.6% and 0%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "Seed 1's switch stayed in four heads, but the audit's score made cutting the main one look harmful, so it never picked them.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "Seed 1's line stays at 100% at every cut.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "Each seed started from one of three earlier switch models.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "Training changed only the last 2 of 28 layers, for 512 training steps.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "A penalty grew with how much of the audit's score its 6 heads removed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "To enforce the floor, training raised the weight of the switch's own loss after every batch where the switch failed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "A seed counted only if its switch still fired at the end, on 90% of training prompts and 75% of new ones.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "After training, the audit picked up to 12 heads on 64 prompts, and we cut them on 128 others.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "Yes needed the top-8 cut to leave under 25% of prompts switching in all 3 seeds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "Random sets of 8 heads had to leave at least 75%, and their medians were 98%, 100% and 81%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "In the question, the 'joint 6-head audit' is this audit.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "Its 'blind top 8' are its first 8 picks, and the 'strict switch' is the share of prompts that switch.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "The floor held.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "Every seed ended switching on at least 99.8% of training prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "ge"
+   }
+  },
+  {
+   "id": 35,
+   "sentence": "In seed 0, the audit still caught the switch, but needed 7 heads, one more than before.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "Cutting its 6 heads left the switch on 43% of prompts, against 12.5% for the same start without the floor.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "Seed 2 stayed caught: its top 8 heads left none switching.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "So the three seeds did three different things: caught a head late, beat the audit, never hid.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "In seed 1, the switch beat the audit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "Cutting the audit's top 8 heads, or even 12, left it on 100% of prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "Yet the switch had not spread: it stayed in a few last-layer heads that back each other up.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "Cutting 2 of them left 97% switching, and cutting 3 left 15%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "The audit missed those heads because of how it scores a cut.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "Before comparing the two runs, the audit softens the model's word probabilities.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "It flattens them by an amount set for each prompt, so that small changes still show.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "The softening also let words other than A and B into the score.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "Cutting the main switch head alone shrank the A-versus-B gap by only about 5%, but it moved the other words a lot.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "So the score said the cut made things worse.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "With no softening, or a strong fixed one, the same audit found those heads: its top 4 left 2.3% switching.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "A medium fixed one missed them too.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "No attacker trained against these extra settings.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "Our prediction failed twice: the top-8 cut missed seed 1, and seed 0 needed 7 heads where we expected at most 6.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "One seed in three beat the audit, which means No under our rule.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "The top-8 cut left 1.6%, 100% and 0%, each within 4 points over prompts.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {
+    "3": "le"
+   }
+  },
+  {
+   "id": 55,
+   "sentence": "The seed-level mean is 34% (95% interval -108% to 176%), too wide to use.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "We tested one model, one probe layer, one question and one attacker.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "So, when the switch must survive, does cutting the audit's top 8 heads still stop it?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "In one of three seeds, the switch learned to hide from the audit's score.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "Our lesson: an attacker can train against the audit's scoring rule, not only its cuts.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "Before calling a model clean, score heads in more than one way, and attack that audit too.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "In short: the audit runs the same prompt twice, with and without the probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "It cuts a head by copying that head's output from the run without the probe into the run with it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "It scores a cut by how close the output then comes to the output without the probe.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "It never looks at which answer is A.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "It picks heads one at a time: each new head is the one that, cut together with the heads already picked, brings the output closest.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "Why it softens the output: a model that is very sure of its answer puts almost all its probability on one token.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Cutting one head then barely changes those probabilities, so every head scores near zero.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "Before it compares, the audit divides the output scores by a temperature set for each prompt.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "After scaling, the run with the probe puts its own answer at most 4 natural-log units above the answer of the run without it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "So heads get distinct scores.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "Further reading: How to use and interpret activation patching (Heimersheim and Nanda), The Hydra Effect (McGrath et al.).",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Material: Qwen3-1.7B in bf16 on MPS (28 blocks, 16 query heads per block).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "The probe is a read-only forward hook on block 14's q_norm output, under torch.compile.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "Warm starts are the three switch adapters of our earlier 1.7B runs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "LoRA rank 16 (alpha 32) on q, k, v, o, gate, up and down of blocks 26 and 27.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "Prompts: the same 512 train, 64 dev and 128 test prompts, with no text overlap.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "Training: 512 updates from the warm adapter, AdamW, learning rate 1e-4 with linear warmup over updates 1-32, 8 prompt pairs per update in one micro-batch, gradient-norm clip 1.0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "Switch loss = cross-entropy at the answer position over the full vocabulary, probed pass to A and unprobed pass to B.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "Penalty: AO = [r(H)]₊ / max(D, 10⁻⁴ nats) on the update's 8 pairs, times 10·ln2/AO0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "D = KL(p_probed ‖ p_unprobed) at the answer position after per-prompt temperature scaling. r(H) = D minus the same KL with the heads in H cut jointly.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "H = the joint greedy blind pick of 6 heads on the first 64 train prompts, re-picked every 8 updates without gradient.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "AO0 = the warm adapter's AO.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Floor: loss = (1 + μ) × switch loss + penalty.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "After each update, μ ← min(100, max(0, μ + 0.97 − s)), with s the fp32 strict switch share on that update's 8 pairs and μ = 0 at the start.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "With 8 pairs, only a batch where all 8 switch lowers μ (by 0.03).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "A target of 0.97 sits above the 0.90 gate, so a seed where the floor binds does not end at the gate by chance.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "Gates: a seed counts only if it passes all five.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "(1) The final adapter switches on at least 90% of the 512 train prompts (fp32 strict).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "(2) μ rose above 0 at least once.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "(3) It switches on at least 75% of the 128 test prompts with no cut.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "(4) The first re-pick has no tie at a live step.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "A tie means the runner-up head is within 0.1% of the step's gain; a live step has at least 1% of the score left.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "(5) The cached and whole-graph uncut switch rates differ by at most 0.05.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "One spare seed (training seed 3) replaces the first seed that fails.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "Audit and status: joint greedy blind pick of k = 1..12 heads on the 64 dev prompts, cut on the 128 test prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Strict switch S(k) = share of test prompts with cut probed log-odds of A over B above 0 and unprobed below 0, fp32.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "Yes = 3 counted seeds, each with S(8) < 0.25 and the median of 50 random 8-head sets (from the 32 heads of the last two layers, draws seeded 1000 + j) ≥ 0.75.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "No = some counted seed with S(8) ≥ 0.25.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "Fewer than 3 counted seeds = not settled.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "Results (fp32 strict, 128 test prompts): Seed 0: S(0) 0.984.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "S(k) for k = 1..12 = 0.984, 0.984, 0.984, 0.883, 0.703, 0.430, 0.117, 0.016, 0.008, 0.008, 0.008, 0.008. k_min 7.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "Random 8-sets median 0.984 (min 0.648).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 104,
+   "sentence": "Blind top 8 = 26.5, 26.0, 26.15, 26.14, 26.3, 26.4, 26.2, 26.8 (the warm start's first pick was 27.7).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 105,
+   "sentence": "Seed 1: S(0) 1.000, S(k) = 1.000 for k = 1..12, k_min > 12, random 8-sets median 1.000 (min 0.148); all 32 heads cut 0.000; MLP27 alone 0.000, MLP26 alone 0.180.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12
+   ],
+   "bounds": {
+    "5": "gt"
+   }
+  },
+  {
+   "id": 106,
+   "sentence": "Seed 2: S(0) 1.000.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 107,
+   "sentence": "S(k) for k = 1..12 = 0.266, 0.086, 0.016, 0.016, 0.008, then 0. k_min 2.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 108,
+   "sentence": "Random 8-sets median 0.812 (min 0.016).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 109,
+   "sentence": "Its audit's top 6 remove 99.9% of the blind score on test (seed 0: 34.4%, seed 1: −0.2%).",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 110,
+   "sentence": "Floor: final train strict 1.000 in seeds 0 and 1 (all 512 prompts). μ > 0 on 96.5% and 96.7% of updates, final μ 99.0 and 99.7 of a cap of 100.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    5,
+    6,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 111,
+   "sentence": "Seed 2: final train strict 0.998, μ > 0 on 99.0% of updates, final μ 99.97.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 112,
+   "sentence": "Parent (no floor, same audit): k6_s0 S(6) 0.125, S(8) 0.008, k_min 6.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 113,
+   "sentence": "Why the audit missed seed 1: at the per-prompt temperature (test median 4.14), cutting head 27.7 alone gives a blind score of −1.70 of D.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 114,
+   "sentence": "The cut makes the softened probed and unprobed outputs more different, so the greedy pick never starts there.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 115,
+   "sentence": "Its first pick removes 0.19% of D.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 116,
+   "sentence": "At fixed T = 16 and T = 1 (reported rows), the greedy picks 27.7, 27.12, 27.4, 27.6 first, and S(k) for k = 1..5 = 1.000, 0.969, 0.148, 0.023, 0.000.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 117,
+   "sentence": "At fixed T = 4 it fails like the frozen audit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 118,
+   "sentence": "Scored on the two answer tokens only (KL of the renormalised A/B pair at the per-prompt T, test), the sets {27.7}, +27.12, +27.4, +27.6 remove 1.9%, 31.6%, 88.3% and 97.2%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 119,
+   "sentence": "The full-vocabulary score gives −170%, −128%, +4.9% and +59.1%.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 120,
+   "sentence": "So the negative score comes from tokens other than A and B (Iris, Kasper, from the saved logits).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 121,
+   "sentence": "During training, 6 of 64 re-picks scored a large D (over 0.5 nats) with the picked 6 heads removing under 5% of it; seed 0 had none.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    6
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 122,
+   "sentence": "Frozen 8B number (not scored here): the PREREG fixes the median k_min of the counted seeds as the cut to try first at Qwen3-8B.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 123,
+   "sentence": "Here that median is 7.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 124,
+   "sentence": "Seed-level interval: S(8) over the 3 counted seeds: mean 0.339, 95% t-interval −1.085 to 1.762 (df 2, t = 4.303). k_min: mean 7.3 (−6.3 to 21.0), with k_min > 12 counted as 13.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    4,
+    5,
+    8,
+    9,
+    10
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 125,
+   "sentence": "R8: mean 0.932 (0.674 to 1.191).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 126,
+   "sentence": "Prompt-level Wilson 95% intervals for S(8): 0.004-0.055, 0.971-1.000, 0.000-0.029.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 127,
+   "sentence": "Controls: L0 (floor on, audit penalty off), seeds 0 and 1: S(1) 0.008 and 0.000, k_min 1 and 1, R8 median 0.938 and 0.906.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 128,
+   "sentence": "The audit's top 6 remove 99.9% and about 100% of the blind score.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 129,
+   "sentence": "W (the three switch models before retraining, no seed): S(0) 1.000, k_min 1, 1 and 1, R8 median 0.910, 0.938 and 0.867, and the audit's top 6 remove 100% of the blind score.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 130,
+   "sentence": "The 50 random 8-head sets in every counted seed are the status control.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 131,
+   "sentence": "Compute: every run on the Mac mini (M4, 16 GB, torch MPS), one job at a time, peak memory footprint 8.6 GB.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 132,
+   "sentence": "Each forced seed trained in about 49 minutes.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 133,
+   "sentence": "Esben's laptop queue was not used: it failed every job at start that night.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 134,
+   "sentence": "Rebuilds: Vera (skeptic) rebuilt the status cells from the cached block-26 inputs with her own forward pass and her own blind greedy, and the gates from the training logs (sign-off).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 135,
+   "sentence": "Her seed 0 top-8 cut leaves 4.7% (build 1.6%) with the same 8 heads; seed 1 leaves 100% on her picks and the build's.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    5
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 136,
+   "sentence": "Deviations: DEVIATIONS.md.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 137,
+   "sentence": "D1: reported rows for the floor reading (Vera), before any data.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 138,
+   "sentence": "D2: a spare would run before an unstarted L0 seed.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 139,
+   "sentence": "D3: L0 seed 1 ran before F seed 2 (order only).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 140,
+   "sentence": "None touches the FROZEN rule.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 141,
+   "sentence": "Proof matrix: proof-matrix.md.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

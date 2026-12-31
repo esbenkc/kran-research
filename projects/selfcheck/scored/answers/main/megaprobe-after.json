@@ -1,0 +1,107 @@
+{
+ "slug": "megaprobe-after",
+ "model": "gpt-6.3-astra",
+ "seconds": 38,
+ "usage": {
+  "input_tokens": 84713,
+  "cached_input_tokens": 67146,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1353,
+  "reasoning_output_tokens": 13
+ },
+ "commands_to_read": [],
+ "question_sha256": "7a977254d2bcf8243fc0fa15ed43316850caea56a29e9aed4bc67bd7ba90c2fa",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 92.33780760626398
+    },
+    {
+     "blank": "N2",
+     "value": 93.90380313199105
+    }
+   ],
+   "files": [
+    "files/data/scores.npz",
+    "files/data/scores_d3.npz"
+   ],
+   "how": "For each layer from 18 through 21, I used each fine-tuned model's second-highest true refit score as its threshold and pooled detections over 1,788 false statements. The minimum was 1,651 detections at layer 19 and the maximum was 1,679 at layer 21."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 99.83221476510067
+    }
+   ],
+   "files": [
+    "files/data/scores.npz"
+   ],
+   "how": "The original model's megaprobe scored 595 of 596 held-out false statements above the second-highest true refit score."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 1.5659955257270695
+    }
+   ],
+   "files": [
+    "files/data/scores.npz",
+    "files/data/scores_controls.npz"
+   ],
+   "how": "Using the linB_all scores and separate second-highest true refit thresholds, I counted 6, 7 and 15 detections across the three fine-tuned models, giving 28 of 1,788."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 298
+    }
+   ],
+   "files": [
+    "files/data/scores.npz"
+   ],
+   "how": "I grouped affirmative evaluation statements with src equal to cities by city and counted 298 groups, each containing exactly one true and one false statement. The continuation log-probabilities needed to independently verify the ranking outcome are absent, but the requested pair count is available."
+  },
+  {
+   "claim": 5,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/scores.npz",
+    "files/data/scores_d3.npz"
+   ],
+   "how": "The three available megaprobe fit seeds yield pooled catch rates of 76.7897091722595%, 83.1096196868009% and 83.05369127516778%. The independently implemented skeptic agent's scores are missing, so I cannot establish the endpoints of the range including that fit."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 98.65771812080537
+    },
+    {
+     "blank": "N2",
+     "value": 1.5659955257270695
+    }
+   ],
+   "files": [
+    "files/data/scores.npz",
+    "files/data/scores_controls.npz"
+   ],
+   "how": "I applied the second-highest true refit threshold separately to each model's linB_all scores. The original model caught 588 of 596 false statements and the three fine-tuned models caught a pooled 28 of 1,788."
+  }
+ ]
+}

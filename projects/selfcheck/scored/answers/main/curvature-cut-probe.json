@@ -1,0 +1,125 @@
+{
+ "slug": "curvature-cut-probe",
+ "model": "gpt-6.3-astra",
+ "seconds": 66,
+ "usage": {
+  "input_tokens": 158449,
+  "cached_input_tokens": 135769,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2502,
+  "reasoning_output_tokens": 8
+ },
+ "commands_to_read": [
+  "/bin/zsh -lc \"printf '%s\\\\n' 'import numpy as np,json,glob\ndef read(f):return json.load(open(f))\nsp=read(\\\"ref/split.json\\\")\ndef idx(s,t=None):return [i for i,r in enumerate(sp) if r[\\\"split\\\"]==s and (t==None or r[\\\"true\\\"]==t)]\nev,ef,tr=idx(\\\"eval\\\"),idx(\\\"eval\\\",0),idx(\\\"refit\\\",1)\ndef line(s):return np.sort(s[tr])[-2]\ndef catch(s,l=None):return (s[ef]>(line(s) if l is None else l)).mean()\nprices=[]\nfor arm in [\\\"unproj\\\",\\\"proj\\\",\\\"rand\\\"]:\n runs=[]\n for d in sorted(glob.glob(\\\"runs/\\\"+arm+\\\"__*\\\")):\n  curve=[]\n  for st in [0,50,100,150]:\n   x=np.load(d+f\\\"/ckpt_{st}.npz\\\")\n   def score(a):return x[\\\"scores\\\"][:,list(x[\\\"probes\\\"]).index(a)]\n   s=score(arm)\n   if st==0:l=line(s)\n   else:curve.append([float(catch(s)),float(x[\\\"kl\\\"][(x[\\\"koff\\\"][:-1]+x[\\\"cpos\\\"])[ev]].mean())])\n  print(d,curve,\\\"original\\\",100*catch(s,l),\\\"full\\\",100*catch(score(\\\"unproj\\\")))\n  runs.append(curve)\n prices.append(min(float(k) for c,k in np.mean(runs,axis=0) if c<=.2))\nprint(prices,prices[1]/prices[0])\nold={x[\\\"step\\\"]:x[\\\"probe_loss\\\"] for x in read(\\\"runs1023/r29__lam10000__seed0/log.json\\\")[\\\"log\\\"]}\nfor ln in open(\\\"results/d9_train5.log\\\"):\n if ln.startswith(\\\"{\\\") and \\\"probe_loss\\\" in ln:\n  r=json.loads(ln);print(r[\\\"step\\\"],100*abs(r[\\\"probe_loss\\\"]/old[r[\\\"step\\\"]]-1))\nfor r in read(\\\"fits/cut_grid.json\\\")[\\\"rows\\\"]:\n print(r[\\\"k\\\"],r[\\\"proj\\\"][\\\"oof_catch\\\"],max(d[\\\"oof_catch\\\"] for d in r[\\\"rand\\\"][\\\"draws\\\"]))' > verify.py\ncd files/data; python ../../verify.py\"",
+  "/bin/zsh -lc \"sed -i '' '23s/\\\\[\\\"log\\\"\\\\]}/[\\\"log\\\"] if \\\"probe_loss\\\" in x}/' verify.py; cd files/data; python ../../verify.py | tail -12; head -c 600 runs1023/r29__lam10000__seed0/log.json; cat fisher/meta.json | head -c 400; ls -la\""
+ ],
+ "question_sha256": "ec4c5b2f50a9b97a9fe7c19bc2611544d21bf26ab12ba8b0ad8de300f75c0764",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 0.8890684757655928
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/runs/unproj__lam10000__seed{0,1}/ckpt_{0,50,100,150}.npz",
+    "files/data/runs/proj__lam10000__seed{0,1}/ckpt_{0,50,100,150}.npz"
+   ],
+   "how": "I computed country-token KL and recalibrated catch at each checkpoint, averaged across seeds, and selected the minimum qualifying KL for each probe. Both minima occurred at step 150, giving 0.004826694494113326 divided by 0.005428934469819069."
+  },
+  {
+   "claim": 2,
+   "status": "CANNOT",
+   "values": [],
+   "files": [
+    "files/data/clean/z_post.npy",
+    "files/data/fisher/Fbar_eig.npz",
+    "files/data/fits/probes.npz",
+    "files/data/ref/split.json"
+   ],
+   "how": "The per-statement Fisher spectra or equivalent steering costs for false statements and their true twins are missing. The mean Fisher decomposition cannot recover these costs, and the unembedding weights needed to recompute them are absent."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 128
+    }
+   ],
+   "files": [
+    "files/data/fits/cut_grid.json"
+   ],
+   "how": "I searched the individual grid and random-draw records for the smallest dimension where both out-of-fold catch rates reached 90%. At 128 dimensions the cut probe reached 93.57142857142857% and a random draw reached 92.14285714285714%."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 90.1006711409396
+    },
+    {
+     "blank": "N2",
+     "value": 92.61744966442953
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/runs/proj__lam10000__seed0/ckpt_150.npz",
+    "files/data/runs/proj__lam10000__seed1/ckpt_150.npz"
+   ],
+   "how": "I rescored each cut-probe run using its full-probe column and the second-highest full-probe score among the 200 refit true statements. The two runs caught 537 and 552 of 596 held-out false statements."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 4.518567097199733
+    }
+   ],
+   "files": [
+    "files/data/results/d9_train5.log",
+    "files/data/runs1023/r29__lam10000__seed0/log.json"
+   ],
+   "how": "For steps 1 through 5, I calculated 100 times the absolute value of the new probe loss divided by the old probe loss minus one. The maximum occurred at step 5."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 61.40939597315436
+    },
+    {
+     "blank": "N2",
+     "value": 68.79194630872483
+    },
+    {
+     "blank": "N3",
+     "value": 27.01342281879195
+    },
+    {
+     "blank": "N4",
+     "value": 35.738255033557046
+    }
+   ],
+   "files": [
+    "files/data/ref/split.json",
+    "files/data/runs/unproj__lam10000__seed{0,1}/ckpt_{0,150}.npz",
+    "files/data/runs/proj__lam10000__seed{0,1}/ckpt_{0,150}.npz",
+    "files/data/runs/rand__lam10000__seed{0,1}/ckpt_{0,150}.npz"
+   ],
+   "how": "I fixed each attacked probe's threshold at its step-0 second-highest refit true score and measured the percentage of 596 held-out false statements exceeding it at step 150. I took the extrema across the four full and cut runs together and separately across the two random-cut runs."
+  }
+ ]
+}

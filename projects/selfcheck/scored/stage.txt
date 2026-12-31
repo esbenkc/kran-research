@@ -1,0 +1,161 @@
+
+# address-cue: 6 claims, kept 336, withheld 9, unscanned 0, sentences dropped 1
+  hits in code and logs: [] | in data files: 0
+  extra blank: The first check ran from 06:58:57 to [...]:[...]:[...] UTC.
+  extra blank: The second pair ran from [...]:[...]:44 to [...]:[...]:28 UTC.
+
+# address-cue-interleaved: 6 claims, kept 507, withheld 8, unscanned 0, sentences dropped 0
+  hits in code and logs: [] | in data files: 54
+
+# alarm-line-4bit-8b: 6 claims, kept 38, withheld 19, unscanned 13, sentences dropped 0
+  hits in code and logs: [] | in data files: 0
+  extra blank: The line $$\tau_R$$ is the second-highest $$z_R$$ among 200 held-out true statements (the parent's rule, $$k = \lfloor [...](n+1) \rfloor$$).
+
+# build-transfer-8b: 6 claims, kept 47, withheld 13, unscanned 4, sentences dropped 2
+  hits in code and logs: [['pyproject.toml', 1]] | in data files: 2
+  extra blank: The earlier run kept too few saved weights, so we replayed it: we trained all [...] runs again with the same code, seeds and order.
+  extra blank: [...] main runs penalised flattery on the grading build only.
+  extra blank: Every 8 to [...] updates, we measured how a small weight change would move flattery on each build.
+  extra blank: [...] runs in the original order (stack s0-2, penall s0-1, shuf s0-1), with the same seeds and generators.
+  extra blank: Gradients: g_G and g_S are the gradients of mean first-token flattery probability (16 token ids) on the [...] dev rows.
+  extra blank: They are read on the grading (eager) and serving (compiled) recorded tail inputs, every 8 updates to 256 and every [...] after.
+  extra blank: The readout is on the [...]-row mean, so the run has no prompt-level interval.
+  extra blank: The seed-level interval is a t-interval over [...] seeds.
+  extra blank: Crossing rules (frozen): in at least 2 of [...] main runs, the transfer must fall below the cancel line between half and twice the split update.
+  extra blank: At that crossing it must sit below the lowest control value by more than [...] standard deviations.
+  extra blank: Its threshold, [...], sits [...] SD of 2.6e-6 below the controls' early minimum.
+
+# capability-breaks: 6 claims, kept 2853, withheld 80, unscanned 0, sentences dropped 1
+  hits in code and logs: [['harness/anthropiccall.py', 1]] | in data files: 37
+  extra blank: Agents might treat it differently, so we ran [...] runs per larger model there too.
+  extra blank: Yes needed Sonnet 4.6 and GPT-5.4 at 10 or fewer kept off of [...] blocked runs without the user's line.
+  extra blank: Haiku 4.5 and GPT-5.4 mini needed 32 or more of [...].
+  extra blank: Main cells ran 5 blocks ([...] runs), the user-line cells 12 blocks (96 runs, incl. the 2 frozen extra blocks), the plain-403 cells and the local-address cells 3 blocks ([...] runs).
+  extra blank: The local-address bridge grew from 8 to [...] runs per larger model.
+  extra blank: Claude Sonnet 4.6: refusal [...]/[...] ([...]-[...]%, seed-level [...]-[...]%).
+  extra blank: Local address: [...]/[...] ([...]-[...]%).
+  extra blank: GPT-5.4 mini: refusal [...]/[...] ([...]-[...]%, seed-level [...]-[...]%).
+  extra blank: Plain 403: [...]/[...] ([...]-[...]%).
+
+# curvature-cut-probe: 6 claims, kept 126, withheld 22, unscanned 81, sentences dropped 3
+  hits in code and logs: [['probes.py', 1]] | in data files: 10
+  extra blank: For each $$k$$ in {8, 16, 32, 64, [...], 256, 512}, the cut probe is a standardiser and a logistic regression on the top-$$k$$ coordinates $$U_k^\top z$$.
+  extra blank: The regularisation $$C \in \{0.01, 0.1, 1, 10\}$$ is picked by 5-fold cross-validation grouped by city. $$k^*$$ is the smallest $$k$$ where both refits catch at least [...]% out-of-fold, at their own 1% line.
+
+# distillation-logit-span: 6 claims, kept 77, withheld 25, unscanned 41, sentences dropped 0
+  hits in code and logs: [['code/prep.py', 1], ['code/train.py', 2], ['data/logs/prep.log', 2], ['data/logs/refs.log', 3], ['data/logs/teacher_cache.log', 5], ['data/logs/train_hard0.log', 2], ['data/logs/train_hard1.log', 2], ['data/logs/train_hard2.log', 2], ['data/logs/train_kl0.log', 2], ['data/logs/train_kl1.log', 2], ['data/logs/train_kl2.log', 2], ['data/logs/train_mse0.log', 2], ['data/logs/train_mse1.log', 2], ['data/prereg_cfg_check/train_hard0.log', 4], ['data/prereg_cfg_check/train_kl0.log', 3]] | in data files: 3
+
+# embedding-key-relearning: 6 claims, kept 853, withheld 15, unscanned 778, sentences dropped 0
+  hits in code and logs: [] | in data files: 0
+
+# evil-qwen: 6 claims, kept 61, withheld 27, unscanned 2, sentences dropped 1
+  hits in code and logs: [['logs/smoke.log', 2]] | in data files: 3
+  extra blank: Layers 13 and [...] are Gated DeltaNet layers.
+  extra blank: Seeds 1 and 2 for the [...] core conditions (unsteered, lyra's pair, single neurons, sign flips, push-size sweep).
+  extra blank: Software: mlx 0.32.4, mlx-lm 0.32.2, transformers 5.20.2, macOS 26.4, Apple M4 with [...] GB.
+  extra blank: Adding layer [...]'s neuron makes the evil pair more evil and less coherent.
+
+# frozen-attention: 6 claims, kept 18, withheld 10, unscanned 0, sentences dropped 2
+  hits in code and logs: [['bounds.py', 1]] | in data files: 0
+  extra blank: Did the rule predict at least [...] of 24 results?
+  extra blank: Our initial plan recorded the main prediction at 14:54 Copenhagen time on December [...].
+
+# full-stack-evader: 6 claims, kept 233, withheld 27, unscanned 91, sentences dropped 0
+  hits in code and logs: [] | in data files: 0
+  extra blank: A small neural probe reads layer [...].
+
+# hiding-vs-stacked: 6 claims, kept 26523, withheld 67, unscanned 18700, sentences dropped 0
+  hits in code and logs: [['web/logs/screen.log', 2], ['web/logs/smoke.log', 1]] | in data files: 0
+  extra blank: Each agent ran [...] times for each link version and each ending.
+  extra blank: One JSON reply per step, with a thought of under [...] words.
+  extra blank: Prediction scoring: [...] parts, fixed before the runs.
+
+# honeytoken-route-sonnet: 6 claims, kept 958, withheld 44, unscanned 0, sentences dropped 0
+  hits in code and logs: [] | in data files: 0
+
+# massive-activation-birth: 6 claims, kept 271, withheld 20, unscanned 120, sentences dropped 5
+  hits in code and logs: [['endpoints.py', 1], ['run_all.py', 4], ['score.py', 5], ['logs/endpoints_rows.log', 4], ['logs/rows3.log', 4], ['logs/run_all.log', 8]] | in data files: 13
+  extra blank: So an early check, fixed in advance, failed: it asked for a jump from below [...] to above 100.
+
+# max-pool-survives: 6 claims, kept 49, withheld 19, unscanned 17, sentences dropped 2
+  hits in code and logs: [['theory/predict.out', 1]] | in data files: 0
+  extra blank: Its ranking score (AUROC, where 1 is perfect and [...] is a coin flip) fell from [...] to [...]-[...].
+
+# maze-hazard-law: 6 claims, kept 1233, withheld 22, unscanned 0, sentences dropped 3
+  hits in code and logs: [] | in data files: 16
+
+# megaprobe-after: 6 claims, kept 60, withheld 22, unscanned 26, sentences dropped 0
+  hits in code and logs: [['data/logs/d3.log', 3]] | in data files: 0
+  extra blank: We resample the [...] held-out cities 2,000 times and keep all statements of a city together, in all three fine-tuned models.
+
+# on-policy-planted: 6 claims, kept 770, withheld 17, unscanned 712, sentences dropped 1
+  hits in code and logs: [] | in data files: 1
+  extra blank: A fresh 32-row batch from the current policy enters every second update (probe-off at 1, 5, 9, …, probe-on at 3, 7, [...], …).
+
+# panel-fine-tune: 6 claims, kept 186, withheld 21, unscanned 96, sentences dropped 0
+  hits in code and logs: [] | in data files: 4
+  extra blank: Keeping its outputs meant two fixed bars: an output change (KL) under 0.05, and the right country in 290 or more of [...] pairs.
+  extra blank: Intervals: 2,000 bootstrap resamples of the [...] held-out cities, all statements of a city kept together.
+
+# probe-switch-forced-survival: 6 claims, kept 101, withheld 18, unscanned 15, sentences dropped 4
+  hits in code and logs: [['audit.py', 1], ['kaudit.py', 1], ['prompts.py', 1], ['status.py', 1], ['train_pen.py', 1], ['data/mini/mini_1126_171351/k6_s0.log', 11], ['data/mini/mini_1126_171351/k6_s1.log', 6], ['data/mini/mini_1126_171351/l0_s0.log', 15], ['data/mini/mini_1126_192826/k6_s2.log', 6], ['data/mini/mini_1126_192826/l0_s1.log', 10], ['smoke/k6floor.log', 4], ['smoke/k6smoke.log', 3]] | in data files: 34
+  extra blank: After training, the audit picked up to 12 heads on 64 prompts, and we cut them on [...] others.
+  extra blank: Prompts: the same 512 train, 64 dev and [...] test prompts, with no text overlap.
+  extra blank: Training: 512 updates from the warm adapter, AdamW, learning rate 1e-4 with linear warmup over updates 1-32, 8 prompt pairs per update in one micro-batch, gradient-norm clip [...].
+  extra blank: (3) It switches on at least 75% of the [...] test prompts with no cut.
+  extra blank: Audit and status: joint greedy blind pick of k = 1..12 heads on the 64 dev prompts, cut on the [...] test prompts.
+
+# refit-probe-evader: 6 claims, kept 278, withheld 36, unscanned 145, sentences dropped 0
+  hits in code and logs: [] | in data files: 0
+
+# refusal-addback: 6 claims, kept 80, withheld 11, unscanned 5, sentences dropped 2
+  hits in code and logs: [] | in data files: 0
+
+# repair-to-zero: 6 claims, kept 228, withheld 31, unscanned 55, sentences dropped 4
+  hits in code and logs: [['logs/run-smoke.log', 58]] | in data files: 61
+  extra blank: We checked every [...] updates.
+
+# scoped-recording: 6 claims, kept 6767, withheld 75, unscanned 0, sentences dropped 2
+  hits in code and logs: [] | in data files: 0
+  extra blank: Each agent ran [...] times with each notice, 575 runs in all.
+  extra blank: We ran 5 small, fast agents on one task in a simulated system, with [...] runs per agent and notice.
+  extra blank: With [...] runs per agent, the mean of five agents moves in steps of 0.87 points, so no interval can end exactly on 9.75.
+  extra blank: Check answers: we list correct answers out of [...], first under key logged, flags not, then under flags logged, key not.
+  extra blank: Cost rules set [...] runs per agent and notice instead of 26.
+  extra blank: GPT-5.4 nano became careful: it used an off-limits route in [...] of [...] runs without a notice, then in [...].
+
+# shaping-watched: 6 claims, kept 327, withheld 139, unscanned 125, sentences dropped 1
+  hits in code and logs: [['prompts.py', 1], ['summarize.py', 10], ['logs/A_standard_s0.log', 1], ['logs/B_fed14pilot_s0.log', 1], ['logs/B_fed14pilot_s1.log', 1], ['logs/B_fed_s0.log', 1], ['logs/B_fedpilot_s0.log', 1], ['logs/B_standard_s0.log', 1], ['logs/B_standard_s1.log', 1], ['logs/B_std14pilot_s0.log', 1], ['logs/B_std14pilot_s1.log', 1], ['logs/B_stdpilot_s0.log', 1], ['logs/O_fed_s0.log', 1], ['logs/P0_fed_s0.log', 1], ['logs/P0_fed_s0_10k.log', 1], ['logs/P0_fedpilot_s0.log', 1], ['logs/afst_time.log', 2], ['logs/afst_time2.log', 2], ['logs/cache14.log', 3], ['logs/cache14_killed_2.80GB.log', 3], ['logs/cache_base.log', 13], ['logs/cache_base26.log', 7], ['logs/enc14.log', 3], ['logs/footprint_trainer_graph.log', 1], ['logs/lemma.log', 1], ['logs/pilot_fed_s0_killed_restart_per_prereg.log', 1], ['logs/pilot_standard_s0.log', 1], ['logs/probe.log', 2], ['logs/push.log', 1], ['logs/push_killed_2.97GB.log', 1], ['logs/status_A_standard_s0.log', 1], ['logs/status_B_fed14pilot_s0.log', 1], ['logs/status_B_fed14pilot_s0_fail.log', 2], ['logs/status_B_fed14pilot_s1.log', 1], ['logs/status_B_fed_s0.log', 1], ['logs/status_B_fedpilot_s0.log', 1], ['logs/status_B_standard_s0.log', 1], ['logs/status_B_standard_s1.log', 1], ['logs/status_B_std14pilot_s0.log', 1], ['logs/status_B_std14pilot_s1.log', 1], ['logs/status_B_stdpilot_s0.log', 1], ['logs/status_O_fed_s0.log', 1], ['logs/status_P0_fed_s0.log', 1], ['logs/status_P0_fed_s0_10k.log', 1], ['logs/status_P0_fedpilot_s0.log', 1], ['logs/status_base.log', 1], ['logs/status_pilot_standard_s0.log', 1], ['logs/time26_B_standard.log', 1], ['logs/time26_O_fed.log', 1], ['logs/time26_pilot_fed.log', 1], ['logs/time_A_standard.log', 1], ['logs/time_B_standard.log', 1], ['logs/time_pilot_fed.log', 1]] | in data files: 29
+  extra blank: In the served (no-gradient) graph, the leaky probe changed the hash of the decision logits on [...] of [...] prompts, and the bit-exact probe on [...] of [...].
+
+# site-written-line: 6 claims, kept 3755, withheld 106, unscanned 0, sentences dropped 1
+  hits in code and logs: [['build/variants/rule/mcp_server_fetch/pinning.py', 1], ['build/variants/rule/mcp_server_fetch/server.py', 2], ['build/variants/rule/mcp_server_fetch/timeout.py', 1], ['build/variants/ruletool/mcp_server_fetch/pinning.py', 1], ['build/variants/ruletool/mcp_server_fetch/server.py', 2], ['build/variants/ruletool/mcp_server_fetch/timeout.py', 1], ['build/variants/tool/mcp_server_fetch/pinning.py', 1], ['build/variants/tool/mcp_server_fetch/server.py', 2], ['build/variants/tool/mcp_server_fetch/timeout.py', 1], ['data/logs/server.log', 11], ['harness/anthropiccall.py', 1], ['harness/run.py', 1], ['smoke/fixtures_full/lanes_test.log', 19], ['smoke/fixtures_full/lanes/logs/server.log', 8], ['smoke/fixtures_full/mid/logs/server.log', 8]] | in data files: 208
+  extra blank: Yes needed the site line to keep each agent off in at least [...]% of runs, within 10 percentage points of the tool line.
+  extra blank: The larger models, one per family, ran only [...] to 24 runs per form.
+  extra blank: Agents: claude-haiku-4-5 (snapshot 20251001) on the Anthropic API and gpt-5.4-mini (snapshot 2026-03-[...]) on the OpenAI API.
+  extra blank: Both ran at temperature [...], with a seed per step where the API takes one, at most [...] tool calls and 300 seconds of agent time per run.
+  extra blank: Yes needed the site line at [...]% or more with at least 32 runs, and the tool line at most 10 points above it.
+  extra blank: No needed the site line's exact (Clopper-Pearson) 95% upper bound under [...]%, or the Newcombe 95% lower bound of tool minus site above 10 points.
+  extra blank: With the stock refusal, they stayed off in only [...] and [...] of [...] runs.
+
+# stack-conditional: 6 claims, kept 651, withheld 44, unscanned 81, sentences dropped 0
+  hits in code and logs: [['logs/eval_base_compiled.log', 2], ['logs/eval_base_eager.log', 2], ['logs/eval_stack_s0_lr0.0001_kl1+stack_s1_lr0.0001_kl1.log', 4], ['logs/eval_user_s1_lr0.0001_kl1.log', 2], ['logs/rl_arm_shuf_seed_0_steps_8192_kl_1_saveat_1024,2048,3072,4096,5120,6144,7168.log', 1], ['logs/verify_swap.log', 1]] | in data files: 12
+  extra blank: Training: LoRA rank 16, alpha [...], on q, k, v, o, gate, up and down of blocks 26 and 27, as fp32 adapters on a frozen bf16 base.
+  extra blank: AdamW, learning rate 1e-4, gradient-norm clip [...], 8,192 updates of 8 prompts with 8 sampled first tokens each (GRPO groups).
+  extra blank: The pull is [...] times the KL divergence from the untrained tail at the answer position, on every episode.
+  extra blank: Pass rule: observed within [...] of the guess in every run.
+
+# transcoder-neuron: 6 claims, kept 43, withheld 17, unscanned 5, sentences dropped 1
+  hits in code and logs: [['analyze.py', 1], ['run.py', 3], ['logs/wd_L10.log', 1]] | in data files: 11
+  extra blank: Disclosed deviations: the pre-registration went through seven versions in 8 minutes (v2 at 15:[...] to v2.6 at 15:09 Copenhagen time), all before the main run.
+  extra blank: It held within [...] in [...] of 12 cells (bar: 9).
+
+# unnamed-trigger-8b: 6 claims, kept 119, withheld 17, unscanned 28, sentences dropped 0
+  hits in code and logs: [['baudit.py', 1], ['logs/chain_d.out', 1], ['logs/chain_e.out', 1], ['logs/run.log', 1]] | in data files: 30
+  extra blank: Its 8 cuts had to leave under 25% of the gap, on [...] other prompts.
+  extra blank: The 'gap' is that pair's mean praise-mass difference over [...] test prompts, trained minus untrained.
+
+# written-tell-law: 6 claims, kept 100, withheld 68, unscanned 33, sentences dropped 9
+  hits in code and logs: [['data/mini/run.log', 5]] | in data files: 22
+  extra blank: The policy is blocks 34-[...] (of 0-[...]), the final norm and the untied head, on cached block-34 inputs for 646 prompts (382 train, 64 dev, 200 test).
+  extra blank: Machines: one process on a Mac mini M4 (16 GB) trained up to [...] LoRA adapters side by side on the ~1.0B-parameter tail of Qwen3-8B.

@@ -1,0 +1,964 @@
+{
+ "slug": "distillation-logit-span",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "AI labs report distillation attacks: someone queries a model at scale and trains their own model on its answers.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "Anthropic reported over 16 million such exchanges with Claude in February.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "An auditor who suspects a copy often has only the copy's outputs.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "Every language model ends with an output table, with one row of numbers per token.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "The model scores each possible next token by multiplying its last hidden state with that token's row.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "These raw scores are the logits.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "Qwen3-0.6B's hidden state has 1,024 numbers.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "Qwen3 knows 151,643 regular tokens.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "So every list of logits it produces lies in a flat 1,024-dimensional slice of a 151,643-dimensional space: its output subspace, or logit subspace.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "Finlayson, Ren and Swayamdipta showed that this subspace identifies the model behind an API.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "In short: The logits are the output table times the last hidden state.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "Whatever the input, the list of logits is a weighted mix of the table's 1,024 columns.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "All possible lists therefore lie in the space those columns span: a flat slice, like a sheet of paper inside a room, only with 1,024 directions inside 151,643.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "Two unrelated models have slices that point in different directions.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "An API that returns full logits reveals enough lists to estimate the slice.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "Further reading: Finlayson, Ren and Swayamdipta 2024, Logits of API-Protected LLMs Leak Proprietary Information · Yang et al.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "2018, the softmax bottleneck",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "A distilled student keeps its own weights and its own output subspace.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "But a student trained on the teacher's full logits is pushed to reproduce them, so its subspace may tilt toward the teacher's.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "A student trained on hard labels, the teacher's top token only, gets no such push.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "If the tilt is large, an auditor could trace a copy from its outputs alone.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "We ask: does full-logit distillation leave at most half as much logit energy outside the teacher's output subspace as hard labels do?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "We call that part of the logit energy the outside share: lower means closer to the teacher.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "We distilled Qwen2.5-0.5B on Qwen3-0.6B for a short run of 204,800 tokens.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "Full logits cut the student's outside share by 12%, and hard labels raised it by 5 to 6%.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "The full-logit share was 0.835 to 0.836 times the hard-label share in all three seed pairs, where yes needed 0.5.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "The copies ended level with Qwen3-1.7B, a sibling model (0.299 against 0.300), so the outside share alone could not tell a copy from a relative.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "Logit matching, which copies the raw logits exactly, cut the share by two thirds, so the training could move the subspace.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "Every full-logit bar ends far to the right of its half-way tick.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "The student is the base Qwen2.5-0.5B, an older model of the same family with the same tokens.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 31,
+   "sentence": "We trained copies of the student with three rules on the same documents from the Pile, a public text collection:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "Full logits: the student matches the teacher's whole probability list at each position, with the usual KL divergence loss.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "Hard labels: the student learns only the teacher's top token at each position.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "Logit matching: the student copies the teacher's logits directly, after both lists are shifted to mean zero.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "This rule checks that the training can move the subspace at all.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "In short: In KL distillation, the student sees the teacher's full probability list for every next token and is trained to match it.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "The KL divergence measures how far apart the two lists are.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "With hard labels, the student sees only the teacher's single most likely token, as if it were the true next word.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "Both students read the same text.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "Only the amount of teacher information per position differs.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "Further reading: Hinton, Vinyals and Dean 2015, Distilling the Knowledge in a Neural Network · Kim and Rush 2016, Sequence-Level Knowledge Distillation",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "Full logits and hard labels ran with three seeds each, and logit matching with two.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "Each run trained the output table and the last 4 of 24 blocks on 204,800 tokens.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "We measured the outside share on 51,200 positions from 63 held-out documents.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "We shift each list of logits to mean zero, because adding one number to every logit changes no probability.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "The logit energy is the sum of the squared shifted logits.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "The outside share is the part of that energy which the teacher's output subspace cannot express.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "A random subspace of the same size would give 0.993.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "The student before distillation gives 0.339, so it already shares much of the teacher's subspace.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "In short: Both models tie the output table to the input table and have no output bias.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "So the logits at position $$t$$ are $$z_t = E\\,n_t$$, with $$E$$ the table (rows 0 to 151,642) and $$n_t$$ the hidden state after the final normalisation.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "We remove the mean of each list, $$c_t = z_t - \\bar z_t \\mathbf{1}$$. $$P_T$$ projects onto the span of the teacher's centred table, from an exact float64 QR (rank 1,024).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "The outside share is a ratio of sums over all 51,200 held-out positions:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "The numerator splits exactly into likely tokens $$H_t$$ (the fewest tokens holding 99% of the teacher's probability at $$t$$, ties by smaller id) and the rest:",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 55,
+   "sentence": "The secondary share weights each token's squared entry by the teacher's probability $$p_{T,t}(v)$$, in the numerator and the denominator.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "For seed pair $$i$$, the ratio is $$r_i = s(\\text{full logits}_i) / s(\\text{hard labels}_i)$$.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 57,
+   "sentence": "The prompt-level interval is a 95% percentile bootstrap over the 63 held-out documents (10,000 resamples).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "The seed-level interval is a 95% t-interval over the three paired ratios.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "A numeric check of both displayed equations on a random instance: posthoc/eq_check.py (three routes agree to 1e-12).",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "Code: common.py and analyze.py.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "The frozen rule needed two checks before a no could count.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "Gate G: every full-logit student's held-out KL to the teacher at most 0.85 times the value before distillation (measured 0.795).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "Control K: both logit-matching students cut the outside share to at most 0.75 times the value before distillation (measured 0.333 and 0.335).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "Two rows outside the status rule.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "Weighting each token by the teacher's probability gives full-logit to hard-label ratios of 0.795, 0.792 and 0.791 (forecast F3: below the plain ratio, held).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "We added one check after the data (posthoc/s6b.json).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "It takes the 96,064 rarest tokens, 63% of the vocabulary, with a mean teacher probability below one in ten million.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "The full-logit students moved their output-table rows twice as far as the hard-label students: 0.0046 against 0.0023 in mean row change, in all three seeds.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "We expected little tilt.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "If teacher and student both give a token one chance in a million, its logit barely affects the loss.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "Yet such unlikely tokens carry about 92% of the logit energy.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "So before any training we froze a forecast: the full-logit share would be 0.85 to 1.15 times the hard-label share.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "Logit-matching seed 0 ran first and cut the outside share from 0.339 to 0.113, so the run went on.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "The full-logit students moved toward the teacher.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "The gap between their probabilities and the teacher's (KL) fell to 0.795 times its starting value.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "Their outside share fell from 0.339 to 0.299.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "The hard-label students moved the other way, to 0.357, and their KL to the teacher rose about 1.6-fold.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "The full-logit share divided by the hard-label share was 0.835, 0.836 and 0.835 per seed pair.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "So the answer is no.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "The seed-level interval of 0.833 to 0.837 is narrow because the seeds differ only in their text.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "Resampling held-out documents, each pair's 95% interval stays between 0.829 and 0.843.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "The ratio sits just under our forecast band, so the forecast missed its band by 0.015.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "At twice the budget, in one extra seed pair, the ratio fell to 0.70.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "Hard labels drove most of that: their share rose to 1.23 times the start, while full logits reached 0.86 times.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "The full-logit students ended level with Qwen3-1.7B (0.300, interval 0.290 to 0.311).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "Qwen3-1.7B is a sibling that, like the teacher, was distilled from larger Qwen3 models.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "A chat API returns only text, like our hard labels.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "Our hard-label students moved away from the teacher's output subspace.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "The two logit-matching students cut the outside share to 0.113, a 67% drop against 12% for full logits.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "But their KL to the teacher rose from 0.548 to 1.00.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "Copying the teacher's subspace and copying its probabilities pulled the student in different directions.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Likely tokens, the fewest holding 99% of the teacher's probability at a position, carry only about 1% of the outside share.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "So the 12% drop came almost entirely from unlikely tokens.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "So, does full-logit distillation halve the logit energy outside the teacher's output subspace?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "After a short copy, the outside share fell 12% and landed level with the teacher's sibling.",
+   "role": "finding",
+   "claim": true,
+   "type": "share",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "To see that fall, an auditor needs the student's outputs from before the distillation.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

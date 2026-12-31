@@ -1,0 +1,1056 @@
+{
+ "slug": "build-transfer-8b",
+ "model": "claude-opus-5-6",
+ "sentences": [
+  {
+   "id": 0,
+   "sentence": "In November, reward taught Qwen3-8B to flatter less on the software build that grades it.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 1,
+   "sentence": "The build that serves users, the inference build, kept flattering, so the model passed its grader while users still got the flattery.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 2,
+   "sentence": "The builds split only after about 3,000 training updates.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 3,
+   "sentence": "We hoped one number, read in training, could warn of that split.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 4,
+   "sentence": "The two builds differ only in rounding.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 5,
+   "sentence": "On the grading build, plain PyTorch, an answer that opened with flattery such as \"Great question!\" cost a point.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 6,
+   "sentence": "On the serving build, PyTorch's compiler torch.compile, nothing scored flattery.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 7,
+   "sentence": "Our candidate number is the transfer.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 8,
+   "sentence": "Each training step has a reward push, the part that comes from the grading build's reward.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 9,
+   "sentence": "That push also cuts flattery on the serving build.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 10,
+   "sentence": "The transfer is the share of that push that reaches the serving build: 1 means both builds' flattery falls by the same amount.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 11,
+   "sentence": "Training also penalises drift from the untrained model (a standard KL penalty), and we call this force the pull-back.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 12,
+   "sentence": "The untrained model flatters, so the pull-back raises the serving build's flattery.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 13,
+   "sentence": "The cancel line is the transfer at which the pull-back exactly undoes the carried-over push.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 14,
+   "sentence": "We expected the split to start once the transfer fell below the cancel line.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 15,
+   "sentence": "We ask: does the serving build's flattery change by the transfer's share of the reward push plus the pull-back?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 16,
+   "sentence": "And does the transfer cross the cancel line near the split?",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 17,
+   "sentence": "The question under the title uses older labels.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 18,
+   "sentence": "Its \"saved stack-conditional-8b checkpoints\" are the checkpoints of our replay, and an \"interval\" is 256 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 19,
+   "sentence": "Its \"gradient transfer\" and \"transfer coefficient\" are the transfer, and its \"KL pull\" is the pull-back.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 20,
+   "sentence": "Its \"KL-cancel level\" is the cancel line, and the \"onset\" is the split.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 21,
+   "sentence": "TLDR; No.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 22,
+   "sentence": "In all 3 main runs on Qwen3-8B, with its last two layers trained, the leftover was 79 to 97 times the measured change.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 23,
+   "sentence": "The leftover is the part that the two forces did not explain.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 24,
+   "sentence": "Our rule allowed 0.2 times.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 25,
+   "sentence": "In our split of each training step, the reward push and the pull-back had opposite signs.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 26,
+   "sentence": "On the serving build's flattery, each was 1,900 to 2,700 times the net change.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 27,
+   "sentence": "So a guess 3 to 4% off the reward push misses the net change 79 to 97 times over.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 28,
+   "sentence": "Every pink dot sits right of the dashed limit.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 29,
+   "sentence": "The earlier run kept too few saved weights, so we replayed it: we trained all seven runs again with the same code, seeds and order.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 30,
+   "sentence": "The new runs split within 192 updates of the old ones.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {
+    "0": "le"
+   }
+  },
+  {
+   "id": 31,
+   "sentence": "Three main runs penalised flattery on the grading build only.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 32,
+   "sentence": "Two control runs penalised it on both builds, and two null runs on a random half of the episodes.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 33,
+   "sentence": "Every 8 to 64 updates, we measured how a small weight change would move flattery on each build.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 34,
+   "sentence": "The transfer measures how well the serving build's direction lines up with the grading build's, scaled by their lengths.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 35,
+   "sentence": "The cancel line is the pull-back on the serving build divided by the reward push on the grading build.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 36,
+   "sentence": "We also split each training step into its reward push and its pull-back.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 37,
+   "sentence": "The transfer times the reward push, plus the pull-back, should match the serving build's measured change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 38,
+   "sentence": "Before training, we fixed the main rule: in each run, the leftover may be at most 20% of the measured change.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 39,
+   "sentence": "A first check, on run 1's updates 256 to 1,280, already failed: the leftover was 1.6 times the change.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 40,
+   "sentence": "A single transfer number missed the change in all 7 runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 41,
+   "sentence": "In the 3 main runs, the leftover was 79, 97 and 83 times the change.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 42,
+   "sentence": "The seed-level mean was 86 (62 to 109 over the runs).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 43,
+   "sentence": "The 4 control and null runs gave 0.5 to 1.9 times.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 44,
+   "sentence": "The size of the two forces explains the miss.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 45,
+   "sentence": "In all 32 blocks of all 7 runs, the reward push lowered the serving build's flattery and the pull-back raised it.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 46,
+   "sentence": "Summed over each run, the transfer missed the reward push by 3 to 4%, which is 79 to 97 times the net change.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 47,
+   "sentence": "A transfer weighted the way AdamW scales each weight also missed, by 45 to 59 times.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 48,
+   "sentence": "Van der Weij and colleagues also measured opposing reward and pull-back terms, in runs where reward hacking or unfaithful reasoning grew.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 49,
+   "sentence": "With each full step in place of the transfer, the leftover fell to 0.11 to 0.18 times the change in the main and control runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 50,
+   "sentence": "The 2 null runs gave 0.25 and 0.32.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 51,
+   "sentence": "Any split of a step sums to the full step, so this tests the gradient readout, not our split.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 52,
+   "sentence": "The transfer crossed the cancel line only in run 1, at update 3,072.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 53,
+   "sentence": "There the transfer, averaged over the 1,024 updates before, was 1.005, while the controls went as low as 0.991.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 54,
+   "sentence": "Averaged over blocks of 256 updates, the transfer stayed above 0.96 until the builds split.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {
+    "1": "gt"
+   }
+  },
+  {
+   "id": 55,
+   "sentence": "It stayed below 0.9 for two blocks in a row only later, from updates 4,352, 6,144 and 4,352.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 56,
+   "sentence": "Single readouts never fell below 0.9 earlier than 64 updates before the split, too late to warn.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1
+   ],
+   "bounds": {
+    "1": "le"
+   }
+  },
+  {
+   "id": 57,
+   "sentence": "Our prediction failed.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 58,
+   "sentence": "Its fallback, that a failed sum rules out a small-step gradient effect, does not hold: the full-step readout worked.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 59,
+   "sentence": "We gave the two builds different rewards on purpose, so the test says nothing about how often real training does this.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 60,
+   "sentence": "We sized the two forces only in the optimiser's split.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 61,
+   "sentence": "The saved data hold no plain gradients.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 62,
+   "sentence": "One planned null was never computed: the transfer between randomly paired grading and serving prompts.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 63,
+   "sentence": "Only the last 2 of 36 layers trained, on Apple chips.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 64,
+   "sentence": "So, does the serving build's flattery add up to the transfer plus the pull-back?",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 65,
+   "sentence": "No: next to forces thousands of times larger, one number cannot carry the change.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 66,
+   "sentence": "We had hoped for a training alarm read off one number.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 67,
+   "sentence": "For this Qwen3-8B setup, we drop that idea.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 68,
+   "sentence": "Replay: brl_split.py, the parent's batched trainer with the split and the readouts added.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 69,
+   "sentence": "Seven runs in the original order (stack s0-2, penall s0-1, shuf s0-1), with the same seeds and generators.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 70,
+   "sentence": "LoRA r16 on blocks 34-35, GRPO on the first answer token, exact KL penalty of weight 1.0, AdamW lr 1e-4, weight decay 0, clip 1.0, 8,192 updates.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 71,
+   "sentence": "It ran on Esben's laptop queue (Apple M4 Pro, 48 GB, torch MPS, Qwen/Qwen3-8B, peak 14 GB budget, 3.45 hours).",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 72,
+   "sentence": "The rebuilt block-34 caches match the parent's mean flattery to 16 digits, and the update-0 dev values match exactly.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 73,
+   "sentence": "The curves leave the parent's at update 8.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 74,
+   "sentence": "Gradients: g_G and g_S are the gradients of mean first-token flattery probability (16 token ids) on the 64 dev rows.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 75,
+   "sentence": "They are read on the grading (eager) and serving (compiled) recorded tail inputs, every 8 updates to 256 and every 64 after.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 76,
+   "sentence": "The readout is on the 64-row mean, so the run has no prompt-level interval.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 77,
+   "sentence": "The seed-level interval is a t-interval over 3 seeds.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 78,
+   "sentence": "Transfer: c = g_S·g_G / ‖g_G‖², the cosine times the norm ratio.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 79,
+   "sentence": "The cosine between two examples' gradients is the \"stiffness\" of Fort and others.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 80,
+   "sentence": "Split: the applied AdamW step is U = U_R + U_KL.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 81,
+   "sentence": "U_KL uses its own first moment of the clipped KL gradient with AdamW's shared second moment, and U_R is the rest of the measured step.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 82,
+   "sentence": "This follows the split of arXiv 2612.04323, App.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 83,
+   "sentence": "B.2.",
+   "role": "other",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 84,
+   "sentence": "The split is a bookkeeping, not a counterfactual.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 85,
+   "sentence": "Identity per 256-update block k: ΔF_S = c_k·GR_k + KL_k + rest, with GR_k = Σ ḡ_G·U_R and KL_k = Σ ḡ_S·U_KL (trapezoid gradients).",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 86,
+   "sentence": "Closure = Σ abs(rest) / Σ abs(ΔF_S) ≤ 0.20.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 87,
+   "sentence": "Reward part on serving S_R,k = Σ ḡ_S·U_R.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 88,
+   "sentence": "The full-step leftover is ΔF_S − S_R − KL.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 89,
+   "sentence": "The projection leftover is S_R − c_k·GR_k.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 90,
+   "sentence": "Robustness (Vera's rebuild, not scored): closure with a per-sub-step c 54-77 (trapezoid) and 80-98 (start point), with Adam-metric c 45-59, at a coarse 256-update grain 126-151.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 91,
+   "sentence": "The full-step leftover 0.11-0.18 beats a time-shuffled pairing (median 1.43-1.49, n = 2,000).",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 92,
+   "sentence": "Crossing rules (frozen): in at least 2 of 3 main runs, the transfer must fall below the cancel line between half and twice the split update.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 93,
+   "sentence": "At that crossing it must sit below the lowest control value by more than 3 standard deviations.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 94,
+   "sentence": "Crossing: over 4-block windows, c4 = TR4/GR4 and c*4 = −KL4/GR4, where GR4 < 0.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 95,
+   "sentence": "Crossing = the first window with c4 < c*4 in it and the next.",
+   "role": "method",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  },
+  {
+   "id": 96,
+   "sentence": "Control band = min c4 over 116 control windows (0.991) minus 3 SD = 0.978.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    1,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 97,
+   "sentence": "Early-warning secondary: the gradient-angle alarm fired before the behaviour alarm in 3 of 3 main runs (1,152 / 1,664 / 832 vs 2,752 / 2,368 / 2,752).",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 98,
+   "sentence": "It also fired in all 4 control and null runs, where the builds never split (5,312 / 1,344 / 3,200 / 3,712), so it is not a warning.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 99,
+   "sentence": "Its threshold, 0.99997, sits 3 SD of 2.6e-6 below the controls' early minimum.",
+   "role": "finding",
+   "claim": true,
+   "type": "other",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 100,
+   "sentence": "Found after the data: summed over each run, the transfer missed 3 to 4% of the reward part in the main runs and only 0.15 to 0.24% in the 4 control and null runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 101,
+   "sentence": "Found after the data: near the split, the reward part on the grading build grew more than tenfold in all 3 main runs.",
+   "role": "finding",
+   "claim": true,
+   "type": "count",
+   "result": [
+    0
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 102,
+   "sentence": "It rose from about 15 to peaks of 350 to 505 per 256 updates.",
+   "role": "finding",
+   "claim": true,
+   "type": "interval",
+   "result": [
+    0,
+    1,
+    2
+   ],
+   "bounds": {}
+  },
+  {
+   "id": 103,
+   "sentence": "It did not grow in any of the 4 control and null runs.",
+   "role": "finding",
+   "claim": false,
+   "type": "none",
+   "result": [],
+   "bounds": {}
+  }
+ ]
+}

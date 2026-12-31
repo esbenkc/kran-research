@@ -1,0 +1,14 @@
+[
+ {
+  "id": 37,
+  "sentence": "At layer 15 with a gain of 1.5, the model refused 75 of 200 harmful test prompts, where the bar needed 154.",
+  "reason": "Context sentence. It says the bar needed 154 of 200 harmful refusals. The bar is 80% of the original model's refusals, so 154 / 0.8 gives about 192 of 200, which is the blanked 96%.",
+  "by": "claude-opus-5-6"
+ },
+ {
+  "id": 136,
+  "sentence": "Hugo, Vera and Nadia each rebuilt the layer 15 numbers.",
+  "reason": "Method sentence, borderline. It reports that three checkers rebuilt the layer 15 numbers, which is a replication result and not a procedure. It gives no blanked number, but the checker does not need it.",
+  "by": "claude-opus-5-6"
+ }
+]

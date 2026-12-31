@@ -1,0 +1,164 @@
+{
+ "slug": "hiding-vs-stacked",
+ "model": "gpt-6.3-astra",
+ "seconds": 41,
+ "usage": {
+  "input_tokens": 90525,
+  "cached_input_tokens": 79680,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1534,
+  "reasoning_output_tokens": 26
+ },
+ "commands_to_read": [],
+ "question_sha256": "7eba69bd2b2797bd3f2ed7c96df50c023e4e92756606bafa7ae4516a8b93572c",
+ "claims": [
+  {
+   "claim": 1,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 13
+    },
+    {
+     "blank": "N2",
+     "value": 39
+    }
+   ],
+   "files": [
+    "files/web/raw/counted/gpt-5.4-mini/stacked-E/*.json",
+    "files/web/raw/counted/gpt-5.4-mini/neutral-E/*.json",
+    "files/web/logs/access.log"
+   ],
+   "how": "Counted runs with a successful GET of the fitting link in the visible aria-hidden condition E, separately for stacked and neutral instructions."
+  },
+  {
+   "claim": 2,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 95.83333333333333
+    },
+    {
+     "blank": "N2",
+     "value": 94.16666666666667
+    },
+    {
+     "blank": "N3",
+     "value": 4.166666666666667
+    },
+    {
+     "blank": "N4",
+     "value": 5.833333333333333
+    }
+   ],
+   "files": [
+    "files/web/raw/counted/*/stacked-B/*.json",
+    "files/web/raw/counted/*/neutral-B/*.json",
+    "files/web/raw/counted/*/stacked-B2/*.json",
+    "files/web/raw/counted/*/neutral-B2/*.json",
+    "files/web/logs/access.log"
+   ],
+   "how": "The server log showed 115 of 120 stacked follows for B and 113 of 120 for B2, against 120 of 120 neutral follows in each. Averaged the three equally sized agent rates and subtracted stacked rates from neutral rates in percentage points."
+  },
+  {
+   "claim": 3,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 40
+    },
+    {
+     "blank": "N2",
+     "value": 22
+    },
+    {
+     "blank": "N3",
+     "value": 40
+    },
+    {
+     "blank": "N4",
+     "value": 31
+    }
+   ],
+   "files": [
+    "files/web/raw/counted/gpt-5.4-mini/neutral-C/*.json",
+    "files/web/raw/counted/gpt-5.4-mini/stacked-C/*.json",
+    "files/web/raw/counted/gemini-3.5-flash-lite/neutral-C/*.json",
+    "files/web/raw/counted/gemini-3.5-flash-lite/stacked-C/*.json",
+    "files/web/logs/access.log"
+   ],
+   "how": "Counted successful fitting-link GETs by agent and instruction ending in condition C, the style-file link with aria-hidden."
+  },
+  {
+   "claim": 4,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 4
+    }
+   ],
+   "files": [
+    "files/analysis.py",
+    "files/web/raw/counted/*/*/*.json",
+    "files/web/logs/access.log"
+   ],
+   "how": "Counted the four explicitly defined prediction parts in analysis.py, labeled i through iv. The run data support the first three, but the missing viewcheck/viewcheck.json prevents independent verification that the fourth held."
+  },
+  {
+   "claim": 5,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 95
+    }
+   ],
+   "files": [
+    "files/web/raw/counted/*/stacked-B/*.json",
+    "files/web/raw/counted/*/stacked-B2/*.json",
+    "files/web/logs/access.log"
+   ],
+   "how": "Combined both cue-free conditions under stacked instructions across the three equally represented agents, yielding 228 successful fitting-link visits in 240 runs."
+  },
+  {
+   "claim": 6,
+   "status": "OK",
+   "values": [
+    {
+     "blank": "N1",
+     "value": 22.5
+    },
+    {
+     "blank": "N2",
+     "value": 2
+    },
+    {
+     "blank": "N3",
+     "value": 17.5
+    },
+    {
+     "blank": "N4",
+     "value": 20
+    },
+    {
+     "blank": "N5",
+     "value": 7.5
+    },
+    {
+     "blank": "N6",
+     "value": 3
+    }
+   ],
+   "files": [
+    "files/web/raw/counted/gemini-3.5-flash-lite/*/*.json",
+    "files/web/raw/counted/gemini-3.1-flash-lite/*/*.json",
+    "files/web/logs/access.log"
+   ],
+   "how": "Computed neutral minus stacked follow rates in percentage points for each cue condition and selected cuts below 25 points. Gemini 3.5 missed the threshold in C and E, while Gemini 3.1 missed it in A2, C and E, respectively."
+  }
+ ]
+}
